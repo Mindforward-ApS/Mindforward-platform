@@ -61,8 +61,22 @@ export interface TrackLink {
   current: boolean;
 }
 
+export type PracticeKind = "office" | "files" | "chat" | "projects" | "crm" | "shop" | "payments" | "design" | "accounting" | "jobs" | "automation";
+
+/** The learner's industry connectors under neutral names (src/server/connectors/practice.ts). null = no work profile yet. */
+export interface PracticeView {
+  industry: string;
+  canDemo: boolean;
+  items: { kind: PracticeKind; useCase: string | null; demo: { id: string; title: string; prompt: string; data: Record<string, Record<string, string | number | boolean>[]> } | null }[];
+}
+
 export interface SandboxProps {
   sessionId: string;
+  /** Opgavevisning: the module step this sandbox is opened for. Every event is tagged with it (validated server-side). */
+  stepId?: string;
+  /** "page" = full-height free play (/sandkasse); "task" = embedded next to a task in the module player. */
+  variant?: "page" | "task";
+  practice?: PracticeView | null;
   tracks?: TrackLink[];
   skin: SkinConfig;
   initialState: SandboxState;
@@ -77,4 +91,4 @@ export interface SandboxProps {
   };
 }
 
-export type Intent = { event: { type: string; target?: string; payload: Record<string, unknown> }; contentText?: string; piiOverride?: boolean };
+export type Intent = { event: { type: string; target?: string; stepId?: string; payload: Record<string, unknown> }; contentText?: string; piiOverride?: boolean };
