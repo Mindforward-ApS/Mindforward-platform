@@ -105,5 +105,30 @@ Gælder forud for resten af pakken, inkl. § 10. Detaljer i `docs/OPEN-QUESTIONS
 - **Stack-versioner:** Prisma 7.10.x (ikke 8-rc), TypeScript 6.0.x, Next.js 16 (`proxy.ts` i stedet for `middleware.ts`). Env-variabler bliver påkrævede i den milestone, der bruger dem.
 - **Claude er med overalt hvor ChatGPT/Copilot nævnes** (skins, supportprompt, designsessioner).
 
+## 10b. Produktnavn (besluttet af Marco 13. okt 2026)
+- Produktet hedder **Mindforward**. Domæne: `mindforward.dk` (købt af Marco). Afsender: `hej@mail.mindforward.dk` (SERVICE), `nyt@news.mindforward.dk` (MARKETING).
+- Kodenavnet `greb` bevares internt (repo, Vercel/Neon/Sentry-projekter, filnavne). "Greb" i spec-dokumenterne betyder produktet Mindforward.
+- Varemærke ikke tjekket: `mindforward.com` og `mindforward.eu` er i brug af andre → DKPTO/EUIPO-tjek før launch (launch gate).
+
+## 10c. Arbejdsform (besluttet af Marco 13. okt 2026)
+- **Tempo før ceremoni:** Marco vil se et færdigt produkt hurtigt og rette bagefter. Claude Code bygger milestones i træk og parallelt med flere agenter, hvor opgaverne ikke rører de samme filer. Planen skrives i PR'en i stedet for at vente på "Godkendt" pr. milestone.
+- **Designsessioner flyttes til efter første gennemkørsel:** alt bygges med neutrale tokens; Marco vælger visuel retning, når han kan klikke hele produktet igennem. Designreglerne (ingen leverandør-look, tokens kun i `tokens.css`) gælder fortsat.
+- Juridiske regler, sikkerhed og tests er uændrede krav.
+
 ## 11. Ejer-tid (mål)
 Marco ≤ 2 timer/uge efter launch: 1-klik-godkendelse af indhold, læse daglig digest, håndtere eskalationer.
+
+
+## 10d. Design (14. okt. 2026)
+
+- Marco godkendte Mindforward-designsystemet ("Det ser godt ud") og bad om, at hele frontend og UI/UX bygges på det: "det skal ligne en million dollar AI-platform".
+- Kilde: https://claude.ai/artifact/XQwYFamA9HLSbaAbYRhMyf. Kobolt (`accent`) som eneste brandfarve, rav kun til hints, Schibsted Grotesk + IBM Plex Mono (kun tal der tælles), lyst og mørkt tema (følger systemets indstilling).
+- Logoet (prik + vinkel frem) er en retning; varemærket er ikke tjekket (se OPEN-QUESTIONS).
+- Reglen "neutrale placeholders" i CLAUDE.md er erstattet af designsystemet. Funktion og tekster fjernes ikke i redesignet uden Marcos ja.
+- Ikoner (14. okt. 2026): Marco valgte ikonsystem "E · App-ikoner" — farvefelter med blød gradient og hvidt, fyldt Phosphor-ikon i menu og på fremhævede steder; Phosphor-linjeikoner til små UI-ikoner. Moduler = åben bog med tekst, Min plan = to cirkler (ring + prik) uden pil. Gradienter er derfor tilladt, men kun i ikonfelter.
+- Billeder (14. okt. 2026): modul-covers og forsidebilleder er fotorealistiske objektfotos lavet af Marco (én serie: lys sten/creme på pastelbaggrund, tom flade til venstre).
+- Leverandørlogoer (14. okt. 2026): Marco besluttede — efter at være gjort opmærksom på reglen i CLAUDE.md ("ALDRIG … leverandørernes logoer") og varemærkerisikoen — at ChatGPT-, Microsoft 365 Copilot- og Claude-logoerne vises ved spornavnene i appens egen navigation (sidemenu og "Øv dig frit" på Hjem). Ikke i sandkassens chrome, ikke på marketing, ikke som godkendelse. Filer: `public/brands/` (kilde: billeder Marco fandt online; ingen licens). Skal godkendes af advokat før launch (OPEN-QUESTIONS).
+
+- **15. okt. 2026 (Marco: "brug de samme design features som på websitet"):** appen bruger nu websitets formsprog. Font **Geist** i stedet for Schibsted Grotesk (IBM Plex Mono bliver), overskrifter i vægt 500 med tæt spatiering og større skala, brødtekst 17 px, runde hjørner 10/16/20 px, bløde lagdelte skygger, blødt lysfelt bag sideoverskrifter, indhold der glider blidt ind, spotlight på kort og tal der tæller op (alt slået fra ved "reducér bevægelse"). Fra 1800 px skaleres hele appen op i trin via rodens skriftstørrelse, og indholdet har en maksimal bredde (100rem). Farver, ikonfelter og logo er uændrede.
+
+- **15. okt. 2026 — Øvemiljøet ligner desktop-apps (Marco: "Vi skal ligne dem så meget som muligt uden at ligne dem").** Hvert spor efterligner opbygningen og arbejdsgangen i den rigtige desktop-app: centreret hilsen + skrivefelt (Claude-sporet), "Hvad kan jeg hjælpe med?" + rundt skrivefelt (ChatGPT-sporet), app-bjælke + indbakke + chatpanel (Copilot-sporet), og forbindelser i en "+"-menu i skrivefeltet. Farver, skrift, ikoner, logo og navnet "Øvemodel" er Mindforwards; den faste disclaimer bliver. Erstatter "kun layout-regioner" i CLAUDE.md-designreglen. Advokat bør se på grænsen (trade dress) før lancering — noteret i OPEN-QUESTIONS.

@@ -10,7 +10,7 @@ Kunder: virksomheder (seats, admin, dokumentationsrapport efter AI-forordningens
 3. Plan før kode: filliste + tilgang → vent på Marcos godkendelse → tests først for logik → kode → checks.
 4. Ingen gætterier: er en beslutning uklar eller virker forkert, stop og skriv den i `docs/OPEN-QUESTIONS.md`. Improvisér ikke.
 5. Juridiske regler (forbrugeraftaleloven, markedsføringsloven, GDPR, varemærker) er krav, ikke forslag. Se `docs/10-compliance.md`.
-6. Design er ikke besluttet. Byg funktion med neutrale placeholders — ikke færdigt look.
+6. Design er besluttet (Mindforward-designsystemet, godkendt af Marco 14. okt. 2026, se 00-beslutninger § 10d). Brug UI-kittet i `src/components/ui/` og tokens fra `src/styles/tokens.css`.
 
 ## Dokumentkort — hvilket dokument til hvilken opgave
 | Opgave | Læs |
@@ -108,9 +108,12 @@ docs/               # spec + OPEN-QUESTIONS.md
 Verificér aktuelle library-docs (API'er, versioner, model-id'er) før installation eller brug — din viden kan være forældet. Virker en beslutning forkert, umulig eller modstridende: **stop**, tilføj den til `docs/OPEN-QUESTIONS.md` (spørgsmål, kontekst, dit forslag, hvad der er blokeret) og spørg Marco. Improvisér ikke.
 
 ## Designregel
-- Design er **IKKE** besluttet. Brug neutrale placeholder-tokens kun i `src/styles/tokens.css` (farver, typografi, radius, spacing). Ingen farver/fonte direkte i komponenter.
-- Marco designer skærm for skærm og vælger mellem **flere visuelle versioner**. Byg ikke et færdigt design i blinde, og lås ikke standard-layouts fast.
-- Sandkassen har egen visuel identitet. Skins spejler kun layout-regioner og generiske menubegreber. Aldrig leverandørernes logoer, farver, fonte, ikoner, skærmbilleder eller "look and feel".
+- Designsystemet er **besluttet**: https://claude.ai/artifact/XQwYFamA9HLSbaAbYRhMyf (brandbog, tokens, komponenter). Forbillede: Stripe — roligt, præcist, én farve der betyder noget.
+- Farver, fonte, skygger og radier defineres **kun** i `src/styles/tokens.css` (håndhæves af `pnpm check:tokens`). Komponenter bruger Tailwind-navnene (`bg-surface`, `text-ink-muted`, `text-title-1` …), aldrig rå værdier.
+- Byg med UI-kittet: `src/components/ui/primitives.tsx` (Page, Card, Button/ButtonLink, Field, Badge, Notice, Table …), `icons.tsx`, `brand.tsx`; skaller i `src/components/shell/`.
+- Én primær knap pr. visning. Kanter før skygger. Status aldrig med farve alene. Ingen emoji eller farvede venstrekanter. Gradienter kun i app-ikonfelter (`AppIcon`).
+- Ikoner: `Icon` (Phosphor, små UI-ikoner) og `AppIcon` (farvefelt med gradient og hvidt ikon) til menu, feature-lister, dashboards og tomme tilstande. Licenser: `docs/design/third-party-assets.md`.
+- Sandkassen ligner de rigtige desktop-apps så meget som muligt i **opbygning og arbejdsgang** (sidebjælke, startskærm, skrivefelt med "+"-menu og forbindelser, app-bjælke + sidepanel) — Marco 15. okt. 2026: "ligne dem så meget som muligt uden at ligne dem". Udseendet er altid Mindforwards: aldrig leverandørernes logoer, farver, fonte, ikoner, navne, skærmbilleder eller trade dress.
 - Fast disclaimer i sandkassen: "Øvemiljø. Ikke tilknyttet eller godkendt af OpenAI, Microsoft, Anthropic eller Google." Svar mærkes "Øvemodel".
 
 ## Git
@@ -123,7 +126,7 @@ Verificér aktuelle library-docs (API'er, versioner, model-id'er) før installat
 - Sende MARKETING-email uden at gå gennem samtykke-gaten (gyldigt `ConsentRecord` + dobbelt opt-in).
 - Lægge tilbud, rabatter eller upsell i påmindelses- eller andre SERVICE-mails.
 - Lade sandkassen kalde rigtige tredjepartstjenester (mail, kalender, CRM, OpenAI, Microsoft …). Alt kører mod Nordlys-data.
-- Bruge leverandørernes logoer, farver, skærmbilleder eller trade dress i UI.
+- Bruge leverandørernes logoer, farver, skærmbilleder eller trade dress i UI. (Eneste undtagelse, besluttet af Marco 14. okt. 2026: logoerne ved spornavnene i appens navigation via `BrandIcon` — se 00 § 10d og OPEN-QUESTIONS. Aldrig i sandkassen.)
 - Auto-publicere `CORE`-moduler eller moduler, der kræver ny sandkasse-UI.
 - Bruge rigtige kundedata i sandkassen eller i seed/tests.
 - Springe webhook-signaturverifikation over.
