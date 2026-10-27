@@ -62,6 +62,7 @@ export const serverEnvSchema = z
     STRIPE_SECRET_KEY: optionalString,
     STRIPE_WEBHOOK_SECRET: optionalString,
     STRIPE_PRICE_B2C_MONTHLY: optionalString,
+    STRIPE_PRICE_B2C_ANNUAL: optionalString,
     STRIPE_PRICE_B2B_MONTHLY: optionalString,
     STRIPE_PRICE_B2B_ANNUAL: optionalString,
     TAX_RATE_DK_25_INCLUSIVE: optionalString,

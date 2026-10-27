@@ -21,9 +21,9 @@
 export const plans = [
   { key: "FREE",           audience: "PERSONAL", stripePriceEnv: null,                       interval: null,    taxMode: null },
   { key: "B2C_MONTHLY",    audience: "PERSONAL", stripePriceEnv: "STRIPE_PRICE_B2C_MONTHLY", interval: "month", taxMode: "INCLUSIVE", expectedUnitAmountOre: 4900 },  // 49 kr inkl. moms
-  { key: "B2C_ANNUAL",     audience: "PERSONAL", stripePriceEnv: "STRIPE_PRICE_B2C_ANNUAL",  interval: "year",  taxMode: "INCLUSIVE", expectedUnitAmountOre: 49000 }, // 490 kr inkl. moms
+  { key: "B2C_ANNUAL",     audience: "PERSONAL", stripePriceEnv: "STRIPE_PRICE_B2C_ANNUAL",  interval: "year",  taxMode: "INCLUSIVE", expectedUnitAmountOre: 69000 }, // 690 kr inkl. moms (2 md. gratis, 00 § 10i)
   { key: "B2B_MONTHLY",    audience: "BUSINESS", stripePriceEnv: "STRIPE_PRICE_B2B_MONTHLY", interval: "month", taxMode: "EXCLUSIVE", expectedUnitAmountOre: 4900,  minSeats: 5 }, // 49 kr/bruger ex. moms
-  { key: "B2B_ANNUAL",     audience: "BUSINESS", stripePriceEnv: "STRIPE_PRICE_B2B_ANNUAL",  interval: "year",  taxMode: "EXCLUSIVE", expectedUnitAmountOre: 49000, minSeats: 5 }, // 490 kr/bruger/år ex. moms
+  { key: "B2B_ANNUAL",     audience: "BUSINESS", stripePriceEnv: "STRIPE_PRICE_B2B_ANNUAL",  interval: "year",  taxMode: "EXCLUSIVE", expectedUnitAmountOre: 69000, minSeats: 5 }, // 690 kr/bruger/år ex. moms (2 md. gratis, 00 § 10i)
 ] as const;
 
 export const billingRules = {

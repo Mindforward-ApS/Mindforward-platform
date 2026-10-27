@@ -13,7 +13,8 @@ export async function buyB2C(formData: FormData) {
     user: { id: ctx.user.id, email: ctx.user.email },
     consents: { immediateAccess: formData.get("immediateAccess") === "on", withdrawalLossAck: formData.get("withdrawalLossAck") === "on" },
     request: await requestMeta(),
+    planKey: formData.get("plan") === "B2C_ANNUAL" ? "B2C_ANNUAL" : "B2C_MONTHLY",
   });
-  if (!result.ok) redirect(`/koeb?fejl=${result.error}`);
+  if (!result.ok) redirect(`/koeb?fejl=${result.error}${formData.get("plan") === "B2C_ANNUAL" ? "&plan=aar" : ""}`);
   redirect(result.url);
 }

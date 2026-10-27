@@ -57,7 +57,7 @@ export const b2cCheckoutInput = z.object({
 /** B2C "Køb": both declarations are stored as ConsentRecord BEFORE the customer is sent to Stripe. */
 export async function startB2CCheckout(
   deps: BillingDeps,
-  args: { organizationId: string; user: { id: string; email: string }; consents: { immediateAccess: boolean; withdrawalLossAck: boolean }; request: RequestMeta },
+  args: { organizationId: string; user: { id: string; email: string }; consents: { immediateAccess: boolean; withdrawalLossAck: boolean }; request: RequestMeta; planKey?: "B2C_MONTHLY" | "B2C_ANNUAL" },
 ): Promise<CheckoutResult> {
   if (!b2cCheckoutInput.safeParse(args.consents).success) return { ok: false, error: "CONSENTS_REQUIRED" };
   const org = await deps.db.organization.findUniqueOrThrow({ where: { id: args.organizationId } });
@@ -70,7 +70,7 @@ export async function startB2CCheckout(
   const limited = await consumeRateLimit(deps.db, `checkout:${org.id}`, CHECKOUT_RATE_LIMIT);
   if (!limited.allowed) return { ok: false, error: "RATE_LIMITED" };
 
-  const plan = getPlan("B2C_MONTHLY");
+  const plan = getPlan(args.planKey === "B2C_ANNUAL" ? "B2C_ANNUAL" : "B2C_MONTHLY");
   const customer = await ensureCustomer(deps, org, args.user.email);
   const app = deps.env.APP_URL;
   const session = await deps.stripe.checkout.sessions.create(

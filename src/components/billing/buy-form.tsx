@@ -9,6 +9,8 @@ import { Button, Check } from "@/components/ui/primitives";
 // above the button, button text exactly "Køb". Price text arrives formatted from config/DB (never written here).
 export function BuyForm(props: {
   action: (formData: FormData) => void | Promise<void>;
+  /** The chosen plan, posted with the form. */
+  planKey?: string;
   immediateAccessText: string;
   withdrawalLossAckText: string;
   renewLine: string;
@@ -22,6 +24,7 @@ export function BuyForm(props: {
   const ready = immediate && ack;
   return (
     <form action={props.action} className="flex flex-col gap-5">
+      {props.planKey && <input type="hidden" name="plan" value={props.planKey} />}
       <fieldset className="flex flex-col gap-4">
         <legend className="mb-4 text-label text-ink">{props.legend}</legend>
         <Check name="immediateAccess" value="on" checked={immediate} onChange={(e) => setImmediate(e.target.checked)} required label={props.immediateAccessText} />

@@ -9,7 +9,7 @@ import { formatDkk, planPrice } from "./vat";
 export type PlanKey = PlanConfig["key"];
 export type PaidPlanKey = Exclude<PlanKey, "FREE">;
 
-type PriceEnv = Pick<ServerEnv, "STRIPE_PRICE_B2C_MONTHLY" | "STRIPE_PRICE_B2B_MONTHLY" | "STRIPE_PRICE_B2B_ANNUAL" | "STRIPE_MOCK">;
+type PriceEnv = Pick<ServerEnv, "STRIPE_PRICE_B2C_MONTHLY" | "STRIPE_PRICE_B2C_ANNUAL" | "STRIPE_PRICE_B2B_MONTHLY" | "STRIPE_PRICE_B2B_ANNUAL" | "STRIPE_MOCK">;
 
 export function getPlan(key: PlanKey, source: readonly PlanConfig[] = plans): PlanConfig {
   const plan = source.find((p) => p.key === key);
@@ -25,6 +25,8 @@ function priceEnvValue(plan: PlanConfig, env: PriceEnv): string | undefined {
   switch (plan.stripePriceEnv) {
     case "STRIPE_PRICE_B2C_MONTHLY":
       return env.STRIPE_PRICE_B2C_MONTHLY;
+    case "STRIPE_PRICE_B2C_ANNUAL":
+      return env.STRIPE_PRICE_B2C_ANNUAL;
     case "STRIPE_PRICE_B2B_MONTHLY":
       return env.STRIPE_PRICE_B2B_MONTHLY;
     case "STRIPE_PRICE_B2B_ANNUAL":

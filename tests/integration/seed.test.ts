@@ -24,13 +24,14 @@ describe("db:seed", () => {
     expect(tracks.find((t) => t.key === "COPILOT")?.licenseTiers).toEqual(["COPILOT_CHAT", "COPILOT_M365"]);
   });
 
-  it("seeds prices from config: B2C 69 kr incl. VAT monthly, B2B 69 kr ex. VAT monthly / 490 kr yearly, min. 5 seats, no B2C annual", async () => {
+  it("seeds prices from config: 69 kr monthly, 690 kr yearly (2 months free), B2C incl. VAT, B2B ex. VAT with min. 5 seats", async () => {
     await seedAll(testDb());
     const plans = Object.fromEntries((await testDb().plan.findMany({ where: { active: true } })).map((p) => [p.code, p]));
-    expect(Object.keys(plans).sort()).toEqual(["B2B_ANNUAL", "B2B_MONTHLY", "B2C_MONTHLY"]);
+    expect(Object.keys(plans).sort()).toEqual(["B2B_ANNUAL", "B2B_MONTHLY", "B2C_ANNUAL", "B2C_MONTHLY"]);
+    expect(plans.B2C_ANNUAL).toMatchObject({ unitAmountOre: 69000, taxBehavior: "INCLUSIVE", interval: "YEAR" });
     expect(plans.B2C_MONTHLY).toMatchObject({ unitAmountOre: 6900, taxBehavior: "INCLUSIVE", interval: "MONTH" });
     expect(plans.B2B_MONTHLY).toMatchObject({ unitAmountOre: 6900, taxBehavior: "EXCLUSIVE", minSeats: 5, trialDays: 14, trialMaxSeats: 5 });
-    expect(plans.B2B_ANNUAL).toMatchObject({ unitAmountOre: 49000, interval: "YEAR", minSeats: 5 });
+    expect(plans.B2B_ANNUAL).toMatchObject({ unitAmountOre: 69000, interval: "YEAR", minSeats: 5 });
   });
 
   it("never publishes a module Marco has not approved", async () => {
