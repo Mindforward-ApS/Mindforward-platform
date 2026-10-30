@@ -41,7 +41,7 @@ async function ensurePublished(slug: string, level: number) {
 }
 
 beforeAll(async () => {
-  await seedAll(testDb());
+  await seedAll(testDb(), new Set());
   await ensurePublished("core-llm-01", 1);
 });
 

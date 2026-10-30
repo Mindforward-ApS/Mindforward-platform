@@ -96,12 +96,12 @@ describe("entitlements (docs/07 § 3)", () => {
 describe("VAT (25 % from config)", () => {
   it("B2C price is incl. VAT: 4900 øre = 3920 net + 980 VAT", () => {
     expect(splitInclusive(4900)).toEqual({ netOre: 3920, vatOre: 980, grossOre: 4900 });
-    expect(planPrice(getPlan("B2C_MONTHLY"))).toEqual({ netOre: 3920, vatOre: 980, grossOre: 4900 });
+    expect(planPrice(getPlan("B2C_MONTHLY"))).toEqual({ netOre: 5520, vatOre: 1380, grossOre: 6900 });
   });
 
   it("B2B price is ex. VAT: 5 seats × 4900 = 24500 net + 6125 VAT", () => {
     expect(addVat(4900)).toEqual({ netOre: 4900, vatOre: 1225, grossOre: 6125 });
-    expect(planPrice(getPlan("B2B_MONTHLY"), 5)).toEqual({ netOre: 24500, vatOre: 6125, grossOre: 30625 });
+    expect(planPrice(getPlan("B2B_MONTHLY"), 5)).toEqual({ netOre: 34500, vatOre: 8625, grossOre: 43125 });
   });
 
   it("uses the configured rate", () => {
@@ -123,14 +123,15 @@ describe("price change in config flows through without code change", () => {
     expect(describePrice(b2b).headline.replace(/\s/g, " ")).toBe("99,00 kr. pr. bruger pr. md. ekskl. moms (123,75 kr. inkl. moms)");
   });
 
-  it("there is no B2C annual plan (00 § 10a)", () => {
-    expect(plans.some((p) => p.audience === "B2C" && p.interval === "YEAR")).toBe(false);
+  it("B2C has a yearly plan with 2 months free (00 § 10i, replaces § 10a)", () => {
+    expect(plans.some((p) => p.audience === "B2C" && p.interval === "YEAR")).toBe(true);
   });
 
   it("maps Stripe Price ids to plans both ways", () => {
-    const env = { STRIPE_PRICE_B2C_MONTHLY: "price_b2c", STRIPE_PRICE_B2B_MONTHLY: "price_b2b", STRIPE_PRICE_B2B_ANNUAL: undefined, STRIPE_MOCK: false };
+    const env = { STRIPE_PRICE_B2C_MONTHLY: "price_b2c", STRIPE_PRICE_B2C_ANNUAL: "price_b2c_year", STRIPE_PRICE_B2B_MONTHLY: "price_b2b", STRIPE_PRICE_B2B_ANNUAL: undefined, STRIPE_MOCK: false };
     expect(priceIdForPlan(getPlan("B2C_MONTHLY"), env)).toBe("price_b2c");
     expect(planKeyForPriceId("price_b2b", env)).toBe("B2B_MONTHLY");
+    expect(planKeyForPriceId("price_b2c_year", env)).toBe("B2C_ANNUAL");
     expect(planKeyForPriceId("price_unknown", env)).toBeNull();
     expect(() => priceIdForPlan(getPlan("B2B_ANNUAL"), env)).toThrow(/STRIPE_PRICE_B2B_ANNUAL/);
     expect(priceIdForPlan(getPlan("B2B_ANNUAL"), { ...env, STRIPE_MOCK: true })).toBe("price_mock_b2b_annual");
@@ -141,6 +142,9 @@ describe("B2B seats", () => {
   it("minimum is 5 seats and trial is max 5 users / 14 days", () => {
     expect(getPlan("B2B_MONTHLY").minSeats).toBe(5);
     expect(getPlan("B2B_ANNUAL").minSeats).toBe(5);
+    // Yearly = 2 months free: 10 × the monthly price, for both audiences (Marco 27 Oct 2026).
+    expect(getPlan("B2C_ANNUAL").unitAmountOre).toBe(getPlan("B2C_MONTHLY").unitAmountOre * 10);
+    expect(getPlan("B2B_ANNUAL").unitAmountOre).toBe(getPlan("B2B_MONTHLY").unitAmountOre * 10);
     expect(billingRules.b2bTrialMaxUsers).toBe(5);
     expect(billingRules.b2bTrialDays).toBe(14);
   });

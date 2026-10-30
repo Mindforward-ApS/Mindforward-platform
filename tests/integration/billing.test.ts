@@ -141,7 +141,7 @@ describe("B2C purchase", () => {
     const receipt = await submitWithdrawal(deps, { input: { name: "Test Bruger", email: user.email, agreementReference: "Personlig" }, userId: user.id, organizationId: org.id, channel: "ACCOUNT", ...request });
     expect(receipt.matched).toBe(true);
     const wr = await testDb().withdrawalRequest.findUniqueOrThrow({ where: { id: receipt.id } });
-    expect(wr).toMatchObject({ status: "PROCESSED", refundAmountOre: 4900 });
+    expect(wr).toMatchObject({ status: "PROCESSED", refundAmountOre: 6900 });
     expect(wr.receiptSentAt).not.toBeNull();
     expect(await testDb().emailMessage.count({ where: { idempotencyKey: `withdrawal:${wr.id}:receipt` } })).toBe(1);
     expect(fake.state.refunds).toHaveLength(1);

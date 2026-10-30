@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { BuyForm } from "@/components/billing/buy-form";
-import { CheckoutRow, PlanChoice } from "@/components/billing/checkout-parts";
+import { CheckoutRow, PlanOption } from "@/components/billing/checkout-parts";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { ButtonLink, Card, Notice, PageHeader, TextLink } from "@/components/ui/primitives";
 import { format, getMessages } from "@/lib/i18n";
@@ -22,7 +22,7 @@ const ERRORS = {
 
 // Page order follows docs/07 § 8.1: plan → information before purchase → declarations → bold price → "Køb".
 // On wide screens the declarations and button sit in a summary column to the right; on phones they stack in that order.
-async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; afbrudt?: string }> }) {
+async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; afbrudt?: string; plan?: string }> }) {
   const m = getMessages().billing;
   const t = m.checkout;
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/koeb");
@@ -42,14 +42,18 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
       </Card>
     );
   }
-  const plan = await loadDisplayPlan(db(), "B2C_MONTHLY");
+  // Monthly or yearly (2 months free, Marco 27 Oct 2026). ?plan=aar selects yearly; the form posts the plan key.
+  const yearly = sp.plan === "aar";
+  const [monthlyPlan, yearlyPlan] = await Promise.all([loadDisplayPlan(db(), "B2C_MONTHLY"), loadDisplayPlan(db(), "B2C_ANNUAL")]);
+  const plan = yearly ? yearlyPlan : monthlyPlan;
+  const planKey = yearly ? "B2C_ANNUAL" : "B2C_MONTHLY";
   const price = describePrice(plan);
-  const interval = plan.interval ? m.interval[plan.interval] : "";
+  const unitOf = (p: typeof plan) => format(m.price.inclVat, { amount: "", interval: p.interval ? m.interval[p.interval] : "" }).trim();
   const errorKey = sp.fejl && sp.fejl in ERRORS ? ERRORS[sp.fejl as keyof typeof ERRORS] : undefined;
   const info: [IconName, string][] = [
     ["check", t.what],
-    ["clock", t.renews],
-    ["shield", t.cancelAnyTime],
+    ["clock", yearly ? t.renewsYear : t.renews],
+    ["shield", yearly ? t.cancelAnyTimeYear : t.cancelAnyTime],
     ["lock", t.payment],
   ];
 
@@ -67,12 +71,26 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
             <h2 id="plan-heading" className="text-overline text-ink-muted uppercase">
               {t.planTitle}
             </h2>
-            <PlanChoice
-              name={m.planNames.B2C_MONTHLY}
-              amount={formatDkk(price.grossOre)}
-              unit={format(m.price.inclVat, { amount: "", interval }).trim()}
-              selectedLabel={t.selected}
-            />
+            <div role="radiogroup" aria-label={t.chooseInterval} className="grid gap-3 sm:grid-cols-2" data-testid="plan-options">
+              <PlanOption
+                href="/koeb"
+                selected={!yearly}
+                name={t.monthly}
+                amount={formatDkk(describePrice(monthlyPlan).grossOre)}
+                unit={unitOf(monthlyPlan)}
+                selectedLabel={t.selected}
+              />
+              <PlanOption
+                href="/koeb?plan=aar"
+                selected={yearly}
+                name={t.yearly}
+                amount={formatDkk(describePrice(yearlyPlan).grossOre)}
+                unit={unitOf(yearlyPlan)}
+                selectedLabel={t.selected}
+                badge={t.yearlySaving}
+                note={format(t.yearlyWas, { amount: formatDkk(describePrice(monthlyPlan).grossOre * 12) })}
+              />
+            </div>
           </section>
           <Card title={t.infoTitle}>
             <div className="flex flex-col gap-5" data-testid="pre-purchase-info">
@@ -99,14 +117,15 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
           </h2>
           <Card>
             <dl className="flex flex-col gap-2.5">
-              <CheckoutRow label={t.planTitle} value={m.planNames.B2C_MONTHLY} />
+              <CheckoutRow label={t.planTitle} value={m.planNames[planKey]} />
               {plan.interval && <CheckoutRow label={t.summaryBilled} value={m.intervalPaid[plan.interval]} />}
-              <CheckoutRow label={t.summaryBinding} value={t.summaryNoBinding} />
+              <CheckoutRow label={t.summaryBinding} value={yearly ? t.summaryYearBinding : t.summaryNoBinding} />
               <CheckoutRow label={t.summaryVat} value={formatDkk(splitInclusive(price.grossOre).vatOre)} />
             </dl>
             <div className="border-t border-line pt-5">
               <BuyForm
                 action={buyB2C}
+                planKey={planKey}
                 immediateAccessText={checkoutConsent.immediateAccess}
                 withdrawalLossAckText={checkoutConsent.withdrawalLossAck}
                 renewLine={t.renewLine}
@@ -128,7 +147,7 @@ export default function BuyPage(props: PageProps<"/koeb">) {
     <main className="mx-auto flex w-full max-w-app flex-1 flex-col gap-8 px-4 pt-10 pb-20 sm:px-6 sm:pt-14">
       <PageHeader title={getMessages().billing.checkout.title} />
       <Suspense>
-        <Content searchParams={props.searchParams as Promise<{ fejl?: string; afbrudt?: string }>} />
+        <Content searchParams={props.searchParams as Promise<{ fejl?: string; afbrudt?: string; plan?: string }>} />
       </Suspense>
     </main>
   );

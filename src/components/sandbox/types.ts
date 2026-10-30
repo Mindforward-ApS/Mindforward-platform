@@ -70,6 +70,28 @@ export interface PracticeView {
   items: { kind: PracticeKind; useCase: string | null; demo: { id: string; title: string; prompt: string; data: Record<string, Record<string, string | number | boolean>[]> } | null }[];
 }
 
+/** A connector from the catalog (real name as text only; `data` = Nordlys practice data it reaches, [] = none). */
+export interface CatalogItem {
+  id: string;
+  name: string;
+  madeBy: string;
+  categories: string[];
+  data: ("mail" | "calendar" | "files" | "crm" | "sheet")[];
+  featured: number;
+  /** Short description (plugin directory); absent in the connector catalog. */
+  description?: string;
+}
+
+/** A skill or plugin under "Tilpasning" (real name as text only). */
+export interface CustomizeItem {
+  id: string;
+  name: string;
+  madeBy: string;
+  section: "forYou" | "new" | "popular";
+  icon: "file" | "table" | "grid" | "sparkle" | "mail" | "plan" | "building" | "search" | "users" | "chart" | "check" | "calendar" | "lightning" | "chat";
+  description: string;
+}
+
 export interface SandboxProps {
   sessionId: string;
   /** Opgavevisning: the module step this sandbox is opened for. Every event is tagged with it (validated server-side). */
@@ -78,6 +100,14 @@ export interface SandboxProps {
   variant?: "page" | "task";
   practice?: PracticeView | null;
   tracks?: TrackLink[];
+  /** Connector catalog for the Forbindelser view and the "+" menu. */
+  catalog: CatalogItem[];
+  /** Plugin directory sections (sidebar-chat shell), in the tool's order. */
+  pluginSections?: { title: string; ids: string[] }[];
+  /** Skills and plugins for "Tilpasning" (the workpane shell). */
+  customize?: { skills: CustomizeItem[]; plugins: CustomizeItem[] };
+  /** Free play only: text put in the composer on open (e.g. a forløb lesson's "Prøv selv" prompt). Never sent automatically. */
+  initialDraft?: string;
   skin: SkinConfig;
   initialState: SandboxState;
   conversationId: string | null;

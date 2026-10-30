@@ -1,6 +1,7 @@
 import { orgAdminMessages } from "./da-admin";
 import { daBilling } from "./da-billing";
 import { daContent } from "./da-content";
+import { daCourses } from "./da-courses";
 import { daMarketing } from "./da-marketing";
 import { daMonthly } from "./da-monthly";
 import { daPlacement } from "./da-placement";
@@ -15,8 +16,11 @@ export const BRAND = "Mindforward";
 
 export const da = {
   brand: BRAND,
+  /** Accessible name of the logo link: starts with the visible word "Forward" (WCAG 2.5.3 label in name). */
+  logoLabel: `Forward · ${BRAND}`,
   sandbox: daSandbox,
   player: daPlayer,
+  courses: daCourses,
   placement: daPlacement,
   profile: daProfile,
   billing: daBilling,
@@ -34,6 +38,8 @@ export const da = {
     expandMenu: "Vis menuen",
     showSubItems: "Vis undersider til {label}",
     breadcrumb: "Du er her",
+    tagline: "Lær · Øv · Kom videre",
+    promo: { title: "Små skridt giver store fremskridt", body: "10 minutter om dagen er nok.", cta: "Fortsæt dit forløb" },
     learnGroup: "Lær",
     sandboxGroup: "Øvemiljø",
     companyGroup: "Virksomhed",
@@ -56,7 +62,8 @@ export const da = {
       business: "Til virksomheder",
       help: "Hjælp",
       login: "Log ind",
-      signup: "Prøv gratis",
+      signup: "Kom i gang",
+      website: "Til forsiden",
     },
     owner: {
       label: "Ejer-konsol",
