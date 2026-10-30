@@ -40,6 +40,22 @@ const nextConfig: NextConfig = {
   },
   // M7: pdfkit reads its built-in font metrics (AFM files) from its package directory at runtime.
   serverExternalPackages: ["pdfkit"],
+  // Signed-out visitors on "/" go to the website with a real 307, before any page renders (a redirect inside
+  // <Suspense> streams a 200). Signed-in users keep the page, which sends them to /hjem.
+  async redirects() {
+    const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mindforward.dk").replace(/\/$/, "");
+    return [
+      {
+        source: "/",
+        missing: [
+          { type: "cookie", key: "greb.session_token" },
+          { type: "cookie", key: "__Secure-greb.session_token" },
+        ],
+        destination: site,
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
