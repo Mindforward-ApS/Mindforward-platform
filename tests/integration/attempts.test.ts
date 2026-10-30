@@ -50,7 +50,7 @@ async function playAll(actor: Actor, attemptId: string, d = deps(), opts: { wron
 }
 
 beforeAll(async () => {
-  await seedAll(testDb());
+  await seedAll(testDb(), new Set());
 });
 
 describe("attempt lifecycle", () => {
