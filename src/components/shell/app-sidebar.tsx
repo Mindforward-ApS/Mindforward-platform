@@ -11,10 +11,7 @@ import { db } from "@/server/db";
 // Signed-in app frame = the approved platform shell (mindforward-platform :3500, Marco Nov 2026): a sticky,
 // full-height brown sidebar flush left with rounded right corners, and the page to its right under a white top bar
 // card. Phones: the top bar gets a menu button and the sidebar opens as a drawer.
-// Greb's routes behind the approved menu: Oversigt = /hjem, Mine kurser = /forloeb, Øvemiljø = /sandkasse,
-// Kursusbeviser = /certifikater, Kalender = /kalender, Beskeder = /beskeder, Mit hold = /hold (company admins only),
-// Indstillinger = /konto, Hjælp = /hjaelp. Company admins also get "Virksomhed" (/virksomhed) so the admin pages stay
-// reachable.
+// The menu items and their routes are in navItems() below.
 
 function initials(name: string | null | undefined, email: string) {
   const source = name?.trim() || email.split("@")[0] || "";
@@ -47,21 +44,24 @@ const frameUser = cache(async () => {
 
 function navItems(isCompanyAdmin: boolean): NavItem[] {
   const n = getMessages().platform.nav;
+  // Menu text and groups from the approved preview (Marco 2026-11-29). Udforsk = the module catalogue; Leaderboard,
+  // Community and Spørg Miwa have no page yet and show "Kommer snart". Company admins keep Mit hold and Virksomhed.
   return [
     { href: "/hjem", label: n.home, icon: "home" },
-    { href: "/forloeb", label: n.courses, icon: "courses", also: ["/moduler", "/modul", "/plan"] },
+    { href: "/moduler", label: n.explore, icon: "explore", also: ["/modul"] },
+    { href: "/leaderboard", label: n.leaderboard, icon: "leaderboard" },
+    { href: "/forloeb", label: n.courses, icon: "courses", also: ["/plan"], divider: true },
     { href: "/sandkasse", label: n.sandbox, icon: "sandbox" },
-    { href: "/certifikater", label: n.certificates, icon: "certificates" },
-    { href: "/kalender", label: n.calendar, icon: "calendar" },
-    // The badge matches the example threads on /beskeder (there is no message backend yet).
-    { href: "/beskeder", label: n.messages, icon: "messages", badge: 3 },
+    { href: "/certifikater", label: n.achievements, icon: "achievements" },
+    { href: "/community", label: n.community, icon: "community" },
+    { href: "/miwa", label: n.miwa, icon: "miwa" },
     ...(isCompanyAdmin
       ? ([
           { href: "/hold", label: n.team, icon: "team" },
           { href: "/virksomhed", label: n.company, icon: "company" },
         ] satisfies NavItem[])
       : []),
-    { href: "/konto", label: n.settings, icon: "settings", also: ["/profil"] },
+    { href: "/konto", label: n.settings, icon: "settings", also: ["/profil"], divider: true },
     { href: "/hjaelp", label: n.help, icon: "help" },
   ];
 }

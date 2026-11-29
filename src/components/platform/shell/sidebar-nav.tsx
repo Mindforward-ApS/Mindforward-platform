@@ -4,29 +4,33 @@
 // item filled coral, a promo card at the bottom. Items come from the server (labels from i18n, admin-only items
 // already filtered), so this client island only knows the pathname.
 import Link from "next/link";
+import { Fragment } from "react";
 import { usePathname } from "next/navigation";
 import {
   ArrowRightIcon,
   BookOpenIcon,
   BooksIcon,
   BuildingsIcon,
-  CalendarBlankIcon,
-  ChatCircleIcon,
+  CompassIcon,
   FlaskIcon,
   GearSixIcon,
   QuestionIcon,
-  SealCheckIcon,
+  RankingIcon,
+  SparkleIcon,
   SquaresFourIcon,
+  TrophyIcon,
   UsersThreeIcon,
 } from "@phosphor-icons/react";
 
 const ICONS = {
   home: SquaresFourIcon,
+  explore: CompassIcon,
+  leaderboard: RankingIcon,
   courses: BookOpenIcon,
   sandbox: FlaskIcon,
-  certificates: SealCheckIcon,
-  calendar: CalendarBlankIcon,
-  messages: ChatCircleIcon,
+  achievements: TrophyIcon,
+  community: UsersThreeIcon,
+  miwa: SparkleIcon,
   team: UsersThreeIcon,
   company: BuildingsIcon,
   settings: GearSixIcon,
@@ -39,8 +43,10 @@ export interface NavItem {
   label: string;
   icon: NavIcon;
   badge?: number;
-  /** Extra path prefixes that also mark this item active (e.g. /modul under Mine kurser). */
+  /** Extra path prefixes that also mark this item active (e.g. /modul under Kurser). */
   also?: string[];
+  /** Draw a thin divider above this item (starts a new group). */
+  divider?: boolean;
 }
 
 function isActive(path: string, item: NavItem) {
@@ -80,7 +86,10 @@ export function NavList({ items, label }: { items: NavItem[]; label: string }) {
   return (
     <nav aria-label={label} className="flex flex-col gap-1">
       {items.map((i) => (
-        <Item key={i.href} item={i} />
+        <Fragment key={i.href}>
+          {i.divider && <div aria-hidden className="mx-3 my-2 h-px bg-pf-white/10" />}
+          <Item item={i} />
+        </Fragment>
       ))}
     </nav>
   );
@@ -91,7 +100,10 @@ export function StaticNavList({ items, label }: { items: NavItem[]; label: strin
   return (
     <nav aria-label={label} className="flex flex-col gap-1">
       {items.map((i) => (
-        <ItemView key={i.href} item={i} active={false} />
+        <Fragment key={i.href}>
+          {i.divider && <div aria-hidden className="mx-3 my-2 h-px bg-pf-white/10" />}
+          <ItemView item={i} active={false} />
+        </Fragment>
       ))}
     </nav>
   );
