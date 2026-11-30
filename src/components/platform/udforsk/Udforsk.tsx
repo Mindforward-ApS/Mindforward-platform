@@ -147,7 +147,9 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
           </span>
           <b className="bg-clip-text text-[15px] font-extrabold text-transparent" style={{ backgroundImage: ORANGE }}>{nf.format(me?.points ?? 0)}</b>
         </div>
-        <ol className="relative -left-2 mt-7 flex min-h-0 flex-1 flex-col flex-wrap content-start overflow-hidden">
+        {/* Full-width line: your own place above, everyone else below. */}
+        <div className="-mx-4 mb-[13px] mt-3.5 border-t border-[var(--pf-ebe4e0)]" />
+        <ol className="relative -left-2 flex min-h-0 flex-1 flex-col flex-wrap content-start overflow-hidden">
           {ranked.map((p, i) => (
             <li key={p.name} className={`flex w-full items-center gap-3 border-t border-[#f3eeeb] px-1 py-2 first:border-0 ${p.name === ME ? "rounded-[10px] bg-[#fff4ec]" : ""}`}>
               <span className="w-5 text-center text-[13px] font-bold" style={{ color: PLACE[i]?.crown }}>{i + 1}</span>
