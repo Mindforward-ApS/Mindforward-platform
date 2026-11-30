@@ -50,8 +50,7 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
 
       {/* Banner */}
       <section className="relative flex h-[224px] shrink-0 flex-col justify-center overflow-hidden rounded-[22px] px-8 py-5 text-pf-white" style={{ background: "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)" }}>
-        <span className="self-start rounded-full bg-pf-white/10 px-3 py-0.5 text-[12px] font-semibold text-[#FFC542]">Kom i gang</span>
-        <p className="mt-2.5 text-[34px] font-extrabold leading-none tracking-[-0.03em]">Lær. Øv. Anvend. <span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>Med AI.</span></p>
+        <p className="text-[34px] font-extrabold leading-none tracking-[-0.03em]">Lær. Øv. Anvend. <span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>Med AI.</span></p>
         <p className="mt-2 max-w-[34rem] text-[15px] leading-snug text-pf-white/75">Alt du skal bruge for at forstå, bruge og mestre AI, samlet på ét sted.</p>
         <div className="mt-3.5 flex items-center gap-5">
           <Link href="/forloeb" className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}>Start dit første forløb <ArrowRightIcon size={15} weight="bold" /></Link>
