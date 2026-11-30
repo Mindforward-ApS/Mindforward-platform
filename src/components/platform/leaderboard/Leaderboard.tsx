@@ -7,9 +7,9 @@ import { useMemo, useState } from "react";
 import { ArrowDownIcon, ArrowUpIcon, CaretDownIcon, InfoIcon, MagnifyingGlassIcon, MinusIcon } from "@phosphor-icons/react";
 import { Demo } from "@/components/platform/ui";
 
-type Row = { name: string; dept: string; team: boolean; streak: number; done: number; points: number; trend: 1 | 0 | -1 };
+export type Row = { name: string; dept: string; team: boolean; streak: number; done: number; points: number; trend: 1 | 0 | -1 };
 
-const ROWS: Row[] = [
+export const ROWS: Row[] = [
   { name: "Mette Holm", dept: "Salg", team: true, streak: 14, done: 96, points: 2480, trend: 1 },
   { name: "Jonas Berg", dept: "Kundeservice", team: false, streak: 11, done: 91, points: 2310, trend: -1 },
   { name: "Sara Lind", dept: "HR", team: true, streak: 9, done: 88, points: 2195, trend: 0 },
@@ -26,7 +26,7 @@ const MEDAL = [
   { ring: "ring-[#c9ccd3]", bg: "bg-[#f1f2f4]", fg: "text-[#6b7280]", card: "border-[var(--pf-ebe4e0)]" },
   { ring: "ring-[#e0a37a]", bg: "bg-[#fbeadf]", fg: "text-[#b3622f]", card: "border-[#efc6a8]" },
 ];
-const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+export const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 const nf = new Intl.NumberFormat("da-DK");
 
 function Avatar({ name, me, size = 36 }: { name: string; me?: boolean; size?: number }) {
@@ -58,12 +58,14 @@ export function Leaderboard() {
   const rows = ranked.filter((r) => (dept === DEPTS[0] || r.dept === dept) && r.name.toLowerCase().includes(q.trim().toLowerCase()));
 
   return (
-    <div className="flex flex-col gap-7 pb-4 text-heading">
+    <div className="flex flex-col gap-6 text-heading xl:h-[calc(100svh-5rem)] xl:overflow-hidden">
       {/* Banner */}
-      <section className="relative overflow-hidden rounded-[24px] px-6 py-10 text-center text-pf-white" style={{ background: "radial-gradient(60% 120% at 15% 100%, #ffb27a 0%, rgba(255,178,122,0) 60%), linear-gradient(135deg, #f0803a 0%, #e2643f 55%, #c94a2a 100%)" }}>
-        <p className="relative text-[13px] font-semibold text-pf-white/85">Placering</p>
-        <h1 className="relative mt-1 text-[64px] font-extrabold leading-none tracking-[-0.04em] !text-pf-white">Leaderboard</h1>
-        <div className="relative mx-auto mt-6 inline-flex rounded-full bg-pf-white/15 p-1">
+      <section className="relative flex shrink-0 items-center justify-between gap-6 overflow-hidden rounded-[24px] px-8 py-7 text-pf-white" style={{ background: "radial-gradient(60% 120% at 15% 100%, #ffb27a 0%, rgba(255,178,122,0) 60%), linear-gradient(135deg, #f0803a 0%, #e2643f 55%, #c94a2a 100%)" }}>
+        <div className="relative">
+          <p className="text-[13px] font-semibold text-pf-white/85">Placering</p>
+          <h1 className="mt-1 text-[52px] font-extrabold leading-none tracking-[-0.04em] !text-pf-white">Leaderboard</h1>
+        </div>
+        <div className="relative inline-flex shrink-0 rounded-full bg-pf-white/15 p-1">
           {([["team", "Mit hold"], ["all", "Hele virksomheden"]] as const).map(([k, t]) => (
             <button key={k} type="button" onClick={() => setScope(k)} aria-pressed={scope === k} className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition ${scope === k ? "bg-[var(--ink)] text-pf-white" : "text-pf-white hover:bg-pf-white/15"}`}>{t}</button>
           ))}
@@ -71,7 +73,7 @@ export function Leaderboard() {
       </section>
 
       {/* Top 3 */}
-      <section>
+      <section className="shrink-0">
         <h2 className="flex items-center gap-2.5 text-[24px] font-bold tracking-[-0.02em]">Førende lige nu <Demo /></h2>
         <div className="mt-3 grid gap-4 md:grid-cols-3">
           {ranked.slice(0, 3).map((r, i) => (
@@ -94,8 +96,8 @@ export function Leaderboard() {
         </div>
       </section>
 
-      {/* Full ranking */}
-      <section>
+      {/* Full ranking: fills the rest of the window and scrolls inside, the column headings stay visible. */}
+      <section className="flex min-h-0 flex-1 flex-col">
         <h2 className="text-[24px] font-bold tracking-[-0.02em]">Samlet placering</h2>
         <div className="mt-3 flex flex-wrap items-end gap-4">
           <label className="flex flex-col gap-1.5 text-[12px] font-semibold">
@@ -115,9 +117,9 @@ export function Leaderboard() {
           </p>
         )}
 
-        <div className="mt-4 overflow-hidden rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white">
+        <div className="mt-4 min-h-0 flex-1 overflow-y-auto rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white">
           <table className="w-full text-left text-[13px]">
-            <thead className="bg-[var(--pf-f7f2ee)] text-[12px] font-semibold text-heading">
+            <thead className="sticky top-0 z-[1] bg-[var(--pf-f7f2ee)] text-[12px] font-semibold text-heading">
               <tr>{["Placering", "Kollega", "Afdeling", "Streak", "Gennemført", "Point"].map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}</tr>
             </thead>
             <tbody>

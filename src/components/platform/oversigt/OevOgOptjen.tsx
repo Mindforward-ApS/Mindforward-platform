@@ -49,7 +49,7 @@ export function Badges() {
           </div>
         ))}
       </div>
-      <Link href="/certifikater" className="mx-auto mt-2.5 inline-flex h-8 items-center gap-2 rounded-[10px] bg-[var(--ink)] px-4 text-[12px] font-semibold uppercase tracking-[0.03em] text-pf-white hover:brightness-110">Se alle badges <ArrowRightIcon size={13} weight="bold" /></Link>
+      <Link href="/praestationer" className="mx-auto mt-2.5 inline-flex h-8 items-center gap-2 rounded-[10px] bg-[var(--ink)] px-4 text-[12px] font-semibold uppercase tracking-[0.03em] text-pf-white hover:brightness-110">Se alle badges <ArrowRightIcon size={13} weight="bold" /></Link>
     </section>
   );
 }

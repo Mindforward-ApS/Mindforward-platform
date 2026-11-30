@@ -48,11 +48,11 @@ function navItems(isCompanyAdmin: boolean): NavItem[] {
   // Community and Spørg Miwa have no page yet and show "Kommer snart". Company admins keep Mit hold and Virksomhed.
   return [
     { href: "/hjem", label: n.home, icon: "home" },
-    { href: "/moduler", label: n.explore, icon: "explore", also: ["/modul"] },
+    { href: "/udforsk", label: n.explore, icon: "explore" },
     { href: "/leaderboard", label: n.leaderboard, icon: "leaderboard" },
     { href: "/forloeb", label: n.courses, icon: "courses", also: ["/plan"], divider: true },
     { href: "/sandkasse", label: n.sandbox, icon: "sandbox" },
-    { href: "/certifikater", label: n.achievements, icon: "achievements" },
+    { href: "/praestationer", label: n.achievements, icon: "achievements", also: ["/certifikater"] },
     { href: "/community", label: n.community, icon: "community" },
     { href: "/miwa", label: n.miwa, icon: "miwa" },
     ...(isCompanyAdmin
