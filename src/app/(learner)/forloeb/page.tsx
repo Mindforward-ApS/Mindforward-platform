@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { KurserOverblik, type LearningDay } from "@/components/platform/kurser/Overblik";
+import { KurserSide } from "@/components/platform/kurser/KurserSide";
+import type { LearningDay } from "@/components/platform/kurser/Overblik";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
@@ -19,8 +20,8 @@ async function Content() {
     minutes: d.minutes,
   });
   return (
-    <div data-pf-cream data-pf-fill>
-      <KurserOverblik
+    <div data-pf-cream>
+      <KurserSide
         days={[...minutes.previous, ...minutes.current].map(day)}
         courses={courses.map((c) => ({
           slug: c.slug,

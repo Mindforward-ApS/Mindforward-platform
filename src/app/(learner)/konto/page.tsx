@@ -7,15 +7,16 @@ import { needsFirstLoginInfo } from "@/server/admin/first-login";
 import { TrainingReminders } from "@/components/monthly/training-reminders";
 import { Icon } from "@/components/ui/icons";
 import { SupportLauncher } from "@/components/support/support-widget";
-import { Badge, ButtonLink, Card, DescriptionList, Notice, Page } from "@/components/ui/primitives";
+import { Badge, ButtonLink, Card, DescriptionList, Notice } from "@/components/ui/primitives";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { format, getMessages } from "@/lib/i18n";
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
+import { Indstillinger } from "@/components/platform/indstillinger/Indstillinger";
 import { signOut, switchOrganization } from "./actions";
 
-async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string }> }) {
+async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; fane?: string }> }) {
   const m = getMessages();
   const t = m.account;
   const ctx = await guardPage(() => requireUser(), "/konto");
@@ -40,10 +41,15 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   return (
     <>
       {sp.fejl === "adgang" && <Notice tone="error">{m.business.errors.notAllowed}</Notice>}
-
-      {/* Wide screens: two columns of settings cards (dashboard layout, Marco 14 Oct 2026). */}
-      <div className="grid items-start gap-6 xl:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-6">
+      {/* Platform look (Marco 2026-11-30): tabs on the left, one section at a time; the sections are unchanged. */}
+      <Indstillinger
+        name={ctx.user.name || ctx.user.email}
+        email={ctx.user.email}
+        initials={((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase()}
+        role={active ? t.roles[active.role] : m.platform.shell.privateRole}
+        start={sp.fane}
+        sektioner={{
+          profil: (
           <Card
             title={t.profile.title}
             description={t.profile.description}
@@ -72,7 +78,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
               ]}
             />
           </Card>
-
+          ),
+          organisation: (
           <Card
             title={t.organization.title}
             description={t.organization.description}
@@ -137,10 +144,9 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
               </div>
             )}
           </Card>
-
-          <TrainingReminders userId={ctx.user.id} />
-        </div>
-        <div className="flex min-w-0 flex-col gap-6">
+          ),
+          notifikationer: <TrainingReminders userId={ctx.user.id} />,
+          traening: (
           <Card title={t.training.title} description={t.training.description} padded={false}>
             <SettingsList label={t.training.title}>
               <SettingsRow id="row-modules" href="/moduler" icon="book" label={m.player.list.toModules} hint={t.training.modulesHint} />
@@ -177,23 +183,22 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
               </section>
             )}
           </Card>
-
-          <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} />
-          <LegalLinksCard />
-        </div>
-      </div>
+          ),
+          data: <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} />,
+          juridisk: <LegalLinksCard />,
+        }}
+      />
     </>
   );
 }
 
 export default function AccountPage(props: PageProps<"/konto">) {
-  const t = getMessages().account;
   return (
-    <Page title={t.title} lead={t.lead} width="app">
+    <div data-pf-cream>
       <Suspense>
-        <Content searchParams={props.searchParams as Promise<{ fejl?: string }>} />
+        <Content searchParams={props.searchParams as Promise<{ fejl?: string; fane?: string }>} />
       </Suspense>
       <SupportLauncher t={getMessages().support.widget} />
-    </Page>
+    </div>
   );
 }

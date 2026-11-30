@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { KommerSnart } from "@/components/platform/soon/KommerSnart";
-import { getMessages } from "@/lib/i18n";
+import { Community } from "@/components/platform/community/Community";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 
 export const metadata: Metadata = { title: "Community" };
 
-// Menu item without a page yet (Marco 2026-11-29): signed-in users see "Kommer snart".
+// Community (Marco 2026-11-30): example feed until there is a community backend.
 async function Content() {
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/community");
-  return <KommerSnart title={getMessages().platform.nav.community} />;
+  return <Community />;
 }
 
 export default function Page() {

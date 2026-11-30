@@ -17,12 +17,12 @@ const REPLIES: [string[], string][] = [
   [["hej", "hejsa", "goddag", "godmorgen"], "Hej! Skal vi tage dagens vigtigste opgave sammen?"],
 ];
 const FALLBACK = "Godt spørgsmål! Lige nu er jeg en demo, men prøv at spørge mig om dagens opgaver, prompts, mails eller møder.";
-const answer = (q: string) => REPLIES.find(([k]) => k.some((w) => q.toLowerCase().includes(w)))?.[1] ?? FALLBACK;
+export const answer = (q: string) => REPLIES.find(([k]) => k.some((w) => q.toLowerCase().includes(w)))?.[1] ?? FALLBACK;
 
 type Msg = { from: "miwa" | "me"; text: string };
 type Rec = { lang: string; interimResults: boolean; start(): void; stop(): void; onend: () => void; onresult: (e: { results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void };
 
-function Composer({ draft, setDraft, onSend, listening, onMic, dark }: { draft: string; setDraft: (s: string) => void; onSend: (q: string) => void; listening: boolean; onMic: () => void; dark?: boolean }) {
+export function Composer({ draft, setDraft, onSend, listening, onMic, dark }: { draft: string; setDraft: (s: string) => void; onSend: (q: string) => void; listening: boolean; onMic: () => void; dark?: boolean }) {
   const id = useId();
   return (
     <form onSubmit={(e) => { e.preventDefault(); onSend(draft); }} className={`flex h-11 shrink-0 items-center gap-1 rounded-full pl-4 pr-1 ${dark ? "bg-pf-white/10 focus-within:bg-pf-white/15" : "bg-pf-white"}`}>

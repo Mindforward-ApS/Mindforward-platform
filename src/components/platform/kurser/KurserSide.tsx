@@ -1,0 +1,121 @@
+"use client";
+
+// Kurser (Marco 2026-11-30): page heading like Udforsk/Præstationer, a wide "Fortsæt hvor du slap" card with a small
+// learning-time card beside it, then every course as the same card as "Fortsæt læringen" on the dashboard, in a grid
+// with status filters. Real data; example courses (marked) only when the database has none.
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRightIcon, BookmarkSimpleIcon, ChatCircleDotsIcon, ClockIcon, FileTextIcon, MicrosoftOutlookLogoIcon, PlayIcon, SparkleIcon } from "@phosphor-icons/react";
+import { Demo } from "@/components/platform/ui";
+import { fmtMin, type LearningDay, type OverblikCourse } from "./Overblik";
+
+const LOOK: Record<string, { bg: string; fg: string; Icon: typeof SparkleIcon; d: string }> = {
+  chatgpt: { bg: "#d8f1e3", fg: "#2f9b67", Icon: ChatCircleDotsIcon, d: "Skriv bedre prompts og få præcise svar hver dag." },
+  claude: { bg: "#fbe1d6", fg: "#e2643f", Icon: SparkleIcon, d: "Brug Claude til lange tekster, analyse og overblik." },
+  copilot: { bg: "#dde6fb", fg: "#3d63d1", Icon: MicrosoftOutlookLogoIcon, d: "Spar tid i Outlook, Word og Teams med Copilot." },
+};
+const FALLBACK = { bg: "#f3eeeb", fg: "#8a817c", Icon: SparkleIcon, d: "Lær at bruge AI sikkert og effektivt i dit arbejde." };
+const EXAMPLE: OverblikCourse[] = [
+  { slug: "claude", title: "Claude til tekst og analyse", level: "Øvet", status: "I gang", p: 35, done: 3, total: 8, minutes: 95, modules: [], nextHref: null },
+  { slug: "chatgpt", title: "ChatGPT i hverdagen", level: "Begynder", status: "Ikke startet", p: 0, done: 0, total: 8, minutes: 80, modules: [], nextHref: null },
+  { slug: "copilot", title: "Copilot i Microsoft 365", level: "Begynder", status: "Færdig", p: 100, done: 6, total: 6, minutes: 60, modules: [], nextHref: null },
+];
+const EXAMPLE_DAYS: LearningDay[] = [["Man", 25], ["Tir", 40], ["Ons", 15], ["Tor", 55], ["Fre", 30], ["Lør", 0], ["Søn", 20]].map(([label, minutes]) => ({ label: label as string, minutes: minutes as number }));
+const FILTERS = ["Alle", "I gang", "Ikke startet", "Færdig"] as const;
+
+function cta(c: OverblikCourse) {
+  if (c.status === "Færdig") return { label: "Gennemført", tag: "bg-[#fff1c2] text-[#8a6a00]", bar: "#2f9b67", go: "Repetér" };
+  if (c.status === "I gang") return { label: "I gang", tag: "bg-[var(--ink)] text-pf-white", bar: "var(--coral)", go: `Fortsæt (${c.p}%)` };
+  return { label: "Ikke startet", tag: "bg-pf-white/80 text-pf-muted", bar: "transparent", go: "Start kurset" };
+}
+
+export function KurserSide({ courses: real, days: realDays }: { courses: OverblikCourse[]; days: LearningDay[] }) {
+  const demo = real.length === 0;
+  const courses = demo ? EXAMPLE : real;
+  const days = demo || realDays.every((d) => d.minutes === 0) ? EXAMPLE_DAYS : realDays.slice(-7);
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("Alle");
+  const [saved, setSaved] = useState<string[]>([]);
+  const current = courses.find((c) => c.status === "I gang") ?? courses.find((c) => c.status === "Ikke startet");
+  const shown = courses.filter((c) => filter === "Alle" || c.status === filter);
+  const total = days.reduce((s, d) => s + d.minutes, 0), max = Math.max(1, ...days.map((d) => d.minutes));
+  const href = (c: OverblikCourse) => c.nextHref ?? `/forloeb/${c.slug}`;
+
+  return (
+    <div className="flex flex-col gap-5 pb-4 text-heading">
+      <h1 className="flex items-center gap-3 text-[30px] font-bold tracking-[-0.02em]">Kurser {demo && <Demo />}</h1>
+
+      <section className="grid gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+        {/* Continue where you left off */}
+        {current && (() => {
+          const look = LOOK[current.slug] ?? FALLBACK;
+          return (
+            <Link href={href(current)} className="group flex items-center gap-6 rounded-[20px] p-6 text-pf-white" style={{ background: "radial-gradient(60% 120% at 90% 110%, rgba(226,100,63,.55) 0%, rgba(226,100,63,0) 60%), linear-gradient(135deg, #3a2722 0%, #201613 70%)" }}>
+              <span className="grid size-24 shrink-0 place-items-center rounded-[18px]" style={{ background: look.bg }}><look.Icon size={46} weight="fill" style={{ color: look.fg }} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#ffb27a]">Fortsæt hvor du slap</span>
+                <b className="mt-1 block truncate text-[24px] font-bold leading-tight">{current.title}</b>
+                <span className="mt-1 block text-[13px] text-pf-white/70">{current.done} af {current.total} lektioner · {current.level}</span>
+                <span className="mt-3 block h-2 overflow-hidden rounded-full bg-pf-white/15"><span className="block h-full rounded-full bg-[#ffb27a]" style={{ width: `${Math.max(current.p, 3)}%` }} /></span>
+              </span>
+              <span className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-pf-white px-5 text-[14px] font-semibold text-[var(--pf-111)] transition group-hover:-translate-y-px"><PlayIcon size={14} weight="fill" />{current.p > 0 ? "Fortsæt" : "Start"}</span>
+            </Link>
+          );
+        })()}
+        {/* Learning time */}
+        <div className="flex flex-col rounded-[20px] bg-pf-white p-5">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-[15px] font-semibold">Læringstid</h2>
+            <span className="text-[12px] text-pf-muted">Seneste 7 dage</span>
+          </div>
+          <b className="mt-1 text-[26px] font-bold tracking-[-0.02em]">{fmtMin(total)}</b>
+          <div className="mt-auto flex h-20 items-end gap-2 pt-3">
+            {days.map((d, i) => (
+              <div key={i} className="flex flex-1 flex-col items-center gap-1">
+                <span className="w-full rounded-t-[6px]" style={{ height: `${Math.max((d.minutes / max) * 56, 4)}px`, background: i === days.length - 1 ? "var(--coral)" : "var(--pf-f3eeeb)" }} title={`${d.label}: ${d.minutes} min`} />
+                <span className="text-[10.5px] text-pf-muted">{d.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-[19px] font-bold">Alle kurser <span className="text-[13px] font-medium text-pf-muted">({courses.length})</span></h2>
+          <div className="inline-flex rounded-full bg-pf-white p-1">
+            {FILTERS.map((f) => (
+              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`rounded-full px-3.5 py-1 text-[12.5px] font-semibold transition ${filter === f ? "bg-[var(--ink)] text-pf-white" : "text-heading hover:bg-[var(--pf-f3eeeb)]"}`}>{f}</button>
+            ))}
+          </div>
+        </div>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {shown.map((c) => {
+            const look = LOOK[c.slug] ?? FALLBACK, st = cta(c), on = saved.includes(c.slug);
+            return (
+              <article key={c.slug} className="flex flex-col rounded-[16px] bg-pf-white p-3">
+                <Link href={href(c)} className="relative grid h-[120px] place-items-center rounded-[12px] transition hover:brightness-[.97]" style={{ background: look.bg }}>
+                  <look.Icon size={48} weight="fill" style={{ color: look.fg }} />
+                  <span className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.04em] ${st.tag}`}>{st.label}</span>
+                </Link>
+                <h3 className="mt-3 truncate text-[15px] font-semibold">{c.title}</h3>
+                <p className="mt-0.5 truncate text-[12px] text-pf-muted">{look.d}</p>
+                <div className="mt-2.5 flex items-center justify-between text-[11.5px]">
+                  <span className="flex items-center gap-1"><FileTextIcon size={13} className="text-pf-muted" />{c.total} lektioner</span>
+                  <span className="flex items-center gap-1"><ClockIcon size={13} className="text-pf-muted" />{fmtMin(c.minutes)}</span>
+                </div>
+                <div className="mt-2 h-1 overflow-hidden rounded-full bg-[var(--pf-f3eeeb)]"><div className="h-full rounded-full" style={{ width: `${c.p}%`, background: st.bar }} /></div>
+                <div className="mt-2.5 flex items-center justify-between">
+                  <Link href={href(c)} className="inline-flex items-center gap-1 text-[11.5px] font-bold uppercase tracking-[0.03em] text-[var(--coral)] hover:underline">{st.go}<ArrowRightIcon size={12} weight="bold" /></Link>
+                  <button type="button" onClick={() => setSaved((s) => (on ? s.filter((x) => x !== c.slug) : [...s, c.slug]))} aria-pressed={on} aria-label={on ? `Fjern ${c.title} fra gemte` : `Gem ${c.title}`} className="grid size-7 place-items-center rounded-full text-pf-muted hover:bg-[var(--pf-f3eeeb)] hover:text-heading">
+                    <BookmarkSimpleIcon size={15} weight={on ? "fill" : "regular"} className={on ? "text-[var(--coral)]" : ""} />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+          {shown.length === 0 && <p className="rounded-[16px] bg-pf-white px-5 py-8 text-center text-[13px] text-pf-muted sm:col-span-2 xl:col-span-3">Ingen kurser i denne kategori.</p>}
+        </div>
+      </section>
+    </div>
+  );
+}
