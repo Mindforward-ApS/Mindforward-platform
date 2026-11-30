@@ -29,7 +29,7 @@ export function SettingsRow({
 }: {
   id: string;
   href: string;
-  icon: IconName;
+  icon?: IconName;
   label: ReactNode;
   hint?: ReactNode;
   meta?: ReactNode;
@@ -39,7 +39,7 @@ export function SettingsRow({
   const hintId = hint ? `${id}-hint` : undefined;
   const inner = (
     <>
-      <AppIcon name={icon} size="md" />
+      {icon && <AppIcon name={icon} size="md" />}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span id={labelId} className="text-label text-ink">
           {label}
