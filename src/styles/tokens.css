@@ -736,3 +736,12 @@ html:has(.app) {
   --pf-rgba-60-18-4-0: rgba(60,18,4,0);
   --pf-rgba-92-191-143-15: rgba(92,191,143,.15);
 }
+
+/* Folded sidebar (Marco 2026-11-30): icons only. */
+[data-slim="1"] .app-side { width: 4.5rem; }
+[data-slim="1"] .app-side nav a > span, [data-slim="1"] .app-side nav a > span + span, [data-slim="1"] .app-side > div:first-child > div, [data-slim="1"] .app-side .mt-auto { display: none; }
+[data-slim="1"] .app-side nav a { justify-content: center; padding-inline: 0; }
+[data-slim="1"] .app-side { overflow-x: hidden; }
+[data-slim="1"] .app-side > div:first-child a { width: 28px; overflow: hidden; display: block; margin-inline: auto; }
+/* Folded: show only the first letter of the wordmark. */
+[data-slim="1"] .app-side > div:first-child a { width: 18px; }

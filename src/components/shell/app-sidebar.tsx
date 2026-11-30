@@ -3,6 +3,7 @@ import { cache, Suspense, type ReactNode } from "react";
 import { BellIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { MobileNav } from "@/components/platform/shell/mobile-nav";
+import { SlimToggle } from "@/components/platform/shell/SlimToggle";
 import { NavList, PromoCard, StaticNavList, type NavItem } from "@/components/platform/shell/sidebar-nav";
 import { getMessages } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
@@ -121,17 +122,18 @@ function TopBar() {
   const p = t.platform.shell;
   return (
     // No card behind the top bar (Marco 2026-11-30): the search field sits straight on the page background.
-    <div className="flex items-center justify-between gap-3 py-0.5">
+    <div className="-mt-1 flex items-center gap-3 py-0.5">
       <Suspense fallback={<span className="size-9 lg:hidden" />}>
         <UserMobileNav />
       </Suspense>
       {/* Search goes to the help center (the only searchable content today). */}
-      <form action="/hjaelp" role="search" className="flex h-10 w-full max-w-xs items-center gap-2 rounded-[12px] bg-pf-white pl-3 pr-3.5 text-[0.8125rem] shadow-[0_1px_2px_rgba(32,22,19,.05)]">
+      <SlimToggle />
+      <form action="/hjaelp" role="search" className="-ml-1 flex h-11 w-full max-w-[608px] items-center gap-2.5 rounded-[12px] bg-pf-white px-4 text-[0.875rem] shadow-[0_1px_2px_rgba(32,22,19,.05)]">
         <label htmlFor="topbar-search" className="sr-only">
           {t.shell.searchLabel}
         </label>
-        <input id="topbar-search" name="q" type="search" placeholder={p.searchPlaceholder} className="w-full bg-transparent text-heading outline-none placeholder:text-pf-muted" />
         <MagnifyingGlassIcon size={20} className="shrink-0 text-pf-muted" />
+        <input id="topbar-search" name="q" type="search" placeholder={p.searchPlaceholder} className="w-full bg-transparent text-heading outline-none placeholder:text-pf-muted" />
       </form>
       <div data-topbar-icons className="ml-auto hidden items-center gap-4">
         <Link href="/beskeder" aria-label={p.notifications} className="relative grid h-9 w-9 place-items-center text-heading">
@@ -157,7 +159,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       >
         {t.shell.skipToContent}
       </a>
-      <aside className="app-side sticky top-0 z-40 hidden h-svh w-60 shrink-0 flex-col overflow-y-auto rounded-r-[18px] p-3 pt-6 lg:flex">
+      <aside className="app-side sticky top-0 z-40 hidden h-svh w-60 shrink-0 flex-col overflow-y-auto rounded-none p-3 pt-6 lg:flex">
         <Brand />
         <Suspense fallback={<StaticNavList items={navItems(false)} label={t.shell.mainNav} />}>
           <UserNav />
