@@ -4,10 +4,11 @@
 // the Øvetid split per tool (no calendar or practice-time tracking exists yet).
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CaretDownIcon, ClockIcon, FireIcon, GraduationCapIcon } from "@phosphor-icons/react/dist/ssr";
-import { Demo } from "@/components/platform/ui";
+import { ArrowRightIcon, GraduationCapIcon } from "@phosphor-icons/react/dist/ssr";
 import { DagPanel, type DagTask } from "./DagPanel";
-import { MineKurser, type MineKurserCourse } from "./MineKurser";
+import { FortsaetLaering } from "./FortsaetLaering";
+import { AnbefaletTilDig, Badges, Streak as StreakKort, type Anbefalet } from "./OevOgOptjen";
+import type { MineKurserCourse } from "./MineKurser";
 
 export interface OversigtData {
   greeting: string;
@@ -19,34 +20,20 @@ export interface OversigtData {
   feedback: { title: string; score: number; when: string; href: string; good: string[]; better: string[] } | null;
   progress: { total: number; done: number; started: number };
   streak: { days: number; week: boolean[] };
+  recommended: Anbefalet[];
 }
 
-const card = "relative min-w-0 rounded-[16px] bg-pf-white px-[18px] pb-4 pt-[18px]";
 
-function CardHead({ icon: Icon, title, sub, demo }: { icon?: typeof ClockIcon; title: string; sub: string; demo?: boolean }) {
-  return (
-    <div className="flex items-start justify-between gap-3">
-      <div className="flex items-center gap-2.5">
-        {Icon && <span className="grid size-[34px] shrink-0 place-items-center rounded-[9px] bg-[var(--ink)] text-pf-white"><Icon size={17} weight="bold" /></span>}
-        <div><h4 className="text-[15.5px] font-semibold leading-[1.2] tracking-[-0.01em] text-heading">{title}</h4><small className="mt-px block text-[11.5px] text-pf-muted">{sub}</small></div>
-      </div>
-      <div className="flex items-center gap-2">
-        {demo && <Demo />}
-        <button type="button" className="inline-flex h-7 items-center gap-1.5 rounded-[8px] bg-[var(--pf-f3eeeb)] pl-3 pr-2 text-[11.5px] font-medium text-heading hover:bg-[var(--pf-ebe4e0)]">Denne uge <CaretDownIcon size={12} /></button>
-      </div>
-    </div>
-  );
-}
 
 function Hero({ greeting, href }: { greeting: string; href: string }) {
   return (
-    <div className="relative min-h-[284px] overflow-hidden rounded-[16px] p-[34px] text-pf-white" style={{ background: "radial-gradient(70% 85% at 58% 108%, var(--pf-ffc46e) 0%, var(--pf-f0803a) 16%, var(--pf-e2643f) 32%, var(--pf-rgba-170-62-30-9) 52%, var(--pf-rgba-60-18-4-0) 82%), radial-gradient(45% 70% at 92% 60%, var(--pf-rgba-226-100-63-55) 0%, transparent 70%), radial-gradient(70% 90% at 25% 112%, var(--pf-rgba-226-100-63-85) 0%, var(--pf-rgba-130-38-6-45) 45%, transparent 72%), linear-gradient(180deg, var(--pf-0b0806) 0%, var(--pf-1a0d06) 45%, var(--pf-3d1606) 100%)" }}>
+    <div className="relative min-h-[188px] overflow-hidden rounded-[16px] px-[34px] py-6 text-pf-white" style={{ background: "radial-gradient(70% 85% at 58% 108%, var(--pf-ffc46e) 0%, var(--pf-f0803a) 16%, var(--pf-e2643f) 32%, var(--pf-rgba-170-62-30-9) 52%, var(--pf-rgba-60-18-4-0) 82%), radial-gradient(45% 70% at 92% 60%, var(--pf-rgba-226-100-63-55) 0%, transparent 70%), radial-gradient(70% 90% at 25% 112%, var(--pf-rgba-226-100-63-85) 0%, var(--pf-rgba-130-38-6-45) 45%, transparent 72%), linear-gradient(180deg, var(--pf-0b0806) 0%, var(--pf-1a0d06) 45%, var(--pf-3d1606) 100%)" }}>
       <Image src="/img/mf-hero-wave.webp" alt="" width={1100} height={998} priority className="pointer-events-none absolute bottom-0 left-[61%] hidden h-[100%] w-auto -translate-x-1/2 sm:block" style={{ filter: "drop-shadow(0 0 22px var(--pf-rgba-255-140-60-45))" }} />
-      <div className="relative z-[2] max-w-[300px]">
+      <div className="relative z-[2] max-w-[420px]">
         <p className="text-[10.5px] font-medium uppercase tracking-[0.06em] text-pf-white/70">{greeting}</p>
-        <h1 className="mt-[26px] text-[37px] font-bold leading-[1.08] tracking-[-0.025em] !text-pf-white">Få dagen<br />til at tælle</h1>
-        <p className="mt-3 max-w-[230px] text-[12.5px] leading-[1.5] text-pf-white/80">Kurser, opgaver og dit hold, samlet ét sted.</p>
-        <Link href={href} className="mt-[22px] inline-flex h-11 items-center gap-2.5 rounded-full bg-pf-white px-5 text-[14px] font-semibold text-[var(--pf-111)] transition hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(0,0,0,.25)]">Fortsæt hvor du slap <ArrowRightIcon size={15} weight="bold" /></Link>
+        <h1 className="mt-2 text-[34px] font-bold leading-[1.08] tracking-[-0.025em] !text-pf-white">Få dagen til at tælle</h1>
+        <p className="mt-2 max-w-[300px] text-[12.5px] leading-[1.5] text-pf-white/80">Kurser, opgaver og dit hold, samlet ét sted.</p>
+        <Link href={href} className="mt-3.5 inline-flex h-10 items-center gap-2.5 rounded-full bg-pf-white px-5 text-[14px] font-semibold text-[var(--pf-111)] transition hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(0,0,0,.25)]">Fortsæt hvor du slap <ArrowRightIcon size={15} weight="bold" /></Link>
       </div>
       <div aria-hidden className="absolute left-[42%] top-[40%] z-[2] hidden size-[108px] -rotate-[9deg] place-items-center rounded-[20px] border border-pf-white/40 bg-gradient-to-br from-pf-white/25 to-pf-white/[0.08] shadow-[0_20px_40px_rgba(0,0,0,.25),inset_0_1px_0_rgba(255,255,255,.35)] backdrop-blur-[14px] md:grid"><GraduationCapIcon size={50} weight="fill" /></div>
       <div className="absolute left-[74.6%] top-[22%] z-[2] hidden h-[172px] w-[142px] rotate-[5deg] flex-col justify-between rounded-[18px] border border-pf-white/40 bg-gradient-to-br from-pf-white/25 to-pf-white/[0.08] px-4 py-[18px] shadow-[0_20px_40px_rgba(0,0,0,.25),inset_0_1px_0_rgba(255,255,255,.35)] backdrop-blur-[14px] md:flex">
@@ -58,127 +45,10 @@ function Hero({ greeting, href }: { greeting: string; href: string }) {
 }
 
 
-// Øvetid · version C, chosen by Marco 2026-11-02 (no clock icon): time split by tool, plus the next task.
-function Oevetid({ nextTask }: { nextTask: OversigtData["nextTask"] }) {
-  const tools = [
-    { n: "ChatGPT", m: 95, c: "var(--pf-e2643f)" },
-    { n: "Copilot", m: 80, c: "var(--pf-8a4e3b)" },
-    { n: "Claude", m: 45, c: "var(--pf-f6b49b)" },
-  ];
-  const total = tools.reduce((n, t) => n + t.m, 0);
-  return (
-    <div className={`${card} flex min-h-[230px] flex-col`}>
-      <CardHead title="Øvetid" sub="Fordelt på værktøjer" demo />
-      <p className="mt-3 flex items-baseline gap-2"><strong className="text-[28px] font-semibold tracking-[-0.03em] text-heading">3 t 40 m</strong><span className="text-[12px] font-semibold text-[var(--pf-3fae72)]">↑ 28 %</span></p>
-      <div className="mt-2 flex h-2.5 overflow-hidden rounded-full">{tools.map((t) => <span key={t.n} style={{ width: `${(t.m / total) * 100}%`, background: t.c }} />)}</div>
-      <ul className="mt-3 grid grid-cols-3 gap-2">
-        {tools.map((t) => (
-          <li key={t.n}>
-            <p className="flex items-center gap-1.5 text-[11px] text-pf-muted"><i className="size-2 rounded-full" style={{ background: t.c }} />{t.n}</p>
-            <p className="text-[13px] font-semibold text-heading">{Math.floor(t.m / 60)} t {t.m % 60} m</p>
-          </li>
-        ))}
-      </ul>
-      {nextTask ? (
-        <Link href={nextTask.href} className="mt-auto flex items-center justify-between gap-2 rounded-[10px] bg-[var(--pf-f7f2ee)] px-3 py-2 text-[11.5px] text-heading hover:bg-[var(--pf-f1e9e4)]">
-          <span className="truncate">Næste opgave: <b className="font-semibold">{nextTask.title}</b> · {nextTask.minutes} min</span><ArrowRightIcon size={13} weight="bold" className="shrink-0" />
-        </Link>
-      ) : (
-        <Link href="/sandkasse" className="mt-auto flex items-center justify-between gap-2 rounded-[10px] bg-[var(--pf-f7f2ee)] px-3 py-2 text-[11.5px] text-heading hover:bg-[var(--pf-f1e9e4)]">
-          <span className="truncate">Åbn øvemiljøet</span><ArrowRightIcon size={13} weight="bold" className="shrink-0" />
-        </Link>
-      )}
-    </div>
-  );
-}
 
 
-// Seneste feedback (Marco 2026-11-02, chosen over all Fokuskort versions): the last scored task from the øvemiljø,
-// what went well and what to do better. Real: the learner's latest finished module attempt (score, step counts).
-// Without any attempt yet the approved example is shown, marked "Eksempeldata".
-const EXAMPLE_FEEDBACK: NonNullable<OversigtData["feedback"]> = {
-  title: "Hvad må du dele?",
-  score: 92,
-  when: "i går",
-  href: "/moduler",
-  good: ["Du fjernede alle navne", "Du så CPR-nummeret", "Kort og klar begrundelse"],
-  better: ["Tjek også adresser i fritekst", "Skriv hvorfor, ikke kun hvad"],
-};
-function Fokuskort({ feedback }: { feedback: OversigtData["feedback"] }) {
-  const f = feedback ?? EXAMPLE_FEEDBACK;
-  return (
-    <div className={`${card} flex min-h-[200px] flex-col overflow-hidden xl:min-h-0`}>
-      <div className="flex items-start justify-between gap-3">
-        <div><h4 className="text-[15.5px] font-semibold leading-[1.2] tracking-[-0.01em] text-heading">Seneste feedback</h4><small className="mt-px block text-[11.5px] text-pf-muted">Fra øvemiljøet · {f.when}</small></div>
-        <div className="flex items-center gap-2">
-          {!feedback && <Demo />}
-          <Link href={f.href} className="inline-flex h-7 items-center gap-1 rounded-[8px] bg-[var(--pf-f3eeeb)] px-3 text-[11.5px] font-medium text-heading hover:bg-[var(--pf-ebe4e0)]">Se opgaven <ArrowRightIcon size={12} /></Link>
-        </div>
-      </div>
-      <div className="mt-3 grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-[140px_1fr_1fr] [&>*]:min-h-0 [&>*]:overflow-hidden">
-        <div className="flex flex-col justify-between rounded-[12px] p-3.5 text-pf-white" style={{ background: "linear-gradient(140deg, var(--pf-3a2722) 0%, var(--pf-201613) 100%)" }}>
-          <p className="text-[11px] leading-snug text-pf-white/70">{f.title}</p>
-          <p className="flex items-baseline gap-1"><span className="text-[34px] font-semibold leading-none tracking-[-0.04em]">{f.score}</span><span className="text-[12px] text-pf-white/60">/ 100</span></p>
-          <span className="w-fit rounded-full bg-[var(--pf-e2643f)] px-2 py-0.5 text-[10px] font-semibold">{f.score >= 80 ? "Flot klaret" : "Bestået"}</span>
-        </div>
-        <div className="rounded-[12px] bg-[var(--pf-f7f2ee)] p-3.5">
-          <p className="text-[11px] font-semibold text-heading">Det gik godt</p>
-          <ul className="mt-2 grid gap-1.5 text-[11.5px] text-heading">
-            {f.good.map((t) => <li key={t} className="flex items-start gap-1.5"><span className="mt-[1px] grid size-4 shrink-0 place-items-center rounded-full bg-[var(--pf-5cbf8f)] text-pf-white"><CheckIcon size={9} weight="bold" /></span>{t}</li>)}
-          </ul>
-        </div>
-        <div className="rounded-[12px] border border-[var(--pf-f1e6df)] p-3.5">
-          <p className="text-[11px] font-semibold text-heading">Gør det endnu bedre</p>
-          <ul className="mt-2 grid gap-1.5 text-[11.5px] text-heading">
-            {f.better.map((t) => <li key={t} className="flex items-start gap-1.5"><span className="mt-[1px] grid size-4 shrink-0 place-items-center rounded-full bg-[var(--pf-e2643f)] text-pf-white"><ArrowUpRightIcon size={9} weight="bold" /></span>{t}</li>)}
-          </ul>
-        </div>
-      </div>
-    </div>
-  );
-}
 
-// Fremskridt · version A, chosen by Marco 2026-11-02: all lessons in one ring, the three states as counts.
-// Real: forløb lessons that can be opened today; "I gang" = open lessons in courses the learner has started.
-function Praestation({ progress }: { progress: OversigtData["progress"] }) {
-  const { total, done, started } = progress;
-  const seg = [{ v: done, c: "var(--pf-5cbf8f)", l: "Gennemført" }, { v: started, c: "var(--pf-e2643f)", l: "I gang" }, { v: total - done - started, c: "var(--pf-efe6e1)", l: "Ikke startet" }];
-  const R = 44, C = 2 * Math.PI * R;
-  let acc = 0;
-  return (
-    <div className={`${card} flex min-h-[200px] flex-col overflow-hidden xl:min-h-0`}>
-      <CardHead title="Fremskridt" sub={`${total} lektioner i alt`} />
-      <div className="mt-2 flex flex-1 items-center gap-5">
-        <div className="relative size-[112px] shrink-0">
-          <svg viewBox="0 0 104 104" className="size-full -rotate-90">
-            {seg.map((x) => { const len = total ? (x.v / total) * C : 0; const el = <circle key={x.l} cx="52" cy="52" r={R} fill="none" stroke={x.c} strokeWidth="10" strokeDasharray={`${Math.max(0, len - 2)} ${C}`} strokeDashoffset={-acc} />; acc += len; return el; })}
-          </svg>
-          <div className="absolute inset-0 grid place-content-center text-center"><strong className="text-[24px] font-semibold tracking-[-0.03em] text-heading">{total ? Math.round((done / total) * 100) : 0}%</strong><small className="text-[10px] text-pf-muted">gennemført</small></div>
-        </div>
-        <ul className="grid flex-1 gap-2.5">
-          {seg.map((x) => <li key={x.l} className="flex items-center gap-2 text-[12px]"><i className="size-2.5 rounded-full" style={{ background: x.c }} /><span className="flex-1 text-pf-muted">{x.l}</span><b className="font-semibold tabular-nums text-heading">{x.v}</b></li>)}
-        </ul>
-      </div>
-    </div>
-  );
-}
 
-// Real: days with a finished lesson or module attempt (this week Mon–Sun, and the current run of days).
-function Streak({ streak }: { streak: OversigtData["streak"] }) {
-  const days = ["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"];
-  const title = streak.days > 1 ? `Du har øvet ${streak.days} dage i træk!` : streak.days === 1 ? "Du har øvet i dag. Godt gået!" : "Tag 10 minutter i dag";
-  return (
-    <section className="flex min-h-[72px] flex-wrap items-center gap-3.5 rounded-[16px] bg-pf-white px-4 py-3.5">
-            <div><strong className="text-[15px] font-semibold tracking-[-0.01em] text-heading">{title}</strong><small className="mt-0.5 block text-[11.5px] text-pf-muted">Bliv ved. Det er vanen, der gør forskellen.</small></div>
-      <div className="ml-auto mr-14 flex gap-4">{days.map((d, i) => (
-        <div key={d} className="flex flex-col items-center gap-1 text-[10.5px] text-[var(--pf-444)]">
-          <i className={`grid size-8 place-items-center rounded-full ${streak.week[i] ? "bg-[var(--pf-fde8dc)] text-[var(--coral)]" : "bg-[var(--pf-f1f1f1)] text-[var(--pf-cdcdcd)]"}`}><FireIcon size={17} weight="fill" /></i>{d}
-        </div>
-      ))}</div>
-      <Link href="/sandkasse" className="inline-flex h-[42px] items-center gap-2.5 rounded-full bg-[var(--ink)] px-5 text-[14px] font-semibold text-pf-white transition hover:-translate-y-px">Fortsæt med at øve <ArrowRightIcon size={15} weight="bold" /></Link>
-    </section>
-  );
-}
 
 // The 3–5 most important things today, in order: the next lesson, the module task, fixing the latest feedback, a short
 // practice, and (example) the team meeting.
@@ -199,13 +69,20 @@ export function Oversigt({ data }: { data: OversigtData }) {
     // with a clear edge, and the cards fill the full width (Marco 2026-11-02).
     // xl: two columns (Marco 2026-11-30): the cards on the left, the day panel (profile, calendar, today's tasks) on the right,
     // both filling the window from under the top bar to the bottom.
-    <div data-pf-cream data-pf-fill data-pf-dagpanel className="flex flex-col gap-3 xl:grid xl:h-[max(720px,calc(100svh-5.9rem))] xl:grid-cols-[1fr_300px]">
-      <div className="flex min-h-0 flex-col gap-3 xl:grid xl:h-full xl:grid-rows-[284fr_230fr_200fr_auto] xl:overflow-hidden">
-        <section className="min-h-[284px] xl:min-h-0 [&>*]:h-full xl:[&>*]:min-h-0"><Hero greeting={data.greeting} href={data.continueHref} /></section>
-        <section className="grid min-h-0 gap-3 xl:grid-cols-[1fr_1.76fr] [&>*]:min-h-[230px] xl:[&>*]:min-h-0"><Oevetid nextTask={data.nextTask} /><MineKurser courses={data.courses} className="min-h-[230px] xl:min-h-0" /></section>
-        <section className="grid min-h-0 gap-3 xl:grid-cols-[1.76fr_1fr] [&>*]:min-h-[200px] xl:[&>*]:min-h-0"><Fokuskort feedback={data.feedback} /><Praestation progress={data.progress} /></section>
-        <Streak streak={data.streak} />
+    <div data-pf-cream data-pf-fill data-pf-dagpanel className="flex flex-col gap-3 xl:grid xl:grid-cols-[minmax(0,1fr)_300px]">
+      {/* Left column, top to bottom (Marco 2026-11-30, after his reference): hero, Fortsæt læringen, Øv og optjen, Anbefalet til dig. */}
+      <div className="flex min-w-0 flex-col gap-3">
+        {/* Fixed sizes on every screen (Marco 2026-11-30): the cards never grow or shrink with the window. */}
+        <section className="h-[188px] shrink-0 [&>*]:h-full [&>*]:min-h-0"><Hero greeting={data.greeting} href={data.continueHref} /></section>
+        <div className="h-[240px] min-w-0 shrink-0 [&>*]:h-full"><FortsaetLaering courses={data.courses} /></div>
+        <section className="min-w-0">
+          <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-heading">Øv og optjen</h2>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2"><StreakKort days={data.streak.days} week={data.streak.week} /><Badges /></div>
+        </section>
+        <AnbefaletTilDig items={data.recommended} />
       </div>
+      {/* Keeps the right column free; the panel itself is fixed to the window edge on wide screens. */}
+      <div aria-hidden className="hidden xl:block" />
       <DagPanel greeting={data.greeting} initials={data.initials} tasks={todayTasks(data)} />
     </div>
   );

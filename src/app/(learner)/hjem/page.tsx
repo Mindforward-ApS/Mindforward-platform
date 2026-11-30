@@ -74,6 +74,8 @@ async function Content() {
       href: `/forloeb/${c.slug}`,
       next: c.next ? { title: c.next.title, minutes: c.next.minutes, href: lessonHref(c.slug, c.next.slug) } : null,
     })),
+    // Anbefalet til dig: the next modules not yet passed.
+    recommended: visible.filter((m) => m.status !== "PASSED").slice(0, 3).map((m) => ({ title: m.title, meta: `Modul · ${m.minutes} min`, href: `/modul/${m.slug}` })),
     nextTask: nextModule ? { title: nextModule.title, minutes: nextModule.minutes, href: `/modul/${nextModule.slug}` } : null,
     feedback: feedback ? feedbackView(feedback, now) : null,
     progress: {

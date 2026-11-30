@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { KommerSnart } from "@/components/platform/soon/KommerSnart";
-import { getMessages } from "@/lib/i18n";
+import { Leaderboard } from "@/components/platform/leaderboard/Leaderboard";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 
 export const metadata: Metadata = { title: "Leaderboard" };
 
-// Menu item without a page yet (Marco 2026-11-29): signed-in users see "Kommer snart".
+// Leaderboard (Marco 2026-11-30): example ranking until there is a points backend.
 async function Content() {
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/leaderboard");
-  return <KommerSnart title={getMessages().platform.nav.leaderboard} />;
+  return <Leaderboard />;
 }
 
 export default function Page() {

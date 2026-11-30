@@ -1,0 +1,75 @@
+// "Øv og optjen" + "Anbefalet til dig" (Marco 2026-11-30, built after his learning-dashboard reference with our content).
+// Real: the streak (days in a row, this week Mon–Sun) and the recommended modules. Example: the badges (no badge backend yet).
+import Link from "next/link";
+import { ArrowRightIcon, CheckIcon, ChatCircleDotsIcon, DotsThreeVerticalIcon, FireIcon, LockSimpleIcon, MedalIcon, PlayIcon, ShieldCheckIcon, SparkleIcon } from "@phosphor-icons/react/dist/ssr";
+import { Demo } from "@/components/platform/ui";
+
+const DAYS = ["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"];
+const BADGES = [
+  { t: "Første prompt", Icon: ChatCircleDotsIcon, bg: "#d8f1e3", fg: "#2f9b67", locked: false },
+  { t: "AI-sikker", Icon: ShieldCheckIcon, bg: "#dde6fb", fg: "#3d63d1", locked: false },
+  { t: "Hurtig lærer", Icon: SparkleIcon, bg: "#fff1c2", fg: "#b98a00", locked: false },
+  { t: "Låst", Icon: LockSimpleIcon, bg: "#fbe1d6", fg: "#e2643f", locked: true },
+];
+
+export interface Anbefalet { title: string; meta: string; href: string }
+
+export function Streak({ days, week }: { days: number; week: boolean[] }) {
+  return (
+    <section className="rounded-[16px] bg-pf-white px-5 py-3.5">
+      <div className="flex items-start justify-between">
+        <h3 className="text-[15px] font-semibold text-heading">Din streak</h3>
+        <span className="grid size-8 place-items-center rounded-full bg-[var(--pf-fde8dc)] text-[var(--coral)]"><FireIcon size={16} weight="fill" /></span>
+      </div>
+      <p className="mt-1 text-[30px] font-bold leading-none text-[var(--coral)]">{days} <span className="text-[16px] font-semibold">{days === 1 ? "dag" : "dage"}</span></p>
+      <p className="mt-2 text-[12px] text-pf-muted">{days > 0 ? "Bliv ved! Du er ved at bygge en stærk vane." : "Tag 10 minutter i dag, så starter din streak."}</p>
+      <div className="mt-2.5 grid grid-cols-7 text-center">
+        {DAYS.map((d, i) => (
+          <div key={d} className="flex flex-col items-center gap-1 text-[10.5px] text-pf-muted">
+            <span className={`grid size-5 place-items-center rounded-full ${week[i] ? "bg-[var(--pf-5cbf8f)] text-pf-white" : "bg-[var(--pf-f3eeeb)]"}`}>{week[i] && <CheckIcon size={10} weight="bold" />}</span>{d}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Badges() {
+  return (
+    <section className="flex flex-col rounded-[16px] bg-pf-white px-5 py-3.5">
+      <div className="flex items-start justify-between">
+        <h3 className="flex items-center gap-2 text-[15px] font-semibold text-heading">Seneste badges <Demo /></h3>
+        <span className="grid size-8 place-items-center rounded-full bg-[#fff1c2] text-[#b98a00]"><MedalIcon size={16} weight="fill" /></span>
+      </div>
+      <div className="mt-2 grid grid-cols-4 gap-2 text-center">
+        {BADGES.map((b) => (
+          <div key={b.t} className={`flex flex-col items-center gap-1.5 ${b.locked ? "opacity-70" : ""}`}>
+            <span className="grid size-11 place-items-center rounded-full" style={{ background: b.bg, color: b.fg }}><b.Icon size={20} weight="fill" /></span>
+            <span className="text-[11px] text-heading">{b.t}</span>
+          </div>
+        ))}
+      </div>
+      <Link href="/certifikater" className="mx-auto mt-2.5 inline-flex h-8 items-center gap-2 rounded-[10px] bg-[var(--ink)] px-4 text-[12px] font-semibold uppercase tracking-[0.03em] text-pf-white hover:brightness-110">Se alle badges <ArrowRightIcon size={13} weight="bold" /></Link>
+    </section>
+  );
+}
+
+export function AnbefaletTilDig({ items }: { items: Anbefalet[] }) {
+  return (
+    <section className="min-w-0">
+      <div className="flex items-center justify-between">
+        <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-heading">Anbefalet til dig</h2>
+        <Link href="/moduler" className="text-[12px] font-semibold text-[var(--coral)] hover:underline">Se alle</Link>
+      </div>
+      <div className="mt-2 grid gap-3 sm:grid-cols-3">
+        {items.slice(0, 3).map((m) => (
+          <Link key={m.href + m.title} href={m.href} className="flex items-center gap-3 rounded-[14px] bg-pf-white px-3.5 py-3 transition hover:-translate-y-px">
+            <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-[var(--pf-f3eeeb)] text-heading"><PlayIcon size={14} weight="fill" /></span>
+            <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-semibold text-heading">{m.title}</b><span className="text-[11px] text-pf-muted">{m.meta}</span></span>
+            <DotsThreeVerticalIcon size={16} className="shrink-0 text-pf-muted" />
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
