@@ -120,7 +120,7 @@ function TopBar() {
   const t = getMessages();
   const p = t.platform.shell;
   return (
-    {/* No card behind the top bar (Marco 2026-11-30): the search field sits straight on the page background. */}
+    // No card behind the top bar (Marco 2026-11-30): the search field sits straight on the page background.
     <div className="flex items-center justify-between gap-3 py-0.5">
       <Suspense fallback={<span className="size-9 lg:hidden" />}>
         <UserMobileNav />
