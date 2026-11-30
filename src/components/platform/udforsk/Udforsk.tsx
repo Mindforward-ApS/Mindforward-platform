@@ -1,147 +1,161 @@
 "use client";
 
-// Udforsk (Marco 2026-11-30, built after his "Discover" reference with Mindforward content): left = banner, top courses,
-// two big cards (Øvemiljø, Community) and three small ones (Præstationer, Spørg Miwa, Hjælp); right = the leaderboard
-// (key numbers, team/company switch and the ranking). Courses are real; the leaderboard is example data.
+// Udforsk (Marco 2026-11-30, his own design): page heading, a light orange banner with fanned course cards, the
+// platform's areas as six tiles, popular courses and quick links. Example content until real data is wired in.
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, BookmarkSimpleIcon, ClockCounterClockwiseIcon, FlaskIcon, ListPlusIcon, MinusIcon, QuestionIcon, SparkleIcon, TrophyIcon, UsersThreeIcon } from "@phosphor-icons/react";
-import { coverFor } from "@/components/platform/kurser/covers";
-import { initials, ROWS } from "@/components/platform/leaderboard/Leaderboard";
-import { Demo } from "@/components/platform/ui";
+import { ArrowRightIcon, ArrowUpIcon, BookOpenIcon, DownloadSimpleIcon, FlaskIcon, HeartIcon, PlayIcon, RankingIcon, SquaresFourIcon, TrophyIcon, VideoCameraIcon } from "@phosphor-icons/react";
+import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
+import { Avatar, BOARD, ME, PLACE } from "@/components/platform/leaderboard/Leaderboard";
+
+const nf = new Intl.NumberFormat("da-DK");
 
 export interface UdforskCourse { slug: string; title: string; total: number; href: string }
 
-const EXAMPLE: UdforskCourse[] = [
-  { slug: "chatgpt", title: "ChatGPT", total: 8, href: "/forloeb" },
-  { slug: "claude", title: "Claude", total: 8, href: "/forloeb" },
-  { slug: "copilot", title: "Copilot", total: 6, href: "/forloeb" },
-  { slug: "prompting", title: "Prompting", total: 5, href: "/moduler" },
-  { slug: "sikkerhed", title: "AI-sikkerhed", total: 4, href: "/moduler" },
-  { slug: "data", title: "Data og AI", total: 6, href: "/moduler" },
+const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+const AREAS = [
+  { Icon: BookOpenIcon, t: "Forløb", d: "Strukturerede forløb fra begynder til superbruger", href: "/forloeb" },
+  { Icon: FlaskIcon, t: "Øvemiljø", d: "Øv dig i et sikkert miljø med ægte AI-værktøjer", href: "/sandkasse" },
+  { Icon: TrophyIcon, t: "Præstationer", d: "Se dine badges og optjente point", href: "/praestationer" },
+  { Icon: RankingIcon, t: "Leaderboard", d: "Se din placering og konkurrér med andre", href: "/leaderboard" },
 ];
-const nf = new Intl.NumberFormat("da-DK");
-const ME = "Marco Nielsen";
+const LEVELS = ["Begynder", "Mellem", "Mellem", "Avanceret"];
+const QUICK = [
+  { Icon: PlayIcon, t: "Fortsæt hvor du slap", href: "/forloeb" },
+  { Icon: SquaresFourIcon, t: "Mine forløb", href: "/forloeb" },
+  { Icon: DownloadSimpleIcon, t: "Downloads", href: "/forloeb" },
+  { Icon: HeartIcon, t: "Mine favoritter", href: "/forloeb" },
+];
+const time = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} t. ${min % 60} min.` : `${min} min.`);
 
-function Stat({ label, value, sub, up }: { label: string; value: string; sub: string; up?: boolean }) {
+function Head({ t, more, href }: { t: string; more: string; href: string }) {
   return (
-    <div className="overflow-hidden rounded-[14px] border border-[var(--pf-ebe4e0)] bg-pf-white">
-      <div className="flex items-center justify-between bg-[var(--ink)] px-3 py-1.5 text-[11px] font-semibold text-pf-white">{label}<span className="size-1.5 rounded-full bg-[var(--coral)]" /></div>
-      <div className="px-3 py-2.5">
-        <b className="block text-[22px] font-bold leading-none tracking-[-0.02em] text-heading">{value}</b>
-        <span className={`mt-1 inline-flex items-center gap-0.5 text-[11px] font-medium ${up === undefined ? "text-pf-muted" : up ? "text-[var(--pf-2f9b67,#2f9b67)]" : "text-[var(--coral)]"}`}>
-          {up === true && <ArrowUpIcon size={10} weight="bold" />}{up === false && <ArrowDownIcon size={10} weight="bold" />}{sub}
-        </span>
-      </div>
+    <div className="flex items-center justify-between">
+      <h2 className="text-[18px] font-bold tracking-[-0.01em]">{t}</h2>
+      <Link href={href} className="inline-flex items-center gap-1.5 text-[13px] font-semibold hover:underline">{more}<ArrowRightIcon size={14} weight="bold" /></Link>
     </div>
   );
 }
 
-export function Udforsk({ courses: real }: { courses: UdforskCourse[] }) {
-  const [scope, setScope] = useState<"team" | "all">("team");
-  const courses = real.length ? [...real, ...EXAMPLE.filter((e) => !real.some((r) => r.slug === e.slug))].slice(0, 6) : EXAMPLE;
-  const ranked = ROWS.filter((r) => scope === "all" || r.team).sort((a, b) => b.points - a.points);
-  const me = ranked.find((r) => r.name === ME);
-  const teamPoints = ROWS.filter((r) => r.team).reduce((s, r) => s + r.points, 0);
-
+export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
+  void courses;
+  const ranked = [...BOARD].sort((a, b) => b.points - a.points);
+  const me = ranked.find((p) => p.name === ME);
+  const myRank = me ? ranked.indexOf(me) + 1 : 0;
+  const first = LAB_KURSER[0];
   return (
-    <div className="grid gap-6 text-heading xl:-mb-6 xl:h-[calc(100svh-5rem)] xl:grid-cols-[minmax(0,1fr)_340px]">
-      {/* Left */}
-      <div className="flex min-w-0 flex-col gap-5">
-        <div className="flex items-center justify-between">
-          <h1 className="text-[30px] font-bold tracking-[-0.02em]">Udforsk</h1>
-          <div className="flex gap-1.5 text-heading">
-            {[[BookmarkSimpleIcon, "Gemte", "/forloeb"], [ClockCounterClockwiseIcon, "Senest set", "/forloeb"], [ListPlusIcon, "Alle moduler", "/moduler"]].map(([I, t, h]) => {
-              const Icon = I as typeof BookmarkSimpleIcon;
-              return <Link key={t as string} href={h as string} aria-label={t as string} title={t as string} className="grid size-9 place-items-center rounded-full hover:bg-pf-white"><Icon size={20} /></Link>;
-            })}
-          </div>
+    <div className="grid grid-cols-4 gap-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+      <h1 className="sr-only">Udforsk</h1>
+      <div className="col-span-3 flex min-h-0 flex-col gap-3.5">
+
+      {/* Banner */}
+      <section className="relative flex h-[224px] shrink-0 flex-col justify-center overflow-hidden rounded-[22px] px-8 py-5 text-pf-white" style={{ background: "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)" }}>
+        <span className="self-start rounded-full bg-pf-white/10 px-3 py-0.5 text-[12px] font-semibold text-[#FFC542]">Kom i gang</span>
+        <p className="mt-2.5 text-[34px] font-extrabold leading-none tracking-[-0.03em]">Lær. Øv. Anvend. <span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>Med AI.</span></p>
+        <p className="mt-2 max-w-[34rem] text-[15px] leading-snug text-pf-white/75">Alt du skal bruge for at forstå, bruge og mestre AI, samlet på ét sted.</p>
+        <div className="mt-3.5 flex items-center gap-5">
+          <Link href="/forloeb" className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}>Start dit første forløb <ArrowRightIcon size={15} weight="bold" /></Link>
+          <Link href="/forloeb" className="inline-flex items-center gap-2.5 text-[14px] font-semibold"><span className="grid size-9 place-items-center rounded-full bg-pf-white shadow-sm"><PlayIcon size={14} weight="fill" className="text-[#FF7A2F]" /></span>Se hvordan det virker</Link>
         </div>
 
-        {/* Banner */}
-        <Link href="/forloeb" className="relative block h-[212px] shrink-0 overflow-hidden rounded-[20px] px-7 py-6 text-pf-white" style={{ background: "radial-gradient(55% 120% at 80% 110%, #ffb27a 0%, rgba(255,178,122,0) 60%), linear-gradient(135deg, #3a2722 0%, #201613 45%, #b8482a 100%)" }}>
-          <span className="flex items-center gap-1.5 text-[12px] font-semibold text-pf-white/85"><SparkleIcon size={14} weight="fill" className="text-[#ffb27a]" />Mindforward</span>
-          <p className="mt-4 max-w-[17rem] text-[24px] font-extrabold uppercase leading-[1.05] tracking-[-0.01em]">Din næste AI-færdighed venter</p>
-          <span className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#ffb27a]">Se alle kurser <ArrowRightIcon size={13} weight="bold" /></span>
-          <Image src="/img/miwa-star.webp" alt="" width={150} height={162} className="pointer-events-none absolute bottom-[-18px] right-10 h-[205px] w-auto drop-shadow-[0_14px_24px_rgba(0,0,0,.35)]" />
-          <span className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">{[0, 1, 2, 3].map((i) => <i key={i} className={`h-1.5 rounded-full ${i === 0 ? "w-5 bg-pf-white" : "w-1.5 bg-pf-white/40"}`} />)}</span>
-        </Link>
-
-        {/* Top courses */}
-        <section className="shrink-0">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-[19px] font-bold tracking-[-0.01em]">Topkurser <span className="text-[12px] font-medium text-pf-muted">(denne uge)</span></h2>
-            <Link href="/forloeb" className="text-[12.5px] font-semibold text-[var(--coral)] hover:underline">Se alle</Link>
+        {/* Fanned course cards */}
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-[2%] w-[380px]">
+          <div className="absolute left-0 top-[44px] h-[140px] w-[118px] -rotate-[8deg] rounded-[16px] bg-pf-white/90 p-3 shadow-[0_12px_30px_-14px_rgba(120,50,10,.35)]">
+            <span className="grid size-14 place-items-center rounded-[12px] bg-[#fff3e8]"><Image src="/img/logos/claude.png" alt="" width={34} height={34} /></span>
+            <i className="mt-4 block h-1.5 w-16 rounded-full bg-[#f3e2d4]" /><i className="mt-1.5 block h-1.5 w-10 rounded-full bg-[#f3e2d4]" />
           </div>
-          <div className="mt-3 grid grid-cols-6 gap-2 text-center">
-            {courses.map((c) => (
-              <Link key={c.slug} href={c.href} className="group flex flex-col items-center">
-                <span className="relative size-[62px] overflow-hidden rounded-full ring-1 ring-[var(--pf-ebe4e0)] transition group-hover:ring-2 group-hover:ring-[var(--coral)]">
-                  <Image src={coverFor(c.slug)} alt="" fill sizes="62px" className="object-cover" />
-                </span>
-                <b className="mt-2 w-full truncate text-[12.5px] font-semibold">{c.title}</b>
-                <span className="text-[11px] text-pf-muted">{c.total} lektioner</span>
-              </Link>
-            ))}
+          <div className="absolute right-0 top-[42px] h-[140px] w-[118px] rotate-[8deg] rounded-[16px] bg-pf-white/90 p-3 shadow-[0_12px_30px_-14px_rgba(120,50,10,.35)]">
+            <span className="ml-auto grid size-14 place-items-center rounded-[12px] bg-[#fff3e8]"><Image src="/img/logos/gamma.png" alt="" width={34} height={34} /></span>
+            <i className="mt-4 ml-auto block h-1.5 w-16 rounded-full bg-[#f3e2d4]" /><i className="ml-auto mt-1.5 block h-1.5 w-10 rounded-full bg-[#f3e2d4]" />
           </div>
-        </section>
-
-        {/* Two big + three small */}
-        {/* This row takes up any space left, so the left column ends level with the leaderboard. */}
-        <div className="grid min-h-[152px] flex-1 grid-cols-2 gap-3">
-          <Link href="/sandkasse" className="relative h-full overflow-hidden rounded-[18px] border border-[var(--pf-ebe4e0)] p-4 transition hover:-translate-y-px" style={{ background: "#fbe1d6" }}>
-            <b className="relative z-[1] block max-w-[7rem] text-[18px] font-bold leading-tight">Øvemiljø</b>
-            <span className="relative z-[1] mt-1 block text-[12px] text-heading/70">Øv på rigtige opgaver</span>
-            <FlaskIcon aria-hidden size={130} weight="duotone" className="absolute -bottom-4 right-3 text-[var(--coral)]" />
-          </Link>
-          <Link href="/community" className="relative h-full overflow-hidden rounded-[18px] border border-[var(--pf-ebe4e0)] p-4 transition hover:-translate-y-px" style={{ background: "#fff1c2" }}>
-            <b className="relative z-[1] block max-w-[7rem] text-[18px] font-bold leading-tight">Community</b>
-            <span className="relative z-[1] mt-1 block text-[12px] text-heading/70">Del tips med kolleger</span>
-            <UsersThreeIcon aria-hidden size={130} weight="duotone" className="absolute -bottom-4 right-3 text-[#c79300]" />
-          </Link>
+          <div className="absolute left-1/2 top-[18px] w-[220px] -translate-x-1/2 -rotate-[3deg] rounded-[18px] bg-pf-white p-2.5 text-heading shadow-[0_18px_40px_-16px_rgba(120,50,10,.45)]">
+            <div className="relative h-[116px] overflow-hidden rounded-[12px]">
+              <Image src={first.img} alt="" fill sizes="220px" className="object-cover" />
+              <span className="absolute bottom-2.5 left-2.5 grid size-8 place-items-center rounded-full bg-pf-white/90"><PlayIcon size={12} weight="fill" className="text-[#FF7A2F]" /></span>
+            </div>
+            <b className="mt-2 block px-1 text-[13px] font-bold">{first.t}</b>
+            <span className="mt-1.5 flex items-center gap-2 px-1 pb-1">
+              <i className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#f3e2d4]"><i className="block h-full rounded-full" style={{ width: `${Math.round((first.done / first.total) * 100)}%`, background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} /></i>
+              <span className="text-[11px] font-semibold">{Math.round((first.done / first.total) * 100)}%</span>
+            </span>
+          </div>
         </div>
-        <div className="grid shrink-0 grid-cols-3 gap-3">
-          {([[TrophyIcon, "Præstationer", "/praestationer", "#b98a00"], [SparkleIcon, "Spørg Miwa", "/miwa", "var(--coral)"], [QuestionIcon, "Hjælp", "/hjaelp", "#3d63d1"]] as const).map(([Icon, t, h, c]) => (
-            <Link key={t} href={h} className="flex h-[92px] flex-col items-center justify-center gap-2 rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white transition hover:-translate-y-px">
-              <Icon size={26} weight="duotone" style={{ color: c }} /><span className="text-[13px] font-semibold">{t}</span>
+      </section>
+
+      {/* Areas */}
+      <section className="shrink-0">
+        <Head t="Udforsk platformen" more="Se alle funktioner" href="/udforsk" />
+        <div className="mt-2 grid grid-cols-4 gap-3">
+          {AREAS.map(({ Icon, t, d, href }) => (
+            <Link key={t} href={href} className="group relative h-[118px] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 transition hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]">
+              <Icon size={26} weight="duotone" className="text-[#FF7A2F]" />
+              <ArrowRightIcon size={14} weight="bold" className="absolute right-4 top-4 transition group-hover:translate-x-0.5" />
+              <b className="mt-1.5 block text-[15px] font-bold">{t}</b>
+              <span className="mt-0.5 block text-[12px] leading-snug text-heading/65">{d}</span>
             </Link>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Right: the leaderboard */}
-      <aside className="flex min-h-0 flex-col rounded-[20px] bg-pf-white p-4 xl:-mr-3 xl:h-[calc(100%+0.75rem)] xl:rounded-b-none xl:rounded-r-none">
-        <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 text-[16px] font-bold">Leaderboard <Demo /></h2>
-          <Link href="/leaderboard" className="text-[12px] font-semibold text-[var(--coral)] hover:underline">Se alt</Link>
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2.5">
-          <Stat label="Din placering" value={me ? `#${ranked.indexOf(me) + 1}` : "–"} sub="2 pladser op" up />
-          <Stat label="Dine point" value={nf.format(me?.points ?? 0)} sub="+180 i denne uge" up />
-          <Stat label="Din streak" value={`${me?.streak ?? 0} dage`} sub="Rekord: 12 dage" />
-          <Stat label="Holdets point" value={nf.format(teamPoints)} sub="-3 % fra sidste uge" up={false} />
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          {([["team", "Mit hold"], ["all", "Hele virksomheden"]] as const).map(([k, t]) => (
-            <button key={k} type="button" onClick={() => setScope(k)} aria-pressed={scope === k} className={`h-10 rounded-full border text-[13px] font-semibold transition ${scope === k ? "border-[var(--ink)] bg-[var(--ink)] text-pf-white" : "border-[var(--pf-ebe4e0)] text-heading hover:bg-[var(--pf-f7f2ee)]"}`}>{t}</button>
+      {/* Popular courses */}
+      <section className="shrink-0">
+        <Head t="Populære læringsforløb" more="Se alle forløb" href="/forloeb" />
+        <div className="mt-2 grid grid-cols-3 gap-4">
+          {LAB_KURSER.slice(0, 3).map((k, i) => (
+            <Link key={k.t} href={k.href} className="group overflow-hidden rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white transition hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]">
+              <div className="relative aspect-video">
+                <Image src={k.img} alt="" fill sizes="320px" className="object-cover" />
+                <span className="absolute left-3 top-3 rounded-full bg-[rgba(32,22,19,.55)] px-2.5 py-0.5 text-[11.5px] font-semibold text-pf-white backdrop-blur">{LEVELS[i]}</span>
+              </div>
+              <div className="flex items-center gap-3 px-4 py-3">
+                <span className="min-w-0 flex-1">
+                  <b className="block truncate text-[14.5px] font-bold">{k.t}</b>
+                  <span className="mt-1 flex items-center gap-1.5 text-[12px] text-heading/60"><VideoCameraIcon size={14} />{k.total} moduler · {time(k.min)}</span>
+                </span>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: ORANGE }}><PlayIcon size={13} weight="fill" /></span>
+              </div>
+            </Link>
           ))}
         </div>
+      </section>
+
+      {/* Quick links */}
+      <section className="mt-auto shrink-0">
+        <h2 className="text-[18px] font-bold tracking-[-0.01em]">Hurtig navigation</h2>
+        <div className="mt-2 grid grid-cols-4 gap-3">
+          {QUICK.map(({ Icon, t, href }) => (
+            <Link key={t} href={href} className="flex h-[46px] items-center justify-center gap-2.5 rounded-[14px] border border-[var(--pf-ebe4e0)] bg-pf-white text-[14px] font-semibold transition hover:-translate-y-px">
+              <Icon size={20} />{t}
+            </Link>
+          ))}
+        </div>
+      </section>
+      </div>
+
+      {/* Leaderboard, a quick upright view */}
+      <aside className="flex min-h-0 flex-col rounded-[20px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-[18px] font-bold tracking-[-0.01em]">Leaderboard</h2>
+          <Link href="/leaderboard" className="inline-flex items-center gap-1.5 text-[13px] font-semibold hover:underline">Se alt<ArrowRightIcon size={14} weight="bold" /></Link>
+        </div>
+        <div className="mt-3 flex items-center gap-3 rounded-[14px] bg-[#f7f2ee] p-3">
+          <Avatar name={ME} size={44} ring="#FF7A2F" />
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block text-[12px] text-heading/60">Din placering</span>
+            <b className="block text-[18px] font-extrabold">Nr. {myRank} <span className="text-[12.5px] font-medium text-heading/60">af {BOARD.length}</span></b>
+            <span className="mt-0.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#2f9b67]"><ArrowUpIcon size={11} weight="bold" />2 pladser op</span>
+          </span>
+          <b className="bg-clip-text text-[15px] font-extrabold text-transparent" style={{ backgroundImage: ORANGE }}>{nf.format(me?.points ?? 0)}</b>
+        </div>
         <ol className="mt-2 min-h-0 flex-1 overflow-y-auto">
-          {ranked.map((r, i) => {
-            const mine = r.name === ME;
-            return (
-              <li key={r.name} className={`flex items-center gap-3 border-b border-[var(--pf-f3eeeb)] px-1 py-2.5 last:border-0 ${mine ? "rounded-[10px] bg-[var(--pf-fde8dc)]/50" : ""}`}>
-                <span className={`grid size-9 shrink-0 place-items-center rounded-full text-[12px] font-semibold text-pf-white ${mine ? "bg-[var(--coral)]" : "bg-[var(--ink)]"}`}>{initials(r.name)}</span>
-                <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-bold uppercase tracking-[0.02em]">{i + 1}. {r.name}{mine && <span className="ml-1 normal-case text-[var(--coral)]">(dig)</span>}</b><span className="text-[11px] text-pf-muted">{r.dept}</span></span>
-                <span className="text-right leading-tight"><b className="block text-[13px]">{nf.format(r.points)}</b>
-                  <span className={`inline-flex items-center gap-0.5 text-[11px] font-medium ${r.trend === 1 ? "text-[#2f9b67]" : r.trend === -1 ? "text-[var(--coral)]" : "text-pf-muted"}`}>
-                    {r.trend === 1 ? <ArrowUpIcon size={10} weight="bold" /> : r.trend === -1 ? <ArrowDownIcon size={10} weight="bold" /> : <MinusIcon size={10} />}{r.streak} dage
-                  </span>
-                </span>
-              </li>
-            );
-          })}
+          {ranked.map((p, i) => (
+            <li key={p.name} className={`flex items-center gap-3 border-b border-[#f3eeeb] px-1 py-2 last:border-0 ${p.name === ME ? "rounded-[10px] bg-[#fff4ec]" : ""}`}>
+              <span className="w-5 text-center text-[13px] font-bold" style={{ color: PLACE[i]?.crown }}>{i + 1}</span>
+              <Avatar name={p.name} size={34} ring={PLACE[i]?.ring} />
+              <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-bold">{p.name}</b><span className="text-[11.5px] text-heading/55">{p.dept}</span></span>
+              <b className="text-[13px] font-bold">{nf.format(p.points)}</b>
+            </li>
+          ))}
         </ol>
       </aside>
     </div>

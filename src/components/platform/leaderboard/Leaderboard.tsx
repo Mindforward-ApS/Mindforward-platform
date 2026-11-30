@@ -21,12 +21,12 @@ export const ROWS: Row[] = [
 ];
 export const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 const nf = new Intl.NumberFormat("da-DK");
-const ME = "Marco Nielsen";
+export const ME = "Marco Nielsen";
 
 // Badges: filled icons in their own colours (the reference's purple is our orange).
 type Badge = "crown" | "rocket" | "star" | "fire" | "book" | "bolt" | "trophy";
 type Person = { name: string; dept: string; team: boolean; points: number; month: number; week: number; done: number; badges: Badge[] };
-const BOARD: Person[] = [
+export const BOARD: Person[] = [
   { name: "Andreas Jensen", dept: "Salg", team: false, points: 4950, month: 1240, week: 310, done: 12, badges: ["crown", "rocket", "star"] },
   { name: "Sofie Larsen", dept: "HR", team: true, points: 4320, month: 1380, week: 290, done: 11, badges: ["book", "fire", "star"] },
   { name: "Thomas Pedersen", dept: "Økonomi", team: false, points: 3870, month: 990, week: 220, done: 10, badges: ["trophy", "bolt", "star"] },
@@ -49,7 +49,7 @@ const TABS = [
 type Tab = (typeof TABS)[number]["key"];
 const FORLOEB = ["Alle forløb", "ChatGPT", "Microsoft 365 Copilot", "Claude"];
 // Gold, silver, bronze: crowns, rank circles and podium blocks.
-const PLACE = [
+export const PLACE = [
   { crown: "#f5b81c", ring: "#f5b81c", circle: "linear-gradient(180deg,#ffe27a,#f5b81c)", text: "#7a4d00" },
   { crown: "#b9bec8", ring: "#c9ccd3", circle: "linear-gradient(180deg,#f3f4f6,#c9ccd3)", text: "#4b5563" },
   { crown: "#e0935e", ring: "#e8a678", circle: "linear-gradient(180deg,#ffd2b0,#e8a678)", text: "#7c3a12" },
@@ -60,7 +60,7 @@ const score = (p: Person, t: Tab) => (t === "month" ? p.month : t === "week" ? p
 // photos when there is a backend. Anyone without one falls back to initials.
 const PHOTO: Record<string, string> = Object.fromEntries(["Andreas", "Sofie", "Thomas", "Emma", "Daniel", "Ida", "Frederik", "Maria", "Mathias", "Line", "Peter"].map((n) => [n, `/img/kolleger/${n.toLowerCase()}.jpg`]));
 
-function Avatar({ name, size, ring }: { name: string; size: number; ring?: string }) {
+export function Avatar({ name, size, ring }: { name: string; size: number; ring?: string }) {
   const me = name === ME;
   const photo = me ? "/img/profil-marco.webp" : PHOTO[name.split(" ")[0]];
   return (
