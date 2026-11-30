@@ -46,7 +46,8 @@ export function DagPanel({ greeting, initials, tasks }: { greeting: string; init
   const toggle = (id: string) => setDone((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
 
   return (
-    <aside className="flex min-h-0 flex-col gap-4 rounded-[16px] bg-pf-white px-[18px] pb-4 pt-3.5">
+    // On wide screens the panel reaches up past the search row to the top of the page (Marco 2026-11-30).
+    <aside className="flex min-h-0 flex-col gap-4 rounded-[16px] bg-pf-white px-[18px] pb-4 pt-3.5 xl:-mt-[3.5rem] xl:h-[calc(100%+3.5rem)]">
       <div className="flex justify-end gap-2">
         <Link href="/beskeder" aria-label="Notifikationer" className="relative grid size-9 place-items-center rounded-full bg-[var(--pf-f3eeeb)] text-heading hover:bg-[var(--pf-ebe4e0)]">
           <BellIcon size={17} /><span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-[var(--coral)] ring-2 ring-pf-white" />

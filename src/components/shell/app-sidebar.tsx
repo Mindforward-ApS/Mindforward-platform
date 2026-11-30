@@ -120,12 +120,13 @@ function TopBar() {
   const t = getMessages();
   const p = t.platform.shell;
   return (
-    <div className="app-card flex items-center justify-between gap-3 !rounded-[14px] px-3 py-2.5">
+    {/* No card behind the top bar (Marco 2026-11-30): the search field sits straight on the page background. */}
+    <div className="flex items-center justify-between gap-3 py-0.5">
       <Suspense fallback={<span className="size-9 lg:hidden" />}>
         <UserMobileNav />
       </Suspense>
       {/* Search goes to the help center (the only searchable content today). */}
-      <form action="/hjaelp" role="search" className="flex h-9 w-full max-w-md items-center gap-2 rounded-[10px] bg-[var(--bg)] px-3 text-[0.8125rem]">
+      <form action="/hjaelp" role="search" className="flex h-10 w-full max-w-md items-center gap-2 rounded-[12px] bg-pf-white px-3.5 text-[0.8125rem] shadow-[0_1px_2px_rgba(32,22,19,.05)]">
         <label htmlFor="topbar-search" className="sr-only">
           {t.shell.searchLabel}
         </label>
