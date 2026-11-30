@@ -178,7 +178,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
           <Laurel />
           <span className="relative -mx-2 flex flex-col items-center">
             <HexBadge Icon={CrownSimpleIcon} tone="fire" size={66} />
-            <span className="-mt-3 rounded-full border border-[#FF7A2F] bg-[#201613] px-3 py-0.5 text-[12.5px] font-bold">{LEVELS[0]}</span>
+            <span className="relative z-[1] -mt-5 rounded-full border border-[#FF7A2F] bg-[#201613] px-3 py-0.5 text-[12.5px] font-bold">{LEVELS[0]}</span>
           </span>
           <Laurel flip />
         </span>
