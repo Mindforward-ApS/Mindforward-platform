@@ -133,7 +133,7 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
       </div>
 
       {/* Leaderboard, a quick upright view */}
-      <aside className="flex min-h-0 flex-col rounded-[20px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4">
+      <aside className="flex min-h-0 flex-col rounded-[20px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 pb-2">
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] font-bold tracking-[-0.01em]">Leaderboard</h2>
           <Link href="/leaderboard" className="inline-flex items-center gap-1.5 text-[13px] font-semibold hover:underline">Se alt<ArrowRightIcon size={14} weight="bold" /></Link>
@@ -147,9 +147,9 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
           </span>
           <b className="bg-clip-text text-[15px] font-extrabold text-transparent" style={{ backgroundImage: ORANGE }}>{nf.format(me?.points ?? 0)}</b>
         </div>
-        <ol className="relative -left-2 mt-2 flex min-h-0 flex-1 flex-col flex-wrap content-start overflow-hidden">
+        <ol className="relative -left-2 mt-7 flex min-h-0 flex-1 flex-col flex-wrap content-start overflow-hidden">
           {ranked.map((p, i) => (
-            <li key={p.name} className={`flex w-full items-center gap-3 border-b border-[#f3eeeb] px-1 py-2 last:border-0 ${p.name === ME ? "rounded-[10px] bg-[#fff4ec]" : ""}`}>
+            <li key={p.name} className={`flex w-full items-center gap-3 border-t border-[#f3eeeb] px-1 py-2 first:border-0 ${p.name === ME ? "rounded-[10px] bg-[#fff4ec]" : ""}`}>
               <span className="w-5 text-center text-[13px] font-bold" style={{ color: PLACE[i]?.crown }}>{i + 1}</span>
               <Avatar name={p.name} size={34} ring={PLACE[i]?.ring} />
               <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-bold">{p.name}</b><span className="text-[11.5px] text-heading/55">{p.dept}</span></span>
