@@ -635,11 +635,15 @@ html:has(.app) {
 .app-btn-light:hover {
   background: var(--hover-fill);
 }
+/* Active menu item (Marco 2026-11-30): full menu = our orange across the whole button, white icon and text;
+   folded menu = no box, the icon itself is orange. */
 .app-nav-active {
-  background: var(--coral);
+  background: linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%);
   color: #fff;
-  box-shadow: 0 6px 14px -6px oklch(0.6 0.18 28 / 0.6);
+  box-shadow: 0 6px 14px -6px rgba(236, 51, 59, 0.55);
 }
+[data-slim="1"] .app-nav-active { background: none; box-shadow: none; }
+[data-slim="1"] .app-nav-active > svg { fill: url(#navFire); }
 /* Mindforward brain: a soft heartbeat (two quick beats, then rest). */
 @keyframes brain-beat {
   0%, 40%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
@@ -745,3 +749,5 @@ html:has(.app) {
 [data-slim="1"] .app-side > div:first-child a { width: 28px; overflow: hidden; display: block; margin-inline: auto; }
 /* Folded: show only the first letter of the wordmark. */
 [data-slim="1"] .app-side > div:first-child a { width: 18px; }
+/* Top bar icons are hidden on the dashboard, where the profile panel has them (Marco 2026-11-30). */
+.app:has([data-dash]) [data-topbar-icons] { display: none; }

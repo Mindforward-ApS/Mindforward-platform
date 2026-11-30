@@ -2,18 +2,12 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { BellRingingIcon, CaretLeftIcon, CaretRightIcon, ChatsCircleIcon, DotsThreeVerticalIcon, SparkleIcon } from "@phosphor-icons/react/dist/ssr";
+import { LAB_KURSER as COURSES } from "@/components/platform/kurser/lab-kurser";
 import { Hero } from "@/components/platform/oversigt/Oversigt";
 import { UgeKalender, VigtigstIDag } from "@/components/platform/oversigt/UgeKalender";
 import { avatarUrl } from "@/lib/avatar";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
-
-// Example courses for the lab (pictures from Marco).
-const COURSES = [
-  { t: "Byg en app med Claude", img: "/img/kort-app.webp", done: 3, total: 8, min: 40 },
-  { t: "Din første AI-automation", img: "/img/kort-automation.webp", done: 1, total: 6, min: 50 },
-  { t: "Rediger video med Claude Code", img: "/img/kort-video.webp", done: 0, total: 5, min: 45 },
-];
 
 // Example tools for the role "Ledelse" (later: from the job chosen at sign-up).
 const TOOLS = [
@@ -37,7 +31,7 @@ async function Content() {
   const hello = hour < 10 ? "Godmorgen" : hour < 18 ? "Goddag" : "Godaften";
   const name = photo ? "Marco" : first;
   return (
-    <div data-pf-cream className="-mb-6 flex flex-col gap-4">
+    <div data-pf-cream data-dash className="-mb-6 flex flex-col gap-4">
       <div className="flex gap-4 pr-[340px]">
         <div className="flex flex-1 flex-col gap-4">
           <div className="-mt-1 h-[178px] [&>*]:h-full [&>*]:!min-h-0"><Hero compact noPerson greeting={name ? `${hello}, ${name}` : hello} href="/forloeb" photo={photo} /></div>
@@ -50,7 +44,7 @@ async function Content() {
           </div>
           {/* Three empty cards under the welcome card (Marco 2026-11-30); content comes next. */}
           <div className="grid grid-cols-3 gap-4">
-            {COURSES.map((c, k) => (
+            {COURSES.slice(0, 3).map((c, k) => (
               <section key={c.t} className="flex flex-col rounded-[16px] bg-white p-3">
                 <img src={c.img} alt="" className="h-[148px] w-full rounded-[12px] object-cover" />
                 <div className="flex flex-1 flex-col px-1 pb-0.5 pt-2.5">

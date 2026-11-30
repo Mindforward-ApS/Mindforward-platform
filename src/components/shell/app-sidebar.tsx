@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { cache, Suspense, type ReactNode } from "react";
-import { BellIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr";
+import { BellRingingIcon, ChatsCircleIcon, MagnifyingGlassIcon, UserPlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { MobileNav } from "@/components/platform/shell/mobile-nav";
 import { SlimToggle } from "@/components/platform/shell/SlimToggle";
 import { NavList, PromoCard, StaticNavList, type NavItem } from "@/components/platform/shell/sidebar-nav";
+import { avatarUrl, MARCO_PHOTO } from "@/lib/avatar";
 import { getMessages } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
@@ -36,7 +37,9 @@ const frameUser = cache(async () => {
   const isCompanyAdmin = membership?.organization.type === "BUSINESS" && (membership.role === "OWNER" || membership.role === "ADMIN");
   const t = getMessages();
   return {
-    name: ctx.user.name?.trim() || ctx.user.email,
+    // Marco's preview login shows his own name and photo (src/lib/avatar.ts).
+    name: avatarUrl(ctx.user) === MARCO_PHOTO ? "Marco Nielsen" : ctx.user.name?.trim() || ctx.user.email,
+    photo: avatarUrl(ctx.user),
     initials: initials(ctx.user.name, ctx.user.email),
     role: membership ? t.orgAdmin.roles[membership.role] : t.platform.shell.privateRole,
     isCompanyAdmin,
@@ -74,7 +77,7 @@ async function UserNav() {
 
 function Promo() {
   const p = getMessages().platform.promo;
-  return <PromoCard title={p.title} body={p.body} cta={p.cta} href="/kalender" />;
+  return <PromoCard title={p.title} body={p.body} cta={p.cta} href="/praestationer" />;
 }
 
 function Brand() {
@@ -108,7 +111,7 @@ async function UserChip() {
   return (
     // Initials, not a face: no invented people.
     <Link href="/konto" className="flex items-center gap-2.5">
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--ink)] text-[0.75rem] font-semibold text-pf-white">{user.initials}</span>
+      {user.photo ? <span className="grid h-11 w-11 place-items-center rounded-full p-[2px]" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}><img src={user.photo} alt="" className="size-full rounded-full border-2 border-[var(--pf-f7f2ee)] object-cover" /></span> : <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--ink)] text-[0.75rem] font-semibold text-pf-white">{user.initials}</span>}
       <span className="hidden leading-tight sm:block">
         <span className="block max-w-[14rem] truncate text-[0.8125rem] font-semibold text-heading">{user.name}</span>
         <span className="block text-[0.6875rem] text-pf-muted">{user.role}</span>
@@ -135,10 +138,15 @@ function TopBar() {
         <MagnifyingGlassIcon size={20} className="shrink-0 text-pf-muted" />
         <input id="topbar-search" name="q" type="search" placeholder={p.searchPlaceholder} className="w-full bg-transparent text-heading outline-none placeholder:text-pf-muted" />
       </form>
-      <div data-topbar-icons className="ml-auto hidden items-center gap-4">
-        <Link href="/beskeder" aria-label={p.notifications} className="relative grid h-9 w-9 place-items-center text-heading">
-          <BellIcon size={20} />
-          <span className="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--coral)] px-1 text-[0.5625rem] font-bold text-pf-white">3</span>
+      {/* Right side of the top bar (Marco 2026-11-30, option 3): notifications, messages and you. Hidden on the
+          dashboard, where the profile panel already has them. */}
+      <div data-topbar-icons className="ml-auto flex items-center gap-3">
+        <Link href="/beskeder" aria-label={p.notifications} className="relative grid size-11 place-items-center rounded-full bg-pf-white text-[#201613] shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_18px_-8px_rgba(32,22,19,.35),0_0_0_1px_rgba(32,22,19,.1)]">
+          <BellRingingIcon size={22} weight="duotone" />
+          <span className="absolute right-2.5 top-2.5 size-2 rounded-full ring-2 ring-pf-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} />
+        </Link>
+        <Link href="/beskeder" aria-label="Beskeder" className="grid size-11 place-items-center rounded-full bg-pf-white text-[#201613] shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_18px_-8px_rgba(32,22,19,.35),0_0_0_1px_rgba(32,22,19,.1)]">
+          <ChatsCircleIcon size={22} weight="duotone" />
         </Link>
         <Suspense fallback={<span className="h-9 w-9 rounded-full bg-[var(--hover-fill)]" />}>
           <UserChip />
@@ -164,8 +172,12 @@ export function AppFrame({ children }: { children: ReactNode }) {
         <Suspense fallback={<StaticNavList items={navItems(false)} label={t.shell.mainNav} />}>
           <UserNav />
         </Suspense>
-        <div className="mt-auto pt-4">
+        <div className="mt-auto pb-6 pt-4">
           <Promo />
+          {/* Invite a colleague or friend (Marco 2026-11-30). */}
+          <Link href="/virksomhed/medarbejdere" className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-[12px] border border-pf-white/15 text-[0.8125rem] font-bold text-pf-white/85 transition hover:border-pf-white/35 hover:text-pf-white">
+            <UserPlusIcon size={16} weight="bold" />Inviter en kollega eller ven
+          </Link>
         </div>
       </aside>
       <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 py-3 lg:px-3 lg:pr-3">

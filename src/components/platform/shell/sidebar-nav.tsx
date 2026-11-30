@@ -9,7 +9,6 @@ import { usePathname } from "next/navigation";
 import {
   ArrowRightIcon,
   BookOpenIcon,
-  BooksIcon,
   BuildingsIcon,
   CompassIcon,
   FlaskIcon,
@@ -65,7 +64,7 @@ function ItemView({ item, active }: { item: NavItem; active: boolean }) {
     <Link
       href={item.href}
       aria-current={active ? "page" : undefined}
-      className={`flex h-10 items-center gap-3 rounded-[10px] px-3 text-[0.8125rem] font-medium transition-colors ${
+      className={`flex h-10 items-center gap-3 rounded-[10px] px-3 text-[0.8125rem] font-bold transition-colors ${
         active ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"
       }`}
     >
@@ -85,6 +84,7 @@ function ItemView({ item, active }: { item: NavItem; active: boolean }) {
 export function NavList({ items, label }: { items: NavItem[]; label: string }) {
   return (
     <nav aria-label={label} className="flex flex-col gap-1">
+      <svg width="0" height="0" className="absolute" aria-hidden><defs><linearGradient id="navFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFC542" /><stop offset=".5" stopColor="#FF7A2F" /><stop offset="1" stopColor="#EC333B" /></linearGradient></defs></svg>
       {items.map((i) => (
         <Fragment key={i.href}>
           {i.divider && <div aria-hidden className="mx-3 my-2 h-px bg-pf-white/10" />}
@@ -109,16 +109,20 @@ export function StaticNavList({ items, label }: { items: NavItem[]; label: strin
   );
 }
 
-export function PromoCard({ title, body, cta, href }: { title: string; body: string; cta: string; href: string }) {
+// Bottom card in the sidebar (Marco 2026-11-30): your level and the way to the next one, in the sidebar's own style.
+export function PromoCard({ href }: { title?: string; body?: string; cta?: string; href: string }) {
+  const pct = 62;
   return (
-    <div className="relative overflow-hidden rounded-[12px] bg-pf-white/[0.06] p-4 ring-1 ring-pf-white/10">
-      <div className="max-w-[9.5rem] text-[0.875rem] leading-snug font-semibold text-pf-white">{title}</div>
-      <div className="mt-1 text-[0.6875rem] text-pf-white/60">{body}</div>
-      <Link href={href} className="mt-3 inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-[var(--coral)]">
-        {cta} <ArrowRightIcon size={11} />
+    <div className="rounded-[14px] border-[0.5px] border-pf-white/45 p-4">
+      <div className="text-[0.6875rem] font-medium text-pf-white/60">Dit niveau</div>
+      <div className="mt-0.5 text-[1.125rem] font-bold leading-tight text-pf-white">Begynder</div>
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-pf-white/10">
+        <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} />
+      </div>
+      <div className="mt-1.5 text-[0.6875rem] text-pf-white/60">160 point til Øvet</div>
+      <Link href={href} className="mt-3 inline-flex items-center gap-1 text-[0.75rem] font-bold text-pf-white/75 hover:text-pf-white">
+        Se dine præstationer <ArrowRightIcon size={11} weight="bold" />
       </Link>
-      <BooksIcon size={84} weight="duotone" className="pointer-events-none absolute -right-2 -bottom-3 text-[var(--coral)]" />
-      <div className="h-12" />
     </div>
   );
 }
