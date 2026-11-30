@@ -146,6 +146,7 @@ export function Leaderboard() {
   const meRank = ranked.findIndex((p) => p.name === ME);
   const rows = meRank >= 10 ? [...top, ranked[meRank]] : top;
   const me = BOARD.find((p) => p.name === ME)!;
+  const myRank = [...BOARD].sort((a, b) => b.points - a.points).findIndex((p) => p.name === ME) + 1;
   const podium = [ranked[1], ranked[0], ranked[2]];
 
   return (
@@ -158,18 +159,19 @@ export function Leaderboard() {
       <section className="relative -mt-[68px] shrink-0 overflow-hidden px-4 pt-[88px] md:px-8" style={{ background: "radial-gradient(50% 70% at 52% 30%, rgba(255,190,150,.45) 0%, rgba(255,190,150,0) 70%), radial-gradient(40% 60% at 100% 100%, rgba(255,214,190,.6) 0%, rgba(255,214,190,0) 70%), linear-gradient(180deg,#fbf1ea 0%,#f8ece4 100%)" }}>
         {CONFETTI.map(([x, y, r, c], k) => <span key={k} aria-hidden className="absolute hidden h-[5px] w-[16px] md:block rounded-[2px]" style={{ left: `${x}%`, top: `${y}%`, transform: `rotate(${r}deg)`, background: c, opacity: 0.85 }} />)}
         <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row">
-          <div className="max-w-[460px]">
+          <div className="max-w-[460px] -translate-y-6">
                         <h1 className="mt-2 text-[32px] md:text-[42px] font-extrabold leading-[1.08] tracking-[-0.035em]">Se hvor du ligger<br />blandt alle kolleger</h1>
             <p className="mt-3 max-w-[400px] text-[15px] leading-relaxed text-heading/85">Gennemfør forløb, optjen point og klatr op ad listen. Vis hvad du kan!</p>
           </div>
           <div className="w-[244px] shrink-0 rounded-[18px] bg-pf-white/90 p-5 shadow-[0_12px_30px_-16px_rgba(32,22,19,.25)] ring-1 ring-[rgba(32,22,19,.05)]">
             <span className="flex items-center gap-2 text-[14px] font-medium"><StarIcon weight="fill" size={20} className="text-[#f5b81c]" />Din score</span>
             <div className="mt-1.5 flex items-baseline gap-3"><b className="text-[30px] font-extrabold tracking-[-0.02em]">{nf.format(me.points)}</b><span className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-[var(--pf-5cbf8f)]"><ArrowUpIcon size={12} weight="bold" />+120</span></div>
-            <svg viewBox="0 0 200 50" className="mt-1 h-[52px] w-full" aria-hidden>
-              <defs><linearGradient id="lb-spark" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#f0743a" stopOpacity=".28" /><stop offset="1" stopColor="#f0743a" stopOpacity="0" /></linearGradient></defs>
-              <path d="M0 40 C 20 30, 30 34, 45 36 S 70 26, 85 30 S 110 38, 125 32 S 150 22, 165 24 S 185 8, 200 4 L 200 50 L 0 50 Z" fill="url(#lb-spark)" />
-              <path d="M0 40 C 20 30, 30 34, 45 36 S 70 26, 85 30 S 110 38, 125 32 S 150 22, 165 24 S 185 8, 200 4" fill="none" stroke="#f0743a" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
+            {/* Your place instead of a curve (Marco 2026-11-30): where you are and whether you are climbing. */}
+            <div className="mt-3 border-t border-[rgba(32,22,19,.07)] pt-3">
+              <p className="text-[13px] text-heading/60">Din placering</p>
+              <p className="mt-0.5 flex items-baseline gap-2"><b className="text-[22px] font-extrabold tracking-[-0.02em]">Nr. {myRank}</b><span className="text-[13px] text-heading/60">af {BOARD.length}</span></p>
+              <p className="mt-1 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[var(--pf-5cbf8f)]"><ArrowUpIcon size={12} weight="bold" />2 pladser op denne uge</p>
+            </div>
           </div>
         </div>
         {/* Sofia stands behind the winner; only her upper body shows above the podium. */}
