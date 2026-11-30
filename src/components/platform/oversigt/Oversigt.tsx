@@ -107,7 +107,7 @@ const EXAMPLE_FEEDBACK: NonNullable<OversigtData["feedback"]> = {
 function Fokuskort({ feedback }: { feedback: OversigtData["feedback"] }) {
   const f = feedback ?? EXAMPLE_FEEDBACK;
   return (
-    <div className={`${card} flex min-h-[200px] flex-col`}>
+    <div className={`${card} flex min-h-[200px] flex-col overflow-hidden xl:min-h-0`}>
       <div className="flex items-start justify-between gap-3">
         <div><h4 className="text-[15.5px] font-semibold leading-[1.2] tracking-[-0.01em] text-heading">Seneste feedback</h4><small className="mt-px block text-[11.5px] text-pf-muted">Fra øvemiljøet · {f.when}</small></div>
         <div className="flex items-center gap-2">
@@ -115,7 +115,7 @@ function Fokuskort({ feedback }: { feedback: OversigtData["feedback"] }) {
           <Link href={f.href} className="inline-flex h-7 items-center gap-1 rounded-[8px] bg-[var(--pf-f3eeeb)] px-3 text-[11.5px] font-medium text-heading hover:bg-[var(--pf-ebe4e0)]">Se opgaven <ArrowRightIcon size={12} /></Link>
         </div>
       </div>
-      <div className="mt-3 grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-[170px_1fr_1fr]">
+      <div className="mt-3 grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-[140px_1fr_1fr] [&>*]:min-h-0 [&>*]:overflow-hidden">
         <div className="flex flex-col justify-between rounded-[12px] p-3.5 text-pf-white" style={{ background: "linear-gradient(140deg, var(--pf-3a2722) 0%, var(--pf-201613) 100%)" }}>
           <p className="text-[11px] leading-snug text-pf-white/70">{f.title}</p>
           <p className="flex items-baseline gap-1"><span className="text-[34px] font-semibold leading-none tracking-[-0.04em]">{f.score}</span><span className="text-[12px] text-pf-white/60">/ 100</span></p>
@@ -146,7 +146,7 @@ function Praestation({ progress }: { progress: OversigtData["progress"] }) {
   const R = 44, C = 2 * Math.PI * R;
   let acc = 0;
   return (
-    <div className={`${card} flex min-h-[200px] flex-col`}>
+    <div className={`${card} flex min-h-[200px] flex-col overflow-hidden xl:min-h-0`}>
       <CardHead title="Fremskridt" sub={`${total} lektioner i alt`} />
       <div className="mt-2 flex flex-1 items-center gap-5">
         <div className="relative size-[112px] shrink-0">
@@ -199,9 +199,9 @@ export function Oversigt({ data }: { data: OversigtData }) {
     // with a clear edge, and the cards fill the full width (Marco 2026-11-02).
     // xl: two columns (Marco 2026-11-30): the cards on the left, the day panel (profile, calendar, today's tasks) on the right,
     // both filling the window from under the top bar to the bottom.
-    <div data-pf-cream data-pf-fill data-pf-dagpanel className="flex flex-col gap-3 xl:grid xl:h-[max(720px,calc(100svh-5.9rem))] xl:grid-cols-[1fr_330px]">
-      <div className="flex min-h-0 flex-col gap-3 xl:grid xl:grid-rows-[284fr_230fr_200fr_auto]">
-        <section className="min-h-[284px] xl:min-h-0 [&>*]:h-full"><Hero greeting={data.greeting} href={data.continueHref} /></section>
+    <div data-pf-cream data-pf-fill data-pf-dagpanel className="flex flex-col gap-3 xl:grid xl:h-[max(720px,calc(100svh-5.9rem))] xl:grid-cols-[1fr_300px]">
+      <div className="flex min-h-0 flex-col gap-3 xl:grid xl:h-full xl:grid-rows-[284fr_230fr_200fr_auto] xl:overflow-hidden">
+        <section className="min-h-[284px] xl:min-h-0 [&>*]:h-full xl:[&>*]:min-h-0"><Hero greeting={data.greeting} href={data.continueHref} /></section>
         <section className="grid min-h-0 gap-3 xl:grid-cols-[1fr_1.76fr] [&>*]:min-h-[230px] xl:[&>*]:min-h-0"><Oevetid nextTask={data.nextTask} /><MineKurser courses={data.courses} className="min-h-[230px] xl:min-h-0" /></section>
         <section className="grid min-h-0 gap-3 xl:grid-cols-[1.76fr_1fr] [&>*]:min-h-[200px] xl:[&>*]:min-h-0"><Fokuskort feedback={data.feedback} /><Praestation progress={data.progress} /></section>
         <Streak streak={data.streak} />
