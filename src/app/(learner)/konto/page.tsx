@@ -14,7 +14,12 @@ import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { Indstillinger } from "@/components/platform/indstillinger/Indstillinger";
-import { signOut, switchOrganization } from "./actions";
+import { avatarUrl, PREVIEW_DEMO_EMAIL } from "@/lib/avatar";
+import { subscriptionView } from "@/server/billing/view";
+import { paymentOverview } from "@/server/billing/payment-overview";
+import { Betaling } from "@/components/platform/indstillinger/Betaling";
+import { trainingRemindersEnabled } from "@/server/modules/monthly-queries";
+import { switchOrganization } from "./actions";
 
 async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; fane?: string }> }) {
   const m = getMessages();
@@ -36,49 +41,33 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   });
   const ts = m.sandbox;
   const others = memberships.filter((x) => x.organization.id !== active?.organization.id);
+  // Saved card + recent payments (read-only from Stripe); never shown to learners in a company account.
+  const canSeePayments = Boolean(active && (active.organization.type !== "BUSINESS" || active.role !== "LEARNER"));
+  const [extra, reminders, sub, payments] = await Promise.all([
+    db().user.findUnique({ where: { id: ctx.user.id }, select: { image: true, createdAt: true, twoFactorEnabled: true } }),
+    trainingRemindersEnabled(db(), ctx.user.id),
+    active ? subscriptionView(db(), active.organization.id).catch(() => null) : null,
+    canSeePayments && active ? paymentOverview(db(), active.organization.id) : null,
+  ]);
+  const demo = ctx.user.email === PREVIEW_DEMO_EMAIL;
   const isBusinessAdmin = Boolean(active && active.role !== "LEARNER" && active.organization.type === "BUSINESS");
 
   return (
     <>
       {sp.fejl === "adgang" && <Notice tone="error">{m.business.errors.notAllowed}</Notice>}
-      {/* Platform look (Marco 2026-11-30): tabs on the left, one section at a time; the sections are unchanged. */}
+      {/* Platform look (Marco 2026-11-30): a menu of sections on the left; "Konto" is the default. */}
       <Indstillinger
-        name={ctx.user.name || ctx.user.email}
+        name={demo && ctx.user.name === "Marco Demo" ? "Marco Nielsen" : ctx.user.name || ctx.user.email}
         email={ctx.user.email}
+        photo={avatarUrl({ image: extra?.image, email: ctx.user.email })}
         initials={((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase()}
-        role={active ? t.roles[active.role] : m.platform.shell.privateRole}
+        memberSince={(extra?.createdAt ?? new Date()).toLocaleDateString("da-DK", { month: "short", year: "numeric" })}
+        twoFactor={Boolean(extra?.twoFactorEnabled)}
+        reminders={reminders}
+        abonnement={sub && { planName: sub.planName, statusName: sub.statusName, endDate: sub.endDate, business: sub.org.type === "BUSINESS" }}
         start={sp.fane}
         sektioner={{
-          profil: (
-          <Card
-            title={t.profile.title}
-            description={t.profile.description}
-            footer={
-              <form action={signOut}>
-                <SubmitButton variant="secondary">{m.auth.logout}</SubmitButton>
-              </form>
-            }
-          >
-            <DescriptionList
-              items={[
-                [
-                  t.profile.name,
-                  ctx.user.name || (
-                    <span key="noname" className="text-ink-subtle">
-                      {t.profile.noName}
-                    </span>
-                  ),
-                ],
-                [
-                  t.profile.email,
-                  <span key="email" className="break-all">
-                    {ctx.user.email}
-                  </span>,
-                ],
-              ]}
-            />
-          </Card>
-          ),
+          betaling: canSeePayments ? <Betaling data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} /> : null,
           organisation: (
           <Card
             title={t.organization.title}

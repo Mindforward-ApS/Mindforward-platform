@@ -1,65 +1,373 @@
 "use client";
 
-// Indstillinger (Marco 2026-11-30): the same settings as before (profile, organisation, reminders, training, subscription
-// and data, legal), now in the platform look: a profile header and a tab list on the left, one section at a time on the
-// right. The sections themselves are the existing, working server components passed in from the page.
-import { useState, type ReactNode } from "react";
-import { BellIcon, BookOpenIcon, BuildingsIcon, CreditCardIcon, PaletteIcon, ScalesIcon, UserIcon } from "@phosphor-icons/react";
+// Indstillinger (Marco 2026-11-30, his own design): a menu of sections on the left, one section on the right. "Konto"
+// is the default: a brown profile banner, account details, profile photo, security, learning preferences and
+// notifications. The existing, working server sections (organisation, reminders, training, data, legal) are passed in
+// from the page and shown under the matching menu item. The page never scrolls; a tall section scrolls inside itself.
+import Image from "next/image";
+import Link from "next/link";
+import { useRef, useState, useTransition, type ReactNode } from "react";
+import {
+  BellIcon, CameraIcon, CaretDownIcon, CaretRightIcon, CheckIcon, CreditCardIcon, EnvelopeSimpleIcon, GlobeIcon,
+  GraduationCapIcon, ImageIcon, LinkIcon, MoonIcon, PencilSimpleIcon, PlusIcon, ShieldCheckIcon, SignOutIcon, TrashIcon,
+  UploadSimpleIcon, UserIcon, UsersThreeIcon, XIcon,
+} from "@phosphor-icons/react";
+import { signOut, updateName } from "@/app/(learner)/konto/actions";
+import { setTrainingReminders } from "@/app/(learner)/konto/paamindelser/actions";
 
-export interface IndstillingerSektioner { profil: ReactNode; organisation: ReactNode; notifikationer: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
+const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
+const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 text-[14px] outline-none transition focus:border-[#FF7A2F]";
+const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#faf7f5]";
 
-const TABS = [
-  { k: "profil", t: "Profil", Icon: UserIcon },
-  { k: "organisation", t: "Organisation", Icon: BuildingsIcon },
-  { k: "notifikationer", t: "Notifikationer", Icon: BellIcon },
-  { k: "udseende", t: "Udseende", Icon: PaletteIcon },
-  { k: "traening", t: "Træning", Icon: BookOpenIcon },
-  { k: "data", t: "Abonnement og data", Icon: CreditCardIcon },
-  { k: "juridisk", t: "Juridisk og privatliv", Icon: ScalesIcon },
+export interface IndstillingerSektioner { betaling: ReactNode; organisation: ReactNode; notifikationer: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
+export interface Abonnement { planName: string; statusName: string; endDate: string | null; business: boolean }
+
+const MENU = [
+  { k: "konto", t: "Konto", s: "Profil, login og sikkerhed", Icon: UserIcon },
+  { k: "laering", t: "Læringspræferencer", s: "Tilpas din læring og anbefalinger", Icon: GraduationCapIcon },
+  { k: "notifikationer", t: "Notifikationer", s: "Vælg hvad du vil have besked om", Icon: BellIcon },
+  { k: "udseende", t: "Udseende", s: "Tema, farver og visning", Icon: MoonIcon },
+  { k: "privatliv", t: "Privatliv & data", s: "Dine data og samtykker", Icon: ShieldCheckIcon },
+  { k: "abonnement", t: "Abonnement", s: "Plan, betaling og fakturaer", Icon: CreditCardIcon },
+  { k: "teams", t: "Teams & organisationer", s: "Administrér dine teams", Icon: UsersThreeIcon },
+  { k: "integrationer", t: "Integrationer", s: "Forbind eksterne værktøjer", Icon: LinkIcon },
+  { k: "sprog", t: "Sprog & region", s: "Sprog, tidszone og format", Icon: GlobeIcon },
 ] as const;
-type Tab = (typeof TABS)[number]["k"];
+type Sektion = (typeof MENU)[number]["k"];
+// Old ?fane= keys still open the matching section.
+const OLD: Record<string, Sektion> = { profil: "konto", organisation: "teams", traening: "laering", data: "privatliv", juridisk: "privatliv" };
 
-function Udseende() {
-  const [figs, setFigs] = useState(() => { try { return localStorage.getItem("figurer") !== "fra"; } catch { return true; } });
-  const toggle = () => { const v = !figs; setFigs(v); try { localStorage.setItem("figurer", v ? "til" : "fra"); } catch {} };
+const LEVELS = ["Begynder", "Øvet", "Erfaren", "Ekspert"];
+const GOALS = ["AI & automatisering", "Produktivitet", "Karriereudvikling", "Skrivning og kommunikation", "Ledelse med AI"];
+const HOURS = ["Under 1 time", "1–2 timer", "3–5 timer", "Over 5 timer"];
+const STYLES = ["Praktisk (hands-on)", "Korte videoer", "Læsning og guides", "Blandet"];
+
+function Toggle({ on, onClick, label }: { on: boolean; onClick: () => void; label: string }) {
   return (
-    <section className="rounded-[20px] bg-pf-white p-6">
-      <h2 className="text-[19px] font-bold">Udseende</h2>
-      <p className="mt-1 text-[13px] text-pf-muted">Vælg, hvordan platformen ser ud for dig.</p>
-      <div className="mt-5 flex items-center justify-between gap-4 rounded-[14px] bg-[var(--pf-f7f2ee)] px-4 py-3.5">
-        <span className="leading-tight"><b className="block text-[14px]">Vis Sofia og Miwa</b><span className="text-[12.5px] text-pf-muted">Slå figurerne fra for et mere professionelt look. Miwa kan du stadig chatte med.</span></span>
-        <button type="button" role="switch" aria-checked={figs} onClick={toggle} className={`relative h-6 w-11 shrink-0 rounded-full transition ${figs ? "bg-[var(--coral)]" : "bg-[var(--pf-ebe4e0)]"}`}>
-          <span className={`absolute top-0.5 size-5 rounded-full bg-pf-white shadow transition-all ${figs ? "left-[22px]" : "left-0.5"}`} />
-        </button>
+    <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={onClick} className="relative h-6 w-11 shrink-0 rounded-full transition" style={{ background: on ? ORANGE : "var(--pf-ebe4e0)" }}>
+      <span className={`absolute top-0.5 size-5 rounded-full bg-pf-white shadow transition-all ${on ? "left-[22px]" : "left-0.5"}`} />
+    </button>
+  );
+}
+
+function Check({ on, onClick, children, disabled }: { on: boolean; onClick: () => void; children: ReactNode; disabled?: boolean }) {
+  return (
+    <button type="button" role="checkbox" aria-checked={on} onClick={onClick} disabled={disabled} className="flex items-center gap-3 text-left text-[14px] disabled:opacity-60">
+      <span className={`grid size-[18px] shrink-0 place-items-center rounded-[5px] ${on ? "text-pf-white" : "border-[1.5px] border-heading/25"}`} style={on ? { background: ORANGE } : undefined}>{on && <CheckIcon size={12} weight="bold" />}</span>
+      {children}
+    </button>
+  );
+}
+
+function Select({ label, value, options, onChange }: { label: string; value: string; options: readonly string[]; onChange: (v: string) => void }) {
+  return (
+    <label className="block min-w-0">
+      <span className="mb-1 block text-[13px] font-semibold">{label}</span>
+      <span className="relative block">
+        <select value={value} onChange={(e) => onChange(e.target.value)} className={`${FIELD} appearance-none pr-9`}>{options.map((o) => <option key={o}>{o}</option>)}</select>
+        <CaretDownIcon size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+      </span>
+    </label>
+  );
+}
+
+function CardHead({ Icon, title, children }: { Icon: typeof UserIcon; title: string; children?: ReactNode }) {
+  return (
+    <div className="flex h-7 items-center justify-between">
+      <h2 className="flex items-center gap-2.5 text-[17px] font-bold"><Icon size={22} />{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+function Photo({ src, initials, size, ring }: { src: string | null; initials: string; size: number; ring?: boolean }) {
+  return (
+    <span className="relative block shrink-0 rounded-full" style={{ width: size, height: size, padding: ring ? 3 : 0, background: ring ? ORANGE : undefined }}>
+      <span className={`relative grid size-full place-items-center overflow-hidden rounded-full bg-[var(--ink)] font-semibold text-pf-white ${ring ? "ring-[3px] ring-pf-white" : ""}`} style={{ fontSize: size * 0.32 }}>
+        {src ? <Image src={src} alt="" fill sizes={`${size}px`} className="object-cover" unoptimized={!src.startsWith("/")} /> : initials}
+      </span>
+    </span>
+  );
+}
+
+// Learning preferences: local to this page for now (no backend field yet).
+function useLearning() {
+  const [level, setLevel] = useState("Begynder");
+  const [goals, setGoals] = useState(["AI & automatisering", "Produktivitet", "Karriereudvikling"]);
+  const [hours, setHours] = useState("3–5 timer");
+  const [style, setStyle] = useState("Praktisk (hands-on)");
+  return { level, setLevel, goals, setGoals, hours, setHours, style, setStyle };
+}
+type Learning = ReturnType<typeof useLearning>;
+
+function ForetrukkenLaering({ l }: { l: Learning }) {
+  const next = GOALS.find((g) => !l.goals.includes(g));
+  return (
+    <section className={`${CARD} flex flex-col px-5 py-4`}>
+      <CardHead Icon={GraduationCapIcon} title="Foretrukken læring" />
+      <div className="mt-2 grid grid-cols-[128px_minmax(0,1fr)] gap-x-4">
+        <Select label="Dit niveau" value={l.level} options={LEVELS} onChange={l.setLevel} />
+        <div className="min-w-0">
+          <span className="mb-1 block text-[13px] font-semibold">Læringsmål</span>
+          <div className="flex flex-wrap gap-1.5">
+            {l.goals.map((g) => (
+              <span key={g} className="inline-flex h-7 items-center gap-1 rounded-full bg-[#ffe9da] pl-2.5 pr-1.5 text-[12.5px] font-medium text-[#d9541e]">
+                {g}<button type="button" aria-label={`Fjern ${g}`} onClick={() => l.setGoals(l.goals.filter((x) => x !== g))} className="grid size-4 place-items-center rounded-full hover:bg-pf-white/70"><XIcon size={11} weight="bold" /></button>
+              </span>
+            ))}
+            {next && <button type="button" onClick={() => l.setGoals([...l.goals, next])} className="inline-flex h-7 items-center gap-1 rounded-full border border-dashed border-heading/25 px-2.5 text-[12.5px] font-medium hover:bg-[#faf7f5]"><PlusIcon size={11} weight="bold" />Tilføj</button>}
+          </div>
+        </div>
+      </div>
+      <div className="mt-auto grid grid-cols-2 gap-4 pt-2">
+        <Select label="Tidsforbrug pr. uge" value={l.hours} options={HOURS} onChange={l.setHours} />
+        <Select label="Læringsstil" value={l.style} options={STYLES} onChange={l.setStyle} />
       </div>
     </section>
   );
 }
 
-export function Indstillinger({ name, email, initials, role, sektioner, start }: { name: string; email: string; initials: string; role: string; sektioner: IndstillingerSektioner; start?: string }) {
-  const [tab, setTab] = useState<Tab>(TABS.some((x) => x.k === start) ? (start as Tab) : "profil");
+function NotifikationsIndstillinger({ reminders, onEdit }: { reminders: boolean; onEdit?: () => void }) {
+  const [on, setOn] = useState({ nye: true, community: true, team: true, produkt: false });
+  const [pending, start] = useTransition();
+  // "Påmindelser om læring" is the real monthly reminder setting.
+  const flipReminders = () => start(async () => { const fd = new FormData(); fd.set("enabled", reminders ? "0" : "1"); await setTrainingReminders(fd); });
+  const flip = (k: keyof typeof on) => setOn((o) => ({ ...o, [k]: !o[k] }));
   return (
-    <div className="flex flex-col gap-5 pb-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-0">
-      <h1 className="text-[30px] font-bold tracking-[-0.02em]">Indstillinger</h1>
-      <div className="grid min-h-0 flex-1 gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className="flex flex-col rounded-[20px] bg-pf-white p-4">
-          <div className="flex items-center gap-3 border-b border-[var(--pf-f3eeeb)] px-1 pb-4">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--ink)] text-[16px] font-semibold text-pf-white">{initials}</span>
-            <span className="min-w-0 leading-tight"><b className="block truncate text-[14.5px]">{name}</b><span className="block truncate text-[12px] text-pf-muted">{email}</span><span className="mt-1 inline-block rounded-full bg-[var(--pf-f3eeeb)] px-2 py-0.5 text-[10.5px] font-semibold">{role}</span></span>
-          </div>
-          <nav aria-label="Indstillinger" className="mt-3 flex flex-col gap-0.5">
-            {TABS.map(({ k, t, Icon }) => (
-              <button key={k} type="button" onClick={() => setTab(k)} aria-current={tab === k ? "page" : undefined}
-                className={`flex h-10 items-center gap-3 rounded-[10px] px-3 text-left text-[13.5px] font-medium transition ${tab === k ? "bg-[var(--coral)] text-pf-white" : "text-heading hover:bg-[var(--pf-f7f2ee)]"}`}>
-                <Icon size={17} weight={tab === k ? "fill" : "regular"} />{t}
-              </button>
-            ))}
-          </nav>
-        </aside>
-        {/* The section fills the rest of the page; long sections scroll inside. */}
-        <div className="min-h-0 min-w-0 overflow-y-auto rounded-[20px] [&>*]:min-h-full">
-          {tab === "udseende" ? <Udseende /> : sektioner[tab]}
+    <section className={`${CARD} flex flex-col px-5 py-4`}>
+      <CardHead Icon={BellIcon} title="Notifikationsindstillinger">{onEdit && <button type="button" onClick={onEdit} className={GHOST}><PencilSimpleIcon size={14} />Redigér</button>}</CardHead>
+      <div className="mt-3 flex flex-col gap-2.5">
+        <Check on={on.nye} onClick={() => flip("nye")}>Nye forløb og indhold</Check>
+        <Check on={reminders} onClick={flipReminders} disabled={pending}>Påmindelser om læring</Check>
+        <Check on={on.community} onClick={() => flip("community")}>Aktivitet i community (omtaler, svar osv.)</Check>
+        <Check on={on.team} onClick={() => flip("team")}>Team- og organisationsopdateringer</Check>
+        <Check on={on.produkt} onClick={() => flip("produkt")}>Produktnyheder og opdateringer</Check>
+      </div>
+    </section>
+  );
+}
+
+function Konto({ name, email, photo, setPhoto, initials, memberSince, twoFactor, reminders, l, go }: {
+  name: string; email: string; photo: string | null; setPhoto: (p: string | null) => void; initials: string; memberSince: string;
+  twoFactor: boolean; reminders: boolean; l: Learning; go: (s: Sektion) => void;
+}) {
+  const [edit, setEdit] = useState(false);
+  const [draft, setDraft] = useState({ name, title: "", about: "" });
+  const [saved, setSaved] = useState({ name, title: "", about: "" });
+  const [tfa, setTfa] = useState(twoFactor);
+  const [pending, start] = useTransition();
+  const file = useRef<HTMLInputElement>(null);
+  const v = edit ? draft : saved;
+
+  function save() {
+    const next = { ...draft, name: draft.name.trim() || saved.name };
+    start(async () => {
+      if (next.name !== saved.name) { const fd = new FormData(); fd.set("name", next.name); await updateName(fd); }
+      setSaved(next); setDraft(next); setEdit(false);
+    });
+  }
+  function pick(e: React.ChangeEvent<HTMLInputElement>) {
+    const f = e.target.files?.[0];
+    if (f) setPhoto(URL.createObjectURL(f));
+    e.target.value = "";
+  }
+
+  return (
+    <div className="grid h-full grid-rows-[104px_auto_auto_minmax(min-content,1fr)] gap-3">
+      <input ref={file} type="file" accept="image/*" className="hidden" onChange={pick} />
+
+      {/* Banner */}
+      <section className="relative flex items-center gap-6 overflow-hidden rounded-[22px] px-8 text-pf-white" style={{ background: BROWN }}>
+        <svg aria-hidden viewBox="0 0 600 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-y-0 right-0 h-full w-[62%]">
+          <defs><linearGradient id="ind-wave" x1="0" x2="1"><stop offset="0" stopColor="#FF7A2F" stopOpacity="0" /><stop offset="0.6" stopColor="#FF7A2F" stopOpacity="0.55" /><stop offset="1" stopColor="#EC333B" stopOpacity="0.35" /></linearGradient></defs>
+          <path d="M0 120 C 180 120, 300 70, 420 30 S 560 -10, 600 0 L 600 120 Z" fill="url(#ind-wave)" opacity="0.35" />
+          <path d="M0 120 C 200 110, 320 60, 440 24 S 570 -6, 600 -4" fill="none" stroke="url(#ind-wave)" strokeWidth="2.5" />
+        </svg>
+        <span className="relative">
+          <Photo src={photo} initials={initials} size={82} ring />
+          <button type="button" aria-label="Skift profilbillede" onClick={() => file.current?.click()} className="absolute -bottom-0.5 -right-0.5 grid size-8 place-items-center rounded-full bg-pf-white text-heading shadow-md hover:bg-[#faf7f5]"><CameraIcon size={16} weight="fill" /></button>
+        </span>
+        <span className="relative min-w-0 flex-1 leading-tight">
+          <b className="block truncate text-[28px] font-extrabold tracking-[-0.02em]">{saved.name}</b>
+          <span className="mt-1.5 block text-[14px] text-pf-white/75">Medlem siden {memberSince}</span>
+        </span>
+        <span className="relative text-[22px] font-extrabold tracking-[-0.02em]">Mind<span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>forward</span></span>
+      </section>
+
+      {/* Account details */}
+      <section className={`${CARD} flex flex-col px-5 py-4`}>
+        <CardHead Icon={UserIcon} title="Kontooplysninger">
+          {edit ? (
+            <span className="flex gap-2">
+              <button type="button" onClick={() => { setDraft(saved); setEdit(false); }} className={GHOST}>Annullér</button>
+              <button type="button" onClick={save} disabled={pending} className="inline-flex h-8 items-center gap-1.5 rounded-[10px] px-3.5 text-[13px] font-semibold text-pf-white disabled:opacity-60" style={{ background: ORANGE }}><CheckIcon size={14} weight="bold" />Gem</button>
+            </span>
+          ) : (
+            <button type="button" onClick={() => setEdit(true)} className={GHOST}><PencilSimpleIcon size={14} />Redigér</button>
+          )}
+        </CardHead>
+        <div className="mt-2 grid flex-1 grid-cols-2 grid-rows-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5">
+          <label className="block"><span className="mb-1 block text-[13px] font-semibold">Fulde navn</span><input value={v.name} readOnly={!edit} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className={FIELD} /></label>
+          <label className="block"><span className="mb-1 block text-[13px] font-semibold">E-mail</span><input value={email} readOnly className={FIELD} /></label>
+          <label className="block"><span className="mb-1 block text-[13px] font-semibold">Titel (valgfri)</span><input value={v.title} readOnly={!edit} placeholder={edit ? "Fx AI Builder & Learner" : "Ingen titel"} onChange={(e) => setDraft({ ...draft, title: e.target.value })} className={FIELD} /></label>
+          <label className="flex flex-col"><span className="mb-1 block text-[13px] font-semibold">Om mig (valgfri)</span><textarea value={v.about} readOnly={!edit} placeholder={edit ? "Skriv et par linjer om dig selv" : "Ikke udfyldt"} onChange={(e) => setDraft({ ...draft, about: e.target.value })} rows={2} className={`${FIELD} h-auto min-h-[52px] flex-1 resize-none py-2 leading-snug`} /></label>
         </div>
+      </section>
+
+      {/* Photo + security */}
+      <div className="grid grid-cols-2 gap-3">
+        <section className={`${CARD} flex flex-col px-5 py-4`}>
+          <CardHead Icon={ImageIcon} title="Profilbillede" />
+          <div className="mt-2 flex flex-1 items-center gap-5">
+            <Photo src={photo} initials={initials} size={80} />
+            <div className="min-w-0">
+              <p className="text-[13px] leading-snug text-heading/60">Brug et personligt billede, så andre nemt kan genkende dig i community og teams.</p>
+              <div className="mt-3 flex gap-2">
+                <button type="button" onClick={() => file.current?.click()} className="inline-flex h-9 items-center gap-1.5 rounded-[10px] px-4 text-[13.5px] font-semibold text-pf-white shadow-[0_8px_18px_-10px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><UploadSimpleIcon size={15} weight="bold" />Upload nyt</button>
+                <button type="button" onClick={() => setPhoto(null)} disabled={!photo} className={`${GHOST} h-9 disabled:opacity-50`}><TrashIcon size={15} />Fjern</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className={`${CARD} flex flex-col px-5 py-4`}>
+          <CardHead Icon={ShieldCheckIcon} title="Sikkerhed">
+            <form action={signOut}><button type="submit" className={GHOST}><SignOutIcon size={14} />Log ud</button></form>
+          </CardHead>
+          <div className="mt-2 flex flex-1 flex-col justify-center divide-y divide-[#f3eeeb]">
+            <div className="flex items-center gap-3.5 py-2">
+              <EnvelopeSimpleIcon size={22} className="shrink-0" />
+              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">Login med link på mail</b><span className="text-[12.5px] text-heading/60">Du logger ind uden adgangskode</span></span>
+            </div>
+            <div className="flex items-center gap-3.5 py-2">
+              <ShieldCheckIcon size={22} className="shrink-0" />
+              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">To-faktor-godkendelse (2FA)</b><span className="text-[12.5px] text-heading/60">Ekstra sikkerhed til din konto</span></span>
+              <Toggle on={tfa} onClick={() => setTfa(!tfa)} label="To-faktor-godkendelse" />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Learning + notifications */}
+      <div className="grid grid-cols-2 gap-3">
+        <ForetrukkenLaering l={l} />
+        <NotifikationsIndstillinger reminders={reminders} onEdit={() => go("notifikationer")} />
+      </div>
+    </div>
+  );
+}
+
+function Udseende() {
+  const [figs, setFigs] = useState(() => { try { return localStorage.getItem("figurer") !== "fra"; } catch { return true; } });
+  const toggle = () => { const v = !figs; setFigs(v); try { localStorage.setItem("figurer", v ? "til" : "fra"); } catch {} };
+  return (
+    <section className={`${CARD} p-5`}>
+      <CardHead Icon={MoonIcon} title="Udseende" />
+      <p className="mt-1 text-[13px] text-heading/60">Vælg, hvordan platformen ser ud for dig.</p>
+      <div className="mt-4 flex items-center justify-between gap-4 rounded-[14px] bg-[#faf7f5] px-4 py-3.5">
+        <span className="leading-tight"><b className="block text-[14px]">Vis Sofia og Miwa</b><span className="text-[12.5px] text-heading/60">Slå figurerne fra for et mere professionelt look. Miwa kan du stadig chatte med.</span></span>
+        <Toggle on={figs} onClick={toggle} label="Vis Sofia og Miwa" />
+      </div>
+    </section>
+  );
+}
+
+function LinkRow({ href, t, s }: { href: string; t: string; s: string }) {
+  return (
+    <Link href={href} className="group flex items-center gap-3 py-3">
+      <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{t}</b><span className="text-[12.5px] text-heading/60">{s}</span></span>
+      <CaretRightIcon size={16} className="transition-transform group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
+function AbonnementKort({ a }: { a: Abonnement | null }) {
+  return (
+    <section className={`${CARD} p-5`}>
+      <CardHead Icon={CreditCardIcon} title="Abonnement" />
+      {a ? (
+        <dl className="mt-4 grid grid-cols-3 gap-3">
+          {[["Plan", a.planName], ["Status", a.statusName], ["Adgang til", a.endDate ?? "–"]].map(([k, val]) => (
+            <div key={k} className="rounded-[14px] bg-[#faf7f5] px-4 py-3"><dt className="text-[12.5px] text-heading/60">{k}</dt><dd className="mt-0.5 text-[15px] font-bold">{val}</dd></div>
+          ))}
+        </dl>
+      ) : (
+        <p className="mt-2 text-[13px] text-heading/60">Du er ikke tilknyttet en konto med abonnement.</p>
+      )}
+      <Link href={a?.business ? "/virksomhed/abonnement" : "/konto/abonnement"} className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[10px] px-4 text-[13.5px] font-semibold text-pf-white" style={{ background: ORANGE }}>Se plan, betaling og fakturaer<CaretRightIcon size={14} weight="bold" /></Link>
+    </section>
+  );
+}
+
+function Integrationer() {
+  return (
+    <section className={`${CARD} p-5`}>
+      <CardHead Icon={LinkIcon} title="Integrationer" />
+      <p className="mt-1 text-[13px] text-heading/60">Fortæl hvilke systemer I bruger, så viser vi de forbindelser, der passer til jer.</p>
+      <div className="mt-2 divide-y divide-[#f3eeeb]">
+        <LinkRow href="/profil/systemer" t="Jeres systemer" s="Vælg de systemer, I arbejder i" />
+        <LinkRow href="/profil/anbefalinger" t="Anbefalede forbindelser" s="Forbindelser til jeres AI-værktøjer" />
+      </div>
+    </section>
+  );
+}
+
+function Sprog() {
+  const [s, setS] = useState({ sprog: "Dansk", zone: "Europa/København", dato: "30.11.2026", uge: "Mandag" });
+  return (
+    <section className={`${CARD} p-5`}>
+      <CardHead Icon={GlobeIcon} title="Sprog & region" />
+      <div className="mt-4 grid grid-cols-2 gap-4">
+        <Select label="Sprog" value={s.sprog} options={["Dansk"]} onChange={(v) => setS({ ...s, sprog: v })} />
+        <Select label="Tidszone" value={s.zone} options={["Europa/København"]} onChange={(v) => setS({ ...s, zone: v })} />
+        <Select label="Datoformat" value={s.dato} options={["30.11.2026", "30-11-2026", "2026-11-30"]} onChange={(v) => setS({ ...s, dato: v })} />
+        <Select label="Ugen starter" value={s.uge} options={["Mandag", "Søndag"]} onChange={(v) => setS({ ...s, uge: v })} />
+      </div>
+    </section>
+  );
+}
+
+export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, twoFactor, reminders, abonnement, sektioner, start }: {
+  name: string; email: string; photo: string | null; initials: string; memberSince: string; twoFactor: boolean; reminders: boolean;
+  abonnement: Abonnement | null; sektioner: IndstillingerSektioner; start?: string;
+}) {
+  const [tab, setTab] = useState<Sektion>(() => (MENU.some((x) => x.k === start) ? (start as Sektion) : (start && OLD[start]) || "konto"));
+  const [photo, setPhoto] = useState(initialPhoto);
+  const l = useLearning();
+  const stack = "flex flex-col gap-3";
+  const body: Record<Sektion, ReactNode> = {
+    konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} twoFactor={twoFactor} reminders={reminders} l={l} go={setTab} />,
+    laering: <div className={stack}><div className="grid min-h-[236px]"><ForetrukkenLaering l={l} /></div>{sektioner.traening}</div>,
+    notifikationer: <div className={stack}><div className="grid min-h-[236px]"><NotifikationsIndstillinger reminders={reminders} /></div>{sektioner.notifikationer}</div>,
+    udseende: <Udseende />,
+    privatliv: <div className={stack}>{sektioner.data}{sektioner.juridisk}</div>,
+    abonnement: <div className={stack}><AbonnementKort a={abonnement} />{sektioner.betaling}</div>,
+    teams: sektioner.organisation,
+    integrationer: <Integrationer />,
+    sprog: <Sprog />,
+  };
+
+  return (
+    <div className="flex flex-col text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+      <h1 className="sr-only">Indstillinger</h1>
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[288px_minmax(0,1fr)]">
+        <nav aria-label="Indstillinger" className={`${CARD} flex min-h-0 flex-col p-2.5`}>
+          {MENU.map(({ k, t, s, Icon }, i) => {
+            const on = tab === k;
+            const line = i > 0 && !on && MENU[i - 1].k !== tab;
+            return (
+              <button key={k} type="button" onClick={() => setTab(k)} aria-current={on ? "page" : undefined}
+                className={`relative flex min-h-[60px] flex-1 items-center gap-3.5 rounded-[14px] px-3.5 text-left transition ${on ? "bg-[#ffe9da]" : "hover:bg-[#faf7f5]"}`}>
+                {line && <span aria-hidden className="absolute inset-x-3.5 top-0 border-t border-[#f3eeeb]" />}
+                <Icon size={24} className={on ? "text-[#d9541e]" : ""} />
+                <span className="min-w-0 leading-tight"><b className={`block text-[14.5px] font-bold ${on ? "text-[#d9541e]" : ""}`}>{t}</b><span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{s}</span></span>
+              </button>
+            );
+          })}
+        </nav>
+        {/* The section fills the rest of the page; a tall section scrolls inside. */}
+        <div className="min-h-0 min-w-0 overflow-y-auto [scrollbar-width:none]">{body[tab]}</div>
       </div>
     </div>
   );

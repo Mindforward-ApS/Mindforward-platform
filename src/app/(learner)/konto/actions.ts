@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireMembership, requireUser } from "@/server/auth/authz";
@@ -19,4 +20,12 @@ export async function signOut() {
   await requireUser();
   await getAuth().api.signOut({ headers: await headers() });
   redirect("/");
+}
+
+// Indstillinger › Konto: the learner changes their own display name.
+export async function updateName(formData: FormData) {
+  const ctx = await requireUser();
+  const name = z.string().trim().min(1).max(80).parse(formData.get("name"));
+  await db().user.update({ where: { id: ctx.user.id }, data: { name } });
+  revalidatePath("/konto");
 }

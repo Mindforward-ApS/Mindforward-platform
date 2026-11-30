@@ -1,0 +1,78 @@
+// Betalingsmetoder (Marco 2026-11-30, after his "Payment Methods" reference): the saved card(s) as real-looking cards
+// with the card brand, last 4 digits and expiry from Stripe, and the latest payments under them. The full card number
+// is never available (Stripe only gives the last 4). Without Stripe data: an example, marked "Eksempeldata".
+import { ArrowRightIcon, CaretRightIcon, CreditCardIcon, DotsThreeVerticalIcon } from "@phosphor-icons/react/dist/ssr";
+import Image from "next/image";
+import Link from "next/link";
+import { Demo } from "@/components/platform/ui";
+import type { PaymentOverview } from "@/server/billing/payment-overview";
+
+const EXAMPLE: PaymentOverview = {
+  cards: [
+    { id: "a", brand: "visa", last4: "8942", exp: "09/28", holder: "Marco Nielsen" },
+    { id: "b", brand: "mastercard", last4: "4417", exp: "03/27", holder: "Marco Nielsen" },
+  ],
+  payments: [
+    { id: "1", title: "Mindforward Pro, månedligt", date: new Date("2026-11-01T09:23:00"), amount: 149, currency: "DKK", status: "betalt" },
+    { id: "2", title: "Mindforward Pro, månedligt", date: new Date("2026-12-01T09:00:00"), amount: 149, currency: "DKK", status: "afventer" },
+  ],
+};
+
+function BrandMark({ brand, dark }: { brand: string; dark: boolean }) {
+  if (brand === "visa") return <span className={`text-[22px] font-black italic tracking-[-0.02em] ${dark ? "text-pf-white" : "text-[#1a1f71]"}`}>VISA</span>;
+  if (brand === "mastercard") return <span aria-label="Mastercard" className="flex"><i className="size-7 rounded-full bg-[#eb001b]" /><i className="-ml-3 size-7 rounded-full bg-[#f79e1b] mix-blend-multiply" /></span>;
+  if (brand === "amex") return <span className="rounded-[4px] bg-[#2e77bc] px-1.5 py-0.5 text-[11px] font-bold text-white">AMEX</span>;
+  return <span className={`text-[13px] font-bold uppercase ${dark ? "text-pf-white" : "text-heading"}`}>{brand}</span>;
+}
+
+const STATUS = { betalt: "bg-[#d8f1e3] text-[#2f9b67]", afventer: "bg-[#fff1c2] text-[#a77d00]", fejlet: "bg-[#fbe1d6] text-[var(--coral)]" } as const;
+const LABEL = { betalt: "Betalt", afventer: "Afventer", fejlet: "Fejlet" } as const;
+
+export function Betaling({ data, photo }: { data: PaymentOverview | null; photo?: string | null }) {
+  const demo = !data || data.cards.length === 0;
+  const d = demo ? EXAMPLE : data;
+  const kr = (n: number, c: string) => new Intl.NumberFormat("da-DK", { style: "currency", currency: c }).format(n);
+  return (
+    <section className="rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-4">
+      <div className="flex h-7 items-center justify-between">
+        <h2 className="flex items-center gap-2.5 text-[17px] font-bold"><CreditCardIcon size={22} />Betalingsmetoder {demo && <Demo />}</h2>
+        <Link href="/konto/abonnement" aria-label="Administrér betaling" className="grid size-8 place-items-center rounded-full text-heading hover:bg-[var(--pf-f3eeeb)]"><DotsThreeVerticalIcon size={18} weight="bold" /></Link>
+      </div>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {d.cards.map((c, i) => {
+          const dark = i === 0;
+          return (
+            <div key={c.id} className={`relative flex h-[190px] flex-col justify-between overflow-hidden rounded-[16px] p-5 ${dark ? "bg-[#0d0f14] text-pf-white" : "bg-[#e6f4fb] text-heading"}`}>
+              <span aria-hidden className={`absolute -bottom-16 -right-10 size-56 rounded-full ${dark ? "bg-pf-white/[0.04]" : "bg-pf-white/50"}`} />
+              <div className="relative flex items-start justify-between">
+                <b className="font-mono text-[18px] tracking-[0.06em]">•••• {c.last4}</b>
+                <BrandMark brand={c.brand} dark={dark} />
+              </div>
+              <div className="relative flex items-end justify-between">
+                <span className="leading-tight"><span className={`block text-[11px] ${dark ? "text-pf-white/55" : "text-heading/55"}`}>Kortholder</span><b className="text-[15px] font-semibold">{c.holder ?? "–"}</b></span>
+                <span className="text-right leading-tight"><span className={`block text-[11px] ${dark ? "text-pf-white/55" : "text-heading/55"}`}>Udløber</span><b className="text-[15px] font-semibold">{c.exp}</b></span>
+              </div>
+              {i === 0 && <span className="absolute left-5 top-12 rounded-full bg-pf-white/10 px-2 py-0.5 text-[10px] font-semibold">Standardkort</span>}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 flex items-center justify-between">
+        <h3 className="text-[16px] font-bold">Betalinger</h3>
+        <Link href="/konto/abonnement" className="inline-flex items-center gap-0.5 text-[13px] font-semibold hover:underline">Se alle <CaretRightIcon size={13} weight="bold" /></Link>
+      </div>
+      <ul className="mt-2 divide-y divide-[var(--pf-f3eeeb)] border-t border-[var(--pf-f3eeeb)]">
+        {d.payments.map((p) => (
+          <li key={p.id} className="flex items-center gap-3 py-3">
+            {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized={!photo.startsWith("/")} className="size-10 shrink-0 rounded-full object-cover" /> : <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--pf-f3eeeb)] text-[15px] font-black text-[var(--coral)]">M</span>}
+            <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-semibold">{p.title}</b><span className="text-[12px] text-pf-muted">{p.date.toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" })}</span></span>
+            <span className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ${STATUS[p.status]}`}>{LABEL[p.status]}</span>
+            <b className="w-24 text-right text-[14px] font-semibold">{kr(p.amount, p.currency)}</b>
+          </li>
+        ))}
+      </ul>
+      <Link href="/konto/abonnement" className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#d9541e] hover:underline">Skift kort eller abonnement <ArrowRightIcon size={13} weight="bold" /></Link>
+    </section>
+  );
+}
