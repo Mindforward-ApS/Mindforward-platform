@@ -1,104 +1,127 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { TransferOffers } from "@/components/certificate/transfer-offer";
-import { Oversigt, type OversigtData } from "@/components/platform/oversigt/Oversigt";
+import Link from "next/link";
+import { BellRingingIcon, CaretLeftIcon, CaretRightIcon, ChatsCircleIcon, DotsThreeVerticalIcon, SparkleIcon } from "@phosphor-icons/react/dist/ssr";
+import { Hero } from "@/components/platform/oversigt/Oversigt";
+import { UgeKalender, VigtigstIDag } from "@/components/platform/oversigt/UgeKalender";
+import { avatarUrl } from "@/lib/avatar";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
-import { needsFirstLoginInfo } from "@/server/admin/first-login";
-import { db } from "@/server/db";
-import { avatarUrl } from "@/lib/avatar";
-import { listModulesForLearner } from "@/server/modules/catalog";
-import { playableOptions } from "@/server/modules/deps";
-import { activityStreak, chosenSlugs, latestFeedback, listCourseViews, type LatestFeedback } from "@/server/platform/views";
 
-// Oversigt = the approved platform dashboard (mindforward-platform "/", Marco Nov 2026), on greb's real data.
-// Only the learner's own data; no comparison with colleagues (docs/01 § 7). The old modules stay reachable via the
-// "Næste opgave" and "Seneste feedback" links (/modul/…) and /moduler.
+// Example courses for the lab (pictures from Marco).
+const COURSES = [
+  { t: "Byg en app med Claude", img: "/img/kort-app.webp", done: 3, total: 8, min: 40 },
+  { t: "Din første AI-automation", img: "/img/kort-automation.webp", done: 1, total: 6, min: 50 },
+  { t: "Rediger video med Claude Code", img: "/img/kort-video.webp", done: 0, total: 5, min: 45 },
+];
 
-const TZ = "Europe/Copenhagen";
+// Example tools for the role "Ledelse" (later: from the job chosen at sign-up).
+const TOOLS = [
+  { n: "Claude", d: "Tekst, analyse og overblik", logo: "/img/logos/claude.png" },
+  { n: "Fireflies", d: "Referater af møder", logo: "/img/logos/fireflies.png" },
+  { n: "Gamma", d: "Præsentationer på minutter", logo: "/img/logos/gamma.png" },
+  { n: "Notion AI", d: "Noter og planer", logo: "/img/logos/notion.png" },
+];
 
-function greeting(name: string | null | undefined, now: Date) {
-  const hour = Number(new Intl.DateTimeFormat("da-DK", { hour: "numeric", hourCycle: "h23", timeZone: TZ }).format(now));
-  const word = hour < 10 ? "Godmorgen" : hour < 18 ? "Goddag" : "Godaften";
-  const first = name?.trim().split(/\s+/)[0];
-  return first ? `${word}, ${first}` : word;
-}
+export const metadata: Metadata = { title: "Dashboard" };
 
-function when(d: Date, now: Date) {
-  const day = (x: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: TZ }).format(x);
-  if (day(d) === day(now)) return "i dag";
-  if (day(d) === day(new Date(now.getTime() - 86_400_000))) return "i går";
-  return new Intl.DateTimeFormat("da-DK", { day: "numeric", month: "short", timeZone: TZ }).format(d);
-}
-
-function feedbackView(f: LatestFeedback, now: Date): NonNullable<OversigtData["feedback"]> {
-  const total = f.passedSteps + f.failedSteps;
-  const good = [`${f.passedSteps} af ${total} trin bestået`, ...(f.hintSteps === 0 ? ["Ingen hints brugt"] : [])];
-  const better = [
-    ...(f.failedSteps > 0 ? [`${f.failedSteps} trin ikke bestået`] : []),
-    ...(f.hintSteps > 0 ? [`${f.hintSteps} trin løst med hint`] : []),
-  ];
-  return { title: f.title, score: f.scorePct, when: when(f.completedAt, now), href: `/modul/${f.moduleSlug}`, good, better: better.length ? better : ["Alle trin bestået uden hint"] };
-}
-
+// Dashboard (Marco 2026-11-30: "det her skal være vores dashboard for nu"), built card by card in the card lab
+// (/kort/velkomst). Course cards, tools and today's tasks are example content for now.
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
-  const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
-  // M7: B2B employees see once what their admin can and cannot see (docs/10 § 1.6) — same gate as /konto.
-  if (await needsFirstLoginInfo(db(), ctx.user.id, owner.organizationId)) redirect("/konto/data-info");
-  const [courses, modules, feedback, streak, tools] = await Promise.all([
-    listCourseViews(db(), owner),
-    listModulesForLearner(db(), owner, playableOptions()),
-    latestFeedback(db(), owner),
-    activityStreak(db(), owner),
-    chosenSlugs(db(), owner),
-  ]);
-  const now = new Date();
-  const visible = modules.filter((m) => m.status !== "REMOVED");
-  const nextModule = visible.find((m) => m.status === "IN_PROGRESS") ?? visible.find((m) => m.status !== "PASSED");
-  const lessonHref = (slug: string, lesson: string) => `/forloeb/${slug}/${lesson}`;
-  const current = courses.find((c) => c.next);
-
-  const data: OversigtData = {
-    greeting: greeting(ctx.user.name, now),
-    tools: [...tools],
-    photo: avatarUrl(ctx.user),
-    initials: ((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase(),
-    continueHref: current?.next ? lessonHref(current.slug, current.next.slug) : "/forloeb",
-    today: new Intl.DateTimeFormat("da-DK", { weekday: "short", day: "numeric", month: "short", timeZone: TZ })
-      .format(now)
-      .replace(/^\w/, (c) => c.toUpperCase())
-      .replace(/\.$/, ""),
-    courses: courses.map((c) => ({
-      slug: c.slug,
-      title: c.title,
-      p: c.p,
-      done: c.done,
-      total: c.total,
-      href: `/forloeb/${c.slug}`,
-      next: c.next ? { title: c.next.title, minutes: c.next.minutes, href: lessonHref(c.slug, c.next.slug) } : null,
-    })),
-    // Anbefalet til dig: the next modules not yet passed.
-    recommended: visible.filter((m) => m.status !== "PASSED").slice(0, 3).map((m) => ({ title: m.title, meta: `Modul · ${m.minutes} min`, href: `/modul/${m.slug}` })),
-    nextTask: nextModule ? { title: nextModule.title, minutes: nextModule.minutes, href: `/modul/${nextModule.slug}` } : null,
-    feedback: feedback ? feedbackView(feedback, now) : null,
-    progress: {
-      total: courses.reduce((s, c) => s + c.readyTotal, 0),
-      done: courses.reduce((s, c) => s + c.done, 0),
-      started: courses.filter((c) => c.done > 0).reduce((s, c) => s + c.lessons.filter((l) => l.ready && !l.done).length, 0),
-    },
-    streak: { days: streak.streak, week: streak.week },
-  };
-
+  const src = avatarUrl(ctx.user);
+  const photo = src === "/img/profil-marco.webp";
+  const first = ctx.user.name?.trim().split(/\s+/)[0];
+  // Greeting by time of day in Danish time: before 10 Godmorgen, before 18 Goddag, otherwise Godaften.
+  const hour = Number(new Intl.DateTimeFormat("da-DK", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Copenhagen" }).format(new Date()));
+  const hello = hour < 10 ? "Godmorgen" : hour < 18 ? "Goddag" : "Godaften";
+  const name = photo ? "Marco" : first;
   return (
-    <div className="flex flex-col gap-3">
-      <TransferOffers userId={ctx.user.id} organizationId={owner.organizationId} />
-      <Oversigt data={data} />
+    <div data-pf-cream className="-mb-6 flex flex-col gap-4">
+      <div className="flex gap-4 pr-[340px]">
+        <div className="flex flex-1 flex-col gap-4">
+          <div className="-mt-1 h-[178px] [&>*]:h-full [&>*]:!min-h-0"><Hero compact noPerson greeting={name ? `${hello}, ${name}` : hello} href="/forloeb" photo={photo} /></div>
+          <div className="flex items-center justify-between">
+            <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#201613]">Fortsæt din træning</h2>
+            <div className="flex gap-2">
+              <button type="button" aria-label="Forrige" className="grid size-8 place-items-center rounded-full border border-[#201613]/20 text-[#201613]/70 hover:border-[#201613]/40 hover:text-[#201613]"><CaretLeftIcon size={13} weight="bold" /></button>
+              <button type="button" aria-label="Næste" className="grid size-8 place-items-center rounded-full border border-[#201613]/20 text-[#201613]/70 hover:border-[#201613]/40 hover:text-[#201613]"><CaretRightIcon size={13} weight="bold" /></button>
+            </div>
+          </div>
+          {/* Three empty cards under the welcome card (Marco 2026-11-30); content comes next. */}
+          <div className="grid grid-cols-3 gap-4">
+            {COURSES.map((c, k) => (
+              <section key={c.t} className="flex flex-col rounded-[16px] bg-white p-3">
+                <img src={c.img} alt="" className="h-[148px] w-full rounded-[12px] object-cover" />
+                <div className="flex flex-1 flex-col px-1 pb-0.5 pt-2.5">
+                  <h3 className="truncate text-[15px] font-semibold text-[#201613]">{c.t}</h3>
+                  <p className="mt-0.5 text-[12.5px] text-[#201613]/55">{c.done} af {c.total} lektioner · {c.min} min tilbage</p>
+                  {/* Progress line */}
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#f3eeeb]"><div className="h-full rounded-full" style={{ width: `${Math.round((c.done / c.total) * 100)}%`, background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} /></div>
+                  <Link href="/forloeb" className={`mt-3 inline-flex h-9 w-full items-center justify-center rounded-full text-[13px] font-semibold transition ${k === 0 ? "text-white" : "bg-[#f3eeeb] text-[#201613] hover:bg-[#ebe4e0]"}`} style={k === 0 ? { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" } : undefined}>{c.done ? "Fortsæt" : "Start"}</Link>
+                </div>
+              </section>
+            ))}
+          </div>
+          {/* Weekly streak (from the earlier dashboard): this week's days, practised days as our flame. */}
+          <section className="flex items-center gap-6 rounded-[16px] bg-white px-6 py-4">
+            <div className="shrink-0 leading-tight"><b className="block text-[22px] font-bold tracking-[-0.02em] text-[#201613]">3 dage i træk</b><span className="text-[13px] text-[#201613]/55">Bliv ved, du er godt i gang</span></div>
+            <div className="grid flex-1 grid-cols-7 gap-2">
+              {["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"].map((d, i) => (
+                <div key={d} className="flex flex-col items-center gap-1">
+                  <img src={i < 3 ? "/img/flamme.webp" : "/img/flamme-graa.webp"} alt="" className={`h-7 w-auto ${i < 3 ? "" : "opacity-25"}`} />
+                  <span className={`text-[12px] ${i < 3 ? "font-semibold text-[#201613]" : "text-[#201613]/45"}`}>{d}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+          {/* Tools for your role (Marco 2026-11-30): AI software that fits the job you chose at sign-up. Example: Ledelse. */}
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#201613]">Værktøjer til din stilling</h2>
+            <Link href="/udforsk" className="inline-flex items-center gap-1 text-[13px] font-medium text-[#201613]/60 hover:text-[#201613]">Se mere<CaretRightIcon size={12} weight="bold" /></Link>
+          </div>
+          <div className="grid grid-cols-4 gap-4">
+            {TOOLS.map((t) => (
+              <Link key={t.n} href="/udforsk" className="flex items-center gap-3 rounded-[16px] bg-white px-4 py-5 transition hover:-translate-y-0.5">
+                <img src={t.logo} alt="" className="size-10 shrink-0 rounded-[10px] object-contain" />
+                <span className="min-w-0 leading-tight"><b className="block truncate text-[14px] font-semibold text-[#201613]">{t.n}</b><span className="block truncate text-[12px] text-[#201613]/55">{t.d}</span></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        {/* Profile card on the right: only the photo with an orange ring. */}
+        <section className="fixed inset-y-0 right-0 z-30 flex w-[340px] flex-col items-center bg-white pt-14 text-[#201613]" style={{ boxShadow: "-1px 0 0 rgba(32,22,19,.06)" }}>
+          <h2 className="absolute left-6 top-5 text-[22px] font-bold tracking-[-0.02em] text-[#201613]">Din profil</h2>
+          <button type="button" aria-label="Mere" className="absolute right-4 top-4 grid size-9 place-items-center rounded-full text-[#201613]/70 hover:bg-[#f3eeeb] hover:text-[#201613]"><DotsThreeVerticalIcon size={22} weight="bold" /></button>
+          {/* Orange progress ring, not full: how far you are toward today's goal. */}
+          <span className="relative size-[116px] rounded-full" style={{ boxShadow: "0 14px 28px -12px rgba(32,22,19,.25)" }}>
+            <svg viewBox="0 0 116 116" className="absolute inset-0 size-full rotate-90" aria-hidden>
+              <defs><linearGradient id="profilRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#FFC542" /><stop offset=".5" stopColor="#FF7A2F" /><stop offset="1" stopColor="#EC333B" /></linearGradient></defs>
+              <circle cx="58" cy="58" r="53" fill="none" stroke="#f3eeeb" strokeWidth="3" />
+              <circle cx="58" cy="58" r="53" fill="none" stroke="url(#profilRing)" strokeWidth="5" strokeLinecap="round" strokeDasharray={2 * Math.PI * 53} strokeDashoffset={2 * Math.PI * 53 * (1 - 0.65)} />
+            </svg>
+            {src ? <img src={src} alt="" className="absolute inset-[9px] size-[98px] rounded-full object-cover shadow-[0_8px_18px_-8px_rgba(32,22,19,.35)]" /> : <span className="absolute inset-[9px] grid place-items-center rounded-full bg-[#201613] text-[26px] font-semibold text-white">{(first ?? "?")[0]}</span>}
+          </span>
+          <p className="mt-4 text-[19px] font-bold tracking-[-0.01em] text-[#201613]">{hello}, {photo ? "Marco Nielsen" : ctx.user.name || ctx.user.email}</p>
+          <p className="mt-1 max-w-[250px] text-center text-[14.5px] font-medium leading-snug text-[#201613]/75">Er du klar til en ny dag? Alt er, som da du forlod det.</p>
+          {/* Three round shortcuts: notifications, messages, Miwa. */}
+          <div className="mt-4 flex gap-3">
+            {([[BellRingingIcon, "Notifikationer", "/beskeder", true], [ChatsCircleIcon, "Beskeder", "/beskeder", false], [SparkleIcon, "Spørg Miwa", "/miwa", false]] as const).map(([Icon, label, href, dot]) => (
+              <Link key={label} href={href} aria-label={label} title={label} className="relative grid size-11 place-items-center rounded-full bg-white text-[#201613] shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_18px_-8px_rgba(32,22,19,.35),0_0_0_1px_rgba(32,22,19,.1)]">
+                <Icon size={22} weight="duotone" />
+                {dot && <span className="absolute right-2.5 top-2.5 size-2 rounded-full ring-2 ring-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} />}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-4 w-full border-t border-[#201613]/[0.07] pt-3"><UgeKalender /></div>
+          <div className="mt-3 w-full border-t border-[#201613]/[0.07] pt-3"><VigtigstIDag /></div>
+        </section>
+      </div>
     </div>
   );
 }
 
-export default function HomePage() {
+export default function Page() {
   return (
     <Suspense>
       <Content />
