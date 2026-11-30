@@ -751,3 +751,12 @@ html:has(.app) {
 [data-slim="1"] .app-side > div:first-child a { width: 18px; }
 /* Top bar icons are hidden on the dashboard, where the profile panel has them (Marco 2026-11-30). */
 .app:has([data-dash]) [data-topbar-icons] { display: none; }
+
+/* Indstillinger (Marco 2026-11-30): the older kit cards shown inside a settings section get the same look as the new
+   cards (rounded 18px, warm border, white, no grey footer band). Scoped to the settings page only. */
+[data-ind-cards] section.rounded-xl { border-radius: 18px; border-color: var(--pf-ebe4e0); background: #fff; box-shadow: none; }
+[data-ind-cards] section.rounded-xl > div.border-b { border-bottom: 0; padding: 16px 20px 4px; }
+[data-ind-cards] section.rounded-xl > div.border-b h2 { font-size: 17px; font-weight: 700; letter-spacing: 0; }
+[data-ind-cards] section.rounded-xl > div.p-6 { padding: 16px 20px; }
+[data-ind-cards] section.rounded-xl > div.bg-sunken { background: transparent; border-top: 0; padding: 0 20px 16px; }
+[data-ind-cards] section.rounded-xl li > a.px-6 { padding-left: 20px; padding-right: 20px; }
