@@ -2,11 +2,15 @@ import { Suspense } from "react";
 import { Stage } from "@/components/courses/course-ui";
 import { ArticleCard, SupportCard, teaser } from "@/components/marketing/help";
 import { Icon } from "@/components/ui/icons";
+import { Hjaelp } from "@/components/platform/hjaelp/Hjaelp";
 import { Button } from "@/components/ui/primitives";
 import { format, getMessages } from "@/lib/i18n";
-import { helpArticleUrl, helpIndex } from "@/server/support/help";
+import { getAuthContext } from "@/server/auth/authz";
+import { excerpt, helpArticleUrl, helpIndex } from "@/server/support/help";
 
-// Public help center (docs/08 § 5): article list + simple full-text search (?q=). No login, no personal data.
+// Help center (docs/08 § 5). Signed out: the public article list + full-text search (?q=), no personal data.
+// Signed in: the platform Hjælpecenter (Marco 2026-11-30) inside the app frame, fed by the same articles; the top
+// bar's search lands here with ?q= as the starting query.
 
 async function Results({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const t = getMessages().support.help;
@@ -62,11 +66,38 @@ async function Search({ searchParams }: { searchParams: Promise<{ q?: string | s
   return <SearchForm defaultValue={(Array.isArray(raw) ? raw[0] : raw)?.slice(0, 200)} />;
 }
 
+// No certificates in the platform yet, so that article stays out of the signed-in lists.
+const HIDDEN_IN_APP = new Set(["certifikat"]);
+
+async function Gate({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
+  const ctx = await getAuthContext();
+  if (!ctx) return <PublicHelp sp={sp} />;
+  const raw = (await sp).q;
+  const q = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 200) ?? "";
+  const articles = helpIndex()
+    .all()
+    .filter((a) => !HIDDEN_IN_APP.has(a.slug))
+    .map((a) => ({ slug: a.slug, title: a.title, excerpt: excerpt(a.body), keywords: a.keywords }));
+  return (
+    <div data-pf-cream>
+      <Hjaelp articles={articles} initialQuery={q} />
+    </div>
+  );
+}
+
 export default function HelpCenterPage(props: PageProps<"/hjaelp">) {
+  const sp = props.searchParams as Promise<{ q?: string | string[] }>;
+  return (
+    <Suspense>
+      <Gate sp={sp} />
+    </Suspense>
+  );
+}
+
+function PublicHelp({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
   const t = getMessages().support.help;
   const m = getMessages().marketing.help;
   const articles = helpIndex().all();
-  const sp = props.searchParams as Promise<{ q?: string | string[] }>;
   return (
     <main className="flex flex-1 flex-col">
       {/* Same chocolate stage as the rest of the app's page headers (forløb), not the old white marketing band. */}
