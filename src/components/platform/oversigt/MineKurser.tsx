@@ -25,7 +25,7 @@ export function MineKurser({ courses, className = "" }: { courses: MineKurserCou
   return (
     <div className={`relative flex min-w-0 flex-col overflow-hidden rounded-[16px] bg-pf-white px-[18px] pb-4 pt-[18px] ${className}`}>
       <div className="flex items-start justify-between gap-3">
-        <div><h4 className="text-[15.5px] font-semibold leading-[1.2] tracking-[-0.01em] text-heading">Mine kurser</h4><small className="mt-px block text-[11.5px] text-pf-muted">{going} {going === 1 ? "kursus" : "kurser"} i gang</small></div>
+        <div><h4 className="text-[15.5px] font-semibold leading-[1.2] tracking-[-0.01em] text-heading">Mine forløb</h4><small className="mt-px block text-[11.5px] text-pf-muted">{going} {going === 1 ? "kursus" : "kurser"} i gang</small></div>
         <Link href="/forloeb" className="inline-flex h-7 items-center gap-1 rounded-[8px] bg-[var(--pf-f3eeeb)] px-3 text-[11.5px] font-medium text-heading hover:bg-[var(--pf-ebe4e0)]">Se alle <ArrowRightIcon size={12} /></Link>
       </div>
       <div className={`mt-3 grid min-h-[150px] flex-1 grid-cols-2 gap-3 ${cols}`}>

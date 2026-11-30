@@ -126,14 +126,14 @@ function TopBar() {
         <UserMobileNav />
       </Suspense>
       {/* Search goes to the help center (the only searchable content today). */}
-      <form action="/hjaelp" role="search" className="flex h-10 w-full max-w-md items-center gap-2 rounded-[12px] bg-pf-white px-3.5 text-[0.8125rem] shadow-[0_1px_2px_rgba(32,22,19,.05)]">
+      <form action="/hjaelp" role="search" className="flex h-10 w-full max-w-xs items-center gap-2 rounded-[12px] bg-pf-white pl-3 pr-3.5 text-[0.8125rem] shadow-[0_1px_2px_rgba(32,22,19,.05)]">
         <label htmlFor="topbar-search" className="sr-only">
           {t.shell.searchLabel}
         </label>
-        <MagnifyingGlassIcon size={16} className="text-pf-muted" />
         <input id="topbar-search" name="q" type="search" placeholder={p.searchPlaceholder} className="w-full bg-transparent text-heading outline-none placeholder:text-pf-muted" />
+        <MagnifyingGlassIcon size={20} className="shrink-0 text-pf-muted" />
       </form>
-      <div data-topbar-icons className="ml-auto flex items-center gap-4">
+      <div data-topbar-icons className="ml-auto hidden items-center gap-4">
         <Link href="/beskeder" aria-label={p.notifications} className="relative grid h-9 w-9 place-items-center text-heading">
           <BellIcon size={20} />
           <span className="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--coral)] px-1 text-[0.5625rem] font-bold text-pf-white">3</span>

@@ -96,9 +96,20 @@ export function courseView(c: CourseOverview): CourseView {
 
 const ORDER: Record<CourseStatus, number> = { "I gang": 0, "Ikke startet": 1, Færdig: 2 };
 
-/** All forløb (ChatGPT, Claude, Copilot) as course views, in progress first. */
+/** The forløb for the AI tools the learner chose at sign-up (their active track enrollments). Nothing chosen yet, or
+ *  "Ved ikke / flere værktøjer": every forløb (Marco 2026-11-30: you only see the tool you picked). */
+export async function chosenSlugs(db: PrismaClient, owner: Owner): Promise<readonly string[]> {
+  const rows = await db.trackEnrollment.findMany({
+    where: { userId: owner.userId, organizationId: owner.organizationId, active: true },
+    select: { track: { select: { key: true } } },
+  });
+  const picked = rows.map((r) => r.track.key.toLowerCase()).filter((k) => (COURSE_SLUGS as readonly string[]).includes(k));
+  return picked.length ? picked : COURSE_SLUGS;
+}
+
+/** The learner's forløb (only the AI tools they chose) as course views, in progress first. */
 export async function listCourseViews(db: PrismaClient, owner: Owner): Promise<CourseView[]> {
-  const all = await Promise.all(COURSE_SLUGS.map((s) => getCourseOverview(db, owner, s)));
+  const all = await Promise.all((await chosenSlugs(db, owner)).map((s) => getCourseOverview(db, owner, s)));
   return all
     .filter((c): c is CourseOverview => c !== null)
     .map(courseView)

@@ -13,6 +13,9 @@ import type { MineKurserCourse } from "./MineKurser";
 export interface OversigtData {
   greeting: string;
   initials: string;
+  /** The AI tools the learner chose at sign-up (course slugs). */
+  tools: string[];
+  photo: string | null;
   continueHref: string;
   today: string;
   courses: MineKurserCourse[];
@@ -25,21 +28,23 @@ export interface OversigtData {
 
 
 
-function Hero({ greeting, href }: { greeting: string; href: string }) {
+// With Marco's preview login the hero shows his own cut-out photo instead of the stock person (Marco 2026-11-30).
+export function Hero({ greeting, href, photo, compact, noPerson }: { greeting: string; href: string; photo: boolean; compact?: boolean; noPerson?: boolean }) {
   return (
-    <div className="relative min-h-[188px] overflow-hidden rounded-[16px] px-[34px] py-6 text-pf-white" style={{ background: "radial-gradient(70% 85% at 58% 108%, var(--pf-ffc46e) 0%, var(--pf-f0803a) 16%, var(--pf-e2643f) 32%, var(--pf-rgba-170-62-30-9) 52%, var(--pf-rgba-60-18-4-0) 82%), radial-gradient(45% 70% at 92% 60%, var(--pf-rgba-226-100-63-55) 0%, transparent 70%), radial-gradient(70% 90% at 25% 112%, var(--pf-rgba-226-100-63-85) 0%, var(--pf-rgba-130-38-6-45) 45%, transparent 72%), linear-gradient(180deg, var(--pf-0b0806) 0%, var(--pf-1a0d06) 45%, var(--pf-3d1606) 100%)" }}>
-      <Image src="/img/mf-hero-wave.webp" alt="" width={1100} height={998} priority className="pointer-events-none absolute bottom-0 left-[61%] hidden h-[100%] w-auto -translate-x-1/2 sm:block" style={{ filter: "drop-shadow(0 0 22px var(--pf-rgba-255-140-60-45))" }} />
+    <div className="relative min-h-[188px] overflow-hidden rounded-[16px] px-5 py-5 text-pf-white sm:px-[34px] sm:py-6" style={{ background: "radial-gradient(70% 85% at 58% 108%, var(--pf-ffc46e) 0%, var(--pf-f0803a) 16%, var(--pf-e2643f) 32%, var(--pf-rgba-170-62-30-9) 52%, var(--pf-rgba-60-18-4-0) 82%), radial-gradient(45% 70% at 92% 60%, var(--pf-rgba-226-100-63-55) 0%, transparent 70%), radial-gradient(70% 90% at 25% 112%, var(--pf-rgba-226-100-63-85) 0%, var(--pf-rgba-130-38-6-45) 45%, transparent 72%), linear-gradient(180deg, var(--pf-0b0806) 0%, var(--pf-1a0d06) 45%, var(--pf-3d1606) 100%)" }}>
+      {!noPerson && <Image src={photo ? "/img/hero-marco.webp" : "/img/mf-hero-wave.webp"} alt="" width={1100} height={998} priority className={`pointer-events-none absolute bottom-0 hidden h-[100%] w-auto -translate-x-1/2 sm:block ${compact ? "left-[82%]" : "left-[61%]"}`} style={{ filter: "drop-shadow(0 0 22px var(--pf-rgba-255-140-60-45))" }} />}
+      {noPerson && <Image src="/img/sofia-4.webp" alt="Sofia" width={574} height={1800} className="pointer-events-none absolute right-10 top-4 hidden h-[260%] w-auto sm:block" />}
       <div className="relative z-[2] max-w-[420px]">
-        <p className="text-[10.5px] font-medium uppercase tracking-[0.06em] text-pf-white/70">{greeting}</p>
-        <h1 className="mt-2 text-[34px] font-bold leading-[1.08] tracking-[-0.025em] !text-pf-white">Få dagen til at tælle</h1>
-        <p className="mt-2 max-w-[300px] text-[12.5px] leading-[1.5] text-pf-white/80">Kurser, opgaver og dit hold, samlet ét sted.</p>
-        <Link href={href} className="mt-3.5 inline-flex h-10 items-center gap-2.5 rounded-full bg-pf-white px-5 text-[14px] font-semibold text-[var(--pf-111)] transition hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(0,0,0,.25)]">Fortsæt hvor du slap <ArrowRightIcon size={15} weight="bold" /></Link>
+        <p className="text-[13px] font-medium text-pf-white/80">{greeting}</p>
+        <h1 className="mt-2 text-[clamp(1.75rem,5vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.025em] !text-pf-white">Få dagen til at tælle</h1>
+        <p className="mt-2 max-w-[300px] text-[13px] leading-[1.5] text-pf-white/80">Forløb, opgaver og dit hold, samlet ét sted.</p>
+        {!compact && <Link href={href} className="mt-4 inline-flex h-11 items-center gap-2.5 rounded-full bg-pf-white px-5 text-[14px] font-semibold text-[var(--pf-111)] transition duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pf-white motion-safe:hover:-translate-y-px">Fortsæt hvor du slap <ArrowRightIcon size={15} weight="bold" /></Link>}
       </div>
-      <div aria-hidden className="absolute left-[42%] top-[40%] z-[2] hidden size-[108px] -rotate-[9deg] place-items-center rounded-[20px] border border-pf-white/40 bg-gradient-to-br from-pf-white/25 to-pf-white/[0.08] shadow-[0_20px_40px_rgba(0,0,0,.25),inset_0_1px_0_rgba(255,255,255,.35)] backdrop-blur-[14px] md:grid"><GraduationCapIcon size={50} weight="fill" /></div>
-      <div className="absolute left-[74.6%] top-[22%] z-[2] hidden h-[172px] w-[142px] rotate-[5deg] flex-col justify-between rounded-[18px] border border-pf-white/40 bg-gradient-to-br from-pf-white/25 to-pf-white/[0.08] px-4 py-[18px] shadow-[0_20px_40px_rgba(0,0,0,.25),inset_0_1px_0_rgba(255,255,255,.35)] backdrop-blur-[14px] md:flex">
+      {!compact && (<div aria-hidden className="absolute left-[42%] top-[40%] z-[2] hidden size-[108px] -rotate-[9deg] place-items-center rounded-[20px] border border-pf-white/40 bg-gradient-to-br from-pf-white/25 to-pf-white/[0.08] shadow-[0_20px_40px_rgba(0,0,0,.25),inset_0_1px_0_rgba(255,255,255,.35)] backdrop-blur-[14px] md:grid"><GraduationCapIcon size={50} weight="fill" /></div>)}
+      {!compact && (<div className="absolute left-[74.6%] top-[22%] z-[2] hidden h-[172px] w-[142px] rotate-[5deg] flex-col justify-between rounded-[18px] border border-pf-white/40 bg-gradient-to-br from-pf-white/25 to-pf-white/[0.08] px-4 py-[18px] shadow-[0_20px_40px_rgba(0,0,0,.25),inset_0_1px_0_rgba(255,255,255,.35)] backdrop-blur-[14px] md:flex">
         <p className="text-[17.5px] font-medium leading-[1.32] tracking-[-0.01em]">”Øv i dag, <span className="text-[var(--pf-ffb27a)]">bliv skarpere</span> i morgen.”</p>
         <div className="relative h-[3px] rounded-[3px] bg-pf-white/30"><span className="absolute inset-y-0 left-0 w-[34%] rounded-[3px] bg-pf-white" /></div>
-      </div>
+      </div>)}
     </div>
   );
 }
@@ -69,21 +74,21 @@ export function Oversigt({ data }: { data: OversigtData }) {
     // with a clear edge, and the cards fill the full width (Marco 2026-11-02).
     // xl: two columns (Marco 2026-11-30): the cards on the left, the day panel (profile, calendar, today's tasks) on the right,
     // both filling the window from under the top bar to the bottom.
-    <div data-pf-cream data-pf-fill data-pf-dagpanel className="flex flex-col gap-3 xl:grid xl:grid-cols-[minmax(0,1fr)_300px]">
+    <div data-pf-cream data-pf-fill data-pf-dagpanel className="flex flex-col gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_320px]">
       {/* Left column, top to bottom (Marco 2026-11-30, after his reference): hero, Fortsæt læringen, Øv og optjen, Anbefalet til dig. */}
-      <div className="flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-4">
         {/* Fixed sizes on every screen (Marco 2026-11-30): the cards never grow or shrink with the window. */}
-        <section className="h-[188px] shrink-0 [&>*]:h-full [&>*]:min-h-0"><Hero greeting={data.greeting} href={data.continueHref} /></section>
-        <div className="h-[240px] min-w-0 shrink-0 [&>*]:h-full"><FortsaetLaering courses={data.courses} /></div>
+        <section className="h-[188px] shrink-0 [&>*]:h-full [&>*]:min-h-0"><Hero greeting={data.greeting} href={data.continueHref} photo={data.photo === "/img/profil-marco.webp"} /></section>
+        <div className="min-h-[240px] min-w-0 shrink-0 [&>*]:h-full"><FortsaetLaering courses={data.courses} tools={data.tools} /></div>
         <section className="min-w-0">
           <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-heading">Øv og optjen</h2>
-          <div className="mt-2 grid gap-3 sm:grid-cols-2"><StreakKort days={data.streak.days} week={data.streak.week} /><Badges /></div>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2"><StreakKort days={data.streak.days} week={data.streak.week} /><Badges /></div>
         </section>
         <AnbefaletTilDig items={data.recommended} />
       </div>
       {/* Keeps the right column free; the panel itself is fixed to the window edge on wide screens. */}
       <div aria-hidden className="hidden xl:block" />
-      <DagPanel greeting={data.greeting} initials={data.initials} tasks={todayTasks(data)} />
+      <DagPanel greeting={data.greeting} initials={data.initials} photo={data.photo} tasks={todayTasks(data)} />
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 // Miwa at the bottom of the day panel (Marco 2026-11-30: "not strong enough"): a dark card with a big Miwa, a question,
 // 2–3 ready-made suggestions from today's tasks, a text field with a microphone, and a full-height chat that opens over
-// the panel once you start. No AI backend for Miwa yet: example replies picked by keywords, marked "Eksempeldata".
+// the panel once you start. No AI backend for Miwa yet: example replies picked by keywords (label removed, Marco 2026-11-30).
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpIcon, MicrophoneIcon, StopIcon, XIcon } from "@phosphor-icons/react";
@@ -70,7 +70,6 @@ export function MiniMiwa() {
     <>
       <section className="relative mt-7 flex min-h-[211px] flex-1 flex-col rounded-[18px] px-4 pb-4 pt-9 text-pf-white" style={{ background: glow }}>
         <Image src="/img/miwa-star.webp" alt="Miwa" width={68} height={74} className="absolute -top-8 left-4 h-[68px] w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,.35)]" />
-        <span className="absolute right-3 top-3 rounded-[4px] border border-dashed border-pf-white/25 px-1.5 py-px text-[10px] font-medium text-pf-white/55">Eksempeldata</span>
         <p className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[var(--pf-ffb27a)]">Spørg Miwa</p>
         <h3 className="mt-1 text-[17px] font-semibold leading-snug tracking-[-0.01em] !text-pf-white">Hvad skal vi tage i dag?</h3>
         <div className="mt-auto"><Composer draft={draft} setDraft={setDraft} onSend={send} listening={listening} onMic={mic} dark /></div>
@@ -81,7 +80,7 @@ export function MiniMiwa() {
         <div role="dialog" aria-label="Samtale med Miwa" className="fixed inset-y-0 right-0 z-40 flex w-full max-w-[312px] flex-col px-4 pb-4 pt-5 text-pf-white shadow-[-12px_0_30px_rgba(0,0,0,.2)]" style={{ background: glow }}>
           <div className="flex items-center gap-2.5">
             <Image src="/img/miwa-star.webp" alt="" width={36} height={40} className="h-9 w-auto" />
-            <div className="flex-1 leading-tight"><strong className="block text-[15px]">Miwa</strong><span className="text-[11px] text-pf-white/55">Din AI-assistent · eksempelsvar</span></div>
+            <div className="flex-1 leading-tight"><strong className="block text-[15px]">Miwa</strong><span className="text-[11px] text-pf-white/55">Din AI-assistent</span></div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Luk samtalen" className="grid size-8 place-items-center rounded-full text-pf-white/70 hover:bg-pf-white/10 hover:text-pf-white"><XIcon size={16} weight="bold" /></button>
           </div>
           <div ref={list} className="mt-4 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-0.5" aria-live="polite">

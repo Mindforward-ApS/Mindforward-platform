@@ -19,7 +19,7 @@ export interface DagTask {
 
 const WD = ["Ma", "Ti", "On", "To", "Fr", "Lø", "Sø"];
 
-function Ring({ pct, initials }: { pct: number; initials: string }) {
+function Ring({ pct, initials, photo }: { pct: number; initials: string; photo: string | null }) {
   const r = 60, c = 2 * Math.PI * r;
   return (
     <div className="relative size-[136px] [@media(max-height:860px)]:size-[100px]">
@@ -27,13 +27,13 @@ function Ring({ pct, initials }: { pct: number; initials: string }) {
         <circle cx="68" cy="68" r={r} fill="none" stroke="var(--pf-f3eeeb)" strokeWidth="7" />
         <circle cx="68" cy="68" r={r} fill="none" stroke="var(--coral)" strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} className="transition-[stroke-dashoffset] duration-500" />
       </svg>
-      <span className="absolute inset-[11%] grid place-items-center rounded-full bg-[var(--ink)] text-[30px] [@media(max-height:860px)]:text-[24px] font-semibold text-pf-white">{initials}</span>
+      {photo ? <img src={photo} alt="" className="absolute inset-[11%] size-[78%] rounded-full object-cover" /> : <span className="absolute inset-[11%] grid place-items-center rounded-full bg-[var(--ink)] text-[30px] [@media(max-height:860px)]:text-[24px] font-semibold text-pf-white">{initials}</span>}
       <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 rounded-full bg-pf-white px-2 py-0.5 text-[11px] font-semibold text-[var(--coral)] shadow-[0_2px_6px_rgba(0,0,0,.08)]">{pct}%</span>
     </div>
   );
 }
 
-export function DagPanel({ greeting, initials, tasks }: { greeting: string; initials: string; tasks: DagTask[] }) {
+export function DagPanel({ greeting, initials, photo, tasks }: { greeting: string; initials: string; photo: string | null; tasks: DagTask[] }) {
   const now = new Date();
   const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const same = (x: Date, y: Date) => x.toDateString() === y.toDateString();
@@ -55,7 +55,7 @@ export function DagPanel({ greeting, initials, tasks }: { greeting: string; init
   return (
     <>
       {/* Icons sit outside the panel, just left of it on the search row (Marco 2026-11-30). */}
-      <div className="flex justify-end gap-2 xl:fixed xl:right-[324px] xl:top-[14px] xl:z-30">
+      <div className="hidden justify-end gap-2 xl:fixed xl:right-[324px] xl:top-[14px] xl:z-30 xl:flex">
         <Link href="/beskeder" aria-label="Notifikationer" className="relative grid size-9 place-items-center rounded-full bg-pf-white text-heading shadow-[0_1px_2px_rgba(32,22,19,.05)] hover:bg-[var(--pf-f3eeeb)]">
           <BellIcon size={17} /><span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-[var(--coral)] ring-2 ring-pf-white" />
         </Link>
@@ -66,7 +66,7 @@ export function DagPanel({ greeting, initials, tasks }: { greeting: string; init
     <aside className="flex min-h-0 flex-col gap-4 [@media(max-height:860px)]:gap-3 rounded-[16px] bg-pf-white px-[18px] pb-4 pt-3.5 xl:fixed xl:inset-y-0 xl:right-0 xl:z-30 xl:w-[312px] xl:overflow-hidden xl:rounded-none xl:pt-6">
 
       <div className="flex flex-col items-center text-center">
-        <Ring pct={pct} initials={initials} />
+        <Ring pct={pct} initials={initials} photo={photo} />
         <h3 className="mt-3.5 text-[17px] font-semibold tracking-[-0.01em] text-heading">{greeting}</h3>
       </div>
 

@@ -6,9 +6,10 @@ import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { needsFirstLoginInfo } from "@/server/admin/first-login";
 import { db } from "@/server/db";
+import { avatarUrl } from "@/lib/avatar";
 import { listModulesForLearner } from "@/server/modules/catalog";
 import { playableOptions } from "@/server/modules/deps";
-import { activityStreak, latestFeedback, listCourseViews, type LatestFeedback } from "@/server/platform/views";
+import { activityStreak, chosenSlugs, latestFeedback, listCourseViews, type LatestFeedback } from "@/server/platform/views";
 
 // Oversigt = the approved platform dashboard (mindforward-platform "/", Marco Nov 2026), on greb's real data.
 // Only the learner's own data; no comparison with colleagues (docs/01 § 7). The old modules stay reachable via the
@@ -45,11 +46,12 @@ async function Content() {
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
   // M7: B2B employees see once what their admin can and cannot see (docs/10 § 1.6) — same gate as /konto.
   if (await needsFirstLoginInfo(db(), ctx.user.id, owner.organizationId)) redirect("/konto/data-info");
-  const [courses, modules, feedback, streak] = await Promise.all([
+  const [courses, modules, feedback, streak, tools] = await Promise.all([
     listCourseViews(db(), owner),
     listModulesForLearner(db(), owner, playableOptions()),
     latestFeedback(db(), owner),
     activityStreak(db(), owner),
+    chosenSlugs(db(), owner),
   ]);
   const now = new Date();
   const visible = modules.filter((m) => m.status !== "REMOVED");
@@ -59,6 +61,8 @@ async function Content() {
 
   const data: OversigtData = {
     greeting: greeting(ctx.user.name, now),
+    tools: [...tools],
+    photo: avatarUrl(ctx.user),
     initials: ((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase(),
     continueHref: current?.next ? lessonHref(current.slug, current.next.slug) : "/forloeb",
     today: new Intl.DateTimeFormat("da-DK", { weekday: "short", day: "numeric", month: "short", timeZone: TZ })
