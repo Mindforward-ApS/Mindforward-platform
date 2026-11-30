@@ -6,7 +6,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRightIcon, ChatCircleDotsIcon, HeartIcon, ClockIcon, FileTextIcon, MicrosoftOutlookLogoIcon, PlayIcon, SparkleIcon } from "@phosphor-icons/react";
-import { Demo } from "@/components/platform/ui";
 import { LAB_KURSER } from "./lab-kurser";
 import { fmtMin, type LearningDay, type OverblikCourse } from "./Overblik";
 
@@ -50,20 +49,20 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
 
   return (
     <div className="flex flex-col gap-5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
-      <h1 className="flex items-center gap-3 text-[30px] font-bold tracking-[-0.02em]">Kurser {demo && <Demo />}</h1>
+      <h1 className="sr-only">Kurser</h1>
 
-      <section className="grid gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+      <section className="grid h-[260px] shrink-0 gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         {/* Continue where you left off */}
         {current && (() => {
           const look = LOOK[current.slug] ?? FALLBACK;
           return (
-            <Link href={href(current)} className="group relative flex items-center gap-6 overflow-hidden rounded-[20px] p-6 pl-[364px] text-pf-white" style={{ background: "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)" }}>
+            <Link href={href(current)} className="group relative flex items-center gap-6 overflow-hidden rounded-[20px] p-6 pl-[469px] text-pf-white" style={{ background: "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)" }}>
               {/* The picture fills the card's left side, edge to edge (top, left and bottom). */}
-              {current.img ? <img src={current.img} alt="" className="absolute inset-y-2 left-2 h-[calc(100%-1rem)] w-[332px] rounded-[14px] object-cover" /> : <span className="grid size-24 shrink-0 place-items-center rounded-[18px]" style={{ background: look.bg }}><look.Icon size={46} weight="fill" style={{ color: look.fg }} /></span>}
+              {current.img ? <img src={current.img} alt="" className="absolute inset-y-2 left-2 h-[calc(100%-1rem)] w-[437px] rounded-[14px] object-cover" /> : <span className="grid size-24 shrink-0 place-items-center rounded-[18px]" style={{ background: look.bg }}><look.Icon size={46} weight="fill" style={{ color: look.fg }} /></span>}
               <span className="min-w-0 flex-1">
-                <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#ffb27a]">Fortsæt hvor du slap</span>
-                <b className="mt-1 block text-[22px] font-bold leading-tight">{current.title}</b>
-                <span className="mt-1 block text-[13px] text-pf-white/70">{current.done} af {current.total} lektioner · {current.level}</span>
+                <span className="block -translate-y-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#ffb27a]">Fortsæt hvor du slap</span>
+                <b className="mt-1 block -translate-y-2 text-[22px] font-bold leading-tight">{current.title}</b>
+                <span className="mt-1 block -translate-y-2 text-[13px] text-pf-white/70">{current.done} af {current.total} lektioner · {current.level}</span>
                 <span className="mt-3 flex items-center gap-4"><span className="block h-2 flex-1 overflow-hidden rounded-full bg-pf-white/15"><span className="block h-full rounded-full" style={{ background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)", width: `${Math.max(current.p, 3)}%` }} /></span><span className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white transition group-hover:-translate-y-px" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}><PlayIcon size={14} weight="fill" />{current.p > 0 ? "Fortsæt" : "Start"}</span></span>
               </span>
             </Link>

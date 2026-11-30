@@ -51,10 +51,18 @@ async function Sandbox({ params, searchParams }: { params: Promise<{ track: stri
     .filter((tr): tr is { slug: string; label: string } => Boolean(tr.slug))
     .map((tr) => ({ href: `/sandkasse/${tr.slug}`, label: tr.label, current: tr.slug === track }));
   return (
-    // Øvemiljø in the platform shell (as on mindforward-platform /oevemiljoe, which was ported from here): on lg+ the
-    // sandbox and the strip below fill the page under the top bar; only the sandbox's own panes scroll. The sandbox's
-    // inner UI is untouched; only its outer box is told to fill the remaining height.
-    <div data-pf-fill className="mf-sandbox-page flex flex-col lg:h-[max(560px,calc(100svh-5.9rem))]">
+    // Øvemiljø in the platform shell: no search, notifications or profile here (Marco 2026-11-30). On lg+ the top bar
+    // and the page padding go, so the sandbox fills the screen from the top edge to the sidebar; only its own panes
+    // scroll. On mobile only the menu button stays. The sandbox's inner UI is untouched.
+    <div data-pf-fill className="mf-sandbox-page flex flex-col lg:h-[max(560px,100svh)]">
+      <style>{`
+        [data-pf-main]:has(.mf-sandbox-page) form[role="search"], [data-pf-main]:has(.mf-sandbox-page) [data-topbar-icons] { display: none; }
+        @media (min-width: 1024px) {
+          [data-pf-main]:has(.mf-sandbox-page) { padding: 0; }
+          [data-pf-main]:has(.mf-sandbox-page) > div:not([data-pf-page]) { display: none; }
+          [data-pf-main]:has(.mf-sandbox-page) > [data-pf-page] { padding: 0; }
+        }
+      `}</style>
       {/* mf-sandbox: the app's v3 kit styles (`app:` variant) stop here; the sandbox keeps its own look. */}
       <div className="mf-sandbox contents lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:[&>*]:h-auto! lg:[&>*]:min-h-[420px]! lg:[&>*]:flex-1">
         <SandboxApp key={session.id} {...props} tracks={trackLinks} practice={practice ? { ...practice, canDemo } : null} initialDraft={draft.success ? draft.data : undefined} />

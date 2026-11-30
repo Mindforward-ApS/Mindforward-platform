@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cache, Suspense, type ReactNode } from "react";
-import { BellRingingIcon, ChatsCircleIcon, MagnifyingGlassIcon, UserPlusIcon } from "@phosphor-icons/react/dist/ssr";
+import { BellRingingIcon, ChatsCircleIcon, SparkleIcon, MagnifyingGlassIcon, UserPlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { MobileNav } from "@/components/platform/shell/mobile-nav";
 import { SlimToggle } from "@/components/platform/shell/SlimToggle";
@@ -147,6 +147,9 @@ function TopBar() {
         </Link>
         <Link href="/beskeder" aria-label="Beskeder" className="grid size-11 place-items-center rounded-full bg-pf-white text-[#201613] shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_18px_-8px_rgba(32,22,19,.35),0_0_0_1px_rgba(32,22,19,.1)]">
           <ChatsCircleIcon size={22} weight="duotone" />
+        </Link>
+        <Link href="/miwa" aria-label="Spørg Miwa" className="grid size-11 place-items-center rounded-full bg-pf-white text-[#201613] shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_18px_-8px_rgba(32,22,19,.35),0_0_0_1px_rgba(32,22,19,.1)]">
+          <SparkleIcon size={22} weight="duotone" />
         </Link>
         <Suspense fallback={<span className="h-9 w-9 rounded-full bg-[var(--hover-fill)]" />}>
           <UserChip />
