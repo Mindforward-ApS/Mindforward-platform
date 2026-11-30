@@ -132,7 +132,7 @@ function TopBar() {
         <MagnifyingGlassIcon size={16} className="text-pf-muted" />
         <input id="topbar-search" name="q" type="search" placeholder={p.searchPlaceholder} className="w-full bg-transparent text-heading outline-none placeholder:text-pf-muted" />
       </form>
-      <div className="ml-auto flex items-center gap-4">
+      <div data-topbar-icons className="ml-auto flex items-center gap-4">
         <Link href="/beskeder" aria-label={p.notifications} className="relative grid h-9 w-9 place-items-center text-heading">
           <BellIcon size={20} />
           <span className="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--coral)] px-1 text-[0.5625rem] font-bold text-pf-white">3</span>

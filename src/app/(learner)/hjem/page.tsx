@@ -59,6 +59,7 @@ async function Content() {
 
   const data: OversigtData = {
     greeting: greeting(ctx.user.name, now),
+    initials: ((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase(),
     continueHref: current?.next ? lessonHref(current.slug, current.next.slug) : "/forloeb",
     today: new Intl.DateTimeFormat("da-DK", { weekday: "short", day: "numeric", month: "short", timeZone: TZ })
       .format(now)

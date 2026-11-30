@@ -71,3 +71,6 @@
     }
   }
 }
+
+/* Oversigt day panel (Marco 2026-11-30): on wide screens the bell and profile live at the top of the panel, so the top bar hides its own. */
+@media (min-width: 80rem) { .app:has([data-pf-dagpanel]) [data-topbar-icons] { display: none; } }
