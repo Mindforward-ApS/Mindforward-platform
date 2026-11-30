@@ -44,7 +44,7 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
   const myRank = me ? ranked.indexOf(me) + 1 : 0;
   const first = LAB_KURSER[0];
   return (
-    <div className="grid grid-cols-4 gap-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+    <div className="grid grid-cols-4 gap-4 text-heading lg:-mb-6 lg:grid-rows-[minmax(0,1fr)] lg:h-[calc(100svh-5rem)]">
       <h1 className="sr-only">Udforsk</h1>
       <div className="col-span-3 flex min-h-0 flex-col gap-3.5">
 
@@ -147,9 +147,9 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
           </span>
           <b className="bg-clip-text text-[15px] font-extrabold text-transparent" style={{ backgroundImage: ORANGE }}>{nf.format(me?.points ?? 0)}</b>
         </div>
-        <ol className="mt-2 min-h-0 flex-1 overflow-y-auto">
+        <ol className="relative -left-2 mt-2 flex min-h-0 flex-1 flex-col flex-wrap content-start overflow-hidden">
           {ranked.map((p, i) => (
-            <li key={p.name} className={`flex items-center gap-3 border-b border-[#f3eeeb] px-1 py-2 last:border-0 ${p.name === ME ? "rounded-[10px] bg-[#fff4ec]" : ""}`}>
+            <li key={p.name} className={`flex w-full items-center gap-3 border-b border-[#f3eeeb] px-1 py-2 last:border-0 ${p.name === ME ? "rounded-[10px] bg-[#fff4ec]" : ""}`}>
               <span className="w-5 text-center text-[13px] font-bold" style={{ color: PLACE[i]?.crown }}>{i + 1}</span>
               <Avatar name={p.name} size={34} ring={PLACE[i]?.ring} />
               <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-bold">{p.name}</b><span className="text-[11.5px] text-heading/55">{p.dept}</span></span>
