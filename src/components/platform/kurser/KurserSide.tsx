@@ -43,7 +43,9 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
   const [saved, setSaved] = useState<string[]>([]);
   const current = courses.find((c) => c.status === "I gang") ?? courses.find((c) => c.status === "Ikke startet");
   const shown = courses.filter((c) => filter === "Alle" || c.status === filter);
-  const total = days.reduce((s, d) => s + d.minutes, 0), max = Math.max(1, ...days.map((d) => d.minutes));
+  const GOAL = 20, LAST_WEEK = 145;
+  const total = days.reduce((s, d) => s + d.minutes, 0), max = Math.max(GOAL * 1.4, ...days.map((d) => d.minutes));
+  const delta = total - LAST_WEEK;
   const href = (c: OverblikCourse) => c.nextHref ?? `/forloeb/${c.slug}`;
 
   return (
@@ -73,12 +75,21 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
             <h2 className="text-[15px] font-semibold">Læringstid</h2>
             <span className="text-[12px] text-pf-muted">Seneste 7 dage</span>
           </div>
-          <b className="mt-1 text-[26px] font-bold tracking-[-0.02em]">{fmtMin(total)}</b>
-          <div className="mt-auto flex h-20 items-end gap-2 pt-3">
+          {/* Total, compared with last week (Marco 2026-11-30, option 3). Example figure until real history exists. */}
+          <div className="mt-1 flex items-baseline gap-2">
+            <b className="text-[26px] font-bold tracking-[-0.02em]">{fmtMin(total)}</b>
+            <span className={`text-[12.5px] font-semibold ${delta >= 0 ? "text-[#2f9b67]" : "text-[#EC333B]"}`}>{delta >= 0 ? "+" : "−"}{fmtMin(Math.abs(delta))} fra sidste uge</span>
+          </div>
+          {/* Bars with the daily goal as a dashed line (option 1): days that reach the goal are orange, the rest grey.
+              Hover shows the minutes. */}
+          <div className="relative mt-auto flex h-[88px] items-end gap-2 pt-3">
+            <span aria-hidden className="pointer-events-none absolute inset-x-0 z-[1] border-t border-dashed border-[#201613]/30" style={{ bottom: `${18 + 16 + (GOAL / max) * 48}px` }} />
+            <span className="pointer-events-none absolute right-0 z-[1] -translate-y-full pb-0.5 text-[10px] font-semibold text-[#201613]/50" style={{ bottom: `${18 + 16 + (GOAL / max) * 48}px` }}>Mål {GOAL} min</span>
             {days.map((d, i) => (
-              <div key={i} className="flex flex-1 flex-col items-center gap-1">
-                <span className="w-full rounded-t-[6px]" style={{ height: `${Math.max((d.minutes / max) * 56, 4)}px`, background: i === days.length - 1 ? "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" : "var(--pf-f3eeeb)" }} title={`${d.label}: ${d.minutes} min`} />
-                <span className="text-[10.5px] text-pf-muted">{d.label}</span>
+              <div key={i} className="group relative flex flex-1 flex-col items-center gap-1">
+                <span className={`flex w-full items-start justify-center rounded-t-[6px] pt-1 text-[9.5px] font-bold leading-none ${d.minutes >= GOAL ? "text-white" : "text-[#201613]/55"}`} style={{ height: d.minutes === 0 ? "3px" : `${16 + (d.minutes / max) * 48}px`, background: d.minutes >= GOAL ? "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" : "var(--pf-f3eeeb)" }} title={`${d.label}: ${d.minutes} min`}>{d.minutes > 0 && `${d.minutes} min`}</span>
+                {d.minutes === 0 && <span className="-order-1 text-[9.5px] font-bold leading-none text-[#201613]/45">0 min</span>}
+                <span className={`text-[10.5px] ${i === days.length - 1 ? "font-bold text-[#201613]" : "text-pf-muted"}`}>{d.label}</span>
               </div>
             ))}
           </div>
