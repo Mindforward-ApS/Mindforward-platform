@@ -30,7 +30,7 @@ const TOPICS = [
 const GUIDES = [
   { t: "Kom i gang med Mindforward", s: "En hurtig gennemgang af platformen.", img: "/img/guides/kom-i-gang.webp", dur: "3:24", href: "/hjaelp/kom-i-gang", k: "kom i gang start platform niveautest plan" },
   { t: "Sådan gennemfører du et forløb", s: "Fra første modul til bestået.", img: "/img/guides/gennemfoer-forloeb.webp", dur: "5:10", href: "/hjaelp/point-og-bestaaet", k: "forløb modul moduler point bestået øvelser" },
-  { t: "Opret og brug dit team", s: "Invitér kolleger og følg jeres udvikling.", img: "/img/kurser/team.jpg", dur: "4:32", href: "/hjaelp/invitationer", k: "team teams kolleger invitation medarbejdere organisation" },
+  { t: "Opret og brug dit team", s: "Invitér kolleger og følg jeres udvikling.", img: "/img/guides/team.webp", dur: "4:32", href: "/hjaelp/invitationer", k: "team teams kolleger invitation medarbejdere organisation" },
   { t: "Sådan bruger du Spørg Miwa", s: "Få bedre svar og lær hurtigere.", img: "miwa", dur: "6:08", href: "/miwa", k: "miwa spørg miwa ai hjælp" },
 ];
 const FAQ = [
