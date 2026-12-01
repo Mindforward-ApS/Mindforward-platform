@@ -316,7 +316,11 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
   name: string; email: string; photo: string | null; initials: string; memberSince: string; twoFactor: boolean; reminders: boolean;
   abonnement: Abonnement | null; sektioner: IndstillingerSektioner; start?: string;
 }) {
-  const [tab, setTab] = useState<Sektion>(() => (MENU.some((x) => x.k === start) ? (start as Sektion) : (start && OLD[start]) || "konto"));
+  const pick = (f?: string): Sektion => (MENU.some((x) => x.k === f) ? (f as Sektion) : (f && OLD[f]) || "konto");
+  const [tab, setTab] = useState<Sektion>(() => pick(start));
+  // A link to ?fane=… while already on Indstillinger (e.g. the Abonnement row) switches the tab too.
+  const [prevStart, setPrevStart] = useState(start);
+  if (start !== prevStart) { setPrevStart(start); setTab(pick(start)); }
   const [photo, setPhoto] = useState(initialPhoto);
   const l = useLearning();
   const stack = "flex flex-col gap-3";

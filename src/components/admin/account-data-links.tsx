@@ -28,7 +28,7 @@ export async function AccountDataLinks({ user, isBusinessAdmin }: { user: { id: 
       <Card title={a.title} description={a.description} padded={false} data-testid="account-data-links">
         <SettingsList label={a.title}>
           {isBusinessAdmin && <SettingsRow id="row-company" href="/virksomhed" icon="grid" label={t.overview.title} hint={a.companyHint} />}
-          <SettingsRow id="row-subscription" href="/konto/abonnement" label={m.billing.account.accountLink} hint={a.subscriptionHint} />
+          <SettingsRow id="row-subscription" href="/konto?fane=abonnement" label={m.billing.account.accountLink} hint={a.subscriptionHint} />
           <SettingsRow id="row-certificates" href="/certifikater" label={t.certificates.title} hint={a.certificatesHint} />
           <SettingsRow id="row-data" href="/konto/data" label={t.myData.title} hint={a.myDataHint} />
           <SettingsRow id="row-support" href="/konto/support" label={m.support.widget.title} hint={a.supportHint} />
