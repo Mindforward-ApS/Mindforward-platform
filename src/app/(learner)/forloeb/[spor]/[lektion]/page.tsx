@@ -8,6 +8,7 @@ import { getMessages } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { demoCourse } from "@/server/courses/demo-forloeb";
+import { answerDemoQuestion, answerLessonQuestion } from "../../actions";
 import { getCourseOverview, getLesson, isCourseSlug } from "@/server/courses/service";
 import { LAB_KURSER, lockedBy } from "@/components/platform/kurser/lab-kurser";
 import { Laast } from "@/components/platform/lektion/Laast";
@@ -22,6 +23,7 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
   if (demo) return <DemoLesson spor={spor} nr={Number(lektion)} />;
   if (!isCourseSlug(spor)) notFound();
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${lektion}`);
+  const learner = firstName(ctx.user.name);
   const t = getMessages().courses;
   const found = await getLesson(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }, spor, lektion);
   if (found.kind === "missing") notFound();
@@ -67,7 +69,6 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
           lead: mod?.description ?? `${v.module.title} · ${v.lesson.minutes} min`,
           cover: coverFor(v.course.slug),
           know: v.content.know,
-          tryIt: { text: tryIt.text, href: tryIt.where === "oevemiljoe" ? `/sandkasse/${v.course.slug}` : undefined },
           tool: { name: v.course.toolName, url: v.course.toolUrl },
           module: { title: `Modul ${v.module.nr}: ${v.module.title}`, done: lessons.filter((l) => l.completed).length, total: lessons.length, quizHref },
           lessons,
@@ -75,7 +76,13 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
           // After the module's last lesson: the module quiz.
           next: v.nextSlug ? `${base}/${v.nextSlug}` : quizHref,
           lessonSlug: v.lesson.slug,
+          learner,
+          minutes: v.lesson.minutes,
+          exercise: v.position % 2 === 1
+            ? { kind: "fri", task: tryIt.text, caseTask: `Eksempel-case: Du arbejder i en mellemstor virksomhed. ${tryIt.text}`, sandboxHref: `/sandkasse/${v.course.slug}` }
+            : { kind: "vaelg", question: v.content.quiz.question, options: v.content.quiz.options },
         }}
+        check={answerLessonQuestion.bind(null, v.lesson.slug)}
       />
     </div>
   );
@@ -83,7 +90,7 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
 
 // The example courses on Kurser (LAB_KURSER + demo-forloeb): same lesson page, numbered lessons, example progress.
 async function DemoLesson({ spor, nr }: { spor: string; nr: number }) {
-  await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${nr}`);
+  const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${nr}`);
   const demo = demoCourse(spor);
   const card = LAB_KURSER.find((k) => k.slug === spor);
   const before = lockedBy(spor);
@@ -102,18 +109,26 @@ async function DemoLesson({ spor, nr }: { spor: string; nr: number }) {
           lead: demo.lead,
           cover: card.img,
           know: [...l.know],
-          tryIt: { text: demo.tryIt, href: "/sandkasse/claude" },
           tool: { name: "Claude", url: "https://claude.ai" },
           module: { title: `Modul 1: ${demo.module}`, done: card.done, total: demo.lessons.length, quizHref },
           lessons: demo.lessons.map((x, i) => ({ href: `${base}/${i + 1}`, nr: i + 1, title: x.t, minutes: x.min, completed: i < card.done, current: i + 1 === nr, ready: true })),
           prev: nr > 1 ? `${base}/${nr - 1}` : undefined,
           next: nr < demo.lessons.length ? `${base}/${nr + 1}` : quizHref,
           lessonSlug: `${spor}-${nr}`,
+          learner: firstName(ctx.user.name),
+          minutes: l.min,
+          // Lessons alternate a free task in the chat and a light "pick one and say why" (spec: rhythm with variation).
+          exercise: nr % 2 === 1
+            ? { kind: "fri", task: demo.tryIt, caseTask: `Eksempel-case: Du arbejder i en mellemstor virksomhed og vil bruge det, du har lært om "${l.t.toLowerCase()}". ${demo.tryIt}`, sandboxHref: "/sandkasse/claude" }
+            : { kind: "vaelg", question: l.q, options: [...l.opts], solution: l.opts[l.a] },
         }}
+        check={answerDemoQuestion.bind(null, spor, String(nr))}
       />
     </div>
   );
 }
+
+const firstName = (n?: string | null) => (n?.trim().split(/\s+/)[0] || "").replace(/^$/, "der");
 
 export default function LessonPage(props: PageProps<"/forloeb/[spor]/[lektion]">) {
   return (
