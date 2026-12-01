@@ -57,14 +57,17 @@ const POSTS: Post[] = [
 export function CommunityTabs({ active, onPick, action }: { active: number; onPick?: (i: number) => void; action?: ReactNode }) {
   return (
     <div className="flex shrink-0 items-center gap-2">
+      {/* The four tabs sit in one box (Marco 2026-12-01). */}
+      <nav aria-label="Community" className={`${CARD} flex items-center gap-1 p-1.5`}>
       {TABS.map(({ Icon, t, dot }, i) => {
         const on = active === i;
-        const cls = `relative inline-flex h-11 items-center gap-2.5 rounded-[12px] px-4 text-[14.5px] font-semibold transition ${on ? "bg-[#ffe9da] text-[#d9541e]" : "hover:bg-pf-white"}`;
+        const cls = `relative inline-flex h-11 items-center gap-2.5 rounded-[12px] px-4 text-[14.5px] font-semibold transition ${on ? "bg-[#ffe9da] text-[#d9541e]" : "hover:bg-[#faf7f5]"}`;
         const inner = <><Icon size={20} weight={on ? "fill" : "regular"} />{t}{dot && <span className="absolute right-2 top-2 size-2 rounded-full" style={{ background: ORANGE }} />}</>;
         if (i > 0) return <Link key={t} href={TAB_HREF[i]} aria-current={on ? "page" : undefined} className={cls}>{inner}</Link>;
         if (!onPick) return <Link key={t} href="/community" className={cls}>{inner}</Link>;
         return <button key={t} type="button" onClick={() => onPick(i)} aria-pressed={on} className={cls}>{inner}</button>;
       })}
+      </nav>
       {action}
     </div>
   );
