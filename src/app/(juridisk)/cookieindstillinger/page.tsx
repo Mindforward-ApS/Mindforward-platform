@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: getMessages().placement.legal.cookieS
 export default function Page() {
   const t = getMessages().placement.legal;
   return (
-    <LegalShell title={t.cookieSettings.title} lead={t.leads.cookieSettings} image="/img/juridisk/cookieindstillinger.png">
+    <LegalShell title={t.cookieSettings.title} lead={t.leads.cookieSettings}>
       <CookieSettings t={t.cookieSettings} />
     </LegalShell>
   );

@@ -20,7 +20,7 @@ function sections(): LegalSection[] {
 export default function Page() {
   const t = getMessages().placement.legal;
   return (
-    <LegalShell title={t.dpaTitle} lead={t.leads.dpa} image="/img/juridisk/databehandleraftale.png" draft={t.draftBanner}>
+    <LegalShell title={t.dpaTitle} lead={t.leads.dpa} draft={t.draftBanner}>
       <LegalSections sections={sections()} />
     </LegalShell>
   );

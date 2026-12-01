@@ -24,7 +24,7 @@ export default function Page() {
     list: [`${c.data}: ${s.data}`, `${c.location}: ${s.location}`, `${c.transfer}: ${s.transfer}`, `${c.status}: ${s.verified ? t.verified : t.unverified}`],
   }));
   return (
-    <LegalShell title={t.title} lead={t.lead} image="/img/juridisk/databehandleraftale.png" updated={formatDateDa(new Date(file.updated))} draft={legal.draftBanner}>
+    <LegalShell title={t.title} lead={t.lead} updated={formatDateDa(new Date(file.updated))} draft={legal.draftBanner}>
       <LegalSections sections={sections} />
       <div className="flex flex-col gap-2 border-t border-[#f3eeeb] px-5 py-4 text-[13px] text-[#201613]/65">
         {anyUnverified && <p>{t.unverifiedNote}</p>}
