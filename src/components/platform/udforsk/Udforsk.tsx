@@ -117,8 +117,8 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
         </div>
       </section>
 
-      {/* Quick links */}
-      <section className="shrink-0">
+      {/* Quick links: pinned to the bottom so they line up with the leaderboard card (Marco 2026-12-01). */}
+      <section className="mt-auto shrink-0">
         <h2 className="text-[18px] font-bold tracking-[-0.01em]">Hurtig navigation</h2>
         <div className="mt-2 grid grid-cols-4 gap-3">
           {QUICK.map(({ Icon, t, href }) => (
