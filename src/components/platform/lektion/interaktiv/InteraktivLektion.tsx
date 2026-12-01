@@ -9,41 +9,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, CaretRightIcon, CheckIcon, PauseIcon, PlayIcon, ClosedCaptioningIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
-import { LEKTION as L, MAX_MESSAGES, assess, assistantAnswer, looksLikeCpr, type Assessment, type Outcome } from "./indhold";
+import { LEKTION as L, MAX_MESSAGES, assess, assistantAnswer, looksLikeCpr, type Assessment } from "./indhold";
+import { store, useStore } from "./store";
+import { BAR, BROWN, BTN, CARD, GHOST, mmss, ORANGE, OUTCOME, Sofia, SofiaCard, Steps, type Phase } from "./ui";
 
-const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
-const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
-const BTN = "inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white transition hover:brightness-105 disabled:opacity-45";
-const GHOST = "inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#201613]/20 bg-pf-white px-5 text-[14px] font-semibold transition hover:bg-[#faf7f5] disabled:opacity-45";
-
-type Phase = "se" | "proev" | "videre";
 type Msg = { from: "sofia" | "me" | "ai"; text: string; kind?: "task" | "hint" | "warn" | "feedback" | "cap"; assessment?: Assessment; hint?: number };
-const OUTCOME: Record<Outcome, { label: string; tone: string }> = {
-  loest: { label: "Løst", tone: "bg-[#fff1c2] text-[#7a5600]" },
-  naesten: { label: "Næsten", tone: "bg-[#ffe9da] text-[#b4461f]" },
-  proev_igen: { label: "Prøv igen", tone: "bg-[#f3eeeb] text-[#201613]/75" },
-};
-const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-
-function Sofia({ size = 40 }: { size?: number }) {
-  return <Image src="/img/sofia-avatar.webp" alt="Sofia" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-[#FF7A2F]/60" style={{ width: size, height: size }} />;
-}
-
-/** Sofia speaks in brown cards, never as a chat bubble, so it is always clear who is talking. */
-function SofiaCard({ children, title }: { children: React.ReactNode; title?: string }) {
-  return (
-    <div className="flex gap-3 rounded-[16px] p-4 text-pf-white" style={{ background: BROWN }}>
-      <Sofia size={38} />
-      <div className="min-w-0 flex-1">
-        <p className="text-[12.5px] font-semibold text-[#FFC542]">Sofia{title ? ` · ${title}` : ""}</p>
-        <div className="mt-1 text-[14px] leading-relaxed text-pf-white/90">{children}</div>
-      </div>
-    </div>
-  );
-}
-
 /** Video with Danish subtitles, speed, resume and length shown before start. Example video until real ones exist. */
 function Video({ compact }: { compact?: boolean }) {
   const [t, setT] = useState(0);
@@ -79,20 +49,6 @@ function Video({ compact }: { compact?: boolean }) {
   );
 }
 
-function Steps({ phase, assessed }: { phase: Phase; assessed: boolean }) {
-  const steps = [["Se", phase !== "se"], ["Prøv", assessed || phase === "videre"], ["Feedback", phase === "videre"], ["Videre", false]] as const;
-  const at = phase === "se" ? 0 : phase === "videre" ? 3 : assessed ? 2 : 1;
-  return (
-    <ol aria-label="Lektionens trin" className="flex items-center gap-1.5">
-      {steps.map(([t, done], i) => (
-        <li key={t} className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold ${i === at ? "text-pf-white" : done ? "bg-pf-white text-heading" : "bg-pf-white/60 text-heading/45"}`} style={i === at ? { background: ORANGE } : undefined}>
-          {done && i !== at && <CheckIcon size={12} weight="bold" className="text-[#FF7A2F]" />}{t}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 export function InteraktivLektion({ start }: { start?: string }) {
   const [phase, setPhase] = useState<Phase>("se");
   const [variant, setVariant] = useState<"own" | "case">("own");
@@ -107,7 +63,19 @@ export function InteraktivLektion({ start }: { start?: string }) {
   const sent = msgs.filter((m) => m.from === "me").length;
   const lastPrompt = [...msgs].reverse().find((m) => m.from === "me")?.text;
 
-  const taskMsg = (v: "own" | "case"): Msg => ({ from: "sofia", kind: "task", text: v === "own" ? L.task.own : L.task.case });
+  // The learner's own tasks from lesson 1 shape the task (spec: context is reused in later exercises).
+  const ctx = useStore(() => store.kontekst(), null);
+  const ownTask = ctx?.opgaver[0]
+    ? `Du skrev, at du bruger meget tid på "${ctx.opgaver[0].toLowerCase()}". Tag en af de opgaver fra den seneste uge, og få ChatGPT til at hjælpe dig med den${ctx.modtagere ? `, fx en mail til ${ctx.modtagere.toLowerCase()}` : ""}. Husk at fjerne navne og tal.`
+    : L.task.own;
+  const taskMsg = (v: "own" | "case"): Msg => ({ from: "sofia", kind: "task", text: v === "own" ? ownTask : L.task.case });
+  const finish = () => {
+    setPhase("videre");
+    const a = [...msgs].reverse().find((m) => m.kind === "feedback")?.assessment;
+    store.marker("kontekst", { gennemfoert: true, loest: a?.outcome === "loest" });
+    const out = [...msgs].reverse().find((m) => m.from === "ai")?.text;
+    if (out) store.gemArtefakt({ lektion: "kontekst", titel: "Opfølgningsmail efter møde", tekst: out });
+  };
   const startTry = () => { setPhase("proev"); setChatOpen(true); setMsgs((m) => (m.length ? m : [taskMsg(variant)])); };
 
   // Preview helper for review: /lektion/kontekst?trin=proev|loest|naesten|proev-igen|videre
@@ -204,7 +172,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
                   {i === msgs.length - 1 && phase === "proev" && (
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       {a.outcome !== "loest" && <button type="button" onClick={() => document.getElementById("lk-draft")?.focus()} className="inline-flex h-9 items-center rounded-full border border-pf-white/30 px-4 text-[13px] font-semibold text-pf-white hover:bg-pf-white/10">Prøv igen</button>}
-                      <button type="button" onClick={() => setPhase("videre")} className="inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}>Videre<ArrowRightIcon size={13} weight="bold" /></button>
+                      <button type="button" onClick={finish} className="inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}>Videre<ArrowRightIcon size={13} weight="bold" /></button>
                       <button type="button" onClick={() => setDisagree(true)} disabled={disagree} className="ml-auto text-[12px] text-pf-white/55 underline-offset-2 hover:underline disabled:no-underline">{disagree ? "Tak, vi kigger på det" : "Det er jeg uenig i"}</button>
                     </div>
                   )}
@@ -237,8 +205,8 @@ export function InteraktivLektion({ start }: { start?: string }) {
       {/* Breadcrumb + the lesson's steps */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
         <nav aria-label="Brødkrummer" className="flex items-center gap-2 text-[14px] font-medium">
-          <Link href="/forloeb" className="grid size-10 place-items-center rounded-full border border-[#201613]/15 bg-pf-white hover:border-[#201613]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
-          <Link href="/forloeb" className="ml-1 hover:underline">Forløb</Link><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
+          <Link href="/lektion" className="grid size-10 place-items-center rounded-full border border-[#201613]/15 bg-pf-white hover:border-[#201613]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
+          <Link href="/lektion" className="ml-1 hover:underline">Kursus</Link><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
           <span>{L.course}</span><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
           <span>{L.module}</span><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
           <span className="font-semibold">Lektion {L.nr}</span>
@@ -258,7 +226,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
             {finalAssessment && <p className="text-[13.5px] text-heading/65">Din øvelse: <b className="text-heading">{OUTCOME[finalAssessment.outcome].label}</b> · Lektionen er gennemført</p>}
             <div className="flex gap-3">
               <button type="button" onClick={() => setPhase("proev")} className={GHOST}>Se øvelsen igen</button>
-              <Link href="/forloeb" className={BTN} style={{ background: ORANGE }}>Næste lektion: {L.next.title}<ArrowRightIcon size={15} weight="bold" /></Link>
+              <Link href="/lektion/vaelg" className={BTN} style={{ background: ORANGE }}>Næste lektion: {L.next.title}<ArrowRightIcon size={15} weight="bold" /></Link>
             </div>
           </div>
         </div>
