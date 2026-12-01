@@ -1,15 +1,15 @@
 "use client";
 
-// Community (Marco 2026-11-30, his own design): tabs with "Opret opslag", then three columns (banner removed 2026-12-01). Left =
-// networks, organisations, the shared community and popular topics. Middle = composer, filters and the feed. Right =
+// Community (Marco 2026-11-30, his own design): tabs with "Opret opslag", then two columns (banner and the left column with
+// networks, organisations and topics removed 2026-12-01). Left = composer, filters and the feed. Right =
 // news from Mindforward only (active colleagues and events removed 2026-12-01). Example content until there is a backend;
 // new posts live only in this page's state. The columns scroll on their own so the page itself never scrolls.
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import {
-  ArrowRightIcon, ArrowSquareOutIcon, BicycleIcon, BookmarkSimpleIcon, ChartBarIcon,
-  ChatCircleIcon, CrownSimpleIcon, DotsThreeIcon, GlobeIcon, HeartIcon, ImageIcon, LightbulbIcon,
+  ArrowRightIcon, ArrowSquareOutIcon, BookmarkSimpleIcon, ChartBarIcon,
+  ChatCircleIcon, CrownSimpleIcon, DotsThreeIcon, HeartIcon, ImageIcon, LightbulbIcon,
   LinkIcon, MegaphoneIcon, PaperclipIcon, PlusIcon, QuestionIcon, SealCheckIcon, StackIcon, 
 } from "@phosphor-icons/react";
 import { Avatar, ME } from "@/components/platform/leaderboard/Leaderboard";
@@ -29,12 +29,6 @@ const FILTERS = [
   { t: "Alle opslag" }, { t: "Følger" }, { t: "Nyheder", Icon: MegaphoneIcon }, { t: "Spørgsmål", Icon: QuestionIcon },
   { t: "Ressourcer", Icon: StackIcon }, { t: "Tips", Icon: LightbulbIcon },
 ];
-const NETWORKS = [
-  { id: "venner", name: "Mine venner", n: 8, photo: "Emma Christensen" },
-  { id: "study", name: "Study Group – AI", n: 12, photo: "Daniel Madsen" },
-  { id: "cykel", name: "Cykel & Performance", n: 6, Icon: BicycleIcon },
-];
-const TOPICS = ["AI-værktøjer", "Produktivitet", "Automatisering", "Karriere", "Mindforward"];
 // Example news from Mindforward under the featured card (no news backend yet).
 const NEWS: { kind: string; t: string; when: string; href: string; img?: string; Icon?: typeof MegaphoneIcon }[] = [
   { kind: "Nyt forløb", t: "Skriv bedre mails med Claude", when: "I går", href: "/forloeb", img: "/img/kort-mails.webp" },
@@ -104,34 +98,7 @@ export function Community() {
       <CommunityTabs active={tab} onPick={setTab} action={<button type="button" onClick={() => document.getElementById("cm-draft")?.focus()} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />Opret opslag</button>} />
 
       {/* Three columns */}
-      <div className="grid min-h-0 flex-1 grid-cols-[240px_minmax(0,1fr)_330px] gap-4">
-        {/* Left */}
-        <aside className="flex min-h-0 flex-col gap-3 overflow-y-auto [scrollbar-width:none]">
-          <div className={`${CARD} p-4`}>
-            <div className="flex items-center justify-between"><h2 className="text-[16px] font-bold">Mine netværk</h2><button type="button" aria-label="Nyt netværk" className="grid size-7 place-items-center rounded-full hover:bg-[#f7f2ee]"><PlusIcon size={16} /></button></div>
-            <ul className="mt-2 space-y-2.5">
-              {NETWORKS.map((n) => (
-                <li key={n.name}><Link href={`/community/netvaerk?g=${n.id}`} className="-mx-1.5 flex items-center gap-3 rounded-[12px] px-1.5 py-1 hover:bg-[#faf7f5]">
-                  {n.photo ? <Avatar name={n.photo} size={36} /> : <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--ink)] text-pf-white">{n.Icon && <n.Icon size={18} />}</span>}
-                  <span className="leading-tight"><b className="block text-[13.5px] font-bold">{n.name}</b><span className="text-[12px] text-heading/55">{n.n} medlemmer</span></span>
-                </Link></li>
-              ))}
-            </ul>
-            <div className="my-3 border-t border-[var(--pf-ebe4e0)]" />
-            <div className="flex items-center justify-between"><h2 className="text-[16px] font-bold">Mine organisationer</h2><button type="button" aria-label="Ny organisation" className="grid size-7 place-items-center rounded-full hover:bg-[#f7f2ee]"><PlusIcon size={16} /></button></div>
-            <ul className="mt-2 space-y-2.5">
-              <li><Link href="/community/organisationer?g=mindforward" className="-mx-1.5 flex items-center gap-3 rounded-[12px] px-1.5 py-1 hover:bg-[#faf7f5]"><MfLogo size={36} /><span className="leading-tight"><b className="block text-[13.5px] font-bold">Mindforward Team</b><span className="text-[12px] text-heading/55">24 medlemmer</span></span></Link></li>
-              <li><Link href="/community/organisationer?g=ledelsen" className="-mx-1.5 flex items-center gap-3 rounded-[12px] px-1.5 py-1 hover:bg-[#faf7f5]"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e6ecfb] text-[15px] font-extrabold text-[#3d63d1]">L</span><span className="leading-tight"><b className="block text-[13.5px] font-bold">Ledelsen</b><span className="text-[12px] text-heading/55">6 medlemmer</span></span></Link></li>
-            </ul>
-          </div>
-          <div className={`${CARD} p-4`}>
-            <h2 className="text-[16px] font-bold">Udforsk fællesskabet</h2>
-            <div className="mt-2 flex items-center gap-3 rounded-[12px] bg-[#fff1e6] p-2.5"><GlobeIcon size={24} className="text-[#FF7A2F]" /><span className="leading-tight"><b className="block text-[13.5px] font-bold">Fælles community</b><span className="text-[12px] text-heading/60">Åbent for alle medlemmer</span></span></div>
-            <h2 className="mt-4 text-[16px] font-bold">Populære emner</h2>
-            <ul className="mt-1.5 space-y-1.5 text-[14px]">{TOPICS.map((t) => <li key={t}><button type="button" className="hover:text-[#d9541e]">#{t}</button></li>)}</ul>
-          </div>
-        </aside>
-
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_360px] gap-4">
         {/* Middle: composer, filters, feed */}
         <main className="flex min-h-0 flex-col gap-3 overflow-y-auto [scrollbar-width:none]">
           <div className={`${CARD} shrink-0 p-4`}>
