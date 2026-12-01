@@ -110,6 +110,22 @@ async function UserMobileNav() {
   );
 }
 
+// Preview only: switch the demo user between the learner view and company/owner admin (Marco 2026-12-01).
+async function RoleSwitch() {
+  if (process.env.PREVIEW_AUTO_LOGIN !== "1" || process.env.VERCEL_ENV === "production") return null;
+  const user = await frameUser();
+  if (!user) return null;
+  const admin = user.isCompanyAdmin;
+  const seg = (on: boolean) => `flex h-9 items-center rounded-full px-3.5 text-[13px] font-semibold transition ${on ? "text-pf-white" : "text-heading/70 hover:text-heading"}`;
+  const fill = { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" };
+  return (
+    <nav aria-label="Skift profil" className="flex items-center rounded-full bg-pf-white p-1 shadow-[0_1px_2px_rgba(32,22,19,.08)]">
+      <a href="/api/dev/rolle?til=medarbejder" aria-current={admin ? undefined : "true"} className={seg(!admin)} style={admin ? undefined : fill}>Medarbejder</a>
+      <a href="/api/dev/rolle?til=admin" aria-current={admin ? "true" : undefined} className={seg(admin)} style={admin ? fill : undefined}>Admin</a>
+    </nav>
+  );
+}
+
 async function UserChip() {
   const user = await frameUser();
   if (!user) return null;
@@ -145,7 +161,13 @@ function TopBar() {
       </form>
       {/* Right side of the top bar (Marco 2026-11-30, option 3): notifications, messages and you. Hidden on the
           dashboard, where the profile panel already has them. */}
-      <div data-topbar-icons className="ml-auto flex items-center gap-3">
+      {/* Preview role switch stays visible on the dashboard too (the icons beside it are hidden there). */}
+      <div data-role-switch className="ml-auto">
+        <Suspense fallback={null}>
+          <RoleSwitch />
+        </Suspense>
+      </div>
+      <div data-topbar-icons className="flex items-center gap-3">
         <Link href="/beskeder" aria-label={p.notifications} className="relative grid size-11 place-items-center rounded-full bg-pf-white text-[#201613] shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_18px_-8px_rgba(32,22,19,.35),0_0_0_1px_rgba(32,22,19,.1)]">
           <BellRingingIcon size={22} weight="duotone" />
           <span className="absolute right-2.5 top-2.5 size-2 rounded-full ring-2 ring-pf-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} />
