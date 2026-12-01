@@ -28,16 +28,16 @@ const MENU = [
   { k: "konto", t: "Konto", s: "Profil, login og sikkerhed", Icon: UserIcon },
   { k: "laering", t: "Læringspræferencer", s: "Tilpas din læring og anbefalinger", Icon: GraduationCapIcon },
   { k: "notifikationer", t: "Notifikationer", s: "Vælg hvad du vil have besked om", Icon: BellIcon },
-  { k: "udseende", t: "Udseende", s: "Tema, farver og visning", Icon: MoonIcon },
+  // Sprog & region and Udseende are one tab (Marco 2026-12-01).
+  { k: "udseende", t: "Sprog & udseende", s: "Sprog, tidszone og visning", Icon: GlobeIcon },
   { k: "privatliv", t: "Privatliv & data", s: "Dine data og samtykker", Icon: ShieldCheckIcon },
   { k: "abonnement", t: "Abonnement", s: "Plan, betaling og fakturaer", Icon: CreditCardIcon },
   { k: "teams", t: "Teams & organisationer", s: "Administrér dine teams", Icon: UsersThreeIcon },
   { k: "integrationer", t: "Integrationer", s: "Forbind eksterne værktøjer", Icon: LinkIcon },
-  { k: "sprog", t: "Sprog & region", s: "Sprog, tidszone og format", Icon: GlobeIcon },
 ] as const;
 type Sektion = (typeof MENU)[number]["k"];
 // Old ?fane= keys still open the matching section.
-const OLD: Record<string, Sektion> = { profil: "konto", organisation: "teams", traening: "laering", data: "privatliv", juridisk: "privatliv" };
+const OLD: Record<string, Sektion> = { sprog: "udseende", profil: "konto", organisation: "teams", traening: "laering", data: "privatliv", juridisk: "privatliv" };
 
 const LEVELS = ["Begynder", "Øvet", "Erfaren", "Ekspert"];
 const GOALS = ["AI & automatisering", "Produktivitet", "Karriereudvikling", "Skrivning og kommunikation", "Ledelse med AI"];
@@ -322,12 +322,11 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
     konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} twoFactor={twoFactor} reminders={reminders} l={l} go={setTab} />,
     laering: <div className={stack}><div className="grid min-h-[236px]"><ForetrukkenLaering l={l} /></div>{sektioner.traening}</div>,
     notifikationer: <div className={stack}><div className="grid min-h-[236px]"><NotifikationsIndstillinger reminders={reminders} /></div>{sektioner.notifikationer}</div>,
-    udseende: <Udseende />,
+    udseende: <div className={stack}><Sprog /><Udseende /></div>,
     privatliv: <div className={stack}>{sektioner.data}{sektioner.juridisk}</div>,
     abonnement: <div className={stack}><AbonnementKort a={abonnement} />{sektioner.betaling}</div>,
     teams: sektioner.organisation,
     integrationer: <Integrationer />,
-    sprog: <Sprog />,
   };
 
   return (
