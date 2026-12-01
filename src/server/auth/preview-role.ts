@@ -5,8 +5,8 @@ import { PREVIEW_DEMO_EMAIL, ensurePreviewDemoUser } from "@/server/auth/preview
 import { setActiveOrganization } from "@/server/orgs/service";
 
 // Preview only (Marco 2026-12-01: "så jeg kan skifte min profil mellem admin og normal"). The demo user switches
-// between "medarbejder" (personal account, learner view) and "admin" (owner of a demo company with colleagues, plus
-// the owner-admin area). Called only from /api/dev/rolle, which is locked like /api/dev/adgang.
+// between "medarbejder" (personal account, learner view) and "admin" (owner of a demo company with colleagues). The
+// owner console (/admin) is Marco and Nicholas' own panel and is never reachable from the platform. Called only from /api/dev/rolle, which is locked like /api/dev/adgang.
 
 const COMPANY = "Nordlys Demo A/S";
 const COLLEAGUES = ["Sofie Larsen", "Thomas Pedersen", "Emma Christensen", "Daniel Madsen", "Ida Hansen", "Mathias Kristensen"];
@@ -29,13 +29,9 @@ export async function setPreviewRole(db: PrismaClient, userId: string, sessionId
   if (user?.email !== PREVIEW_DEMO_EMAIL) return false;
   if (role === "admin") {
     const orgId = await ensureDemoCompany(db, userId);
-    // Owner-admin needs GREB_ADMIN + a 2FA step-up on the session; for the demo user only, on preview only.
-    await db.user.update({ where: { id: userId }, data: { platformRole: "GREB_ADMIN", twoFactorEnabled: true } });
-    await db.session.update({ where: { id: sessionId }, data: { twoFactorVerifiedAt: new Date() } });
     await setActiveOrganization(db, sessionId, orgId);
   } else {
     const { organizationId } = await ensurePreviewDemoUser(db);
-    await db.user.update({ where: { id: userId }, data: { platformRole: "USER" } });
     await setActiveOrganization(db, sessionId, organizationId);
   }
   return true;

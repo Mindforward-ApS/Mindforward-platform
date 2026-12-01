@@ -31,12 +31,11 @@ const frameUser = cache(async () => {
     ? await db()
         .membership.findFirst({
           where: { userId: ctx.user.id, organizationId: orgId, deactivatedAt: null },
-          select: { role: true, organization: { select: { name: true, type: true } }, user: { select: { platformRole: true } } },
+          select: { role: true, organization: { select: { name: true, type: true } } },
         })
         .catch(() => null)
     : null;
   const isCompanyAdmin = membership?.organization.type === "BUSINESS" && (membership.role === "OWNER" || membership.role === "ADMIN");
-  const isOwnerAdmin = membership?.user.platformRole === "GREB_ADMIN";
   const t = getMessages();
   return {
     // Marco's preview login shows his own name and photo (src/lib/avatar.ts).
@@ -45,11 +44,10 @@ const frameUser = cache(async () => {
     initials: initials(ctx.user.name, ctx.user.email),
     role: membership ? t.orgAdmin.roles[membership.role] : t.platform.shell.privateRole,
     isCompanyAdmin,
-    isOwnerAdmin,
   };
 });
 
-function navItems(isCompanyAdmin: boolean, isOwnerAdmin = false): NavItem[] {
+function navItems(): NavItem[] {
   const n = getMessages().platform.nav;
   // Menu text and groups from the approved preview (Marco 2026-11-29). Udforsk = the module catalogue; Leaderboard,
   // Community and Spørg Miwa have no page yet and show "Kommer snart". Company admins keep Mit hold and Virksomhed.
@@ -62,21 +60,14 @@ function navItems(isCompanyAdmin: boolean, isOwnerAdmin = false): NavItem[] {
     { href: "/praestationer", label: n.achievements, icon: "achievements", also: ["/certifikater"] },
     { href: "/community", label: n.community, icon: "community" },
     { href: "/miwa", label: n.miwa, icon: "miwa" },
-    ...(isCompanyAdmin
-      ? ([
-          { href: "/hold", label: n.team, icon: "team" },
-          { href: "/virksomhed", label: n.company, icon: "company" },
-        ] satisfies NavItem[])
-      : []),
-    ...(isOwnerAdmin ? ([{ href: "/admin", label: "Ejer-admin", icon: "settings" }] satisfies NavItem[]) : []),
-    { href: "/konto", label: n.settings, icon: "settings", also: ["/profil"], divider: true },
+    // Admin pages live under Indstillinger, not as extra menu items (Marco 2026-12-01).
+    { href: "/konto", label: n.settings, icon: "settings", also: ["/profil", "/hold", "/virksomhed"], divider: true },
     { href: "/hjaelp", label: n.help, icon: "help" },
   ];
 }
 
 async function UserNav() {
-  const user = await frameUser();
-  return <NavList items={navItems(Boolean(user?.isCompanyAdmin), Boolean(user?.isOwnerAdmin))} label={getMessages().shell.mainNav} />;
+  return <NavList items={navItems()} label={getMessages().shell.mainNav} />;
 }
 
 async function InviteSlot() {
@@ -101,11 +92,10 @@ function Brand() {
 }
 
 async function UserMobileNav() {
-  const user = await frameUser();
   const t = getMessages();
   return (
     <MobileNav
-      items={navItems(Boolean(user?.isCompanyAdmin), Boolean(user?.isOwnerAdmin))}
+      items={navItems()}
       logo={<MindforwardLogo size={24} />}
       promo={<Promo />}
       labels={{ open: t.shell.openMenu, close: t.shell.closeMenu, nav: t.shell.mainNav }}
@@ -202,7 +192,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       </a>
       <aside className="app-side sticky top-0 z-40 hidden h-svh w-60 shrink-0 flex-col overflow-y-auto rounded-none p-3 pt-6 lg:flex">
         <Brand />
-        <Suspense fallback={<StaticNavList items={navItems(false)} label={t.shell.mainNav} />}>
+        <Suspense fallback={<StaticNavList items={navItems()} label={t.shell.mainNav} />}>
           <UserNav />
         </Suspense>
         <div className="mt-auto pb-6 pt-4">

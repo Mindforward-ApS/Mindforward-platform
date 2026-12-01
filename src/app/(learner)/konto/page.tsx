@@ -56,6 +56,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
       {sp.fejl === "adgang" && <Notice tone="error">{m.business.errors.notAllowed}</Notice>}
       {/* Platform look (Marco 2026-11-30): a menu of sections on the left; "Konto" is the default. */}
       <Indstillinger
+        admin={{ company: isBusinessAdmin }}
         name={demo && ctx.user.name === "Marco Demo" ? "Marco Nielsen" : ctx.user.name || ctx.user.email}
         email={ctx.user.email}
         photo={avatarUrl({ image: extra?.image, email: ctx.user.email })}
