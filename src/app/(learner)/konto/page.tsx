@@ -4,7 +4,6 @@ import { LegalLinksCard } from "@/components/legal/legal-links-card";
 import { SettingsItem, SettingsList, SettingsRow } from "@/components/account/settings";
 import { AccountDataLinks } from "@/components/admin/account-data-links";
 import { needsFirstLoginInfo } from "@/server/admin/first-login";
-import { TrainingReminders } from "@/components/monthly/training-reminders";
 import { SupportLauncher } from "@/components/support/support-widget";
 import { Badge, ButtonLink, Card, DescriptionList, Notice } from "@/components/ui/primitives";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -138,7 +137,6 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
             )}
           </Card>
           ),
-          notifikationer: <TrainingReminders userId={ctx.user.id} />,
           traening: (
           <Card title={t.training.title} description={t.training.description} padded={false}>
             <SettingsList label={t.training.title}>

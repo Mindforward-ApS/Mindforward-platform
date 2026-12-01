@@ -21,13 +21,12 @@ const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 text-[14px] outline-none transition focus:border-[#FF7A2F]";
 const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#faf7f5]";
 
-export interface IndstillingerSektioner { betaling: ReactNode; organisation: ReactNode; notifikationer: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
+export interface IndstillingerSektioner { betaling: ReactNode; organisation: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
 export interface Abonnement { planName: string; statusName: string; endDate: string | null; business: boolean; demo?: boolean }
 
 const MENU = [
   { k: "konto", t: "Konto", s: "Profil, login og sikkerhed", Icon: UserIcon },
   { k: "laering", t: "Læringspræferencer", s: "Tilpas din læring og anbefalinger", Icon: GraduationCapIcon },
-  { k: "notifikationer", t: "Notifikationer", s: "Vælg hvad du vil have besked om", Icon: BellIcon },
   // Sprog & region and Udseende are one tab (Marco 2026-12-01).
   { k: "udseende", t: "Sprog & udseende", s: "Sprog, tidszone og visning", Icon: GlobeIcon },
   { k: "privatliv", t: "Privatliv & data", s: "Dine data og samtykker", Icon: ShieldCheckIcon },
@@ -37,7 +36,7 @@ const MENU = [
 ] as const;
 type Sektion = (typeof MENU)[number]["k"];
 // Old ?fane= keys still open the matching section.
-const OLD: Record<string, Sektion> = { sprog: "udseende", profil: "konto", organisation: "teams", traening: "laering", data: "privatliv", juridisk: "privatliv" };
+const OLD: Record<string, Sektion> = { notifikationer: "konto", sprog: "udseende", profil: "konto", organisation: "teams", traening: "laering", data: "privatliv", juridisk: "privatliv" };
 
 const LEVELS = ["Begynder", "Øvet", "Erfaren", "Ekspert"];
 const GOALS = ["AI & automatisering", "Produktivitet", "Karriereudvikling", "Skrivning og kommunikation", "Ledelse med AI"];
@@ -129,7 +128,7 @@ function ForetrukkenLaering({ l }: { l: Learning }) {
   );
 }
 
-function NotifikationsIndstillinger({ reminders, onEdit }: { reminders: boolean; onEdit?: () => void }) {
+function NotifikationsIndstillinger({ reminders }: { reminders: boolean }) {
   const [on, setOn] = useState({ nye: true, community: true, team: true, produkt: false });
   const [pending, start] = useTransition();
   // "Påmindelser om læring" is the real monthly reminder setting.
@@ -137,10 +136,13 @@ function NotifikationsIndstillinger({ reminders, onEdit }: { reminders: boolean;
   const flip = (k: keyof typeof on) => setOn((o) => ({ ...o, [k]: !o[k] }));
   return (
     <section className={`${CARD} flex flex-col px-5 py-4`}>
-      <CardHead Icon={BellIcon} title="Notifikationsindstillinger">{onEdit && <button type="button" onClick={onEdit} className={GHOST}><PencilSimpleIcon size={14} />Redigér</button>}</CardHead>
+      <CardHead Icon={BellIcon} title="Notifikationsindstillinger" />
       <div className="mt-3 flex flex-col gap-2.5">
         <Check on={on.nye} onClick={() => flip("nye")}>Nye forløb og indhold</Check>
-        <Check on={reminders} onClick={flipReminders} disabled={pending}>Påmindelser om læring</Check>
+        {/* Træningspåmindelser live here now (Marco 2026-12-01: no separate Notifikationer tab). The real setting. */}
+        <Check on={reminders} onClick={flipReminders} disabled={pending}>
+          <span className="leading-tight">Træningspåmindelser<span className="mt-0.5 block text-[12px] text-heading/55">Mail når månedspakken er klar (den 1.) og påmindelse den 14. og 25., hvis du ikke er færdig</span></span>
+        </Check>
         <Check on={on.community} onClick={() => flip("community")}>Aktivitet i community (omtaler, svar osv.)</Check>
         <Check on={on.team} onClick={() => flip("team")}>Team- og organisationsopdateringer</Check>
         <Check on={on.produkt} onClick={() => flip("produkt")}>Produktnyheder og opdateringer</Check>
@@ -149,9 +151,9 @@ function NotifikationsIndstillinger({ reminders, onEdit }: { reminders: boolean;
   );
 }
 
-function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l, go }: {
+function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l }: {
   name: string; email: string; photo: string | null; setPhoto: (p: string | null) => void; initials: string; memberSince: string;
-  twoFactor: boolean; reminders: boolean; l: Learning; go: (s: Sektion) => void;
+  twoFactor: boolean; reminders: boolean; l: Learning;
 }) {
   const [edit, setEdit] = useState(false);
   const [draft, setDraft] = useState({ name, title: "", about: "" });
@@ -234,7 +236,7 @@ function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l
       {/* Learning + notifications */}
       <div className="grid grid-cols-2 gap-3">
         <ForetrukkenLaering l={l} />
-        <NotifikationsIndstillinger reminders={reminders} onEdit={() => go("notifikationer")} />
+        <NotifikationsIndstillinger reminders={reminders} />
       </div>
     </div>
   );
@@ -319,9 +321,8 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
   const l = useLearning();
   const stack = "flex flex-col gap-3";
   const body: Record<Sektion, ReactNode> = {
-    konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} twoFactor={twoFactor} reminders={reminders} l={l} go={setTab} />,
+    konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} twoFactor={twoFactor} reminders={reminders} l={l} />,
     laering: <div className={stack}><div className="grid min-h-[236px]"><ForetrukkenLaering l={l} /></div>{sektioner.traening}</div>,
-    notifikationer: <div className={stack}><div className="grid min-h-[236px]"><NotifikationsIndstillinger reminders={reminders} /></div>{sektioner.notifikationer}</div>,
     udseende: <div className={stack}><Sprog /><Udseende /></div>,
     privatliv: <div className={stack}>{sektioner.data}{sektioner.juridisk}</div>,
     abonnement: <div className={stack}><AbonnementKort a={abonnement} />{sektioner.betaling}</div>,
