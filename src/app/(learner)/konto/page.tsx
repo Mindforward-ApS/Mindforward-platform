@@ -65,7 +65,10 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
         memberSince={(extra?.createdAt ?? new Date()).toLocaleDateString("da-DK", { month: "short", year: "numeric" })}
         twoFactor={Boolean(extra?.twoFactorEnabled)}
         reminders={reminders}
-        abonnement={sub && { planName: sub.planName, statusName: sub.statusName, endDate: sub.endDate, business: sub.org.type === "BUSINESS" }}
+        abonnement={sub && (sub.live || process.env.PREVIEW_AUTO_LOGIN !== "1"
+          ? { planName: sub.planName, statusName: sub.statusName, endDate: sub.endDate, business: sub.org.type === "BUSINESS" }
+          // Preview without a real subscription: example values, marked Eksempeldata like the payment cards (Marco 2026-12-01).
+          : { planName: "Pro", statusName: "Aktiv", endDate: "Alle funktioner", business: sub.org.type === "BUSINESS", demo: true })}
         start={sp.fane}
         sektioner={{
           betaling: canSeePayments ? <Betaling data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} /> : null,

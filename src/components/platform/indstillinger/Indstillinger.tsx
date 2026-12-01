@@ -6,6 +6,7 @@
 // from the page and shown under the matching menu item. The page never scrolls; a tall section scrolls inside itself.
 import Image from "next/image";
 import Link from "next/link";
+import { Demo } from "@/components/platform/ui";
 import { useRef, useState, useTransition, type ReactNode } from "react";
 import {
   BellIcon, CaretDownIcon, CaretRightIcon, CheckIcon, CreditCardIcon, EnvelopeSimpleIcon, GlobeIcon,
@@ -21,7 +22,7 @@ const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-
 const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#faf7f5]";
 
 export interface IndstillingerSektioner { betaling: ReactNode; organisation: ReactNode; notifikationer: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
-export interface Abonnement { planName: string; statusName: string; endDate: string | null; business: boolean }
+export interface Abonnement { planName: string; statusName: string; endDate: string | null; business: boolean; demo?: boolean }
 
 const MENU = [
   { k: "konto", t: "Konto", s: "Profil, login og sikkerhed", Icon: UserIcon },
@@ -266,7 +267,7 @@ function LinkRow({ href, t, s }: { href: string; t: string; s: string }) {
 function AbonnementKort({ a }: { a: Abonnement | null }) {
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={CreditCardIcon} title="Abonnement" />
+      <CardHead Icon={CreditCardIcon} title="Abonnement">{a?.demo && <Demo />}</CardHead>
       {a ? (
         <dl className="mt-4 grid grid-cols-3 gap-3">
           {[["Plan", a.planName], ["Status", a.statusName], ["Adgang til", a.endDate ?? "–"]].map(([k, val]) => (
