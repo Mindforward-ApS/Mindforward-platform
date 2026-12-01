@@ -115,7 +115,6 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
           {TOPICS.map(({ Icon, t, d, href }) => (
             <Link key={t} href={href} className="group relative h-[124px] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 pr-3.5 transition hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]">
               <Icon size={26} weight="duotone" className="text-[#FF7A2F]" />
-              <ArrowRightIcon size={14} weight="bold" className="absolute right-4 top-4 transition group-hover:translate-x-0.5" />
               <b className="mt-1.5 block whitespace-nowrap text-[14px] font-bold tracking-[-0.01em]">{t}</b>
               <span className="mt-0.5 block text-[12px] leading-snug text-heading/65">{d}</span>
             </Link>
