@@ -1,6 +1,6 @@
 "use client";
 
-// Community (Marco 2026-11-30, his own design): tabs with "Opret opslag", a brown banner, then three columns. Left =
+// Community (Marco 2026-11-30, his own design): tabs with "Opret opslag", then three columns (banner removed 2026-12-01). Left =
 // networks, organisations, the shared community and popular topics. Middle = composer, filters and the feed. Right =
 // news from Mindforward, the most active colleagues and upcoming events. Example content until there is a backend;
 // new posts live only in this page's state. The columns scroll on their own so the page itself never scrolls.
@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import {
   ArrowRightIcon, ArrowSquareOutIcon, BicycleIcon, BookmarkSimpleIcon, BuildingsIcon, CalendarBlankIcon, ChartBarIcon,
-  ChatCircleIcon, CheckIcon, CrownSimpleIcon, DotsThreeIcon, FireIcon, GlobeIcon, HeartIcon, ImageIcon, LightbulbIcon,
+  ChatCircleIcon, CrownSimpleIcon, DotsThreeIcon, FireIcon, GlobeIcon, HeartIcon, ImageIcon, LightbulbIcon,
   LinkIcon, MegaphoneIcon, PaperclipIcon, PlusIcon, QuestionIcon, SealCheckIcon, StackIcon, UserIcon, UsersThreeIcon,
 } from "@phosphor-icons/react";
 import { Avatar, ME } from "@/components/platform/leaderboard/Leaderboard";
@@ -23,14 +23,16 @@ const TABS = [
   { Icon: BuildingsIcon, t: "Mine organisationer" },
   { Icon: ChatCircleIcon, t: "Direkte beskeder", dot: true },
 ];
+// Mine netværk, Mine organisationer and Direkte beskeder each have their own page (Marco 2026-12-01).
+const TAB_HREF = ["/community", "/community/netvaerk", "/community/organisationer", "/beskeder"];
 const FILTERS = [
   { t: "Alle opslag" }, { t: "Følger" }, { t: "Nyheder", Icon: MegaphoneIcon }, { t: "Spørgsmål", Icon: QuestionIcon },
   { t: "Ressourcer", Icon: StackIcon }, { t: "Tips", Icon: LightbulbIcon },
 ];
 const NETWORKS = [
-  { name: "Mine venner", n: 8, photo: "Emma Christensen" },
-  { name: "Study Group – AI", n: 12, photo: "Daniel Madsen" },
-  { name: "Cykel & Performance", n: 6, Icon: BicycleIcon },
+  { id: "venner", name: "Mine venner", n: 8, photo: "Emma Christensen" },
+  { id: "study", name: "Study Group – AI", n: 12, photo: "Daniel Madsen" },
+  { id: "cykel", name: "Cykel & Performance", n: 6, Icon: BicycleIcon },
 ];
 const TOPICS = ["AI-værktøjer", "Produktivitet", "Automatisering", "Karriere", "Mindforward"];
 const ACTIVE = [
@@ -50,8 +52,8 @@ const POSTS: Post[] = [
   { id: "p3", name: "Thomas Pedersen", time: "i går", where: "Spørgsmål", kind: "Spørgsmål", title: "Hvordan får I Claude til at holde jeres tone i mails?", body: ["Jeg har prøvet at give den eksempler på mine gamle mails, men den bliver stadig for formel. Har nogen et godt trick?"], likes: 18, comments: 7, shares: 1 },
 ];
 
-// The tab row shared with /beskeder: "Direkte beskeder" always opens the messages page; the other tabs switch
-// in place on /community (onPick) or link back to it from elsewhere.
+// The tab row shared with /beskeder and /community/netvaerk|organisationer: every tab but "Fælles community" opens
+// its own page; "Fælles community" switches in place on /community (onPick) or links back to it from elsewhere.
 export function CommunityTabs({ active, onPick, action }: { active: number; onPick?: (i: number) => void; action?: ReactNode }) {
   return (
     <div className="flex shrink-0 items-center gap-2">
@@ -59,7 +61,7 @@ export function CommunityTabs({ active, onPick, action }: { active: number; onPi
         const on = active === i;
         const cls = `relative inline-flex h-11 items-center gap-2.5 rounded-[12px] px-4 text-[14.5px] font-semibold transition ${on ? "bg-[#ffe9da] text-[#d9541e]" : "hover:bg-pf-white"}`;
         const inner = <><Icon size={20} weight={on ? "fill" : "regular"} />{t}{dot && <span className="absolute right-2 top-2 size-2 rounded-full" style={{ background: ORANGE }} />}</>;
-        if (i === 3) return <Link key={t} href="/beskeder" aria-current={on ? "page" : undefined} className={cls}>{inner}</Link>;
+        if (i > 0) return <Link key={t} href={TAB_HREF[i]} aria-current={on ? "page" : undefined} className={cls}>{inner}</Link>;
         if (!onPick) return <Link key={t} href="/community" className={cls}>{inner}</Link>;
         return <button key={t} type="button" onClick={() => onPick(i)} aria-pressed={on} className={cls}>{inner}</button>;
       })}
@@ -95,22 +97,6 @@ export function Community() {
 
       <CommunityTabs active={tab} onPick={setTab} action={<button type="button" onClick={() => document.getElementById("cm-draft")?.focus()} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />Opret opslag</button>} />
 
-      {/* Banner */}
-      <section className="relative flex h-[138px] shrink-0 flex-col justify-center overflow-hidden rounded-[22px] px-8 text-pf-white" style={{ background: BROWN }}>
-        <p className="text-[28px] font-extrabold leading-[1.08] tracking-[-0.025em]">Bliv en del af<br />Mindforward <span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>Community</span></p>
-        <p className="mt-3 flex gap-6 text-[14px] font-medium text-pf-white/85">
-          {["Del viden", "Få feedback", "Netværk", "Bliv inspireret"].map((t) => <span key={t} className="inline-flex items-center gap-1.5"><CheckIcon size={14} weight="bold" className="text-[#FFC542]" />{t}</span>)}
-        </p>
-        <div aria-hidden className="pointer-events-none absolute right-[16%] top-1/2 flex -translate-y-1/2 items-center">
-          {[["/img/kolleger/emma.jpg", "-rotate-[7deg]", 92], ["/img/kolleger/mathias.jpg", "z-[1] -mx-3 rotate-[2deg]", 108], ["/img/kolleger/ida.jpg", "rotate-[7deg]", 92]].map(([src, cls, s]) => (
-            <span key={src as string} className={`relative overflow-hidden rounded-[16px] border-[4px] border-pf-white/90 shadow-[0_14px_30px_-12px_rgba(0,0,0,.6)] ${cls}`} style={{ width: s as number, height: s as number }}>
-              <Image src={src as string} alt="" fill sizes="110px" className="object-cover" />
-            </span>
-          ))}
-          <span className="absolute -bottom-3 left-1/2 z-[2] grid size-9 -translate-x-1/2 place-items-center rounded-[10px] text-pf-white shadow-md" style={{ background: ORANGE }}><UsersThreeIcon size={18} weight="bold" /></span>
-        </div>
-      </section>
-
       {/* Three columns */}
       <div className="grid min-h-0 flex-1 grid-cols-[240px_minmax(0,1fr)_330px] gap-4">
         {/* Left */}
@@ -119,17 +105,17 @@ export function Community() {
             <div className="flex items-center justify-between"><h2 className="text-[16px] font-bold">Mine netværk</h2><button type="button" aria-label="Nyt netværk" className="grid size-7 place-items-center rounded-full hover:bg-[#f7f2ee]"><PlusIcon size={16} /></button></div>
             <ul className="mt-2 space-y-2.5">
               {NETWORKS.map((n) => (
-                <li key={n.name} className="flex items-center gap-3">
+                <li key={n.name}><Link href={`/community/netvaerk?g=${n.id}`} className="-mx-1.5 flex items-center gap-3 rounded-[12px] px-1.5 py-1 hover:bg-[#faf7f5]">
                   {n.photo ? <Avatar name={n.photo} size={36} /> : <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--ink)] text-pf-white">{n.Icon && <n.Icon size={18} />}</span>}
                   <span className="leading-tight"><b className="block text-[13.5px] font-bold">{n.name}</b><span className="text-[12px] text-heading/55">{n.n} medlemmer</span></span>
-                </li>
+                </Link></li>
               ))}
             </ul>
             <div className="my-3 border-t border-[var(--pf-ebe4e0)]" />
             <div className="flex items-center justify-between"><h2 className="text-[16px] font-bold">Mine organisationer</h2><button type="button" aria-label="Ny organisation" className="grid size-7 place-items-center rounded-full hover:bg-[#f7f2ee]"><PlusIcon size={16} /></button></div>
             <ul className="mt-2 space-y-2.5">
-              <li className="flex items-center gap-3"><MfLogo size={36} /><span className="leading-tight"><b className="block text-[13.5px] font-bold">Mindforward Team</b><span className="text-[12px] text-heading/55">24 medlemmer</span></span></li>
-              <li className="flex items-center gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e6ecfb] text-[15px] font-extrabold text-[#3d63d1]">L</span><span className="leading-tight"><b className="block text-[13.5px] font-bold">Ledelsen</b><span className="text-[12px] text-heading/55">6 medlemmer</span></span></li>
+              <li><Link href="/community/organisationer?g=mindforward" className="-mx-1.5 flex items-center gap-3 rounded-[12px] px-1.5 py-1 hover:bg-[#faf7f5]"><MfLogo size={36} /><span className="leading-tight"><b className="block text-[13.5px] font-bold">Mindforward Team</b><span className="text-[12px] text-heading/55">24 medlemmer</span></span></Link></li>
+              <li><Link href="/community/organisationer?g=ledelsen" className="-mx-1.5 flex items-center gap-3 rounded-[12px] px-1.5 py-1 hover:bg-[#faf7f5]"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#e6ecfb] text-[15px] font-extrabold text-[#3d63d1]">L</span><span className="leading-tight"><b className="block text-[13.5px] font-bold">Ledelsen</b><span className="text-[12px] text-heading/55">6 medlemmer</span></span></Link></li>
             </ul>
           </div>
           <div className={`${CARD} p-4`}>
