@@ -35,6 +35,16 @@ const NETWORKS = [
   { id: "cykel", name: "Cykel & Performance", n: 6, Icon: BicycleIcon },
 ];
 const TOPICS = ["AI-værktøjer", "Produktivitet", "Automatisering", "Karriere", "Mindforward"];
+// Example news from Mindforward under the featured card (no news backend yet).
+const NEWS: { kind: string; t: string; when: string; href: string; img?: string; Icon?: typeof MegaphoneIcon }[] = [
+  { kind: "Nyt forløb", t: "Skriv bedre mails med Claude", when: "I går", href: "/forloeb", img: "/img/kort-mails.webp" },
+  { kind: "Ny funktion", t: "Øvemiljøet kan nu læse Excel-filer", when: "28. nov.", href: "/sandkasse", Icon: StackIcon },
+  { kind: "Event", t: "Live Q&A: Få mere ud af Claude, torsdag kl. 19", when: "27. nov.", href: "/kalender", Icon: MegaphoneIcon },
+  { kind: "Nyt forløb", t: "Analyser data uden at kunne Excel", when: "25. nov.", href: "/forloeb", img: "/img/kort-data.webp" },
+  { kind: "Tip", t: "Sådan bruger du Claude Projects til faste opgaver", when: "21. nov.", href: "/forloeb", img: "/img/kort-projects.webp" },
+  { kind: "Opdatering", t: "Nye badges: Øvelsesmester og Holdspiller", when: "18. nov.", href: "/praestationer", Icon: LightbulbIcon },
+  { kind: "Nyt forløb", t: "Rediger video med Claude Code", when: "14. nov.", href: "/forloeb", img: "/img/kort-video.webp" },
+];
 type Post = { id: string; name: string; tag?: string; time: string; where: string; title: string; body: string[]; kind: string; likes: number; comments: number; shares: number; resource?: boolean; img?: string };
 const POSTS: Post[] = [
   { id: "p1", name: "Sofie Larsen", tag: "Pro", time: "for 2 timer siden", where: "AI-værktøjer", kind: "Tips", title: "Mine 3 bedste AI-workflows (der sparer mig 5+ timer om ugen)", body: ["Jeg har samlet de workflows, der har gjort den største forskel for min produktivitet, især til research, indholdsproduktion og mødenoter.", "Her er en kort oversigt og skabelonerne, I kan kopiere."], likes: 56, comments: 12, shares: 8, resource: true },
@@ -174,8 +184,8 @@ export function Community() {
         </main>
 
         {/* Right */}
-        <aside className="flex min-h-0 flex-col gap-3 overflow-y-auto [scrollbar-width:none]">
-          <div className={`${CARD} shrink-0 p-4`}>
+        <aside className={`${CARD} flex min-h-0 flex-col p-4`}>
+          <div className="shrink-0">
             <h2 className="flex items-center gap-2 text-[16px] font-bold"><MegaphoneIcon size={19} />Nyt fra Mindforward</h2>
             <Link href="/forloeb" className="relative mt-3 block overflow-hidden rounded-[14px] p-4 text-pf-white" style={{ background: BROWN }}>
               <span className="relative z-[1] block text-[17px] font-extrabold leading-tight">Nyt forløb er live!</span>
@@ -184,6 +194,25 @@ export function Community() {
               <span className="absolute -right-3 bottom-0 top-0 w-[120px] overflow-hidden"><Image src="/img/kort-automation.webp" alt="" fill sizes="120px" className="object-cover opacity-80 [mask-image:linear-gradient(90deg,transparent,#000_45%)]" /></span>
             </Link>
           </div>
+          {/* More news under the featured one (Marco 2026-12-01: the card runs to the bottom). Scrolls on its own. */}
+          <ul className="-mx-1 mt-3 min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
+            {NEWS.map((n) => (
+              <li key={n.t} className="border-t border-[#f3eeeb] first:border-t-0">
+                <Link href={n.href} className="flex items-center gap-3 rounded-[12px] px-1 py-2.5 transition hover:bg-[#faf7f5]">
+                  {n.img ? (
+                    <span className="relative size-12 shrink-0 overflow-hidden rounded-[10px]"><Image src={n.img} alt="" fill sizes="48px" className="object-cover" /></span>
+                  ) : (
+                    <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-[#fff1e6] text-[#d9541e]">{n.Icon && <n.Icon size={22} />}</span>
+                  )}
+                  <span className="min-w-0 flex-1 leading-tight">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#d9541e]">{n.kind}</span>
+                    <b className="mt-0.5 block text-[13.5px] font-bold leading-snug">{n.t}</b>
+                    <span className="mt-0.5 block text-[11.5px] text-heading/50">{n.when}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </aside>
       </div>
     </div>
