@@ -143,6 +143,14 @@ export function SpoergMiwa() {
       <h1 className="sr-only">Spørg Miwa</h1>
       {/* The chat is one big card from the top to the bottom (Marco 2026-12-01: banner and the four help cards removed). */}
       <div className={`${CARD} flex min-h-0 flex-col overflow-hidden`}>
+        {/* Miwa says hello at the top of the chat (Marco 2026-12-01). */}
+        <header className="flex shrink-0 items-center gap-3.5 border-b border-[#f3eeeb] px-6 py-4">
+          <MiwaFace size={48} />
+          <div className="leading-tight">
+            <p className="text-[18px] font-extrabold tracking-[-0.01em]">Hej {ME.split(" ")[0]}!</p>
+            <p className="mt-0.5 text-[14px] text-heading/65">Hvordan kan jeg hjælpe dig i dag?</p>
+          </div>
+        </header>
 
         {/* Conversation */}
         <div ref={list} className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]" aria-live="polite">
