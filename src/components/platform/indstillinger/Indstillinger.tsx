@@ -1,14 +1,14 @@
 "use client";
 
 // Indstillinger (Marco 2026-11-30, his own design): a menu of sections on the left, one section on the right. "Konto"
-// is the default: a brown profile banner, account details, profile photo, security, learning preferences and
+// is the default (brown banner removed 2026-12-01): account details, profile photo, security, learning preferences and
 // notifications. The existing, working server sections (organisation, reminders, training, data, legal) are passed in
 // from the page and shown under the matching menu item. The page never scrolls; a tall section scrolls inside itself.
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, useTransition, type ReactNode } from "react";
 import {
-  BellIcon, CameraIcon, CaretDownIcon, CaretRightIcon, CheckIcon, CreditCardIcon, EnvelopeSimpleIcon, GlobeIcon,
+  BellIcon, CaretDownIcon, CaretRightIcon, CheckIcon, CreditCardIcon, EnvelopeSimpleIcon, GlobeIcon,
   GraduationCapIcon, ImageIcon, LinkIcon, MoonIcon, PencilSimpleIcon, PlusIcon, ShieldCheckIcon, SignOutIcon, TrashIcon,
   UploadSimpleIcon, UserIcon, UsersThreeIcon, XIcon,
 } from "@phosphor-icons/react";
@@ -16,7 +16,6 @@ import { signOut, updateName } from "@/app/(learner)/konto/actions";
 import { setTrainingReminders } from "@/app/(learner)/konto/paamindelser/actions";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 text-[14px] outline-none transition focus:border-[#FF7A2F]";
 const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#faf7f5]";
@@ -149,7 +148,7 @@ function NotifikationsIndstillinger({ reminders, onEdit }: { reminders: boolean;
   );
 }
 
-function Konto({ name, email, photo, setPhoto, initials, memberSince, twoFactor, reminders, l, go }: {
+function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l, go }: {
   name: string; email: string; photo: string | null; setPhoto: (p: string | null) => void; initials: string; memberSince: string;
   twoFactor: boolean; reminders: boolean; l: Learning; go: (s: Sektion) => void;
 }) {
@@ -175,26 +174,8 @@ function Konto({ name, email, photo, setPhoto, initials, memberSince, twoFactor,
   }
 
   return (
-    <div className="grid h-full grid-rows-[104px_auto_auto_minmax(min-content,1fr)] gap-3">
+    <div className="grid h-full grid-rows-[auto_auto_minmax(min-content,1fr)] gap-3">
       <input ref={file} type="file" accept="image/*" className="hidden" onChange={pick} />
-
-      {/* Banner */}
-      <section className="relative flex items-center gap-6 overflow-hidden rounded-[22px] px-8 text-pf-white" style={{ background: BROWN }}>
-        <svg aria-hidden viewBox="0 0 600 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-y-0 right-0 h-full w-[62%]">
-          <defs><linearGradient id="ind-wave" x1="0" x2="1"><stop offset="0" stopColor="#FF7A2F" stopOpacity="0" /><stop offset="0.6" stopColor="#FF7A2F" stopOpacity="0.55" /><stop offset="1" stopColor="#EC333B" stopOpacity="0.35" /></linearGradient></defs>
-          <path d="M0 120 C 180 120, 300 70, 420 30 S 560 -10, 600 0 L 600 120 Z" fill="url(#ind-wave)" opacity="0.35" />
-          <path d="M0 120 C 200 110, 320 60, 440 24 S 570 -6, 600 -4" fill="none" stroke="url(#ind-wave)" strokeWidth="2.5" />
-        </svg>
-        <span className="relative">
-          <Photo src={photo} initials={initials} size={82} ring />
-          <button type="button" aria-label="Skift profilbillede" onClick={() => file.current?.click()} className="absolute -bottom-0.5 -right-0.5 grid size-8 place-items-center rounded-full bg-pf-white text-heading shadow-md hover:bg-[#faf7f5]"><CameraIcon size={16} weight="fill" /></button>
-        </span>
-        <span className="relative min-w-0 flex-1 leading-tight">
-          <b className="block truncate text-[28px] font-extrabold tracking-[-0.02em]">{saved.name}</b>
-          <span className="mt-1.5 block text-[14px] text-pf-white/75">Medlem siden {memberSince}</span>
-        </span>
-        <span className="relative text-[22px] font-extrabold tracking-[-0.02em]">Mind<span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>forward</span></span>
-      </section>
 
       {/* Account details */}
       <section className={`${CARD} flex flex-col px-5 py-4`}>
