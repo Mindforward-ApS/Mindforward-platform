@@ -2,14 +2,14 @@
 
 // Community (Marco 2026-11-30, his own design): tabs with "Opret opslag", then three columns (banner removed 2026-12-01). Left =
 // networks, organisations, the shared community and popular topics. Middle = composer, filters and the feed. Right =
-// news from Mindforward, the most active colleagues and upcoming events. Example content until there is a backend;
+// news from Mindforward only (active colleagues and events removed 2026-12-01). Example content until there is a backend;
 // new posts live only in this page's state. The columns scroll on their own so the page itself never scrolls.
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import {
-  ArrowRightIcon, ArrowSquareOutIcon, BicycleIcon, BookmarkSimpleIcon, BuildingsIcon, CalendarBlankIcon, ChartBarIcon,
-  ChatCircleIcon, CrownSimpleIcon, DotsThreeIcon, FireIcon, GlobeIcon, HeartIcon, ImageIcon, LightbulbIcon,
+  ArrowRightIcon, ArrowSquareOutIcon, BicycleIcon, BookmarkSimpleIcon, BuildingsIcon, ChartBarIcon,
+  ChatCircleIcon, CrownSimpleIcon, DotsThreeIcon, GlobeIcon, HeartIcon, ImageIcon, LightbulbIcon,
   LinkIcon, MegaphoneIcon, PaperclipIcon, PlusIcon, QuestionIcon, SealCheckIcon, StackIcon, UserIcon, UsersThreeIcon,
 } from "@phosphor-icons/react";
 import { Avatar, ME } from "@/components/platform/leaderboard/Leaderboard";
@@ -35,16 +35,6 @@ const NETWORKS = [
   { id: "cykel", name: "Cykel & Performance", n: 6, Icon: BicycleIcon },
 ];
 const TOPICS = ["AI-værktøjer", "Produktivitet", "Automatisering", "Karriere", "Mindforward"];
-const ACTIVE = [
-  { name: "Andreas Jensen", points: 1240 },
-  { name: "Sofie Larsen", points: 980 },
-  { name: "Thomas Pedersen", points: 870 },
-];
-const MEDAL = ["linear-gradient(180deg,#ffe27a,#f5b81c)", "linear-gradient(180deg,#f3f4f6,#c9ccd3)", "linear-gradient(180deg,#ffd2b0,#e8a678)"];
-const EVENTS = [
-  { m: "DEC", d: 3, t: "Live Q&A: Få mere ud af Claude", s: "Torsdag kl. 19.00 · Online" },
-  { m: "DEC", d: 10, t: "Workshop: Byg din første AI-agent", s: "Torsdag kl. 19.00 · Online" },
-];
 type Post = { id: string; name: string; tag?: string; time: string; where: string; title: string; body: string[]; kind: string; likes: number; comments: number; shares: number; resource?: boolean; img?: string };
 const POSTS: Post[] = [
   { id: "p1", name: "Sofie Larsen", tag: "Pro", time: "for 2 timer siden", where: "AI-værktøjer", kind: "Tips", title: "Mine 3 bedste AI-workflows (der sparer mig 5+ timer om ugen)", body: ["Jeg har samlet de workflows, der har gjort den største forskel for min produktivitet, især til research, indholdsproduktion og mødenoter.", "Her er en kort oversigt og skabelonerne, I kan kopiere."], likes: 56, comments: 12, shares: 8, resource: true },
@@ -193,30 +183,6 @@ export function Community() {
               <span className="relative z-[1] mt-3 inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold" style={{ background: ORANGE }}>Se forløbet <ArrowRightIcon size={12} weight="bold" /></span>
               <span className="absolute -right-3 bottom-0 top-0 w-[120px] overflow-hidden"><Image src="/img/kort-automation.webp" alt="" fill sizes="120px" className="object-cover opacity-80 [mask-image:linear-gradient(90deg,transparent,#000_45%)]" /></span>
             </Link>
-          </div>
-          <div className={`${CARD} shrink-0 p-4`}>
-            <div className="flex items-center justify-between"><h2 className="flex items-center gap-2 text-[16px] font-bold"><FireIcon size={19} weight="fill" className="text-[#FF7A2F]" />Aktiv i communityet</h2><Link href="/leaderboard" className="inline-flex items-center gap-1 text-[12.5px] font-semibold hover:underline">Se alle<ArrowRightIcon size={12} weight="bold" /></Link></div>
-            <ol className="mt-2.5 space-y-2.5">
-              {ACTIVE.map((a, i) => (
-                <li key={a.name} className="flex items-center gap-2.5">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold text-heading/80" style={{ background: MEDAL[i] }}>{i + 1}</span>
-                  <Avatar name={a.name} size={32} />
-                  <b className="min-w-0 flex-1 truncate text-[13.5px] font-bold">{a.name}</b>
-                  <span className="inline-flex items-center gap-1 text-[12.5px] text-heading/65"><FireIcon size={13} weight="fill" className="text-[#FF7A2F]" />{new Intl.NumberFormat("da-DK").format(a.points)} point</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className={`${CARD} shrink-0 p-4`}>
-            <div className="flex items-center justify-between"><h2 className="flex items-center gap-2 text-[16px] font-bold"><CalendarBlankIcon size={19} />Kommende events</h2><Link href="/kalender" className="inline-flex items-center gap-1 text-[12.5px] font-semibold hover:underline">Se kalender<ArrowRightIcon size={12} weight="bold" /></Link></div>
-            <ul className="mt-2.5 space-y-2.5">
-              {EVENTS.map((e) => (
-                <li key={e.t} className="flex items-center gap-3">
-                  <span className="grid w-12 shrink-0 place-items-center rounded-[10px] bg-[#fff1e6] py-1.5 leading-none"><span className="text-[10.5px] font-bold text-[#d9541e]">{e.m}</span><b className="mt-0.5 text-[18px] font-extrabold">{e.d}</b></span>
-                  <span className="min-w-0 flex-1 leading-tight"><b className="block text-[13px] font-bold">{e.t}</b><span className="text-[11.5px] text-heading/55">{e.s}</span></span>
-                </li>
-              ))}
-            </ul>
           </div>
         </aside>
       </div>
