@@ -18,7 +18,7 @@ function Public({ children }: { children: ReactNode }) {
 
 async function Shell({ children }: { children: ReactNode }) {
   const ctx = await getAuthContext();
-  return ctx ? <AppFrame><div data-pf-cream>{children}</div></AppFrame> : <Public>{children}</Public>;
+  return ctx ? <AppFrame><div data-pf-cream data-legal-fill>{children}</div></AppFrame> : <Public>{children}</Public>;
 }
 
 export default function LegalLayout({ children }: { children: ReactNode }) {

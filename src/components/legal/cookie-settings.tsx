@@ -22,8 +22,8 @@ export function CookieSettings({ t }: { t: T }) {
   const save = (choice: CookieChoice) => { store(choice); setStats(choice === "statistics"); setSaved(true); };
 
   return (
-    <div>
-      <ul className="divide-y divide-[#f3eeeb]">
+    <div className="flex min-h-full flex-col">
+      <ul className="divide-y divide-[#f3eeeb] border-b border-[#f3eeeb]">
         <li className="flex items-center gap-4 px-5 py-4">
           <ShieldCheckIcon size={24} weight="duotone" className="shrink-0 text-[#FF7A2F]" aria-hidden />
           <span className="min-w-0 flex-1 leading-tight"><b className="block text-[15px]">{t.necessary}</b><span className="mt-1 block text-[13px] text-[#201613]/65">{t.necessaryHint}</span></span>
@@ -37,7 +37,7 @@ export function CookieSettings({ t }: { t: T }) {
           </button>
         </li>
       </ul>
-      <div className="flex flex-col gap-3 border-t border-[#f3eeeb] p-5 sm:flex-row">
+      <div className="mt-auto flex flex-col gap-3 border-t border-[#f3eeeb] p-5 sm:flex-row">
         <button type="button" onClick={() => save("necessary")} className="h-12 flex-1 rounded-full border border-[#201613]/20 text-[15px] font-semibold hover:bg-[#faf7f5]">{t.rejectAll}</button>
         <button type="button" onClick={() => save(stats ? "statistics" : "necessary")} className="h-12 flex-1 rounded-full text-[15px] font-semibold text-white transition hover:brightness-105" style={{ background: ORANGE }}>{t.save}</button>
       </div>
