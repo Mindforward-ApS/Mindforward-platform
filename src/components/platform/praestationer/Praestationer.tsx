@@ -8,14 +8,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, type ComponentType } from "react";
 import {
-  ArrowRightIcon, BarbellIcon, BookOpenIcon, CalendarCheckIcon, ChartBarIcon, ChatTextIcon, CrownSimpleIcon, EnvelopeSimpleIcon, FireIcon, GearSixIcon,
-  GraduationCapIcon, HandHeartIcon, LightningIcon, LockSimpleIcon, MagnifyingGlassIcon, MedalIcon, NotePencilIcon, RocketLaunchIcon, SealCheckIcon,
-  ShieldCheckIcon, StackIcon, StarIcon, StudentIcon, TrophyIcon, UsersThreeIcon, type IconProps,
+  ArrowRightIcon, CalendarCheckIcon, ChartBarIcon, ChatTextIcon, CrownSimpleIcon, EnvelopeSimpleIcon, FireIcon, GearSixIcon,
+  GraduationCapIcon, HandHeartIcon, LightningIcon, LockSimpleIcon, MagnifyingGlassIcon, NotePencilIcon, RocketLaunchIcon, SealCheckIcon,
+  ShieldCheckIcon, StarIcon, StudentIcon, TrophyIcon, UsersThreeIcon, type IconProps,
 } from "@phosphor-icons/react";
+import { demoStreak } from "@/components/platform/demo-data";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
 
-export interface PraestationerData { streak: number; lessonsDone: number }
+export interface PraestationerData { streak: number; week: boolean[]; lessonsDone: number }
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -138,26 +139,27 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   const modulesTotal = LAB_KURSER.reduce((s, k) => s + k.total, 0);
   const modulesDone = data.lessonsDone || LAB_KURSER.reduce((s, k) => s + k.done, 0);
   const started = LAB_KURSER.filter((k) => k.done > 0).length;
-  const streak = data.streak || 6;
+  // Real streak when there is one, otherwise the same example as the Dashboard.
+  const { streak, week } = data.streak ? data : demoStreak;
   const earned = BADGES.filter((b) => b.tone !== "lock").length;
   const toNext = NEXT_AT - points;
   const nextPct = Math.round((points / NEXT_AT) * 100);
   const bars = [
-    { Icon: BookOpenIcon, t: "Forløb startet", v: started, of: LAB_KURSER.length },
-    { Icon: StackIcon, t: "Moduler gennemført", v: modulesDone, of: modulesTotal },
-    { Icon: BarbellIcon, t: "Øvelser klaret", v: EXERCISES.done, of: EXERCISES.total },
+    { t: "Forløb startet", v: started, of: LAB_KURSER.length },
+    { t: "Moduler gennemført", v: modulesDone, of: modulesTotal },
+    { t: "Øvelser klaret", v: EXERCISES.done, of: EXERCISES.total },
   ];
   const overall = Math.round(bars.reduce((s, b) => s + b.v / b.of, 0) / bars.length * 100);
   const stats = [
-    { Icon: StackIcon, v: nf.format(modulesDone), t: "Moduler klaret" },
-    { Icon: FireIcon, v: nf.format(streak), t: "Dage i træk" },
-    { Icon: MedalIcon, v: nf.format(earned), t: "Badges" },
-    { Icon: StarIcon, v: nf.format(points), t: "Samlede point" },
+    { v: nf.format(modulesDone), t: "Moduler klaret" },
+    { v: `${EXERCISES.done} / ${EXERCISES.total}`, t: "Øvelser klaret" },
+    { v: nf.format(earned), t: "Badges" },
+    { v: nf.format(points), t: "Samlede point" },
   ];
   const recent = [
-    { Icon: StarIcon, t: "Badge låst op!", s: `Top 10: du er nr. ${place} på leaderboardet`, when: "For 2 timer siden", bg: ORANGE },
-    { Icon: StackIcon, t: "Modul gennemført!", s: `${LAB_KURSER[0].t}, modul ${LAB_KURSER[0].done}`, when: "For 5 timer siden", bg: BROWN },
-    { Icon: FireIcon, t: "Ny stime!", s: `${streak} dage i træk med læring`, when: "For 1 dag siden", bg: ORANGE },
+    { t: "Badge låst op!", s: `Top 10: du er nr. ${place} på leaderboardet`, when: "For 2 timer siden" },
+    { t: "Modul gennemført!", s: `${LAB_KURSER[0].t}, modul ${LAB_KURSER[0].done}`, when: "For 5 timer siden" },
+    { t: "Ny stime!", s: `${streak} dage i træk med læring`, when: "For 1 dag siden" },
   ];
 
   return (
@@ -202,10 +204,9 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         <div className="flex min-h-0 flex-1 items-center gap-7">
           <Ring pct={overall} size={150} />
           <ul className="flex min-w-0 flex-1 flex-col gap-4">
-            {bars.map(({ Icon, t, v, of }) => (
-              <li key={t} className="flex items-center gap-3.5">
-                <Icon size={24} className="shrink-0" />
-                <span className="min-w-0 flex-1">
+            {bars.map(({ t, v, of }) => (
+              <li key={t}>
+                <span className="block">
                   <span className="flex justify-between text-[13.5px]"><b className="font-semibold">{t}</b><span className="text-heading/70">{v} / {of}</span></span>
                   <span className="mt-1.5 block"><Bar pct={(v / of) * 100} /></span>
                 </span>
@@ -219,9 +220,8 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       <section className={`${CARD} col-span-4 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Dine præstationer i tal" />
         <div className="mt-3 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-3">
-          {stats.map(({ Icon, v, t }) => (
-            <div key={t} className={`${TILE} flex items-center gap-3 px-3.5`}>
-              <Icon size={28} weight="duotone" className="shrink-0 text-[#FF7A2F]" />
+          {stats.map(({ v, t }) => (
+            <div key={t} className={`${TILE} flex items-center px-4`}>
               <span className="min-w-0 leading-tight"><b className="block text-[22px] font-extrabold tracking-[-0.02em]">{v}</b><span className="block whitespace-nowrap text-[12.5px] text-heading/65">{t}</span></span>
             </div>
           ))}
@@ -260,9 +260,11 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Badges: one big card over the last two rows (Marco 2026-12-01: there will be many more than 5). Scrolls on its own. */}
-      <section className={`${CARD} col-span-7 flex min-h-0 flex-col px-5 py-4 lg:row-span-2`}>
+      <div className="col-span-7 flex min-h-0 flex-col gap-3.5 lg:row-span-2">
+      <section className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-4`}>
         <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} />
-        <div className="mt-3 grid min-h-0 flex-1 auto-rows-fr grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
+        {/* Two rows visible, the rest scrolls inside the card. */}
+        <div className="mt-3 grid min-h-0 flex-1 auto-rows-[calc((100%-0.75rem)/2)] grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
           {BADGES.map(({ t, Icon, tone }) => (
             <div key={t} className={`${TILE} flex flex-col items-center justify-center gap-2.5`}>
               <HexBadge Icon={Icon} tone={tone} size={50} />
@@ -272,13 +274,26 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </div>
       </section>
 
+      {/* Streak under the badges (Marco 2026-12-01), the same strip and number as the Dashboard. */}
+      <section className={`${CARD} flex shrink-0 items-center gap-6 px-6 py-3.5`}>
+        <div className="shrink-0 leading-tight"><b className="block text-[20px] font-bold tracking-[-0.02em]">{streak} dage i træk</b><span className="text-[13px] text-heading/55">Bliv ved, du er godt i gang</span></div>
+        <div className="grid flex-1 grid-cols-7 gap-2">
+          {["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"].map((d, i) => (
+            <div key={d} className="flex flex-col items-center gap-1">
+              <img src={week[i] ? "/img/flamme.webp" : "/img/flamme-graa.webp"} alt="" className={`h-6 w-auto ${week[i] ? "" : "opacity-25"}`} />
+              <span className={`text-[12px] ${week[i] ? "font-semibold" : "text-heading/45"}`}>{d}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      </div>
+
       {/* Recent */}
       <section className={`${CARD} col-span-5 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Seneste præstationer" />
         <ul className="mt-1 flex min-h-0 flex-1 flex-col justify-between">
-          {recent.map(({ Icon, t, s, when, bg }) => (
+          {recent.map(({ t, s, when }) => (
             <li key={t} className="flex flex-1 items-center gap-3.5 border-t border-[#f3eeeb] first:border-0">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: bg }}><Icon size={19} weight="fill" /></span>
               <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-bold">{t}</b><span className="block truncate text-[12.5px] text-heading/65">{s}</span></span>
               <span className="shrink-0 text-[12px] text-heading/60">{when}</span>
             </li>

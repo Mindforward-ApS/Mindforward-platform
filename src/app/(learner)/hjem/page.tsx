@@ -5,9 +5,12 @@ import { BellRingingIcon, CaretLeftIcon, CaretRightIcon, ChatsCircleIcon, DotsTh
 import { LAB_KURSER as COURSES } from "@/components/platform/kurser/lab-kurser";
 import { Hero } from "@/components/platform/oversigt/Oversigt";
 import { UgeKalender, VigtigstIDag } from "@/components/platform/oversigt/UgeKalender";
+import { demoStreak } from "@/components/platform/demo-data";
 import { avatarUrl } from "@/lib/avatar";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
+import { db } from "@/server/db";
+import { activityStreak } from "@/server/platform/views";
 
 // Example tools for the role "Ledelse" (later: from the job chosen at sign-up).
 const TOOLS = [
@@ -23,6 +26,9 @@ export const metadata: Metadata = { title: "Dashboard" };
 // (/kort/velkomst). Course cards, tools and today's tasks are example content for now.
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
+  // Same streak as Præstationer: the real one, otherwise the shared example.
+  const real = await activityStreak(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId });
+  const { streak, week } = real.streak ? real : demoStreak;
   const src = avatarUrl(ctx.user);
   const photo = src === "/img/profil-marco.webp";
   const first = ctx.user.name?.trim().split(/\s+/)[0];
@@ -59,12 +65,12 @@ async function Content() {
           </div>
           {/* Weekly streak (from the earlier dashboard): this week's days, practised days as our flame. */}
           <section className="flex items-center gap-6 rounded-[16px] bg-white px-6 py-4">
-            <div className="shrink-0 leading-tight"><b className="block text-[22px] font-bold tracking-[-0.02em] text-[#201613]">3 dage i træk</b><span className="text-[13px] text-[#201613]/55">Bliv ved, du er godt i gang</span></div>
+            <div className="shrink-0 leading-tight"><b className="block text-[22px] font-bold tracking-[-0.02em] text-[#201613]">{streak} dage i træk</b><span className="text-[13px] text-[#201613]/55">Bliv ved, du er godt i gang</span></div>
             <div className="grid flex-1 grid-cols-7 gap-2">
               {["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"].map((d, i) => (
                 <div key={d} className="flex flex-col items-center gap-1">
-                  <img src={i < 3 ? "/img/flamme.webp" : "/img/flamme-graa.webp"} alt="" className={`h-7 w-auto ${i < 3 ? "" : "opacity-25"}`} />
-                  <span className={`text-[12px] ${i < 3 ? "font-semibold text-[#201613]" : "text-[#201613]/45"}`}>{d}</span>
+                  <img src={week[i] ? "/img/flamme.webp" : "/img/flamme-graa.webp"} alt="" className={`h-7 w-auto ${week[i] ? "" : "opacity-25"}`} />
+                  <span className={`text-[12px] ${week[i] ? "font-semibold text-[#201613]" : "text-[#201613]/45"}`}>{d}</span>
                 </div>
               ))}
             </div>

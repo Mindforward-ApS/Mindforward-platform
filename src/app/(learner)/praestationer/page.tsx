@@ -13,7 +13,7 @@ async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/praestationer");
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
   const [streak, courses] = await Promise.all([activityStreak(db(), owner), listCourseViews(db(), owner)]);
-  return <Praestationer data={{ streak: streak.streak, lessonsDone: courses.reduce((s, c) => s + c.done, 0) }} />;
+  return <Praestationer data={{ streak: streak.streak, week: streak.week, lessonsDone: courses.reduce((s, c) => s + c.done, 0) }} />;
 }
 
 export default function Page() {
