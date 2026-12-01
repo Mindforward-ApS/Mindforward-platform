@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowRightIcon, CaretDownIcon, CaretRightIcon, ChatCircleIcon, CheckIcon, CreditCardIcon, GearIcon, GraduationCapIcon,
-  HeadsetIcon, MagicWandIcon, MagnifyingGlassIcon, MegaphoneIcon, PaperPlaneTiltIcon, PlayIcon, StackIcon,
+  HeadsetIcon, MagicWandIcon, MagnifyingGlassIcon, MegaphoneIcon, PaperPlaneTiltIcon, StackIcon,
   UsersThreeIcon, XIcon,
 } from "@phosphor-icons/react";
 
@@ -143,7 +143,6 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
                       <b className="block truncate text-[14.5px] font-bold">{g.t}</b>
                       <span className="mt-1 block truncate text-[12.5px] text-heading/65">{g.s}</span>
                     </span>
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)] transition group-hover:scale-105" style={{ background: ORANGE }}><PlayIcon size={13} weight="fill" /></span>
                   </Link>
                 </li>
               ))}
