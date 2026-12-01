@@ -87,7 +87,7 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
         <div className="mt-2 grid grid-cols-4 gap-3">
           {/* Text only, no icons (Marco 2026-12-01). */}
           {AREAS.map(({ t, d, href }) => (
-            <Link key={t} href={href} className="flex h-[118px] flex-col justify-center rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 transition hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]">
+            <Link key={t} href={href} className="flex flex-col justify-center rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3 transition hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]">
               <b className="block text-[15px] font-bold">{t}</b>
               <span className="mt-0.5 block text-[12px] leading-snug text-heading/65">{d}</span>
             </Link>
@@ -118,7 +118,7 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
       </section>
 
       {/* Quick links */}
-      <section className="mt-auto shrink-0">
+      <section className="shrink-0">
         <h2 className="text-[18px] font-bold tracking-[-0.01em]">Hurtig navigation</h2>
         <div className="mt-2 grid grid-cols-4 gap-3">
           {QUICK.map(({ Icon, t, href }) => (
