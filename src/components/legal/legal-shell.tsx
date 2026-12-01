@@ -4,11 +4,11 @@ import { BackLink } from "@/components/legal/back-link";
 import { format, getMessages } from "@/lib/i18n";
 
 // Legal pages in the new look (Marco 2026-12-01 reference): "Tilbage", big title, short intro, an orange illustration
-// on the right, one white card with the content and "Senest opdateret" under it.
+// on the right (full width like the other platform pages, Marco 2026-12-01), one white card with the content and "Senest opdateret" under it.
 export function LegalShell({ title, lead, image, updated, draft, children }: { title: string; lead: string; image: string; updated?: string; draft?: string; children: ReactNode }) {
   const t = getMessages().placement.legal;
   return (
-    <main className="mx-auto flex w-full max-w-[840px] flex-1 flex-col px-4 pt-8 pb-20 text-[#201613] sm:px-6">
+    <main className="flex w-full flex-1 flex-col pb-6 text-[#201613]">
       <BackLink label={t.back} />
       <header className="mt-4 flex items-center justify-between gap-6">
         <div className="min-w-0">

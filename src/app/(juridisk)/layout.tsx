@@ -10,7 +10,7 @@ function Public({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col bg-site-bg font-site text-site-ink">
       <MarketingHeader />
-      <div id="indhold" className="flex flex-1 flex-col">{children}</div>
+      <div id="indhold" className="mx-auto flex w-full max-w-[920px] flex-1 flex-col px-4 pt-8 pb-20 sm:px-6">{children}</div>
       <SiteFooter />
     </div>
   );
