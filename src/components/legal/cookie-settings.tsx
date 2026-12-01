@@ -1,6 +1,5 @@
 "use client";
 
-import { ChartBarIcon, ShieldCheckIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { COOKIE_CHOICE, COOKIE_CHOICE_EVENT, readCookieChoice, type CookieChoice } from "@/components/legal/cookie-banner";
 
@@ -25,12 +24,10 @@ export function CookieSettings({ t }: { t: T }) {
     <div className="flex min-h-full flex-col">
       <ul className="divide-y divide-[#f3eeeb] border-b border-[#f3eeeb]">
         <li className="flex items-center gap-4 px-5 py-4">
-          <ShieldCheckIcon size={24} weight="duotone" className="shrink-0 text-[#FF7A2F]" aria-hidden />
           <span className="min-w-0 flex-1 leading-tight"><b className="block text-[15px]">{t.necessary}</b><span className="mt-1 block text-[13px] text-[#201613]/65">{t.necessaryHint}</span></span>
           <span className="shrink-0 rounded-full bg-[#f3eeeb] px-3 py-1 text-[12px] font-semibold text-[#201613]/75">{t.alwaysOn}</span>
         </li>
         <li className="flex items-center gap-4 px-5 py-4">
-          <ChartBarIcon size={24} weight="duotone" className="shrink-0 text-[#FF7A2F]" aria-hidden />
           <span className="min-w-0 flex-1 leading-tight"><b className="block text-[15px]">{t.statistics}</b><span className="mt-1 block text-[13px] text-[#201613]/65">{t.statisticsHint}</span></span>
           <button type="button" role="switch" aria-checked={stats} aria-label={t.statistics} onClick={() => { setStats((s) => !s); setSaved(false); }} className={`relative h-7 w-12 shrink-0 rounded-full transition ${stats ? "" : "bg-[#e6dfda]"}`} style={stats ? { background: ORANGE } : undefined}>
             <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all ${stats ? "left-6" : "left-1"}`} />
