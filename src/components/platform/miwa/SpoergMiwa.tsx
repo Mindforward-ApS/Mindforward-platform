@@ -44,8 +44,9 @@ type Rec = { lang: string; interimResults: boolean; start(): void; stop(): void;
 
 function MiwaFace({ size }: { size: number }) {
   return (
-    <span className="grid shrink-0 place-items-center overflow-hidden rounded-full bg-[#fff1e6] shadow-[0_0_0_2px_#fff,0_4px_10px_-4px_rgba(32,22,19,.35)]" style={{ width: size, height: size }}>
-      <Image src="/img/miwa-star.webp" alt="" width={size} height={size} className="mt-[18%] h-[92%] w-auto" />
+    // No frame around Miwa (Marco 2026-12-01).
+    <span className="grid shrink-0 place-items-center" style={{ width: size, height: size }}>
+      <Image src="/img/miwa-star.webp" alt="" width={size} height={size} className="h-full w-auto object-contain" />
     </span>
   );
 }
