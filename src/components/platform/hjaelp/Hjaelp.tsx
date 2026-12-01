@@ -54,7 +54,7 @@ function Head({ t, more, onMore }: { t: string; more: string; onMore: () => void
   return (
     <div className="flex h-7 items-center justify-between">
       <h2 className="text-[18px] font-bold tracking-[-0.01em]">{t}</h2>
-      <button type="button" onClick={onMore} className="inline-flex items-center gap-1.5 text-[13px] font-semibold hover:underline">{more}<ArrowRightIcon size={14} weight="bold" /></button>
+      <button type="button" onClick={onMore} className="text-[13px] font-semibold hover:underline">{more}</button>
     </div>
   );
 }
