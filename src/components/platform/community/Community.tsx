@@ -61,11 +61,14 @@ export function CommunityTabs({ active, onPick, action }: { active: number; onPi
       <nav aria-label="Community" className="inline-flex items-center rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[3px]">
       {TABS.map(({ t, dot }, i) => {
         const on = active === i;
-        const cls = `relative inline-flex h-8 items-center rounded-[9px] px-4 text-[14px] font-medium transition ${on ? "bg-[#ffe9da] text-[#d9541e]" : "hover:bg-[#faf7f5]"}`;
-        const inner = <>{t}{dot && <span className="absolute right-1.5 top-1 size-2 rounded-full" style={{ background: ORANGE }} />}</>;
-        if (i > 0) return <Link key={t} href={TAB_HREF[i]} aria-current={on ? "page" : undefined} className={cls}>{inner}</Link>;
-        if (!onPick) return <Link key={t} href="/community" className={cls}>{inner}</Link>;
-        return <button key={t} type="button" onClick={() => onPick(i)} aria-pressed={on} className={cls}>{inner}</button>;
+        // Leaderboard style (Marco 2026-12-01): the chosen tab is filled orange, thin lines between the others.
+        const line = i > 0 && !on && active !== i - 1 ? "before:absolute before:left-0 before:top-1/2 before:h-5 before:w-px before:-translate-y-1/2 before:bg-[var(--pf-ebe4e0)]" : "";
+        const cls = `relative inline-flex h-8 items-center rounded-[9px] px-4 text-[14px] font-medium transition ${on ? "text-pf-white shadow-[0_6px_14px_-6px_rgba(236,51,59,.55)]" : "text-heading hover:bg-[var(--pf-f7f2ee)]"} ${line}`;
+        const style = on ? { background: ORANGE } : undefined;
+        const inner = <>{t}{dot && <span className="absolute right-1.5 top-1 size-2 rounded-full ring-2 ring-pf-white" style={{ background: ORANGE }} />}</>;
+        if (i > 0) return <Link key={t} href={TAB_HREF[i]} aria-current={on ? "page" : undefined} className={cls} style={style}>{inner}</Link>;
+        if (!onPick) return <Link key={t} href="/community" className={cls} style={style}>{inner}</Link>;
+        return <button key={t} type="button" onClick={() => onPick(i)} aria-pressed={on} className={cls} style={style}>{inner}</button>;
       })}
       </nav>
       {action}
