@@ -754,25 +754,35 @@ html:has(.app) {
 
 /* Indstillinger (Marco 2026-11-30): the older kit cards shown inside a settings section get the same look as the new
    cards (rounded 18px, warm border, white, no grey footer band). Scoped to the settings page only. */
-[data-ind-cards] section.rounded-xl { border-radius: 18px; border-color: var(--pf-ebe4e0); background: #fff; box-shadow: none; }
-[data-ind-cards] section.rounded-xl > div.border-b { border-bottom: 0; padding: 16px 20px 4px; }
-[data-ind-cards] section.rounded-xl > div.border-b h2 { font-size: 17px; font-weight: 700; letter-spacing: 0; }
-[data-ind-cards] section.rounded-xl div.p-6 { padding: 12px 20px 16px; }
-[data-ind-cards] section.rounded-xl > div.bg-sunken { background: transparent; border-top: 0; padding: 0 20px 16px; }
-[data-ind-cards] section.rounded-xl li > a.px-6 { padding-left: 20px; padding-right: 20px; }
+[data-pf-main] section.rounded-xl { border-radius: 18px; border-color: var(--pf-ebe4e0); background: #fff; box-shadow: none; }
+[data-pf-main] section.rounded-xl > div.border-b { border-bottom: 0; padding: 16px 20px 4px; }
+[data-pf-main] section.rounded-xl > div.border-b h2 { font-size: 17px; font-weight: 700; letter-spacing: 0; }
+[data-pf-main] section.rounded-xl div.p-6 { padding: 12px 20px 16px; }
+[data-pf-main] section.rounded-xl > div.bg-sunken { background: transparent; border-top: 0; padding: 0 20px 16px; }
+[data-pf-main] section.rounded-xl li > a.px-6 { padding-left: 20px; padding-right: 20px; }
 /* Marco 2026-12-01: the older settings cards (Organisation, Abonnement og data, Juridisk, Træningspåmindelser, Træning)
    look like the new ones: same text sizes, row look, light dividers and small square buttons. */
-[data-ind-cards] section.rounded-xl > div.border-b p { font-size: 12.5px; line-height: 1.45; color: color-mix(in oklab, var(--heading) 60%, transparent); }
-[data-ind-cards] section.rounded-xl > div.border-b > div { gap: 2px; }
-[data-ind-cards] section.rounded-xl .p-6 p, [data-ind-cards] section.rounded-xl > div > p { font-size: 13px; }
-[data-ind-cards] section.rounded-xl dt { font-size: 13px; color: color-mix(in oklab, var(--heading) 60%, transparent); }
-[data-ind-cards] section.rounded-xl dd { font-size: 14px; font-weight: 600; }
-[data-ind-cards] section.rounded-xl dl > div { padding-top: 10px; padding-bottom: 10px; }
-[data-ind-cards] section.rounded-xl li > a, [data-ind-cards] section.rounded-xl li.px-6 { padding: 11px 20px; }
-[data-ind-cards] section.rounded-xl li .text-label, [data-ind-cards] section.rounded-xl li > a.text-label, [data-ind-cards] section.rounded-xl li.text-label { font-size: 14px; font-weight: 700; }
-[data-ind-cards] section.rounded-xl li .text-body-sm { font-size: 12.5px; color: color-mix(in oklab, var(--heading) 60%, transparent); }
-[data-ind-cards] section.rounded-xl .divide-line > :not(:first-child), [data-ind-cards] section.rounded-xl .border-line { border-color: #f3eeeb; }
-[data-ind-cards] section.rounded-xl > div.bg-sunken :is(a, button) { height: 36px; min-height: 0; border-radius: 10px; padding: 0 14px; font-size: 13px; font-weight: 600; }
+[data-pf-main] section.rounded-xl > div.border-b p { font-size: 12.5px; line-height: 1.45; color: color-mix(in oklab, var(--heading) 60%, transparent); }
+[data-pf-main] section.rounded-xl > div.border-b > div { gap: 2px; }
+[data-pf-main] section.rounded-xl .p-6 p, [data-pf-main] section.rounded-xl > div > p { font-size: 13px; }
+[data-pf-main] section.rounded-xl dt { font-size: 13px; color: color-mix(in oklab, var(--heading) 60%, transparent); }
+[data-pf-main] section.rounded-xl dd { font-size: 14px; font-weight: 600; }
+[data-pf-main] section.rounded-xl dl > div { padding-top: 10px; padding-bottom: 10px; }
+[data-pf-main] section.rounded-xl li > a, [data-pf-main] section.rounded-xl li.px-6 { padding: 11px 20px; }
+[data-pf-main] section.rounded-xl li .text-label, [data-pf-main] section.rounded-xl li > a.text-label, [data-pf-main] section.rounded-xl li.text-label { font-size: 14px; font-weight: 700; }
+[data-pf-main] section.rounded-xl li .text-body-sm { font-size: 12.5px; color: color-mix(in oklab, var(--heading) 60%, transparent); }
+[data-pf-main] section.rounded-xl .divide-line > :not(:first-child), [data-pf-main] section.rounded-xl .border-line { border-color: #f3eeeb; }
+[data-pf-main] section.rounded-xl > div.bg-sunken :is(a, button) { height: 36px; min-height: 0; border-radius: 10px; padding: 0 14px; font-size: 13px; font-weight: 600; }
 
 /* Preview role switch: on the dashboard it sits left of the fixed profile panel (340px). */
 .app:has([data-dash]) [data-role-switch] { margin-right: 340px; }
+
+/* New look everywhere in the platform (Marco 2026-12-01): cream page behind every app page, also the older ones. */
+.app:not(:has(.mf-sandbox)) { background: var(--pf-cream); }
+
+/* Older pages inside the platform (Marco 2026-12-01: "lav det hele hurtigt"): same heading, width and hero text as
+   the new pages, without rewriting every page. */
+[data-pf-main] h1.text-title-1 { font-size: 24px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+[data-pf-main] h1.text-title-1 ~ p.text-body-lg, [data-pf-main] header p.text-body-lg { font-size: 13px; color: color-mix(in oklab, var(--heading) 55%, transparent); }
+[data-pf-main] main.max-w-wide { max-width: none; padding: 4px 0 24px; gap: 14px; }
+.app .mf-hero :is(h1, h2, h3) { color: var(--color-on-hero, #fff); }

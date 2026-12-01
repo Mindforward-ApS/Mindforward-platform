@@ -59,7 +59,7 @@ export function UgeKalender() {
 
 // The 3 most important things today (Marco 2026-11-30), under the calendar.
 const TODAY = [
-  { t: "Ansvarlig brug og AI-forordningen", m: "Opgave · 7 min", href: "/moduler" },
+  { t: "Ansvarlig brug og AI-forordningen", m: "Opgave · 7 min", href: "/modul/core-aiact-01" },
   { t: "Øv 10 minutter i øvemiljøet", m: "Hold din streak i live", href: "/sandkasse" },
   { t: "Holdmøde", m: "16.00 – 17.00", href: "/beskeder" },
 ];

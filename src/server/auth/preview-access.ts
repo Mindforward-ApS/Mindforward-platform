@@ -22,7 +22,8 @@ export async function ensurePreviewDemoUser(db: PrismaClient) {
   const user = await db.user.upsert({
     where: { email: PREVIEW_DEMO_EMAIL },
     create: { id: randomUUID(), email: PREVIEW_DEMO_EMAIL, name: PREVIEW_DEMO_NAME, emailVerified: true },
-    update: { name: PREVIEW_DEMO_NAME },
+    // A fresh preview login always starts as a learner; /api/dev/rolle?til=admin switches (Marco 2026-12-01).
+    update: { name: PREVIEW_DEMO_NAME, platformRole: "USER" },
     select: { id: true, name: true },
   });
   const org = await createPersonalOrg(db, { id: user.id, name: user.name });

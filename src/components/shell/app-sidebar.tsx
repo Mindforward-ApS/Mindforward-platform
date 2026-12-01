@@ -31,11 +31,12 @@ const frameUser = cache(async () => {
     ? await db()
         .membership.findFirst({
           where: { userId: ctx.user.id, organizationId: orgId, deactivatedAt: null },
-          select: { role: true, organization: { select: { name: true, type: true } } },
+          select: { role: true, organization: { select: { name: true, type: true } }, user: { select: { platformRole: true } } },
         })
         .catch(() => null)
     : null;
   const isCompanyAdmin = membership?.organization.type === "BUSINESS" && (membership.role === "OWNER" || membership.role === "ADMIN");
+  const isOwnerAdmin = membership?.user.platformRole === "GREB_ADMIN";
   const t = getMessages();
   return {
     // Marco's preview login shows his own name and photo (src/lib/avatar.ts).
@@ -44,10 +45,11 @@ const frameUser = cache(async () => {
     initials: initials(ctx.user.name, ctx.user.email),
     role: membership ? t.orgAdmin.roles[membership.role] : t.platform.shell.privateRole,
     isCompanyAdmin,
+    isOwnerAdmin,
   };
 });
 
-function navItems(isCompanyAdmin: boolean): NavItem[] {
+function navItems(isCompanyAdmin: boolean, isOwnerAdmin = false): NavItem[] {
   const n = getMessages().platform.nav;
   // Menu text and groups from the approved preview (Marco 2026-11-29). Udforsk = the module catalogue; Leaderboard,
   // Community and Spørg Miwa have no page yet and show "Kommer snart". Company admins keep Mit hold and Virksomhed.
@@ -66,6 +68,7 @@ function navItems(isCompanyAdmin: boolean): NavItem[] {
           { href: "/virksomhed", label: n.company, icon: "company" },
         ] satisfies NavItem[])
       : []),
+    ...(isOwnerAdmin ? ([{ href: "/admin", label: "Ejer-admin", icon: "settings" }] satisfies NavItem[]) : []),
     { href: "/konto", label: n.settings, icon: "settings", also: ["/profil"], divider: true },
     { href: "/hjaelp", label: n.help, icon: "help" },
   ];
@@ -73,7 +76,7 @@ function navItems(isCompanyAdmin: boolean): NavItem[] {
 
 async function UserNav() {
   const user = await frameUser();
-  return <NavList items={navItems(Boolean(user?.isCompanyAdmin))} label={getMessages().shell.mainNav} />;
+  return <NavList items={navItems(Boolean(user?.isCompanyAdmin), Boolean(user?.isOwnerAdmin))} label={getMessages().shell.mainNav} />;
 }
 
 async function InviteSlot() {
@@ -102,7 +105,7 @@ async function UserMobileNav() {
   const t = getMessages();
   return (
     <MobileNav
-      items={navItems(Boolean(user?.isCompanyAdmin))}
+      items={navItems(Boolean(user?.isCompanyAdmin), Boolean(user?.isOwnerAdmin))}
       logo={<MindforwardLogo size={24} />}
       promo={<Promo />}
       labels={{ open: t.shell.openMenu, close: t.shell.closeMenu, nav: t.shell.mainNav }}

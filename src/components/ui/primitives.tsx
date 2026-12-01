@@ -31,18 +31,19 @@ export function Page({
   const max = width === "app" ? "max-w-app" : width === "narrow" ? "max-w-[440px]" : "max-w-read";
   // Inside the signed-in app panel the page runs full width and left-aligned (dashboard layout, Marco 14 Oct 2026);
   // reading-width pages keep a comfortable measure for their content. Elsewhere (marketing, checkout) it stays centered.
-  const inner = width === "app" ? "in-[.app-panel]:max-w-none" : width === "narrow" ? "in-[.app-panel]:max-w-[440px]" : "in-[.app-panel]:max-w-4xl";
+  const inner = width === "narrow" ? "in-[.app-panel]:max-w-[520px]" : "in-[.app-panel]:max-w-none";
   return (
     <main
       className={cx(
         "mf-spots mx-auto flex w-full flex-1 flex-col gap-10 px-4 pt-10 pb-20 sm:px-6 sm:pt-16",
         max,
         // Inside the app: left-aligned, but capped on wide monitors so rows never stretch into empty space.
-        "in-[.app-panel]:mx-0 in-[.app-panel]:max-w-wide in-[.app-panel]:gap-7 in-[.app-panel]:pt-8 in-[.app-panel]:pb-16 lg:in-[.app-panel]:px-11 lg:in-[.app-panel]:pt-6",
+        // New look (Marco 2026-12-01): full width like the other platform pages, no side padding, tighter rhythm.
+        "in-[.app-panel]:mx-0 in-[.app-panel]:max-w-none in-[.app-panel]:gap-4 in-[.app-panel]:px-0 in-[.app-panel]:pt-1 in-[.app-panel]:pb-6 lg:in-[.app-panel]:px-0 lg:in-[.app-panel]:pt-1 in-[.app-panel]:before:hidden",
       )}
     >
       <PageHeader title={title} lead={lead} eyebrow={eyebrow} actions={actions} />
-      <div className={cx("mf-stagger flex flex-col gap-6", inner)}>{children}</div>
+      <div className={cx("mf-stagger flex flex-col gap-6 app:gap-3.5", inner)}>{children}</div>
     </main>
   );
 }
@@ -50,10 +51,10 @@ export function Page({
 export function PageHeader({ title, lead, eyebrow, actions }: { title: string; lead?: ReactNode; eyebrow?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="flex animate-rise flex-wrap items-end justify-between gap-x-6 gap-y-4">
-      <div className="flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3 app:gap-1.5">
         {eyebrow && <p className="text-overline text-ink-subtle uppercase">{eyebrow}</p>}
-        <h1 className="text-title-1 text-ink">{title}</h1>
-        {lead && <p className="max-w-read text-body-lg text-ink-muted">{lead}</p>}
+        <h1 className="text-title-1 text-ink app:text-[24px] app:font-bold app:leading-none app:tracking-[-0.02em]">{title}</h1>
+        {lead && <p className="max-w-read text-body-lg text-ink-muted app:max-w-[720px] app:text-[13px] app:text-heading/55">{lead}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
     </header>
@@ -81,7 +82,7 @@ export function Card({
   "data-testid"?: string;
 }) {
   return (
-    <section className={cx("overflow-hidden rounded-xl border border-line bg-surface shadow-sm app:rounded-card app:shadow-none", className)} {...rest}>
+    <section className={cx("overflow-hidden rounded-xl border border-line bg-surface shadow-sm app:rounded-[18px] app:border-[var(--pf-ebe4e0)] app:bg-pf-white app:shadow-none", className)} {...rest}>
       {(title || actions) && (
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-6 py-4 app:py-5 app:sm:px-7">
           <div className="flex min-w-0 flex-col gap-1">
@@ -113,10 +114,10 @@ export function Stat({ label, value, hint, icon }: { label: ReactNode; value: Re
 
 export function EmptyState({ icon = "sparkle", title, children, action }: { icon?: IconName; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-dashed border-line-strong/40 bg-surface px-6 py-16 text-center app:rounded-card sm:py-20">
-      <AppIcon name={icon} size="xl" />
-      <p className="text-title-2 text-ink">{title}</p>
-      {children && <div className="max-w-md text-body text-ink-muted">{children}</div>}
+    <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-dashed border-line-strong/40 bg-surface px-6 py-16 text-center app:rounded-[18px] app:border-solid app:border-[var(--pf-ebe4e0)] app:bg-pf-white sm:py-20">
+      <AppIcon name={icon} size="xl" className="app:hidden" />
+      <p className="text-title-2 text-ink app:text-[20px] app:font-bold">{title}</p>
+      {children && <div className="max-w-md text-body text-ink-muted app:text-[14px]">{children}</div>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   );
@@ -170,8 +171,8 @@ export function buttonClass(variant: Variant = "primary", size: Size = "md", cla
   const sizes: Record<Size, string> = { sm: "h-9 px-3.5", md: "h-11 px-5", lg: "h-13 px-6 text-body font-medium" };
   const looks: Record<Variant, string> = {
     primary:
-      "border-transparent bg-accent text-on-accent shadow-xs hover:bg-accent-hover disabled:border-line disabled:bg-sunken disabled:text-ink-subtle disabled:shadow-none",
-    secondary: "border-line-strong bg-surface text-ink shadow-xs hover:bg-sunken disabled:border-line disabled:text-ink-subtle disabled:shadow-none",
+      "border-transparent bg-accent text-on-accent shadow-xs hover:bg-accent-hover app:bg-[linear-gradient(180deg,#FFC542_0%,#FF7A2F_50%,#EC333B_100%)] app:font-semibold app:text-pf-white app:hover:brightness-105 disabled:border-line disabled:bg-sunken disabled:text-ink-subtle disabled:shadow-none",
+    secondary: "border-line-strong bg-surface text-ink shadow-xs hover:bg-sunken app:border-[#201613]/20 app:bg-pf-white app:font-semibold app:shadow-none disabled:border-line disabled:text-ink-subtle disabled:shadow-none",
     ghost: "border-transparent bg-transparent text-ink-muted hover:bg-sunken hover:text-ink disabled:text-ink-subtle",
     danger: "border-line-strong bg-surface text-danger shadow-xs hover:bg-danger-soft disabled:text-ink-subtle",
   };

@@ -262,7 +262,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       {/* Badges: one big card over the last two rows (Marco 2026-12-01: there will be many more than 5). Scrolls on its own. */}
       <div className="col-span-7 flex min-h-0 flex-col gap-3.5 lg:row-span-2">
       <section className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-4`}>
-        <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} />
+        <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} more="Se dine certifikater" href="/certifikater" />
         {/* Two rows visible, the rest scrolls inside the card. */}
         <div className="mt-3 grid min-h-0 flex-1 auto-rows-[calc((100%-0.75rem)/2)] grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
           {BADGES.map(({ t, Icon, tone }) => (
