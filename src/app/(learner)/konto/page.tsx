@@ -4,7 +4,6 @@ import { LegalLinksCard } from "@/components/legal/legal-links-card";
 import { SettingsItem, SettingsList, SettingsRow } from "@/components/account/settings";
 import { AccountDataLinks } from "@/components/admin/account-data-links";
 import { needsFirstLoginInfo } from "@/server/admin/first-login";
-import { SupportLauncher } from "@/components/support/support-widget";
 import { Badge, ButtonLink, Card, DescriptionList, Notice } from "@/components/ui/primitives";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { getMessages } from "@/lib/i18n";
@@ -159,7 +158,6 @@ export default function AccountPage(props: PageProps<"/konto">) {
       <Suspense>
         <Content searchParams={props.searchParams as Promise<{ fejl?: string; fane?: string }>} />
       </Suspense>
-      <SupportLauncher t={getMessages().support.widget} />
     </div>
   );
 }
