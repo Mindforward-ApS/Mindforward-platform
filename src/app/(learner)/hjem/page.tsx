@@ -58,7 +58,7 @@ async function Content() {
                   <p className="mt-0.5 text-[12.5px] text-[#201613]/55">{c.done} af {c.total} lektioner · {c.min} min tilbage</p>
                   {/* Progress line */}
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#f3eeeb]"><div className="h-full rounded-full" style={{ width: `${Math.round((c.done / c.total) * 100)}%`, background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} /></div>
-                  <Link href="/forloeb" className={`mt-3 inline-flex h-9 w-full items-center justify-center rounded-full text-[13px] font-semibold transition ${k === 0 ? "text-white" : "bg-[#f3eeeb] text-[#201613] hover:bg-[#ebe4e0]"}`} style={k === 0 ? { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" } : undefined}>{c.done ? "Fortsæt" : "Start"}</Link>
+                  <Link href={c.href} className={`mt-3 inline-flex h-9 w-full items-center justify-center rounded-full text-[13px] font-semibold transition ${k === 0 ? "text-white" : "bg-[#f3eeeb] text-[#201613] hover:bg-[#ebe4e0]"}`} style={k === 0 ? { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" } : undefined}>{c.done ? "Fortsæt" : "Start"}</Link>
                 </div>
               </section>
             ))}

@@ -36,7 +36,7 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
   // The same courses as the dashboard, with their pictures (Marco 2026-11-30). Real course data comes later.
   void real; void EXAMPLE;
   const demo = true;
-  const courses: (OverblikCourse & { img?: string; d?: string })[] = LAB_KURSER.map((k, i) => ({ slug: `lab-${i}`, title: k.t, d: k.d, img: k.img || undefined, level: "Begynder", status: k.done === 0 ? "Ikke startet" : k.done >= k.total ? "Færdig" : "I gang", p: Math.round((k.done / k.total) * 100), done: k.done, total: k.total, minutes: k.min, modules: [], nextHref: k.href }));
+  const courses: (OverblikCourse & { img?: string; d?: string })[] = LAB_KURSER.map((k) => ({ slug: k.slug, title: k.t, d: k.d, img: k.img || undefined, level: "Begynder", status: k.done === 0 ? "Ikke startet" : k.done >= k.total ? "Færdig" : "I gang", p: Math.round((k.done / k.total) * 100), done: k.done, total: k.total, minutes: k.min, modules: [], nextHref: k.href }));
   const days = demo || realDays.every((d) => d.minutes === 0) ? exampleDays() : realDays.slice(-7);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("Alle");
   const [saved, setSaved] = useState<string[]>([]);

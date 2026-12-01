@@ -7,7 +7,9 @@ import { Icon } from "@/components/ui/icons";
 import { getMessages } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
+import { demoCourse } from "@/server/courses/demo-forloeb";
 import { getCourseOverview, getLesson, isCourseSlug } from "@/server/courses/service";
+import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { db } from "@/server/db";
 
 // Lektion in the new look (Marco 2026-12-01 reference): video frame, module lessons, tabs; the check questions are
@@ -15,6 +17,8 @@ import { db } from "@/server/db";
 
 async function Lesson({ params }: { params: Promise<{ spor: string; lektion: string }> }) {
   const { spor, lektion } = await params;
+  const demo = demoCourse(spor);
+  if (demo) return <DemoLesson spor={spor} nr={Number(lektion)} />;
   if (!isCourseSlug(spor)) notFound();
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${lektion}`);
   const t = getMessages().courses;
@@ -70,6 +74,38 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
           // After the module's last lesson: the module quiz.
           next: v.nextSlug ? `${base}/${v.nextSlug}` : quizHref,
           lessonSlug: v.lesson.slug,
+        }}
+      />
+    </div>
+  );
+}
+
+// The example courses on Kurser (LAB_KURSER + demo-forloeb): same lesson page, numbered lessons, example progress.
+async function DemoLesson({ spor, nr }: { spor: string; nr: number }) {
+  await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${nr}`);
+  const demo = demoCourse(spor);
+  const card = LAB_KURSER.find((k) => k.slug === spor);
+  const l = demo?.lessons[nr - 1];
+  if (!demo || !card || !l) notFound();
+  const base = `/forloeb/${spor}`;
+  const quizHref = `${base}/modul/1`;
+  return (
+    <div data-pf-cream>
+      <Lektion
+        key={`${spor}-${nr}`}
+        d={{
+          crumbs: { course: { label: card.t, href: "/forloeb" }, module: "Modul 1", lesson: `Lektion ${nr}` },
+          title: `Lektion ${nr}: ${l.t}`,
+          lead: demo.lead,
+          cover: card.img,
+          know: [...l.know],
+          tryIt: { text: demo.tryIt, href: "/sandkasse/claude" },
+          tool: { name: "Claude", url: "https://claude.ai" },
+          module: { title: `Modul 1: ${demo.module}`, done: card.done, total: demo.lessons.length, quizHref },
+          lessons: demo.lessons.map((x, i) => ({ href: `${base}/${i + 1}`, nr: i + 1, title: x.t, minutes: x.min, completed: i < card.done, current: i + 1 === nr, ready: true })),
+          prev: nr > 1 ? `${base}/${nr - 1}` : undefined,
+          next: nr < demo.lessons.length ? `${base}/${nr + 1}` : quizHref,
+          lessonSlug: `${spor}-${nr}`,
         }}
       />
     </div>
