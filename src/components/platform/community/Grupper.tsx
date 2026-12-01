@@ -122,7 +122,6 @@ export function Grupper({ kind }: { kind: Kind }) {
                   const on = joined.includes(s.name);
                   return (
                     <li key={s.name} className="flex items-center gap-2.5">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#fff1e6] text-[#d9541e]"><UsersThreeIcon size={18} /></span>
                       <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-bold">{s.name}</b><span className="text-[11.5px] text-heading/55">{s.n} medlemmer</span></span>
                       <button type="button" onClick={() => setJoined((j) => (on ? j.filter((x) => x !== s.name) : [...j, s.name]))} className={`h-8 shrink-0 rounded-full px-3 text-[12px] font-semibold transition ${on ? "bg-[#f3eeeb] text-heading/70" : "border border-[var(--pf-ebe4e0)] hover:bg-[#faf7f5]"}`}>{on ? "Medlem" : "Bliv medlem"}</button>
                     </li>
