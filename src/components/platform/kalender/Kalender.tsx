@@ -10,9 +10,12 @@ import { ArrowRightIcon, BookOpenIcon, CaretLeftIcon, CaretRightIcon, CheckIcon,
 import { Demo } from "@/components/platform/ui";
 import { courseTitle, plan, week, type PlanEvent } from "@/components/platform/demo-data";
 
-const O = "var(--pf-e2643f)", GREEN = "var(--pf-5cbf8f)", INK = "var(--pf-201613)", LINE = "var(--pf-f1e9e4)";
-const card = "relative min-w-0 rounded-[16px] bg-pf-white";
-const STAGE = "linear-gradient(160deg, var(--pf-33231f) 0%, var(--pf-201613) 55%, var(--pf-1a0f0c) 100%)";
+// Same look as Dashboard and Præstationer (Marco 2026-12-01): white cards on cream, brown hero card, one orange gradient.
+const O = "#FF7A2F", INK = "var(--pf-201613)", GREY = "#a99e99", LINE = "var(--pf-f1e9e4)";
+const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+const card = "relative min-w-0 rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const STAGE = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 const TODAY = week.today, NOW = week.now;
 const DOW = ["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"];
 const DOW_LONG = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
@@ -21,9 +24,9 @@ const dow = (d: number) => (d - 1 + FIRST_DOW) % 7;
 
 type T = PlanEvent["type"];
 const TYPE: Record<T, { c: string; soft: string; ink: string; icon: typeof BookOpenIcon; label: string }> = {
-  Lektion: { c: O, soft: "var(--pf-fdf0ea)", ink: "var(--pf-a8432a)", icon: BookOpenIcon, label: "Lektioner" },
+  Lektion: { c: O, soft: "#fff1e8", ink: "#a8401c", icon: BookOpenIcon, label: "Lektioner" },
   Øvelse: { c: INK, soft: "var(--pf-efe8e4)", ink: INK, icon: FlaskIcon, label: "Øvelser" },
-  Holdmøde: { c: GREEN, soft: "var(--pf-e8f6ee)", ink: "var(--pf-2f8a5c)", icon: UsersThreeIcon, label: "Holdmøder" },
+  Holdmøde: { c: GREY, soft: "#f4f1ef", ink: "#5c514c", icon: UsersThreeIcon, label: "Holdmøder" },
 };
 const mins = (t: string) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const past = (e: PlanEvent) => e.date < TODAY || (e.date === TODAY && mins(e.end) <= mins(NOW));
@@ -35,8 +38,8 @@ type Filter = { on: Record<T, boolean>; setOn: (on: Record<T, boolean>) => void;
 function Head({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <header className="flex flex-wrap items-end justify-between gap-3 px-1 pt-1">
-      <div><h1 className="text-[28px] font-semibold leading-none tracking-[-0.025em] text-heading">{title}</h1><p className="mt-1.5 text-[12.5px] text-pf-muted">10 minutter ad gangen er nok. Sæt tiden af, så bliver det en vane.</p></div>
-      <div className="flex items-center gap-2">{children}<Demo /><button className="inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-pf-white" style={{ background: INK }}><PlusIcon size={14} weight="bold" />Planlæg tid</button></div>
+      <div><h1 className="text-[24px] font-bold leading-none tracking-[-0.02em] text-heading">{title}</h1><p className="mt-1.5 text-[13px] text-heading/55">10 minutter ad gangen er nok. Sæt tiden af, så bliver det en vane.</p></div>
+      <div className="flex items-center gap-2">{children}<Demo /><button className="inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[13px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}><PlusIcon size={14} weight="bold" />Planlæg tid</button></div>
     </header>
   );
 }
@@ -44,10 +47,10 @@ function Head({ title, children }: { title: string; children?: React.ReactNode }
 function Nav({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-2">
-      <p className="text-[19px] font-semibold tracking-[-0.015em] text-heading">{label}</p>
-      <button aria-label="Forrige" className="grid size-8 place-items-center rounded-[9px] border border-[var(--pf-ece4df)] text-heading hover:bg-[var(--pf-f7f2ee)]"><CaretLeftIcon size={13} /></button>
-      <button className="h-8 rounded-[9px] border border-[var(--pf-ece4df)] px-3 text-[12px] font-medium text-heading hover:bg-[var(--pf-f7f2ee)]">I dag</button>
-      <button aria-label="Næste" className="grid size-8 place-items-center rounded-[9px] border border-[var(--pf-ece4df)] text-heading hover:bg-[var(--pf-f7f2ee)]"><CaretRightIcon size={13} /></button>
+      <p className="mr-1 text-[20px] font-bold tracking-[-0.02em] text-heading">{label}</p>
+      <button aria-label="Forrige" className="grid size-8 place-items-center rounded-full border border-[#201613]/20 text-heading/70 hover:border-[#201613]/40 hover:text-heading"><CaretLeftIcon size={13} weight="bold" /></button>
+      <button className="h-8 rounded-full border border-[#201613]/20 px-3.5 text-[12.5px] font-semibold text-heading/80 hover:border-[#201613]/40 hover:text-heading">I dag</button>
+      <button aria-label="Næste" className="grid size-8 place-items-center rounded-full border border-[#201613]/20 text-heading/70 hover:border-[#201613]/40 hover:text-heading"><CaretRightIcon size={13} weight="bold" /></button>
     </div>
   );
 }
@@ -59,7 +62,7 @@ function Filters({ f, dark }: { f: Filter; dark?: boolean }) {
         const n = plan.filter((e) => e.type === t).length;
         return (
           <li key={t}>
-            <button onClick={() => f.setOn({ ...f.on, [t]: !f.on[t] })} aria-pressed={f.on[t]} className={`flex w-full items-center gap-2.5 rounded-[9px] px-2 py-1.5 text-[12.5px] ${dark ? "text-pf-white hover:bg-pf-white/[0.06]" : "text-heading hover:bg-[var(--pf-f7f2ee)]"}`}>
+            <button onClick={() => f.setOn({ ...f.on, [t]: !f.on[t] })} aria-pressed={f.on[t]} className={`flex w-full items-center gap-2.5 rounded-[10px] px-2 py-1.5 text-[13px] ${dark ? "text-pf-white hover:bg-pf-white/[0.06]" : "text-heading hover:bg-[var(--pf-f7f2ee)]"}`}>
               <span className="grid size-4 place-items-center rounded-[4px] border-[1.5px]" style={{ borderColor: TYPE[t].c, background: f.on[t] ? TYPE[t].c : "transparent" }}>{f.on[t] && <CheckIcon size={10} weight="bold" color="var(--pf-fff)" />}</span>
               <span className="flex-1 text-left">{TYPE[t].label}</span>
               <span className={`text-[11px] tabular-nums ${dark ? "text-pf-white/50" : "text-pf-muted"}`}>{n}</span>
@@ -74,7 +77,7 @@ function Filters({ f, dark }: { f: Filter; dark?: boolean }) {
 // ——— K · Uge ——— (chosen by Marco 2026-11-03; "man skal kunne rykke rundt på tingene selv")
 // Drag an event to another day or time: pointer events (mouse and touch), 15-minute snapping, a ghost while dragging,
 // and a toast with Fortryd. A click without moving opens the event. Arrow keys move a focused event too.
-const H0 = 8, H1 = 17, PX = 64; // 08–17, px per hour
+const H0 = 8, H1 = 17, PX = 72; // 08–17, px per hour
 const SNAP = 15;
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 type Drag = { id: string; dx: number; dy: number; x0: number; y0: number; moved: boolean; date: number; start: number };
@@ -143,12 +146,12 @@ export function Kalender() {
       <Head title="Kalender" />
       <section className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_300px]">
         <div className={`${card} p-[18px]`}>
-          <div className="flex flex-wrap items-center justify-between gap-3"><Nav label="Uge 43 · 19.–25. okt" /><div className="flex gap-1 rounded-[10px] bg-[var(--pf-f7f2ee)] p-1">{["Dag", "Uge", "Måned"].map((v) => <span key={v} className={`h-8 rounded-[8px] px-3.5 text-[12px] font-medium leading-8 ${v === "Uge" ? "bg-pf-white text-heading shadow-[0_1px_3px_rgba(32,22,19,.12)]" : "text-pf-muted"}`}>{v}</span>)}</div></div>
+          <div className="flex flex-wrap items-center justify-between gap-3"><Nav label="Uge 43 · 19.–25. okt" /><div className="flex gap-1 rounded-full bg-[#f3eeeb] p-1">{["Dag", "Uge", "Måned"].map((v) => <span key={v} className={`h-8 rounded-full px-4 text-[12.5px] font-semibold leading-8 ${v === "Uge" ? "bg-pf-white text-heading shadow-[0_1px_3px_rgba(32,22,19,.12)]" : "text-heading/55"}`}>{v}</span>)}</div></div>
           <div className="mt-4 overflow-x-auto">
             <div className="min-w-[760px]">
               <div className="grid grid-cols-[52px_repeat(7,minmax(0,1fr))] border-b pb-2" style={{ borderColor: LINE }}>
                 <span />
-                {days.map((d, i) => <div key={d} className="text-center"><p className="text-[11px] text-pf-muted">{DOW[i]}</p><p className={`mx-auto mt-0.5 grid size-8 place-items-center rounded-full text-[15px] font-semibold tabular-nums ${d === TODAY ? "text-pf-white" : "text-heading"}`} style={d === TODAY ? { background: O } : undefined}>{d}</p></div>)}
+                {days.map((d, i) => <div key={d} className="text-center"><p className={`text-[12px] ${d === TODAY ? "font-semibold text-heading" : "text-heading/55"}`}>{DOW[i]}</p><p className={`mx-auto mt-1 grid size-9 place-items-center rounded-full text-[15px] font-bold tabular-nums ${d === TODAY ? "text-pf-white" : "text-heading"}`} style={d === TODAY ? { background: ORANGE } : undefined}>{d}</p></div>)}
               </div>
               <div ref={grid} className={`relative grid grid-cols-[52px_repeat(7,minmax(0,1fr))] ${drag?.moved ? "cursor-grabbing select-none" : ""}`} style={{ height: (H1 - H0) * PX }}>
                 <div className="relative">{Array.from({ length: H1 - H0 }, (_, i) => <span key={i} className="absolute right-2 -translate-y-1/2 text-[10.5px] tabular-nums text-pf-muted" style={{ top: i * PX }}>{String(H0 + i).padStart(2, "0")}:00</span>)}</div>
@@ -164,7 +167,7 @@ export function Kalender() {
                   const dragging = drag?.id === e.id && drag.moved;
                   const date = dragging ? drag.date : e.date, start = dragging ? drag.start : mins(e.start);
                   const col = days.indexOf(date);
-                  const top = ((start - H0 * 60) / 60) * PX, h = Math.max(30, (dur(e) / 60) * PX - 3);
+                  const top = ((start - H0 * 60) / 60) * PX, h = Math.max(60, (dur(e) / 60) * PX - 4);
                   return (
                     <div
                       key={e.id}
@@ -176,43 +179,55 @@ export function Kalender() {
                       onPointerUp={() => onUp(e)}
                       onPointerCancel={() => setDrag(null)}
                       onKeyDown={(ev) => onKey(ev, e)}
-                      className={`absolute z-[2] touch-none overflow-hidden rounded-[9px] border-l-[3px] px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-201613)] ${dragging ? "z-[5] cursor-grabbing shadow-[0_14px_30px_-8px_rgba(32,22,19,.45)] ring-2 ring-pf-white" : "cursor-grab transition-[box-shadow,transform] hover:-translate-y-px hover:shadow-[0_6px_16px_-6px_rgba(32,22,19,.3)]"} ${past(e) && !dragging ? "opacity-55" : ""}`}
+                      className={`absolute z-[2] touch-none overflow-hidden rounded-[10px] border-l-[3px] px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--pf-201613)] ${dragging ? "z-[5] cursor-grabbing shadow-[0_14px_30px_-8px_rgba(32,22,19,.45)] ring-2 ring-pf-white" : "cursor-grab transition-[box-shadow,transform] hover:-translate-y-px hover:shadow-[0_6px_16px_-6px_rgba(32,22,19,.3)]"} ${past(e) && !dragging ? "opacity-70" : ""}`}
                       style={{ top, height: h, left: `calc(52px + (100% - 52px) * ${col} / 7 + 4px)`, width: "calc((100% - 52px) / 7 - 8px)", background: x.soft, borderColor: x.c }}
                     >
-                      <b className="block truncate text-[11px] font-semibold leading-tight" style={{ color: x.ink }}>{e.title}</b>
-                      {(h > 40 || dragging) && <small className="block text-[10px] tabular-nums" style={{ color: x.ink, opacity: 0.75 }}>{hhmm(start)}–{hhmm(start + dur(e))}</small>}
+                      <b className="line-clamp-3 text-[11.5px] font-semibold leading-[1.25]" style={{ color: x.ink }}>{e.title}</b>
+                      {(h > 66 || dragging) && <small className="mt-0.5 block text-[10.5px] tabular-nums" style={{ color: x.ink, opacity: 0.75 }}>{hhmm(start)}–{hhmm(start + dur(e))}</small>}
                     </div>
                   );
                 })}
               </div>
             </div>
           </div>
-          <p className="mt-3 flex items-center gap-1.5 text-[11.5px] text-pf-muted"><span aria-hidden>⠿</span>Træk en aftale til en anden dag eller et andet tidspunkt. Den lægger sig på hele kvarter.</p>
+          <p className="mt-3 flex items-center gap-1.5 text-[12px] text-heading/50"><span aria-hidden>⠿</span>Træk en aftale til en anden dag eller et andet tidspunkt. Den lægger sig på hele kvarter.</p>
         </div>
         <aside className="flex flex-col gap-3">
-          <div className="rounded-[16px] p-5 text-pf-white" style={{ background: STAGE }}>
+          <div className="rounded-[18px] p-5 text-pf-white" style={{ background: STAGE }}>
             <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-pf-white/55"><i className="size-2 animate-pulse rounded-full" style={{ background: O }} />Nu · kl. {NOW.replace(":", ".")}</p>
             {next ? (
               <>
                 <p className="mt-3 text-[11.5px] text-pf-white/55">Næste · {next.start}–{next.end}</p>
                 <p className="mt-1 text-[20px] font-semibold leading-tight">{next.title}</p>
                 <p className="mt-1 text-[12px] text-pf-white/60">{course(next)}</p>
-                <Link href={next.href} className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-pf-white text-[13px] font-semibold text-[var(--pf-201613)]">{next.type === "Øvelse" ? "Åbn øvemiljøet" : "Start lektionen"} <ArrowRightIcon size={13} weight="bold" /></Link>
+                <Link href={next.href} className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full text-[13px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>{next.type === "Øvelse" ? "Åbn øvemiljøet" : "Start lektionen"} <ArrowRightIcon size={13} weight="bold" /></Link>
               </>
             ) : <p className="mt-3 text-[15px] font-semibold">Ikke mere i dag</p>}
           </div>
           <div className={`${card} p-5`}>
-            <p className="text-[13px] font-semibold text-heading">Ugens læring</p>
-            <p className="mt-2 text-[30px] font-semibold leading-none tracking-[-0.03em] text-heading">{Math.floor(weekMin / 60)} t {weekMin % 60} m</p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--pf-f3eeeb)]"><div className="h-full rounded-full" style={{ width: `${Math.min(100, (weekMin / week.goal) * 100)}%`, background: O }} /></div>
-            <p className="mt-2 text-[11.5px] text-pf-muted">Planlagt denne uge · mål {week.goal / 60} timer</p>
+            <p className="text-[17px] font-bold tracking-[-0.01em] text-heading">Ugens læring</p>
+            <p className="mt-2 text-[28px] font-extrabold leading-none tracking-[-0.03em] text-heading">{Math.floor(weekMin / 60)} t{weekMin % 60 ? ` ${weekMin % 60} m` : ""}</p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#f3ebe5]"><div className="h-full rounded-full" style={{ width: `${Math.min(100, (weekMin / week.goal) * 100)}%`, background: BAR }} /></div>
+            <p className="mt-2 text-[12px] text-heading/55">Planlagt denne uge · mål {week.goal / 60} timer</p>
+            {/* The dashboard's flames: a lit flame for every day this week with learning done so far. */}
+            <div className="mt-4 grid grid-cols-7 gap-1 border-t border-[#201613]/[0.07] pt-3">
+              {days.map((d, i) => {
+                const lit = d <= TODAY && evs.some((e) => e.date === d && past(e));
+                return (
+                  <div key={d} className="flex flex-col items-center gap-1">
+                    <img src={lit ? "/img/flamme.webp" : "/img/flamme-graa.webp"} alt="" className={`h-6 w-auto ${lit ? "" : "opacity-25"}`} />
+                    <span className={`text-[11px] ${lit ? "font-semibold text-heading" : "text-heading/45"}`}>{DOW[i]}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <div className={`${card} p-5`}><p className="mb-2 text-[13px] font-semibold text-heading">Vis</p><Filters f={f} /></div>
+          <div className={`${card} p-5`}><p className="mb-2 text-[17px] font-bold tracking-[-0.01em] text-heading">Vis</p><Filters f={f} /></div>
         </aside>
       </section>
       {undo && (
         <div role="status" className="fixed bottom-20 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-3 rounded-full bg-[var(--pf-201613)] py-2 pl-4 pr-2 text-[13px] text-pf-white shadow-[0_12px_32px_rgba(32,22,19,.35)]">
-          <CheckIcon size={13} weight="bold" style={{ color: GREEN }} /><span className="max-w-[60vw] truncate">{undo.text}</span>
+          <CheckIcon size={13} weight="bold" style={{ color: O }} /><span className="max-w-[60vw] truncate">{undo.text}</span>
           <button onClick={() => { setEvs(undo.prev); setUndo(null); }} className="h-8 rounded-full bg-pf-white/10 px-3 text-[12px] font-semibold hover:bg-pf-white/20">Fortryd</button>
         </div>
       )}
