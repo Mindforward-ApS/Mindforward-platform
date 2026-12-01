@@ -1,36 +1,22 @@
 "use client";
 
-// Spørg Miwa (Marco 2026-11-30, his own design): a brown banner with Miwa and a speech bubble, four ways Miwa can help,
-// the conversation with a learning-plan card, and the composer at the bottom. Right: what Miwa does, popular actions
+// Spørg Miwa (Marco 2026-11-30, his own design; 2026-12-01: one big chat card, no banner or help cards): the
+// conversation with a learning-plan card and the composer at the bottom. Right: what Miwa does, popular actions
 // and recent conversations. No AI backend yet: replies come from the example answers. Only the chat scrolls.
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRightIcon, BookOpenIcon, CalendarBlankIcon, CaretRightIcon, ChatCircleIcon, CheckIcon, CheckSquareIcon, CodeIcon,
-  CopyIcon, DotsThreeIcon, FileTextIcon, GraduationCapIcon, LightbulbIcon, LightningIcon, MicrophoneIcon,
-  PaperPlaneTiltIcon, PlusIcon, StopIcon, TargetIcon, ThumbsDownIcon, ThumbsUpIcon,
+  ArrowRightIcon, CalendarBlankIcon, ChatCircleIcon, CheckIcon, CopyIcon, DotsThreeIcon, MicrophoneIcon, PaperPlaneTiltIcon,
+  PlusIcon, StopIcon, ThumbsDownIcon, ThumbsUpIcon,
 } from "@phosphor-icons/react";
 import { answer } from "@/components/platform/oversigt/MiniMiwa";
 import { Avatar, ME } from "@/components/platform/leaderboard/Leaderboard";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 
-const HELP = [
-  { Icon: GraduationCapIcon, t: "Hjælp til et forløb", d: "Forklar begreber, øvelser eller moduler", q: "Kan du forklare det modul, jeg er i gang med?" },
-  { Icon: LightningIcon, t: "Lær hurtigere", d: "Lav opsummeringer, quizzer eller flashcards", q: "Kan du lave en quiz om det, jeg har lært?" },
-  { Icon: CodeIcon, t: "Praktisk hjælp", d: "Få trin-for-trin guides og eksempler", q: "Kan du give mig en trin-for-trin guide til en prompt?" },
-  { Icon: TargetIcon, t: "Personlig plan", d: "Få anbefalinger og en læreplan til dine mål", q: "Kan du lave en læringsplan til mig?" },
-];
 const PROMISES = ["Få svar på spørgsmål, døgnet rundt", "Hjælp til forløb, opgaver og øvelser", "Personlige læringsplaner", "Forklaringer i et enkelt sprog"];
-const ACTIONS = [
-  { Icon: FileTextIcon, t: "Opsummér et modul" },
-  { Icon: CheckSquareIcon, t: "Lav en quiz" },
-  { Icon: BookOpenIcon, t: "Forklar et begreb" },
-  { Icon: LightbulbIcon, t: "Giv eksempler" },
-  { Icon: CalendarBlankIcon, t: "Lav en læringsplan" },
-];
+const ACTIONS = ["Opsummér et modul", "Lav en quiz", "Forklar et begreb", "Giv eksempler", "Lav en læringsplan"];
 const WEEKS = [
   ["Uge 1 – Fundamentet", "Lær de vigtigste funktioner og skriv bedre prompts."],
   ["Uge 2 – Effektivitet i hverdagen", "Brug Claude til research, skrivning og planlægning."],
@@ -155,32 +141,12 @@ export function SpoergMiwa() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-4 text-heading lg:-mb-6 lg:grid-rows-[minmax(0,1fr)] lg:h-[calc(100svh-5rem)]">
       <h1 className="sr-only">Spørg Miwa</h1>
-      <div className="flex min-h-0 flex-col gap-3.5">
-
-        {/* Banner */}
-        <section className="relative h-[164px] shrink-0 overflow-hidden rounded-[22px]" style={{ background: BROWN }}>
-          <div aria-hidden className="absolute bottom-[-40px] left-[18%] size-[220px] rounded-full opacity-40 blur-2xl" style={{ background: ORANGE }} />
-          <Image src="/img/miwa-star.webp" alt="Miwa" width={200} height={216} priority className="absolute -bottom-[38px] left-[21%] h-[192px] w-auto drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
-          <div className="absolute left-[calc(21%+215px)] top-1/2 -translate-y-1/2 rounded-[20px] bg-pf-white px-6 py-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)]">
-            <span aria-hidden className="absolute -left-2 bottom-5 size-5 rotate-45 rounded-[4px] bg-pf-white" />
-            <p className="relative text-[18px] font-extrabold leading-snug">Hej!</p>
-            <p className="relative mt-0.5 text-[17px] leading-snug">Hvordan kan jeg hjælpe dig<br />i dag?</p>
-          </div>
-        </section>
-
-        {/* Ways Miwa can help */}
-        <section className="grid shrink-0 grid-cols-4 gap-3">
-          {HELP.map(({ Icon, t, d, q }) => (
-            <button key={t} type="button" onClick={() => send(q)} className={`${CARD} flex h-[84px] items-start gap-3 rounded-[16px] p-4 text-left transition hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]`}>
-              <Icon size={28} weight="duotone" className="shrink-0 text-[#FF7A2F]" />
-              <span className="min-w-0 leading-tight"><b className="block text-[14.5px] font-bold">{t}</b><span className="mt-1 block text-[12px] leading-snug text-heading/65">{d}</span></span>
-            </button>
-          ))}
-        </section>
+      {/* The chat is one big card from the top to the bottom (Marco 2026-12-01: banner and the four help cards removed). */}
+      <div className={`${CARD} flex min-h-0 flex-col overflow-hidden`}>
 
         {/* Conversation */}
         <div ref={list} className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]" aria-live="polite">
-          <div className="flex flex-col gap-3.5 py-1 pr-1">
+          <div className="flex flex-col gap-3.5 px-6 py-6">
             {chat.msgs.map((m, i) => m.from === "me" ? (
               <div key={i} className="flex items-start justify-end gap-3">
                 <p className="max-w-[70%] rounded-[16px] bg-[#ffe9da] px-5 py-3 text-[14.5px] leading-relaxed">{m.text}</p>
@@ -203,7 +169,7 @@ export function SpoergMiwa() {
         </div>
 
         {/* Composer */}
-        <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className={`${CARD} flex h-[64px] shrink-0 items-center gap-2 px-3 shadow-[0_10px_24px_-18px_rgba(32,22,19,.4)] focus-within:border-[#FF7A2F]`}>
+        <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="m-4 mt-0 flex h-[64px] shrink-0 items-center gap-2 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 shadow-[0_10px_24px_-18px_rgba(32,22,19,.4)] focus-within:border-[#FF7A2F]">
           <button type="button" aria-label="Vedhæft" className="grid size-10 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#faf7f5]"><PlusIcon size={18} /></button>
           <label htmlFor="miwa-draft" className="sr-only">Skriv til Miwa</label>
           <input id="miwa-draft" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={listening ? "Miwa lytter …" : "Skriv dit spørgsmål her …"} className="h-full min-w-0 flex-1 bg-transparent px-2 text-[15px] outline-none placeholder:text-heading/45" />
@@ -224,11 +190,9 @@ export function SpoergMiwa() {
         <div className={`${CARD} shrink-0 p-4`}>
           <h2 className="text-[16px] font-bold">Populære handlinger</h2>
           <ul className="mt-2.5 space-y-2">
-            {ACTIONS.map(({ Icon, t }) => (
+            {ACTIONS.map((t) => (
               <li key={t}>
-                <button type="button" onClick={() => send(t)} className="flex h-[46px] w-full items-center gap-3 rounded-[12px] border border-[var(--pf-ebe4e0)] px-3 text-left text-[14px] font-medium transition hover:bg-[#faf7f5]">
-                  <Icon size={22} weight="duotone" className="text-[#FF7A2F]" /><span className="flex-1">{t}</span><CaretRightIcon size={15} weight="bold" />
-                </button>
+                <button type="button" onClick={() => send(t)} className="flex h-[46px] w-full items-center rounded-[12px] border border-[var(--pf-ebe4e0)] px-4 text-left text-[14px] font-medium transition hover:bg-[#faf7f5]">{t}</button>
               </li>
             ))}
           </ul>
