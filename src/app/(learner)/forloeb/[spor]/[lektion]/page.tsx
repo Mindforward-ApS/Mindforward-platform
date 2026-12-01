@@ -1,17 +1,17 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CourseFrame, CourseMain, Stage, WebButtonLink } from "@/components/courses/course-ui";
-import { LektionFokus } from "@/components/platform/lektion/Fokus";
+import { coverFor } from "@/components/platform/kurser/covers";
+import { Lektion } from "@/components/platform/lektion/Lektion";
 import { Icon } from "@/components/ui/icons";
 import { getMessages } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { getCourseOverview, getLesson, isCourseSlug } from "@/server/courses/service";
 import { db } from "@/server/db";
-import { answerLessonQuestion } from "../../actions";
 
-// Lektion = the approved "Fokus" lesson (mindforward-platform, Marco 2026-11-03): Læs → Quiz → Prøv (can wait) →
-// Færdig. Only lessons with status "klar" open; locked lessons keep greb's locked notice.
+// Lektion in the new look (Marco 2026-12-01 reference): video frame, module lessons, tabs; the check questions are
+// answered together in the module quiz (/forloeb/[spor]/modul/[modul]). Only lessons with status "klar" open; locked lessons keep greb's locked notice.
 
 async function Lesson({ params }: { params: Promise<{ spor: string; lektion: string }> }) {
   const { spor, lektion } = await params;
@@ -46,24 +46,33 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
   const v = found.view;
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
   const overview = await getCourseOverview(db(), owner, v.course.slug);
-  const nextLesson = v.nextSlug ? overview?.levels.flatMap((l) => l.modules.flatMap((m) => m.lessons)).find((l) => l.slug === v.nextSlug) : undefined;
+  const mod = overview?.levels.flatMap((l) => l.modules).find((m) => m.slug === v.module.slug);
   const base = `/forloeb/${v.course.slug}`;
+  const quizHref = `${base}/modul/${v.module.slug}`;
+  const lessons = (mod?.lessons ?? []).map((l, i) => ({ href: `${base}/${l.slug}`, nr: i + 1, title: l.title, minutes: l.minutes, completed: l.completed, current: l.slug === v.lesson.slug, ready: l.ready }));
+  const tryIt = v.content.tryIt;
 
   return (
-    <LektionFokus
-      key={v.lesson.slug}
-      lesson={{ title: v.lesson.title, know: v.content.know, quiz: v.content.quiz, tryIt: v.content.tryIt }}
-      tool={v.course.toolName}
-      toolUrl={v.course.toolUrl}
-      sandboxHref={`/sandkasse/${v.course.slug}`}
-      label={`${v.course.toolName} · Modul ${v.module.nr} · Lektion ${v.position} af ${v.total}`}
-      closeHref={base}
-      next={nextLesson ? { href: `${base}/${nextLesson.slug}`, title: nextLesson.title, minutes: nextLesson.minutes } : undefined}
-      // After the module's last lesson, the module ending.
-      finishHref={`${base}/modul/${v.module.slug}`}
-      initiallyCompleted={v.lesson.completed}
-      answer={answerLessonQuestion.bind(null, v.lesson.slug)}
-    />
+    <div data-pf-cream>
+      <Lektion
+        key={v.lesson.slug}
+        d={{
+          crumbs: { course: { label: v.course.toolName, href: base }, module: `Modul ${v.module.nr}`, lesson: `Lektion ${v.position}` },
+          title: `Lektion ${v.position}: ${v.lesson.title}`,
+          lead: mod?.description ?? `${v.module.title} · ${v.lesson.minutes} min`,
+          cover: coverFor(v.course.slug),
+          know: v.content.know,
+          tryIt: { text: tryIt.text, href: tryIt.where === "oevemiljoe" ? `/sandkasse/${v.course.slug}` : undefined },
+          tool: { name: v.course.toolName, url: v.course.toolUrl },
+          module: { title: `Modul ${v.module.nr}: ${v.module.title}`, done: lessons.filter((l) => l.completed).length, total: lessons.length, quizHref },
+          lessons,
+          prev: v.prevSlug ? `${base}/${v.prevSlug}` : undefined,
+          // After the module's last lesson: the module quiz.
+          next: v.nextSlug ? `${base}/${v.nextSlug}` : quizHref,
+          lessonSlug: v.lesson.slug,
+        }}
+      />
+    </div>
   );
 }
 

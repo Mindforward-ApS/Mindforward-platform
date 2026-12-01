@@ -279,3 +279,42 @@ export async function getMemberCourseProgress(db: PrismaClient, owner: Owner): P
     modules: c.levels.flatMap((l) => l.modules).map((m) => ({ nr: m.nr, title: m.title, completed: m.lessons.filter((x) => doneIds.has(x.id)).length, total: m.lessons.length })),
   }));
 }
+
+export interface ModuleQuiz {
+  courseSlug: string;
+  toolName: string;
+  module: { slug: string; nr: number; title: string };
+  /** One question per ready lesson in the module (the lesson's check question), in lesson order. Never `correctIndex`. */
+  questions: { lessonSlug: string; lessonTitle: string; question: string; options: string[]; completed: boolean }[];
+  /** "Prøv det i praksis" after the quiz: the module's first sandbox exercise, else its first exercise of any kind. */
+  tryIt: LessonContent["tryIt"] | null;
+}
+
+/** The module quiz (Marco 2026-12-01 reference): the lessons' check questions, answered with answerLesson. */
+export async function getModuleQuiz(db: PrismaClient, owner: Owner, courseSlug: string, moduleSlug: string): Promise<ModuleQuiz | null> {
+  const mod = await db.courseModule.findUnique({
+    where: { slug: moduleSlug },
+    select: {
+      slug: true,
+      nr: true,
+      title: true,
+      status: true,
+      lessons: { orderBy: { sortOrder: "asc" }, select: { id: true, slug: true, title: true, status: true, content: true } },
+      level: { select: { course: { select: { id: true, slug: true, toolName: true } } } },
+    },
+  });
+  if (!mod || mod.level.course.slug !== courseSlug || !ready(mod.status)) return null;
+  const done = await completedLessonIds(db, owner, mod.level.course.id);
+  const lessons = mod.lessons.flatMap((l) => {
+    const parsed = lessonContentSchema.safeParse(l.content);
+    return ready(l.status) && parsed.success ? [{ l, c: parsed.data }] : [];
+  });
+  const tryIt = lessons.find((x) => x.c.tryIt.where === "oevemiljoe")?.c.tryIt ?? lessons[0]?.c.tryIt ?? null;
+  return {
+    courseSlug,
+    toolName: mod.level.course.toolName,
+    module: { slug: mod.slug, nr: mod.nr, title: mod.title },
+    questions: lessons.map(({ l, c }) => ({ lessonSlug: l.slug, lessonTitle: l.title, question: c.quiz.question, options: c.quiz.options, completed: done.has(l.id) })),
+    tryIt,
+  };
+}
