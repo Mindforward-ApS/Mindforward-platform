@@ -1,8 +1,8 @@
 "use client";
 
 // Mine netværk and Mine organisationer (Marco 2026-12-01: the community tabs had no page of their own). Same tab row
-// as /community and /beskeder, then two cards: your groups and the open group (header, composer and its posts);
-// the members column was removed (Marco 2026-12-01). No community backend yet: example groups; new posts live only in this page's state.
+// as /community and /beskeder, then one card: your groups and the open group (header, composer and its posts);
+// the members column was removed and it is one card (Marco 2026-12-01). No community backend yet: example groups; new posts live only in this page's state.
 // The page itself never scrolls.
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -94,9 +94,9 @@ export function Grupper({ kind }: { kind: Kind }) {
       <h1 className="sr-only">{title}</h1>
       <CommunityTabs active={net ? 1 : 2} action={<button type="button" className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />{net ? "Opret netværk" : "Opret organisation"}</button>} />
 
-      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div className={`${CARD} grid min-h-0 flex-1 overflow-hidden lg:grid-cols-[300px_minmax(0,1fr)]`}>
         {/* Your groups */}
-        <aside className={`${CARD} flex min-h-0 flex-col p-4`}>
+        <aside className="flex min-h-0 flex-col border-r border-[#f3eeeb] p-4">
           <h2 className="text-[16px] font-bold">{title}</h2>
           <label className="relative mt-3 block">
             <span className="sr-only">Søg</span>
@@ -134,8 +134,8 @@ export function Grupper({ kind }: { kind: Kind }) {
         </aside>
 
         {/* The open group */}
-        <main className="flex min-h-0 flex-col gap-3 overflow-y-auto [scrollbar-width:none]">
-          <section className={`${CARD} shrink-0 p-5`}>
+        <main className="flex min-h-0 flex-col overflow-y-auto [scrollbar-width:none]">
+          <section className="shrink-0 border-b border-[#f3eeeb] p-5">
             <div className="flex items-center gap-4">
               <Face g={g} size={60} />
               <span className="min-w-0 flex-1 leading-tight">
@@ -158,7 +158,7 @@ export function Grupper({ kind }: { kind: Kind }) {
           {posts.map((p) => {
             const like = liked.includes(p.id), keep = saved.includes(p.id);
             return (
-              <article key={p.id} className={`${CARD} shrink-0 p-4`}>
+              <article key={p.id} className="shrink-0 border-b border-[#f3eeeb] px-5 py-4 last:border-b-0">
                 <header className="flex items-center gap-3">
                   <Avatar name={p.name} size={40} />
                   <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-bold">{p.name}</b><span className="text-[12px] text-heading/55">{p.time} · {g.name}</span></span>
