@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowRightIcon, CaretDownIcon, CaretRightIcon, ChatCircleIcon, CheckIcon, CreditCardIcon, GearIcon, GraduationCapIcon,
-  HeadsetIcon, MagicWandIcon, MagnifyingGlassIcon, MegaphoneIcon, PaperPlaneTiltIcon, StackIcon,
+  MagicWandIcon, MagnifyingGlassIcon, MegaphoneIcon, PaperPlaneTiltIcon, StackIcon,
   UsersThreeIcon, XIcon,
 } from "@phosphor-icons/react";
 
@@ -192,7 +192,6 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
             {fb === "closed" ? (
               <>
                 <div className="flex items-start gap-3.5">
-                  <HeadsetIcon size={32} weight="duotone" className="shrink-0 text-[#FF7A2F]" />
                   <span className="leading-tight"><h2 className="text-[16px] font-bold">Har du stadig brug for hjælp?</h2><span className="mt-1 block text-[13px] text-heading/65">Vores supportteam er klar til at hjælpe.</span></span>
                 </div>
                 <Link href="/konto/support" className="mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-full text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" />Kontakt support</Link>
