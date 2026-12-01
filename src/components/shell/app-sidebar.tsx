@@ -155,7 +155,7 @@ function TopBar() {
       {/* Right side of the top bar (Marco 2026-11-30, option 3): notifications, messages and you. Hidden on the
           dashboard, where the profile panel already has them. */}
       {/* Preview role switch stays visible on the dashboard too (the icons beside it are hidden there). */}
-      <div data-role-switch className="ml-auto">
+      <div data-role-switch className="ml-auto hidden sm:block">
         <Suspense fallback={null}>
           <RoleSwitch />
         </Suspense>
