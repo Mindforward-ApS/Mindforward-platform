@@ -1,6 +1,7 @@
+import { InviteButton } from "@/components/platform/shell/InviteButton";
 import Link from "next/link";
 import { cache, Suspense, type ReactNode } from "react";
-import { BellRingingIcon, ChatsCircleIcon, SparkleIcon, MagnifyingGlassIcon, UserPlusIcon } from "@phosphor-icons/react/dist/ssr";
+import { BellRingingIcon, ChatsCircleIcon, SparkleIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { MobileNav } from "@/components/platform/shell/mobile-nav";
 import { SlimToggle } from "@/components/platform/shell/SlimToggle";
@@ -73,6 +74,11 @@ function navItems(isCompanyAdmin: boolean): NavItem[] {
 async function UserNav() {
   const user = await frameUser();
   return <NavList items={navItems(Boolean(user?.isCompanyAdmin))} label={getMessages().shell.mainNav} />;
+}
+
+async function InviteSlot() {
+  const user = await frameUser();
+  return <InviteButton isCompanyAdmin={Boolean(user?.isCompanyAdmin)} />;
 }
 
 function Promo() {
@@ -177,10 +183,10 @@ export function AppFrame({ children }: { children: ReactNode }) {
         </Suspense>
         <div className="mt-auto pb-6 pt-4">
           <Promo />
-          {/* Invite a colleague or friend (Marco 2026-11-30). */}
-          <Link href="/virksomhed/medarbejdere" className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-[12px] border border-pf-white/15 text-[0.8125rem] font-bold text-pf-white/85 transition hover:border-pf-white/35 hover:text-pf-white">
-            <UserPlusIcon size={16} weight="bold" />Inviter en kollega eller ven
-          </Link>
+          {/* Invite a colleague or friend (Marco 2026-11-30): a dialog; admins can invite colleagues from it. */}
+          <Suspense fallback={<InviteButton isCompanyAdmin={false} />}>
+            <InviteSlot />
+          </Suspense>
         </div>
       </aside>
       <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 py-3 lg:px-3 lg:pr-3">

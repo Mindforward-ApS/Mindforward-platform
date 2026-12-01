@@ -6,7 +6,7 @@
 // new posts live only in this page's state. The columns scroll on their own so the page itself never scrolls.
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowRightIcon, ArrowSquareOutIcon, BicycleIcon, BookmarkSimpleIcon, BuildingsIcon, CalendarBlankIcon, ChartBarIcon,
   ChatCircleIcon, CheckIcon, CrownSimpleIcon, DotsThreeIcon, FireIcon, GlobeIcon, HeartIcon, ImageIcon, LightbulbIcon,
@@ -14,9 +14,9 @@ import {
 } from "@phosphor-icons/react";
 import { Avatar, ME } from "@/components/platform/leaderboard/Leaderboard";
 
-const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
-const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+export const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+export const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
+export const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const TABS = [
   { Icon: UsersThreeIcon, t: "Fælles community" },
   { Icon: UserIcon, t: "Mine netværk" },
@@ -50,7 +50,25 @@ const POSTS: Post[] = [
   { id: "p3", name: "Thomas Pedersen", time: "i går", where: "Spørgsmål", kind: "Spørgsmål", title: "Hvordan får I Claude til at holde jeres tone i mails?", body: ["Jeg har prøvet at give den eksempler på mine gamle mails, men den bliver stadig for formel. Har nogen et godt trick?"], likes: 18, comments: 7, shares: 1 },
 ];
 
-function MfLogo({ size }: { size: number }) {
+// The tab row shared with /beskeder: "Direkte beskeder" always opens the messages page; the other tabs switch
+// in place on /community (onPick) or link back to it from elsewhere.
+export function CommunityTabs({ active, onPick, action }: { active: number; onPick?: (i: number) => void; action?: ReactNode }) {
+  return (
+    <div className="flex shrink-0 items-center gap-2">
+      {TABS.map(({ Icon, t, dot }, i) => {
+        const on = active === i;
+        const cls = `relative inline-flex h-11 items-center gap-2.5 rounded-[12px] px-4 text-[14.5px] font-semibold transition ${on ? "bg-[#ffe9da] text-[#d9541e]" : "hover:bg-pf-white"}`;
+        const inner = <><Icon size={20} weight={on ? "fill" : "regular"} />{t}{dot && <span className="absolute right-2 top-2 size-2 rounded-full" style={{ background: ORANGE }} />}</>;
+        if (i === 3) return <Link key={t} href="/beskeder" aria-current={on ? "page" : undefined} className={cls}>{inner}</Link>;
+        if (!onPick) return <Link key={t} href="/community" className={cls}>{inner}</Link>;
+        return <button key={t} type="button" onClick={() => onPick(i)} aria-pressed={on} className={cls}>{inner}</button>;
+      })}
+      {action}
+    </div>
+  );
+}
+
+export function MfLogo({ size }: { size: number }) {
   return <span className="grid shrink-0 place-items-center rounded-full font-extrabold text-pf-white" style={{ width: size, height: size, fontSize: size * 0.42, background: ORANGE }}>M</span>;
 }
 
@@ -75,16 +93,7 @@ export function Community() {
     <div className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
       <h1 className="sr-only">Community</h1>
 
-      {/* Tabs */}
-      <div className="flex shrink-0 items-center gap-2">
-        {TABS.map(({ Icon, t, dot }, i) => (
-          <button key={t} type="button" onClick={() => setTab(i)} aria-pressed={tab === i} className={`relative inline-flex h-11 items-center gap-2.5 rounded-[12px] px-4 text-[14.5px] font-semibold transition ${tab === i ? "bg-[#ffe9da] text-[#d9541e]" : "hover:bg-pf-white"}`}>
-            <Icon size={20} weight={tab === i ? "fill" : "regular"} />{t}
-            {dot && <span className="absolute right-2 top-2 size-2 rounded-full" style={{ background: ORANGE }} />}
-          </button>
-        ))}
-        <button type="button" onClick={() => document.getElementById("cm-draft")?.focus()} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />Opret opslag</button>
-      </div>
+      <CommunityTabs active={tab} onPick={setTab} action={<button type="button" onClick={() => document.getElementById("cm-draft")?.focus()} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />Opret opslag</button>} />
 
       {/* Banner */}
       <section className="relative flex h-[138px] shrink-0 flex-col justify-center overflow-hidden rounded-[22px] px-8 text-pf-white" style={{ background: BROWN }}>
