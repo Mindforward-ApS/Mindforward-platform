@@ -159,7 +159,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   const recent = [
     { t: "Badge låst op!", s: `Top 10: du er nr. ${place} på leaderboardet`, when: "For 2 timer siden" },
     { t: "Modul gennemført!", s: `${LAB_KURSER[0].t}, modul ${LAB_KURSER[0].done}`, when: "For 5 timer siden" },
-    { t: "Ny stime!", s: `${streak} dage i træk med læring`, when: "For 1 dag siden" },
+    { t: "Ny stime!", s: `${streak} {streak === 1 ? "dag" : "dage"} i træk med læring`, when: "For 1 dag siden" },
   ];
 
   return (
@@ -276,7 +276,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
 
       {/* Streak under the badges (Marco 2026-12-01), the same strip and number as the Dashboard. */}
       <section className={`${CARD} flex shrink-0 items-center gap-6 px-6 py-3.5`}>
-        <div className="shrink-0 leading-tight"><b className="block text-[20px] font-bold tracking-[-0.02em]">{streak} dage i træk</b><span className="text-[13px] text-heading/55">Bliv ved, du er godt i gang</span></div>
+        <div className="shrink-0 leading-tight"><b className="block text-[20px] font-bold tracking-[-0.02em]">{streak} {streak === 1 ? "dag" : "dage"} i træk</b><span className="text-[13px] text-heading/55">Bliv ved, du er godt i gang</span></div>
         <div className="grid flex-1 grid-cols-7 gap-2">
           {["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"].map((d, i) => (
             <div key={d} className="flex flex-col items-center gap-1">

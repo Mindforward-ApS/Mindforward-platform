@@ -5,7 +5,7 @@
 // with status filters. Real data; example courses (marked) only when the database has none.
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRightIcon, ChatCircleDotsIcon, HeartIcon, ClockIcon, FileTextIcon, MicrosoftOutlookLogoIcon, PlayIcon, SparkleIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, ChatCircleDotsIcon, HeartIcon, ClockIcon, LockSimpleIcon, FileTextIcon, MicrosoftOutlookLogoIcon, PlayIcon, SparkleIcon } from "@phosphor-icons/react";
 import { LAB_KURSER } from "./lab-kurser";
 import { fmtMin, type LearningDay, type OverblikCourse } from "./Overblik";
 
@@ -36,11 +36,11 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
   // The same courses as the dashboard, with their pictures (Marco 2026-11-30). Real course data comes later.
   void real; void EXAMPLE;
   const demo = true;
-  const courses: (OverblikCourse & { img?: string; d?: string })[] = LAB_KURSER.map((k) => ({ slug: k.slug, title: k.t, d: k.d, img: k.img || undefined, level: "Begynder", status: k.done === 0 ? "Ikke startet" : k.done >= k.total ? "Færdig" : "I gang", p: Math.round((k.done / k.total) * 100), done: k.done, total: k.total, minutes: k.min, modules: [], nextHref: k.href }));
+  const courses: (OverblikCourse & { img?: string; d?: string; locked?: string })[] = LAB_KURSER.map((k, i) => ({ locked: k.locked ? LAB_KURSER[i - 1].t : undefined, slug: k.slug, title: k.t, d: k.d, img: k.img || undefined, level: "Begynder", status: k.done === 0 ? "Ikke startet" : k.done >= k.total ? "Færdig" : "I gang", p: Math.round((k.done / k.total) * 100), done: k.done, total: k.total, minutes: k.min, modules: [], nextHref: k.href }));
   const days = demo || realDays.every((d) => d.minutes === 0) ? exampleDays() : realDays.slice(-7);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("Alle");
   const [saved, setSaved] = useState<string[]>([]);
-  const current = courses.find((c) => c.status === "I gang") ?? courses.find((c) => c.status === "Ikke startet");
+  const current = courses.find((c) => c.status === "I gang") ?? courses.find((c) => c.status === "Ikke startet" && !c.locked);
   const shown = courses.filter((c) => filter === "Alle" || c.status === filter);
   const GOAL = 20, LAST_WEEK = 145;
   const total = days.reduce((s, d) => s + d.minutes, 0), max = Math.max(GOAL * 1.4, ...days.map((d) => d.minutes));
@@ -109,9 +109,10 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
             const look = LOOK[c.slug] ?? FALLBACK, st = cta(c), on = saved.includes(c.slug);
             return (
               <article key={c.slug} className="flex flex-col rounded-[16px] bg-pf-white p-3">
-                <Link href={href(c)} className="relative grid h-[200px] place-items-center overflow-hidden rounded-[12px] transition hover:brightness-[.97]" style={{ background: look.bg }}>
-                  {c.img ? <img src={c.img} alt="" className="absolute inset-0 size-full object-cover" /> : <span className="grid size-full place-items-center" style={{ background: "linear-gradient(135deg, #fbe5db 0%, #f6d3c3 100%)" }}><SparkleIcon size={56} weight="fill" className="text-[#e2643f]" /></span>}
-                  <span className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.04em] ${st.tag}`}>{st.label}</span>
+                {/* Locked until the course before it is finished (Marco 2026-12-01). */}
+                <Link href={href(c)} aria-disabled={c.locked ? true : undefined} className={`relative grid h-[200px] place-items-center overflow-hidden rounded-[12px] transition ${c.locked ? "pointer-events-none" : "hover:brightness-[.97]"}`} style={{ background: look.bg }}>
+                  {c.img ? <img src={c.img} alt="" className={`absolute inset-0 size-full object-cover ${c.locked ? "opacity-40 grayscale" : ""}`} /> : <span className="grid size-full place-items-center" style={{ background: "linear-gradient(135deg, #fbe5db 0%, #f6d3c3 100%)" }}><SparkleIcon size={56} weight="fill" className="text-[#e2643f]" /></span>}
+                  {c.locked ? <span className="relative grid size-12 place-items-center rounded-full bg-[#201613]/75 text-pf-white"><LockSimpleIcon size={22} weight="fill" /></span> : <span className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.04em] ${st.tag}`}>{st.label}</span>}
                 </Link>
                 <h3 className="mt-3 truncate text-[15px] font-semibold">{c.title}</h3>
                 <p className="mt-0.5 truncate text-[12px] text-pf-muted">{c.d ?? look.d}</p>
@@ -121,7 +122,11 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--pf-f3eeeb)]"><div className="h-full rounded-full" style={{ width: `${c.p}%`, background: st.bar }} /></div>
                 <div className="mt-2.5 flex items-center justify-between">
-                  <Link href={href(c)} className="inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white transition hover:-translate-y-px" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>{st.go}<ArrowRightIcon size={12} weight="bold" /></Link>
+                  {c.locked ? (
+                    <span className="min-w-0 truncate text-[12px] text-pf-muted">Låst · gennemfør &ldquo;{c.locked}&rdquo; først</span>
+                  ) : (
+                    <Link href={href(c)} className="inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white transition hover:-translate-y-px" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>{st.go}<ArrowRightIcon size={12} weight="bold" /></Link>
+                  )}
                   <button type="button" onClick={() => setSaved((s) => (on ? s.filter((x) => x !== c.slug) : [...s, c.slug]))} aria-pressed={on} aria-label={on ? `Fjern ${c.title} fra favoritter` : `Tilføj ${c.title} til favoritter`} className="grid size-7 place-items-center rounded-full text-pf-muted hover:bg-[var(--pf-f3eeeb)] hover:text-heading">
                     <HeartIcon size={18} weight={on ? "fill" : "regular"} className={on ? "text-[#EC333B]" : ""} />
                   </button>

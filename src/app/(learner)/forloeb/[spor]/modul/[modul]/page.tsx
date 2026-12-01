@@ -4,7 +4,8 @@ import { coverFor } from "@/components/platform/kurser/covers";
 import { ModulQuiz } from "@/components/platform/lektion/ModulQuiz";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
-import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
+import { LAB_KURSER, lockedBy } from "@/components/platform/kurser/lab-kurser";
+import { Laast } from "@/components/platform/lektion/Laast";
 import { demoCourse } from "@/server/courses/demo-forloeb";
 import { getModuleQuiz, isCourseSlug } from "@/server/courses/service";
 import { db } from "@/server/db";
@@ -43,6 +44,8 @@ async function DemoQuiz({ spor }: { spor: string }) {
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/modul/1`);
   const demo = demoCourse(spor);
   const card = LAB_KURSER.find((k) => k.slug === spor);
+  const before = lockedBy(spor);
+  if (card && before) return <Laast title={card.t} before={{ t: before.t, href: before.href }} />;
   if (!demo || !card) notFound();
   return (
     <div data-pf-cream>

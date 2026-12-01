@@ -9,7 +9,8 @@ import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { demoCourse } from "@/server/courses/demo-forloeb";
 import { getCourseOverview, getLesson, isCourseSlug } from "@/server/courses/service";
-import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
+import { LAB_KURSER, lockedBy } from "@/components/platform/kurser/lab-kurser";
+import { Laast } from "@/components/platform/lektion/Laast";
 import { db } from "@/server/db";
 
 // Lektion in the new look (Marco 2026-12-01 reference): video frame, module lessons, tabs; the check questions are
@@ -85,6 +86,8 @@ async function DemoLesson({ spor, nr }: { spor: string; nr: number }) {
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${nr}`);
   const demo = demoCourse(spor);
   const card = LAB_KURSER.find((k) => k.slug === spor);
+  const before = lockedBy(spor);
+  if (card && before) return <Laast title={card.t} before={{ t: before.t, href: before.href }} />;
   const l = demo?.lessons[nr - 1];
   if (!demo || !card || !l) notFound();
   const base = `/forloeb/${spor}`;

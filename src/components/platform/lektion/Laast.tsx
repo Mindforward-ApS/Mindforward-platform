@@ -1,0 +1,14 @@
+import Link from "next/link";
+import { LockSimpleIcon } from "@phosphor-icons/react/dist/ssr";
+
+// A locked course (Marco 2026-12-01): it opens when the course before it is finished.
+export function Laast({ title, before }: { title: string; before: { t: string; href: string } }) {
+  return (
+    <div data-pf-cream className="flex flex-col items-center justify-center gap-4 py-24 text-center text-heading">
+      <span className="grid size-16 place-items-center rounded-full bg-[#201613] text-white"><LockSimpleIcon size={28} weight="fill" /></span>
+      <h1 className="text-[28px] font-extrabold tracking-[-0.02em]">{title} er låst</h1>
+      <p className="max-w-[440px] text-[15px] text-heading/70">Gennemfør &ldquo;{before.t}&rdquo; først. Så åbner dette forløb.</p>
+      <Link href={before.href} className="mt-2 inline-flex h-11 items-center rounded-full px-6 text-[14px] font-semibold text-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>Fortsæt &ldquo;{before.t}&rdquo;</Link>
+    </div>
+  );
+}
