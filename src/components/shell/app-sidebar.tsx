@@ -93,7 +93,6 @@ function Brand() {
       <Link href="/hjem" aria-label={t.logoLabel} className="inline-block rounded-md">
         <MindforwardLogo size={26} />
       </Link>
-      <div className="mt-1 pl-0.5 text-[0.625rem] text-pf-white/50">{t.shell.tagline}</div>
     </div>
   );
 }
