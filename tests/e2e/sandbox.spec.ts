@@ -20,9 +20,8 @@ test("learner opens the sandbox from /konto, sends a chat message and sees an Ø
   await expect(page.getByRole("heading", { name: "Tjek din mail" })).toBeVisible();
   await page.goto(await waitForLink(email, "magic-link"));
   await expect(page).toHaveURL(/\/hjem$/);
-  await page.goto("/konto");
-
-  await page.getByTestId("sandbox-links").getByRole("link", { name: /ChatGPT/ }).click();
+  // Indstillinger shows "Skift retning" instead of sandbox links (2026-12-01); open the sandbox directly.
+  await page.goto("/sandkasse/chatgpt");
   await expect(page).toHaveURL(/\/sandkasse\/chatgpt$/);
   await expect(page.getByTestId("sandbox-disclaimer")).toHaveText("Øvemiljø. Ikke tilknyttet eller godkendt af OpenAI, Microsoft, Anthropic eller Google.");
   await expect(page.getByTestId("sandbox-nav").getByRole("button", { name: "Ny chat" })).toBeVisible();

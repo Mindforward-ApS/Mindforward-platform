@@ -223,3 +223,9 @@
 ## Øvemiljø: rigtige connector-navne (26. okt. 2026)
 - [ ] **Advokat:** må øvemiljøet vise rigtige connector-navne (Gmail, Slack, Microsoft 365 …) som tekst i et katalog, der efterligner Claudes, når intet forbinder til tjenesterne og der ingen logoer er (00 § 10e)? Blokerer: launch gate.
 - [ ] **Kataloget skal holdes ajour:** `content/sandbox-connectors/catalog.json` er et øjebliksbillede fra 26. okt. 2026. Forslag: genhent fra claude.com/marketplace månedligt via indholdsmotoren.
+
+## 2026-12-01 — Må medarbejdere selv skifte retning?
+- **Kontekst:** Marco bad om "Skift retning" i Indstillinger › Læringspræferencer › Træning. Bygget som `switchOwnTrack` (src/server/platform/tracks.ts): brugeren sætter selv sit ene aktive spor; andre spor deaktiveres (fremskridt bevares), audit `OWN_TRACK_CHANGED`.
+- **Spørgsmål:** I en virksomhedskonto tildeler admin sporet (`assignTrack`). Skal en medarbejder kunne skifte selv, eller kun privatkunder / kun når admin tillader det?
+- **Forslag:** Lad det være åbent for alle i preview; beslut før go-live.
+- **Blokerer:** Intet nu.

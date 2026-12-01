@@ -5,11 +5,10 @@ import { SettingsItem, SettingsList, SettingsRow } from "@/components/account/se
 import { AccountDataLinks } from "@/components/admin/account-data-links";
 import { needsFirstLoginInfo } from "@/server/admin/first-login";
 import { TrainingReminders } from "@/components/monthly/training-reminders";
-import { Icon } from "@/components/ui/icons";
 import { SupportLauncher } from "@/components/support/support-widget";
 import { Badge, ButtonLink, Card, DescriptionList, Notice } from "@/components/ui/primitives";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { format, getMessages } from "@/lib/i18n";
+import { getMessages } from "@/lib/i18n";
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
@@ -20,6 +19,8 @@ import { paymentOverview } from "@/server/billing/payment-overview";
 import { Betaling } from "@/components/platform/indstillinger/Betaling";
 import { trainingRemindersEnabled } from "@/server/modules/monthly-queries";
 import { switchOrganization } from "./actions";
+import { Retning } from "@/components/platform/indstillinger/Retning";
+import { currentTrackKey } from "@/server/platform/tracks";
 
 async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; fane?: string }> }) {
   const m = getMessages();
@@ -39,7 +40,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
     orderBy: { sortOrder: "asc" },
     select: { key: true, displayName: true },
   });
-  const ts = m.sandbox;
+  const currentTrack = active ? await currentTrackKey(db(), { userId: ctx.user.id, organizationId: active.organization.id }) : null;
   const others = memberships.filter((x) => x.organization.id !== active?.organization.id);
   // Saved card + recent payments (read-only from Stripe); never shown to learners in a company account.
   const canSeePayments = Boolean(active && (active.organization.type !== "BUSINESS" || active.role !== "LEARNER"));
@@ -140,37 +141,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
             <SettingsList label={t.training.title}>
               <SettingsRow id="row-modules" href="/moduler" label={m.player.list.toModules} hint={t.training.modulesHint} />
             </SettingsList>
-            {active && (
-              <section className="border-t border-line" data-testid="sandbox-links" aria-labelledby="sandbox-heading">
-                <h3 id="sandbox-heading" className="px-6 pt-4 text-overline text-ink-muted uppercase">
-                  {ts.accountHeading}
-                </h3>
-                {tracks.length === 0 ? (
-                  <p className="px-6 py-4 text-body-sm text-ink-muted">{ts.noTracks}</p>
-                ) : (
-                  <ul className="divide-y divide-line">
-                    {tracks.map((tr) => (
-                      <li key={tr.key}>
-                        <a
-                          href={`/sandkasse/${tr.key.toLowerCase()}`}
-                          className="group flex items-center gap-4 px-6 py-3.5 transition-colors hover:bg-sunken focus-visible:-outline-offset-2"
-                        >
-                          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                            <span className="text-label text-ink">{tr.displayName}</span>
-                            <span className="text-body-sm text-ink-muted">{format(ts.practiceFor, { product: tr.displayName })}</span>
-                          </span>
-                          <span className="flex shrink-0 items-center gap-1.5 text-label text-accent">
-                            <span className="hidden sm:inline">{ts.accountLink}</span>
-                            <span className="sr-only sm:hidden">{ts.accountLink}</span>
-                            <Icon name="arrowRight" className="transition-transform duration-[120ms] group-hover:translate-x-0.5" />
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            )}
+            {active && <Retning tracks={tracks} current={currentTrack} />}
           </Card>
           ),
           data: <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} />,

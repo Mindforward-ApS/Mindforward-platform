@@ -36,6 +36,7 @@ export const AUDIT_ACTIONS = [
   "MEMBER_JOINED_BY_LINK",
   "MEMBER_JOINED_BY_DOMAIN",
   "MEMBER_TRACK_ASSIGNED",
+  "OWN_TRACK_CHANGED", // the learner picked another retning in Indstillinger (2026-12-01)
   "MEMBER_JOB_ROLE_CHANGED",
   "MEMBER_DEACTIVATED",
   "MEMBER_REACTIVATED",
