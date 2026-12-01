@@ -17,12 +17,8 @@ import { Avatar, ME } from "@/components/platform/leaderboard/Leaderboard";
 export const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 export const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 export const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
-const TABS = [
-  { t: "Fælles community" },
-  { t: "Mine netværk" },
-  { t: "Mine organisationer" },
-  { t: "Direkte beskeder", dot: true },
-];
+// Only "Fælles community" is left (Marco 2026-12-01: Mine netværk, Mine organisationer and Direkte beskeder removed).
+const TABS: { t: string; dot?: boolean }[] = [{ t: "Fælles community" }];
 // Mine netværk, Mine organisationer and Direkte beskeder each have their own page (Marco 2026-12-01).
 const TAB_HREF = ["/community", "/community/netvaerk", "/community/organisationer", "/beskeder"];
 const FILTERS = [
