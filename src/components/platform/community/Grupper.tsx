@@ -1,14 +1,14 @@
 "use client";
 
 // Mine netværk and Mine organisationer (Marco 2026-12-01: the community tabs had no page of their own). Same tab row
-// as /community and /beskeder, then three cards like Beskeder: your groups, the open group (header, composer and
-// its posts) and the members. No community backend yet: example groups; new posts live only in this page's state.
+// as /community and /beskeder, then two cards: your groups and the open group (header, composer and its posts);
+// the members column was removed (Marco 2026-12-01). No community backend yet: example groups; new posts live only in this page's state.
 // The page itself never scrolls.
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type ComponentType } from "react";
 import {
-  BicycleIcon, BookmarkSimpleIcon, ChatCircleIcon, ChatsCircleIcon, DotsThreeIcon, FireIcon, HeartIcon, LockSimpleIcon,
+  BicycleIcon, BookmarkSimpleIcon, ChatCircleIcon, ChatsCircleIcon, DotsThreeIcon, HeartIcon, LockSimpleIcon,
   MagnifyingGlassIcon, PlusIcon, UserPlusIcon, UsersThreeIcon, type IconProps,
 } from "@phosphor-icons/react";
 import { CARD, CommunityTabs, MfLogo, ORANGE } from "@/components/platform/community/Community";
@@ -57,8 +57,6 @@ const SUGGEST = [
   { name: "Prompt-klubben", n: 34, sub: "Åben gruppe" },
   { name: "HR & AI", n: 9, sub: "Lukket gruppe" },
 ];
-const nf = new Intl.NumberFormat("da-DK");
-const pointsOf = (name: string) => BOARD.find((p) => p.name === name);
 
 function Face({ g, size }: { g: Group; size: number }) {
   if (g.logo === "mf") return <MfLogo size={size} />;
@@ -83,7 +81,6 @@ export function Grupper({ kind }: { kind: Kind }) {
   const list = all.filter((x) => !q || x.name.toLowerCase().includes(q.toLowerCase()));
   const posts = [...(extra[g.id] ?? []), ...g.posts];
   const title = net ? "Mine netværk" : "Mine organisationer";
-  const members = [...g.members].sort((a, b) => (pointsOf(b)?.points ?? 0) - (pointsOf(a)?.points ?? 0));
 
   const share = () => {
     const text = draft.trim();
@@ -97,7 +94,7 @@ export function Grupper({ kind }: { kind: Kind }) {
       <h1 className="sr-only">{title}</h1>
       <CommunityTabs active={net ? 1 : 2} action={<button type="button" className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />{net ? "Opret netværk" : "Opret organisation"}</button>} />
 
-      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[300px_minmax(0,1fr)_300px]">
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
         {/* Your groups */}
         <aside className={`${CARD} flex min-h-0 flex-col p-4`}>
           <h2 className="text-[16px] font-bold">{title}</h2>
@@ -178,28 +175,6 @@ export function Grupper({ kind }: { kind: Kind }) {
           })}
         </main>
 
-        {/* Members */}
-        <aside className={`${CARD} flex min-h-0 flex-col p-4`}>
-          {!net && (
-            <div className="mb-4 grid shrink-0 grid-cols-2 gap-2">
-              <span className="rounded-[12px] bg-[#faf7f5] px-3 py-2.5"><b className="block bg-clip-text text-[18px] font-extrabold text-transparent" style={{ backgroundImage: ORANGE }}>{Math.round(g.n * 0.75)} / {g.n}</b><span className="text-[11.5px] text-heading/55">trænet i denne uge</span></span>
-              <span className="rounded-[12px] bg-[#faf7f5] px-3 py-2.5"><b className="block text-[18px] font-extrabold">{g.n * 3 + 7}</b><span className="text-[11.5px] text-heading/55">forløb gennemført</span></span>
-            </div>
-          )}
-          <div className="flex shrink-0 items-center justify-between"><h2 className="text-[16px] font-bold">Medlemmer</h2><span className="text-[12.5px] tabular-nums text-heading/55">{g.n}</span></div>
-          <ul className="-mx-1 mt-2 min-h-0 flex-1 space-y-1 overflow-y-auto [scrollbar-width:none]">
-            {members.map((m) => {
-              const p = pointsOf(m);
-              return (
-                <li key={m} className="flex items-center gap-2.5 rounded-[12px] px-1 py-1.5">
-                  <Avatar name={m} size={34} />
-                  <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13.5px] font-bold">{m === ME ? `${m} (dig)` : m}</b>{p && <span className="text-[12px] text-heading/55">{p.dept}</span>}</span>
-                  {p && <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-heading/65"><FireIcon size={13} weight="fill" className="text-[#FF7A2F]" />{nf.format(p.points)}</span>}
-                </li>
-              );
-            })}
-          </ul>
-        </aside>
       </div>
     </div>
   );
