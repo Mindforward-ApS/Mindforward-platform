@@ -8,9 +8,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import {
-  ArrowRightIcon, ArrowSquareOutIcon, BicycleIcon, BookmarkSimpleIcon, BuildingsIcon, ChartBarIcon,
+  ArrowRightIcon, ArrowSquareOutIcon, BicycleIcon, BookmarkSimpleIcon, ChartBarIcon,
   ChatCircleIcon, CrownSimpleIcon, DotsThreeIcon, GlobeIcon, HeartIcon, ImageIcon, LightbulbIcon,
-  LinkIcon, MegaphoneIcon, PaperclipIcon, PlusIcon, QuestionIcon, SealCheckIcon, StackIcon, UserIcon, UsersThreeIcon,
+  LinkIcon, MegaphoneIcon, PaperclipIcon, PlusIcon, QuestionIcon, SealCheckIcon, StackIcon, 
 } from "@phosphor-icons/react";
 import { Avatar, ME } from "@/components/platform/leaderboard/Leaderboard";
 
@@ -18,10 +18,10 @@ export const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 
 export const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 export const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const TABS = [
-  { Icon: UsersThreeIcon, t: "Fælles community" },
-  { Icon: UserIcon, t: "Mine netværk" },
-  { Icon: BuildingsIcon, t: "Mine organisationer" },
-  { Icon: ChatCircleIcon, t: "Direkte beskeder", dot: true },
+  { t: "Fælles community" },
+  { t: "Mine netværk" },
+  { t: "Mine organisationer" },
+  { t: "Direkte beskeder", dot: true },
 ];
 // Mine netværk, Mine organisationer and Direkte beskeder each have their own page (Marco 2026-12-01).
 const TAB_HREF = ["/community", "/community/netvaerk", "/community/organisationer", "/beskeder"];
@@ -58,11 +58,11 @@ export function CommunityTabs({ active, onPick, action }: { active: number; onPi
   return (
     <div className="flex shrink-0 items-center gap-2">
       {/* The four tabs sit in one box (Marco 2026-12-01). */}
-      <nav aria-label="Community" className={`${CARD} flex items-center gap-1 p-1.5`}>
-      {TABS.map(({ Icon, t, dot }, i) => {
+      <nav aria-label="Community" className="inline-flex items-center rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[3px]">
+      {TABS.map(({ t, dot }, i) => {
         const on = active === i;
-        const cls = `relative inline-flex h-11 items-center gap-2.5 rounded-[12px] px-4 text-[14.5px] font-semibold transition ${on ? "bg-[#ffe9da] text-[#d9541e]" : "hover:bg-[#faf7f5]"}`;
-        const inner = <><Icon size={20} weight={on ? "fill" : "regular"} />{t}{dot && <span className="absolute right-2 top-2 size-2 rounded-full" style={{ background: ORANGE }} />}</>;
+        const cls = `relative inline-flex h-8 items-center rounded-[9px] px-4 text-[14px] font-medium transition ${on ? "bg-[#ffe9da] text-[#d9541e]" : "hover:bg-[#faf7f5]"}`;
+        const inner = <>{t}{dot && <span className="absolute right-1.5 top-1 size-2 rounded-full" style={{ background: ORANGE }} />}</>;
         if (i > 0) return <Link key={t} href={TAB_HREF[i]} aria-current={on ? "page" : undefined} className={cls}>{inner}</Link>;
         if (!onPick) return <Link key={t} href="/community" className={cls}>{inner}</Link>;
         return <button key={t} type="button" onClick={() => onPick(i)} aria-pressed={on} className={cls}>{inner}</button>;

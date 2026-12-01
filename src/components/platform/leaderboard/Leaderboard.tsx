@@ -5,7 +5,7 @@
 // No leaderboard backend yet: example colleagues with placeholder portraits, marked "Eksempeldata".
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpIcon, CalendarBlankIcon, CaretDownIcon, ChartBarIcon, CrownSimpleIcon, DotsThreeIcon, StarIcon, UsersThreeIcon } from "@phosphor-icons/react";
+import { ArrowUpIcon, CaretDownIcon, CrownSimpleIcon, DotsThreeIcon, StarIcon } from "@phosphor-icons/react";
 
 export type Row = { name: string; dept: string; team: boolean; streak: number; done: number; points: number; trend: 1 | 0 | -1 };
 
@@ -41,10 +41,10 @@ export const BOARD: Person[] = [
   { name: "Peter Kjær", dept: "Drift", team: false, points: 2480, month: 580, week: 90, done: 5, badges: ["book"] },
 ];
 const TABS = [
-  { key: "all", label: "Alle kolleger", Icon: ChartBarIcon },
-  { key: "month", label: "Denne måned", Icon: CalendarBlankIcon },
-  { key: "week", label: "Denne uge", Icon: CalendarBlankIcon },
-  { key: "team", label: "Mit hold", Icon: UsersThreeIcon },
+  { key: "all", label: "Alle kolleger" },
+  { key: "month", label: "Denne måned" },
+  { key: "week", label: "Denne uge" },
+  { key: "team", label: "Mit hold" },
 ] as const;
 type Tab = (typeof TABS)[number]["key"];
 const FORLOEB = ["Alle forløb", "ChatGPT", "Microsoft 365 Copilot", "Claude"];
@@ -187,9 +187,9 @@ export function Leaderboard() {
       <section className="relative -mt-px border-t border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3 md:px-6 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
           <div className="inline-flex max-w-full overflow-x-auto rounded-[12px] border border-[var(--pf-ebe4e0)] p-[3px]">
-            {TABS.map(({ key, label, Icon }, k) => (
-              <button key={key} type="button" onClick={() => setTab(key)} aria-pressed={tab === key} className={`relative inline-flex h-8 shrink-0 items-center gap-2 rounded-[9px] px-4 text-[14px] font-medium transition ${tab === key ? "text-pf-white shadow-[0_6px_14px_-6px_rgba(236,51,59,.55)]" : "text-heading hover:bg-[var(--pf-f7f2ee)]"} ${k && tab !== key && TABS[k - 1].key !== tab ? "before:absolute before:left-0 before:top-1/2 before:h-5 before:w-px before:-translate-y-1/2 before:bg-[var(--pf-ebe4e0)]" : ""}`} style={tab === key ? { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" } : undefined}>
-                <Icon size={16} weight={tab === key ? "fill" : "regular"} />{label}
+            {TABS.map(({ key, label }, k) => (
+              <button key={key} type="button" onClick={() => setTab(key)} aria-pressed={tab === key} className={`relative inline-flex h-8 shrink-0 items-center rounded-[9px] px-4 text-[14px] font-medium transition ${tab === key ? "text-pf-white shadow-[0_6px_14px_-6px_rgba(236,51,59,.55)]" : "text-heading hover:bg-[var(--pf-f7f2ee)]"} ${k && tab !== key && TABS[k - 1].key !== tab ? "before:absolute before:left-0 before:top-1/2 before:h-5 before:w-px before:-translate-y-1/2 before:bg-[var(--pf-ebe4e0)]" : ""}`} style={tab === key ? { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" } : undefined}>
+                {label}
               </button>
             ))}
           </div>
