@@ -1,15 +1,16 @@
 "use client";
 
 // Præstationer (Marco 2026-11-30, his own design): a brown profile banner with level emblem and points, then three rows
-// of fixed cards: overall progress / numbers / next goal, your forløb / badges, recent milestones / overview tiles.
+// of fixed cards: overall progress / numbers / next goal, your forløb and recent milestones on the left, all badges in one tall card on the right.
 // Real: streak and lessons done (when there are any). Example: points, place and badges match the rest of the platform
 // (sidebar level card, leaderboard, LAB_KURSER). The page never scrolls.
 import Image from "next/image";
 import Link from "next/link";
 import { useId, type ComponentType } from "react";
 import {
-  ArrowRightIcon, BarbellIcon, BookOpenIcon, CrownSimpleIcon, FireIcon, GraduationCapIcon, LightningIcon, LockSimpleIcon,
-  MedalIcon, RankingIcon, RocketLaunchIcon, StackIcon, StarIcon, UsersThreeIcon, type IconProps,
+  ArrowRightIcon, BarbellIcon, BookOpenIcon, CalendarCheckIcon, ChartBarIcon, ChatTextIcon, CrownSimpleIcon, EnvelopeSimpleIcon, FireIcon, GearSixIcon,
+  GraduationCapIcon, HandHeartIcon, LightningIcon, LockSimpleIcon, MagnifyingGlassIcon, MedalIcon, NotePencilIcon, RocketLaunchIcon, SealCheckIcon,
+  ShieldCheckIcon, StackIcon, StarIcon, StudentIcon, TrophyIcon, UsersThreeIcon, type IconProps,
 } from "@phosphor-icons/react";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
@@ -35,8 +36,21 @@ const BADGES: { t: string; Icon: Icon; tone: Tone }[] = [
   { t: "Øvelsesmester", Icon: LightningIcon, tone: "fire" },
   { t: "Top 10", Icon: StarIcon, tone: "ember" },
   { t: "Holdspiller", Icon: UsersThreeIcon, tone: "lock" },
+  { t: "7 dage i træk", Icon: FireIcon, tone: "lock" },
+  { t: "Mailmester", Icon: EnvelopeSimpleIcon, tone: "lock" },
+  { t: "Dataknuser", Icon: ChartBarIcon, tone: "lock" },
+  { t: "Automatisør", Icon: GearSixIcon, tone: "lock" },
+  { t: "Hjælpsom kollega", Icon: HandHeartIcon, tone: "lock" },
+  { t: "Certificeret", Icon: SealCheckIcon, tone: "lock" },
+  { t: "Ekspert", Icon: TrophyIcon, tone: "lock" },
+  { t: "Prompt-starter", Icon: ChatTextIcon, tone: "lock" },
+  { t: "Researcher", Icon: MagnifyingGlassIcon, tone: "lock" },
+  { t: "Mødemester", Icon: NotePencilIcon, tone: "lock" },
+  { t: "30 dage i træk", Icon: CalendarCheckIcon, tone: "lock" },
+  { t: "Sikker bruger", Icon: ShieldCheckIcon, tone: "lock" },
+  { t: "Mentor", Icon: StudentIcon, tone: "lock" },
 ];
-const BADGES_TOTAL = 18;
+const BADGES_TOTAL = BADGES.length;
 
 // Pointy-top hexagon in a 100×110 box.
 const HEX = "50,4 94,29 94,81 50,106 6,81 6,29";
@@ -145,14 +159,6 @@ export function Praestationer({ data }: { data: PraestationerData }) {
     { Icon: StackIcon, t: "Modul gennemført!", s: `${LAB_KURSER[0].t}, modul ${LAB_KURSER[0].done}`, when: "For 5 timer siden", bg: BROWN },
     { Icon: FireIcon, t: "Ny stime!", s: `${streak} dage i træk med læring`, when: "For 1 dag siden", bg: ORANGE },
   ];
-  const overview = [
-    { Icon: CrownSimpleIcon, v: `1 / ${LEVELS.length}`, t: "Niveauer låst op" },
-    { Icon: MedalIcon, v: `${earned} / ${BADGES_TOTAL}`, t: "Badges låst op" },
-    { Icon: RankingIcon, v: `${place} / ${BOARD.length}`, t: "Placering på leaderboard" },
-    { Icon: StackIcon, v: `${modulesDone} / ${modulesTotal}`, t: "Moduler gennemført" },
-    { Icon: BookOpenIcon, v: `${started} / ${LAB_KURSER.length}`, t: "Forløb startet" },
-    { Icon: BarbellIcon, v: `${EXERCISES.done} / ${EXERCISES.total}`, t: "Øvelser klaret" },
-  ];
 
   return (
     <div className="grid grid-cols-12 gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:grid-rows-[104px_minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.1fr)]">
@@ -253,14 +259,14 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </div>
       </section>
 
-      {/* Badges */}
-      <section className={`${CARD} col-span-7 flex min-h-0 flex-col px-5 py-4`}>
-        <Head t={`Dine badges (${earned})`} more="Se alle" href="/praestationer" />
-        <div className="mt-3 grid min-h-0 flex-1 grid-cols-5 gap-3">
+      {/* Badges: one big card over the last two rows (Marco 2026-12-01: there will be many more than 5). Scrolls on its own. */}
+      <section className={`${CARD} col-span-7 flex min-h-0 flex-col px-5 py-4 lg:row-span-2`}>
+        <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} />
+        <div className="mt-3 grid min-h-0 flex-1 auto-rows-fr grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
           {BADGES.map(({ t, Icon, tone }) => (
             <div key={t} className={`${TILE} flex flex-col items-center justify-center gap-2.5`}>
-              <HexBadge Icon={Icon} tone={tone} size={66} />
-              <b className={`text-[13px] font-bold ${tone === "lock" ? "text-heading/50" : ""}`}>{t}</b>
+              <HexBadge Icon={Icon} tone={tone} size={50} />
+              <b className={`px-1 text-center text-[12.5px] font-bold leading-tight ${tone === "lock" ? "text-heading/50" : ""}`}>{t}</b>
             </div>
           ))}
         </div>
@@ -280,19 +286,6 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </ul>
       </section>
 
-      {/* Overview */}
-      <section className={`${CARD} col-span-7 flex min-h-0 flex-col px-5 py-4`}>
-        <Head t="Dit præstationsoverblik" more="Se leaderboard" href="/leaderboard" />
-        <div className="mt-3 grid min-h-0 flex-1 grid-cols-6 gap-3">
-          {overview.map(({ Icon, v, t }) => (
-            <div key={t} className={`${TILE} flex flex-col items-center justify-center px-2 text-center`}>
-              <Icon size={30} weight="duotone" className="text-[#FF7A2F]" />
-              <b className="mt-2 text-[17px] font-extrabold tracking-[-0.01em]">{v}</b>
-              <span className="mt-0.5 h-[2.75em] text-[12px] leading-snug text-heading/65">{t}</span>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }
