@@ -4,7 +4,7 @@
 // platform's areas as six tiles, popular courses and quick links. Example content until real data is wired in.
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, ArrowUpIcon, BookOpenIcon, DownloadSimpleIcon, FlaskIcon, HeartIcon, PlayIcon, RankingIcon, SquaresFourIcon, TrophyIcon, VideoCameraIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, ArrowUpIcon, DownloadSimpleIcon, HeartIcon, PlayIcon, SquaresFourIcon, VideoCameraIcon } from "@phosphor-icons/react";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { Avatar, BOARD, ME, PLACE } from "@/components/platform/leaderboard/Leaderboard";
 
@@ -14,10 +14,10 @@ export interface UdforskCourse { slug: string; title: string; total: number; hre
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const AREAS = [
-  { Icon: BookOpenIcon, t: "Forløb", d: "Strukturerede forløb fra begynder til superbruger", href: "/forloeb" },
-  { Icon: FlaskIcon, t: "Øvemiljø", d: "Øv dig i et sikkert miljø med ægte AI-værktøjer", href: "/sandkasse" },
-  { Icon: TrophyIcon, t: "Præstationer", d: "Se dine badges og optjente point", href: "/praestationer" },
-  { Icon: RankingIcon, t: "Leaderboard", d: "Se din placering og konkurrér med andre", href: "/leaderboard" },
+  { t: "Forløb", d: "Strukturerede forløb fra begynder til superbruger", href: "/forloeb" },
+  { t: "Øvemiljø", d: "Øv dig i et sikkert miljø med ægte AI-værktøjer", href: "/sandkasse" },
+  { t: "Præstationer", d: "Se dine badges og optjente point", href: "/praestationer" },
+  { t: "Leaderboard", d: "Se din placering og konkurrér med andre", href: "/leaderboard" },
 ];
 const LEVELS = ["Begynder", "Mellem", "Mellem", "Avanceret"];
 const QUICK = [
@@ -85,11 +85,10 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
       <section className="shrink-0">
         <Head t="Udforsk platformen" more="Se alle funktioner" href="/udforsk" />
         <div className="mt-2 grid grid-cols-4 gap-3">
-          {AREAS.map(({ Icon, t, d, href }) => (
-            <Link key={t} href={href} className="group relative h-[118px] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 transition hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]">
-              <Icon size={26} weight="duotone" className="text-[#FF7A2F]" />
-              <ArrowRightIcon size={14} weight="bold" className="absolute right-4 top-4 transition group-hover:translate-x-0.5" />
-              <b className="mt-1.5 block text-[15px] font-bold">{t}</b>
+          {/* Text only, no icons (Marco 2026-12-01). */}
+          {AREAS.map(({ t, d, href }) => (
+            <Link key={t} href={href} className="flex h-[118px] flex-col justify-center rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 transition hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]">
+              <b className="block text-[15px] font-bold">{t}</b>
               <span className="mt-0.5 block text-[12px] leading-snug text-heading/65">{d}</span>
             </Link>
           ))}
