@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icons";
 import { Card } from "@/components/ui/primitives";
 import { getMessages } from "@/lib/i18n";
-import { CookieSettingsButton } from "./cookie-banner";
 
 // Signed-in app pages have no legal footer (Marco 16 Oct 2026); the legal pages and cookie settings live here on
 // /konto instead, so consent stays as easy to withdraw as to give (docs/10 § 4).
@@ -14,6 +13,8 @@ export function LegalLinksCard() {
     ["/cookies", f.cookies],
     ["/tilgaengelighed", f.accessibility],
     ["/underdatabehandlere", f.subprocessors],
+    ["/databehandleraftale", getMessages().placement.legal.dpaTitle],
+    ["/cookieindstillinger", f.cookieSettings],
   ] as const;
   const row = "group flex w-full items-center gap-4 px-6 py-3.5 text-label text-ink transition-colors hover:bg-sunken focus-visible:-outline-offset-2 sm:px-7";
   return (
@@ -28,12 +29,6 @@ export function LegalLinksCard() {
               </Link>
             </li>
           ))}
-          <li className={row}>
-            <span className="flex-1">
-              <CookieSettingsButton>{f.cookieSettings}</CookieSettingsButton>
-            </span>
-            <Icon name="settings" className="text-ink-subtle" />
-          </li>
         </ul>
       </nav>
     </Card>
