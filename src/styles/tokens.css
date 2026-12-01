@@ -786,3 +786,17 @@ html:has(.app) {
 [data-pf-main] h1.text-title-1 ~ p.text-body-lg, [data-pf-main] header p.text-body-lg { font-size: 13px; color: color-mix(in oklab, var(--heading) 55%, transparent); }
 [data-pf-main] main.max-w-wide { max-width: none; padding: 4px 0 24px; gap: 14px; }
 .app .mf-hero :is(h1, h2, h3) { color: var(--color-on-hero, #fff); }
+
+/* The sidebar never scrolls, on any page or screen height (Marco 2026-12-01). On shorter windows the spacing and
+   menu rows shrink with the height, so everything still fits without hiding anything. */
+.app-side { overflow: hidden; }
+@media (max-height: 880px) {
+  .app-side { padding-top: clamp(10px, 2.4vh, 24px); }
+  .app-side > div:first-child { padding-bottom: clamp(6px, 1.6vh, 24px); }
+  .app-side nav a { height: clamp(28px, 4.6vh, 40px); }
+  .app-side nav { gap: clamp(1px, 0.4vh, 4px); }
+  .app-side > div.mt-auto { padding-top: clamp(4px, 1vh, 16px); padding-bottom: clamp(6px, 1.6vh, 24px); }
+  .app-side > div.mt-auto > div:first-child { padding: clamp(8px, 1.6vh, 16px); }
+  .app-side > div.mt-auto > div:first-child > div:nth-child(3) { margin-top: clamp(6px, 1vh, 12px); }
+  .app-side > div.mt-auto > div:first-child > a { margin-top: clamp(4px, 1vh, 12px); }
+}

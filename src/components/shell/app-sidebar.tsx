@@ -190,7 +190,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       >
         {t.shell.skipToContent}
       </a>
-      <aside className="app-side sticky top-0 z-40 hidden h-svh w-60 shrink-0 flex-col overflow-y-auto rounded-none p-3 pt-6 lg:flex">
+      <aside className="app-side sticky top-0 z-40 hidden h-svh w-60 shrink-0 flex-col overflow-hidden rounded-none p-3 pt-6 lg:flex">
         <Brand />
         <Suspense fallback={<StaticNavList items={navItems()} label={t.shell.mainNav} />}>
           <UserNav />
