@@ -33,6 +33,15 @@ const ACCOUNT: Item[] = [
   { href: "/hjaelp", label: "Hjælp", Icon: QuestionIcon },
 ];
 
+// Latest notifications (example content until there is a notifications backend).
+const NOTES = [
+  { t: "Sofia: Din næste lektion venter. Lektion 4 i Byg en app med Claude.", when: "For 10 minutter siden", href: "/forloeb/byg-en-app/4", nyt: true },
+  { t: "Fra din leder: Gennemfør lektion 4 inden fredag.", when: "I dag kl. 08.30", href: "/forloeb/byg-en-app/4", nyt: true },
+  { t: "Nyt badge låst op: Øvelsesmester.", when: "I går", href: "/praestationer", nyt: true },
+  { t: "Ny skabelon i Playbook: Svar på en klage.", when: "I går", href: "/playbook?p=klage", nyt: false },
+  { t: "Tag en lektion i dag, så holder du din stime i live.", when: "2 dage siden", href: "/forloeb", nyt: false },
+];
+
 const hit = (path: string, i: Item) => [i.href, ...(i.also ?? [])].some((p) => path === p || path.startsWith(`${p}/`));
 
 function Menu({ open, onClose, children, className = "", tour }: { open: boolean; onClose: () => void; children: ReactNode; className?: string; tour?: string }) {
@@ -60,7 +69,9 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
   const [me, setMe] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false); // search open: Spørg Miwa and the streak step aside
-  const [days, setDays] = useState(false); // streak hovered: the week opens in the bar and Spørg Miwa steps aside
+  const [days, setDays] = useState(false);
+  const [bell, setBell] = useState(false);
+  const [unread, setUnread] = useState(NOTES.filter((n) => n.nyt).length); // streak hovered: the week opens in the bar and Spørg Miwa steps aside
   const moreActive = MORE.some((i) => hit(path, i));
   // The guided tour opens the profile menu to show what is inside it.
   useEffect(() => { const f = (e: Event) => setMe((e as CustomEvent<boolean>).detail); window.addEventListener("mf-tour-menu", f); return () => window.removeEventListener("mf-tour-menu", f); }, []);
@@ -100,7 +111,25 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
           )}
         </Link>}
         <TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} />
-        <Link href="/beskeder" data-tour="notif" aria-label="Notifikationer" className="relative grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><BellIcon size={21} /><span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#241814]" style={{ background: ORANGE }} /></Link>
+        {/* Notifications (Marco 2026-12-02): the bell drops down the latest ones right under it. Example content. */}
+        <div className="relative">
+          <button type="button" data-tour="notif" onClick={() => { setBell((o) => !o); setUnread(0); }} aria-expanded={bell} aria-label={unread ? `Notifikationer, ${unread} nye` : "Notifikationer"} className={`relative grid size-10 place-items-center rounded-full ${bell ? "bg-pf-white/10" : "hover:bg-pf-white/10"}`}>
+            <BellIcon size={21} />{unread > 0 && <span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#241814]" style={{ background: ORANGE }} />}
+          </button>
+          <Menu open={bell} onClose={() => setBell(false)} className="right-0 w-[360px]">
+            <div className="flex items-center justify-between px-3 pb-1.5 pt-1"><b className="text-[14px]">Notifikationer</b><span className="text-[12px] text-pf-white/50">Seneste</span></div>
+            <ul className="flex flex-col">
+              {NOTES.map((n) => (
+                <li key={n.t}>
+                  <Link href={n.href} onClick={() => setBell(false)} className="flex gap-3 rounded-[10px] px-3 py-2.5 hover:bg-pf-white/[0.08]">
+                    <span className={`mt-1.5 size-2 shrink-0 rounded-full ${n.nyt ? "" : "bg-transparent"}`} style={n.nyt ? { background: ORANGE } : undefined} />
+                    <span className="min-w-0 flex-1 leading-snug"><span className="block text-[13.5px] text-pf-white">{n.t}</span><span className="mt-0.5 block text-[12px] text-pf-white/50">{n.when}</span></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Menu>
+        </div>
         {user && (
           <div className="relative ml-1">
             <button type="button" data-tour="profil" onClick={() => setMe((o) => !o)} aria-expanded={me} aria-label="Din profil" className="flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 hover:bg-pf-white/10">
