@@ -167,7 +167,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       <h1 className="sr-only">Præstationer</h1>
 
       {/* Banner */}
-      <section className="relative col-span-12 flex items-center gap-6 overflow-hidden rounded-[22px] px-8 text-pf-white" style={{ background: BROWN }}>
+      <section data-tour="pr-banner" className="relative col-span-12 flex items-center gap-6 overflow-hidden rounded-[22px] px-8 text-pf-white" style={{ background: BROWN }}>
         <svg aria-hidden viewBox="0 0 600 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-y-0 right-0 h-full w-[62%]">
           <defs><linearGradient id="pr-wave" x1="0" x2="1"><stop offset="0" stopColor="#FF7A2F" stopOpacity="0" /><stop offset="0.6" stopColor="#FF7A2F" stopOpacity="0.55" /><stop offset="1" stopColor="#EC333B" stopOpacity="0.35" /></linearGradient></defs>
           <path d="M0 120 C 180 120, 300 70, 420 30 S 560 -10, 600 0 L 600 120 Z" fill="url(#pr-wave)" opacity="0.35" />
@@ -199,7 +199,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Overall progress */}
-      <section className={`${CARD} col-span-5 flex min-h-0 flex-col px-5 py-4`}>
+      <section data-tour="pr-fremgang" className={`${CARD} col-span-5 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Din samlede fremgang" />
         <div className="flex min-h-0 flex-1 items-center gap-7">
           <Ring pct={overall} size={150} />
@@ -261,7 +261,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
 
       {/* Badges: one big card over the last two rows (Marco 2026-12-01: there will be many more than 5). Scrolls on its own. */}
       <div className="col-span-7 flex min-h-0 flex-col gap-3.5 lg:row-span-2">
-      <section className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-4`}>
+      <section data-tour="pr-badges" className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-4`}>
         <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} more="Se dine certifikater" href="/certifikater" />
         {/* Two rows visible, the rest scrolls inside the card. */}
         <div className="mt-3 grid min-h-0 flex-1 auto-rows-[calc((100%-0.75rem)/2)] grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
@@ -275,7 +275,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Streak under the badges (Marco 2026-12-01), the same strip and number as the Dashboard. */}
-      <section className={`${CARD} flex shrink-0 items-center gap-6 px-6 py-3.5`}>
+      <section data-tour="pr-streak" className={`${CARD} flex shrink-0 items-center gap-6 px-6 py-3.5`}>
         <div className="shrink-0 leading-tight"><b className="block text-[20px] font-bold tracking-[-0.02em]">{streak} {streak === 1 ? "dag" : "dage"} i træk</b><span className="text-[13px] text-heading/55">Bliv ved, du er godt i gang</span></div>
         <div className="grid flex-1 grid-cols-7 gap-2">
           {["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"].map((d, i) => (

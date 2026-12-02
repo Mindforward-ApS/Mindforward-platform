@@ -55,14 +55,14 @@ export function Playbook() {
           <h1 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">Playbook</h1>
           <p className="mt-0.5 text-[15px] text-heading/70">Færdige AI-skabeloner, prompts og workflows til dit arbejde.</p>
         </div>
-        <label className="relative w-full max-w-[420px]">
+        <label data-tour="pb-soeg" className="relative w-full max-w-[420px]">
           <span className="sr-only">Søg i Playbook</span>
           <MagnifyingGlassIcon size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-heading/50" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søg efter en opgave, fx mødereferat" className="h-11 w-full rounded-full border border-[var(--pf-ebe4e0)] bg-pf-white pl-11 pr-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
         </label>
       </header>
 
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
+      <div data-tour="pb-filtre" className="flex shrink-0 flex-wrap items-center justify-between gap-3">
         <div className="inline-flex flex-wrap rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[3px]">
           {AREAS.map((a) => <button key={a} type="button" onClick={() => setArea(a)} aria-pressed={area === a} className={`h-8 rounded-[9px] px-3.5 text-[13.5px] font-medium transition ${area === a ? "text-pf-white" : "hover:bg-[var(--pf-f7f2ee)]"}`} style={area === a ? { background: ORANGE } : undefined}>{a}</button>)}
         </div>
@@ -73,7 +73,7 @@ export function Playbook() {
 
       <div className="grid min-h-0 flex-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* Plays */}
-        <ul className="flex min-h-0 flex-col gap-1.5 overflow-y-auto pr-1 [scrollbar-width:none]">
+        <ul data-tour="pb-liste" className="flex min-h-0 flex-col gap-1.5 overflow-y-auto pr-1 [scrollbar-width:none]">
           {list.map((x) => (
             <li key={x.id}>
               <button type="button" onClick={() => { setSel(x.id); setCopied(false); }} aria-pressed={sel === x.id} className={`flex w-full items-center gap-4 rounded-[16px] p-1.5 text-left transition ${sel === x.id ? "bg-pf-white shadow-[0_0_0_1.5px_#FF7A2F]" : "hover:bg-pf-white"}`}>
@@ -90,7 +90,7 @@ export function Playbook() {
         </ul>
 
         {/* Chosen play */}
-        <section className={`${CARD} flex min-h-0 flex-col p-5`} aria-label={p.t}>
+        <section data-tour="pb-valgt" className={`${CARD} flex min-h-0 flex-col p-5`} aria-label={p.t}>
           <div className="shrink-0">
             <p className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#d9541e]">{p.kind} · {p.area}</p>
             <h2 className="mt-1 text-[22px] font-extrabold leading-tight tracking-[-0.02em]">{p.t}</h2>

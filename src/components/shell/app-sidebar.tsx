@@ -1,6 +1,8 @@
 import { cache, Suspense, type ReactNode } from "react";
 import { InviteButton } from "@/components/platform/shell/InviteButton";
 import { TopNav } from "@/components/platform/shell/TopNav";
+import { Tour } from "@/components/platform/tour/Tour";
+import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { demoStreak } from "@/components/platform/demo-data";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { avatarUrl, MARCO_PHOTO } from "@/lib/avatar";
@@ -55,7 +57,12 @@ async function frameStreak(): Promise<number> {
 async function Top() {
   const [user, streak] = await Promise.all([frameUser(), frameStreak()]);
   const preview = process.env.PREVIEW_AUTO_LOGIN === "1" && process.env.VERCEL_ENV !== "production";
+  // First-login tour by Sofia and Miwa; in the frame so it can walk across pages.
+  const first = user?.name.split(/\s+/)[0] ?? "";
+  const next = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
   return (
+    <>
+    <Tour name={first} nextHref={next.href} />
     <TopNav
       user={user && { name: user.name, photo: user.photo, initials: user.initials, role: user.role, isCompanyAdmin: user.isCompanyAdmin }}
       streak={streak}
@@ -63,6 +70,7 @@ async function Top() {
       logo={<MindforwardLogo size={26} />}
       invite={<InviteButton isCompanyAdmin={Boolean(user?.isCompanyAdmin)} />}
     />
+    </>
   );
 }
 

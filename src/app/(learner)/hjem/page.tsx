@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
-import { Tour } from "@/components/platform/tour/Tour";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { demoCourse } from "@/server/courses/demo-forloeb";
@@ -33,8 +32,6 @@ async function Content() {
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
     <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
-      {/* First login: Sofia and Miwa show people around (replaces Udforsk, Marco 2026-12-02). */}
-      <Tour name={name} nextHref={current.href} />
       <header className="shrink-0">
         <h1 className="text-[clamp(22px,3.4vh,28px)] font-extrabold leading-tight tracking-[-0.025em]">{hello}{name ? `, ${name}` : ""}</h1>
         <p className="mt-0.5 text-[clamp(14px,2vh,16px)] text-heading/70">Klar til at tage næste skridt med AI i dit arbejde?</p>

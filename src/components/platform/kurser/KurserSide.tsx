@@ -50,7 +50,7 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
         {current && (() => {
           const look = LOOK[current.slug] ?? FALLBACK;
           return (
-            <Link href={href(current)} className="group relative flex items-center gap-6 overflow-hidden rounded-[20px] p-6 pl-[469px] text-pf-white" style={{ background: "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)" }}>
+            <Link href={href(current)} data-tour="ku-fortsaet" className="group relative flex items-center gap-6 overflow-hidden rounded-[20px] p-6 pl-[469px] text-pf-white" style={{ background: "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)" }}>
               {/* The picture fills the card's left side, edge to edge (top, left and bottom). */}
               {current.img ? <img src={current.img} alt="" className="absolute inset-y-2 left-2 h-[calc(100%-1rem)] w-[437px] rounded-[14px] object-cover" /> : <span className="grid size-24 shrink-0 place-items-center rounded-[18px]" style={{ background: look.bg }}><look.Icon size={46} weight="fill" style={{ color: look.fg }} /></span>}
               <span className="min-w-0 flex-1">
@@ -63,7 +63,7 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
           );
         })()}
         {/* Learning time */}
-        <div className="flex flex-col rounded-[20px] bg-pf-white p-5">
+        <div data-tour="ku-tid" className="flex flex-col rounded-[20px] bg-pf-white p-5">
           <div className="flex items-baseline justify-between">
             <h2 className="text-[15px] font-semibold">Læringstid</h2>
             <span className="text-[12px] text-pf-muted">Seneste 7 dage</span>
@@ -89,7 +89,7 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
         </div>
       </section>
 
-      <section className="flex min-h-0 flex-1 flex-col">
+      <section data-tour="ku-alle" className="flex min-h-0 flex-1 flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-[19px] font-bold">Alle kurser <span className="text-[13px] font-medium text-pf-muted">({courses.length})</span></h2>
           <div className="inline-flex rounded-full bg-pf-white p-1">
