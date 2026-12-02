@@ -159,7 +159,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   const recent = [
     { t: "Badge låst op!", s: `Top 10: du er nr. ${place} på leaderboardet`, when: "For 2 timer siden" },
     { t: "Modul gennemført!", s: `${LAB_KURSER[0].t}, modul ${LAB_KURSER[0].done}`, when: "For 5 timer siden" },
-    { t: "Ny stime!", s: `${streak} {streak === 1 ? "dag" : "dage"} i træk med læring`, when: "For 1 dag siden" },
+    { t: "Ny stime!", s: `${streak} ${streak === 1 ? "dag" : "dage"} i træk med læring`, when: "For 1 dag siden" },
   ];
 
   return (

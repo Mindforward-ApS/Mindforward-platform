@@ -54,7 +54,7 @@ async function Sandbox({ params, searchParams }: { params: Promise<{ track: stri
     // Øvemiljø in the platform shell: no search, notifications or profile here (Marco 2026-11-30). On lg+ the top bar
     // and the page padding go, so the sandbox fills the screen from the top edge to the sidebar; only its own panes
     // scroll. On mobile only the menu button stays. The sandbox's inner UI is untouched.
-    <div data-pf-fill className="mf-sandbox-page flex flex-col lg:h-[max(560px,100svh)]">
+    <div data-pf-fill className="mf-sandbox-page flex flex-col lg:h-[max(560px,calc(100svh-80px))]">
       <style>{`
         [data-pf-main]:has(.mf-sandbox-page) form[role="search"], [data-pf-main]:has(.mf-sandbox-page) [data-topbar-icons] { display: none; }
         @media (min-width: 1024px) {

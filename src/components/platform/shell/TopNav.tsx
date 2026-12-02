@@ -1,0 +1,121 @@
+"use client";
+
+// Top navigation (Marco 2026-12-02 reference): the sidebar became a dark top bar. Logo left, the main items in a row
+// (active item filled orange), "Mere" for the rest, and on the right the streak, search, notifications and the
+// profile with its menu (Indstillinger, Hjælp, invite, and in the preview the Medarbejder/Admin switch).
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  BellIcon, BookOpenIcon, CaretDownIcon, CompassIcon, FireIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
+  MagnifyingGlassIcon, QuestionIcon, RankingIcon, SparkleIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
+} from "@phosphor-icons/react";
+
+const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+type Item = { href: string; label: string; Icon: Icon; also?: string[] };
+
+const MAIN: Item[] = [
+  { href: "/hjem", label: "Dashboard", Icon: HouseIcon },
+  { href: "/forloeb", label: "Kurser", Icon: BookOpenIcon, also: ["/plan", "/lektion", "/modul", "/moduler"] },
+  { href: "/sandkasse", label: "Øvemiljø", Icon: FlaskIcon },
+  { href: "/praestationer", label: "Præstationer", Icon: TrophyIcon, also: ["/certifikater"] },
+  { href: "/community", label: "Community", Icon: UsersThreeIcon, also: ["/beskeder"] },
+];
+const MORE: Item[] = [
+  { href: "/udforsk", label: "Udforsk", Icon: CompassIcon },
+  { href: "/leaderboard", label: "Leaderboard", Icon: RankingIcon },
+  { href: "/miwa", label: "Spørg Miwa", Icon: SparkleIcon },
+];
+const ACCOUNT: Item[] = [
+  { href: "/konto", label: "Indstillinger", Icon: GearSixIcon, also: ["/profil", "/hold", "/virksomhed"] },
+  { href: "/hjaelp", label: "Hjælp", Icon: QuestionIcon },
+];
+
+const hit = (path: string, i: Item) => [i.href, ...(i.also ?? [])].some((p) => path === p || path.startsWith(`${p}/`));
+
+function Menu({ open, onClose, children, className = "" }: { open: boolean; onClose: () => void; children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: MouseEvent) => { if (!ref.current?.parentElement?.contains(e.target as Node)) onClose(); };
+    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("mousedown", down); document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("mousedown", down); document.removeEventListener("keydown", key); };
+  }, [open, onClose]);
+  if (!open) return null;
+  return <div ref={ref} className={`absolute top-[calc(100%+10px)] z-50 min-w-[220px] rounded-[14px] border border-pf-white/10 bg-[#241814] p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.6)] ${className}`}>{children}</div>;
+}
+
+function MenuLink({ i, onClick }: { i: Item; onClick: () => void }) {
+  return <Link href={i.href} onClick={onClick} className="flex h-10 items-center gap-3 rounded-[10px] px-3 text-[14px] font-medium text-pf-white/85 hover:bg-pf-white/[0.08] hover:text-pf-white"><i.Icon size={18} />{i.label}</Link>;
+}
+
+export interface TopNavUser { name: string; photo: string | null; initials: string; role: string; isCompanyAdmin: boolean }
+
+export function TopNav({ user, streak, logo, preview, invite }: { user: TopNavUser | null; streak: number; logo: ReactNode; preview: boolean; invite: ReactNode }) {
+  const path = usePathname();
+  const [more, setMore] = useState(false);
+  const [me, setMe] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const moreActive = MORE.some((i) => hit(path, i));
+  const pill = (on: boolean) => `inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] font-semibold transition ${on ? "text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.7)]" : "text-pf-white/80 hover:bg-pf-white/[0.07] hover:text-pf-white"}`;
+
+  return (
+    <header className="app-top sticky top-0 z-40 flex h-[60px] shrink-0 items-center gap-2 px-4 text-pf-white lg:px-6" style={{ background: "linear-gradient(180deg, #2a1c18 0%, #1f1512 100%)" }}>
+      <button type="button" onClick={() => setMobile(true)} aria-label="Åbn menu" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10 lg:hidden"><ListIcon size={22} /></button>
+      <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-2 shrink-0">{logo}</Link>
+      <span aria-hidden className="mx-3 hidden h-7 w-px bg-pf-white/20 lg:block" />
+
+      {/* Main items */}
+      <nav aria-label="Hovedmenu" className="hidden min-w-0 items-center gap-1 lg:flex">
+        {MAIN.map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} aria-current={on ? "page" : undefined} className={pill(on)} style={on ? { background: ORANGE } : undefined}><i.Icon size={19} weight={on ? "fill" : "regular"} />{i.label}</Link>; })}
+        <div className="relative">
+          <button type="button" onClick={() => setMore((o) => !o)} aria-expanded={more} className={pill(moreActive)} style={moreActive ? { background: ORANGE } : undefined}>Mere<CaretDownIcon size={13} weight="bold" /></button>
+          <Menu open={more} onClose={() => setMore(false)} className="left-0">{MORE.map((i) => <MenuLink key={i.href} i={i} onClick={() => setMore(false)} />)}</Menu>
+        </div>
+      </nav>
+
+      {/* Right side */}
+      <div className="ml-auto flex items-center gap-1">
+        <Link href="/praestationer" className="mr-1 hidden h-10 items-center gap-1.5 rounded-full px-3 text-[14.5px] font-semibold hover:bg-pf-white/[0.07] sm:inline-flex" title="Dage i træk"><FireIcon size={20} weight="fill" className="text-[#FF7A2F]" />{streak} {streak === 1 ? "dag" : "dage"}</Link>
+        <Link href="/hjaelp" aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><MagnifyingGlassIcon size={21} /></Link>
+        <Link href="/beskeder" aria-label="Notifikationer" className="relative grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><BellIcon size={21} /><span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#241814]" style={{ background: ORANGE }} /></Link>
+        {user && (
+          <div className="relative ml-1">
+            <button type="button" onClick={() => setMe((o) => !o)} aria-expanded={me} aria-label="Din profil" className="flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 hover:bg-pf-white/10">
+              {user.photo ? <img src={user.photo} alt="" className="size-9 rounded-full object-cover ring-2 ring-pf-white/20" /> : <span className="grid size-9 place-items-center rounded-full bg-pf-white/15 text-[12px] font-semibold">{user.initials}</span>}
+              <CaretDownIcon size={13} weight="bold" className="text-pf-white/80" />
+            </button>
+            <Menu open={me} onClose={() => setMe(false)} className="right-0 w-[260px]">
+              <div className="px-3 pb-2 pt-1.5 leading-tight"><b className="block truncate text-[14px]">{user.name}</b><span className="text-[12px] text-pf-white/55">{user.role}</span></div>
+              <div className="my-1 h-px bg-pf-white/10" />
+              {ACCOUNT.map((i) => <MenuLink key={i.href} i={i} onClick={() => setMe(false)} />)}
+              <div className="px-1.5 py-1">{invite}</div>
+              {preview && (
+                <>
+                  <div className="my-1 h-px bg-pf-white/10" />
+                  <p className="px-3 pb-1 pt-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-pf-white/45">Skift profil (preview)</p>
+                  <div className="mx-1.5 mb-1 flex rounded-full bg-pf-white/[0.07] p-1">
+                    {([["medarbejder", "Medarbejder", !user.isCompanyAdmin], ["admin", "Admin", user.isCompanyAdmin]] as const).map(([k, t, on]) => (
+                      <a key={k} href={`/api/dev/rolle?til=${k}`} className={`flex h-8 flex-1 items-center justify-center rounded-full text-[13px] font-semibold ${on ? "" : "text-pf-white/70 hover:text-pf-white"}`} style={on ? { background: ORANGE } : undefined}>{t}</a>
+                    ))}
+                  </div>
+                </>
+              )}
+            </Menu>
+          </div>
+        )}
+      </div>
+
+      {/* Phones: the same items in a drawer */}
+      {mobile && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-[#1f1512] p-4 lg:hidden">
+          <div className="flex items-center justify-between">{logo}<button type="button" onClick={() => setMobile(false)} aria-label="Luk menu" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><XIcon size={22} /></button></div>
+          <nav aria-label="Hovedmenu" className="mt-4 flex flex-col gap-1">
+            {[...MAIN, ...MORE, ...ACCOUNT].map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} onClick={() => setMobile(false)} className={`flex h-12 items-center gap-3 rounded-[12px] px-4 text-[15px] font-semibold ${on ? "" : "text-pf-white/85"}`} style={on ? { background: ORANGE } : undefined}><i.Icon size={20} />{i.label}</Link>; })}
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

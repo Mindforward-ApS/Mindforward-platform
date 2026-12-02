@@ -87,7 +87,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
       <h1 className="sr-only">Hjælpecenter</h1>
 
       {/* Banner */}
-      <section className="relative flex h-[178px] shrink-0 items-center gap-10 overflow-hidden rounded-[22px] px-10 text-pf-white" style={{ background: BROWN }}>
+      <section className="relative flex h-[clamp(120px,19.8vh,178px)] shrink-0 items-center gap-10 overflow-hidden rounded-[22px] px-10 text-pf-white" style={{ background: BROWN }}>
         <div aria-hidden className="absolute -bottom-24 right-[4%] size-[260px] rounded-full opacity-40 blur-3xl" style={{ background: ORANGE }} />
         <p className="relative w-[300px] shrink-0 text-[36px] font-extrabold leading-[1.1] tracking-[-0.03em]">Hvordan kan vi<br /><span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>hjælpe dig</span> i dag?</p>
         <div className="relative w-full max-w-[600px]">
@@ -123,7 +123,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
       </section>
 
       {/* Guides, questions, support */}
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)_340px] gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)_340px] gap-4 [&>*]:min-h-0 [&>*]:overflow-y-auto [&>*]:[scrollbar-width:none]">
         <section className="flex min-h-0 flex-col">
           <Head t="Populære guides" more="Se alle guides" onMore={showAll} />
           <div className={`${CARD} mt-2 min-h-0 flex-1 overflow-y-auto px-2 py-1 [scrollbar-width:none]`}>

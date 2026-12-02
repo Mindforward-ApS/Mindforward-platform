@@ -142,12 +142,13 @@ export function Kalender() {
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    // Never scrolls (Marco): the page fills the window; the hour grid scrolls inside its card.
+    <div className="flex flex-col gap-3 lg:-mb-6 lg:h-[calc(100svh-5rem)]">
       <Head title="Kalender" />
-      <section className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_300px]">
-        <div className={`${card} p-[18px]`}>
+      <section className="grid min-h-0 flex-1 gap-3 xl:grid-cols-[minmax(0,1fr)_300px]">
+        <div className={`${card} flex min-h-0 flex-col p-[18px]`}>
           <div className="flex flex-wrap items-center justify-between gap-3"><Nav label="Uge 43 · 19.–25. okt" /><div className="flex gap-1 rounded-full bg-[#f3eeeb] p-1">{["Dag", "Uge", "Måned"].map((v) => <span key={v} className={`h-8 rounded-full px-4 text-[12.5px] font-semibold leading-8 ${v === "Uge" ? "bg-pf-white text-heading shadow-[0_1px_3px_rgba(32,22,19,.12)]" : "text-heading/55"}`}>{v}</span>)}</div></div>
-          <div className="mt-4 overflow-x-auto">
+          <div className="mt-4 min-h-0 flex-1 overflow-auto [scrollbar-width:thin]">
             <div className="min-w-[760px]">
               <div className="grid grid-cols-[52px_repeat(7,minmax(0,1fr))] border-b pb-2" style={{ borderColor: LINE }}>
                 <span />
@@ -192,7 +193,7 @@ export function Kalender() {
           </div>
           <p className="mt-3 flex items-center gap-1.5 text-[12px] text-heading/50"><span aria-hidden>⠿</span>Træk en aftale til en anden dag eller et andet tidspunkt. Den lægger sig på hele kvarter.</p>
         </div>
-        <aside className="flex flex-col gap-3">
+        <aside className="flex min-h-0 flex-col gap-3 overflow-y-auto [scrollbar-width:none]">
           <div className="rounded-[18px] p-5 text-pf-white" style={{ background: STAGE }}>
             <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-pf-white/55"><i className="size-2 animate-pulse rounded-full" style={{ background: O }} />Nu · kl. {NOW.replace(":", ".")}</p>
             {next ? (

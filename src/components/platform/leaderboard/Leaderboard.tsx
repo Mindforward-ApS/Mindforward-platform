@@ -150,7 +150,7 @@ export function Leaderboard() {
   const podium = [ranked[1], ranked[0], ranked[2]];
 
   return (
-    <div className="lb-page text-heading lg:flex lg:h-[calc(100svh-68px)] lg:flex-col">
+    <div className="lb-page text-heading lg:flex lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:flex-col">
       {/* Edge to edge, no rounding (Marco 2026-11-30): from the sidebar to the right edge of the window, and the hero's
           background runs up under the top bar (the hero pulls itself up by the top bar's height, 68 px). On lg+ the page
           itself never scrolls: it fills the window and only the list of colleagues scrolls. */}

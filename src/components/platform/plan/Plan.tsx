@@ -72,9 +72,10 @@ function Row({ row }: { row: PlanRow }) {
 
 export function Plan({ data }: { data: PlanData }) {
   const pct = data.total ? Math.round((data.passed / data.total) * 100) : 0;
+  // Never scrolls (Marco): the route cards fill the rest of the window and scroll inside themselves.
   return (
-    <div className="flex flex-col gap-3.5 text-heading">
-      <header className="flex flex-wrap items-end justify-between gap-3 px-1 pt-1">
+    <div className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+      <header className="flex shrink-0 flex-wrap items-end justify-between gap-3 px-1 pt-1">
         <div>
           <h1 className="text-[24px] font-bold leading-none tracking-[-0.02em]">Din plan</h1>
           <p className="mt-1.5 text-[13px] text-heading/55">Din personlige rute fra niveautesten. Tag modulerne i rækkefølge — du kan altid gå tilbage og forbedre et resultat.</p>
@@ -85,7 +86,7 @@ export function Plan({ data }: { data: PlanData }) {
         </div>
       </header>
 
-      <div className="grid grid-cols-12 gap-3.5">
+      <div className="grid shrink-0 grid-cols-12 gap-3.5">
         {/* Next module */}
         <section aria-labelledby="plan-next" className="relative col-span-12 flex min-h-[188px] items-end justify-between gap-8 overflow-hidden rounded-[22px] px-8 py-7 text-pf-white lg:col-span-8" style={{ background: BROWN }}>
           <svg aria-hidden viewBox="0 0 600 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-y-0 right-0 h-full w-[60%]">
@@ -130,17 +131,17 @@ export function Plan({ data }: { data: PlanData }) {
       </div>
 
       {/* Route */}
-      <h2 className="mt-1 px-1 text-[20px] font-bold tracking-[-0.02em]">Din rute</h2>
-      <div className="grid gap-3.5 md:grid-cols-2 xl:grid-cols-4">
+      <h2 className="mt-1 shrink-0 px-1 text-[20px] font-bold tracking-[-0.02em]">Din rute</h2>
+      <div className="grid min-h-0 flex-1 gap-3.5 md:grid-cols-2 xl:grid-cols-4">
         {data.groups.map((g) => {
           const done = g.rows.filter((r) => r.status === "PASSED").length;
           return (
-            <section key={g.key} aria-labelledby={`plan-${g.key}`} className={`${CARD} flex flex-col px-3 pb-3 pt-4`} data-testid={`plan-${g.key}`}>
+            <section key={g.key} aria-labelledby={`plan-${g.key}`} className={`${CARD} flex min-h-0 flex-col px-3 pb-3 pt-4`} data-testid={`plan-${g.key}`}>
               <div className="mb-2 flex items-baseline justify-between gap-3 px-2.5">
                 <h3 id={`plan-${g.key}`} className="truncate text-[15px] font-bold tracking-[-0.01em]">{g.label}</h3>
                 <span className="shrink-0 text-[12px] tabular-nums text-heading/55">{done} / {g.rows.length}</span>
               </div>
-              <ol className="flex flex-col gap-0.5">{g.rows.map((r) => <Row key={r.id} row={r} />)}</ol>
+              <ol className="flex min-h-0 flex-col gap-0.5 overflow-y-auto [scrollbar-width:none]">{g.rows.map((r) => <Row key={r.id} row={r} />)}</ol>
             </section>
           );
         })}

@@ -799,21 +799,5 @@ html:has(.app) {
   .app-side > div.mt-auto > div:first-child > a { margin-top: clamp(4px, 1vh, 12px); }
 }
 
-/* Menu on hover (Marco 2026-12-02): on desktop the sidebar is a slim rail that always shows the icons ("man skal
-   stadig kunne se ikonerne"); hovering (or tabbing into) it widens it over the content with the labels. Content keeps
-   nearly the full width. */
-@media (min-width: 1024px) {
-  .app-side {
-    position: fixed !important; left: 0; top: 0; width: 4.5rem !important; overflow: hidden !important;
-    transition: width 220ms cubic-bezier(.2,.7,.2,1) 160ms, box-shadow 220ms ease 160ms;
-  }
-  .app-side:hover, .app-side:focus-within { width: 15rem !important; box-shadow: 24px 0 48px -16px rgba(32,22,19,.45); transition-delay: 0ms; }
-  /* Collapsed: icons only, centred; labels, wordmark and the bottom cards hidden. */
-  .app-side:not(:hover):not(:focus-within) nav a { justify-content: center; padding-inline: 0; }
-  .app-side:not(:hover):not(:focus-within) nav a > span,
-  .app-side:not(:hover):not(:focus-within) > div.mt-auto { display: none; }
-  .app-side:not(:hover):not(:focus-within) > div:first-child a { width: 22px; overflow: hidden; display: block; margin-inline: auto; }
-  .app-side nav a { white-space: nowrap; }
-  [data-pf-main] { padding-left: calc(4.5rem + 0.75rem) !important; }
-  [data-slim-toggle] { display: none !important; }
-}
+
+/* Top bar (60px) instead of the sidebar (Marco 2026-12-02): full-height pages measure from below it. */

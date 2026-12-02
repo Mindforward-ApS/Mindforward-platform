@@ -46,7 +46,7 @@ export function Udforsk({ courses }: { courses: UdforskCourse[] }) {
   return (
     <div className="grid grid-cols-4 gap-4 text-heading lg:-mb-6 lg:grid-rows-[minmax(0,1fr)] lg:h-[calc(100svh-5rem)]">
       <h1 className="sr-only">Udforsk</h1>
-      <div className="col-span-3 flex min-h-0 flex-col gap-3.5">
+      <div className="col-span-3 flex min-h-0 flex-col gap-3.5 overflow-y-auto [scrollbar-width:none]">
 
       {/* Banner */}
       <section className="relative flex h-[224px] shrink-0 flex-col justify-center overflow-hidden rounded-[22px] px-8 py-5 text-pf-white" style={{ background: "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)" }}>
