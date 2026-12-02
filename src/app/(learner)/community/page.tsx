@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import { Community } from "@/components/platform/community/Community";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
@@ -9,6 +11,7 @@ export const metadata: Metadata = { title: "Community" };
 // Community (Marco 2026-11-30): example feed until there is a community backend.
 async function Content() {
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/community");
+  if (!COMMUNITY_ENABLED) redirect("/hjem"); // hidden until 100–200 users (src/lib/config/features.ts)
   return <Community />;
 }
 

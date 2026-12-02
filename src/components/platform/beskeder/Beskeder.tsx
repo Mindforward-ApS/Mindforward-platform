@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BellSlashIcon, DotsThreeIcon, LinkIcon, MagnifyingGlassIcon, PaperPlaneTiltIcon, PlusIcon, UserIcon, UsersThreeIcon } from "@phosphor-icons/react";
 import { CARD, CommunityTabs, MfLogo, ORANGE } from "@/components/platform/community/Community";
+import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import { Avatar, BOARD } from "@/components/platform/leaderboard/Leaderboard";
 
 type Msg = { me: boolean; who?: string; text: string; time: string };
@@ -68,7 +69,7 @@ export function Beskeder() {
   return (
     <div className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
       <h1 className="sr-only">Beskeder</h1>
-      <CommunityTabs active={3} action={<button type="button" onClick={() => document.getElementById("bk-search")?.focus()} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />Ny besked</button>} />
+      {COMMUNITY_ENABLED && <CommunityTabs active={3} action={<button type="button" onClick={() => document.getElementById("bk-search")?.focus()} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />Ny besked</button>} />}
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[330px_minmax(0,1fr)_300px]">
         {/* Conversations */}

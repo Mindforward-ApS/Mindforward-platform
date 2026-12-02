@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import {
   BellIcon, BookOpenIcon, CaretDownIcon, CompassIcon, FireIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
   MagnifyingGlassIcon, QuestionIcon, StackIcon, RankingIcon, SparkleIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
@@ -20,7 +21,7 @@ const MAIN: Item[] = [
   { href: "/playbook", label: "Playbook", Icon: StackIcon },
   { href: "/sandkasse", label: "Øvemiljø", Icon: FlaskIcon },
   { href: "/praestationer", label: "Præstationer", Icon: TrophyIcon, also: ["/certifikater"] },
-  { href: "/community", label: "Community", Icon: UsersThreeIcon, also: ["/beskeder"] },
+  ...(COMMUNITY_ENABLED ? [{ href: "/community", label: "Community", Icon: UsersThreeIcon, also: ["/beskeder"] }] : []),
 ];
 const MORE: Item[] = [
   { href: "/udforsk", label: "Udforsk", Icon: CompassIcon },
