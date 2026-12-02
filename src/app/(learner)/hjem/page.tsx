@@ -104,7 +104,7 @@ async function Content() {
       {/* Bottom row */}
       <div className="grid shrink-0 gap-5 border-t border-[#201613]/10 pt-[clamp(10px,2vh,20px)] lg:grid-cols-2">
         <div className="flex items-center justify-between gap-4 px-2"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Øvemiljø</b><span className="mt-1 block text-[13.5px] text-heading/70">Træn det, du har lært, i praksis med realistiske opgaver.</span></span><Link href="/sandkasse" className={OUTLINE}>Gå til øvemiljø<ArrowRightIcon size={13} weight="bold" /></Link></div>
-        <div className="flex items-center justify-between gap-4 px-2 lg:border-l lg:border-[#201613]/10 lg:pl-5"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Spørg Miwa</b><span className="mt-1 block text-[13.5px] text-heading/70">Få svar på dine spørgsmål om AI i dit arbejde, når du har brug for det.</span></span><Link href="/miwa" className={OUTLINE}>Spørg Miwa<ArrowRightIcon size={13} weight="bold" /></Link></div>
+        <div className="flex items-center justify-between gap-4 px-2 lg:border-l lg:border-[#201613]/10 lg:pl-5"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Playbook</b><span className="mt-1 block text-[13.5px] text-heading/70">Færdige AI-skabeloner, prompts og workflows til dit arbejde.</span></span><Link href="/playbook" className={OUTLINE}>Åbn Playbook<ArrowRightIcon size={13} weight="bold" /></Link></div>
       </div>
     </div>
   );

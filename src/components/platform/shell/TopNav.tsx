@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   BellIcon, BookOpenIcon, CaretDownIcon, CompassIcon, FireIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
-  MagnifyingGlassIcon, QuestionIcon, RankingIcon, SparkleIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
+  MagnifyingGlassIcon, QuestionIcon, StackIcon, RankingIcon, SparkleIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
 } from "@phosphor-icons/react";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -17,6 +17,7 @@ type Item = { href: string; label: string; Icon: Icon; also?: string[] };
 const MAIN: Item[] = [
   { href: "/hjem", label: "Dashboard", Icon: HouseIcon },
   { href: "/forloeb", label: "Kurser", Icon: BookOpenIcon, also: ["/plan", "/lektion", "/modul", "/moduler"] },
+  { href: "/playbook", label: "Playbook", Icon: StackIcon },
   { href: "/sandkasse", label: "Øvemiljø", Icon: FlaskIcon },
   { href: "/praestationer", label: "Præstationer", Icon: TrophyIcon, also: ["/certifikater"] },
   { href: "/community", label: "Community", Icon: UsersThreeIcon, also: ["/beskeder"] },
