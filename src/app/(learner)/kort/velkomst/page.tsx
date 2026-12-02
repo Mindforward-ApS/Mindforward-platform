@@ -72,11 +72,11 @@ async function Content() {
           {/* Tools for your role (Marco 2026-11-30): AI software that fits the job you chose at sign-up. Example: Ledelse. */}
           <div className="flex items-baseline justify-between">
             <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#201613]">Værktøjer til din stilling</h2>
-            <Link href="/udforsk" className="inline-flex items-center gap-1 text-[13px] font-medium text-[#201613]/60 hover:text-[#201613]">Se mere<CaretRightIcon size={12} weight="bold" /></Link>
+            <Link href="/playbook" className="inline-flex items-center gap-1 text-[13px] font-medium text-[#201613]/60 hover:text-[#201613]">Se mere<CaretRightIcon size={12} weight="bold" /></Link>
           </div>
           <div className="grid grid-cols-4 gap-4">
             {TOOLS.map((t) => (
-              <Link key={t.n} href="/udforsk" className="flex items-center gap-3 rounded-[16px] bg-white px-4 py-5 transition hover:-translate-y-0.5">
+              <Link key={t.n} href="/playbook" className="flex items-center gap-3 rounded-[16px] bg-white px-4 py-5 transition hover:-translate-y-0.5">
                 <img src={t.logo} alt="" className="size-10 shrink-0 rounded-[10px] object-contain" />
                 <span className="min-w-0 leading-tight"><b className="block truncate text-[14px] font-semibold text-[#201613]">{t.n}</b><span className="block truncate text-[12px] text-[#201613]/55">{t.d}</span></span>
               </Link>

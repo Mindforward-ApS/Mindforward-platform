@@ -144,7 +144,7 @@ export function Beskeder() {
             </div>
           )}
           <div className="mt-4 flex w-full flex-col gap-2">
-            <Link href={t.kind === "person" ? "/leaderboard" : "/community"} className="inline-flex h-10 items-center justify-center gap-2 rounded-[12px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#faf7f5]"><UserIcon size={17} />{t.kind === "person" ? "Se på leaderboard" : "Åbn i community"}</Link>
+            <Link href="/praestationer" className="inline-flex h-10 items-center justify-center gap-2 rounded-[12px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#faf7f5]"><UserIcon size={17} />{t.kind === "person" ? "Se på leaderboard" : "Åbn i community"}</Link>
             <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-[12px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#faf7f5]"><BellSlashIcon size={17} />Slå lyd fra</button>
           </div>
           <div className="mt-5 w-full border-t border-[#f3eeeb] pt-4 text-left">

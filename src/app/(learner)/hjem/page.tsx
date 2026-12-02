@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
+import { Tour } from "@/components/platform/tour/Tour";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { demoCourse } from "@/server/courses/demo-forloeb";
@@ -32,13 +33,15 @@ async function Content() {
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
     <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+      {/* First login: Sofia and Miwa show people around (replaces Udforsk, Marco 2026-12-02). */}
+      <Tour name={name} nextHref={current.href} />
       <header className="shrink-0">
         <h1 className="text-[clamp(22px,3.4vh,28px)] font-extrabold leading-tight tracking-[-0.025em]">{hello}{name ? `, ${name}` : ""}</h1>
         <p className="mt-0.5 text-[clamp(14px,2vh,16px)] text-heading/70">Klar til at tage næste skridt med AI i dit arbejde?</p>
       </header>
 
       {/* Hero: Marco's background, Sofia cut out on top so she pokes up over the card (Marco 2026-12-02). */}
-      <div className="relative min-h-[140px] flex-1 lg:max-h-[250px]">
+      <div data-tour="hero" className="relative min-h-[140px] flex-1 lg:max-h-[250px]">
         <section className="relative h-full overflow-hidden rounded-[22px] bg-[#1a0f0c] text-white">
           <Image src="/img/hero-bg.webp" alt="" fill priority sizes="1400px" className="object-cover object-[75%_50%]" />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#1a0f0c]/90 via-[#1a0f0c]/45 to-transparent" />

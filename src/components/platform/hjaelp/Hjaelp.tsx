@@ -216,10 +216,10 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
           </div>
 
           <div className={`${CARD} flex min-h-0 flex-1 flex-col p-5`}>
-            <h2 className="text-[16px] font-bold">Status &amp; opdateringer</h2>
+            <div className="flex items-baseline justify-between gap-3"><h2 className="text-[16px] font-bold">Status &amp; opdateringer</h2><Link href="/hjem?tur=1" className="text-[13px] font-semibold hover:underline">Tag rundvisningen igen</Link></div>
             {/* No green box, just a green lamp that blinks slowly (Marco 2026-12-01). */}
             <p className="flex flex-1 items-center justify-center gap-2.5 py-4 text-[14px] font-semibold"><span aria-hidden className="size-2.5 rounded-full bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18),0_0_10px_rgba(47,155,103,.55)] animate-[pulse_3s_ease-in-out_infinite] motion-reduce:animate-none" />Ingen driftsforstyrrelser</p>
-            <Link href="/udforsk" className="group flex items-center gap-3 border-t border-[#f3eeeb] pt-3">
+            <Link href="/playbook" className="group flex items-center gap-3 border-t border-[#f3eeeb] pt-3">
               <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#fff3e8]"><MegaphoneIcon size={20} weight="duotone" className="text-[#FF7A2F]" /></span>
               <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13.5px] font-bold">Nyhed: Nye AI-øvelser er live!</b><span className="text-[12px] text-heading/55">Udgivet i dag</span></span>
               <CaretRightIcon size={16} weight="bold" className="shrink-0 transition group-hover:translate-x-0.5" />
