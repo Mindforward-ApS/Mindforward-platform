@@ -59,7 +59,8 @@ export function TopNav({ user, streak, logo, preview, invite }: { user: TopNavUs
   const [me, setMe] = useState(false);
   const [mobile, setMobile] = useState(false);
   const moreActive = MORE.some((i) => hit(path, i));
-  const pill = (on: boolean) => `inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] font-semibold transition ${on ? "text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.7)]" : "text-pf-white/80 hover:bg-pf-white/[0.07] hover:text-pf-white"}`;
+  // Active item (Marco 2026-12-02): no orange pill; the icon glows orange and the label turns white.
+  const pill = (on: boolean) => `inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-[14.5px] font-semibold transition ${on ? "text-pf-white" : "text-pf-white/65 hover:bg-pf-white/[0.07] hover:text-pf-white"}`;
 
   return (
     <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 text-pf-white lg:px-6" style={{ background: "linear-gradient(180deg, #2a1c18 0%, #1f1512 100%)" }}>
@@ -69,7 +70,7 @@ export function TopNav({ user, streak, logo, preview, invite }: { user: TopNavUs
 
       {/* Main items */}
       <nav aria-label="Hovedmenu" className="hidden min-w-0 items-center gap-1 lg:flex">
-        {MAIN.map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={pill(on)} style={on ? { background: ORANGE } : undefined}><i.Icon size={19} weight={on ? "fill" : "regular"} />{i.label}</Link>; })}
+        {MAIN.map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={pill(on)}><i.Icon size={20} weight={on ? "fill" : "regular"} className={on ? "text-[#FF7A2F] drop-shadow-[0_0_8px_rgba(255,122,47,.85)]" : ""} />{i.label}</Link>; })}
         {MORE.length > 0 && <div className="relative">
           <button type="button" data-tour="mere" onClick={() => setMore((o) => !o)} aria-expanded={more} className={pill(moreActive)} style={moreActive ? { background: ORANGE } : undefined}>Mere<CaretDownIcon size={13} weight="bold" /></button>
           <Menu open={more} onClose={() => setMore(false)} className="left-0">{MORE.map((i) => <MenuLink key={i.href} i={i} onClick={() => setMore(false)} />)}</Menu>
