@@ -62,7 +62,7 @@ export function TopNav({ user, streak, logo, preview, invite }: { user: TopNavUs
   const pill = (on: boolean) => `inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] font-semibold transition ${on ? "text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.7)]" : "text-pf-white/80 hover:bg-pf-white/[0.07] hover:text-pf-white"}`;
 
   return (
-    <header className="app-top sticky top-0 z-40 flex h-[60px] shrink-0 items-center gap-2 px-4 text-pf-white lg:px-6" style={{ background: "linear-gradient(180deg, #2a1c18 0%, #1f1512 100%)" }}>
+    <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 text-pf-white lg:px-6" style={{ background: "linear-gradient(180deg, #2a1c18 0%, #1f1512 100%)" }}>
       <button type="button" onClick={() => setMobile(true)} aria-label="Åbn menu" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10 lg:hidden"><ListIcon size={22} /></button>
       <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-2 shrink-0">{logo}</Link>
       <span aria-hidden className="mx-3 hidden h-7 w-px bg-pf-white/20 lg:block" />

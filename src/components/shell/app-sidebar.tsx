@@ -77,11 +77,11 @@ export function AppFrame({ children }: { children: ReactNode }) {
       >
         {t.shell.skipToContent}
       </a>
-      <Suspense fallback={<div className="h-[60px] shrink-0" style={{ background: "#1f1512" }} />}>
+      <Suspense fallback={<div className="h-[72px] shrink-0" style={{ background: "#1f1512" }} />}>
         <Top />
       </Suspense>
       <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 lg:px-8">
-        <div data-pf-page className="pt-5 pb-6">
+        <div data-pf-page className="pt-2 pb-6">
           {children}
         </div>
       </div>
