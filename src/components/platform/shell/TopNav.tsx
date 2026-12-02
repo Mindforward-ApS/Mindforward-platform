@@ -75,6 +75,12 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
   const moreActive = MORE.some((i) => hit(path, i));
   // The guided tour opens the profile menu to show what is inside it.
   useEffect(() => { const f = (e: Event) => setMe((e as CustomEvent<boolean>).detail); window.addEventListener("mf-tour-menu", f); return () => window.removeEventListener("mf-tour-menu", f); }, []);
+  // The tour shows the top bar in action: the week under the streak, the search field and the notifications.
+  useEffect(() => {
+    const f = (e: Event) => { const d = (e as CustomEvent<{ days?: boolean; search?: boolean; bell?: boolean }>).detail; setDays(Boolean(d.days)); setSearch(Boolean(d.search)); setBell(Boolean(d.bell)); };
+    window.addEventListener("mf-tour-ui", f);
+    return () => window.removeEventListener("mf-tour-ui", f);
+  }, []);
   // Active item (Marco 2026-12-02): no orange pill; the icon glows orange and the label turns white.
   const pill = (on: boolean) => `inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-[14.5px] font-semibold transition ${on ? "text-pf-white" : "text-pf-white/65 hover:bg-pf-white/[0.07] hover:text-pf-white"}`;
 
@@ -116,7 +122,7 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
           <button type="button" data-tour="notif" onClick={() => { setBell((o) => !o); setUnread(0); }} aria-expanded={bell} aria-label={unread ? `Notifikationer, ${unread} nye` : "Notifikationer"} className={`relative grid size-10 place-items-center rounded-full ${bell ? "bg-pf-white/10" : "hover:bg-pf-white/10"}`}>
             <BellIcon size={21} />{unread > 0 && <span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#241814]" style={{ background: ORANGE }} />}
           </button>
-          <Menu open={bell} onClose={() => setBell(false)} className="right-0 w-[360px]">
+          <Menu open={bell} onClose={() => setBell(false)} tour="notif-menu" className="right-0 w-[360px]">
             <div className="flex items-center justify-between px-3 pb-1.5 pt-1"><b className="text-[14px]">Notifikationer</b><span className="text-[12px] text-pf-white/50">Seneste</span></div>
             <ul className="flex flex-col">
               {NOTES.map((n) => (

@@ -286,7 +286,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
       {/* Prev / next: "Prøv selv" after SE, "Videre" after the first assessment, "Næste lektion" at the end */}
       <div className="flex shrink-0 items-center justify-between pb-1">
         {d.prev ? <Link href={d.prev} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#201613]/20 bg-pf-white px-5 text-[14px] font-semibold hover:bg-[#faf7f5]"><ArrowLeftIcon size={15} weight="bold" />Forrige lektion</Link> : <span />}
-        {phase === "se" && <button type="button" onClick={startTry} className={BTN} style={{ background: ORANGE }}>Prøv selv<ArrowRightIcon size={15} weight="bold" /></button>}
+        {phase === "se" && <button type="button" data-tour="proev-selv" onClick={startTry} className={BTN} style={{ background: ORANGE }}>Prøv selv<ArrowRightIcon size={15} weight="bold" /></button>}
         {phase === "proev" && <button type="button" onClick={finish} disabled={!result} className={BTN} style={{ background: ORANGE }}>Videre<ArrowRightIcon size={15} weight="bold" /></button>}
         {phase === "videre" && <Link href={nextHref} className={BTN} style={{ background: ORANGE }}>{nextHref === d.module.quizHref ? "Til modulquizzen" : "Næste lektion"}<ArrowRightIcon size={15} weight="bold" /></Link>}
       </div>

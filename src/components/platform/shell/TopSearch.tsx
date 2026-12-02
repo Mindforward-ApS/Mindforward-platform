@@ -38,7 +38,7 @@ export function TopSearch({ open, onOpen, onClose }: { open: boolean; onOpen: ()
   useEffect(() => {
     if (!open) return;
     input.current?.focus();
-    const down = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) onClose(); };
+    const down = (e: MouseEvent) => { if ((e.target as Element).closest?.('[aria-label="Rundvisning"]')) return; if (!box.current?.contains(e.target as Node)) onClose(); };
     document.addEventListener("mousedown", down);
     return () => document.removeEventListener("mousedown", down);
   }, [open, onClose]);
@@ -50,7 +50,7 @@ export function TopSearch({ open, onOpen, onClose }: { open: boolean; onOpen: ()
     return <button type="button" data-tour="soeg" onClick={onOpen} aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><MagnifyingGlassIcon size={21} /></button>;
 
   return (
-    <div ref={box} className="relative">
+    <div ref={box} data-tour="soeg-aaben" className="relative">
       <form role="search" onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex h-10 w-[360px] items-center gap-2 rounded-full bg-pf-white/[0.1] pl-3.5 pr-1.5 ring-1 ring-pf-white/15 focus-within:ring-[#FF7A2F]">
         <MagnifyingGlassIcon size={18} className="shrink-0 text-pf-white/70" />
         <label htmlFor="top-q" className="sr-only">Søg</label>

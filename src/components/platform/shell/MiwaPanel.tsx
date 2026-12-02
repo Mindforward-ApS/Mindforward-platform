@@ -28,7 +28,11 @@ export function MiwaButton() {
   }, [open]);
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [msgs.length]);
   // Other parts of the platform can open Miwa (e.g. the dashboard): window.dispatchEvent(new Event("mf-miwa")).
-  useEffect(() => { const o = () => setOpen(true); window.addEventListener("mf-miwa", o); return () => window.removeEventListener("mf-miwa", o); }, []);
+  useEffect(() => {
+    const o = () => setOpen(true), c = () => setOpen(false);
+    window.addEventListener("mf-miwa", o); window.addEventListener("mf-miwa-close", c);
+    return () => { window.removeEventListener("mf-miwa", o); window.removeEventListener("mf-miwa-close", c); };
+  }, []);
 
   const send = (q: string) => {
     const text = q.trim();

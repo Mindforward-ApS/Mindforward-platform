@@ -14,20 +14,27 @@ const DONE = "mf-tour-done";
 const STEP = "mf-tour-step";
 type Who = "sofia" | "miwa";
 /** target = a data-tour value, or "css:<selector>"; path = the page the step is on. */
-interface Step { who: Who; path: string; target?: string; title: string; text: string }
+interface Step { who: Who; path: string; target?: string; title: string; text: string; ui?: { days?: boolean; search?: boolean; bell?: boolean; miwa?: boolean }; click?: string }
 
-// Only the most important things, one per place (Marco 2026-12-02: "for lang … vi skal vise de vigtigste ting"):
-// where you start, where your courses are, Playbook, Øvemiljø, your progress, and where Miwa is. 8 steps.
+// The most important things, shown in action and quickly (Marco 2026-12-02: "vis hvad tingene gør … hurtigere …
+// gå processen af indholdet hurtigt igennem"): the dashboard, a lesson from Se to Prøv, Kurser, Playbook, Øvemiljø,
+// Præstationer, and the top bar opening up (the week, search, notifications) and Miwa's chat sliding in.
 const steps = (name: string): Step[] => [
-  { who: "sofia", path: "/hjem", title: `Hej ${name}, jeg er Sofia`, text: "Jeg er din tutor, og Miwa er din AI-hjælper. Vi viser dig de vigtigste steder. Det tager et minut." },
-  { who: "sofia", path: "/hjem", target: "hero", title: "Her starter du hver dag", text: "Din næste lektion står altid her. Ti minutter om dagen er nok." },
-  { who: "sofia", path: "/forloeb", target: "ku-alle", title: "Dine kurser", text: "Alle dine forløb. De åbner ét ad gangen, så du altid ved, hvad der er næste skridt." },
-  { who: "miwa", path: "/playbook", target: "pb-valgt", title: "Playbook", text: "Færdige prompts til dit arbejde. Kopiér dem, eller prøv dem i øvemiljøet." },
-  { who: "miwa", path: "/sandkasse", target: "/sandkasse", title: "Øvemiljø", text: "Øv dig i et sikkert miljø med øvedata. Du kan ikke gøre noget forkert." },
-  { who: "sofia", path: "/praestationer", target: "pr-banner", title: "Din fremgang", text: "Dine point, dit niveau og dine badges." },
-  { who: "miwa", path: "/praestationer", target: "miwa", title: "Spørg mig når som helst", text: "Tryk her fra en hvilken som helst side, så hjælper jeg dig med det samme." },
+  { who: "sofia", path: "/hjem", title: `Hej ${name}, jeg er Sofia`, text: "Din tutor. Miwa og jeg viser dig hurtigt det vigtigste." },
+  { who: "sofia", path: "/hjem", target: "hero", title: "Her starter du hver dag", text: "Din næste lektion står altid her." },
+  { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:[aria-label='Lektionens trin']", title: "Sådan er en lektion", text: "Se, Prøv, Feedback, Videre. Ti minutter." },
+  { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:section[aria-label='Øvelse']", click: "proev-selv", title: "Du prøver selv", text: "Opgaven åbner ved siden af lektionen, og jeg giver dig feedback." },
+  { who: "sofia", path: "/forloeb", target: "ku-alle", title: "Dine kurser", text: "De åbner ét ad gangen." },
+  { who: "miwa", path: "/playbook", target: "pb-valgt", title: "Playbook", text: "Færdige prompts. Kopiér eller prøv dem." },
+  { who: "miwa", path: "/sandkasse", target: "/sandkasse", title: "Øvemiljø", text: "Øv med øvedata. Du kan ikke gøre noget forkert." },
+  { who: "sofia", path: "/praestationer", target: "pr-banner", title: "Din fremgang", text: "Point, niveau og badges." },
+  { who: "sofia", path: "/praestationer", target: "streak", ui: { days: true }, title: "Dage i træk", text: "Hold musen over flammen, så ser du din uge." },
+  { who: "miwa", path: "/praestationer", target: "soeg-aaben", ui: { search: true }, title: "Søg", text: "Find kurser, skabeloner og sider på et øjeblik." },
+  { who: "sofia", path: "/praestationer", target: "notif-menu", ui: { bell: true }, title: "Notifikationer", text: "Det seneste fra mig og din leder." },
+  { who: "miwa", path: "/praestationer", target: "css:#miwa-panel", ui: { miwa: true }, title: "Og her er jeg", text: "Spørg Miwa åbner mig fra alle sider. Spørg om alt." },
   { who: "sofia", path: "/hjem", title: "Klar?", text: "Lad os tage din første lektion sammen." },
 ];
+const AUTO_MS = 3800; // each step plays by itself; hover the bubble or press pause to stop
 
 function Face({ who, size }: { who: Who; size: number }) {
   return who === "sofia"
@@ -36,13 +43,16 @@ function Face({ who, size }: { who: Who; size: number }) {
 }
 
 const find = (target?: string) => (target ? document.querySelector(target.startsWith("css:") ? target.slice(4) : `[data-tour="${target}"]`) : null);
-const onPath = (path: string, step: string) => path === step || path.startsWith(`${step}/`);
+// Exact page, except Øvemiljø, which forwards to /sandkasse/<tool>.
+const onPath = (path: string, step: string) => path === step || (step === "/sandkasse" && path.startsWith("/sandkasse/"));
 
 export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   const router = useRouter();
   const path = usePathname();
   const [i, setI] = useState<number | null>(null);
   const [rect, setRect] = useState<DOMRect | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
   const all = steps(name || "der");
   const s = i === null ? undefined : all[i];
 
@@ -59,25 +69,31 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const go = (n: number) => { setRect(null); setI(n); try { sessionStorage.setItem(STEP, String(n)); } catch { /* private mode */ } };
+  const go = (n: number) => { setRect(null); setHover(false); setI(n); try { sessionStorage.setItem(STEP, String(n)); } catch { /* private mode */ } };
   const close = () => {
     setI(null);
     window.dispatchEvent(new CustomEvent("mf-tour-menu", { detail: false }));
+    window.dispatchEvent(new CustomEvent("mf-tour-ui", { detail: {} }));
+    window.dispatchEvent(new Event("mf-miwa-close"));
     try { sessionStorage.removeItem(STEP); localStorage.setItem(DONE, "1"); } catch { /* private mode */ }
   };
 
   // Open the step's page, then find (and wait for) its target.
-  const target = s?.target, stepPath = s?.path;
+  const target = s?.target, stepPath = s?.path, ui = s?.ui, click = s?.click;
   useLayoutEffect(() => {
     if (!stepPath) return;
     if (!onPath(path, stepPath)) { router.push(stepPath); return; }
     window.dispatchEvent(new CustomEvent("mf-tour-menu", { detail: target === "profil-menu" }));
+    window.dispatchEvent(new CustomEvent("mf-tour-ui", { detail: ui ?? {} }));
+    window.dispatchEvent(new Event(ui?.miwa ? "mf-miwa" : "mf-miwa-close"));
+    if (click) window.setTimeout(() => (document.querySelector(`[data-tour="${click}"]`) as HTMLElement | null)?.click(), 120);
     let tries = 0;
     const measure = () => { const el = find(target); setRect(el ? el.getBoundingClientRect() : null); };
-    const id = window.setInterval(() => { tries++; const el = find(target); if (el || !target || tries > 40) { window.clearInterval(id); measure(); } }, 80);
+    const id = window.setInterval(() => { tries++; const el = find(target); if ((el && tries > (ui || click ? 5 : 0)) || !target || tries > 40) { window.clearInterval(id); measure(); } }, 80);
     window.addEventListener("resize", measure);
     return () => { window.clearInterval(id); window.removeEventListener("resize", measure); };
-  }, [path, stepPath, target, router]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- ui/click belong to the step (i)
+  }, [path, stepPath, target, router, i]);
 
   useEffect(() => {
     if (i === null) return;
@@ -86,28 +102,38 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
     return () => window.removeEventListener("keydown", key);
   });
 
+  // Autoplay: the next step comes by itself once the current one is shown (not on the first and last step).
+  const shown = i !== null && s && onPath(path, s.path) && (!s.target || rect);
+  useEffect(() => {
+    if (!shown || paused || hover || i === null || i === 0 || i >= all.length - 1) return;
+    const id = window.setTimeout(() => go(i + 1), AUTO_MS);
+    return () => window.clearTimeout(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown, paused, hover, i]);
+
   if (i === null || !s) return null;
   const arriving = !onPath(path, s.path) || (s.target && !rect);
   const last = i === all.length - 1;
   const pad = 8;
-  const below = rect && rect.bottom + 280 < window.innerHeight;
+  const below = rect && rect.bottom + 230 < window.innerHeight;
+  const W = 376;
   const bubble: React.CSSProperties = rect
     ? below
-      ? { top: rect.bottom + 16, left: Math.max(16, Math.min(rect.left + rect.width / 2 - 200, window.innerWidth - 416)) }
+      ? { top: rect.bottom + 16, left: Math.max(16, Math.min(rect.left + rect.width / 2 - W / 2, window.innerWidth - W - 16)) }
       : rect.top > 300
-        ? { top: Math.max(16, rect.top - 16 - 250), left: Math.max(16, Math.min(rect.left + rect.width / 2 - 200, window.innerWidth - 416)) }
-        : { top: Math.max(16, rect.top), left: Math.max(16, rect.left - 416) }
+        ? { top: Math.max(16, rect.top - 16 - 200), left: Math.max(16, Math.min(rect.left + rect.width / 2 - W / 2, window.innerWidth - W - 16)) }
+        : { top: Math.max(16, rect.top), left: Math.max(16, rect.left - W - 16) }
     : { top: "50%", left: "50%", transform: "translate(-50%, -50%)" };
 
   return (
     <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label="Rundvisning">
       {rect ? (
-        <div className="pointer-events-none fixed rounded-[16px] transition-all duration-300" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #FF7A2F, 0 0 28px 6px rgba(255,122,47,.55), 0 0 0 9999px rgba(26,15,12,.62)" }} />
+        <div className="pointer-events-none fixed rounded-[16px] transition-all duration-200" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #FF7A2F, 0 0 28px 6px rgba(255,122,47,.55), 0 0 0 9999px rgba(26,15,12,.62)" }} />
       ) : (
         <div className="fixed inset-0 bg-[#1a0f0c]/62" />
       )}
       {!arriving && (
-        <div className="fixed w-[400px] max-w-[calc(100vw-32px)] rounded-[20px] bg-white p-5 text-[#201613] shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300" style={bubble}>
+        <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="fixed w-[360px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[20px] bg-white p-4 text-[#201613] shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300" style={bubble}>
           <div className="flex items-start gap-3">
             <Face who={s.who} size={48} />
             <div className="min-w-0 flex-1">
@@ -119,6 +145,7 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
           <p className="mt-3 text-[14.5px] leading-relaxed text-[#201613]/80">{s.text}</p>
           <div className="mt-4 flex items-center gap-2">
             <span className="text-[12px] font-semibold tabular-nums text-[#201613]/50">{i + 1} af {all.length}</span>
+            {i > 0 && !last && <button type="button" onClick={() => setPaused((x) => !x)} className="text-[12px] font-semibold text-[#201613]/55 hover:underline">{paused ? "Afspil" : "Pause"}</button>}
             <span className="ml-auto flex gap-2">
               {i > 0 && <button type="button" onClick={() => go(i - 1)} aria-label="Tilbage" className="grid size-10 place-items-center rounded-full border border-[#201613]/15 hover:bg-[#faf7f5]"><ArrowLeftIcon size={15} weight="bold" /></button>}
               {last
@@ -126,6 +153,7 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
                 : <button type="button" onClick={() => go(i + 1)} className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>{i === 0 ? "Vis mig rundt" : "Næste"}<ArrowRightIcon size={14} weight="bold" /></button>}
             </span>
           </div>
+          {i > 0 && !last && !paused && !hover && <span key={i} aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#FF7A2F] [animation:tourbar_linear_forwards]" style={{ animationDuration: `${AUTO_MS}ms` }} />}
           {i === 0 && <button type="button" onClick={close} className="mt-3 text-[12.5px] font-semibold text-[#201613]/55 hover:underline">Spring over</button>}
         </div>
       )}

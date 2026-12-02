@@ -801,3 +801,5 @@ html:has(.app) {
 
 
 /* Top bar (60px) instead of the sidebar (Marco 2026-12-02): full-height pages measure from below it. */
+
+@keyframes tourbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
