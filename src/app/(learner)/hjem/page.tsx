@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { BellRingingIcon, CaretLeftIcon, LockSimpleIcon, CaretRightIcon, ChatsCircleIcon, DotsThreeVerticalIcon, SparkleIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER as COURSES } from "@/components/platform/kurser/lab-kurser";
-import { Hero } from "@/components/platform/oversigt/Oversigt";
 import { UgeKalender, VigtigstIDag } from "@/components/platform/oversigt/UgeKalender";
 import { demoStreak } from "@/components/platform/demo-data";
 import { avatarUrl } from "@/lib/avatar";
@@ -35,12 +35,21 @@ async function Content() {
   // Greeting by time of day in Danish time: before 10 Godmorgen, before 18 Goddag, otherwise Godaften.
   const hour = Number(new Intl.DateTimeFormat("da-DK", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Copenhagen" }).format(new Date()));
   const hello = hour < 10 ? "Godmorgen" : hour < 18 ? "Goddag" : "Godaften";
-  const name = photo ? "Marco" : first;
   return (
     <div data-pf-cream data-dash className="-mb-6 flex flex-col gap-4">
       <div className="flex gap-4 pr-[340px]">
         <div className="flex flex-1 flex-col gap-4">
-          <div className="-mt-1 h-[178px] [&>*]:h-full [&>*]:!min-h-0"><Hero compact noPerson greeting={name ? `${hello}, ${name}` : hello} href="/forloeb" photo={photo} /></div>
+          {/* Hero (Marco 2026-12-02): his Sofia picture as the banner, the weekly goal on the dark left side. */}
+          <section className="relative -mt-1 h-[210px] overflow-hidden rounded-[16px] bg-[#1a0f0c] text-white">
+            <Image src="/img/hero-sofia.webp" alt="" fill priority sizes="1100px" className="object-cover object-[70%_18%]" />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#1a0f0c]/85 via-[#1a0f0c]/35 to-transparent" />
+            <div className="relative flex h-full max-w-[560px] flex-col justify-center px-[34px]">
+              <p className="text-[13px] font-medium text-white/80">Ugens mål</p>
+              <h1 className="mt-2 text-[34px] font-bold leading-[1.08] tracking-[-0.025em]" style={{ color: "#fff" }}>Du er 2 lektioner fra dit ugemål</h1>
+              <p className="mt-2 text-[13px] text-white/80">Tag én i dag, så er du næsten i mål.</p>
+              <Link href="/forloeb" className="mt-4 inline-flex h-10 w-fit items-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-white transition hover:-translate-y-px" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>Tag en lektion <CaretRightIcon size={13} weight="bold" /></Link>
+            </div>
+          </section>
           <div className="flex items-center justify-between">
             <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#201613]">Fortsæt din træning</h2>
             <div className="flex gap-2">
