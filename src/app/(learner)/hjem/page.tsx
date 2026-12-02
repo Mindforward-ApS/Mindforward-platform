@@ -56,7 +56,7 @@ async function Content() {
             </div>
           </div>
         </section>
-        <Image src="/img/sofia-hero-cut.png" alt="Sofia" width={574} height={820} priority unoptimized className="pointer-events-none absolute bottom-0 left-[70%] hidden h-[124%] w-auto -translate-x-1/2 select-none drop-shadow-[0_10px_30px_rgba(0,0,0,.45)] md:block" />
+        <Image src="/img/sofia-hero-cut.png" alt="Sofia" width={574} height={640} priority unoptimized className="pointer-events-none absolute bottom-0 left-[70%] hidden h-[128%] w-auto -translate-x-1/2 select-none drop-shadow-[0_10px_30px_rgba(0,0,0,.45)] md:block" />
       </div>
 
       <div className="grid shrink-0 gap-5 lg:grid-cols-2">
