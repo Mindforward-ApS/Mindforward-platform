@@ -7,9 +7,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
+import { MiwaButton } from "./MiwaPanel";
 import {
   BellIcon, BookOpenIcon, CaretDownIcon, FireIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
-  MagnifyingGlassIcon, QuestionIcon, StackIcon, RankingIcon, SparkleIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
+  MagnifyingGlassIcon, QuestionIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
 } from "@phosphor-icons/react";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -25,7 +26,6 @@ const MAIN: Item[] = [
 ];
 const MORE: Item[] = [
   ...(LEADERBOARD_ENABLED ? [{ href: "/leaderboard", label: "Leaderboard", Icon: RankingIcon }] : []),
-  { href: "/miwa", label: "Spørg Miwa", Icon: SparkleIcon },
 ];
 const ACCOUNT: Item[] = [
   { href: "/konto", label: "Indstillinger", Icon: GearSixIcon, also: ["/profil", "/hold", "/virksomhed"] },
@@ -70,14 +70,15 @@ export function TopNav({ user, streak, logo, preview, invite }: { user: TopNavUs
       {/* Main items */}
       <nav aria-label="Hovedmenu" className="hidden min-w-0 items-center gap-1 lg:flex">
         {MAIN.map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={pill(on)} style={on ? { background: ORANGE } : undefined}><i.Icon size={19} weight={on ? "fill" : "regular"} />{i.label}</Link>; })}
-        <div className="relative">
+        {MORE.length > 0 && <div className="relative">
           <button type="button" data-tour="mere" onClick={() => setMore((o) => !o)} aria-expanded={more} className={pill(moreActive)} style={moreActive ? { background: ORANGE } : undefined}>Mere<CaretDownIcon size={13} weight="bold" /></button>
           <Menu open={more} onClose={() => setMore(false)} className="left-0">{MORE.map((i) => <MenuLink key={i.href} i={i} onClick={() => setMore(false)} />)}</Menu>
-        </div>
+        </div>}
       </nav>
 
       {/* Right side */}
       <div className="ml-auto flex items-center gap-1">
+        <MiwaButton />
         <Link href="/praestationer" data-tour="streak" className="mr-1 hidden h-10 items-center gap-1.5 rounded-full px-3 text-[14.5px] font-semibold hover:bg-pf-white/[0.07] sm:inline-flex" title="Dage i træk"><FireIcon size={20} weight="fill" className="text-[#FF7A2F]" />{streak} {streak === 1 ? "dag" : "dage"}</Link>
         <Link href="/hjaelp" aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><MagnifyingGlassIcon size={21} /></Link>
         <Link href="/beskeder" aria-label="Notifikationer" className="relative grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><BellIcon size={21} /><span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#241814]" style={{ background: ORANGE }} /></Link>

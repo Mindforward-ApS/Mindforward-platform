@@ -21,7 +21,7 @@ const steps = (name: string): Step[] => [
   { who: "miwa", target: "/sandkasse", title: "Øvemiljø", text: "Her øver du dig i et sikkert miljø med en fiktiv virksomhed, så du ikke kan gøre noget forkert." },
   { who: "sofia", target: "/praestationer", title: "Præstationer", text: "Her ser du dine point, dine badges og hvor langt du er nået." },
   { who: "sofia", target: "streak", title: "Dage i træk", text: "Flammen tæller de dage, du har lært noget. Én lektion om dagen holder den i live." },
-  { who: "miwa", target: "mere", title: "Her finder du mig", text: "Under Mere ligger Spørg Miwa. Skriv til mig, når du sidder fast." },
+  { who: "miwa", target: "miwa", title: "Her finder du mig", text: "Tryk på Spørg Miwa her i toppen, så åbner jeg ved siden af den side, du er på. Du kan spørge mig om alt, fra alle sider." },
   { who: "sofia", target: "profil", title: "Din profil", text: "Indstillinger, hjælp og invitationer til kolleger. Du kan altid tage turen igen fra Hjælp." },
   { who: "sofia", title: "Klar?", text: "Det var det. Lad os tage din første lektion sammen." },
 ];
