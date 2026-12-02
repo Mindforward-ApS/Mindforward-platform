@@ -8,9 +8,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { MiwaButton } from "./MiwaPanel";
+import { TopSearch } from "./TopSearch";
 import {
   BellIcon, BookOpenIcon, CaretDownIcon, FireIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
-  MagnifyingGlassIcon, QuestionIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
+  QuestionIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
 } from "@phosphor-icons/react";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -58,6 +59,7 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
   const [more, setMore] = useState(false);
   const [me, setMe] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [search, setSearch] = useState(false); // search open: Spørg Miwa and the streak step aside
   const [days, setDays] = useState(false); // streak hovered: the week opens in the bar and Spørg Miwa steps aside
   const moreActive = MORE.some((i) => hit(path, i));
   // The guided tour opens the profile menu to show what is inside it.
@@ -82,9 +84,9 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
 
       {/* Right side */}
       <div className="ml-auto flex items-center gap-1">
-        <div className={days ? "hidden" : "contents"}><MiwaButton /></div>
+        <div className={days || search ? "hidden" : "contents"}><MiwaButton /></div>
         {/* Streak (Marco 2026-12-02): hover shows all 7 days right here in the bar; Spørg Miwa hides meanwhile. */}
-        <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`mr-1 hidden h-10 items-center gap-1.5 rounded-full px-3 text-[14.5px] font-semibold transition sm:inline-flex ${days ? "bg-pf-white/[0.08]" : "hover:bg-pf-white/[0.07]"}`} title="Dage i træk">
+        {!search && <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`mr-1 hidden h-10 items-center gap-1.5 rounded-full px-3 text-[14.5px] font-semibold transition sm:inline-flex ${days ? "bg-pf-white/[0.08]" : "hover:bg-pf-white/[0.07]"}`} title="Dage i træk">
           <FireIcon size={20} weight="fill" className="text-[#FF7A2F]" />{streak} {streak === 1 ? "dag" : "dage"}
           {days && (
             <span className="ml-2 flex items-center gap-2.5 border-l border-pf-white/15 pl-3" aria-label="Ugen">
@@ -96,8 +98,8 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
               ))}
             </span>
           )}
-        </Link>
-        <Link href="/hjaelp" data-tour="soeg" aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><MagnifyingGlassIcon size={21} /></Link>
+        </Link>}
+        <TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} />
         <Link href="/beskeder" data-tour="notif" aria-label="Notifikationer" className="relative grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><BellIcon size={21} /><span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#241814]" style={{ background: ORANGE }} /></Link>
         {user && (
           <div className="relative ml-1">

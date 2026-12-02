@@ -5,6 +5,7 @@
 // prompt, Kopiér and Prøv i øvemiljøet. Example content until there is a content backend. The page never scrolls.
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowRightIcon, CheckIcon, CopyIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -13,7 +14,7 @@ const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 type Kind = "Prompt" | "Skabelon" | "Workflow";
 interface Play { id: string; t: string; d: string; kind: Kind; area: string; min: number; img: string; prompt: string; steps?: string[]; tip: string }
 
-const PLAYS: Play[] = [
+export const PLAYS: Play[] = [
   { id: "kundemail", t: "Forbedr en kundemail", d: "Gør en mail kortere, venligere og tydeligere.", kind: "Prompt", area: "Mails", min: 3, img: "/img/kort-mails.webp",
     prompt: "Her er en mail, jeg vil sende til en kunde. Gør den kortere og venligere, behold alle fakta, og slut med ét tydeligt næste skridt. Højst 120 ord.\n\n[Indsæt din mail uden navne og tal]", tip: "Fortæl hvem kunden er, så rammer tonen bedre." },
   { id: "moedereferat", t: "Mødereferat på 5 punkter", d: "Fra lange noter til beslutninger, ansvarlige og deadlines.", kind: "Skabelon", area: "Møder", min: 4, img: "/img/kort-projects.webp",
@@ -42,7 +43,9 @@ export function Playbook() {
   const [q, setQ] = useState("");
   const [area, setArea] = useState("Alle");
   const [kind, setKind] = useState<"Alle" | Kind>("Alle");
-  const [sel, setSel] = useState(PLAYS[0].id);
+  // ?p=<id> opens a play directly (from the search in the top bar).
+  const wanted = useSearchParams().get("p");
+  const [sel, setSel] = useState(PLAYS.find((x) => x.id === wanted)?.id ?? PLAYS[0].id);
   const [copied, setCopied] = useState(false);
   const list = useMemo(() => PLAYS.filter((p) => (area === "Alle" || p.area === area) && (kind === "Alle" || p.kind === kind) && (!q || `${p.t} ${p.d} ${p.area}`.toLowerCase().includes(q.toLowerCase()))), [q, area, kind]);
   const p = PLAYS.find((x) => x.id === sel) ?? PLAYS[0];
