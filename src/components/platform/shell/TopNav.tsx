@@ -34,17 +34,17 @@ const ACCOUNT: Item[] = [
 
 const hit = (path: string, i: Item) => [i.href, ...(i.also ?? [])].some((p) => path === p || path.startsWith(`${p}/`));
 
-function Menu({ open, onClose, children, className = "" }: { open: boolean; onClose: () => void; children: ReactNode; className?: string }) {
+function Menu({ open, onClose, children, className = "", tour }: { open: boolean; onClose: () => void; children: ReactNode; className?: string; tour?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
-    const down = (e: MouseEvent) => { if (!ref.current?.parentElement?.contains(e.target as Node)) onClose(); };
+    const down = (e: MouseEvent) => { if ((e.target as Element).closest?.('[aria-label="Rundvisning"]')) return; if (!ref.current?.parentElement?.contains(e.target as Node)) onClose(); };
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("mousedown", down); document.addEventListener("keydown", key);
     return () => { document.removeEventListener("mousedown", down); document.removeEventListener("keydown", key); };
   }, [open, onClose]);
   if (!open) return null;
-  return <div ref={ref} className={`absolute top-[calc(100%+10px)] z-50 min-w-[220px] rounded-[14px] border border-pf-white/10 bg-[#241814] p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.6)] ${className}`}>{children}</div>;
+  return <div ref={ref} data-tour={tour} className={`absolute top-[calc(100%+10px)] z-50 min-w-[220px] rounded-[14px] border border-pf-white/10 bg-[#241814] p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.6)] ${className}`}>{children}</div>;
 }
 
 function MenuLink({ i, onClick }: { i: Item; onClick: () => void }) {
@@ -59,6 +59,8 @@ export function TopNav({ user, streak, logo, preview, invite }: { user: TopNavUs
   const [me, setMe] = useState(false);
   const [mobile, setMobile] = useState(false);
   const moreActive = MORE.some((i) => hit(path, i));
+  // The guided tour opens the profile menu to show what is inside it.
+  useEffect(() => { const f = (e: Event) => setMe((e as CustomEvent<boolean>).detail); window.addEventListener("mf-tour-menu", f); return () => window.removeEventListener("mf-tour-menu", f); }, []);
   // Active item (Marco 2026-12-02): no orange pill; the icon glows orange and the label turns white.
   const pill = (on: boolean) => `inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-[14.5px] font-semibold transition ${on ? "text-pf-white" : "text-pf-white/65 hover:bg-pf-white/[0.07] hover:text-pf-white"}`;
 
@@ -81,15 +83,15 @@ export function TopNav({ user, streak, logo, preview, invite }: { user: TopNavUs
       <div className="ml-auto flex items-center gap-1">
         <MiwaButton />
         <Link href="/praestationer" data-tour="streak" className="mr-1 hidden h-10 items-center gap-1.5 rounded-full px-3 text-[14.5px] font-semibold hover:bg-pf-white/[0.07] sm:inline-flex" title="Dage i træk"><FireIcon size={20} weight="fill" className="text-[#FF7A2F]" />{streak} {streak === 1 ? "dag" : "dage"}</Link>
-        <Link href="/hjaelp" aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><MagnifyingGlassIcon size={21} /></Link>
-        <Link href="/beskeder" aria-label="Notifikationer" className="relative grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><BellIcon size={21} /><span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#241814]" style={{ background: ORANGE }} /></Link>
+        <Link href="/hjaelp" data-tour="soeg" aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><MagnifyingGlassIcon size={21} /></Link>
+        <Link href="/beskeder" data-tour="notif" aria-label="Notifikationer" className="relative grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><BellIcon size={21} /><span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#241814]" style={{ background: ORANGE }} /></Link>
         {user && (
           <div className="relative ml-1">
             <button type="button" data-tour="profil" onClick={() => setMe((o) => !o)} aria-expanded={me} aria-label="Din profil" className="flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 hover:bg-pf-white/10">
               {user.photo ? <img src={user.photo} alt="" className="size-9 rounded-full object-cover ring-2 ring-pf-white/20" /> : <span className="grid size-9 place-items-center rounded-full bg-pf-white/15 text-[12px] font-semibold">{user.initials}</span>}
               <CaretDownIcon size={13} weight="bold" className="text-pf-white/80" />
             </button>
-            <Menu open={me} onClose={() => setMe(false)} className="right-0 w-[260px]">
+            <Menu open={me} onClose={() => setMe(false)} tour="profil-menu" className="right-0 w-[260px]">
               <div className="px-3 pb-2 pt-1.5 leading-tight"><b className="block truncate text-[14px]">{user.name}</b><span className="text-[12px] text-pf-white/55">{user.role}</span></div>
               <div className="my-1 h-px bg-pf-white/10" />
               {ACCOUNT.map((i) => <MenuLink key={i.href} i={i} onClick={() => setMe(false)} />)}

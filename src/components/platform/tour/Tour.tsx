@@ -12,18 +12,28 @@ const KEY = "mf-tour-done";
 type Who = "sofia" | "miwa";
 interface Step { who: Who; target?: string; title: string; text: string }
 
+// The whole platform, shown from the dashboard (Marco 2026-12-02: "den skal gå igennem alt indhold … bare vise hvor
+// man finder tingene"): every part of the dashboard, every item in the top bar and what is inside the profile menu.
 const steps = (name: string): Step[] => [
   { who: "sofia", title: `Hej ${name}, velkommen til Mindforward!`, text: "Jeg er Sofia, din tutor. Jeg følger dig gennem lektionerne, giver dig opgaver og fortæller dig, hvordan det går. Og så har jeg taget en ven med." },
-  { who: "miwa", title: "Og jeg er Miwa", text: "Jeg er din AI-hjælper. Spørg mig om alt, der har med AI i dit arbejde at gøre, så svarer jeg med det samme. Lad os vise dig rundt. Det tager under et minut." },
+  { who: "miwa", title: "Og jeg er Miwa", text: "Jeg er din AI-hjælper. Spørg mig om alt, der har med AI i dit arbejde at gøre. Lad os vise dig, hvor du finder det hele. Det tager et minut." },
   { who: "sofia", target: "hero", title: "Din næste lektion", text: "Her starter du hver dag. Tryk på Fortsæt lektion, så tager vi den sammen. Ti minutter er nok." },
-  { who: "sofia", target: "/forloeb", title: "Kurser", text: "Alle dine forløb. De åbner ét ad gangen, så du altid ved, hvad der er næste skridt." },
-  { who: "miwa", target: "/playbook", title: "Playbook", text: "Færdige prompts og skabeloner til dit arbejde. Kopiér dem, eller prøv dem i øvemiljøet." },
-  { who: "miwa", target: "/sandkasse", title: "Øvemiljø", text: "Her øver du dig i et sikkert miljø med en fiktiv virksomhed, så du ikke kan gøre noget forkert." },
-  { who: "sofia", target: "/praestationer", title: "Præstationer", text: "Her ser du dine point, dine badges og hvor langt du er nået." },
+  { who: "sofia", target: "mine-kurser", title: "Mine kurser", text: "Dine forløb og hvor langt du er. Forløbene åbner ét ad gangen, så du altid ved, hvad der er næste skridt." },
+  { who: "miwa", target: "dagens-oevelse", title: "Dagens øvelse", text: "Hver dag en lille opgave, du kan løse på få minutter. Det er sådan, det sætter sig." },
+  { who: "sofia", target: "fra-leder", title: "Fra din leder", text: "Her står det, din leder gerne vil have, at du gør, og hvornår det skal være klaret." },
+  { who: "miwa", target: "bund-oevemiljoe", title: "Øvemiljø", text: "Et sikkert sted at øve med en fiktiv virksomhed. Du kan ikke gøre noget forkert her." },
+  { who: "miwa", target: "bund-playbook", title: "Playbook", text: "Færdige prompts og skabeloner til dit arbejde. Kopiér dem, eller prøv dem i øvemiljøet." },
+  { who: "sofia", target: "/hjem", title: "Menuen", text: "Øverst finder du alt. Dashboard bringer dig altid tilbage hertil." },
+  { who: "sofia", target: "/forloeb", title: "Kurser", text: "Alle dine forløb samlet, med din læringstid for ugen." },
+  { who: "miwa", target: "/playbook", title: "Playbook", text: "Søg efter en opgave, fx mødereferat eller tilbud, og få en færdig prompt." },
+  { who: "miwa", target: "/sandkasse", title: "Øvemiljø", text: "Her øver du i noget, der ligner de rigtige AI-værktøjer." },
+  { who: "sofia", target: "/praestationer", title: "Præstationer", text: "Dine point, dine badges, dit niveau og dine certifikater." },
+  { who: "miwa", target: "miwa", title: "Her finder du mig", text: "Tryk på Spørg Miwa, så åbner jeg ved siden af den side, du er på. Du kan spørge mig fra alle sider." },
   { who: "sofia", target: "streak", title: "Dage i træk", text: "Flammen tæller de dage, du har lært noget. Én lektion om dagen holder den i live." },
-  { who: "miwa", target: "miwa", title: "Her finder du mig", text: "Tryk på Spørg Miwa her i toppen, så åbner jeg ved siden af den side, du er på. Du kan spørge mig om alt, fra alle sider." },
-  { who: "sofia", target: "profil", title: "Din profil", text: "Indstillinger, hjælp og invitationer til kolleger. Du kan altid tage turen igen fra Hjælp." },
-  { who: "sofia", title: "Klar?", text: "Det var det. Lad os tage din første lektion sammen." },
+  { who: "miwa", target: "soeg", title: "Søg", text: "Leder du efter hjælp til noget bestemt, så søg her." },
+  { who: "sofia", target: "notif", title: "Notifikationer", text: "Påmindelser, beskeder og nyt fra din leder lander her." },
+  { who: "sofia", target: "profil-menu", title: "Din profil", text: "Under dit billede ligger Indstillinger med konto, læring, abonnement og privatliv, Hjælp og invitationer til kolleger. Herfra kan du også tage turen igen." },
+  { who: "sofia", title: "Klar?", text: "Det var det hele. Lad os tage din første lektion sammen." },
 ];
 
 function Face({ who, size }: { who: Who; size: number }) {
@@ -53,14 +63,15 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   const target = s?.target;
   useLayoutEffect(() => {
     if (!open) return;
+    // The profile menu is opened for its own step and closed again for the others.
+    window.dispatchEvent(new CustomEvent("mf-tour-menu", { detail: target === "profil-menu" }));
     const measure = () => { const el = target ? document.querySelector(`[data-tour="${target}"]`) : null; setRect(el ? el.getBoundingClientRect() : null); };
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- measuring the spotlighted element in the DOM
-    measure();
+    const id = window.setTimeout(measure, target === "profil-menu" ? 60 : 0);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => { window.clearTimeout(id); window.removeEventListener("resize", measure); };
   }, [open, target]);
 
-  const close = () => { setOpen(false); try { localStorage.setItem(KEY, "1"); } catch { /* private mode */ } };
+  const close = () => { setOpen(false); window.dispatchEvent(new CustomEvent("mf-tour-menu", { detail: false })); try { localStorage.setItem(KEY, "1"); } catch { /* private mode */ } };
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") setI((x) => Math.min(all.length - 1, x + 1)); if (e.key === "ArrowLeft") setI((x) => Math.max(0, x - 1)); };
@@ -72,15 +83,20 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   const last = i === all.length - 1;
   const pad = 8;
   // Bubble below the spotlight (or centred when the step has no target).
+  const below = rect && rect.bottom + 280 < window.innerHeight;
   const bubble: React.CSSProperties = rect
-    ? { top: Math.min(rect.bottom + 16, window.innerHeight - 260), left: Math.max(16, Math.min(rect.left + rect.width / 2 - 200, window.innerWidth - 416)) }
+    ? below
+      ? { top: rect.bottom + 16, left: Math.max(16, Math.min(rect.left + rect.width / 2 - 200, window.innerWidth - 416)) }
+      : rect.top > 300
+        ? { top: Math.max(16, rect.top - 16 - 250), left: Math.max(16, Math.min(rect.left + rect.width / 2 - 200, window.innerWidth - 416)) }
+        : { top: Math.max(16, rect.top), left: Math.max(16, rect.left - 416) }
     : { top: "50%", left: "50%", transform: "translate(-50%, -50%)" };
 
   return (
     <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label="Rundvisning">
       {/* Dark overlay with a hole around the target */}
       {rect ? (
-        <div className="pointer-events-none fixed rounded-[16px] ring-2 ring-[#FF7A2F] transition-all duration-300" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 9999px rgba(26,15,12,.62)" }} />
+        <div className="pointer-events-none fixed rounded-[16px] transition-all duration-300" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #FF7A2F, 0 0 28px 6px rgba(255,122,47,.55), 0 0 0 9999px rgba(26,15,12,.62)" }} />
       ) : (
         <div className="fixed inset-0 bg-[#1a0f0c]/62" />
       )}

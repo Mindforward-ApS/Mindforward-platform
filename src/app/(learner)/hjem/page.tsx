@@ -64,7 +64,7 @@ async function Content() {
 
       <div className="grid shrink-0 gap-5 lg:grid-cols-2">
         {/* Mine kurser */}
-        <section>
+        <section data-tour="mine-kurser">
           <div className="flex items-baseline justify-between"><h2 className="text-[22px] font-extrabold tracking-[-0.02em]">Mine kurser</h2><Link href="/forloeb" className="inline-flex items-center gap-1 text-[13.5px] font-semibold hover:underline">Se alle kurser<ArrowRightIcon size={13} weight="bold" /></Link></div>
           <ul className="mt-[clamp(6px,1.3vh,12px)] flex flex-col gap-[clamp(4px,1.1vh,12px)]">
             {mine.map((k, i) => {
@@ -91,12 +91,12 @@ async function Content() {
         <section className="lg:border-l lg:border-[#201613]/10 lg:pl-5">
           <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">I dag</h2>
           <div className="mt-[clamp(6px,1.3vh,12px)] flex flex-col gap-[clamp(6px,1.3vh,12px)]">
-            <div className={`${CARD} flex items-center gap-4 p-3`}>
+            <div data-tour="dagens-oevelse" className={`${CARD} flex items-center gap-4 p-3`}>
               <span className="relative h-[72px] w-[124px] shrink-0 overflow-hidden rounded-[12px]"><Image src="/img/kort-mails.webp" alt="" fill sizes="124px" className="object-cover" /></span>
               <span className="min-w-0 flex-1 leading-tight"><b className="block text-[18px] font-extrabold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
               <Link href="/sandkasse" className={OUTLINE}>Start øvelse<ArrowRightIcon size={13} weight="bold" /></Link>
             </div>
-            <div className={`${CARD} flex items-center gap-4 p-4`}>
+            <div data-tour="fra-leder" className={`${CARD} flex items-center gap-4 p-4`}>
               <span className="min-w-0 flex-1 leading-tight"><b className="block text-[18px] font-extrabold">Fra din leder</b><b className="mt-1 block text-[14.5px]">Gennemfør lektion {current.done + 1}</b><span className="mt-0.5 block text-[13px] text-heading/65">En del af jeres AI-kompetenceforløb for teamet.</span></span>
               <Link href={current.href} className={OUTLINE}>Inden fredag</Link>
             </div>
@@ -106,8 +106,8 @@ async function Content() {
 
       {/* Bottom row */}
       <div className="grid shrink-0 gap-5 border-t border-[#201613]/10 pt-[clamp(10px,2vh,20px)] lg:grid-cols-2">
-        <div className="flex items-center justify-between gap-4 px-2"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Øvemiljø</b><span className="mt-1 block text-[13.5px] text-heading/70">Træn det, du har lært, i praksis med realistiske opgaver.</span></span><Link href="/sandkasse" className={OUTLINE}>Gå til øvemiljø<ArrowRightIcon size={13} weight="bold" /></Link></div>
-        <div className="flex items-center justify-between gap-4 px-2 lg:border-l lg:border-[#201613]/10 lg:pl-5"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Playbook</b><span className="mt-1 block text-[13.5px] text-heading/70">Færdige AI-skabeloner, prompts og workflows til dit arbejde.</span></span><Link href="/playbook" className={OUTLINE}>Åbn Playbook<ArrowRightIcon size={13} weight="bold" /></Link></div>
+        <div data-tour="bund-oevemiljoe" className="flex items-center justify-between gap-4 px-2"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Øvemiljø</b><span className="mt-1 block text-[13.5px] text-heading/70">Træn det, du har lært, i praksis med realistiske opgaver.</span></span><Link href="/sandkasse" className={OUTLINE}>Gå til øvemiljø<ArrowRightIcon size={13} weight="bold" /></Link></div>
+        <div data-tour="bund-playbook" className="flex items-center justify-between gap-4 px-2 lg:border-l lg:border-[#201613]/10 lg:pl-5"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Playbook</b><span className="mt-1 block text-[13.5px] text-heading/70">Færdige AI-skabeloner, prompts og workflows til dit arbejde.</span></span><Link href="/playbook" className={OUTLINE}>Åbn Playbook<ArrowRightIcon size={13} weight="bold" /></Link></div>
       </div>
     </div>
   );
