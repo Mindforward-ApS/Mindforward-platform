@@ -105,7 +105,7 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
             const sub = done ? "Kursus fuldført" : c.locked ? `Starter efter: ${c.locked}` : c.status === "I gang" ? `Næste: Lektion ${c.done + 1}` : `${c.total} lektioner · ${fmtMin(c.minutes)}`;
             return (
               <li key={c.slug}>
-                <Link href={c.locked ? "/forloeb" : href(c)} aria-disabled={c.locked ? true : undefined} className={`flex h-full items-center gap-5 rounded-[18px] bg-pf-white p-3 transition ${c.locked ? "cursor-default" : "hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]"}`}>
+                <Link href={c.locked ? "/forloeb" : href(c)} aria-disabled={c.locked ? true : undefined} className={`flex h-full items-center gap-5 rounded-[18px] p-1.5 transition ${c.locked ? "cursor-default" : "hover:bg-pf-white"}`}>
                   <span className="relative h-full max-h-[150px] min-h-[64px] aspect-[16/9] shrink-0 overflow-hidden rounded-[12px]">
                     {c.img && <img src={c.img} alt="" className={`absolute inset-0 size-full object-cover ${c.locked ? "opacity-60 grayscale" : ""}`} />}
                     {c.locked && <span className="absolute inset-0 grid place-items-center"><span className="grid size-8 place-items-center rounded-full bg-[#201613]/75 text-pf-white"><LockSimpleIcon size={15} weight="fill" /></span></span>}
