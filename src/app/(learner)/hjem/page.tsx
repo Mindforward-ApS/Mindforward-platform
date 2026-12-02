@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BellRingingIcon, CaretLeftIcon, LockSimpleIcon, CaretRightIcon, ChatsCircleIcon, DotsThreeVerticalIcon, SparkleIcon } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeftIcon, LockSimpleIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER as COURSES } from "@/components/platform/kurser/lab-kurser";
-import { UgeKalender, VigtigstIDag } from "@/components/platform/oversigt/UgeKalender";
 import { demoStreak } from "@/components/platform/demo-data";
-import { avatarUrl } from "@/lib/avatar";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
@@ -29,15 +27,9 @@ async function Content() {
   // Same streak as Præstationer: the real one, otherwise the shared example.
   const real = await activityStreak(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId });
   const { streak, week } = real.streak ? real : demoStreak;
-  const src = avatarUrl(ctx.user);
-  const photo = src === "/img/profil-marco.webp";
-  const first = ctx.user.name?.trim().split(/\s+/)[0];
-  // Greeting by time of day in Danish time: before 10 Godmorgen, before 18 Goddag, otherwise Godaften.
-  const hour = Number(new Intl.DateTimeFormat("da-DK", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Copenhagen" }).format(new Date()));
-  const hello = hour < 10 ? "Godmorgen" : hour < 18 ? "Goddag" : "Godaften";
   return (
     <div data-pf-cream data-dash className="-mb-6 flex flex-col gap-4">
-      <div className="flex gap-4 pr-[340px]">
+      <div className="flex gap-4">
         <div className="flex flex-1 flex-col gap-4">
           {/* Hero (Marco 2026-12-02): his Sofia picture as the banner, the weekly goal on the dark left side. */}
           <section className="relative -mt-1 h-[210px] overflow-hidden rounded-[16px] bg-[#1a0f0c] text-white">
@@ -98,33 +90,6 @@ async function Content() {
             ))}
           </div>
         </div>
-        {/* Profile card on the right: only the photo with an orange ring. */}
-        <section className="fixed inset-y-0 right-0 z-30 flex w-[340px] flex-col items-center bg-white pt-14 text-[#201613]" style={{ boxShadow: "-1px 0 0 rgba(32,22,19,.06)" }}>
-          <h2 className="absolute left-6 top-5 text-[22px] font-bold tracking-[-0.02em] text-[#201613]">Din profil</h2>
-          <button type="button" aria-label="Mere" className="absolute right-4 top-4 grid size-9 place-items-center rounded-full text-[#201613]/70 hover:bg-[#f3eeeb] hover:text-[#201613]"><DotsThreeVerticalIcon size={22} weight="bold" /></button>
-          {/* Orange progress ring, not full: how far you are toward today's goal. */}
-          <span className="relative size-[116px] rounded-full" style={{ boxShadow: "0 14px 28px -12px rgba(32,22,19,.25)" }}>
-            <svg viewBox="0 0 116 116" className="absolute inset-0 size-full rotate-90" aria-hidden>
-              <defs><linearGradient id="profilRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#FFC542" /><stop offset=".5" stopColor="#FF7A2F" /><stop offset="1" stopColor="#EC333B" /></linearGradient></defs>
-              <circle cx="58" cy="58" r="53" fill="none" stroke="#f3eeeb" strokeWidth="3" />
-              <circle cx="58" cy="58" r="53" fill="none" stroke="url(#profilRing)" strokeWidth="5" strokeLinecap="round" strokeDasharray={2 * Math.PI * 53} strokeDashoffset={2 * Math.PI * 53 * (1 - 0.65)} />
-            </svg>
-            {src ? <img src={src} alt="" className="absolute inset-[9px] size-[98px] rounded-full object-cover shadow-[0_8px_18px_-8px_rgba(32,22,19,.35)]" /> : <span className="absolute inset-[9px] grid place-items-center rounded-full bg-[#201613] text-[26px] font-semibold text-white">{(first ?? "?")[0]}</span>}
-          </span>
-          <p className="mt-4 text-[19px] font-bold tracking-[-0.01em] text-[#201613]">{hello}, {photo ? "Marco Nielsen" : ctx.user.name || ctx.user.email}</p>
-          <p className="mt-1 max-w-[250px] text-center text-[14.5px] font-medium leading-snug text-[#201613]/75">Er du klar til en ny dag? Alt er, som da du forlod det.</p>
-          {/* Three round shortcuts: notifications, messages, Miwa. */}
-          <div className="mt-4 flex gap-3">
-            {([[BellRingingIcon, "Notifikationer", "/beskeder", true], [ChatsCircleIcon, "Beskeder", "/beskeder", false], [SparkleIcon, "Spørg Miwa", "/miwa", false]] as const).map(([Icon, label, href, dot]) => (
-              <Link key={label} href={href} aria-label={label} title={label} className="relative grid size-11 place-items-center rounded-full bg-white text-[#201613] shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_18px_-8px_rgba(32,22,19,.35),0_0_0_1px_rgba(32,22,19,.1)]">
-                <Icon size={22} weight="duotone" />
-                {dot && <span className="absolute right-2.5 top-2.5 size-2 rounded-full ring-2 ring-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} />}
-              </Link>
-            ))}
-          </div>
-          <div className="mt-4 w-full border-t border-[#201613]/[0.07] pt-3"><UgeKalender /></div>
-          <div className="mt-3 w-full border-t border-[#201613]/[0.07] pt-3"><VigtigstIDag /></div>
-        </section>
       </div>
     </div>
   );
