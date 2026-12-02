@@ -46,16 +46,16 @@ const frameUser = cache(async () => {
 });
 
 // Streak for the top bar: the real one, otherwise the shared example (same as Dashboard and Præstationer).
-async function frameStreak(): Promise<number> {
+async function frameStreak(): Promise<{ streak: number; week: boolean[] }> {
   const ctx = await getAuthContext().catch(() => null);
   const orgId = ctx?.session.activeOrganizationId;
-  if (!ctx || !orgId) return demoStreak.streak;
+  if (!ctx || !orgId) return demoStreak;
   const r = await activityStreak(db(), { userId: ctx.user.id, organizationId: orgId }).catch(() => null);
-  return r?.streak || demoStreak.streak;
+  return r?.streak ? r : demoStreak;
 }
 
 async function Top() {
-  const [user, streak] = await Promise.all([frameUser(), frameStreak()]);
+  const [user, { streak, week }] = await Promise.all([frameUser(), frameStreak()]);
   const preview = process.env.PREVIEW_AUTO_LOGIN === "1" && process.env.VERCEL_ENV !== "production";
   // First-login tour by Sofia and Miwa; in the frame so it can walk across pages.
   const first = user?.name.split(/\s+/)[0] ?? "";
@@ -66,6 +66,7 @@ async function Top() {
     <TopNav
       user={user && { name: user.name, photo: user.photo, initials: user.initials, role: user.role, isCompanyAdmin: user.isCompanyAdmin }}
       streak={streak}
+      week={week}
       preview={preview}
       logo={<MindforwardLogo size={26} />}
       invite={<InviteButton isCompanyAdmin={Boolean(user?.isCompanyAdmin)} />}

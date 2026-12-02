@@ -53,11 +53,12 @@ function MenuLink({ i, onClick }: { i: Item; onClick: () => void }) {
 
 export interface TopNavUser { name: string; photo: string | null; initials: string; role: string; isCompanyAdmin: boolean }
 
-export function TopNav({ user, streak, logo, preview, invite }: { user: TopNavUser | null; streak: number; logo: ReactNode; preview: boolean; invite: ReactNode }) {
+export function TopNav({ user, streak, week, logo, preview, invite }: { user: TopNavUser | null; streak: number; week: boolean[]; logo: ReactNode; preview: boolean; invite: ReactNode }) {
   const path = usePathname();
   const [more, setMore] = useState(false);
   const [me, setMe] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [days, setDays] = useState(false); // streak hovered: the week opens in the bar and Spørg Miwa steps aside
   const moreActive = MORE.some((i) => hit(path, i));
   // The guided tour opens the profile menu to show what is inside it.
   useEffect(() => { const f = (e: Event) => setMe((e as CustomEvent<boolean>).detail); window.addEventListener("mf-tour-menu", f); return () => window.removeEventListener("mf-tour-menu", f); }, []);
@@ -81,8 +82,21 @@ export function TopNav({ user, streak, logo, preview, invite }: { user: TopNavUs
 
       {/* Right side */}
       <div className="ml-auto flex items-center gap-1">
-        <MiwaButton />
-        <Link href="/praestationer" data-tour="streak" className="mr-1 hidden h-10 items-center gap-1.5 rounded-full px-3 text-[14.5px] font-semibold hover:bg-pf-white/[0.07] sm:inline-flex" title="Dage i træk"><FireIcon size={20} weight="fill" className="text-[#FF7A2F]" />{streak} {streak === 1 ? "dag" : "dage"}</Link>
+        <div className={days ? "hidden" : "contents"}><MiwaButton /></div>
+        {/* Streak (Marco 2026-12-02): hover shows all 7 days right here in the bar; Spørg Miwa hides meanwhile. */}
+        <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`mr-1 hidden h-10 items-center gap-1.5 rounded-full px-3 text-[14.5px] font-semibold transition sm:inline-flex ${days ? "bg-pf-white/[0.08]" : "hover:bg-pf-white/[0.07]"}`} title="Dage i træk">
+          <FireIcon size={20} weight="fill" className="text-[#FF7A2F]" />{streak} {streak === 1 ? "dag" : "dage"}
+          {days && (
+            <span className="ml-2 flex items-center gap-2.5 border-l border-pf-white/15 pl-3" aria-label="Ugen">
+              {["M", "T", "O", "T", "F", "L", "S"].map((d, k) => (
+                <span key={k} className="flex flex-col items-center leading-none">
+                  <FireIcon size={16} weight="fill" className={week[k] ? "text-[#FF7A2F] drop-shadow-[0_0_6px_rgba(255,122,47,.7)]" : "text-pf-white/20"} />
+                  <span className={`mt-0.5 text-[10px] ${week[k] ? "text-pf-white" : "text-pf-white/45"}`}>{d}</span>
+                </span>
+              ))}
+            </span>
+          )}
+        </Link>
         <Link href="/hjaelp" data-tour="soeg" aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><MagnifyingGlassIcon size={21} /></Link>
         <Link href="/beskeder" data-tour="notif" aria-label="Notifikationer" className="relative grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><BellIcon size={21} /><span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#241814]" style={{ background: ORANGE }} /></Link>
         {user && (
