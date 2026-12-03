@@ -19,8 +19,8 @@ import { BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
 export interface PraestationerData { streak: number; week: boolean[]; lessonsDone: number }
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
-const TILE = "rounded-[14px] border border-[var(--pf-ebe4e0)] bg-[#fafafa]";
+// No card frames (Marco 2026-12-03): sections sit on the white page, split by thin lines.
+const CARD = "";
 const nf = new Intl.NumberFormat("da-DK");
 
 // Level ladder and points, the same numbers as the sidebar card ("160 point til Øvet") and the leaderboard.
@@ -146,7 +146,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   ];
 
   return (
-    <div className="grid grid-cols-12 gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:grid-rows-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.1fr)]">
+    <div className="grid grid-cols-12 gap-x-0 gap-y-0 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:grid-rows-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.1fr)]">
       <h1 className="sr-only">Præstationer</h1>
 
       {/* Overall progress */}
@@ -168,11 +168,11 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Numbers */}
-      <section className={`${CARD} col-span-4 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} border-l border-[#ececef] col-span-4 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Dine præstationer i tal" />
-        <div className="mt-3 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-3">
+        <div className="mt-2 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-6">
           {stats.map(({ v, t }) => (
-            <div key={t} className={`${TILE} flex items-center px-4`}>
+            <div key={t} className="flex items-center border-b border-[#ececef] [&:nth-child(n+3)]:border-0">
               <span className="min-w-0 leading-tight"><b className="block text-[22px] font-extrabold tracking-[-0.02em]">{v}</b><span className="block whitespace-nowrap text-[12.5px] text-heading/65">{t}</span></span>
             </div>
           ))}
@@ -180,7 +180,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Next goal */}
-      <section className={`${CARD} col-span-3 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} border-l border-[#ececef] col-span-3 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Dit næste mål" />
         <div className="flex min-h-0 flex-1 items-center gap-4">
           <HexBadge Icon={RocketLaunchIcon} tone="ember" size={84} />
@@ -194,14 +194,14 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Your forløb */}
-      <section className={`${CARD} col-span-5 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} border-t border-[#ececef] col-span-5 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Dine forløb" more="Se alle" href="/forloeb" />
         <div className="mt-3 grid min-h-0 flex-1 grid-cols-3 gap-3">
           {LAB_KURSER.slice(0, 3).map((k) => (
-            <Link key={k.t} href={k.href} className={`${TILE} flex min-h-0 flex-col overflow-hidden p-2 transition hover:-translate-y-px`}>
-              <span className="relative block min-h-0 flex-1 overflow-hidden rounded-[10px]"><Image src={k.img} alt="" fill sizes="160px" className="object-cover object-top" /></span>
-              <b className="mt-2 block truncate px-1 text-[13px] font-bold">{k.t}</b>
-              <span className="mt-1.5 flex items-center gap-2 px-1 pb-0.5">
+            <Link key={k.t} href={k.href} className="flex min-h-0 flex-col transition hover:opacity-90">
+              <span className="relative block min-h-0 flex-1 overflow-hidden rounded-[10px]"><Image src={k.img} alt="" fill sizes="160px" className="object-cover object-left-top" /></span>
+              <b className="mt-2 block truncate text-[13px] font-semibold">{k.t}</b>
+              <span className="mt-1.5 flex items-center gap-2">
                 <span className="flex-1"><Bar pct={(k.done / k.total) * 100} /></span>
                 <span className="text-[11.5px] font-semibold text-heading/70">{k.done} / {k.total}</span>
               </span>
@@ -211,13 +211,13 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Badges: one big card over the last two rows (Marco 2026-12-01: there will be many more than 5). Scrolls on its own. */}
-      <div className="col-span-7 flex min-h-0 flex-col gap-3.5 lg:row-span-2">
+      <div className="col-span-7 flex min-h-0 flex-col border-l border-t border-[#ececef] lg:row-span-2">
       <section data-tour="pr-badges" className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-4`}>
         <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} more="Se dine certifikater" href="/certifikater" />
         {/* Two rows visible, the rest scrolls inside the card. */}
         <div className="mt-3 grid min-h-0 flex-1 auto-rows-[calc((100%-0.75rem)/2)] grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
           {BADGES.map(({ t, Icon, tone }) => (
-            <div key={t} className={`${TILE} flex flex-col items-center justify-center gap-2.5`}>
+            <div key={t} className="flex flex-col items-center justify-center gap-2.5">
               <HexBadge Icon={Icon} tone={tone} size={50} />
               <b className={`px-1 text-center text-[12.5px] font-bold leading-tight ${tone === "lock" ? "text-heading/50" : ""}`}>{t}</b>
             </div>
@@ -226,7 +226,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Streak under the badges (Marco 2026-12-01), the same strip and number as the Dashboard. */}
-      <section data-tour="pr-streak" className={`${CARD} flex shrink-0 items-center gap-6 px-6 py-3.5`}>
+      <section data-tour="pr-streak" className={`${CARD} border-t border-[#ececef] flex shrink-0 items-center gap-6 px-6 py-3.5`}>
         <div className="shrink-0 leading-tight"><b className="block text-[20px] font-bold tracking-[-0.02em]">{streak} {streak === 1 ? "dag" : "dage"} i træk</b><span className="text-[13px] text-heading/55">Bliv ved, du er godt i gang</span></div>
         <div className="grid flex-1 grid-cols-7 gap-2">
           {["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"].map((d, i) => (
@@ -240,7 +240,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </div>
 
       {/* Recent */}
-      <section className={`${CARD} col-span-5 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} border-t border-[#ececef] col-span-5 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Seneste præstationer" />
         <ul className="mt-1 flex min-h-0 flex-1 flex-col justify-between">
           {recent.map(({ t, s, when }) => (
