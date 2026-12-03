@@ -1,11 +1,10 @@
 "use client";
 
-// Search in the top bar (Marco 2026-12-02: "samme koncept som med streak"): the magnifier opens a field right in the
-// bar; Spørg Miwa and the streak step aside while it is open. It finds pages, courses and Playbook templates as you
-// type; Enter with no match searches the help center. Esc or clicking outside closes it.
+// Search in the top bar (Marco 2026-12-03): one wide field, always visible in the middle of the bar. It finds pages,
+// courses and Playbook templates as you type; Enter with no match searches the help center. Esc closes the results.
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { PLAYS } from "@/components/platform/playbook/Playbook";
 
@@ -43,22 +42,19 @@ export function TopSearch({ open, onOpen, onClose }: { open: boolean; onOpen: ()
     return () => document.removeEventListener("mousedown", down);
   }, [open, onClose]);
 
-  const go = (href: string) => { setQ(""); onClose(); router.push(href); };
+  const go = (href: string) => { setQ(""); onClose(); input.current?.blur(); router.push(href); };
   const submit = () => { if (hits[at]) go(hits[at].href); else if (q.trim()) go(`/hjaelp?q=${encodeURIComponent(q.trim())}`); };
 
-  if (!open)
-    return <button type="button" data-tour="soeg" onClick={onOpen} aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06]"><MagnifyingGlassIcon size={21} /></button>;
-
+  // Always visible in the middle of the bar; the orange round button searches.
   return (
-    <div ref={box} data-tour="soeg-aaben" className="relative">
-      <form role="search" onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex h-10 w-[360px] items-center gap-2 rounded-full bg-[#f4f4f5] pl-3.5 pr-1.5 ring-1 ring-[#e6e6e9] focus-within:ring-[#FF7A2F]">
-        <MagnifyingGlassIcon size={18} className="shrink-0 text-[#141416]/70" />
+    <div ref={box} data-tour="soeg-aaben" className="relative hidden min-w-0 max-w-[560px] flex-1 lg:block">
+      <form role="search" onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex h-11 items-center gap-2 rounded-full border border-[#dcdce0] bg-pf-white pl-5 pr-1 transition focus-within:border-[#FF7A2F]">
         <label htmlFor="top-q" className="sr-only">Søg</label>
-        <input ref={input} id="top-q" value={q} autoComplete="off" onChange={(e) => { setQ(e.target.value); setAt(0); }} onKeyDown={(e) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowDown") { e.preventDefault(); setAt((a) => Math.min(a + 1, hits.length - 1)); } if (e.key === "ArrowUp") { e.preventDefault(); setAt((a) => Math.max(a - 1, 0)); } }} placeholder="Søg i kurser, Playbook og sider …" className="min-w-0 flex-1 bg-transparent text-[14px] text-[#141416] outline-none placeholder:text-[#141416]/45" />
-        <button type="button" onClick={onClose} aria-label="Luk søgning" className="grid size-7 place-items-center rounded-full text-[#141416]/70 hover:bg-[#141416]/[0.06] hover:text-[#141416]"><XIcon size={14} weight="bold" /></button>
+        <input ref={input} id="top-q" data-tour="soeg" value={q} autoComplete="off" onFocus={onOpen} onChange={(e) => { setQ(e.target.value); setAt(0); }} onKeyDown={(e) => { if (e.key === "Escape") { setQ(""); onClose(); input.current?.blur(); } if (e.key === "ArrowDown") { e.preventDefault(); setAt((a) => Math.min(a + 1, hits.length - 1)); } if (e.key === "ArrowUp") { e.preventDefault(); setAt((a) => Math.max(a - 1, 0)); } }} placeholder="Hvad vil du lære?" className="min-w-0 flex-1 bg-transparent text-[15px] text-[#141416] outline-none placeholder:text-[#141416]/50" />
+        <button type="submit" aria-label="Søg" className="grid size-9 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}><MagnifyingGlassIcon size={17} weight="bold" /></button>
       </form>
-      {q.trim() && (
-        <ul role="listbox" className="absolute right-0 top-[calc(100%+10px)] z-50 w-[360px] rounded-[14px] border border-[#e6e6e9] bg-pf-white p-1.5 shadow-[0_18px_40px_-16px_rgba(20,20,22,.25)]">
+      {open && q.trim() && (
+        <ul role="listbox" className="absolute inset-x-0 top-[calc(100%+8px)] z-50 rounded-[14px] border border-[#e6e6e9] bg-pf-white p-1.5 shadow-[0_18px_40px_-16px_rgba(20,20,22,.25)]">
           {hits.map((h, k) => (
             <li key={h.href + h.t}>
               <button type="button" role="option" aria-selected={k === at} onMouseEnter={() => setAt(k)} onClick={() => go(h.href)} className={`flex w-full items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-left ${k === at ? "bg-[#141416]/[0.05]" : ""}`}>

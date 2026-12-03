@@ -1,8 +1,7 @@
 "use client";
 
-// Top navigation (Marco 2026-12-02 reference): the sidebar became a dark top bar. Logo left, the main items in a row
-// (active item filled orange), "Mere" for the rest, and on the right the streak, search, notifications and the
-// profile with its menu (Indstillinger, Hjælp, invite, and in the preview the Medarbejder/Admin switch).
+// Top navigation (Marco 2026-12-03, simple like the reference): white bar, logo, text-only main items, one wide
+// search field in the middle, and small icons on the right (Miwa, streak, notifications, profile with its menu).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -68,7 +67,7 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
   const [more, setMore] = useState(false);
   const [me, setMe] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [search, setSearch] = useState(false); // search open: Spørg Miwa and the streak step aside
+  const [search, setSearch] = useState(false); // search field focused: results drop down under it
   const [days, setDays] = useState(false);
   const [bell, setBell] = useState(false);
   const [unread, setUnread] = useState(NOTES.filter((n) => n.nyt).length); // streak hovered: the week opens in the bar and Spørg Miwa steps aside
@@ -81,30 +80,31 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
     window.addEventListener("mf-tour-ui", f);
     return () => window.removeEventListener("mf-tour-ui", f);
   }, []);
-  // Active item (Marco 2026-12-02): no orange pill; the icon glows orange and the label turns dark.
-  const pill = (on: boolean) => `inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-[14.5px] font-semibold transition ${on ? "text-[#141416]" : "text-[#141416]/65 hover:bg-[#141416]/[0.05] hover:text-[#141416]"}`;
+  // Simple bar (Marco 2026-12-03): text-only items, the active one dark with a thin orange line under it.
+  const pill = (on: boolean) => `relative inline-flex h-[72px] shrink-0 items-center px-3 text-[15px] transition ${on ? "font-medium text-[#141416] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:rounded-full after:bg-[#FF7A2F]" : "text-[#141416]/65 hover:text-[#141416]"}`;
 
   return (
     <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 border-b border-[#ececef] bg-pf-white text-[#141416] lg:px-6">
       <button type="button" onClick={() => setMobile(true)} aria-label="Åbn menu" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06] lg:hidden"><ListIcon size={22} /></button>
-      <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-2 shrink-0">{logo}</Link>
-      <span aria-hidden className="mx-3 hidden h-7 w-px bg-[#141416]/15 lg:block" />
+      <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-4 shrink-0">{logo}</Link>
 
       {/* Main items */}
-      <nav aria-label="Hovedmenu" className="hidden min-w-0 items-center gap-1 lg:flex">
-        {MAIN.map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={pill(on)}><i.Icon size={20} weight={on ? "fill" : "regular"} className={on ? "text-[#FF7A2F] drop-shadow-[0_0_8px_rgba(255,122,47,.85)]" : ""} />{i.label}</Link>; })}
+      <nav aria-label="Hovedmenu" className="hidden shrink-0 items-center lg:flex">
+        {MAIN.map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={pill(on)}>{i.label}</Link>; })}
         {MORE.length > 0 && <div className="relative">
           <button type="button" data-tour="mere" onClick={() => setMore((o) => !o)} aria-expanded={more} className={pill(moreActive)} style={moreActive ? { background: ORANGE } : undefined}>Mere<CaretDownIcon size={13} weight="bold" /></button>
           <Menu open={more} onClose={() => setMore(false)} className="left-0">{MORE.map((i) => <MenuLink key={i.href} i={i} onClick={() => setMore(false)} />)}</Menu>
         </div>}
       </nav>
 
-      {/* Right side */}
-      <div className="ml-auto flex items-center gap-1">
-        <div className={days || search ? "hidden" : "contents"}><MiwaButton /></div>
+      <div className="flex min-w-0 flex-1 justify-center px-4"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
+
+      {/* Right side: small icons only */}
+      <div className="ml-auto flex shrink-0 items-center gap-1">
+        <div className={days ? "hidden" : "contents"}><MiwaButton /></div>
         {/* Streak (Marco 2026-12-02): hover shows all 7 days right here in the bar; Spørg Miwa hides meanwhile. */}
-        {!search && <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`mr-1 hidden h-10 items-center gap-1.5 rounded-full px-3 text-[14.5px] font-semibold transition sm:inline-flex ${days ? "bg-[#141416]/[0.05]" : "hover:bg-[#141416]/[0.05]"}`} title="Dage i træk">
-          <FireIcon size={20} weight="fill" className="text-[#FF7A2F]" />{streak} {streak === 1 ? "dag" : "dage"}
+        <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`hidden h-10 items-center gap-1 rounded-full px-2.5 text-[15px] font-medium transition sm:inline-flex ${days ? "bg-[#141416]/[0.05]" : "hover:bg-[#141416]/[0.05]"}`} title="Dage i træk">
+          <FireIcon size={22} weight="fill" className="text-[#FF7A2F]" />{streak}<span className="sr-only"> {streak === 1 ? "dag" : "dage"} i træk</span>
           {days && (
             <span className="ml-2 flex items-center gap-2.5 border-l border-[#e6e6e9] pl-3" aria-label="Ugen">
               {["M", "T", "O", "T", "F", "L", "S"].map((d, k) => (
@@ -115,12 +115,11 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
               ))}
             </span>
           )}
-        </Link>}
-        <TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} />
+        </Link>
         {/* Notifications (Marco 2026-12-02): the bell drops down the latest ones right under it. Example content. */}
         <div className="relative">
           <button type="button" data-tour="notif" onClick={() => { setBell((o) => !o); setUnread(0); }} aria-expanded={bell} aria-label={unread ? `Notifikationer, ${unread} nye` : "Notifikationer"} className={`relative grid size-10 place-items-center rounded-full ${bell ? "bg-[#141416]/[0.06]" : "hover:bg-[#141416]/[0.06]"}`}>
-            <BellIcon size={21} />{unread > 0 && <span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-pf-white" style={{ background: ORANGE }} />}
+            <BellIcon size={23} />{unread > 0 && <span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-pf-white" style={{ background: ORANGE }} />}
           </button>
           <Menu open={bell} onClose={() => setBell(false)} tour="notif-menu" className="right-0 w-[360px]">
             <div className="flex items-center justify-between px-3 pb-1.5 pt-1"><b className="text-[14px]">Notifikationer</b><span className="text-[12px] text-[#141416]/50">Seneste</span></div>
@@ -138,9 +137,8 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
         </div>
         {user && (
           <div className="relative ml-1">
-            <button type="button" data-tour="profil" onClick={() => setMe((o) => !o)} aria-expanded={me} aria-label="Din profil" className="flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 hover:bg-[#141416]/[0.06]">
+            <button type="button" data-tour="profil" onClick={() => setMe((o) => !o)} aria-expanded={me} aria-label="Din profil" className="flex items-center rounded-full p-0.5 hover:bg-[#141416]/[0.06]">
               {user.photo ? <img src={user.photo} alt="" className="size-9 rounded-full object-cover ring-2 ring-[#e6e6e9]" /> : <span className="grid size-9 place-items-center rounded-full bg-[#141416]/[0.08] text-[12px] font-semibold">{user.initials}</span>}
-              <CaretDownIcon size={13} weight="bold" className="text-[#141416]/80" />
             </button>
             <Menu open={me} onClose={() => setMe(false)} tour="profil-menu" className="right-0 w-[260px]">
               <div className="px-3 pb-2 pt-1.5 leading-tight"><b className="block truncate text-[14px]">{user.name}</b><span className="text-[12px] text-[#141416]/55">{user.role}</span></div>
