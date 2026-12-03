@@ -26,7 +26,6 @@ async function Content() {
 
   const current = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
   const nextLesson = demoCourse(current.slug)?.lessons[current.done];
-  const pct = Math.round((current.done / current.total) * 100);
   const mine = LAB_KURSER.slice(0, 3);
 
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
@@ -44,13 +43,11 @@ async function Content() {
           <div className="relative flex h-full max-w-[640px] flex-col justify-center px-10">
             <h2 className="text-[clamp(26px,4.4vh,38px)] font-extrabold leading-[1.05] tracking-[-0.03em]" style={{ color: "#fff" }}>{current.t}</h2>
             {nextLesson && <p className="mt-1.5 text-[16px] text-white/85">Lektion {current.done + 1} · {nextLesson.t}</p>}
-            <p className="mt-2 flex items-center gap-3 text-[13px] text-white/75 [@media(max-height:800px)]:hidden">
-              {nextLesson && <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1"><PlayIcon size={12} weight="fill" />{nextLesson.min} min</span>}
+            <p className="mt-1 text-[13px] text-white/75 [@media(max-height:800px)]:hidden">
               <span>Sidst aktiv: for 2 timer siden</span>
             </p>
-            <div className="mt-[clamp(8px,1.8vh,16px)] flex items-center gap-5">
+            <div className="mt-[clamp(10px,2vh,18px)] flex items-center">
               <Link href={current.href} className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(236,51,59,.7)] transition hover:-translate-y-px" style={{ background: ORANGE }}><PlayIcon size={15} weight="fill" />Fortsæt lektion</Link>
-              <span className="flex items-center gap-3 whitespace-nowrap text-[13px] text-white/80"><span className="h-2 w-[180px] overflow-hidden rounded-full bg-white/15"><span className="block h-full rounded-full" style={{ width: `${pct}%`, background: BAR }} /></span>{pct}% gennemført</span>
             </div>
           </div>
         </section>
