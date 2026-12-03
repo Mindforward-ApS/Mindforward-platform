@@ -11,13 +11,13 @@ export const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%
 export const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 export const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 export const BTN = "inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white transition hover:brightness-105 disabled:opacity-45";
-export const GHOST = "inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#201613]/20 bg-pf-white px-5 text-[14px] font-semibold transition hover:bg-[#faf7f5] disabled:opacity-45";
+export const GHOST = "inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#141416]/20 bg-pf-white px-5 text-[14px] font-semibold transition hover:bg-[#f7f7f8] disabled:opacity-45";
 
 export type Phase = "se" | "proev" | "videre";
 export const OUTCOME: Record<Outcome, { label: string; tone: string }> = {
   loest: { label: "Løst", tone: "bg-[#fff1c2] text-[#7a5600]" },
   naesten: { label: "Næsten", tone: "bg-[#ffe9da] text-[#b4461f]" },
-  proev_igen: { label: "Prøv igen", tone: "bg-[#f3eeeb] text-[#201613]/75" },
+  proev_igen: { label: "Prøv igen", tone: "bg-[#f0f0f2] text-[#141416]/75" },
 };
 export const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 

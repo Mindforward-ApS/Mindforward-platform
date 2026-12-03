@@ -29,20 +29,20 @@ export function Overblik() {
         </div>
       </section>
 
-      <section className={`${CARD} divide-y divide-[#f3eeeb]`}>
+      <section className={`${CARD} divide-y divide-[#f0f0f2]`}>
         {LEKTIONER.map((l) => {
           const s = status[l.slug] ?? {};
           const row = (
             <>
-              <span className={`grid size-9 shrink-0 place-items-center rounded-full text-[13px] font-bold ${s.gennemfoert ? "text-pf-white" : "border border-[#201613]/20"}`} style={s.gennemfoert ? { background: ORANGE } : undefined}>{s.gennemfoert ? <CheckIcon size={15} weight="bold" /> : l.nr}</span>
+              <span className={`grid size-9 shrink-0 place-items-center rounded-full text-[13px] font-bold ${s.gennemfoert ? "text-pf-white" : "border border-[#141416]/20"}`} style={s.gennemfoert ? { background: ORANGE } : undefined}>{s.gennemfoert ? <CheckIcon size={15} weight="bold" /> : l.nr}</span>
               <span className="min-w-0 flex-1 leading-tight"><b className={`block text-[15px] ${l.href ? "" : "text-heading/45"}`}>Lektion {l.nr}: {l.titel}</b><span className="mt-0.5 block text-[12.5px] text-heading/55">{l.type}{l.href ? ` · ca. ${l.min} min` : ""}</span></span>
               <span className="flex shrink-0 gap-1.5">
-                {s.gennemfoert && <span className="rounded-full bg-[#f3eeeb] px-2.5 py-0.5 text-[12px] font-semibold text-heading/75">Gennemført</span>}
+                {s.gennemfoert && <span className="rounded-full bg-[#f0f0f2] px-2.5 py-0.5 text-[12px] font-semibold text-heading/75">Gennemført</span>}
                 {s.loest && <span className="rounded-full bg-[#fff1c2] px-2.5 py-0.5 text-[12px] font-bold text-[#7a5600]">Løst</span>}
               </span>
             </>
           );
-          return <div key={l.slug}>{l.href ? <Link href={l.href} className="flex items-center gap-4 px-5 py-4 transition hover:bg-[#faf7f5]">{row}</Link> : <div className="flex items-center gap-4 px-5 py-4">{row}</div>}</div>;
+          return <div key={l.slug}>{l.href ? <Link href={l.href} className="flex items-center gap-4 px-5 py-4 transition hover:bg-[#f7f7f8]">{row}</Link> : <div className="flex items-center gap-4 px-5 py-4">{row}</div>}</div>;
         })}
       </section>
     </div>

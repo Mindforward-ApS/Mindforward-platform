@@ -523,7 +523,7 @@
   --bg: #f5f2f0;
   --text: #3d322e;
   --text-muted: #7d6e68;
-  --heading: #1a0f0c;
+  --heading: #141416; /* near-black, not brown (Marco 2026-12-03) */
   --border: #e9e3df;
   --border-strong: #d8cfca;
   --hover-fill: #f3eeeb;
@@ -700,24 +700,24 @@ html:has(.app) {
   --pf-e2643f: #e2643f;
   --pf-e6dcd6: #e6dcd6;
   --pf-e8f6ee: #e8f6ee;
-  --pf-ebe4e0: #ebe4e0;
-  --pf-ece4df: #ece4df;
+  --pf-ebe4e0: #e6e6e9;
+  --pf-ece4df: #e6e6e9;
   --pf-eef8f2: #eef8f2;
   --pf-efe6e1: #efe6e1;
   --pf-efe8e4: #efe8e4;
   --pf-f0803a: #f0803a;
   --pf-f0b03c: #f0b03c;
   --pf-f1e6df: #f1e6df;
-  --pf-f1e9e4: #f1e9e4;
+  --pf-f1e9e4: #ececef;
   --pf-f1ebe7: #f1ebe7;
   --pf-f1f1f1: #f1f1f1;
   --pf-f1faf5: #f1faf5;
   --pf-f3ece8: #f3ece8;
-  --pf-f3eeeb: #f3eeeb;
+  --pf-f3eeeb: #f0f0f2;
   --pf-f5efeb: #f5efeb;
   --pf-f5f0ed: #f5f0ed;
   --pf-f6b49b: #f6b49b;
-  --pf-f7f2ee: #f7f2ee;
+  --pf-f7f2ee: #f4f4f5;
   --pf-fbf6f3: #fbf6f3;
   --pf-fbf8f6: #fbf8f6;
   --pf-fcfaf9: #fcfaf9;
@@ -806,3 +806,6 @@ html:has(.app) {
 
 /* White page background (Marco 2026-12-03). White cards without a border get a light edge so they still read as cards. */
 [data-pf-main] .bg-pf-white:not([class*="border"]):not(button):not(a):not(input):not(span) { box-shadow: 0 0 0 1px var(--pf-ebe4e0); }
+
+/* White everywhere behind the app too (no warm body colour peeking through). */
+body:has(.app) { background: #fff; }

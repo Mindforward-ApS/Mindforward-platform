@@ -12,17 +12,17 @@ export function anchor(heading: string): string {
 export function LegalSections({ sections }: { sections: readonly LegalSection[] }) {
   const few = sections.length <= 4;
   return (
-    <ol className="flex min-h-full flex-col divide-y divide-[#f3eeeb]">
+    <ol className="flex min-h-full flex-col divide-y divide-[#f0f0f2]">
       {sections.map((s, i) => {
         const id = anchor(s.heading.replace(/^\d+\.\s*/, ""));
         return (
           <li key={s.heading} id={id} className={`flex flex-col scroll-mt-24 ${few ? "" : "flex-1 justify-center"}`}>
             <details className="group" open={few}>
-              <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-3.5 transition hover:bg-[#faf7f5] [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-3.5 transition hover:bg-[#f7f7f8] [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0 flex-1 text-[15px] font-bold">{/^\d+\./.test(s.heading) ? s.heading : `${i + 1}. ${s.heading}`}</span>
                 <CaretRightIcon size={15} weight="bold" className="shrink-0 transition-transform group-open:rotate-90" aria-hidden />
               </summary>
-              <div className="flex flex-col gap-3 px-5 pb-5 text-[14.5px] leading-relaxed text-[#201613]/85">
+              <div className="flex flex-col gap-3 px-5 pb-5 text-[14.5px] leading-relaxed text-[#141416]/85">
                 {s.body?.map((b) => <p key={b}>{b}</p>)}
                 {s.list && (
                   <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-[#FF7A2F]">

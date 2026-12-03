@@ -100,17 +100,17 @@ export function Community() {
           <div className={`${CARD} shrink-0 p-4`}>
             <div className="flex items-center gap-3">
               <Avatar name={ME} size={40} />
-              <input id="cm-draft" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder="Del en tanke, et spørgsmål, en idé eller en ressource …" className="h-11 flex-1 rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+              <input id="cm-draft" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder="Del en tanke, et spørgsmål, en idé eller en ressource …" className="h-11 flex-1 rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
             </div>
             <div className="mt-3 flex items-center gap-1 pl-[52px] text-[13.5px] font-medium">
-              {[[ImageIcon, "Billede"], [PaperclipIcon, "Fil"], [LinkIcon, "Link"], [ChartBarIcon, "Afstemning"]].map(([I, t]) => { const Icon = I as typeof ImageIcon; return <button key={t as string} type="button" className="inline-flex h-9 items-center gap-2 rounded-[10px] px-3 hover:bg-[#f7f2ee]"><Icon size={18} />{t as string}</button>; })}
+              {[[ImageIcon, "Billede"], [PaperclipIcon, "Fil"], [LinkIcon, "Link"], [ChartBarIcon, "Afstemning"]].map(([I, t]) => { const Icon = I as typeof ImageIcon; return <button key={t as string} type="button" className="inline-flex h-9 items-center gap-2 rounded-[10px] px-3 hover:bg-[#f4f4f5]"><Icon size={18} />{t as string}</button>; })}
               <button type="button" onClick={share} disabled={!draft.trim()} className="ml-auto inline-flex h-10 items-center rounded-full px-5 text-[14px] font-semibold text-pf-white disabled:opacity-60" style={{ background: ORANGE }}>Del opslag</button>
             </div>
           </div>
 
           <div className="flex shrink-0 gap-1.5">
             {FILTERS.map(({ t, Icon }) => (
-              <button key={t} type="button" onClick={() => setFilter(t)} aria-pressed={filter === t} className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold transition ${filter === t ? "border-transparent bg-[#ffe9da] text-[#d9541e]" : "border-[var(--pf-ebe4e0)] bg-pf-white hover:bg-[#faf7f5]"}`}>{Icon && <Icon size={15} />}{t}</button>
+              <button key={t} type="button" onClick={() => setFilter(t)} aria-pressed={filter === t} className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold transition ${filter === t ? "border-transparent bg-[#ffe9da] text-[#d9541e]" : "border-[var(--pf-ebe4e0)] bg-pf-white hover:bg-[#f7f7f8]"}`}>{Icon && <Icon size={15} />}{t}</button>
             ))}
           </div>
 
@@ -125,7 +125,7 @@ export function Community() {
                     <span className="flex items-center gap-1.5 text-[14px] font-bold">{p.name}{mf && <SealCheckIcon size={15} weight="fill" className="text-[#FF7A2F]" />}{p.tag && <span className="inline-flex items-center gap-1 rounded-full bg-[#fff1e6] px-2 py-0.5 text-[11px] font-semibold text-[#d9541e]"><CrownSimpleIcon size={11} weight="fill" />{p.tag}</span>}</span>
                     <span className="text-[12px] text-heading/55">{p.time} · {p.where}</span>
                   </span>
-                  <button type="button" aria-label="Flere handlinger" className="grid size-8 place-items-center rounded-full hover:bg-[#f7f2ee]"><DotsThreeIcon size={20} weight="bold" /></button>
+                  <button type="button" aria-label="Flere handlinger" className="grid size-8 place-items-center rounded-full hover:bg-[#f4f4f5]"><DotsThreeIcon size={20} weight="bold" /></button>
                 </header>
                 <div className={p.img ? "mt-2.5 flex gap-4" : "mt-2.5"}>
                   <div className="min-w-0 flex-1">
@@ -135,13 +135,13 @@ export function Community() {
                   {p.img && <span className="relative h-[96px] w-[160px] shrink-0 overflow-hidden rounded-[12px]"><Image src={p.img} alt="" fill sizes="160px" className="object-cover" /></span>}
                 </div>
                 {p.resource && (
-                  <a href="#" onClick={(e) => e.preventDefault()} className="mt-3 flex items-center gap-4 rounded-[14px] border border-[var(--pf-ebe4e0)] p-2 hover:bg-[#faf7f5]">
+                  <a href="#" onClick={(e) => e.preventDefault()} className="mt-3 flex items-center gap-4 rounded-[14px] border border-[var(--pf-ebe4e0)] p-2 hover:bg-[#f7f7f8]">
                     <span className="grid h-[64px] w-[110px] shrink-0 place-items-center rounded-[10px]" style={{ background: BROWN }}><StackIcon size={26} weight="duotone" className="text-[#FFC542]" /></span>
                     <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14.5px] font-bold">3 AI-workflows til hverdagen</b><span className="text-[12.5px] text-heading/55">Skabelon · 3 workflows · Guide</span></span>
                     <ArrowSquareOutIcon size={18} className="mr-2" />
                   </a>
                 )}
-                <footer className="mt-3 flex items-center gap-4 border-t border-[#f3eeeb] pt-2.5 text-[13px] text-heading/65">
+                <footer className="mt-3 flex items-center gap-4 border-t border-[#f0f0f2] pt-2.5 text-[13px] text-heading/65">
                   <button type="button" onClick={() => setLiked((l) => (like ? l.filter((x) => x !== p.id) : [...l, p.id]))} className={`inline-flex items-center gap-1.5 ${like ? "text-[#EC333B]" : ""}`}><HeartIcon size={17} weight={like ? "fill" : "regular"} />{p.likes + (like ? 1 : 0)}</button>
                   <span className="inline-flex items-center gap-1.5"><ChatCircleIcon size={17} />{p.comments} kommentarer</span>
                   <span>{p.shares} delinger</span>
@@ -166,8 +166,8 @@ export function Community() {
           {/* More news under the featured one (Marco 2026-12-01: the card runs to the bottom). Scrolls on its own. */}
           <ul className="-mx-1 mt-3 min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
             {NEWS.map((n) => (
-              <li key={n.t} className="border-t border-[#f3eeeb] first:border-t-0">
-                <Link href={n.href} className="flex items-center gap-3 rounded-[12px] px-1 py-2.5 transition hover:bg-[#faf7f5]">
+              <li key={n.t} className="border-t border-[#f0f0f2] first:border-t-0">
+                <Link href={n.href} className="flex items-center gap-3 rounded-[12px] px-1 py-2.5 transition hover:bg-[#f7f7f8]">
                   {n.img ? (
                     <span className="relative size-12 shrink-0 overflow-hidden rounded-[10px]"><Image src={n.img} alt="" fill sizes="48px" className="object-cover" /></span>
                   ) : (

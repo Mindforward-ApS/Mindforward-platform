@@ -96,17 +96,17 @@ export function Grupper({ kind }: { kind: Kind }) {
 
       <div className={`${CARD} grid min-h-0 flex-1 overflow-hidden lg:grid-cols-[300px_minmax(0,1fr)]`}>
         {/* Your groups */}
-        <aside className="flex min-h-0 flex-col border-r border-[#f3eeeb] p-4">
+        <aside className="flex min-h-0 flex-col border-r border-[#f0f0f2] p-4">
           <h2 className="text-[16px] font-bold">{title}</h2>
           <label className="relative mt-3 block">
             <span className="sr-only">Søg</span>
             <MagnifyingGlassIcon size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-heading/50" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={net ? "Søg i netværk …" : "Søg i organisationer …"} className="h-10 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={net ? "Søg i netværk …" : "Søg i organisationer …"} className="h-10 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
           </label>
           <ul className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
             {list.map((x) => (
               <li key={x.id}>
-                <button type="button" onClick={() => setSel(x.id)} aria-pressed={x.id === g.id} className={`flex w-full items-center gap-3 rounded-[14px] p-2.5 text-left transition ${x.id === g.id ? "bg-[#fff1e6]" : "hover:bg-[#faf7f5]"}`}>
+                <button type="button" onClick={() => setSel(x.id)} aria-pressed={x.id === g.id} className={`flex w-full items-center gap-3 rounded-[14px] p-2.5 text-left transition ${x.id === g.id ? "bg-[#fff1e6]" : "hover:bg-[#f7f7f8]"}`}>
                   <Face g={x} size={42} />
                   <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-bold">{x.name}</b><span className="mt-0.5 block text-[12.5px] text-heading/55">{x.n} medlemmer · {x.sub}</span></span>
                 </button>
@@ -115,7 +115,7 @@ export function Grupper({ kind }: { kind: Kind }) {
             {list.length === 0 && <li className="px-2.5 py-6 text-center text-[13px] text-heading/55">Intet matcher.</li>}
           </ul>
           {net && (
-            <div className="mt-2 border-t border-[#f3eeeb] pt-3">
+            <div className="mt-2 border-t border-[#f0f0f2] pt-3">
               <h3 className="text-[14px] font-bold">Forslag til dig</h3>
               <ul className="mt-2 space-y-2">
                 {SUGGEST.map((s) => {
@@ -123,7 +123,7 @@ export function Grupper({ kind }: { kind: Kind }) {
                   return (
                     <li key={s.name} className="flex items-center gap-2.5">
                       <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-bold">{s.name}</b><span className="text-[11.5px] text-heading/55">{s.n} medlemmer</span></span>
-                      <button type="button" onClick={() => setJoined((j) => (on ? j.filter((x) => x !== s.name) : [...j, s.name]))} className={`h-8 shrink-0 rounded-full px-3 text-[12px] font-semibold transition ${on ? "bg-[#f3eeeb] text-heading/70" : "border border-[var(--pf-ebe4e0)] hover:bg-[#faf7f5]"}`}>{on ? "Medlem" : "Bliv medlem"}</button>
+                      <button type="button" onClick={() => setJoined((j) => (on ? j.filter((x) => x !== s.name) : [...j, s.name]))} className={`h-8 shrink-0 rounded-full px-3 text-[12px] font-semibold transition ${on ? "bg-[#f0f0f2] text-heading/70" : "border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>{on ? "Medlem" : "Bliv medlem"}</button>
                     </li>
                   );
                 })}
@@ -134,7 +134,7 @@ export function Grupper({ kind }: { kind: Kind }) {
 
         {/* The open group */}
         <main className="flex min-h-0 flex-col overflow-y-auto [scrollbar-width:none]">
-          <section className="shrink-0 border-b border-[#f3eeeb] p-5">
+          <section className="shrink-0 border-b border-[#f0f0f2] p-5">
             <div className="flex items-center gap-4">
               <Face g={g} size={60} />
               <span className="min-w-0 flex-1 leading-tight">
@@ -144,27 +144,27 @@ export function Grupper({ kind }: { kind: Kind }) {
             </div>
             <div className="mt-3 flex items-center gap-4">
               <p className="min-w-0 flex-1 text-[14px] leading-relaxed text-heading/75">{g.about}</p>
-              <Link href="/beskeder" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[var(--pf-ebe4e0)] px-4 text-[13px] font-semibold hover:bg-[#faf7f5]"><ChatsCircleIcon size={17} />Skriv til gruppen</Link>
+              <Link href="/beskeder" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[var(--pf-ebe4e0)] px-4 text-[13px] font-semibold hover:bg-[#f7f7f8]"><ChatsCircleIcon size={17} />Skriv til gruppen</Link>
               <button type="button" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}><UserPlusIcon size={17} weight="bold" />Inviter</button>
             </div>
-            <div className="mt-4 flex items-center gap-3 border-t border-[#f3eeeb] pt-4">
+            <div className="mt-4 flex items-center gap-3 border-t border-[#f0f0f2] pt-4">
               <Avatar name={ME} size={40} />
-              <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder={`Skriv et opslag til ${g.name} …`} className="h-11 flex-1 rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
-              <button type="button" onClick={share} disabled={!draft.trim()} className="inline-flex h-11 items-center rounded-full border border-[var(--pf-ebe4e0)] px-5 text-[14px] font-semibold transition hover:bg-[#faf7f5] disabled:opacity-50">Del</button>
+              <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder={`Skriv et opslag til ${g.name} …`} className="h-11 flex-1 rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+              <button type="button" onClick={share} disabled={!draft.trim()} className="inline-flex h-11 items-center rounded-full border border-[var(--pf-ebe4e0)] px-5 text-[14px] font-semibold transition hover:bg-[#f7f7f8] disabled:opacity-50">Del</button>
             </div>
           </section>
 
           {posts.map((p) => {
             const like = liked.includes(p.id), keep = saved.includes(p.id);
             return (
-              <article key={p.id} className="shrink-0 border-b border-[#f3eeeb] px-5 py-4 last:border-b-0">
+              <article key={p.id} className="shrink-0 border-b border-[#f0f0f2] px-5 py-4 last:border-b-0">
                 <header className="flex items-center gap-3">
                   <Avatar name={p.name} size={40} />
                   <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-bold">{p.name}</b><span className="text-[12px] text-heading/55">{p.time} · {g.name}</span></span>
-                  <button type="button" aria-label="Flere handlinger" className="grid size-8 place-items-center rounded-full hover:bg-[#f7f2ee]"><DotsThreeIcon size={20} weight="bold" /></button>
+                  <button type="button" aria-label="Flere handlinger" className="grid size-8 place-items-center rounded-full hover:bg-[#f4f4f5]"><DotsThreeIcon size={20} weight="bold" /></button>
                 </header>
                 <p className="mt-2.5 text-[14.5px] leading-relaxed text-heading/85">{p.text}</p>
-                <footer className="mt-3 flex items-center gap-4 border-t border-[#f3eeeb] pt-2.5 text-[13px] text-heading/65">
+                <footer className="mt-3 flex items-center gap-4 border-t border-[#f0f0f2] pt-2.5 text-[13px] text-heading/65">
                   <button type="button" onClick={() => setLiked((l) => (like ? l.filter((x) => x !== p.id) : [...l, p.id]))} className={`inline-flex items-center gap-1.5 ${like ? "text-[#EC333B]" : ""}`}><HeartIcon size={17} weight={like ? "fill" : "regular"} />{p.likes + (like ? 1 : 0)}</button>
                   <span className="inline-flex items-center gap-1.5"><ChatCircleIcon size={17} />{p.comments} kommentarer</span>
                   <button type="button" aria-label="Gem" onClick={() => setSaved((s) => (keep ? s.filter((x) => x !== p.id) : [...s, p.id]))} className="ml-auto"><BookmarkSimpleIcon size={18} weight={keep ? "fill" : "regular"} className={keep ? "text-[#FF7A2F]" : ""} /></button>

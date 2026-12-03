@@ -15,7 +15,7 @@ const LOOK: Record<string, { bg: string; fg: string; Icon: typeof SparkleIcon; d
   claude: { bg: "#fbe1d6", fg: "#e2643f", Icon: SparkleIcon, d: "Brug Claude til lange tekster, analyse og overblik." },
   copilot: { bg: "#dde6fb", fg: "#3d63d1", Icon: MicrosoftOutlookLogoIcon, d: "Spar tid i Outlook, Word og Teams med Copilot." },
 };
-const FALLBACK = { bg: "#f3eeeb", fg: "#8a817c", Icon: SparkleIcon, d: "Lær at bruge AI sikkert og effektivt i dit arbejde." };
+const FALLBACK = { bg: "#f0f0f2", fg: "#8a817c", Icon: SparkleIcon, d: "Lær at bruge AI sikkert og effektivt i dit arbejde." };
 
 function status(p: number) {
   if (p >= 100) return { label: "Gennemført", tag: "bg-[var(--pf-e8f6ee)] text-[var(--pf-2f8a5c)]", bar: "#2f9b67", cta: "Repetér" };

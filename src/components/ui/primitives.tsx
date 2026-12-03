@@ -172,7 +172,7 @@ export function buttonClass(variant: Variant = "primary", size: Size = "md", cla
   const looks: Record<Variant, string> = {
     primary:
       "border-transparent bg-accent text-on-accent shadow-xs hover:bg-accent-hover app:bg-[linear-gradient(180deg,#FFC542_0%,#FF7A2F_50%,#EC333B_100%)] app:font-semibold app:text-pf-white app:hover:brightness-105 disabled:border-line disabled:bg-sunken disabled:text-ink-subtle disabled:shadow-none",
-    secondary: "border-line-strong bg-surface text-ink shadow-xs hover:bg-sunken app:border-[#201613]/20 app:bg-pf-white app:font-semibold app:shadow-none disabled:border-line disabled:text-ink-subtle disabled:shadow-none",
+    secondary: "border-line-strong bg-surface text-ink shadow-xs hover:bg-sunken app:border-[#141416]/20 app:bg-pf-white app:font-semibold app:shadow-none disabled:border-line disabled:text-ink-subtle disabled:shadow-none",
     ghost: "border-transparent bg-transparent text-ink-muted hover:bg-sunken hover:text-ink disabled:text-ink-subtle",
     danger: "border-line-strong bg-surface text-danger shadow-xs hover:bg-danger-soft disabled:text-ink-subtle",
   };

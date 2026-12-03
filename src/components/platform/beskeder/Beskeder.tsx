@@ -78,17 +78,17 @@ export function Beskeder() {
           <label className="relative mt-3 block">
             <span className="sr-only">Søg i beskeder</span>
             <MagnifyingGlassIcon size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-heading/50" />
-            <input id="bk-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søg i beskeder …" className="h-10 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+            <input id="bk-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søg i beskeder …" className="h-10 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
           </label>
           <div className="mt-3 flex gap-1.5">
             {FILTERS.map((f) => (
-              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`inline-flex h-8 items-center rounded-full border px-3.5 text-[12.5px] font-semibold transition ${filter === f ? "border-transparent bg-[#ffe9da] text-[#d9541e]" : "border-[var(--pf-ebe4e0)] hover:bg-[#faf7f5]"}`}>{f}</button>
+              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`inline-flex h-8 items-center rounded-full border px-3.5 text-[12.5px] font-semibold transition ${filter === f ? "border-transparent bg-[#ffe9da] text-[#d9541e]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>{f}</button>
             ))}
           </div>
           <ul className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
             {list.map((x) => (
               <li key={x.id}>
-                <button type="button" onClick={() => open(x.id)} className={`flex w-full items-center gap-3 rounded-[14px] p-2.5 text-left transition ${x.id === t.id ? "bg-[#fff1e6]" : "hover:bg-[#faf7f5]"}`}>
+                <button type="button" onClick={() => open(x.id)} className={`flex w-full items-center gap-3 rounded-[14px] p-2.5 text-left transition ${x.id === t.id ? "bg-[#fff1e6]" : "hover:bg-[#f7f7f8]"}`}>
                   <Face t={x} size={42} />
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="flex items-baseline justify-between gap-2"><b className="truncate text-[14px] font-bold">{x.name}</b><small className="shrink-0 text-[11.5px] text-heading/50">{x.time}</small></span>
@@ -103,10 +103,10 @@ export function Beskeder() {
 
         {/* Conversation */}
         <section className={`${CARD} flex min-h-0 flex-col overflow-hidden`}>
-          <header className="flex items-center gap-3 border-b border-[#f3eeeb] px-5 py-3.5">
+          <header className="flex items-center gap-3 border-b border-[#f0f0f2] px-5 py-3.5">
             <Face t={t} size={42} />
             <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[15.5px] font-bold">{t.name}</b><span className="text-[12.5px] text-heading/55">{t.sub}</span></span>
-            <button type="button" aria-label="Flere handlinger" className="grid size-9 place-items-center rounded-full hover:bg-[#f7f2ee]"><DotsThreeIcon size={22} weight="bold" /></button>
+            <button type="button" aria-label="Flere handlinger" className="grid size-9 place-items-center rounded-full hover:bg-[#f4f4f5]"><DotsThreeIcon size={22} weight="bold" /></button>
           </header>
           <div ref={box} className="min-h-0 flex-1 overflow-y-auto px-6 py-5 [scrollbar-width:none]">
             <p className="mb-4 text-center text-[11.5px] font-semibold uppercase tracking-[0.06em] text-heading/40">I dag</p>
@@ -116,7 +116,7 @@ export function Beskeder() {
                   {m.me ? <Avatar name="Marco Nielsen" size={30} /> : t.kind === "group" ? <Avatar name={m.who ?? ""} size={30} /> : <Face t={t} size={30} />}
                   <div className={`flex max-w-[70%] flex-col ${m.me ? "items-end" : "items-start"}`}>
                     {m.who && <span className="mb-1 px-1 text-[11.5px] font-semibold text-heading/60">{m.who}</span>}
-                    <p className={`whitespace-pre-line rounded-[18px] px-4 py-2.5 text-[14px] leading-[1.5] ${m.me ? "rounded-br-[6px] text-pf-white" : "rounded-bl-[6px] bg-[#f7f2ee]"}`} style={m.me ? { background: ORANGE } : undefined}>{m.text}</p>
+                    <p className={`whitespace-pre-line rounded-[18px] px-4 py-2.5 text-[14px] leading-[1.5] ${m.me ? "rounded-br-[6px] text-pf-white" : "rounded-bl-[6px] bg-[#f4f4f5]"}`} style={m.me ? { background: ORANGE } : undefined}>{m.text}</p>
                     <small className="mt-1 px-1 text-[11px] text-heading/45">{m.time}</small>
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export function Beskeder() {
           </div>
           <div className="p-4 pt-2">
             <div className="flex items-center gap-2 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-2 shadow-[0_6px_18px_-12px_rgba(32,22,19,.35)]">
-              <button type="button" aria-label="Vedhæft" className="grid size-9 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#faf7f5]"><PlusIcon size={16} /></button>
+              <button type="button" aria-label="Vedhæft" className="grid size-9 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"><PlusIcon size={16} /></button>
               <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={`Skriv til ${t.kind === "person" ? t.name.split(" ")[0] : t.name} …`} className="h-10 min-w-0 flex-1 bg-transparent px-2 text-[14px] outline-none placeholder:text-heading/45" />
               <button type="button" onClick={send} disabled={!draft.trim()} aria-label="Send" className="grid size-10 place-items-center rounded-full text-pf-white transition disabled:opacity-50" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={18} weight="fill" /></button>
             </div>
@@ -139,19 +139,19 @@ export function Beskeder() {
           <span className="text-[13px] text-heading/55">{t.sub}</span>
           {person && (
             <div className="mt-4 grid w-full grid-cols-2 gap-2">
-              <span className="rounded-[12px] bg-[#faf7f5] py-2.5"><b className="block bg-clip-text text-[16px] font-extrabold text-transparent" style={{ backgroundImage: ORANGE }}>{nf.format(person.points)}</b><span className="text-[11.5px] text-heading/55">point</span></span>
-              <span className="rounded-[12px] bg-[#faf7f5] py-2.5"><b className="block text-[16px] font-extrabold">{person.done}</b><span className="text-[11.5px] text-heading/55">forløb gennemført</span></span>
+              <span className="rounded-[12px] bg-[#f7f7f8] py-2.5"><b className="block bg-clip-text text-[16px] font-extrabold text-transparent" style={{ backgroundImage: ORANGE }}>{nf.format(person.points)}</b><span className="text-[11.5px] text-heading/55">point</span></span>
+              <span className="rounded-[12px] bg-[#f7f7f8] py-2.5"><b className="block text-[16px] font-extrabold">{person.done}</b><span className="text-[11.5px] text-heading/55">forløb gennemført</span></span>
             </div>
           )}
           <div className="mt-4 flex w-full flex-col gap-2">
-            <Link href="/praestationer" className="inline-flex h-10 items-center justify-center gap-2 rounded-[12px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#faf7f5]"><UserIcon size={17} />{t.kind === "person" ? "Se på leaderboard" : "Åbn i community"}</Link>
-            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-[12px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#faf7f5]"><BellSlashIcon size={17} />Slå lyd fra</button>
+            <Link href="/praestationer" className="inline-flex h-10 items-center justify-center gap-2 rounded-[12px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#f7f7f8]"><UserIcon size={17} />{t.kind === "person" ? "Se på leaderboard" : "Åbn i community"}</Link>
+            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-[12px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#f7f7f8]"><BellSlashIcon size={17} />Slå lyd fra</button>
           </div>
-          <div className="mt-5 w-full border-t border-[#f3eeeb] pt-4 text-left">
+          <div className="mt-5 w-full border-t border-[#f0f0f2] pt-4 text-left">
             <h3 className="text-[14px] font-bold">Fælles netværk</h3>
             <div className="mt-2 flex items-center gap-2.5"><span className="grid size-8 place-items-center rounded-full bg-[var(--ink)] text-pf-white"><UsersThreeIcon size={16} /></span><span className="leading-tight"><b className="block text-[13px] font-bold">Study Group – AI</b><span className="text-[11.5px] text-heading/55">12 medlemmer</span></span></div>
             <h3 className="mt-4 text-[14px] font-bold">Delte links</h3>
-            <a href="#" onClick={(e) => e.preventDefault()} className="mt-2 flex items-center gap-2.5 rounded-[12px] border border-[var(--pf-ebe4e0)] p-2.5 hover:bg-[#faf7f5]"><LinkIcon size={17} className="text-[#FF7A2F]" /><span className="min-w-0 leading-tight"><b className="block truncate text-[13px] font-bold">3 AI-workflows til hverdagen</b><span className="text-[11.5px] text-heading/55">Skabelon · Guide</span></span></a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="mt-2 flex items-center gap-2.5 rounded-[12px] border border-[var(--pf-ebe4e0)] p-2.5 hover:bg-[#f7f7f8]"><LinkIcon size={17} className="text-[#FF7A2F]" /><span className="min-w-0 leading-tight"><b className="block truncate text-[13px] font-bold">3 AI-workflows til hverdagen</b><span className="text-[11.5px] text-heading/55">Skabelon · Guide</span></span></a>
           </div>
         </aside>
       </div>

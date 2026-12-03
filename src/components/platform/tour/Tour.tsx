@@ -133,28 +133,28 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
         <div className="fixed inset-0 bg-[#1a0f0c]/62" />
       )}
       {!arriving && (
-        <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="fixed w-[360px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[20px] bg-white p-4 text-[#201613] shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300" style={bubble}>
+        <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="fixed w-[360px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[20px] bg-white p-4 text-[#141416] shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300" style={bubble}>
           <div className="flex items-start gap-3">
             <Face who={s.who} size={48} />
             <div className="min-w-0 flex-1">
               <p className="text-[12.5px] font-semibold text-[#d9541e]">{s.who === "sofia" ? "Sofia" : "Miwa"}</p>
               <h2 className="text-[18px] font-extrabold leading-tight tracking-[-0.01em]">{s.title}</h2>
             </div>
-            <button type="button" onClick={close} aria-label="Spring turen over" className="grid size-8 shrink-0 place-items-center rounded-full text-[#201613]/60 hover:bg-[#f3eeeb]"><XIcon size={16} weight="bold" /></button>
+            <button type="button" onClick={close} aria-label="Spring turen over" className="grid size-8 shrink-0 place-items-center rounded-full text-[#141416]/60 hover:bg-[#f0f0f2]"><XIcon size={16} weight="bold" /></button>
           </div>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-[#201613]/80">{s.text}</p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-[#141416]/80">{s.text}</p>
           <div className="mt-4 flex items-center gap-2">
-            <span className="text-[12px] font-semibold tabular-nums text-[#201613]/50">{i + 1} af {all.length}</span>
-            {i > 0 && !last && <button type="button" onClick={() => setPaused((x) => !x)} className="text-[12px] font-semibold text-[#201613]/55 hover:underline">{paused ? "Afspil" : "Pause"}</button>}
+            <span className="text-[12px] font-semibold tabular-nums text-[#141416]/50">{i + 1} af {all.length}</span>
+            {i > 0 && !last && <button type="button" onClick={() => setPaused((x) => !x)} className="text-[12px] font-semibold text-[#141416]/55 hover:underline">{paused ? "Afspil" : "Pause"}</button>}
             <span className="ml-auto flex gap-2">
-              {i > 0 && <button type="button" onClick={() => go(i - 1)} aria-label="Tilbage" className="grid size-10 place-items-center rounded-full border border-[#201613]/15 hover:bg-[#faf7f5]"><ArrowLeftIcon size={15} weight="bold" /></button>}
+              {i > 0 && <button type="button" onClick={() => go(i - 1)} aria-label="Tilbage" className="grid size-10 place-items-center rounded-full border border-[#141416]/15 hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" /></button>}
               {last
                 ? <a href={nextHref} onClick={close} className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>Start første lektion<ArrowRightIcon size={14} weight="bold" /></a>
                 : <button type="button" onClick={() => go(i + 1)} className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>{i === 0 ? "Vis mig rundt" : "Næste"}<ArrowRightIcon size={14} weight="bold" /></button>}
             </span>
           </div>
           {i > 0 && !last && !paused && !hover && <span key={i} aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#FF7A2F] [animation:tourbar_linear_forwards]" style={{ animationDuration: `${AUTO_MS}ms` }} />}
-          {i === 0 && <button type="button" onClick={close} className="mt-3 text-[12.5px] font-semibold text-[#201613]/55 hover:underline">Spring over</button>}
+          {i === 0 && <button type="button" onClick={close} className="mt-3 text-[12.5px] font-semibold text-[#141416]/55 hover:underline">Spring over</button>}
         </div>
       )}
     </div>

@@ -106,12 +106,12 @@ export function Playbook() {
               </ol>
             )}
             <p className="text-[13px] font-semibold">Prompt</p>
-            <pre className="mt-1.5 whitespace-pre-wrap rounded-[14px] bg-[#faf7f5] p-4 font-sans text-[14px] leading-relaxed text-heading/85">{p.prompt}</pre>
+            <pre className="mt-1.5 whitespace-pre-wrap rounded-[14px] bg-[#f7f7f8] p-4 font-sans text-[14px] leading-relaxed text-heading/85">{p.prompt}</pre>
             <p className="mt-3 text-[13px] text-heading/65"><b className="text-heading">Tip:</b> {p.tip}</p>
             <p className="mt-2 text-[12px] text-heading/50">Skriv ikke personoplysninger, kundenavne eller fortrolige tal i prompten.</p>
           </div>
-          <div className="mt-4 flex shrink-0 flex-wrap gap-3 border-t border-[#f3eeeb] pt-4">
-            <button type="button" onClick={copy} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#201613]/20 px-5 text-[14px] font-semibold hover:bg-[#faf7f5]">{copied ? <CheckIcon size={16} weight="bold" className="text-[#FF7A2F]" /> : <CopyIcon size={16} />}{copied ? "Kopieret" : "Kopiér prompt"}</button>
+          <div className="mt-4 flex shrink-0 flex-wrap gap-3 border-t border-[#f0f0f2] pt-4">
+            <button type="button" onClick={copy} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">{copied ? <CheckIcon size={16} weight="bold" className="text-[#FF7A2F]" /> : <CopyIcon size={16} />}{copied ? "Kopieret" : "Kopiér prompt"}</button>
             <Link href="/sandkasse" className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>Prøv i øvemiljøet<ArrowRightIcon size={15} weight="bold" /></Link>
           </div>
         </section>

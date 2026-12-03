@@ -8,7 +8,7 @@ import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { ONBOARDING, store, useStore, type Kontekst } from "./store";
 import { BTN, CARD, GHOST, ORANGE } from "./ui";
 
-const FIELD = "w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] px-4 py-2.5 text-[14px] outline-none focus:border-[#FF7A2F]";
+const FIELD = "w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-2.5 text-[14px] outline-none focus:border-[#FF7A2F]";
 
 function KontekstKort() {
   const k = useStore(() => store.kontekst(), null);
@@ -18,9 +18,9 @@ function KontekstKort() {
     <section className={`${CARD} flex flex-col p-5`}>
       <div className="flex items-center justify-between gap-3">
         <div><h2 className="text-[17px] font-bold">Min kontekst</h2><p className="mt-0.5 text-[12.5px] text-heading/55">Det Sofia ved om dig. Kun du kan se det.{k ? ` Opdateret ${k.opdateret}.` : ""}</p></div>
-        {k && !edit && <button type="button" onClick={() => setEdit(k)} className="h-9 rounded-[10px] border border-[var(--pf-ebe4e0)] px-3.5 text-[13px] font-semibold hover:bg-[#faf7f5]">Redigér</button>}
+        {k && !edit && <button type="button" onClick={() => setEdit(k)} className="h-9 rounded-[10px] border border-[var(--pf-ebe4e0)] px-3.5 text-[13px] font-semibold hover:bg-[#f7f7f8]">Redigér</button>}
       </div>
-      <dl className="mt-3 divide-y divide-[#f3eeeb] text-[14px]">
+      <dl className="mt-3 divide-y divide-[#f0f0f2] text-[14px]">
         {[["Rolle", ONBOARDING.rolle], ["Niveau", ONBOARDING.niveau], ["Mål", ONBOARDING.maal], ["Tid", ONBOARDING.tid]].map(([a, b]) => (
           <div key={a} className="grid grid-cols-[140px_1fr] gap-4 py-2.5"><dt className="text-heading/55">{a}</dt><dd className="font-semibold">{b}</dd></div>
         ))}
@@ -54,11 +54,11 @@ function ProjektKort() {
       {items.length === 0 ? (
         <p className="mt-4 text-[14px] text-heading/65">Her kommer dit arbejde, når du har lavet din første øvelse. <Link href="/lektion/kontekst" className="font-semibold text-[#d9541e] hover:underline">Gå til lektion 2</Link></p>
       ) : (
-        <ul className="mt-3 divide-y divide-[#f3eeeb]">
+        <ul className="mt-3 divide-y divide-[#f0f0f2]">
           {items.map((a) => (
             <li key={a.lektion} className="py-3">
               <div className="flex items-baseline justify-between gap-3"><b className="text-[14.5px]">{a.titel}</b><span className="text-[12px] text-heading/50">{a.dato}</span></div>
-              <p className="mt-1.5 line-clamp-4 whitespace-pre-line rounded-[12px] bg-[#faf7f5] p-3 text-[13.5px] leading-relaxed text-heading/80">{a.tekst}</p>
+              <p className="mt-1.5 line-clamp-4 whitespace-pre-line rounded-[12px] bg-[#f7f7f8] p-3 text-[13.5px] leading-relaxed text-heading/80">{a.tekst}</p>
               <div className="mt-2 flex gap-4 text-[13px] font-semibold">
                 <button type="button" onClick={() => navigator.clipboard?.writeText(a.tekst)} className="text-heading/70 hover:underline">Kopiér</button>
                 <button type="button" onClick={() => store.sletArtefakt(a.lektion)} className="text-heading/60 hover:underline">Slet</button>
@@ -75,7 +75,7 @@ export function Projekt() {
   return (
     <div className="flex flex-col gap-3.5 text-heading">
       <nav className="flex items-center gap-3 text-[14px] font-medium">
-        <Link href="/lektion" className="grid size-10 place-items-center rounded-full border border-[#201613]/15 bg-pf-white hover:border-[#201613]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
+        <Link href="/lektion" className="grid size-10 place-items-center rounded-full border border-[#141416]/15 bg-pf-white hover:border-[#141416]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
         <Link href="/lektion" className="hover:underline">Til kursusoverblikket</Link>
       </nav>
       <header>

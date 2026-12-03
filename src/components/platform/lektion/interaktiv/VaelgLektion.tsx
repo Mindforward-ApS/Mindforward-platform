@@ -48,7 +48,7 @@ export function VaelgLektion() {
     <div className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:min-h-[calc(100svh-5rem)]">
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
         <nav aria-label="Brødkrummer" className="flex items-center gap-2 text-[14px] font-medium">
-          <Link href="/lektion" className="grid size-10 place-items-center rounded-full border border-[#201613]/15 bg-pf-white hover:border-[#201613]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
+          <Link href="/lektion" className="grid size-10 place-items-center rounded-full border border-[#141416]/15 bg-pf-white hover:border-[#141416]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
           <Link href="/lektion" className="ml-1 hover:underline">ChatGPT</Link><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
           <span>Modul 1</span><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
           <span className="font-semibold">Lektion 3</span>
@@ -91,8 +91,8 @@ export function VaelgLektion() {
                   const on = pick === i;
                   return (
                     <li key={o}>
-                      <button type="button" onClick={() => setPick(i)} aria-pressed={on} className={`flex w-full items-start gap-3 rounded-[14px] border px-4 py-3 text-left text-[14px] leading-relaxed transition ${on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#faf7f5]"}`}>
-                        <b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${on ? "text-pf-white" : "border border-[#201613]/20"}`} style={on ? { background: ORANGE } : undefined}>{"ABC"[i]}</b>
+                      <button type="button" onClick={() => setPick(i)} aria-pressed={on} className={`flex w-full items-start gap-3 rounded-[14px] border px-4 py-3 text-left text-[14px] leading-relaxed transition ${on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>
+                        <b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${on ? "text-pf-white" : "border border-[#141416]/20"}`} style={on ? { background: ORANGE } : undefined}>{"ABC"[i]}</b>
                         <span className="pt-0.5">{o}</span>
                       </button>
                     </li>
@@ -100,7 +100,7 @@ export function VaelgLektion() {
                 })}
               </ul>
               <label className="block"><span className="text-[13px] font-semibold">Hvorfor? (én sætning)</span>
-                <input value={why} onChange={(e) => setWhy(e.target.value)} placeholder="Fx: Den fortæller, hvem jeg skriver til, og hvad jeg vil opnå." className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] px-4 text-[14px] outline-none focus:border-[#FF7A2F]" />
+                <input value={why} onChange={(e) => setWhy(e.target.value)} placeholder="Fx: Den fortæller, hvem jeg skriver til, og hvad jeg vil opnå." className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#FF7A2F]" />
               </label>
               {/* Hint ladder: one step per click (screen 5) */}
               {HINTS.slice(0, hints).map((h, i) => <SofiaCard key={h} title={`Hjælp ${i + 1} af 3`}>{h}</SofiaCard>)}
@@ -117,7 +117,7 @@ export function VaelgLektion() {
                   </div>
                 </div>
               )}
-              <div className="mt-auto flex items-center gap-2 border-t border-[#f3eeeb] pt-3">
+              <div className="mt-auto flex items-center gap-2 border-t border-[#f0f0f2] pt-3">
                 <button type="button" onClick={() => setHints((h) => Math.min(3, h + 1))} disabled={hints >= 3} className={GHOST}>Spørg Sofia{hints > 0 && <span className="text-heading/50">({hints}/3)</span>}</button>
                 <button type="button" onClick={() => { setResult(assess(pick ?? -1, why)); setDisagree(false); }} disabled={pick === null || !why.trim()} className={`${BTN} ml-auto`} style={{ background: ORANGE }}>Få Sofias bedømmelse</button>
               </div>

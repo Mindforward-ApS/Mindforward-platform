@@ -140,12 +140,12 @@ export function InteraktivLektion({ start }: { start?: string }) {
   // ——— Chat (PRØV / FEEDBACK) ———
   const chat = (
     <section className={`${CARD} flex min-h-0 flex-col overflow-hidden`} aria-label="Øvelse">
-      <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-[#f3eeeb] px-4 py-3">
-        <button type="button" onClick={() => setChatOpen(false)} className="grid size-9 place-items-center rounded-full border border-[#201613]/15 lg:hidden" aria-label="Tilbage til lektionen"><ArrowLeftIcon size={15} weight="bold" /></button>
+      <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-[#f0f0f2] px-4 py-3">
+        <button type="button" onClick={() => setChatOpen(false)} className="grid size-9 place-items-center rounded-full border border-[#141416]/15 lg:hidden" aria-label="Tilbage til lektionen"><ArrowLeftIcon size={15} weight="bold" /></button>
         <div className="min-w-0 flex-1 leading-tight"><b className="block text-[15px]">Øvelse · Fri opgave</b><span className="text-[12px] text-heading/55">{sent} af {MAX_MESSAGES} beskeder</span></div>
         <div className="inline-flex w-full rounded-[12px] border border-[var(--pf-ebe4e0)] p-[3px] text-[13px] font-medium sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none">
           {([["own", "Min egen opgave"], ["case", "Eksempel-case"]] as const).map(([k, t]) => (
-            <button key={k} type="button" onClick={() => switchVariant(k)} aria-pressed={variant === k} className={`h-8 rounded-[9px] px-3 ${variant === k ? "text-pf-white" : "hover:bg-[#f7f2ee]"}`} style={variant === k ? { background: ORANGE } : undefined}>{t}</button>
+            <button key={k} type="button" onClick={() => switchVariant(k)} aria-pressed={variant === k} className={`h-8 rounded-[9px] px-3 ${variant === k ? "text-pf-white" : "hover:bg-[#f4f4f5]"}`} style={variant === k ? { background: ORANGE } : undefined}>{t}</button>
           ))}
         </div>
       </header>
@@ -153,7 +153,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
         {msgs.map((m, i) => {
           if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[80%] whitespace-pre-line rounded-[16px] rounded-br-[6px] bg-[#ffe9da] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
           if (m.from === "ai") return (
-            <div key={i} className="max-w-[92%] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] px-4 py-3">
+            <div key={i} className="max-w-[92%] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3">
               <p className="text-[12px] font-semibold text-heading/55">Øvemodel</p>
               <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed">{m.text}</p>
             </div>
@@ -184,7 +184,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
         })}
       </div>
       {phase === "proev" && (
-        <div className="shrink-0 border-t border-[#f3eeeb] p-3">
+        <div className="shrink-0 border-t border-[#f0f0f2] p-3">
           <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#FF7A2F]">
             <label htmlFor="lk-draft" className="sr-only">Skriv din prompt</label>
             <textarea id="lk-draft" rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} disabled={sent >= MAX_MESSAGES} placeholder={sent >= MAX_MESSAGES ? "Grænsen for beskeder er nået" : "Skriv din prompt …"} className="max-h-28 min-h-11 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-heading/45" />
@@ -205,7 +205,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
       {/* Breadcrumb + the lesson's steps */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
         <nav aria-label="Brødkrummer" className="flex items-center gap-2 text-[14px] font-medium">
-          <Link href="/lektion" className="grid size-10 place-items-center rounded-full border border-[#201613]/15 bg-pf-white hover:border-[#201613]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
+          <Link href="/lektion" className="grid size-10 place-items-center rounded-full border border-[#141416]/15 bg-pf-white hover:border-[#141416]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
           <Link href="/lektion" className="ml-1 hover:underline">Kursus</Link><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
           <span>{L.course}</span><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
           <span>{L.module}</span><CaretRightIcon size={12} weight="bold" className="text-heading/50" />

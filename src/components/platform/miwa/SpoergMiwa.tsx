@@ -145,7 +145,7 @@ export function SpoergMiwa() {
       {/* The chat is one big card from the top to the bottom (Marco 2026-12-01: banner and the four help cards removed). */}
       <div className={`${CARD} flex min-h-0 flex-col overflow-hidden`}>
         {/* Miwa says hello at the top of the chat (Marco 2026-12-01). */}
-        <header className="flex shrink-0 items-center gap-3.5 border-b border-[#f3eeeb] px-6 py-4">
+        <header className="flex shrink-0 items-center gap-3.5 border-b border-[#f0f0f2] px-6 py-4">
           <MiwaFace size={48} />
           <div className="leading-tight">
             <p className="text-[18px] font-extrabold tracking-[-0.01em]">Hej {ME.split(" ")[0]}!</p>
@@ -179,10 +179,10 @@ export function SpoergMiwa() {
 
         {/* Composer */}
         <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="m-4 mt-0 flex h-[64px] shrink-0 items-center gap-2 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 shadow-[0_10px_24px_-18px_rgba(32,22,19,.4)] focus-within:border-[#FF7A2F]">
-          <button type="button" aria-label="Vedhæft" className="grid size-10 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#faf7f5]"><PlusIcon size={18} /></button>
+          <button type="button" aria-label="Vedhæft" className="grid size-10 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"><PlusIcon size={18} /></button>
           <label htmlFor="miwa-draft" className="sr-only">Skriv til Miwa</label>
           <input id="miwa-draft" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={listening ? "Miwa lytter …" : "Skriv dit spørgsmål her …"} className="h-full min-w-0 flex-1 bg-transparent px-2 text-[15px] outline-none placeholder:text-heading/45" />
-          <button type="button" onClick={mic} aria-label={listening ? "Stop optagelse" : "Tal med Miwa"} aria-pressed={listening} className="grid size-10 place-items-center rounded-full hover:bg-[#faf7f5]">{listening ? <StopIcon size={20} weight="fill" className="text-[#EC333B]" /> : <MicrophoneIcon size={21} />}</button>
+          <button type="button" onClick={mic} aria-label={listening ? "Stop optagelse" : "Tal med Miwa"} aria-pressed={listening} className="grid size-10 place-items-center rounded-full hover:bg-[#f7f7f8]">{listening ? <StopIcon size={20} weight="fill" className="text-[#EC333B]" /> : <MicrophoneIcon size={21} />}</button>
           <button type="submit" aria-label="Send" className="grid size-11 place-items-center rounded-full text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={19} weight="fill" /></button>
         </form>
       </div>
@@ -201,7 +201,7 @@ export function SpoergMiwa() {
           <ul className="mt-2.5 space-y-2">
             {ACTIONS.map((t) => (
               <li key={t}>
-                <button type="button" onClick={() => send(t)} className="flex h-[46px] w-full items-center rounded-[12px] border border-[var(--pf-ebe4e0)] px-4 text-left text-[14px] font-medium transition hover:bg-[#faf7f5]">{t}</button>
+                <button type="button" onClick={() => send(t)} className="flex h-[46px] w-full items-center rounded-[12px] border border-[var(--pf-ebe4e0)] px-4 text-left text-[14px] font-medium transition hover:bg-[#f7f7f8]">{t}</button>
               </li>
             ))}
           </ul>
@@ -211,7 +211,7 @@ export function SpoergMiwa() {
           <div className="flex items-center justify-between"><h2 className="text-[16px] font-bold">Dine seneste samtaler</h2><button type="button" className="inline-flex items-center gap-1 text-[12.5px] font-semibold hover:underline">Se alle<ArrowRightIcon size={12} weight="bold" /></button></div>
           <ul className="mt-2 space-y-0.5">
             {chats.map((c) => (
-              <li key={c.id} className={`flex items-center gap-1 rounded-[10px] ${c.id === chat.id ? "bg-[#fff4ec]" : "hover:bg-[#faf7f5]"}`}>
+              <li key={c.id} className={`flex items-center gap-1 rounded-[10px] ${c.id === chat.id ? "bg-[#fff4ec]" : "hover:bg-[#f7f7f8]"}`}>
                 <button type="button" onClick={() => open(c.id)} aria-current={c.id === chat.id ? "true" : undefined} className="flex h-10 min-w-0 flex-1 items-center gap-3 px-2 text-left text-[13.5px]"><ChatCircleIcon size={19} className="shrink-0" /><span className="truncate">{c.title}</span></button>
                 <button type="button" aria-label="Flere handlinger" className="grid size-8 place-items-center rounded-full text-heading/60 hover:text-heading"><DotsThreeIcon size={18} weight="bold" /></button>
               </li>

@@ -42,7 +42,7 @@ type Msg = { from: "sofia" | "me" | "ai"; text: string; kind?: "task" | "hint" |
 function Mark({ done, current }: { done: boolean; current: boolean }) {
   if (done) return <span className="grid size-6 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: ORANGE }}><CheckIcon size={12} weight="bold" /></span>;
   if (current) return <span className="grid size-6 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: ORANGE }}><PlayIcon size={10} weight="fill" /></span>;
-  return <span className="size-6 shrink-0 rounded-full border-[1.5px] border-[#201613]/20" />;
+  return <span className="size-6 shrink-0 rounded-full border-[1.5px] border-[#141416]/20" />;
 }
 
 function Notes({ slug }: { slug: string }) {
@@ -50,7 +50,7 @@ function Notes({ slug }: { slug: string }) {
   const [text, setText] = useState("");
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after hydration
   useEffect(() => { try { setText(localStorage.getItem(key) ?? ""); } catch { /* private mode */ } }, [key]);
-  return <textarea value={text} onChange={(e) => { setText(e.target.value); try { localStorage.setItem(key, e.target.value); } catch { /* private mode */ } }} placeholder="Skriv dine egne noter til lektionen. De gemmes kun på denne computer." className="h-full min-h-[120px] w-full resize-none rounded-[14px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] p-4 text-[14px] leading-relaxed outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />;
+  return <textarea value={text} onChange={(e) => { setText(e.target.value); try { localStorage.setItem(key, e.target.value); } catch { /* private mode */ } }} placeholder="Skriv dine egne noter til lektionen. De gemmes kun på denne computer." className="h-full min-h-[120px] w-full resize-none rounded-[14px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] p-4 text-[14px] leading-relaxed outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />;
 }
 
 function Feedback({ a, onNext, onRetry, criteria }: { a: Assessment; onNext: () => void; onRetry?: () => void; criteria: boolean }) {
@@ -82,7 +82,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
   const lessons = d.lessons.map((l) => ({ ...l, completed: l.completed || Boolean(status[l.href]?.gennemfoert) }));
   const done = lessons.filter((l) => l.completed).length;
   const pct = d.module.total ? Math.round((done / d.module.total) * 100) : 0;
-  const round = "grid size-10 place-items-center rounded-full border border-[#201613]/15 bg-pf-white text-heading transition hover:border-[#201613]/35";
+  const round = "grid size-10 place-items-center rounded-full border border-[#141416]/15 bg-pf-white text-heading transition hover:border-[#141416]/35";
   const nextHref = d.next;
   const here = d.lessons.find((l) => l.current)?.href ?? d.lessonSlug;
 
@@ -150,13 +150,13 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
       <aside className={`${CARD} flex min-h-0 flex-col p-4 [grid-area:side]`}>
         <h2 className="truncate text-[16px] font-bold">{d.module.title}</h2>
         <p className="mt-0.5 text-[12.5px] text-heading/60">{done} af {d.module.total} lektioner gennemført</p>
-        <ol className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto border-t border-[#f3eeeb] pt-1 [scrollbar-width:none]">
+        <ol className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto border-t border-[#f0f0f2] pt-1 [scrollbar-width:none]">
           {lessons.map((l) => {
             const row = `flex items-center gap-3 rounded-[12px] px-2 py-2 text-[13.5px] ${l.current ? "bg-[#fff1e6] font-semibold text-[#d9541e]" : ""}`;
             const inner = <><Mark done={l.completed} current={l.current} /><span className="min-w-0 flex-1 truncate">{l.nr}. {l.title}</span><span className={`shrink-0 tabular-nums ${l.current ? "" : "text-heading/55"}`}>{l.ready ? `${l.minutes} min` : "Snart"}</span></>;
-            return <li key={l.href}>{l.ready && !l.current ? <Link href={l.href} className={`${row} hover:bg-[#faf7f5]`}>{inner}</Link> : <div aria-current={l.current ? "step" : undefined} className={`${row} ${l.ready ? "" : "text-heading/45"}`}>{inner}</div>}</li>;
+            return <li key={l.href}>{l.ready && !l.current ? <Link href={l.href} className={`${row} hover:bg-[#f7f7f8]`}>{inner}</Link> : <div aria-current={l.current ? "step" : undefined} className={`${row} ${l.ready ? "" : "text-heading/45"}`}>{inner}</div>}</li>;
           })}
-          <li><Link href={d.module.quizHref} className="flex items-center gap-3 rounded-[12px] px-2 py-2 text-[13.5px] hover:bg-[#faf7f5]"><Mark done={false} current={false} /><span className="min-w-0 flex-1 truncate">{lessons.length + 1}. Modulquiz</span><span className="text-heading/55">–</span></Link></li>
+          <li><Link href={d.module.quizHref} className="flex items-center gap-3 rounded-[12px] px-2 py-2 text-[13.5px] hover:bg-[#f7f7f8]"><Mark done={false} current={false} /><span className="min-w-0 flex-1 truncate">{lessons.length + 1}. Modulquiz</span><span className="text-heading/55">–</span></Link></li>
         </ol>
       </aside>
     );
@@ -173,34 +173,34 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
     // PRØV + FEEDBACK
     return (
       <section className={`${CARD} flex min-h-0 flex-col overflow-hidden [grid-area:side]`} aria-label="Øvelse">
-        <header className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[#f3eeeb] px-4 py-3">
+        <header className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[#f0f0f2] px-4 py-3">
           <div className="min-w-0 flex-1 leading-tight"><b className="block text-[15px]">Øvelse · {ex.kind === "fri" ? "Fri opgave" : "Vælg og begrund"}</b>{ex.kind === "fri" && <span className="text-[12px] text-heading/55">{sent} af {MAX_MESSAGES} beskeder</span>}</div>
           {ex.kind === "fri" && (
             <div className="inline-flex rounded-[12px] border border-[var(--pf-ebe4e0)] p-[3px] text-[12.5px] font-medium">
-              {([["own", "Min egen opgave"], ["case", "Eksempel-case"]] as const).map(([k, t]) => <button key={k} type="button" onClick={() => switchVariant(k)} aria-pressed={variant === k} className={`h-8 rounded-[9px] px-3 ${variant === k ? "text-pf-white" : "hover:bg-[#f7f2ee]"}`} style={variant === k ? { background: ORANGE } : undefined}>{t}</button>)}
+              {([["own", "Min egen opgave"], ["case", "Eksempel-case"]] as const).map(([k, t]) => <button key={k} type="button" onClick={() => switchVariant(k)} aria-pressed={variant === k} className={`h-8 rounded-[9px] px-3 ${variant === k ? "text-pf-white" : "hover:bg-[#f4f4f5]"}`} style={variant === k ? { background: ORANGE } : undefined}>{t}</button>)}
             </div>
           )}
         </header>
         <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 [scrollbar-width:none]" aria-live="polite">
           {ex.kind === "fri" ? msgs.map((m, i) => {
             if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[85%] whitespace-pre-line rounded-[16px] rounded-br-[6px] bg-[#ffe9da] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
-            if (m.from === "ai") return <div key={i} className="max-w-[92%] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] px-4 py-3"><p className="text-[12px] font-semibold text-heading/55">Øvemodel</p><p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed">{m.text}</p></div>;
+            if (m.from === "ai") return <div key={i} className="max-w-[92%] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3"><p className="text-[12px] font-semibold text-heading/55">Øvemodel</p><p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed">{m.text}</p></div>;
             return <SofiaCard key={i} title={m.kind === "task" ? "Din opgave" : m.kind === "hint" ? "Hjælp" : m.kind === "warn" ? "Pas på dine data" : undefined}>{m.text}</SofiaCard>;
           }) : (
             <>
               <SofiaCard title="Din opgave">{ex.question} Vælg ét svar, og skriv én sætning om hvorfor.</SofiaCard>
               <ul className="flex flex-col gap-2">
                 {ex.options.map((o, i) => (
-                  <li key={o}><button type="button" onClick={() => { setPick(i); setResult(null); }} aria-pressed={pick === i} className={`flex w-full items-start gap-3 rounded-[14px] border px-4 py-3 text-left text-[14px] transition ${pick === i ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#faf7f5]"}`}><b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${pick === i ? "text-pf-white" : "border border-[#201613]/20"}`} style={pick === i ? { background: ORANGE } : undefined}>{"ABCD"[i]}</b><span className="pt-0.5">{o}</span></button></li>
+                  <li key={o}><button type="button" onClick={() => { setPick(i); setResult(null); }} aria-pressed={pick === i} className={`flex w-full items-start gap-3 rounded-[14px] border px-4 py-3 text-left text-[14px] transition ${pick === i ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}><b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${pick === i ? "text-pf-white" : "border border-[#141416]/20"}`} style={pick === i ? { background: ORANGE } : undefined}>{"ABCD"[i]}</b><span className="pt-0.5">{o}</span></button></li>
                 ))}
               </ul>
-              <label className="block"><span className="text-[13px] font-semibold">Hvorfor? (én sætning)</span><input value={why} onChange={(e) => { setWhy(e.target.value); setResult(null); }} placeholder="Skriv kort, hvorfor du valgte det" className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] px-4 text-[14px] outline-none focus:border-[#FF7A2F]" /></label>
+              <label className="block"><span className="text-[13px] font-semibold">Hvorfor? (én sætning)</span><input value={why} onChange={(e) => { setWhy(e.target.value); setResult(null); }} placeholder="Skriv kort, hvorfor du valgte det" className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#FF7A2F]" /></label>
               {HINTS.slice(0, hints).map((h, i) => <SofiaCard key={h} title={`Hjælp ${i + 1} af 3`}>{h}</SofiaCard>)}
             </>
           )}
           {result && <Feedback a={result} criteria={ex.kind === "fri"} onNext={finish} onRetry={() => { setResult(null); document.getElementById("lk-draft")?.focus(); }} />}
         </div>
-        <div className="shrink-0 border-t border-[#f3eeeb] p-3">
+        <div className="shrink-0 border-t border-[#f0f0f2] p-3">
           {ex.kind === "fri" && (
             <>
               <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#FF7A2F]">
@@ -245,7 +245,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
         </div>
         <div className="w-[300px] shrink-0">
           <p className="text-[13.5px] font-semibold">Modul fremgang</p>
-          <div className="mt-2 flex items-center gap-3"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#f3ebe5]"><span className="block h-full rounded-full" style={{ width: `${pct}%`, background: BAR }} /></span><b className="text-[14px] tabular-nums">{pct}%</b></div>
+          <div className="mt-2 flex items-center gap-3"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ececef]"><span className="block h-full rounded-full" style={{ width: `${pct}%`, background: BAR }} /></span><b className="text-[14px] tabular-nums">{pct}%</b></div>
         </div>
       </header>
 
@@ -274,9 +274,9 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
             )}
             {tab === "Noter" && <Notes slug={d.lessonSlug} />}
             {tab === "Ressourcer" && (
-              <ul className={`${CARD} divide-y divide-[#f3eeeb]`}>
-                <li><a href={d.tool.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-5 py-3.5 text-[14px] font-semibold hover:bg-[#faf7f5]">{d.tool.name}<span className="text-[12.5px] font-normal text-heading/55">Åbner i en ny fane</span></a></li>
-                <li><Link href="/lektion/projekt" className="flex items-center justify-between px-5 py-3.5 text-[14px] font-semibold hover:bg-[#faf7f5]">Mit projekt og min kontekst<span className="text-[12.5px] font-normal text-heading/55">Det du har lavet, og det Sofia ved om dig</span></Link></li>
+              <ul className={`${CARD} divide-y divide-[#f0f0f2]`}>
+                <li><a href={d.tool.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-5 py-3.5 text-[14px] font-semibold hover:bg-[#f7f7f8]">{d.tool.name}<span className="text-[12.5px] font-normal text-heading/55">Åbner i en ny fane</span></a></li>
+                <li><Link href="/lektion/projekt" className="flex items-center justify-between px-5 py-3.5 text-[14px] font-semibold hover:bg-[#f7f7f8]">Mit projekt og min kontekst<span className="text-[12.5px] font-normal text-heading/55">Det du har lavet, og det Sofia ved om dig</span></Link></li>
               </ul>
             )}
           </div>
@@ -285,7 +285,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
 
       {/* Prev / next: "Prøv selv" after SE, "Videre" after the first assessment, "Næste lektion" at the end */}
       <div className="flex shrink-0 items-center justify-between pb-1">
-        {d.prev ? <Link href={d.prev} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#201613]/20 bg-pf-white px-5 text-[14px] font-semibold hover:bg-[#faf7f5]"><ArrowLeftIcon size={15} weight="bold" />Forrige lektion</Link> : <span />}
+        {d.prev ? <Link href={d.prev} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#141416]/20 bg-pf-white px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" />Forrige lektion</Link> : <span />}
         {phase === "se" && <button type="button" data-tour="proev-selv" onClick={startTry} className={BTN} style={{ background: ORANGE }}>Prøv selv<ArrowRightIcon size={15} weight="bold" /></button>}
         {phase === "proev" && <button type="button" onClick={finish} disabled={!result} className={BTN} style={{ background: ORANGE }}>Videre<ArrowRightIcon size={15} weight="bold" /></button>}
         {phase === "videre" && <Link href={nextHref} className={BTN} style={{ background: ORANGE }}>{nextHref === d.module.quizHref ? "Til modulquizzen" : "Næste lektion"}<ArrowRightIcon size={15} weight="bold" /></Link>}

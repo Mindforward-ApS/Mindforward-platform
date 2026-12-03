@@ -30,7 +30,7 @@ function Ring({ value, of, size = 120 }: { value: number; of: number; size?: num
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90" aria-hidden>
         <defs><linearGradient id="qring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFC542" /><stop offset=".5" stopColor="#FF7A2F" /><stop offset="1" stopColor="#EC333B" /></linearGradient></defs>
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#f3ebe5" strokeWidth="8" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#ececef" strokeWidth="8" />
         <circle cx="50" cy="50" r={r} fill="none" stroke="url(#qring)" strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - (of ? value / of : 0))} />
       </svg>
       <b className="absolute inset-0 grid place-items-center text-[24px] font-extrabold tabular-nums">{value}/{of}</b>
@@ -41,7 +41,7 @@ function Ring({ value, of, size = 120 }: { value: number; of: number; size?: num
 function Crumbs({ d, last }: { d: QuizData; last: string }) {
   return (
     <nav aria-label="Brødkrummer" className="flex shrink-0 items-center gap-3">
-      <Link href={d.courseHref} aria-label="Tilbage til forløbet" className="grid size-10 place-items-center rounded-full border border-[#201613]/15 bg-pf-white hover:border-[#201613]/35"><ArrowLeftIcon size={16} weight="bold" /></Link>
+      <Link href={d.courseHref} aria-label="Tilbage til forløbet" className="grid size-10 place-items-center rounded-full border border-[#141416]/15 bg-pf-white hover:border-[#141416]/35"><ArrowLeftIcon size={16} weight="bold" /></Link>
       <ol className="flex items-center gap-2 text-[14px] font-medium">
         <li><Link href="/forloeb" className="hover:underline">Forløb</Link></li>
         <li aria-hidden><CaretRightIcon size={12} weight="bold" className="text-heading/50" /></li>
@@ -99,7 +99,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
           <h1 className="mt-4 text-[38px] font-extrabold leading-tight tracking-[-0.03em]">Du har gennemført quizzen!</h1>
           <p className="mt-1 text-[15.5px] text-heading/70">{correct === total ? "Flot arbejde! Du har vist, at du har forstået de vigtigste pointer i modulet." : "Godt gået! Du kan altid gå tilbage til lektionerne og tage quizzen igen."}</p>
         </header>
-        <section className={`${CARD} grid shrink-0 grid-cols-3 divide-x divide-[#f3eeeb] py-5`}>
+        <section className={`${CARD} grid shrink-0 grid-cols-3 divide-x divide-[#f0f0f2] py-5`}>
           <div className="flex flex-col items-center gap-1"><Ring value={correct} of={total} size={92} /><b className="mt-1 text-[18px]">{Math.round((correct / total) * 100)} %</b><span className="text-[13px] text-heading/60">Korrekte svar</span></div>
           <div className="flex flex-col items-center justify-center gap-1"><b className="text-[30px] font-extrabold">+{correct * POINTS_PER} point</b><span className="text-[13px] text-heading/60">Optjent</span></div>
           <div className="flex flex-col items-center justify-center gap-1"><b className="text-[20px] font-bold">{allDone ? "Modul gennemført" : `${goals.filter((g) => g.ok).length} af ${total} lektioner`}</b><span className="text-[13px] text-heading/60">{allDone ? "Alle lektioner er bestået" : "Svar rigtigt på resten for at bestå"}</span></div>
@@ -112,7 +112,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
               <p className="mt-2 max-w-[560px] text-[15px] leading-relaxed text-heading/75">{d.tryIt.text}</p>
               <div className="mt-5 flex gap-3">
                 {d.tryIt.href ? <Link href={d.tryIt.href} className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE }}>Start øvelsen<ArrowRightIcon size={15} weight="bold" /></Link> : null}
-                <Link href={d.courseHref} className="inline-flex h-11 items-center rounded-full border border-[#201613]/20 bg-pf-white px-6 text-[14px] font-semibold hover:bg-[#faf7f5]">{d.tryIt.href ? "Spring over" : "Tilbage til forløbet"}</Link>
+                <Link href={d.courseHref} className="inline-flex h-11 items-center rounded-full border border-[#141416]/20 bg-pf-white px-6 text-[14px] font-semibold hover:bg-[#f7f7f8]">{d.tryIt.href ? "Spring over" : "Tilbage til forløbet"}</Link>
               </div>
             </div>
             <div className="relative h-full min-h-[200px] overflow-hidden rounded-[22px]"><Image src={d.cover} alt="" fill sizes="380px" className="object-cover" /></div>
@@ -139,7 +139,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
           <section className={`${CARD} flex min-h-0 flex-1 flex-col p-6`}>
             <p className="text-[14px] font-semibold">Spørgsmål {i + 1} af {total}</p>
             <div className="mt-2 flex items-center gap-4">
-              <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#f3ebe5]"><span className="block h-full rounded-full transition-[width]" style={{ width: `${((i + 1) / total) * 100}%`, background: BAR }} /></span>
+              <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#ececef]"><span className="block h-full rounded-full transition-[width]" style={{ width: `${((i + 1) / total) * 100}%`, background: BAR }} /></span>
               <b className="text-[14px] tabular-nums">{Math.round(((i + 1) / total) * 100)}%</b>
             </div>
             <h2 className="mt-5 text-[22px] font-bold leading-snug">{q.question}</h2>
@@ -148,8 +148,8 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
                 const on = picked[i] === n;
                 return (
                   <li key={o}>
-                    <button type="button" onClick={() => pick(n)} disabled={solved(i) || pending} aria-pressed={on} className={`flex w-full items-center gap-4 rounded-[14px] border px-5 py-3.5 text-left text-[15px] transition ${on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#faf7f5]"} disabled:cursor-default`}>
-                      <span className={`grid size-5 shrink-0 place-items-center rounded-full ${on ? "" : "border-[1.5px] border-[#201613]/25"}`} style={on ? { background: ORANGE } : undefined}>{on && <span className="size-2 rounded-full bg-pf-white" />}</span>
+                    <button type="button" onClick={() => pick(n)} disabled={solved(i) || pending} aria-pressed={on} className={`flex w-full items-center gap-4 rounded-[14px] border px-5 py-3.5 text-left text-[15px] transition ${on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"} disabled:cursor-default`}>
+                      <span className={`grid size-5 shrink-0 place-items-center rounded-full ${on ? "" : "border-[1.5px] border-[#141416]/25"}`} style={on ? { background: ORANGE } : undefined}>{on && <span className="size-2 rounded-full bg-pf-white" />}</span>
                       {o}
                     </button>
                   </li>
@@ -157,13 +157,13 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
               })}
             </ul>
             {r !== undefined && (
-              <div role="status" className={`mt-4 rounded-[14px] px-5 py-4 ${r ? "bg-[#fff3ea]" : "bg-[#f6f2ef]"}`}>
+              <div role="status" className={`mt-4 rounded-[14px] px-5 py-4 ${r ? "bg-[#fff3ea]" : "bg-[#f3f3f5]"}`}>
                 <b className="text-[16px]">{r ? "Korrekt!" : "Ikke helt."}</b>
                 <p className="mt-0.5 text-[14px] text-heading/75">{r ? `Lektionen "${q.lessonTitle}" er nu markeret som gennemført.` : "Prøv et af de andre svar."}</p>
               </div>
             )}
             <div className="mt-auto flex items-center justify-between pt-5">
-              {i > 0 ? <button type="button" onClick={() => setI(i - 1)} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#201613]/20 px-5 text-[14px] font-semibold hover:bg-[#faf7f5]"><ArrowLeftIcon size={15} weight="bold" />Forrige spørgsmål</button> : <span />}
+              {i > 0 ? <button type="button" onClick={() => setI(i - 1)} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" />Forrige spørgsmål</button> : <span />}
               <button type="button" onClick={() => (isLast ? setDone(true) : setI(i + 1))} disabled={!solved(i)} className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white transition disabled:opacity-45" style={{ background: ORANGE }}>{isLast ? "Se resultat" : "Næste spørgsmål"}<ArrowRightIcon size={15} weight="bold" /></button>
             </div>
           </section>
@@ -173,7 +173,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
             <h2 className="text-[18px] font-bold">Quiz-overblik</h2>
             <div className="mt-3 flex items-center gap-5">
               <Ring value={answered} of={total} size={104} />
-              <dl className="flex-1 divide-y divide-[#f3eeeb] text-[13.5px]">
+              <dl className="flex-1 divide-y divide-[#f0f0f2] text-[13.5px]">
                 <div className="flex justify-between py-1.5"><dt className="text-heading/65">Besvarede</dt><dd className="font-semibold tabular-nums">{answered} af {total}</dd></div>
                 <div className="flex justify-between py-1.5"><dt className="text-heading/65">Korrekte svar</dt><dd className="font-semibold tabular-nums">{correct}</dd></div>
                 <div className="flex justify-between py-1.5"><dt className="text-heading/65">Tid brugt</dt><dd className="font-semibold tabular-nums">{String(Math.floor(secs / 60)).padStart(2, "0")}:{String(secs % 60).padStart(2, "0")}</dd></div>
@@ -185,7 +185,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
             <ul className="mt-3 flex flex-col gap-2.5">
               {goals.map((g) => (
                 <li key={g.t} className="flex items-center gap-3 text-[14px]">
-                  {g.ok ? <span className="grid size-6 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: ORANGE }}><CheckIcon size={12} weight="bold" /></span> : <span className="size-6 shrink-0 rounded-full border-[1.5px] border-[#201613]/20" />}
+                  {g.ok ? <span className="grid size-6 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: ORANGE }}><CheckIcon size={12} weight="bold" /></span> : <span className="size-6 shrink-0 rounded-full border-[1.5px] border-[#141416]/20" />}
                   <span className={g.ok ? "" : "text-heading/70"}>{g.t}</span>
                 </li>
               ))}

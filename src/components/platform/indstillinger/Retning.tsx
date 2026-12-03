@@ -29,7 +29,7 @@ export function Retning({ tracks, current }: { tracks: Track[]; current: string 
             {now ? <>Du træner nu med <b className="font-semibold text-ink">{now.displayName}</b></> : "Du har ikke valgt en retning endnu"}
           </p>
         </div>
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="inline-flex h-9 shrink-0 items-center rounded-[10px] border border-[var(--pf-ebe4e0)] px-3.5 text-[13px] font-semibold text-heading transition hover:bg-[#faf7f5]">
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="inline-flex h-9 shrink-0 items-center rounded-[10px] border border-[var(--pf-ebe4e0)] px-3.5 text-[13px] font-semibold text-heading transition hover:bg-[#f7f7f8]">
           {open ? "Luk" : "Skift retning"}
         </button>
       </div>

@@ -212,7 +212,7 @@ export function Leaderboard() {
             {rows.map((p) => {
               const rank = ranked.indexOf(p) + 1, mine = p.name === ME;
               return (
-                <div role="row" key={p.name} className={`grid grid-cols-[36px_minmax(0,1fr)_72px] md:grid-cols-[72px_minmax(0,441px)_120px_170px_minmax(190px,1fr)_48px] items-center rounded-[12px] px-2 py-1.5 ${mine ? "bg-[#fde3d3]" : rank % 2 ? "bg-[#faf7f5]" : "bg-pf-white"}`}>
+                <div role="row" key={p.name} className={`grid grid-cols-[36px_minmax(0,1fr)_72px] md:grid-cols-[72px_minmax(0,441px)_120px_170px_minmax(190px,1fr)_48px] items-center rounded-[12px] px-2 py-1.5 ${mine ? "bg-[#fde3d3]" : rank % 2 ? "bg-[#f7f7f8]" : "bg-pf-white"}`}>
                   <span role="cell" className="grid place-items-center">
                     {rank <= 3
                       ? <span className="relative grid size-9 place-items-center" aria-label={`Nr. ${rank}`}>

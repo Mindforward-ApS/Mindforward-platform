@@ -95,7 +95,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
             <MagnifyingGlassIcon size={22} className="shrink-0" />
             <label htmlFor="hj-q" className="sr-only">Søg i hjælpecentret</label>
             <input id="hj-q" type="search" value={query} maxLength={200} onChange={(e) => search(e.target.value)} placeholder="Søg efter hjælp, guides eller funktioner …" className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-heading/45 [&::-webkit-search-cancel-button]:hidden" />
-            {query && <button type="button" onClick={() => search("")} aria-label="Ryd søgning" className="grid size-8 place-items-center rounded-full hover:bg-[#faf7f5]"><XIcon size={16} weight="bold" /></button>}
+            {query && <button type="button" onClick={() => search("")} aria-label="Ryd søgning" className="grid size-8 place-items-center rounded-full hover:bg-[#f7f7f8]"><XIcon size={16} weight="bold" /></button>}
           </form>
           <div className="mt-3.5 flex items-center gap-2">
             <span className="mr-1 text-[13.5px] font-medium text-pf-white/80">Populære:</span>
@@ -130,8 +130,8 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
             {guides.length === 0 && <p className="px-3 py-6 text-[13.5px] text-heading/60">Ingen guides matcher “{q}”.</p>}
             <ul>
               {guides.map((g) => (
-                <li key={g.t} className="border-t border-[#f3eeeb] first:border-0">
-                  <Link href={g.href} className="group flex h-[86px] items-center gap-4 rounded-[12px] px-2 transition hover:bg-[#faf7f5]">
+                <li key={g.t} className="border-t border-[#f0f0f2] first:border-0">
+                  <Link href={g.href} className="group flex h-[86px] items-center gap-4 rounded-[12px] px-2 transition hover:bg-[#f7f7f8]">
                     <span className="relative h-[64px] w-[112px] shrink-0 overflow-hidden rounded-[10px]" style={g.img === "miwa" ? { background: BROWN } : undefined}>
                       {g.img === "miwa"
                         ? <Image src="/img/miwa-star.webp" alt="" width={74} height={80} className="absolute -bottom-2 left-1/2 h-[66px] w-auto -translate-x-1/2" />
@@ -157,7 +157,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
               {!all && faq.map((f) => {
                 const isOpen = open === f.i;
                 return (
-                  <li key={f.q} className="border-t border-[#f3eeeb] first:border-0">
+                  <li key={f.q} className="border-t border-[#f0f0f2] first:border-0">
                     <button type="button" onClick={() => setOpen(isOpen ? null : f.i)} aria-expanded={isOpen} aria-controls={`hj-a${f.i}`} className="flex h-[58px] w-full items-center gap-3 px-1 text-left text-[14.5px] font-medium">
                       <span className="flex-1">{f.q}</span>
                       <CaretDownIcon size={16} weight="bold" className={`shrink-0 transition ${isOpen ? "rotate-180 text-[#FF7A2F]" : ""}`} />
@@ -172,7 +172,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
                 );
               })}
               {extra.map((a) => (
-                <li key={a.slug} className="border-t border-[#f3eeeb] first:border-0">
+                <li key={a.slug} className="border-t border-[#f0f0f2] first:border-0">
                   <Link href={`/hjaelp/${a.slug}`} className="flex min-h-[58px] items-center gap-3 px-1 py-2 text-left text-[14.5px] font-medium hover:text-[#d9541e]">
                     <span className="flex-1">{a.title}</span>
                     <CaretRightIcon size={16} weight="bold" className="shrink-0" />
@@ -194,15 +194,15 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
                   <span className="leading-tight"><h2 className="text-[16px] font-bold">Har du stadig brug for hjælp?</h2><span className="mt-1 block text-[13px] text-heading/65">Vores supportteam er klar til at hjælpe.</span></span>
                 </div>
                 <Link href="/konto/support" className="mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-full text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" />Kontakt support</Link>
-                <button type="button" onClick={() => setFb("open")} className="mt-2.5 inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[var(--pf-ebe4e0)] bg-[#faf7f5] text-[14px] font-semibold transition hover:bg-[#f3eeeb]"><ChatCircleIcon size={18} />Send feedback</button>
+                <button type="button" onClick={() => setFb("open")} className="mt-2.5 inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] text-[14px] font-semibold transition hover:bg-[#f0f0f2]"><ChatCircleIcon size={18} />Send feedback</button>
               </>
             ) : fb === "open" ? (
               <form onSubmit={(e) => { e.preventDefault(); if (fbText.trim()) setFb("sent"); }} className="flex h-full flex-col">
                 <label htmlFor="hj-fb" className="text-[15px] font-bold">Send feedback</label>
-                <textarea id="hj-fb" autoFocus value={fbText} onChange={(e) => setFbText(e.target.value)} maxLength={1000} placeholder="Hvad kan vi gøre bedre?" className="mt-2 min-h-0 flex-1 resize-none rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#faf7f5] px-3 py-2 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+                <textarea id="hj-fb" autoFocus value={fbText} onChange={(e) => setFbText(e.target.value)} maxLength={1000} placeholder="Hvad kan vi gøre bedre?" className="mt-2 min-h-0 flex-1 resize-none rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-3 py-2 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
                 <div className="mt-2.5 flex items-center gap-2">
                   <span className="mr-auto whitespace-nowrap text-[11.5px] text-heading/55">Ikke sendt endnu (demo)</span>
-                  <button type="button" onClick={() => setFb("closed")} className="h-9 rounded-full px-3 text-[13px] font-semibold hover:bg-[#faf7f5]">Annullér</button>
+                  <button type="button" onClick={() => setFb("closed")} className="h-9 rounded-full px-3 text-[13px] font-semibold hover:bg-[#f7f7f8]">Annullér</button>
                   <button type="submit" disabled={!fbText.trim()} className="h-9 rounded-full px-4 text-[13px] font-semibold text-pf-white disabled:opacity-50" style={{ background: ORANGE }}>Send</button>
                 </div>
               </form>
@@ -210,7 +210,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
               <div className="flex h-full flex-col">
                 <p className="flex items-center gap-2 text-[15px] font-bold"><CheckIcon size={18} weight="bold" className="text-[#FF7A2F]" />Tak for din feedback</p>
                 <p className="mt-1.5 text-[13px] leading-snug text-heading/65">Den er ikke sendt endnu (demo). Når feedback er koblet på, lander den hos teamet.</p>
-                <button type="button" onClick={() => { setFb("closed"); setFbText(""); }} className="mt-auto inline-flex h-11 items-center justify-center rounded-full border border-[var(--pf-ebe4e0)] bg-[#faf7f5] text-[14px] font-semibold hover:bg-[#f3eeeb]">Luk</button>
+                <button type="button" onClick={() => { setFb("closed"); setFbText(""); }} className="mt-auto inline-flex h-11 items-center justify-center rounded-full border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] text-[14px] font-semibold hover:bg-[#f0f0f2]">Luk</button>
               </div>
             )}
           </div>
@@ -219,7 +219,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
             <div className="flex items-baseline justify-between gap-3"><h2 className="text-[16px] font-bold">Status &amp; opdateringer</h2><Link href="/hjem?tur=1" className="text-[13px] font-semibold hover:underline">Tag rundvisningen igen</Link></div>
             {/* No green box, just a green lamp that blinks slowly (Marco 2026-12-01). */}
             <p className="flex flex-1 items-center justify-center gap-2.5 py-4 text-[14px] font-semibold"><span aria-hidden className="size-2.5 rounded-full bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18),0_0_10px_rgba(47,155,103,.55)] animate-[pulse_3s_ease-in-out_infinite] motion-reduce:animate-none" />Ingen driftsforstyrrelser</p>
-            <Link href="/playbook" className="group flex items-center gap-3 border-t border-[#f3eeeb] pt-3">
+            <Link href="/playbook" className="group flex items-center gap-3 border-t border-[#f0f0f2] pt-3">
               <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#fff3e8]"><MegaphoneIcon size={20} weight="duotone" className="text-[#FF7A2F]" /></span>
               <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13.5px] font-bold">Nyhed: Nye AI-øvelser er live!</b><span className="text-[12px] text-heading/55">Udgivet i dag</span></span>
               <CaretRightIcon size={16} weight="bold" className="shrink-0 transition group-hover:translate-x-0.5" />

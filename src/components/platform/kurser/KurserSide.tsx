@@ -14,7 +14,7 @@ const LOOK: Record<string, { bg: string; fg: string; Icon: typeof SparkleIcon; d
   claude: { bg: "#fbe1d6", fg: "#e2643f", Icon: SparkleIcon, d: "Brug Claude til lange tekster, analyse og overblik." },
   copilot: { bg: "#dde6fb", fg: "#3d63d1", Icon: MicrosoftOutlookLogoIcon, d: "Spar tid i Outlook, Word og Teams med Copilot." },
 };
-const FALLBACK = { bg: "#f3eeeb", fg: "#8a817c", Icon: SparkleIcon, d: "Lær at bruge AI sikkert og effektivt i dit arbejde." };
+const FALLBACK = { bg: "#f0f0f2", fg: "#8a817c", Icon: SparkleIcon, d: "Lær at bruge AI sikkert og effektivt i dit arbejde." };
 const EXAMPLE: OverblikCourse[] = [
   { slug: "claude", title: "Claude til tekst og analyse", level: "Øvet", status: "I gang", p: 35, done: 3, total: 8, minutes: 95, modules: [], nextHref: null },
   { slug: "chatgpt", title: "ChatGPT i hverdagen", level: "Begynder", status: "Ikke startet", p: 0, done: 0, total: 8, minutes: 80, modules: [], nextHref: null },
@@ -76,13 +76,13 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
           {/* Bars with the daily goal as a dashed line (option 1): days that reach the goal are orange, the rest grey.
               Hover shows the minutes. */}
           <div className="relative mt-auto flex h-[88px] items-end gap-2 pt-3">
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 z-[1] border-t border-dashed border-[#201613]/30" style={{ bottom: `${18 + 16 + (GOAL / max) * 48}px` }} />
-            <span className="pointer-events-none absolute right-0 z-[1] -translate-y-full pb-0.5 text-[10px] font-semibold text-[#201613]/50" style={{ bottom: `${18 + 16 + (GOAL / max) * 48}px` }}>Mål {GOAL} min</span>
+            <span aria-hidden className="pointer-events-none absolute inset-x-0 z-[1] border-t border-dashed border-[#141416]/30" style={{ bottom: `${18 + 16 + (GOAL / max) * 48}px` }} />
+            <span className="pointer-events-none absolute right-0 z-[1] -translate-y-full pb-0.5 text-[10px] font-semibold text-[#141416]/50" style={{ bottom: `${18 + 16 + (GOAL / max) * 48}px` }}>Mål {GOAL} min</span>
             {days.map((d, i) => (
               <div key={i} className="group relative flex flex-1 flex-col items-center gap-1">
-                <span className={`flex w-full items-start justify-center rounded-t-[6px] pt-1 text-[9.5px] font-bold leading-none ${d.minutes >= GOAL ? "text-white" : "text-[#201613]/55"}`} style={{ height: d.minutes === 0 ? "3px" : `${16 + (d.minutes / max) * 48}px`, background: d.minutes >= GOAL ? "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" : "var(--pf-f3eeeb)" }} title={`${d.label}: ${d.minutes} min`}>{d.minutes > 0 && `${d.minutes} min`}</span>
-                {d.minutes === 0 && <span className="-order-1 text-[9.5px] font-bold leading-none text-[#201613]/45">0 min</span>}
-                <span className={`text-[10.5px] ${i === days.length - 1 ? "font-bold text-[#201613]" : "text-pf-muted"}`}>{d.label}</span>
+                <span className={`flex w-full items-start justify-center rounded-t-[6px] pt-1 text-[9.5px] font-bold leading-none ${d.minutes >= GOAL ? "text-white" : "text-[#141416]/55"}`} style={{ height: d.minutes === 0 ? "3px" : `${16 + (d.minutes / max) * 48}px`, background: d.minutes >= GOAL ? "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" : "var(--pf-f3eeeb)" }} title={`${d.label}: ${d.minutes} min`}>{d.minutes > 0 && `${d.minutes} min`}</span>
+                {d.minutes === 0 && <span className="-order-1 text-[9.5px] font-bold leading-none text-[#141416]/45">0 min</span>}
+                <span className={`text-[10.5px] ${i === days.length - 1 ? "font-bold text-[#141416]" : "text-pf-muted"}`}>{d.label}</span>
               </div>
             ))}
           </div>
@@ -112,7 +112,7 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
                   </span>
                   <span className="min-w-0 flex-1">
                     <b className="block truncate text-[clamp(15px,2vh,18px)]">{c.title}</b>
-                    <span className="mt-1.5 flex items-center gap-3"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ece4df]"><span className="block h-full rounded-full" style={{ width: `${c.p}%`, background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} /></span><b className="w-12 text-right text-[15px] tabular-nums">{c.p}%</b></span>
+                    <span className="mt-1.5 flex items-center gap-3"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${c.p}%`, background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} /></span><b className="w-12 text-right text-[15px] tabular-nums">{c.p}%</b></span>
                     <span className="mt-1.5 flex items-center gap-1.5 truncate text-[13px] text-heading/65"><PlayIcon size={11} />{sub}</span>
                   </span>
                 </Link>

@@ -37,7 +37,7 @@ export function StartLektion() {
   return (
     <div className="flex flex-col gap-3.5 text-heading">
       <nav aria-label="Brødkrummer" className="flex items-center gap-2 text-[14px] font-medium">
-        <Link href="/lektion" className="grid size-10 place-items-center rounded-full border border-[#201613]/15 bg-pf-white hover:border-[#201613]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
+        <Link href="/lektion" className="grid size-10 place-items-center rounded-full border border-[#141416]/15 bg-pf-white hover:border-[#141416]/35" aria-label="Tilbage"><ArrowLeftIcon size={16} weight="bold" /></Link>
         <Link href="/lektion" className="ml-1 hover:underline">ChatGPT</Link><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
         <span>Modul 1</span><CaretRightIcon size={12} weight="bold" className="text-heading/50" />
         <span className="font-semibold">Lektion 1</span>

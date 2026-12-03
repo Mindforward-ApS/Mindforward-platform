@@ -48,9 +48,9 @@ function Nav({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-2">
       <p className="mr-1 text-[20px] font-bold tracking-[-0.02em] text-heading">{label}</p>
-      <button aria-label="Forrige" className="grid size-8 place-items-center rounded-full border border-[#201613]/20 text-heading/70 hover:border-[#201613]/40 hover:text-heading"><CaretLeftIcon size={13} weight="bold" /></button>
-      <button className="h-8 rounded-full border border-[#201613]/20 px-3.5 text-[12.5px] font-semibold text-heading/80 hover:border-[#201613]/40 hover:text-heading">I dag</button>
-      <button aria-label="Næste" className="grid size-8 place-items-center rounded-full border border-[#201613]/20 text-heading/70 hover:border-[#201613]/40 hover:text-heading"><CaretRightIcon size={13} weight="bold" /></button>
+      <button aria-label="Forrige" className="grid size-8 place-items-center rounded-full border border-[#141416]/20 text-heading/70 hover:border-[#141416]/40 hover:text-heading"><CaretLeftIcon size={13} weight="bold" /></button>
+      <button className="h-8 rounded-full border border-[#141416]/20 px-3.5 text-[12.5px] font-semibold text-heading/80 hover:border-[#141416]/40 hover:text-heading">I dag</button>
+      <button aria-label="Næste" className="grid size-8 place-items-center rounded-full border border-[#141416]/20 text-heading/70 hover:border-[#141416]/40 hover:text-heading"><CaretRightIcon size={13} weight="bold" /></button>
     </div>
   );
 }
@@ -147,7 +147,7 @@ export function Kalender() {
       <Head title="Kalender" />
       <section className="grid min-h-0 flex-1 gap-3 xl:grid-cols-[minmax(0,1fr)_300px]">
         <div className={`${card} flex min-h-0 flex-col p-[18px]`}>
-          <div className="flex flex-wrap items-center justify-between gap-3"><Nav label="Uge 43 · 19.–25. okt" /><div className="flex gap-1 rounded-full bg-[#f3eeeb] p-1">{["Dag", "Uge", "Måned"].map((v) => <span key={v} className={`h-8 rounded-full px-4 text-[12.5px] font-semibold leading-8 ${v === "Uge" ? "bg-pf-white text-heading shadow-[0_1px_3px_rgba(32,22,19,.12)]" : "text-heading/55"}`}>{v}</span>)}</div></div>
+          <div className="flex flex-wrap items-center justify-between gap-3"><Nav label="Uge 43 · 19.–25. okt" /><div className="flex gap-1 rounded-full bg-[#f0f0f2] p-1">{["Dag", "Uge", "Måned"].map((v) => <span key={v} className={`h-8 rounded-full px-4 text-[12.5px] font-semibold leading-8 ${v === "Uge" ? "bg-pf-white text-heading shadow-[0_1px_3px_rgba(32,22,19,.12)]" : "text-heading/55"}`}>{v}</span>)}</div></div>
           <div className="mt-4 min-h-0 flex-1 overflow-auto [scrollbar-width:thin]">
             <div className="min-w-[760px]">
               <div className="grid grid-cols-[52px_repeat(7,minmax(0,1fr))] border-b pb-2" style={{ borderColor: LINE }}>
@@ -208,10 +208,10 @@ export function Kalender() {
           <div className={`${card} p-5`}>
             <p className="text-[17px] font-bold tracking-[-0.01em] text-heading">Ugens læring</p>
             <p className="mt-2 text-[28px] font-extrabold leading-none tracking-[-0.03em] text-heading">{Math.floor(weekMin / 60)} t{weekMin % 60 ? ` ${weekMin % 60} m` : ""}</p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#f3ebe5]"><div className="h-full rounded-full" style={{ width: `${Math.min(100, (weekMin / week.goal) * 100)}%`, background: BAR }} /></div>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#ececef]"><div className="h-full rounded-full" style={{ width: `${Math.min(100, (weekMin / week.goal) * 100)}%`, background: BAR }} /></div>
             <p className="mt-2 text-[12px] text-heading/55">Planlagt denne uge · mål {week.goal / 60} timer</p>
             {/* The dashboard's flames: a lit flame for every day this week with learning done so far. */}
-            <div className="mt-4 grid grid-cols-7 gap-1 border-t border-[#201613]/[0.07] pt-3">
+            <div className="mt-4 grid grid-cols-7 gap-1 border-t border-[#141416]/[0.07] pt-3">
               {days.map((d, i) => {
                 const lit = d <= TODAY && evs.some((e) => e.date === d && past(e));
                 return (

@@ -22,7 +22,7 @@ const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
-const TILE = "rounded-[14px] border border-[var(--pf-ebe4e0)] bg-[#fcfaf8]";
+const TILE = "rounded-[14px] border border-[var(--pf-ebe4e0)] bg-[#fafafa]";
 const nf = new Intl.NumberFormat("da-DK");
 
 // Level ladder and points, the same numbers as the sidebar card ("160 point til Øvet") and the leaderboard.
@@ -59,7 +59,7 @@ const HEX_IN = "50,16 84,35.5 84,74.5 50,94 16,74.5 16,35.5";
 const TONES: Record<Tone, { rim: [string, string, string]; face: [string, string]; icon: string }> = {
   fire: { rim: ["#FFC542", "#FF7A2F", "#EC333B"], face: ["#3a2722", "#1a0f0c"], icon: "#FFB066" },
   ember: { rim: ["#4a332c", "#2e1f1c", "#1a0f0c"], face: ["#FF9A3C", "#EC333B"], icon: "#fff" },
-  lock: { rim: ["#ece6e2", "#d9d1cc", "#c9c0ba"], face: ["#f5f1ee", "#e6dfda"], icon: "#a59a94" },
+  lock: { rim: ["#e6e6e9", "#d9d1cc", "#c9c0ba"], face: ["#f5f1ee", "#e6dfda"], icon: "#a59a94" },
 };
 
 function HexBadge({ Icon, tone, size }: { Icon: Icon; tone: Tone; size: number }) {
@@ -104,7 +104,7 @@ function Ring({ pct, size }: { pct: number; size: number }) {
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90" aria-hidden>
         <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFC542" /><stop offset=".5" stopColor="#FF7A2F" /><stop offset="1" stopColor="#EC333B" /></linearGradient></defs>
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#f6ece5" strokeWidth="9" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#ececef" strokeWidth="9" />
         <circle cx="50" cy="50" r={r} fill="none" stroke={`url(#${id})`} strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} />
       </svg>
       <div className="absolute inset-0 grid place-content-center text-center leading-tight">
@@ -117,7 +117,7 @@ function Ring({ pct, size }: { pct: number; size: number }) {
 
 function Bar({ pct, dark }: { pct: number; dark?: boolean }) {
   return (
-    <span className={`block h-2 overflow-hidden rounded-full ${dark ? "bg-pf-white/15" : "bg-[#f3ebe5]"}`}>
+    <span className={`block h-2 overflow-hidden rounded-full ${dark ? "bg-pf-white/15" : "bg-[#ececef]"}`}>
       <span className="block h-full rounded-full" style={{ width: `${Math.min(100, pct)}%`, background: BAR }} />
     </span>
   );
@@ -174,7 +174,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
           <path d="M0 120 C 200 110, 320 60, 440 24 S 570 -6, 600 -4" fill="none" stroke="url(#pr-wave)" strokeWidth="2.5" />
         </svg>
         <span className="relative block size-[82px] shrink-0 rounded-full p-[3px]" style={{ background: ORANGE }}>
-          <span className="relative block size-full overflow-hidden rounded-full ring-[3px] ring-[#201613]"><Image src="/img/profil-marco.webp" alt="" fill sizes="82px" className="object-cover" /></span>
+          <span className="relative block size-full overflow-hidden rounded-full ring-[3px] ring-[#141416]"><Image src="/img/profil-marco.webp" alt="" fill sizes="82px" className="object-cover" /></span>
         </span>
         <span className="relative min-w-0 flex-1 leading-tight">
           <b className="block truncate text-[28px] font-extrabold tracking-[-0.02em]">{ME}</b>
@@ -293,7 +293,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         <Head t="Seneste præstationer" />
         <ul className="mt-1 flex min-h-0 flex-1 flex-col justify-between">
           {recent.map(({ t, s, when }) => (
-            <li key={t} className="flex flex-1 items-center gap-3.5 border-t border-[#f3eeeb] first:border-0">
+            <li key={t} className="flex flex-1 items-center gap-3.5 border-t border-[#f0f0f2] first:border-0">
               <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-bold">{t}</b><span className="block truncate text-[12.5px] text-heading/65">{s}</span></span>
               <span className="shrink-0 text-[12px] text-heading/60">{when}</span>
             </li>

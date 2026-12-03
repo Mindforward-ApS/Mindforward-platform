@@ -74,7 +74,7 @@ async function Content() {
                     <span className="relative h-[clamp(40px,7.5vh,68px)] w-[clamp(72px,13.3vh,120px)] shrink-0 overflow-hidden rounded-[12px]"><Image src={k.img} alt="" fill sizes="120px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} /></span>
                     <span className="min-w-0 flex-1">
                       <b className="block truncate text-[15.5px]">{k.t}</b>
-                      <span className="mt-1.5 flex items-center gap-3"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ece4df]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span><b className="w-12 text-right text-[15px] tabular-nums">{p}%</b>{done && <CheckIcon size={16} weight="bold" className="text-[#FF7A2F]" />}</span>
+                      <span className="mt-1.5 flex items-center gap-3"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span><b className="w-12 text-right text-[15px] tabular-nums">{p}%</b>{done && <CheckIcon size={16} weight="bold" className="text-[#FF7A2F]" />}</span>
                       <span className="mt-1 flex items-center gap-1.5 truncate text-[12.5px] text-heading/65"><PlayIcon size={11} />{sub}</span>
                     </span>
                   </Link>
@@ -85,7 +85,7 @@ async function Content() {
         </section>
 
         {/* I dag */}
-        <section className="lg:border-l lg:border-[#201613]/10 lg:pl-5">
+        <section className="lg:border-l lg:border-[#141416]/10 lg:pl-5">
           <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">I dag</h2>
           <div className="mt-[clamp(6px,1.3vh,12px)] flex flex-col gap-[clamp(6px,1.3vh,12px)]">
             <div data-tour="dagens-oevelse" className={`${CARD} flex items-center gap-4 p-3`}>
@@ -102,9 +102,9 @@ async function Content() {
       </div>
 
       {/* Bottom row */}
-      <div className="grid shrink-0 gap-5 border-t border-[#201613]/10 pt-[clamp(10px,2vh,20px)] lg:grid-cols-2">
+      <div className="grid shrink-0 gap-5 border-t border-[#141416]/10 pt-[clamp(10px,2vh,20px)] lg:grid-cols-2">
         <div data-tour="bund-oevemiljoe" className="flex items-center justify-between gap-4 px-2"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Øvemiljø</b><span className="mt-1 block text-[13.5px] text-heading/70">Træn det, du har lært, i praksis med realistiske opgaver.</span></span><Link href="/sandkasse" className={OUTLINE}>Gå til øvemiljø<ArrowRightIcon size={13} weight="bold" /></Link></div>
-        <div data-tour="bund-playbook" className="flex items-center justify-between gap-4 px-2 lg:border-l lg:border-[#201613]/10 lg:pl-5"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Playbook</b><span className="mt-1 block text-[13.5px] text-heading/70">Færdige AI-skabeloner, prompts og workflows til dit arbejde.</span></span><Link href="/playbook" className={OUTLINE}>Åbn Playbook<ArrowRightIcon size={13} weight="bold" /></Link></div>
+        <div data-tour="bund-playbook" className="flex items-center justify-between gap-4 px-2 lg:border-l lg:border-[#141416]/10 lg:pl-5"><span className="leading-tight"><b className="block text-[20px] font-extrabold">Playbook</b><span className="mt-1 block text-[13.5px] text-heading/70">Færdige AI-skabeloner, prompts og workflows til dit arbejde.</span></span><Link href="/playbook" className={OUTLINE}>Åbn Playbook<ArrowRightIcon size={13} weight="bold" /></Link></div>
       </div>
     </div>
   );

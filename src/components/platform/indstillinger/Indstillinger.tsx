@@ -19,7 +19,7 @@ import { setTrainingReminders } from "@/app/(learner)/konto/paamindelser/actions
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 text-[14px] outline-none transition focus:border-[#FF7A2F]";
-const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#faf7f5]";
+const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#f7f7f8]";
 
 export interface IndstillingerSektioner { betaling: ReactNode; organisation: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
 export interface Abonnement { planName: string; statusName: string; endDate: string | null; business: boolean; demo?: boolean }
@@ -116,7 +116,7 @@ function ForetrukkenLaering({ l }: { l: Learning }) {
                 {g}<button type="button" aria-label={`Fjern ${g}`} onClick={() => l.setGoals(l.goals.filter((x) => x !== g))} className="grid size-4 place-items-center rounded-full hover:bg-pf-white/70"><XIcon size={11} weight="bold" /></button>
               </span>
             ))}
-            {next && <button type="button" onClick={() => l.setGoals([...l.goals, next])} className="inline-flex h-7 items-center gap-1 rounded-full border border-dashed border-heading/25 px-2.5 text-[12.5px] font-medium hover:bg-[#faf7f5]"><PlusIcon size={11} weight="bold" />Tilføj</button>}
+            {next && <button type="button" onClick={() => l.setGoals([...l.goals, next])} className="inline-flex h-7 items-center gap-1 rounded-full border border-dashed border-heading/25 px-2.5 text-[12.5px] font-medium hover:bg-[#f7f7f8]"><PlusIcon size={11} weight="bold" />Tilføj</button>}
           </div>
         </div>
       </div>
@@ -219,7 +219,7 @@ function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l
           <CardHead Icon={ShieldCheckIcon} title="Sikkerhed">
             <form action={signOut}><button type="submit" className={GHOST}><SignOutIcon size={14} />Log ud</button></form>
           </CardHead>
-          <div className="mt-2 flex flex-1 flex-col justify-center divide-y divide-[#f3eeeb]">
+          <div className="mt-2 flex flex-1 flex-col justify-center divide-y divide-[#f0f0f2]">
             <div className="flex items-center gap-3.5 py-2">
               <EnvelopeSimpleIcon size={22} className="shrink-0" />
               <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">Login med link på mail</b><span className="text-[12.5px] text-heading/60">Du logger ind uden adgangskode</span></span>
@@ -249,7 +249,7 @@ function Udseende() {
     <section className={`${CARD} p-5`}>
       <CardHead Icon={MoonIcon} title="Udseende" />
       <p className="mt-1 text-[13px] text-heading/60">Vælg, hvordan platformen ser ud for dig.</p>
-      <div className="mt-4 flex items-center justify-between gap-4 rounded-[14px] bg-[#faf7f5] px-4 py-3.5">
+      <div className="mt-4 flex items-center justify-between gap-4 rounded-[14px] bg-[#f7f7f8] px-4 py-3.5">
         <span className="leading-tight"><b className="block text-[14px]">Vis Sofia og Miwa</b><span className="text-[12.5px] text-heading/60">Slå figurerne fra for et mere professionelt look. Miwa kan du stadig chatte med.</span></span>
         <Toggle on={figs} onClick={toggle} label="Vis Sofia og Miwa" />
       </div>
@@ -273,7 +273,7 @@ function AbonnementKort({ a }: { a: Abonnement | null }) {
       {a ? (
         <dl className="mt-4 grid grid-cols-3 gap-3">
           {[["Plan", a.planName], ["Status", a.statusName], ["Adgang til", a.endDate ?? "–"]].map(([k, val]) => (
-            <div key={k} className="rounded-[14px] bg-[#faf7f5] px-4 py-3"><dt className="text-[12.5px] text-heading/60">{k}</dt><dd className="mt-0.5 text-[15px] font-bold">{val}</dd></div>
+            <div key={k} className="rounded-[14px] bg-[#f7f7f8] px-4 py-3"><dt className="text-[12.5px] text-heading/60">{k}</dt><dd className="mt-0.5 text-[15px] font-bold">{val}</dd></div>
           ))}
         </dl>
       ) : (
@@ -289,7 +289,7 @@ function Integrationer() {
     <section className={`${CARD} p-5`}>
       <CardHead Icon={LinkIcon} title="Integrationer" />
       <p className="mt-1 text-[13px] text-heading/60">Fortæl hvilke systemer I bruger, så viser vi de forbindelser, der passer til jer.</p>
-      <div className="mt-2 divide-y divide-[#f3eeeb]">
+      <div className="mt-2 divide-y divide-[#f0f0f2]">
         <LinkRow href="/profil/systemer" t="Jeres systemer" s="Vælg de systemer, I arbejder i" />
         <LinkRow href="/profil/anbefalinger" t="Anbefalede forbindelser" s="Forbindelser til jeres AI-værktøjer" />
       </div>
@@ -346,21 +346,21 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
             const line = i > 0 && !on && MENU[i - 1].k !== tab;
             return (
               <button key={k} type="button" onClick={() => setTab(k)} aria-current={on ? "page" : undefined}
-                className={`relative flex min-h-[60px] flex-1 items-center gap-3.5 rounded-[14px] px-3.5 text-left transition ${on ? "bg-[#ffe9da]" : "hover:bg-[#faf7f5]"}`}>
-                {line && <span aria-hidden className="absolute inset-x-3.5 top-0 border-t border-[#f3eeeb]" />}
+                className={`relative flex min-h-[60px] flex-1 items-center gap-3.5 rounded-[14px] px-3.5 text-left transition ${on ? "bg-[#ffe9da]" : "hover:bg-[#f7f7f8]"}`}>
+                {line && <span aria-hidden className="absolute inset-x-3.5 top-0 border-t border-[#f0f0f2]" />}
                 <Icon size={24} className={on ? "text-[#d9541e]" : ""} />
                 <span className="min-w-0 leading-tight"><b className={`block text-[14.5px] font-bold ${on ? "text-[#d9541e]" : ""}`}>{t}</b><span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{s}</span></span>
               </button>
             );
           })}
           {admin?.company && (
-            <div className="mt-1 border-t border-[#f3eeeb] pt-2">
+            <div className="mt-1 border-t border-[#f0f0f2] pt-2">
               <p className="px-3.5 pb-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-heading/45">Administration</p>
               {[
                 ["/virksomhed", "Virksomhed", "Overblik, medarbejdere og rapport"],
                 ["/hold", "Mit hold", "Holdets fremgang"],
               ].map(([href, t, s2]) => (
-                <Link key={href} href={href} className="flex min-h-[52px] items-center rounded-[14px] px-3.5 leading-tight hover:bg-[#faf7f5]">
+                <Link key={href} href={href} className="flex min-h-[52px] items-center rounded-[14px] px-3.5 leading-tight hover:bg-[#f7f7f8]">
                   <span className="min-w-0"><b className="block text-[14.5px] font-bold">{t}</b><span className="mt-0.5 block truncate text-[12.5px] text-heading/55">{s2}</span></span>
                 </Link>
               ))}

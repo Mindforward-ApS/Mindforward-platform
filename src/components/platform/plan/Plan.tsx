@@ -29,7 +29,7 @@ function Ring({ pct }: { pct: number }) {
     <div className="relative size-[132px] shrink-0">
       <svg viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90" aria-hidden>
         <defs><linearGradient id="planRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFC542" /><stop offset=".5" stopColor="#FF7A2F" /><stop offset="1" stopColor="#EC333B" /></linearGradient></defs>
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#f6ece5" strokeWidth="9" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#ececef" strokeWidth="9" />
         <circle cx="50" cy="50" r={r} fill="none" stroke="url(#planRing)" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} />
       </svg>
       <div className="absolute inset-0 grid place-content-center text-center leading-tight">
@@ -44,8 +44,8 @@ function Marker({ row }: { row: PlanRow }) {
   const base = "grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-bold tabular-nums";
   if (row.status === "PASSED") return <span className={`${base} text-pf-white`} style={{ background: ORANGE }}><CheckIcon size={13} weight="bold" /></span>;
   if (row.current) return <span className={`${base} bg-[#201613] text-pf-white ring-2 ring-[#FF7A2F] ring-offset-2`}>{row.n}</span>;
-  if (!row.status) return <span className={`${base} bg-[#f6f2ef] text-heading/35`}><LockSimpleIcon size={12} weight="bold" /></span>;
-  return <span className={`${base} border border-[#201613]/15 text-heading/70`}>{row.n}</span>;
+  if (!row.status) return <span className={`${base} bg-[#f3f3f5] text-heading/35`}><LockSimpleIcon size={12} weight="bold" /></span>;
+  return <span className={`${base} border border-[#141416]/15 text-heading/70`}>{row.n}</span>;
 }
 
 function Row({ row }: { row: PlanRow }) {
@@ -82,7 +82,7 @@ export function Plan({ data }: { data: PlanData }) {
         </div>
         <div className="flex items-center gap-2">
           {data.demo && <Demo />}
-          <Link href="/niveautest" className="inline-flex h-10 items-center rounded-full border border-[#201613]/20 px-4 text-[13px] font-semibold text-heading/80 hover:border-[#201613]/40 hover:text-heading">Tag niveautesten igen</Link>
+          <Link href="/niveautest" className="inline-flex h-10 items-center rounded-full border border-[#141416]/20 px-4 text-[13px] font-semibold text-heading/80 hover:border-[#141416]/40 hover:text-heading">Tag niveautesten igen</Link>
         </div>
       </header>
 
@@ -123,8 +123,8 @@ export function Plan({ data }: { data: PlanData }) {
             <h2 className="text-[17px] font-bold tracking-[-0.01em]">Din fremgang</h2>
             <p className="mt-0.5 text-[13px] text-heading/55">{data.passed} af {data.total} moduler bestået</p>
             <dl className="mt-4 grid gap-2.5 text-[13px]">
-              <div className="flex justify-between gap-3 border-t border-[#201613]/[0.07] pt-2.5"><dt className="text-heading/55">Spor</dt><dd className="font-semibold" data-testid="plan-track">{data.track}</dd></div>
-              <div className="flex justify-between gap-3 border-t border-[#201613]/[0.07] pt-2.5"><dt className="text-heading/55">Niveau</dt><dd className="font-semibold">{data.level}</dd></div>
+              <div className="flex justify-between gap-3 border-t border-[#141416]/[0.07] pt-2.5"><dt className="text-heading/55">Spor</dt><dd className="font-semibold" data-testid="plan-track">{data.track}</dd></div>
+              <div className="flex justify-between gap-3 border-t border-[#141416]/[0.07] pt-2.5"><dt className="text-heading/55">Niveau</dt><dd className="font-semibold">{data.level}</dd></div>
             </dl>
           </div>
         </section>
