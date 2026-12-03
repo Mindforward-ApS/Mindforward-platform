@@ -199,14 +199,14 @@ export function Kalender() {
             {next ? (
               <>
                 <p className="mt-3 text-[11.5px] text-pf-white/55">Næste · {next.start}–{next.end}</p>
-                <p className="mt-1 text-[20px] font-medium leading-tight">{next.title}</p>
+                <p className="mt-1 text-[20px] font-semibold leading-tight">{next.title}</p>
                 <p className="mt-1 text-[12px] text-pf-white/60">{course(next)}</p>
                 <Link href={next.href} className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full text-[13px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>{next.type === "Øvelse" ? "Åbn øvemiljøet" : "Start lektionen"} <ArrowRightIcon size={13} weight="bold" /></Link>
               </>
-            ) : <p className="mt-3 text-[15px] font-medium">Ikke mere i dag</p>}
+            ) : <p className="mt-3 text-[15px] font-semibold">Ikke mere i dag</p>}
           </div>
           <div className={`${card} p-5`}>
-            <p className="text-[17px] font-medium tracking-[-0.01em] text-heading">Ugens læring</p>
+            <p className="text-[17px] font-semibold tracking-[-0.01em] text-heading">Ugens læring</p>
             <p className="mt-2 text-[28px] font-extrabold leading-none tracking-[-0.03em] text-heading">{Math.floor(weekMin / 60)} t{weekMin % 60 ? ` ${weekMin % 60} m` : ""}</p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#ececef]"><div className="h-full rounded-full" style={{ width: `${Math.min(100, (weekMin / week.goal) * 100)}%`, background: BAR }} /></div>
             <p className="mt-2 text-[12px] text-heading/55">Planlagt denne uge · mål {week.goal / 60} timer</p>
@@ -223,7 +223,7 @@ export function Kalender() {
               })}
             </div>
           </div>
-          <div className={`${card} p-5`}><p className="mb-2 text-[17px] font-medium tracking-[-0.01em] text-heading">Vis</p><Filters f={f} /></div>
+          <div className={`${card} p-5`}><p className="mb-2 text-[17px] font-semibold tracking-[-0.01em] text-heading">Vis</p><Filters f={f} /></div>
         </aside>
       </section>
       {undo && (

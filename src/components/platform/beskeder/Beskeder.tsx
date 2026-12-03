@@ -105,7 +105,7 @@ export function Beskeder() {
         <section className={`${CARD} flex min-h-0 flex-col overflow-hidden`}>
           <header className="flex items-center gap-3 border-b border-[#f0f0f2] px-5 py-3.5">
             <Face t={t} size={42} />
-            <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[15.5px] font-medium">{t.name}</b><span className="text-[12.5px] text-heading/55">{t.sub}</span></span>
+            <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[15.5px] font-semibold">{t.name}</b><span className="text-[12.5px] text-heading/55">{t.sub}</span></span>
             <button type="button" aria-label="Flere handlinger" className="grid size-9 place-items-center rounded-full hover:bg-[#f4f4f5]"><DotsThreeIcon size={22} weight="bold" /></button>
           </header>
           <div ref={box} className="min-h-0 flex-1 overflow-y-auto px-6 py-5 [scrollbar-width:none]">
@@ -135,7 +135,7 @@ export function Beskeder() {
         {/* Who you are talking to */}
         <aside className={`${CARD} flex min-h-0 flex-col items-center overflow-y-auto p-5 text-center [scrollbar-width:none]`}>
           {t.kind === "person" ? <Avatar name={t.name} size={88} ring="#FF7A2F" /> : <Face t={t} size={88} />}
-          <b className="mt-4 text-[18px] font-medium tracking-[-0.01em]">{t.name}</b>
+          <b className="mt-4 text-[18px] font-semibold tracking-[-0.01em]">{t.name}</b>
           <span className="text-[13px] text-heading/55">{t.sub}</span>
           {person && (
             <div className="mt-4 grid w-full grid-cols-2 gap-2">

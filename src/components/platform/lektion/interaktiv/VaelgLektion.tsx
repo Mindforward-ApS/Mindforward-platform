@@ -84,7 +84,7 @@ export function VaelgLektion() {
           {/* PRØV: Vælg den bedste */}
           {phase === "proev" && (
             <section className={`${CARD} flex flex-col gap-3.5 p-5`} aria-label="Øvelse">
-              <div className="flex items-center justify-between"><b className="text-[15px] font-medium">Øvelse · Vælg den bedste</b></div>
+              <div className="flex items-center justify-between"><b className="text-[15px] font-semibold">Øvelse · Vælg den bedste</b></div>
               <SofiaCard title="Din opgave">Hvilken af de tre prompts giver det mest brugbare svar? Vælg én, og skriv én sætning om hvorfor.</SofiaCard>
               <ul className="flex flex-col gap-2.5">
                 {OPTIONS.map((o, i) => {

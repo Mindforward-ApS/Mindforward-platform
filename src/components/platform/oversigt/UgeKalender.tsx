@@ -25,7 +25,7 @@ export function UgeKalender() {
   return (
     <section className="w-full px-6">
       <div className="flex items-center justify-between">
-        <b className="text-[15px] font-medium capitalize text-[#141416]">{picked.toLocaleDateString("da-DK", { month: "long", year: "numeric" })}</b>
+        <b className="text-[15px] font-semibold capitalize text-[#141416]">{picked.toLocaleDateString("da-DK", { month: "long", year: "numeric" })}</b>
         <div className="flex items-center gap-0.5">
                     <button type="button" aria-label="Forrige" onClick={() => shift(-1)} className="grid size-7 place-items-center rounded-full text-[#141416]/55 hover:bg-[#f0f0f2]"><CaretLeftIcon size={13} weight="bold" /></button>
           <button type="button" aria-label="Næste" onClick={() => shift(1)} className="grid size-7 place-items-center rounded-full text-[#141416]/55 hover:bg-[#f0f0f2]"><CaretRightIcon size={13} weight="bold" /></button>
@@ -67,7 +67,7 @@ export function VigtigstIDag() {
   return (
     <section className="w-full px-6">
       <div className="flex items-baseline justify-between">
-        <b className="text-[15px] font-medium text-[#141416]">Vigtigst i dag</b>
+        <b className="text-[15px] font-semibold text-[#141416]">Vigtigst i dag</b>
         
       </div>
       <ol className="mt-2.5 flex flex-col gap-1.5">

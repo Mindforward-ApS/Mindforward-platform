@@ -174,7 +174,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
     return (
       <section className={`${CARD} flex min-h-0 flex-col overflow-hidden [grid-area:side]`} aria-label="Øvelse">
         <header className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[#f0f0f2] px-4 py-3">
-          <div className="min-w-0 flex-1 leading-tight"><b className="block text-[15px] font-medium">Øvelse · {ex.kind === "fri" ? "Fri opgave" : "Vælg og begrund"}</b>{ex.kind === "fri" && <span className="text-[12px] text-heading/55">{sent} af {MAX_MESSAGES} beskeder</span>}</div>
+          <div className="min-w-0 flex-1 leading-tight"><b className="block text-[15px] font-semibold">Øvelse · {ex.kind === "fri" ? "Fri opgave" : "Vælg og begrund"}</b>{ex.kind === "fri" && <span className="text-[12px] text-heading/55">{sent} af {MAX_MESSAGES} beskeder</span>}</div>
           {ex.kind === "fri" && (
             <div className="inline-flex rounded-[12px] border border-[var(--pf-ebe4e0)] p-[3px] text-[12.5px] font-medium">
               {([["own", "Min egen opgave"], ["case", "Eksempel-case"]] as const).map(([k, t]) => <button key={k} type="button" onClick={() => switchVariant(k)} aria-pressed={variant === k} className={`h-8 rounded-[9px] px-3 ${variant === k ? "text-pf-white" : "hover:bg-[#f4f4f5]"}`} style={variant === k ? { background: ORANGE } : undefined}>{t}</button>)}

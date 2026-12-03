@@ -54,7 +54,7 @@ export function MiwaButton() {
         <aside id="miwa-panel" aria-label="Spørg Miwa" className={`absolute inset-y-0 right-0 flex w-[420px] max-w-full flex-col bg-pf-white text-[#141416] shadow-[-24px_0_48px_-20px_rgba(32,22,19,.45)] transition-transform duration-300 ease-[cubic-bezier(.2,.7,.2,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
           <header className="flex shrink-0 items-center gap-3 border-b border-[#f0f0f2] px-5 py-4">
             <span className="grid size-11 place-items-center rounded-full bg-[#fff1e6]"><Image src="/img/miwa-star.webp" alt="" width={40} height={40} className="h-9 w-auto" /></span>
-            <span className="min-w-0 flex-1 leading-tight"><b className="block text-[16px] font-medium">Miwa</b><span className="text-[12.5px] text-[#141416]/55">Din AI-hjælper · svarer med det samme</span></span>
+            <span className="min-w-0 flex-1 leading-tight"><b className="block text-[16px] font-semibold">Miwa</b><span className="text-[12.5px] text-[#141416]/55">Din AI-hjælper · svarer med det samme</span></span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Luk" className="grid size-9 place-items-center rounded-full hover:bg-[#f0f0f2]"><XIcon size={17} weight="bold" /></button>
           </header>
           <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-5 [scrollbar-width:none]" aria-live="polite">
