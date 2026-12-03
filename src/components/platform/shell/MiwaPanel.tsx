@@ -43,7 +43,7 @@ export function MiwaButton() {
 
   return (
     <>
-      <button type="button" data-tour="miwa" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="miwa-panel" className={`mr-1 inline-flex h-10 items-center gap-2 rounded-full pl-1.5 pr-3.5 text-[14px] font-semibold transition ${open ? "bg-pf-white text-[#141416]" : "bg-pf-white/[0.08] text-pf-white hover:bg-pf-white/[0.14]"}`}>
+      <button type="button" data-tour="miwa" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="miwa-panel" className={`mr-1 inline-flex h-10 items-center gap-2 rounded-full pl-1.5 pr-3.5 text-[14px] font-semibold transition ${open ? "bg-[#141416]/[0.1] text-[#141416]" : "bg-[#141416]/[0.05] text-[#141416] hover:bg-[#141416]/[0.08]"}`}>
         <span className="grid size-7 place-items-center rounded-full bg-[#fff1e6]"><Image src="/img/miwa-star.webp" alt="" width={26} height={26} className="h-[22px] w-auto" /></span>
         <span className="hidden md:inline">Spørg Miwa</span>
       </button>

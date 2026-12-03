@@ -47,27 +47,27 @@ export function TopSearch({ open, onOpen, onClose }: { open: boolean; onOpen: ()
   const submit = () => { if (hits[at]) go(hits[at].href); else if (q.trim()) go(`/hjaelp?q=${encodeURIComponent(q.trim())}`); };
 
   if (!open)
-    return <button type="button" data-tour="soeg" onClick={onOpen} aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-pf-white/10"><MagnifyingGlassIcon size={21} /></button>;
+    return <button type="button" data-tour="soeg" onClick={onOpen} aria-label="Søg" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06]"><MagnifyingGlassIcon size={21} /></button>;
 
   return (
     <div ref={box} data-tour="soeg-aaben" className="relative">
-      <form role="search" onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex h-10 w-[360px] items-center gap-2 rounded-full bg-pf-white/[0.1] pl-3.5 pr-1.5 ring-1 ring-pf-white/15 focus-within:ring-[#FF7A2F]">
-        <MagnifyingGlassIcon size={18} className="shrink-0 text-pf-white/70" />
+      <form role="search" onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex h-10 w-[360px] items-center gap-2 rounded-full bg-[#f4f4f5] pl-3.5 pr-1.5 ring-1 ring-[#e6e6e9] focus-within:ring-[#FF7A2F]">
+        <MagnifyingGlassIcon size={18} className="shrink-0 text-[#141416]/70" />
         <label htmlFor="top-q" className="sr-only">Søg</label>
-        <input ref={input} id="top-q" value={q} autoComplete="off" onChange={(e) => { setQ(e.target.value); setAt(0); }} onKeyDown={(e) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowDown") { e.preventDefault(); setAt((a) => Math.min(a + 1, hits.length - 1)); } if (e.key === "ArrowUp") { e.preventDefault(); setAt((a) => Math.max(a - 1, 0)); } }} placeholder="Søg i kurser, Playbook og sider …" className="min-w-0 flex-1 bg-transparent text-[14px] text-pf-white outline-none placeholder:text-pf-white/45" />
-        <button type="button" onClick={onClose} aria-label="Luk søgning" className="grid size-7 place-items-center rounded-full text-pf-white/70 hover:bg-pf-white/10 hover:text-pf-white"><XIcon size={14} weight="bold" /></button>
+        <input ref={input} id="top-q" value={q} autoComplete="off" onChange={(e) => { setQ(e.target.value); setAt(0); }} onKeyDown={(e) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowDown") { e.preventDefault(); setAt((a) => Math.min(a + 1, hits.length - 1)); } if (e.key === "ArrowUp") { e.preventDefault(); setAt((a) => Math.max(a - 1, 0)); } }} placeholder="Søg i kurser, Playbook og sider …" className="min-w-0 flex-1 bg-transparent text-[14px] text-[#141416] outline-none placeholder:text-[#141416]/45" />
+        <button type="button" onClick={onClose} aria-label="Luk søgning" className="grid size-7 place-items-center rounded-full text-[#141416]/70 hover:bg-[#141416]/[0.06] hover:text-[#141416]"><XIcon size={14} weight="bold" /></button>
       </form>
       {q.trim() && (
-        <ul role="listbox" className="absolute right-0 top-[calc(100%+10px)] z-50 w-[360px] rounded-[14px] border border-pf-white/10 bg-[#241814] p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.6)]">
+        <ul role="listbox" className="absolute right-0 top-[calc(100%+10px)] z-50 w-[360px] rounded-[14px] border border-[#e6e6e9] bg-pf-white p-1.5 shadow-[0_18px_40px_-16px_rgba(20,20,22,.25)]">
           {hits.map((h, k) => (
             <li key={h.href + h.t}>
-              <button type="button" role="option" aria-selected={k === at} onMouseEnter={() => setAt(k)} onClick={() => go(h.href)} className={`flex w-full items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-left ${k === at ? "bg-pf-white/[0.08]" : ""}`}>
-                <span className="truncate text-[14px] font-medium text-pf-white">{h.t}</span>
-                <span className="shrink-0 text-[12px] text-pf-white/50">{h.sub}</span>
+              <button type="button" role="option" aria-selected={k === at} onMouseEnter={() => setAt(k)} onClick={() => go(h.href)} className={`flex w-full items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-left ${k === at ? "bg-[#141416]/[0.05]" : ""}`}>
+                <span className="truncate text-[14px] font-medium text-[#141416]">{h.t}</span>
+                <span className="shrink-0 text-[12px] text-[#141416]/50">{h.sub}</span>
               </button>
             </li>
           ))}
-          {hits.length === 0 && <li className="px-3 py-2.5 text-[13.5px] text-pf-white/60">Ingen direkte match. Tryk Enter for at søge i Hjælp.</li>}
+          {hits.length === 0 && <li className="px-3 py-2.5 text-[13.5px] text-[#141416]/60">Ingen direkte match. Tryk Enter for at søge i Hjælp.</li>}
         </ul>
       )}
     </div>

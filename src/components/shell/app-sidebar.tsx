@@ -68,7 +68,7 @@ async function Top() {
       streak={streak}
       week={week}
       preview={preview}
-      logo={<MindforwardLogo size={26} />}
+      logo={<MindforwardLogo size={26} className="text-[#FF7A2F]!" />}
       invite={<InviteButton isCompanyAdmin={Boolean(user?.isCompanyAdmin)} />}
     />
     </>
