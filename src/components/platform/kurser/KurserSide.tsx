@@ -98,22 +98,21 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
             ))}
           </div>
         </div>
-        {/* Rows like Mine kurser on the dashboard (Marco 2026-12-02), two columns so all fit without scrolling. */}
-        <ul className="mt-3 grid min-h-0 flex-1 auto-rows-fr gap-x-8 gap-y-3 overflow-y-auto pb-1 [scrollbar-width:none] lg:grid-cols-2">
+        {/* One card per course, text only, no progress lines (Marco 2026-12-03). Two columns so all fit without scrolling. */}
+        <ul className="mt-3 grid min-h-0 flex-1 auto-rows-fr gap-3 overflow-y-auto pb-1 [scrollbar-width:none] lg:grid-cols-2">
           {shown.map((c) => {
             const done = c.status === "Færdig";
             const sub = done ? "Kursus fuldført" : c.locked ? `Starter efter: ${c.locked}` : c.status === "I gang" ? `Næste: Lektion ${c.done + 1}` : `${c.total} lektioner · ${fmtMin(c.minutes)}`;
             return (
               <li key={c.slug}>
-                <Link href={c.locked ? "/forloeb" : href(c)} aria-disabled={c.locked ? true : undefined} className={`flex h-full items-center gap-5 rounded-[18px] p-1.5 transition ${c.locked ? "cursor-default" : "hover:bg-pf-white"}`}>
+                <Link href={c.locked ? "/forloeb" : href(c)} aria-disabled={c.locked ? true : undefined} className={`flex h-full items-center gap-5 rounded-[18px] border border-[#e6e6e9] bg-pf-white p-2 transition ${c.locked ? "cursor-default" : "hover:border-[#141416]/25"}`}>
                   <span className="relative h-full max-h-[150px] min-h-[64px] aspect-[16/9] shrink-0 overflow-hidden rounded-[12px]">
                     {c.img && <img src={c.img} alt="" className={`absolute inset-0 size-full object-cover ${c.locked ? "opacity-60 grayscale" : ""}`} />}
                     {c.locked && <span className="absolute inset-0 grid place-items-center"><span className="grid size-8 place-items-center rounded-full bg-[#201613]/75 text-pf-white"><LockSimpleIcon size={15} weight="fill" /></span></span>}
                   </span>
                   <span className="min-w-0 flex-1">
                     <b className="block truncate text-[clamp(15px,2vh,18px)]">{c.title}</b>
-                    <span className="mt-1.5 flex items-center gap-3"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${c.p}%`, background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} /></span><b className="w-12 text-right text-[15px] tabular-nums">{c.p}%</b></span>
-                    <span className="mt-1.5 flex items-center gap-1.5 truncate text-[13px] text-heading/65"><PlayIcon size={11} />{sub}</span>
+                    <span className="mt-1 block truncate text-[13.5px] text-heading/65">{c.p}% gennemført · {sub}</span>
                   </span>
                 </Link>
               </li>
