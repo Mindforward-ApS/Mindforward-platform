@@ -124,7 +124,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   const modulesDone = data.lessonsDone || LAB_KURSER.reduce((s, k) => s + k.done, 0);
   const started = LAB_KURSER.filter((k) => k.done > 0).length;
   // Real streak when there is one, otherwise the same example as the Dashboard.
-  const { streak, week } = data.streak ? data : demoStreak;
+  const { streak } = data.streak ? data : demoStreak;
   const earned = BADGES.filter((b) => b.tone !== "lock").length;
   const nextPct = Math.round((points / NEXT_AT) * 100);
   const bars = [
@@ -210,12 +210,12 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </div>
       </section>
 
-      {/* Badges: one big card over the last two rows (Marco 2026-12-01: there will be many more than 5). Scrolls on its own. */}
+      {/* Badges over the last two rows (Marco 2026-12-01: there will be many more than 5). Scrolls on its own. */}
       <div className="col-span-7 flex min-h-0 flex-col border-l border-t border-[#ececef] lg:row-span-2">
       <section data-tour="pr-badges" className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-4`}>
         <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} more="Se dine certifikater" href="/certifikater" />
-        {/* Two rows visible, the rest scrolls inside the card. */}
-        <div className="mt-3 grid min-h-0 flex-1 auto-rows-[calc((100%-0.75rem)/2)] grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
+        {/* Three rows visible, the rest scrolls inside. */}
+        <div className="mt-3 grid min-h-0 flex-1 auto-rows-[calc((100%-1.5rem)/3)] grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
           {BADGES.map(({ t, Icon, tone }) => (
             <div key={t} className="flex flex-col items-center justify-center gap-2.5">
               <HexBadge Icon={Icon} tone={tone} size={50} />
@@ -225,18 +225,6 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </div>
       </section>
 
-      {/* Streak under the badges (Marco 2026-12-01), the same strip and number as the Dashboard. */}
-      <section data-tour="pr-streak" className={`${CARD} border-t border-[#ececef] flex shrink-0 items-center gap-6 px-6 py-3.5`}>
-        <div className="shrink-0 leading-tight"><b className="block text-[20px] font-bold tracking-[-0.02em]">{streak} {streak === 1 ? "dag" : "dage"} i træk</b><span className="text-[13px] text-heading/55">Bliv ved, du er godt i gang</span></div>
-        <div className="grid flex-1 grid-cols-7 gap-2">
-          {["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"].map((d, i) => (
-            <div key={d} className="flex flex-col items-center gap-1">
-              <img src={week[i] ? "/img/flamme.webp" : "/img/flamme-graa.webp"} alt="" className={`h-6 w-auto ${week[i] ? "" : "opacity-25"}`} />
-              <span className={`text-[12px] ${week[i] ? "font-semibold" : "text-heading/45"}`}>{d}</span>
-            </div>
-          ))}
-        </div>
-      </section>
       </div>
 
       {/* Recent */}
