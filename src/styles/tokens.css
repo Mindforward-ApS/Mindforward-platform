@@ -594,7 +594,7 @@ html:has(.app) {
 }
 /* Pages that want the website's cream page behind white cards, and pages that fill the window to the bottom. */
 .app:has([data-pf-cream]) {
-  background: var(--pf-cream);
+  background: #fff;
 }
 [data-pf-page]:has([data-pf-fill]) {
   padding-bottom: 0;
@@ -776,7 +776,7 @@ html:has(.app) {
 /* Preview role switch: on the dashboard it sits left of the fixed profile panel (340px). */
 
 /* New look everywhere in the platform (Marco 2026-12-01): cream page behind every app page, also the older ones. */
-.app:not(:has(.mf-sandbox)) { background: var(--pf-cream); }
+.app:not(:has(.mf-sandbox)) { background: #fff; }
 
 /* Older pages inside the platform (Marco 2026-12-01: "lav det hele hurtigt"): same heading, width and hero text as
    the new pages, without rewriting every page. */
@@ -803,3 +803,6 @@ html:has(.app) {
 /* Top bar (60px) instead of the sidebar (Marco 2026-12-02): full-height pages measure from below it. */
 
 @keyframes tourbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* White page background (Marco 2026-12-03). White cards without a border get a light edge so they still read as cards. */
+[data-pf-main] .bg-pf-white:not([class*="border"]):not(button):not(a):not(input):not(span) { box-shadow: 0 0 0 1px var(--pf-ebe4e0); }
