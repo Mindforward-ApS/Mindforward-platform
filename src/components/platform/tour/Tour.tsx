@@ -27,7 +27,7 @@ const steps = (name: string): Step[] => [
   { who: "sofia", path: "/forloeb", target: "ku-alle", title: "Dine kurser", text: "De åbner ét ad gangen." },
   { who: "miwa", path: "/playbook", target: "pb-valgt", title: "Playbook", text: "Færdige prompts. Kopiér eller prøv dem." },
   { who: "miwa", path: "/sandkasse", target: "/sandkasse", title: "Øvemiljø", text: "Øv med øvedata. Du kan ikke gøre noget forkert." },
-  { who: "sofia", path: "/praestationer", target: "pr-banner", title: "Din fremgang", text: "Point, niveau og badges." },
+  { who: "sofia", path: "/praestationer", target: "pr-fremgang", title: "Din fremgang", text: "Point, niveau og badges." },
   { who: "sofia", path: "/praestationer", target: "streak", ui: { days: true }, title: "Dage i træk", text: "Hold musen over flammen, så ser du din uge." },
   { who: "miwa", path: "/praestationer", target: "soeg-aaben", ui: { search: true }, title: "Søg", text: "Find kurser, skabeloner og sider på et øjeblik." },
   { who: "sofia", path: "/praestationer", target: "notif-menu", ui: { bell: true }, title: "Notifikationer", text: "Det seneste fra mig og din leder." },

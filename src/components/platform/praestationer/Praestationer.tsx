@@ -8,7 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, type ComponentType } from "react";
 import {
-  ArrowRightIcon, CalendarCheckIcon, ChartBarIcon, ChatTextIcon, CrownSimpleIcon, EnvelopeSimpleIcon, FireIcon, GearSixIcon,
+  ArrowRightIcon, CalendarCheckIcon, ChartBarIcon, ChatTextIcon, EnvelopeSimpleIcon, FireIcon, GearSixIcon,
   GraduationCapIcon, HandHeartIcon, LightningIcon, LockSimpleIcon, MagnifyingGlassIcon, NotePencilIcon, RocketLaunchIcon, SealCheckIcon,
   ShieldCheckIcon, StarIcon, StudentIcon, TrophyIcon, UsersThreeIcon, type IconProps,
 } from "@phosphor-icons/react";
@@ -18,9 +18,7 @@ import { BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
 
 export interface PraestationerData { streak: number; week: boolean[]; lessonsDone: number }
 
-const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const TILE = "rounded-[14px] border border-[var(--pf-ebe4e0)] bg-[#fafafa]";
 const nf = new Intl.NumberFormat("da-DK");
@@ -83,20 +81,6 @@ function HexBadge({ Icon, tone, size }: { Icon: Icon; tone: Tone; size: number }
 }
 
 // Laurel branch for the level emblem: leaves along an arc, drawn for the left side and mirrored for the right.
-function Laurel({ flip }: { flip?: boolean }) {
-  const leaves = Array.from({ length: 6 }, (_, i) => {
-    const a = (200 - i * 22) * (Math.PI / 180);
-    return { x: 42 + Math.cos(a) * 34, y: 52 - Math.sin(a) * 40, r: 200 - i * 22 - 90 + 40 };
-  });
-  return (
-    <svg viewBox="0 0 50 100" className="h-[84px] w-[42px]" style={flip ? { transform: "scaleX(-1)" } : undefined} aria-hidden>
-      <defs><linearGradient id={`lau${flip ? "r" : "l"}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFC542" /><stop offset="1" stopColor="#FF7A2F" /></linearGradient></defs>
-      <path d="M40 96 C 14 82, 6 50, 18 14" fill="none" stroke={`url(#lau${flip ? "r" : "l"})`} strokeWidth="2.2" strokeLinecap="round" />
-      {leaves.map((l, i) => <ellipse key={i} cx={l.x} cy={l.y} rx="8" ry="3.6" fill={`url(#lau${flip ? "r" : "l"})`} transform={`rotate(${-l.r} ${l.x} ${l.y})`} />)}
-    </svg>
-  );
-}
-
 function Ring({ pct, size }: { pct: number; size: number }) {
   const id = useId();
   const r = 42, c = 2 * Math.PI * r;
@@ -142,7 +126,6 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   // Real streak when there is one, otherwise the same example as the Dashboard.
   const { streak, week } = data.streak ? data : demoStreak;
   const earned = BADGES.filter((b) => b.tone !== "lock").length;
-  const toNext = NEXT_AT - points;
   const nextPct = Math.round((points / NEXT_AT) * 100);
   const bars = [
     { t: "Forløb startet", v: started, of: LAB_KURSER.length },
@@ -163,40 +146,8 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   ];
 
   return (
-    <div className="grid grid-cols-12 gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:grid-rows-[104px_minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.1fr)]">
+    <div className="grid grid-cols-12 gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:grid-rows-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.1fr)]">
       <h1 className="sr-only">Præstationer</h1>
-
-      {/* Banner */}
-      <section data-tour="pr-banner" className="relative col-span-12 flex items-center gap-6 overflow-hidden rounded-[22px] px-8 text-pf-white" style={{ background: BROWN }}>
-        <svg aria-hidden viewBox="0 0 600 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-y-0 right-0 h-full w-[62%]">
-          <defs><linearGradient id="pr-wave" x1="0" x2="1"><stop offset="0" stopColor="#FF7A2F" stopOpacity="0" /><stop offset="0.6" stopColor="#FF7A2F" stopOpacity="0.55" /><stop offset="1" stopColor="#EC333B" stopOpacity="0.35" /></linearGradient></defs>
-          <path d="M0 120 C 180 120, 300 70, 420 30 S 560 -10, 600 0 L 600 120 Z" fill="url(#pr-wave)" opacity="0.35" />
-          <path d="M0 120 C 200 110, 320 60, 440 24 S 570 -6, 600 -4" fill="none" stroke="url(#pr-wave)" strokeWidth="2.5" />
-        </svg>
-        <span className="relative block size-[82px] shrink-0 rounded-full p-[3px]" style={{ background: ORANGE }}>
-          <span className="relative block size-full overflow-hidden rounded-full ring-[3px] ring-[#141416]"><Image src="/img/profil-marco.webp" alt="" fill sizes="82px" className="object-cover" /></span>
-        </span>
-        <span className="relative min-w-0 flex-1 leading-tight">
-          <b className="block truncate text-[28px] font-semibold tracking-[-0.02em]">{ME}</b>
-          <span className="mt-1.5 block text-[14px] text-pf-white/75">AI-lærer · {LEVELS[0]}</span>
-        </span>
-
-        {/* Level emblem */}
-        <span className="relative flex shrink-0 items-center">
-          <Laurel />
-          <span className="relative -mx-2 flex flex-col items-center">
-            <HexBadge Icon={CrownSimpleIcon} tone="fire" size={66} />
-            <span className="relative z-[1] -mt-5 rounded-full border border-[#FF7A2F] bg-[#201613] px-3 py-0.5 text-[12.5px] font-bold">{LEVELS[0]}</span>
-          </span>
-          <Laurel flip />
-        </span>
-
-        <span className="relative ml-4 w-[300px] shrink-0">
-          <b className="block text-[24px] font-extrabold tracking-[-0.02em]">{nf.format(points)} point</b>
-          <span className="mt-0.5 block text-[13.5px] text-pf-white/75">{toNext} point til {LEVELS[1]}</span>
-          <span className="mt-2.5 block"><Bar pct={nextPct} dark /></span>
-        </span>
-      </section>
 
       {/* Overall progress */}
       <section data-tour="pr-fremgang" className={`${CARD} col-span-5 flex min-h-0 flex-col px-5 py-4`}>
