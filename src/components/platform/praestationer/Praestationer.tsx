@@ -133,12 +133,6 @@ export function Praestationer({ data }: { data: PraestationerData }) {
     { t: "Øvelser klaret", v: EXERCISES.done, of: EXERCISES.total },
   ];
   const overall = Math.round(bars.reduce((s, b) => s + b.v / b.of, 0) / bars.length * 100);
-  const stats = [
-    { v: nf.format(modulesDone), t: "Moduler klaret" },
-    { v: `${EXERCISES.done} / ${EXERCISES.total}`, t: "Øvelser klaret" },
-    { v: nf.format(earned), t: "Badges" },
-    { v: nf.format(points), t: "Samlede point" },
-  ];
   const recent = [
     { t: "Badge låst op!", s: `Top 10: du er nr. ${place} på leaderboardet`, when: "For 2 timer siden" },
     { t: "Modul gennemført!", s: `${LAB_KURSER[0].t}, modul ${LAB_KURSER[0].done}`, when: "For 5 timer siden" },
@@ -167,20 +161,8 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </div>
       </section>
 
-      {/* Numbers */}
-      <section className={`${CARD} border-l border-[#ececef] col-span-4 flex min-h-0 flex-col px-5 py-4`}>
-        <Head t="Dine præstationer i tal" />
-        <div className="mt-2 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-6">
-          {stats.map(({ v, t }) => (
-            <div key={t} className="flex items-center border-b border-[#ececef] [&:nth-child(n+3)]:border-0">
-              <span className="min-w-0 leading-tight"><b className="block text-[22px] font-extrabold tracking-[-0.02em]">{v}</b><span className="block whitespace-nowrap text-[12.5px] text-heading/65">{t}</span></span>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Next goal */}
-      <section className={`${CARD} border-l border-[#ececef] col-span-3 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} border-l border-[#ececef] col-span-7 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Dit næste mål" />
         <div className="flex min-h-0 flex-1 items-center gap-4">
           <HexBadge Icon={RocketLaunchIcon} tone="ember" size={84} />
