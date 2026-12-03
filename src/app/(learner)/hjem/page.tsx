@@ -43,8 +43,7 @@ async function Content() {
           <Image src="/img/hero-bg.webp" alt="" fill priority sizes="1400px" className="object-cover object-[75%_50%]" />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#1a0f0c]/90 via-[#1a0f0c]/45 to-transparent" />
           <div className="relative flex h-full max-w-[640px] flex-col justify-center px-10">
-            <span className="w-fit rounded-full px-3 py-1 text-[12.5px] font-semibold [@media(max-height:800px)]:hidden" style={{ background: ORANGE }}>Næste lektion</span>
-            <h2 className="mt-3 text-[clamp(26px,4.4vh,38px)] [@media(max-height:800px)]:mt-0 font-extrabold leading-[1.05] tracking-[-0.03em]" style={{ color: "#fff" }}>{current.t}</h2>
+            <h2 className="text-[clamp(26px,4.4vh,38px)] font-extrabold leading-[1.05] tracking-[-0.03em]" style={{ color: "#fff" }}>{current.t}</h2>
             {nextLesson && <p className="mt-1.5 text-[16px] text-white/85">Lektion {current.done + 1} · {nextLesson.t}</p>}
             <p className="mt-2 flex items-center gap-3 text-[13px] text-white/75 [@media(max-height:800px)]:hidden">
               {nextLesson && <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1"><PlayIcon size={12} weight="fill" />{nextLesson.min} min</span>}
