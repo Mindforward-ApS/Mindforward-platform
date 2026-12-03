@@ -89,7 +89,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
       {/* Banner */}
       <section className="relative flex h-[clamp(120px,19.8vh,178px)] shrink-0 items-center gap-10 overflow-hidden rounded-[22px] px-10 text-pf-white" style={{ background: BROWN }}>
         <div aria-hidden className="absolute -bottom-24 right-[4%] size-[260px] rounded-full opacity-40 blur-3xl" style={{ background: ORANGE }} />
-        <p className="relative w-[300px] shrink-0 text-[36px] font-extrabold leading-[1.1] tracking-[-0.03em]">Hvordan kan vi<br /><span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>hjælpe dig</span> i dag?</p>
+        <p className="relative w-[300px] shrink-0 text-[36px] font-medium leading-[1.1] tracking-[-0.03em]">Hvordan kan vi<br /><span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>hjælpe dig</span> i dag?</p>
         <div className="relative w-full max-w-[600px]">
           <form role="search" onSubmit={(e) => e.preventDefault()} className="flex h-14 items-center gap-3 rounded-full bg-pf-white px-5 text-heading shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] focus-within:ring-2 focus-within:ring-[#FF7A2F]">
             <MagnifyingGlassIcon size={22} className="shrink-0" />
@@ -208,7 +208,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
               </form>
             ) : (
               <div className="flex h-full flex-col">
-                <p className="flex items-center gap-2 text-[15px] font-bold"><CheckIcon size={18} weight="bold" className="text-[#FF7A2F]" />Tak for din feedback</p>
+                <p className="flex items-center gap-2 text-[15px] font-medium"><CheckIcon size={18} weight="bold" className="text-[#FF7A2F]" />Tak for din feedback</p>
                 <p className="mt-1.5 text-[13px] leading-snug text-heading/65">Den er ikke sendt endnu (demo). Når feedback er koblet på, lander den hos teamet.</p>
                 <button type="button" onClick={() => { setFb("closed"); setFbText(""); }} className="mt-auto inline-flex h-11 items-center justify-center rounded-full border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] text-[14px] font-semibold hover:bg-[#f0f0f2]">Luk</button>
               </div>

@@ -84,7 +84,7 @@ function Plan() {
   return (
     <div className={`${CARD} mt-2.5 flex items-center gap-4 px-4 py-3.5 pr-5`}>
       <div className="min-w-0 flex-1">
-        <b className="flex items-center gap-2.5 text-[15px] font-bold"><CalendarBlankIcon size={20} />4-ugers læringsplan: Claude i praksis</b>
+        <b className="flex items-center gap-2.5 text-[15px] font-medium"><CalendarBlankIcon size={20} />4-ugers læringsplan: Claude i praksis</b>
         <ol className="mt-2.5 space-y-1.5">
           {WEEKS.map(([t, d], i) => (
             <li key={t} className="flex items-center gap-3">
@@ -148,7 +148,7 @@ export function SpoergMiwa() {
         <header className="flex shrink-0 items-center gap-3.5 border-b border-[#f0f0f2] px-6 py-4">
           <MiwaFace size={48} />
           <div className="leading-tight">
-            <p className="text-[18px] font-extrabold tracking-[-0.01em]">Hej {ME.split(" ")[0]}!</p>
+            <p className="text-[18px] font-medium tracking-[-0.01em]">Hej {ME.split(" ")[0]}!</p>
             <p className="mt-0.5 text-[14px] text-heading/65">Hvordan kan jeg hjælpe dig i dag?</p>
           </div>
         </header>

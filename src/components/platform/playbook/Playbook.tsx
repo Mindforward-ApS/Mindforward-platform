@@ -82,7 +82,7 @@ export function Playbook() {
               <button type="button" onClick={() => { setSel(x.id); setCopied(false); }} aria-pressed={sel === x.id} className={`flex w-full items-center gap-4 rounded-[16px] p-1.5 text-left transition ${sel === x.id ? "bg-pf-white shadow-[0_0_0_1.5px_#FF7A2F]" : "hover:bg-pf-white"}`}>
                 <img src={x.img} alt="" className="h-[64px] w-[112px] shrink-0 rounded-[12px] object-cover" />
                 <span className="min-w-0 flex-1 leading-tight">
-                  <b className="block truncate text-[15.5px]">{x.t}</b>
+                  <b className="block truncate text-[15.5px] font-medium">{x.t}</b>
                   <span className="mt-1 block truncate text-[13px] text-heading/65">{x.d}</span>
                   <span className="mt-1 block text-[12px] text-heading/50">{x.kind} · {x.area} · {x.min} min</span>
                 </span>

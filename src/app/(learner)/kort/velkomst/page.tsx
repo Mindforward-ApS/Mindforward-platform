@@ -59,7 +59,7 @@ async function Content() {
           </div>
           {/* Weekly streak (from the earlier dashboard): this week's days, practised days as our flame. */}
           <section className="flex items-center gap-6 rounded-[16px] bg-white px-6 py-4">
-            <div className="shrink-0 leading-tight"><b className="block text-[22px] font-bold tracking-[-0.02em] text-[#141416]">3 dage i træk</b><span className="text-[13px] text-[#141416]/55">Bliv ved, du er godt i gang</span></div>
+            <div className="shrink-0 leading-tight"><b className="block text-[22px] font-medium tracking-[-0.02em] text-[#141416]">3 dage i træk</b><span className="text-[13px] text-[#141416]/55">Bliv ved, du er godt i gang</span></div>
             <div className="grid flex-1 grid-cols-7 gap-2">
               {["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"].map((d, i) => (
                 <div key={d} className="flex flex-col items-center gap-1">
@@ -96,7 +96,7 @@ async function Content() {
             </svg>
             {src ? <img src={src} alt="" className="absolute inset-[9px] size-[98px] rounded-full object-cover shadow-[0_8px_18px_-8px_rgba(32,22,19,.35)]" /> : <span className="absolute inset-[9px] grid place-items-center rounded-full bg-[#201613] text-[26px] font-semibold text-white">{(first ?? "?")[0]}</span>}
           </span>
-          <p className="mt-4 text-[19px] font-bold tracking-[-0.01em] text-[#141416]">{hello}, {photo ? "Marco Nielsen" : ctx.user.name || ctx.user.email}</p>
+          <p className="mt-4 text-[19px] font-medium tracking-[-0.01em] text-[#141416]">{hello}, {photo ? "Marco Nielsen" : ctx.user.name || ctx.user.email}</p>
           <p className="mt-1 max-w-[250px] text-center text-[14.5px] font-medium leading-snug text-[#141416]/75">Er du klar til en ny dag? Alt er, som da du forlod det.</p>
           {/* Three round shortcuts: notifications, messages, Miwa. */}
           <div className="mt-4 flex gap-3">

@@ -55,7 +55,7 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
               {current.img ? <img src={current.img} alt="" className="absolute inset-y-2 left-2 h-[calc(100%-1rem)] w-[437px] rounded-[14px] object-cover" /> : <span className="grid size-24 shrink-0 place-items-center rounded-[18px]" style={{ background: look.bg }}><look.Icon size={46} weight="fill" style={{ color: look.fg }} /></span>}
               <span className="min-w-0 flex-1">
                 <span className="block -translate-y-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#ffb27a]">Fortsæt hvor du slap</span>
-                <b className="mt-1 block -translate-y-2 text-[22px] font-bold leading-tight">{current.title}</b>
+                <b className="mt-1 block -translate-y-2 text-[22px] font-medium leading-tight">{current.title}</b>
                 <span className="mt-1 block -translate-y-2 text-[13px] text-pf-white/70">{current.done} af {current.total} lektioner · {current.level}</span>
                 <span className="mt-3 flex items-center gap-4"><span className="block h-2 flex-1 overflow-hidden rounded-full bg-pf-white/15"><span className="block h-full rounded-full" style={{ background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)", width: `${Math.max(current.p, 3)}%` }} /></span><span className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white transition group-hover:-translate-y-px" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}><PlayIcon size={14} weight="fill" />{current.p > 0 ? "Fortsæt" : "Start"}</span></span>
               </span>

@@ -100,7 +100,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
           <p className="mt-1 text-[15.5px] text-heading/70">{correct === total ? "Flot arbejde! Du har vist, at du har forstået de vigtigste pointer i modulet." : "Godt gået! Du kan altid gå tilbage til lektionerne og tage quizzen igen."}</p>
         </header>
         <section className={`${CARD} grid shrink-0 grid-cols-3 divide-x divide-[#f0f0f2] py-5`}>
-          <div className="flex flex-col items-center gap-1"><Ring value={correct} of={total} size={92} /><b className="mt-1 text-[18px]">{Math.round((correct / total) * 100)} %</b><span className="text-[13px] text-heading/60">Korrekte svar</span></div>
+          <div className="flex flex-col items-center gap-1"><Ring value={correct} of={total} size={92} /><b className="mt-1 text-[18px] font-medium">{Math.round((correct / total) * 100)} %</b><span className="text-[13px] text-heading/60">Korrekte svar</span></div>
           <div className="flex flex-col items-center justify-center gap-1"><b className="text-[30px] font-extrabold">+{correct * POINTS_PER} point</b><span className="text-[13px] text-heading/60">Optjent</span></div>
           <div className="flex flex-col items-center justify-center gap-1"><b className="text-[20px] font-bold">{allDone ? "Modul gennemført" : `${goals.filter((g) => g.ok).length} af ${total} lektioner`}</b><span className="text-[13px] text-heading/60">{allDone ? "Alle lektioner er bestået" : "Svar rigtigt på resten for at bestå"}</span></div>
         </section>
@@ -158,7 +158,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
             </ul>
             {r !== undefined && (
               <div role="status" className={`mt-4 rounded-[14px] px-5 py-4 ${r ? "bg-[#fff3ea]" : "bg-[#f3f3f5]"}`}>
-                <b className="text-[16px]">{r ? "Korrekt!" : "Ikke helt."}</b>
+                <b className="text-[16px] font-medium">{r ? "Korrekt!" : "Ikke helt."}</b>
                 <p className="mt-0.5 text-[14px] text-heading/75">{r ? `Lektionen "${q.lessonTitle}" er nu markeret som gennemført.` : "Prøv et af de andre svar."}</p>
               </div>
             )}

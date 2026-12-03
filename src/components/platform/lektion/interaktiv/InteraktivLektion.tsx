@@ -142,7 +142,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
     <section className={`${CARD} flex min-h-0 flex-col overflow-hidden`} aria-label="Øvelse">
       <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-[#f0f0f2] px-4 py-3">
         <button type="button" onClick={() => setChatOpen(false)} className="grid size-9 place-items-center rounded-full border border-[#141416]/15 lg:hidden" aria-label="Tilbage til lektionen"><ArrowLeftIcon size={15} weight="bold" /></button>
-        <div className="min-w-0 flex-1 leading-tight"><b className="block text-[15px]">Øvelse · Fri opgave</b><span className="text-[12px] text-heading/55">{sent} af {MAX_MESSAGES} beskeder</span></div>
+        <div className="min-w-0 flex-1 leading-tight"><b className="block text-[15px] font-medium">Øvelse · Fri opgave</b><span className="text-[12px] text-heading/55">{sent} af {MAX_MESSAGES} beskeder</span></div>
         <div className="inline-flex w-full rounded-[12px] border border-[var(--pf-ebe4e0)] p-[3px] text-[13px] font-medium sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none">
           {([["own", "Min egen opgave"], ["case", "Eksempel-case"]] as const).map(([k, t]) => (
             <button key={k} type="button" onClick={() => switchVariant(k)} aria-pressed={variant === k} className={`h-8 rounded-[9px] px-3 ${variant === k ? "text-pf-white" : "hover:bg-[#f4f4f5]"}`} style={variant === k ? { background: ORANGE } : undefined}>{t}</button>

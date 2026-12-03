@@ -592,6 +592,10 @@ html:has(.app) {
 .app :where(h1, h2, h3, h4) {
   color: var(--heading);
 }
+/* Headings are never bold (Marco 2026-12-03). Overrides font-bold/semibold classes; the practice room keeps its own look. */
+.app :is(h1, h2, h3, h4):not(.mf-sandbox *) {
+  font-weight: 500 !important;
+}
 /* Pages that want the website's cream page behind white cards, and pages that fill the window to the bottom. */
 .app:has([data-pf-cream]) {
   background: #fff;

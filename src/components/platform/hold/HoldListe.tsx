@@ -68,7 +68,7 @@ function BulkDialog({ b }: { b: Bulk }) {
           <div role="dialog" aria-modal aria-label={`Skub ${t.label}`} className="w-full max-w-[500px] rounded-[18px] bg-pf-white p-6 shadow-[0_30px_80px_-20px_rgba(32,22,19,.5)]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: O }}><BellRingingIcon size={20} weight="fill" /></span>
-              <div className="min-w-0 flex-1"><p className="flex items-center gap-2 text-[16px] font-semibold text-heading">Skub {t.list.length.toLocaleString("da-DK")} {t.list.length === 1 ? "person" : "personer"} <Demo /></p><p className="text-[12px] text-pf-muted">{t.label}</p></div>
+              <div className="min-w-0 flex-1"><p className="flex items-center gap-2 text-[16px] font-medium text-heading">Skub {t.list.length.toLocaleString("da-DK")} {t.list.length === 1 ? "person" : "personer"} <Demo /></p><p className="text-[12px] text-pf-muted">{t.label}</p></div>
               <button onClick={() => b.setTarget(null)} aria-label="Luk" className="grid size-8 place-items-center rounded-full text-pf-muted hover:bg-[var(--pf-f3eeeb)]"><XIcon size={15} /></button>
             </div>
             <div className="mt-4 flex -space-x-2">{t.list.slice(0, 8).map((p) => <span key={p.id} className="rounded-full ring-2 ring-pf-white"><Initials p={p} size={30} /></span>)}{t.list.length > 8 && <span className="grid size-[30px] place-items-center rounded-full bg-[var(--pf-201613)] text-[10px] font-semibold text-pf-white ring-2 ring-pf-white">+{t.list.length - 8}</span>}</div>

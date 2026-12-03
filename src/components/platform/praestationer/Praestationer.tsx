@@ -177,7 +177,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
           <span className="relative block size-full overflow-hidden rounded-full ring-[3px] ring-[#141416]"><Image src="/img/profil-marco.webp" alt="" fill sizes="82px" className="object-cover" /></span>
         </span>
         <span className="relative min-w-0 flex-1 leading-tight">
-          <b className="block truncate text-[28px] font-extrabold tracking-[-0.02em]">{ME}</b>
+          <b className="block truncate text-[28px] font-medium tracking-[-0.02em]">{ME}</b>
           <span className="mt-1.5 block text-[14px] text-pf-white/75">AI-lærer · {LEVELS[0]}</span>
         </span>
 
@@ -234,7 +234,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         <div className="flex min-h-0 flex-1 items-center gap-4">
           <HexBadge Icon={RocketLaunchIcon} tone="ember" size={84} />
           <span className="min-w-0 leading-snug">
-            <b className="block text-[16px] font-bold">{LEVELS[1]}</b>
+            <b className="block text-[16px] font-medium">{LEVELS[1]}</b>
             <span className="mt-1 block text-[13px] text-heading/70">Lås op for nye badges, forløb og fordele.</span>
           </span>
         </div>
