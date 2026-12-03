@@ -81,7 +81,7 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
     return () => window.removeEventListener("mf-tour-ui", f);
   }, []);
   // Simple bar (Marco 2026-12-03): text-only items, the active one dark with a thin orange line under it.
-  const pill = (on: boolean) => `relative inline-flex h-[72px] shrink-0 items-center px-3 text-[15px] transition ${on ? "font-medium text-[#141416] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:rounded-full after:bg-[#FF7A2F]" : "text-[#141416]/65 hover:text-[#141416]"}`;
+  const pill = (on: boolean) => `relative inline-flex h-[72px] shrink-0 items-center px-2.5 text-[13.5px] transition ${on ? "font-medium text-[#141416] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:rounded-full after:bg-[#FF7A2F]" : "text-[#141416]/65 hover:text-[#141416]"}`;
 
   return (
     <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 border-b border-[#ececef] bg-pf-white text-[#141416] lg:px-6">
@@ -103,7 +103,7 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
       <div className="ml-auto flex shrink-0 items-center gap-1">
         <div className={days ? "hidden" : "contents"}><MiwaButton /></div>
         {/* Streak (Marco 2026-12-02): hover shows all 7 days right here in the bar; Spørg Miwa hides meanwhile. */}
-        <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`hidden h-10 items-center gap-1 rounded-full px-2.5 text-[15px] font-medium transition sm:inline-flex ${days ? "bg-[#141416]/[0.05]" : "hover:bg-[#141416]/[0.05]"}`} title="Dage i træk">
+        <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`hidden h-10 items-center gap-1 rounded-full px-2.5 font-medium transition sm:inline-flex text-[13.5px] ${days ? "bg-[#141416]/[0.05]" : "hover:bg-[#141416]/[0.05]"}`} title="Dage i træk">
           <FireIcon size={22} weight="fill" className="text-[#FF7A2F]" />{streak}<span className="sr-only"> {streak === 1 ? "dag" : "dage"} i træk</span>
           {days && (
             <span className="ml-2 flex items-center gap-2.5 border-l border-[#e6e6e9] pl-3" aria-label="Ugen">
