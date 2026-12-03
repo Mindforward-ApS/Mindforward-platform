@@ -4,12 +4,15 @@
 // the module's lessons on the right, tabs, Forrige / Næste) with the Sofia flow from the spec inside it:
 // SE (video + Lektionsinfo with Sofia's intro) -> "Prøv selv" -> PRØV (the exercise slides in where the lesson list
 // was: a free task in chat, or a light "pick one and say why") -> FEEDBACK (Sofia: Løst / Næsten / Prøv igen, Videre
-// always active) -> VIDERE (Sofia's wrap-up, next lesson). Lessons alternate free task and light exercise. No AI yet.
+// always active) -> VIDERE (Sofia's wrap-up, next lesson). Lessons alternate free task and light exercise.
+// Free tasks use real AI (Marco 2026-12-03, test phase): the practice model's reply, Sofia's assessment and hints come
+// from the server actions; if a call fails, the example answers in ./interaktiv/flow take over so the lesson never stops.
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, CaretRightIcon, CheckIcon, PaperPlaneTiltIcon, PlayIcon } from "@phosphor-icons/react";
 import type { AnswerLessonResult } from "@/app/(learner)/forloeb/actions";
+import { sofiaAssess, sofiaHint, sofiaReply } from "@/app/(learner)/forloeb/sofia-actions";
 import { CRITERIA, assessPrompt, assistantReply } from "./interaktiv/flow";
 import { MAX_MESSAGES, looksLikeCpr, type Assessment, type Outcome } from "./interaktiv/indhold";
 import { store, useStore } from "./interaktiv/store";
@@ -107,17 +110,43 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
     if (ex.kind === "fri" && msgs.length === 0) setMsgs([{ from: "sofia", kind: "task", text: ownTask }]);
   };
   const switchVariant = (v: "own" | "case") => { if (v === variant || ex.kind !== "fri") return; setVariant(v); setMsgs((m) => [...m, { from: "sofia", kind: "task", text: v === "own" ? ownTask : ex.caseTask }]); };
-  const send = () => {
+  const [busy, setBusy] = useState<"" | "reply" | "assess" | "hint">("");
+  const currentTask = variant === "own" ? ownTask : ex.kind === "fri" ? ex.caseTask : "";
+  const lessonCtx = { lesson: d.title, task: currentTask, know: d.know, learnerContext: ctx ? `Bruger mest tid på: ${ctx.opgaver.join(", ")}. Skriver til: ${ctx.modtagere || "ikke oplyst"}.` : "" };
+  const piiWarn = "Det ligner personoplysninger. Erstat navne, CPR-numre og den slags med noget opdigtet, og prøv igen.";
+  const send = async () => {
     const text = draft.trim();
-    if (!text) return;
+    if (!text || busy) return;
     if (looksLikeCpr(text)) { setMsgs((m) => [...m, { from: "sofia", kind: "warn", text: "Det ligner et CPR-nummer. Skriv det ikke her. Erstat det med noget opdigtet, så sender vi." }]); return; }
     if (sent >= MAX_MESSAGES) return;
-    const next: Msg[] = [{ from: "me", text }, { from: "ai", text: assistantReply(text) }];
+    const history = [...msgs.filter((m) => m.from === "me" || m.from === "ai").map((m) => ({ from: m.from as "me" | "ai", text: m.text })), { from: "me" as const, text }];
+    setMsgs((m) => [...m, { from: "me", text }]); setDraft(""); setResult(null); setBusy("reply");
+    const r = await sofiaReply(lessonCtx, history.slice(-12));
+    setBusy("");
+    if (!r.ok && r.error === "PII") { setMsgs((m) => [...m, { from: "sofia", kind: "warn", text: piiWarn }]); return; }
+    const next: Msg[] = [{ from: "ai", text: r.ok ? r.text : assistantReply(text) }];
     if (sent + 1 >= MAX_MESSAGES) next.push({ from: "sofia", kind: "cap", text: "Vi er nået til 15 beskeder i denne øvelse. Få min bedømmelse af det, du har nu, eller se mit eksempel via Spørg Sofia." });
-    setMsgs((m) => [...m, ...next]); setDraft(""); setResult(null);
+    setMsgs((m) => [...m, ...next]);
   };
-  const hint = () => { if (hints >= 3) return; if (ex.kind === "fri") setMsgs((m) => [...m, { from: "sofia", kind: "hint", text: HINTS[hints] }]); setHints((h) => h + 1); };
-  const gradeFri = () => { if (!lastPrompt) return; const a = lastGraded.current?.p === lastPrompt ? lastGraded.current.a : assessPrompt(lastPrompt); lastGraded.current = { p: lastPrompt, a }; setResult(a); };
+  const hint = async () => {
+    if (hints >= 3 || busy) return;
+    const step = hints + 1;
+    setHints(step);
+    if (ex.kind !== "fri") return;
+    setBusy("hint");
+    const r = await sofiaHint(lessonCtx, step, lastPrompt ?? "");
+    setBusy("");
+    setMsgs((m) => [...m, { from: "sofia", kind: "hint", text: r.ok ? r.text : HINTS[step - 1] }]);
+  };
+  const gradeFri = async () => {
+    if (!lastPrompt || busy) return;
+    if (lastGraded.current?.p === lastPrompt) { setResult(lastGraded.current.a); return; }
+    setBusy("assess");
+    const r = await sofiaAssess(lessonCtx, lastPrompt);
+    setBusy("");
+    const a: Assessment = r.ok ? r.assessment : assessPrompt(lastPrompt);
+    lastGraded.current = { p: lastPrompt, a }; setResult(a);
+  };
 
   // ——— PRØV, let øvelse: vælg + hvorfor ———
   const [pick, setPick] = useState<number | null>(null);
@@ -198,6 +227,8 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
               {HINTS.slice(0, hints).map((h, i) => <SofiaCard key={h} title={`Hjælp ${i + 1} af 3`}>{h}</SofiaCard>)}
             </>
           )}
+          {busy === "reply" && <div className="max-w-[92%] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3"><p className="text-[12px] font-semibold text-heading/55">Øvemodel</p><p className="mt-1 animate-pulse text-[14px] text-heading/60">Skriver …</p></div>}
+          {(busy === "hint" || busy === "assess") && <SofiaCard title={busy === "hint" ? "Hjælp" : "Bedømmelse"}><span className="animate-pulse">Sofia tænker …</span></SofiaCard>}
           {result && <Feedback a={result} criteria={ex.kind === "fri"} onNext={finish} onRetry={() => { setResult(null); document.getElementById("lk-draft")?.focus(); }} />}
         </div>
         <div className="shrink-0 border-t border-[#f0f0f2] p-3">
@@ -206,14 +237,14 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
               <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#FF7A2F]">
                 <label htmlFor="lk-draft" className="sr-only">Skriv din prompt</label>
                 <textarea id="lk-draft" rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} disabled={sent >= MAX_MESSAGES} placeholder="Skriv din prompt …" className="max-h-28 min-h-11 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-heading/45" />
-                <button type="submit" aria-label="Send" disabled={!draft.trim() || sent >= MAX_MESSAGES} className="grid size-10 shrink-0 place-items-center rounded-full text-pf-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>
+                <button type="submit" aria-label="Send" disabled={!draft.trim() || sent >= MAX_MESSAGES || busy !== ""} className="grid size-10 shrink-0 place-items-center rounded-full text-pf-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>
               </form>
               <p className="mt-1.5 px-1 text-[11.5px] text-heading/50">Skriv ikke personoplysninger, kundenavne eller fortrolige tal her.</p>
             </>
           )}
           <div className="mt-2 flex items-center gap-2">
-            <button type="button" onClick={hint} disabled={hints >= 3} className={GHOST}>Spørg Sofia{hints > 0 && <span className="text-heading/50">({hints}/3)</span>}</button>
-            <button type="button" onClick={ex.kind === "fri" ? gradeFri : gradeVaelg} disabled={ex.kind === "fri" ? !lastPrompt : pick === null || !why.trim() || pending} className={`${BTN} ml-auto`} style={{ background: ORANGE }}>Få Sofias bedømmelse</button>
+            <button type="button" onClick={hint} disabled={hints >= 3 || busy !== ""} className={GHOST}>Spørg Sofia{hints > 0 && <span className="text-heading/50">({hints}/3)</span>}</button>
+            <button type="button" onClick={ex.kind === "fri" ? gradeFri : gradeVaelg} disabled={ex.kind === "fri" ? !lastPrompt || busy !== "" : pick === null || !why.trim() || pending} className={`${BTN} ml-auto`} style={{ background: ORANGE }}>Få Sofias bedømmelse</button>
           </div>
         </div>
       </section>
