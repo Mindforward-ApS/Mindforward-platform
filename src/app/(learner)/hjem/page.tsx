@@ -34,7 +34,6 @@ async function Content() {
     <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
       <header className="shrink-0">
         <h1 className="text-[clamp(22px,3.4vh,28px)] font-extrabold leading-tight tracking-[-0.025em]">{hello}{name ? `, ${name}` : ""}</h1>
-        <p className="mt-0.5 text-[clamp(14px,2vh,16px)] text-heading/70">Klar til at tage næste skridt med AI i dit arbejde?</p>
       </header>
 
       {/* Hero: Marco's background, Sofia cut out on top so she pokes up over the card (Marco 2026-12-02). */}
