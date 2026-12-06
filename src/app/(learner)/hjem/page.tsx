@@ -26,7 +26,7 @@ async function Content() {
 
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
-    <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+    <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
       {/* Hero: Marco's background, half width, no Sofia (Marco 2026-12-06). */}
       <div data-tour="hero" className="relative min-h-[140px] flex-1 lg:max-h-[250px] lg:w-1/2">
         <section className="relative h-full overflow-hidden rounded-[22px] bg-[#1a0f0c] text-white">
