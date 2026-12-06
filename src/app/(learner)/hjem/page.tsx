@@ -18,16 +18,14 @@ const OUTLINE = "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bor
 
 // Dashboard (Marco 2026-12-02 reference; 2026-12-06: no greeting, the Fortsæt lektion card replaced by the Miwa chat
 // card): Miwa chat card, then Mine kurser and I dag side by side. Course data = the example courses on Kurser; "Fra din leder" is example content.
-async function Content({ searchParams }: { searchParams: Promise<{ bg?: string }> }) {
-  // Background preview (Marco 2026-12-06): ?bg=a|b|c tries a page background; without it the page stays white.
-  const bg = (await searchParams).bg;
+async function Content() {
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
 
   const current = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
 
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
-    <div data-pf-cream data-bg={bg && ["a", "b", "c"].includes(bg) ? bg : undefined} className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-5rem)] lg:pb-6">
+    <div data-pf-cream data-pf-dash className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-5rem)] lg:pb-6">
       {/* Miwa chat card in the left half, where the "Fortsæt lektion" card was (Marco 2026-12-06). */}
       <div className="grid min-h-[140px] flex-1 gap-5 lg:max-h-[250px] lg:grid-cols-[1.75fr_1fr]">
         <div data-tour="miwa-kort" className="min-h-[150px]"><MiwaKort /></div>
@@ -63,10 +61,10 @@ async function Content({ searchParams }: { searchParams: Promise<{ bg?: string }
   );
 }
 
-export default function Page(props: { searchParams: Promise<{ bg?: string }> }) {
+export default function Page() {
   return (
     <Suspense>
-      <Content searchParams={props.searchParams} />
+      <Content />
     </Suspense>
   );
 }
