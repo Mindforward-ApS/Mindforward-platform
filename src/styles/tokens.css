@@ -600,16 +600,9 @@ html:has(.app) {
 .app:has([data-pf-cream]) {
   background: #fff;
 }
-/* Signed-in frame (Marco 2026-12-06): the sidebar and the top bar are one brown surface (an L), and the page sits in it
-   as a panel with a rounded top-left corner. One fixed background is painted on the frame and on the sticky top bar,
-   so the brown is exactly the same everywhere; the sidebar itself is see-through. */
-.app.app-frame.app-frame { background: radial-gradient(288px 405px at 72px 0, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%); background-attachment: fixed; }
-.app-frame .app-top-dark { background: radial-gradient(288px 405px at 72px 0, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%); background-attachment: fixed; }
-.app-frame [data-sidenav] { background: transparent; padding-top: 0; }
-.app-frame [data-sidenav] > div:first-child { padding-bottom: 0.5rem; }
-.app-frame [data-pf-main] { background: #fff; }
-/* Dashboard and Præstationer: light grey page; cards stay white (Marco 2026-12-06, option B). */
-.app-frame [data-pf-main]:has([data-pf-dash]) { background: #f4f4f6; }
+/* Dashboard background (Marco 2026-12-06, picked B of three): light grey behind the page and top bar; cards stay white. */
+.app:has([data-pf-cream][data-pf-dash]) { background: #f4f4f6; }
+.app:has([data-pf-dash]) .app-top { background: transparent; }
 [data-pf-page]:has([data-pf-fill]) {
   padding-bottom: 0;
 }

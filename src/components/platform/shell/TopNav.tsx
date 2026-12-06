@@ -1,7 +1,7 @@
 "use client";
 
 // Navigation (Marco 2026-12-06: "make the topbar a sidebar instead again"): on desktop the logo and the main items sit in
-// a dark brown sidebar (SideNav); the top bar (same brown, .app-top-dark) keeps one wide search field and the small icons on the right (Miwa, streak,
+// a white sidebar (SideNav); the top bar keeps one wide search field and the small icons on the right (Miwa, streak,
 // notifications, profile with its menu). Phones keep the top bar with the menu in a full-screen drawer.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -82,8 +82,8 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
   }, []);
 
   return (
-    <header className="app-top app-top-dark sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 text-white lg:px-6">
-      <button type="button" onClick={() => setMobile(true)} aria-label="Åbn menu" className="grid size-10 place-items-center rounded-full hover:bg-white/10 lg:hidden"><ListIcon size={22} /></button>
+    <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 bg-pf-white text-[#141416] lg:px-6">
+      <button type="button" onClick={() => setMobile(true)} aria-label="Åbn menu" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06] lg:hidden"><ListIcon size={22} /></button>
       <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-4 shrink-0 lg:hidden">{logo}</Link>
 
       {/* Dashboard only: a welcome message on the left, above the Miwa card (Marco 2026-12-06). */}
@@ -95,14 +95,14 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
         <div className={days ? "hidden" : "contents"}><MiwaButton /></div>
         {/* Streak (Marco 2026-12-02): hover shows all 7 days right here in the bar; Spørg Miwa hides meanwhile. Our own
             gradient flame (flamme.webp), Marco 2026-12-06. */}
-        <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`hidden h-10 items-center gap-1 rounded-full px-2.5 font-medium transition sm:inline-flex text-[13.5px] ${days ? "bg-white/10" : "hover:bg-white/10"}`} title="Dage i træk">
+        <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`hidden h-10 items-center gap-1 rounded-full px-2.5 font-medium transition sm:inline-flex text-[13.5px] ${days ? "bg-[#141416]/[0.05]" : "hover:bg-[#141416]/[0.05]"}`} title="Dage i træk">
           <img src="/img/flamme.webp" alt="" className="h-[22px] w-auto" />{streak}<span className="sr-only"> {streak === 1 ? "dag" : "dage"} i træk</span>
           {days && (
-            <span className="ml-2 flex items-center gap-2.5 border-l border-white/15 pl-3" aria-label="Ugen">
+            <span className="ml-2 flex items-center gap-2.5 border-l border-[#e6e6e9] pl-3" aria-label="Ugen">
               {["M", "T", "O", "T", "F", "L", "S"].map((d, k) => (
                 <span key={k} className="flex flex-col items-center leading-none">
                   <img src={week[k] ? "/img/flamme.webp" : "/img/flamme-graa.webp"} alt="" className={`h-4 w-auto ${week[k] ? "" : "opacity-25"}`} />
-                  <span className={`mt-0.5 text-[10px] ${week[k] ? "text-white" : "text-white/45"}`}>{d}</span>
+                  <span className={`mt-0.5 text-[10px] ${week[k] ? "text-[#141416]" : "text-[#141416]/45"}`}>{d}</span>
                 </span>
               ))}
             </span>
@@ -110,8 +110,8 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
         </Link>
         {/* Notifications (Marco 2026-12-02): the bell drops down the latest ones right under it. Example content. */}
         <div className="relative">
-          <button type="button" data-tour="notif" onClick={() => { setBell((o) => !o); setUnread(0); }} aria-expanded={bell} aria-label={unread ? `Notifikationer, ${unread} nye` : "Notifikationer"} className={`relative grid size-10 place-items-center rounded-full ${bell ? "bg-white/10" : "hover:bg-white/10"}`}>
-            <BellIcon size={27} />{unread > 0 && <span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-[#2a1c19]" style={{ background: ORANGE }} />}
+          <button type="button" data-tour="notif" onClick={() => { setBell((o) => !o); setUnread(0); }} aria-expanded={bell} aria-label={unread ? `Notifikationer, ${unread} nye` : "Notifikationer"} className={`relative grid size-10 place-items-center rounded-full ${bell ? "bg-[#141416]/[0.06]" : "hover:bg-[#141416]/[0.06]"}`}>
+            <BellIcon size={27} />{unread > 0 && <span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-pf-white" style={{ background: ORANGE }} />}
           </button>
           <Menu open={bell} onClose={() => setBell(false)} tour="notif-menu" className="right-0 w-[360px]">
             <div className="flex items-center justify-between px-3 pb-1.5 pt-1"><b className="text-[14px]">Notifikationer</b><span className="text-[12px] text-[#141416]/50">Seneste</span></div>
@@ -129,8 +129,8 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
         </div>
         {user && (
           <div className="relative ml-1">
-            <button type="button" data-tour="profil" onClick={() => setMe((o) => !o)} aria-expanded={me} aria-label="Din profil" className="flex items-center rounded-full p-0.5 hover:bg-white/10">
-              {user.photo ? <img src={user.photo} alt="" className="size-9 rounded-full object-cover ring-2 ring-white/20" /> : <span className="grid size-9 place-items-center rounded-full bg-white/15 text-[12px] font-semibold">{user.initials}</span>}
+            <button type="button" data-tour="profil" onClick={() => setMe((o) => !o)} aria-expanded={me} aria-label="Din profil" className="flex items-center rounded-full p-0.5 hover:bg-[#141416]/[0.06]">
+              {user.photo ? <img src={user.photo} alt="" className="size-9 rounded-full object-cover ring-2 ring-[#e6e6e9]" /> : <span className="grid size-9 place-items-center rounded-full bg-[#141416]/[0.08] text-[12px] font-semibold">{user.initials}</span>}
             </button>
             <Menu open={me} onClose={() => setMe(false)} tour="profil-menu" className="right-0 w-[260px]">
               <div className="px-3 pb-2 pt-1.5 leading-tight"><b className="block truncate text-[14px]">{user.name}</b><span className="text-[12px] text-[#141416]/55">{user.role}</span></div>
@@ -178,7 +178,7 @@ export function SideNav({ logo }: { logo: ReactNode }) {
   const slim = useSyncExternalStore(onSlim, readSlim, () => false);
   const toggle = () => { try { localStorage.setItem(slimKey, slim ? "0" : "1"); } catch {} window.dispatchEvent(new Event("mf-slim")); };
   return (
-    <aside data-sidenav className={`app-side sticky top-0 z-40 hidden h-svh shrink-0 flex-col transition-[width] duration-200 lg:flex ${slim ? "w-[72px] px-3" : "w-60 px-3"}`}>
+    <aside className={`app-side sticky top-0 z-40 hidden h-svh shrink-0 flex-col transition-[width] duration-200 lg:flex ${slim ? "w-[72px] px-3" : "w-60 px-3"}`}>
       <div className={`flex h-[72px] shrink-0 items-center pb-2 ${slim ? "justify-center" : "justify-between gap-2 pl-3"}`}>
         {!slim && <Link href="/hjem" aria-label="Mindforward, til dashboard" className="min-w-0">{logo}</Link>}
         <button type="button" onClick={toggle} aria-pressed={slim} aria-label={slim ? "Fold menuen ud" : "Fold menuen ind"} title={slim ? "Fold menuen ud" : "Fold menuen ind"} className="grid size-9 shrink-0 place-items-center rounded-[10px] text-pf-white/70 transition hover:bg-pf-white/[0.08] hover:text-pf-white">
