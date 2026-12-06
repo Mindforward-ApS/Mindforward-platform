@@ -140,14 +140,14 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   ];
 
   return (
-    <div className="grid grid-cols-12 gap-x-0 gap-y-0 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:grid-rows-[minmax(0,1.45fr)_minmax(0,0.95fr)_minmax(0,0.85fr)]">
+    <div className="grid grid-cols-12 gap-x-0 gap-y-0 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:grid-rows-[auto_minmax(0,0.95fr)_minmax(0,0.85fr)]">
       <h1 className="sr-only">Præstationer</h1>
 
-      {/* Overall progress, in a card (Marco 2026-12-06). The first row is taller so Dine forløb gets more room;
-          badges are smaller with two rows visible. */}
-      <section data-tour="pr-fremgang" className={`${CARD} m-2 rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white col-span-5 flex min-h-0 flex-col px-5 py-4`}>
-        <Head t="Din samlede fremgang" />
-        <div className="flex min-h-0 flex-1 items-center gap-7">
+      {/* Overall progress (Marco 2026-12-06): the heading sits above the card like "Dine forløb", and the card has the
+          same top and bottom as the course cards beside it (same header height and gap, card fills the rest). */}
+      <section data-tour="pr-fremgang" className={`${CARD} col-span-5 flex min-h-0 flex-col px-5 pb-4 pt-1`}>
+        <div className="flex h-9 shrink-0 items-center"><h2 className="text-[20px] font-semibold tracking-[-0.02em]">Din samlede fremgang</h2></div>
+        <div className="mt-[clamp(8px,1.4vh,14px)] flex min-h-0 flex-1 items-center gap-7 rounded-[14px] border border-[#ececef] bg-pf-white px-5">
           <Ring pct={overall} size={150} />
           <ul className="flex min-w-0 flex-1 flex-col gap-4">
             {bars.map(({ t, v, of }) => (
@@ -163,12 +163,12 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Your forløb: the same cards as Mine kurser on the dashboard, two per view (Marco 2026-12-06). */}
-      <section className={`${CARD} border-l border-[#ececef] col-span-7 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} col-span-7 flex min-h-0 flex-col px-5 pb-4 pt-1`}>
         <MineKurserBoks title="Dine forløb" tour="pr-forloeb" fit courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
       </section>
 
       {/* Next goal (Marco 2026-12-06: swapped with Dine forløb, so its bar isn't so long) */}
-      <section className={`${CARD} m-2 rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white col-span-5 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} mx-5 my-2 rounded-[14px] border border-[#ececef] bg-pf-white col-span-5 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Dit næste mål" />
         <div className="my-2 flex min-h-0 flex-1 items-center gap-4">
           <HexBadge Icon={RocketLaunchIcon} tone="ember" size={52} />
@@ -182,7 +182,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </section>
 
       {/* Badges over the last two rows (Marco 2026-12-01: there will be many more than 5). Scrolls on its own. */}
-      <div className="col-span-7 flex min-h-0 flex-col border-l border-t border-[#ececef] lg:row-span-2">
+      <div className="col-span-7 flex min-h-0 flex-col lg:row-span-2">
       <section data-tour="pr-badges" className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-4`}>
         <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} more="Se dine certifikater" href="/certifikater" />
         {/* Two rows visible (smaller, Marco 2026-12-06), the rest scrolls inside. */}
@@ -199,7 +199,7 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       </div>
 
       {/* Recent */}
-      <section className={`${CARD} border-t border-[#ececef] col-span-5 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} col-span-5 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Seneste præstationer" />
         <ul className="mt-1 flex min-h-0 flex-1 flex-col justify-between">
           {recent.map(({ t, s, when }) => (
