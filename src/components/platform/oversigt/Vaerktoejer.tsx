@@ -37,9 +37,9 @@ export function Vaerktoejer() {
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Værktøjer</h2>
         <div className="flex items-center gap-2">
-          <div role="tablist" aria-label="Vis" className="flex rounded-[10px] bg-[#141416]/[0.05] p-1">
+          <div role="tablist" aria-label="Vis" className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
             {(Object.keys(TILES) as Tab[]).map((t) => (
-              <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-7 rounded-[7px] px-3 text-[13px] font-semibold transition ${tab === t ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>{t}</button>
+              <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-6 rounded-[6px] px-2 text-[12px] font-semibold transition ${tab === t ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>{t}</button>
             ))}
           </div>
           <Link href={MORE[tab]} className="ml-1 text-[13px] font-semibold text-heading/70 hover:text-heading hover:underline">Se alle</Link>
