@@ -2,51 +2,32 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, CheckIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { MiwaKort } from "@/components/platform/oversigt/MiwaKort";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
-import { demoCourse } from "@/server/courses/demo-forloeb";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const OUTLINE = "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#FF7A2F] px-5 text-[13.5px] font-semibold text-[#d9541e] transition hover:bg-[#fff1e6]";
 
-// Dashboard (Marco 2026-12-02 reference; greeting removed 2026-12-06): hero with the next lesson, Mine kurser and I dag side by
-// side. Course data = the example courses on Kurser; "Fra din leder" is example content.
+// Dashboard (Marco 2026-12-02 reference; 2026-12-06: no greeting, the Fortsæt lektion card replaced by the Miwa chat
+// card): Miwa chat card, then Mine kurser and I dag side by side. Course data = the example courses on Kurser; "Fra din leder" is example content.
 async function Content() {
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
 
   const current = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
-  const nextLesson = demoCourse(current.slug)?.lessons[current.done];
   const mine = LAB_KURSER.slice(0, 3);
 
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
     <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
-      {/* Hero (left half, Marco's new background) and the Miwa chat card where Sofia used to be (Marco 2026-12-06). */}
+      {/* Miwa chat card in the left half, where the "Fortsæt lektion" card was (Marco 2026-12-06). */}
       <div className="grid min-h-[140px] flex-1 gap-5 lg:max-h-[250px] lg:grid-cols-2">
-      <div data-tour="hero" className="relative min-h-[140px]">
-        <section className="relative h-full overflow-hidden rounded-[22px] bg-[#1a0f0c] text-white">
-          <Image src="/img/hero-bg-glow.webp" alt="" fill priority sizes="800px" className="object-cover" />
-        <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#1a0f0c]/90 via-[#1a0f0c]/45 to-transparent" />
-          <div className="relative flex h-full max-w-[640px] flex-col justify-center px-10">
-            <h2 className="text-[clamp(26px,4.4vh,38px)] font-extrabold leading-[1.05] tracking-[-0.03em]" style={{ color: "#fff" }}>{current.t}</h2>
-            {nextLesson && <p className="mt-1.5 text-[16px] text-white/85">Lektion {current.done + 1} · {nextLesson.t}</p>}
-            <p className="mt-1 text-[13px] text-white/75 [@media(max-height:800px)]:hidden">
-              <span>Sidst aktiv: for 2 timer siden</span>
-            </p>
-            <div className="mt-[clamp(10px,2vh,18px)] flex items-center">
-              <Link href={current.href} className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(236,51,59,.7)] transition hover:-translate-y-px" style={{ background: ORANGE }}><PlayIcon size={15} weight="fill" />Fortsæt lektion</Link>
-            </div>
-          </div>
-        </section>
-      </div>
-      <MiwaKort />
+        <div data-tour="miwa-kort" className="min-h-[200px]"><MiwaKort /></div>
       </div>
 
       <div className="grid shrink-0 gap-5 lg:grid-cols-[1.75fr_1fr]">

@@ -21,7 +21,7 @@ interface Step { who: Who; path: string; target?: string; title: string; text: s
 // Præstationer, and the top bar opening up (the week, search, notifications) and Miwa's chat sliding in.
 const steps = (name: string): Step[] => [
   { who: "sofia", path: "/hjem", title: `Hej ${name}, jeg er Sofia`, text: "Din tutor. Miwa og jeg viser dig hurtigt det vigtigste." },
-  { who: "sofia", path: "/hjem", target: "hero", title: "Her starter du hver dag", text: "Din næste lektion står altid her." },
+  { who: "sofia", path: "/hjem", target: "mine-kurser", title: "Her starter du hver dag", text: "Dine kurser står her. Tryk på det, du er i gang med, for at fortsætte." },
   { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:[aria-label='Lektionens trin']", title: "Sådan er en lektion", text: "Se, Prøv, Feedback, Videre. Ti minutter." },
   { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:section[aria-label='Øvelse']", click: "proev-selv", title: "Du prøver selv", text: "Opgaven åbner ved siden af lektionen, og jeg giver dig feedback." },
   { who: "sofia", path: "/forloeb", target: "ku-alle", title: "Dine kurser", text: "De åbner ét ad gangen." },
