@@ -49,10 +49,10 @@ export function Vaerktoejer() {
       <ul role="tabpanel" aria-label={tab} className="mt-[clamp(8px,1.4vh,14px)] grid gap-3 sm:grid-cols-3">
         {TILES[tab].map((x) => (
           <li key={x.n} className="min-w-0">
-            <Link href={x.href} className="flex h-[clamp(62px,calc((100vh-720px)*0.35+62px),112px)] items-center gap-3.5 rounded-[14px] border border-[#ececef] bg-pf-white px-3 transition hover:border-[#FF7A2F]/50">
+            <Link href={x.href} className="flex h-[clamp(62px,calc((100vh-720px)*0.2+62px),82px)] items-center gap-3.5 rounded-[14px] border border-[#ececef] bg-pf-white px-3 transition hover:border-[#FF7A2F]/50">
               {x.logo
-                ? <img src={x.logo} alt="" className="size-[clamp(40px,calc((100vh-720px)*0.09+40px),56px)] shrink-0 rounded-[10px] object-contain" />
-                : x.Icon && <span className="grid size-[clamp(40px,calc((100vh-720px)*0.09+40px),56px)] shrink-0 place-items-center rounded-[12px] bg-[#fff1e6] text-[#d9541e]"><x.Icon size={24} weight="duotone" /></span>}
+                ? <img src={x.logo} alt="" className="size-[clamp(40px,calc((100vh-720px)*0.05+40px),46px)] shrink-0 rounded-[10px] object-contain" />
+                : x.Icon && <span className="grid size-[clamp(40px,calc((100vh-720px)*0.05+40px),46px)] shrink-0 place-items-center rounded-[12px] bg-[#fff1e6] text-[#d9541e]"><x.Icon size={24} weight="duotone" /></span>}
               <span className="min-w-0 leading-tight"><b className="block truncate text-[15px] font-semibold">{x.n}</b><span className="mt-1 block truncate text-[12.5px] text-heading/60">{x.d}</span></span>
             </Link>
           </li>
