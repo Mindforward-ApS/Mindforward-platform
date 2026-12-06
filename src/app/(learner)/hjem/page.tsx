@@ -54,24 +54,19 @@ async function Content() {
         <Image src="/img/sofia-hero-cut.png" alt="Sofia" width={574} height={640} priority unoptimized className="pointer-events-none absolute bottom-0 left-[70%] hidden h-[128%] w-auto -translate-x-1/2 select-none drop-shadow-[0_10px_30px_rgba(0,0,0,.45)] md:block" />
       </div>
 
-      <div className="grid shrink-0 gap-5 lg:grid-cols-2">
-        {/* Mine kurser */}
-        <section data-tour="mine-kurser">
+      <div className="grid shrink-0 gap-5 lg:grid-cols-[1.75fr_1fr]">
+        {/* Mine kurser: three bordered cards side by side, picture on top (Marco 2026-12-06). */}
+        <section data-tour="mine-kurser" className="min-w-0">
           <div className="flex items-baseline justify-between"><h2 className="text-[22px] font-extrabold tracking-[-0.02em]">Mine kurser</h2><Link href="/forloeb" className="inline-flex items-center gap-1 text-[13.5px] font-semibold hover:underline">Se alle kurser<ArrowRightIcon size={13} weight="bold" /></Link></div>
-          <ul className="mt-[clamp(6px,1.3vh,12px)] flex flex-col gap-[clamp(4px,1.1vh,12px)]">
-            {mine.map((k, i) => {
+          <ul className="mt-[clamp(6px,1.3vh,12px)] grid gap-4 sm:grid-cols-3">
+            {mine.map((k) => {
               const p = Math.round((k.done / k.total) * 100), done = k.done >= k.total;
-              const n = demoCourse(k.slug)?.lessons[k.done];
-              const sub = done ? "Kursus fuldført" : k.locked ? `Starter efter: ${mine[i - 1]?.t ?? ""}` : n ? `Næste: Lektion ${k.done + 1} – ${n.t}` : "";
               return (
-                <li key={k.slug}>
-                  <Link href={k.locked ? "/forloeb" : k.href} className="flex items-center gap-4 rounded-[16px] p-1.5 transition hover:bg-pf-white">
-                    <span className="relative h-[clamp(40px,7.5vh,68px)] w-[clamp(72px,13.3vh,120px)] shrink-0 overflow-hidden rounded-[12px]"><Image src={k.img} alt="" fill sizes="120px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} /></span>
-                    <span className="min-w-0 flex-1">
-                      <b className="block truncate text-[15.5px] font-semibold">{k.t}</b>
-                      <span className="mt-1.5 flex items-center gap-3"><span className="h-2 w-[clamp(110px,45%,240px)] shrink-0 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span><b className="text-[15px] tabular-nums">{p}%</b>{done && <CheckIcon size={16} weight="bold" className="text-[#FF7A2F]" />}{!done && !k.locked && p > 0 && <span className="text-[13.5px] font-semibold text-[#d9541e]">Fortsæt</span>}</span>
-                      <span className="mt-1 flex items-center gap-1.5 truncate text-[12.5px] text-heading/65"><PlayIcon size={11} />{sub}</span>
-                    </span>
+                <li key={k.slug} className="min-w-0">
+                  <Link href={k.locked ? "/forloeb" : k.href} className={`${CARD} flex h-full flex-col p-3 transition hover:border-[#FF7A2F]/50`}>
+                    <span className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[12px]"><Image src={k.img} alt="" fill sizes="320px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} /></span>
+                    <b className="mt-2.5 block truncate px-1 text-[15.5px] font-semibold">{k.t}</b>
+                    <span className="mt-1.5 flex items-center gap-3 px-1"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span><b className="text-[15px] tabular-nums">{p}%</b>{done && <CheckIcon size={16} weight="bold" className="text-[#FF7A2F]" />}{!done && !k.locked && p > 0 && <span className="text-[13.5px] font-semibold text-[#d9541e]">Fortsæt</span>}</span>
                   </Link>
                 </li>
               );
@@ -98,8 +93,7 @@ async function Content() {
 
       {/* Bottom row */}
       <div className="grid shrink-0 gap-5 border-t border-[#141416]/10 pt-[clamp(10px,2vh,20px)] lg:grid-cols-2">
-        <div data-tour="bund-oevemiljoe" className="flex items-center justify-between gap-4 px-2"><span className="leading-tight"><b className="block text-[20px] font-semibold">Øvemiljø</b><span className="mt-1 block text-[13.5px] text-heading/70">Træn det, du har lært, i praksis med realistiske opgaver.</span></span><Link href="/sandkasse" className={OUTLINE}>Gå til øvemiljø<ArrowRightIcon size={13} weight="bold" /></Link></div>
-        <div data-tour="bund-playbook" className="flex items-center justify-between gap-4 px-2 lg:border-l lg:border-[#141416]/10 lg:pl-5"><span className="leading-tight"><b className="block text-[20px] font-semibold">Playbook</b><span className="mt-1 block text-[13.5px] text-heading/70">Færdige AI-skabeloner, prompts og workflows til dit arbejde.</span></span><Link href="/playbook" className={OUTLINE}>Åbn Playbook<ArrowRightIcon size={13} weight="bold" /></Link></div>
+        <div data-tour="bund-playbook" className="flex items-center justify-between gap-4 px-2"><span className="leading-tight"><b className="block text-[20px] font-semibold">Playbook</b><span className="mt-1 block text-[13.5px] text-heading/70">Færdige AI-skabeloner, prompts og workflows til dit arbejde.</span></span><Link href="/playbook" className={OUTLINE}>Åbn Playbook<ArrowRightIcon size={13} weight="bold" /></Link></div>
       </div>
     </div>
   );
