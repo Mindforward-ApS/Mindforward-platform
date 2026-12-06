@@ -10,7 +10,7 @@ import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { MiwaButton } from "./MiwaPanel";
 import { TopSearch } from "./TopSearch";
 import {
-  BellIcon, BookOpenIcon, FireIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
+  BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
   QuestionIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
 } from "@phosphor-icons/react";
 
@@ -90,14 +90,15 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
       {/* Right side: small icons only */}
       <div className="ml-auto flex shrink-0 items-center gap-1">
         <div className={days ? "hidden" : "contents"}><MiwaButton /></div>
-        {/* Streak (Marco 2026-12-02): hover shows all 7 days right here in the bar; Spørg Miwa hides meanwhile. */}
+        {/* Streak (Marco 2026-12-02): hover shows all 7 days right here in the bar; Spørg Miwa hides meanwhile. Our own
+            gradient flame (flamme.webp), Marco 2026-12-06. */}
         <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`hidden h-10 items-center gap-1 rounded-full px-2.5 font-medium transition sm:inline-flex text-[13.5px] ${days ? "bg-[#141416]/[0.05]" : "hover:bg-[#141416]/[0.05]"}`} title="Dage i træk">
-          <FireIcon size={22} weight="fill" className="text-[#FF7A2F]" />{streak}<span className="sr-only"> {streak === 1 ? "dag" : "dage"} i træk</span>
+          <img src="/img/flamme.webp" alt="" className="h-[22px] w-auto" />{streak}<span className="sr-only"> {streak === 1 ? "dag" : "dage"} i træk</span>
           {days && (
             <span className="ml-2 flex items-center gap-2.5 border-l border-[#e6e6e9] pl-3" aria-label="Ugen">
               {["M", "T", "O", "T", "F", "L", "S"].map((d, k) => (
                 <span key={k} className="flex flex-col items-center leading-none">
-                  <FireIcon size={16} weight="fill" className={week[k] ? "text-[#FF7A2F] drop-shadow-[0_0_6px_rgba(255,122,47,.7)]" : "text-[#141416]/20"} />
+                  <img src={week[k] ? "/img/flamme.webp" : "/img/flamme-graa.webp"} alt="" className={`h-4 w-auto ${week[k] ? "" : "opacity-25"}`} />
                   <span className={`mt-0.5 text-[10px] ${week[k] ? "text-[#141416]" : "text-[#141416]/45"}`}>{d}</span>
                 </span>
               ))}
