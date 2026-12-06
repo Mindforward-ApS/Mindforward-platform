@@ -148,18 +148,15 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       {/* Overall progress: the card is as tall as the course cards beside it (same row). */}
       <section data-tour="pr-fremgang" className="flex min-h-0 min-w-0 flex-col">
         <Head t="Din samlede fremgang" />
-        {/* Ring on the left, centred; the three counts on the right spread over the full height of the card, each with
-            its number big and the bar under it; first and last row sit at the card's top and bottom, so no empty bands (Marco 2026-12-06: "strukturér det bedre"). */}
-        <div className={`${BOX} mt-[clamp(8px,1.4vh,14px)] flex min-h-0 flex-1 items-stretch gap-6 px-5 py-[clamp(12px,2vh,20px)]`}>
-          <div className="flex shrink-0 items-center"><Ring pct={overall} size={150} /></div>
-          <ul className="flex min-w-0 flex-1 flex-col justify-between py-1">
+        {/* Ring on the left; on the right the three counts as a list like "Seneste præstationer" (no bars, Marco
+            2026-12-06): name and share on the left, the count on the right, a thin line between rows. */}
+        <div className={`${BOX} mt-[clamp(8px,1.4vh,14px)] flex min-h-0 flex-1 items-stretch gap-5 px-5 py-[clamp(6px,1.2vh,12px)]`}>
+          <div className="flex shrink-0 items-center"><Ring pct={overall} size={132} /></div>
+          <ul className="flex min-w-0 flex-1 flex-col">
             {bars.map(({ t, v, of }) => (
-              <li key={t}>
-                <span className="flex items-baseline justify-between gap-3">
-                  <span className="truncate text-[13px] text-heading/65">{t}</span>
-                  <span className="shrink-0 tabular-nums"><b className="text-[17px] font-semibold">{v}</b><span className="text-[13px] text-heading/55"> af {of}</span></span>
-                </span>
-                <span className="mt-1.5 block"><Bar pct={(v / of) * 100} /></span>
+              <li key={t} className="flex flex-1 items-center gap-3.5 border-t border-[#f0f0f2] first:border-0">
+                <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-semibold">{t}</b><span className="block truncate text-[12.5px] text-heading/65">{Math.round((v / of) * 100)}% gennemført</span></span>
+                <span className="shrink-0 text-[13px] font-semibold tabular-nums">{v} af {of}</span>
               </li>
             ))}
           </ul>
