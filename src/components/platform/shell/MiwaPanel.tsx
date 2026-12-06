@@ -46,7 +46,7 @@ export function MiwaButton() {
 
   return (
     <>
-      <button type="button" data-tour="miwa" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="miwa-panel" aria-label="Spørg Miwa" title="Spørg Miwa" className={`grid size-10 place-items-center rounded-full transition ${open ? "bg-[#141416]/[0.08]" : "hover:bg-[#141416]/[0.06]"}`}>
+      <button type="button" data-tour="miwa" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="miwa-panel" aria-label="Spørg Miwa" title="Spørg Miwa" className={`grid size-10 place-items-center rounded-full transition ${open ? "bg-white/15" : "hover:bg-white/10"}`}>
         <Image src="/img/miwa-star.webp" alt="" width={26} height={26} className="h-[22px] w-auto" />
       </button>
 

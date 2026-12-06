@@ -80,7 +80,7 @@ async function Top() {
 export function AppFrame({ children }: { children: ReactNode }) {
   const t = getMessages();
   return (
-    <div className="app flex min-h-svh flex-1">
+    <div className="app app-frame flex min-h-svh flex-1">
       <a
         href="#indhold"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-pf-white focus:px-3 focus:py-2"
@@ -92,7 +92,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
         <Suspense fallback={<div className="h-[72px] shrink-0 bg-pf-white" />}>
           <Top />
         </Suspense>
-        <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 lg:px-8">
+        <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 lg:rounded-tl-[24px] lg:px-8">
           <div data-pf-page className="pt-2 pb-6">
             {children}
           </div>

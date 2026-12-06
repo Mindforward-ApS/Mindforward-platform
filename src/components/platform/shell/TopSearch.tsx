@@ -48,10 +48,10 @@ export function TopSearch({ open, onOpen, onClose }: { open: boolean; onOpen: ()
   // Always visible in the middle of the bar; the orange round button searches.
   return (
     <div ref={box} data-tour="soeg-aaben" className="relative hidden min-w-0 max-w-[300px] flex-1 lg:block">
-      <form role="search" onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex h-11 items-center gap-2 rounded-[14px] border border-[#e6e6e9] bg-pf-white pl-4 pr-1.5 transition focus-within:border-[#FF7A2F]">
+      <form role="search" onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex h-11 items-center gap-2 rounded-[14px] border border-white/15 bg-white/10 pl-4 pr-1.5 transition focus-within:border-white/35">
         <label htmlFor="top-q" className="sr-only">Søg</label>
-        <input ref={input} id="top-q" data-tour="soeg" value={q} autoComplete="off" onFocus={onOpen} onChange={(e) => { setQ(e.target.value); setAt(0); }} onKeyDown={(e) => { if (e.key === "Escape") { setQ(""); onClose(); input.current?.blur(); } if (e.key === "ArrowDown") { e.preventDefault(); setAt((a) => Math.min(a + 1, hits.length - 1)); } if (e.key === "ArrowUp") { e.preventDefault(); setAt((a) => Math.max(a - 1, 0)); } }} placeholder="Hvad vil du lære?" className="min-w-0 flex-1 bg-transparent text-[13.5px] text-[#141416] outline-none placeholder:text-[#141416]/50" />
-        <button type="submit" aria-label="Søg" className="grid size-8 shrink-0 place-items-center text-[#141416]/50 transition hover:text-[#141416]/80"><MagnifyingGlassIcon size={19} weight="bold" /></button>
+        <input ref={input} id="top-q" data-tour="soeg" value={q} autoComplete="off" onFocus={onOpen} onChange={(e) => { setQ(e.target.value); setAt(0); }} onKeyDown={(e) => { if (e.key === "Escape") { setQ(""); onClose(); input.current?.blur(); } if (e.key === "ArrowDown") { e.preventDefault(); setAt((a) => Math.min(a + 1, hits.length - 1)); } if (e.key === "ArrowUp") { e.preventDefault(); setAt((a) => Math.max(a - 1, 0)); } }} placeholder="Hvad vil du lære?" className="min-w-0 flex-1 bg-transparent text-[13.5px] text-white outline-none placeholder:text-white/55" />
+        <button type="submit" aria-label="Søg" className="grid size-8 shrink-0 place-items-center text-white/55 transition hover:text-white/85"><MagnifyingGlassIcon size={19} weight="bold" /></button>
       </form>
       {open && q.trim() && (
         <ul role="listbox" className="absolute right-0 top-[calc(100%+8px)] w-[380px] max-w-[calc(100vw-2rem)] z-50 rounded-[14px] border border-[#e6e6e9] bg-pf-white p-1.5 shadow-[0_18px_40px_-16px_rgba(20,20,22,.25)]">

@@ -43,6 +43,6 @@ export function Velkomst({ name }: { name: string }) {
   const show = `transition-opacity duration-300 ${m ? "opacity-100" : "opacity-0"}`;
 
   return (
-    <p aria-label="Velkommen" role="status" className={`hidden truncate text-[30px] font-bold leading-tight tracking-[-0.025em] text-[#141416] lg:block ${show}`}>{m ? fill(m.t) : "\u00a0"}</p>
+    <p aria-label="Velkommen" role="status" className={`hidden truncate text-[30px] font-bold leading-tight tracking-[-0.025em] text-white lg:block ${show}`}>{m ? fill(m.t) : "\u00a0"}</p>
   );
 }
