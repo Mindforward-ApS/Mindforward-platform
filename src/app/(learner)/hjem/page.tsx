@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
+import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import { MiwaKort } from "@/components/platform/oversigt/MiwaKort";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const OUTLINE = "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#FF7A2F] px-5 text-[13.5px] font-semibold text-[#d9541e] transition hover:bg-[#fff1e6]";
 
@@ -20,7 +20,6 @@ async function Content() {
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
 
   const current = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
-  const mine = LAB_KURSER.slice(0, 3);
 
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
@@ -31,24 +30,8 @@ async function Content() {
       </div>
 
       <div className="grid shrink-0 gap-5 lg:grid-cols-[1.75fr_1fr]">
-        {/* Mine kurser: three bordered cards side by side, picture on top (Marco 2026-12-06). */}
-        <section data-tour="mine-kurser" className="min-w-0">
-          <div className="flex items-baseline justify-between"><h2 className="text-[22px] font-extrabold tracking-[-0.02em]">Mine kurser</h2><Link href="/forloeb" className="inline-flex items-center gap-1 text-[13.5px] font-semibold hover:underline">Se alle kurser<ArrowRightIcon size={13} weight="bold" /></Link></div>
-          <ul className="mt-[clamp(6px,1.3vh,12px)] grid gap-4 sm:grid-cols-3">
-            {mine.map((k) => {
-              const p = Math.round((k.done / k.total) * 100), done = k.done >= k.total;
-              return (
-                <li key={k.slug} className="min-w-0">
-                  <Link href={k.locked ? "/forloeb" : k.href} className={`${CARD} flex h-full flex-col p-3 transition hover:border-[#FF7A2F]/50`}>
-                    <span className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[12px]"><Image src={k.img} alt="" fill sizes="320px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} /></span>
-                    <b className="mt-2.5 block truncate px-1 text-[15.5px] font-semibold">{k.t}</b>
-                    <span className="mt-1.5 flex items-center gap-3 px-1"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span><b className="text-[15px] tabular-nums">{p}%</b>{done && <CheckIcon size={16} weight="bold" className="text-[#FF7A2F]" />}{!done && !k.locked && p > 0 && <span className="text-[13.5px] font-semibold text-[#d9541e]">Fortsæt</span>}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        {/* Mine kurser: one box with arrows, three course cards per view (Marco 2026-12-06 reference, no book icon). */}
+        <MineKurserBoks courses={LAB_KURSER.map(({ slug, t, img, done, total, min, locked, href }) => ({ slug, t, img, done, total, min, locked, href }))} />
 
         {/* I dag */}
         <section className="lg:border-l lg:border-[#141416]/10 lg:pl-5">
