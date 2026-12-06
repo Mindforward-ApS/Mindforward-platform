@@ -88,7 +88,7 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
       <div className="flex min-w-0 flex-1 justify-end pl-4 pr-1"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
 
       {/* Right side: small icons only */}
-      <div className="ml-auto flex shrink-0 items-center gap-1">
+      <div className="ml-auto flex shrink-0 items-center gap-3">
         <div className={days ? "hidden" : "contents"}><MiwaButton /></div>
         {/* Streak (Marco 2026-12-02): hover shows all 7 days right here in the bar; Spørg Miwa hides meanwhile. Our own
             gradient flame (flamme.webp), Marco 2026-12-06. */}
@@ -108,7 +108,7 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
         {/* Notifications (Marco 2026-12-02): the bell drops down the latest ones right under it. Example content. */}
         <div className="relative">
           <button type="button" data-tour="notif" onClick={() => { setBell((o) => !o); setUnread(0); }} aria-expanded={bell} aria-label={unread ? `Notifikationer, ${unread} nye` : "Notifikationer"} className={`relative grid size-10 place-items-center rounded-full ${bell ? "bg-[#141416]/[0.06]" : "hover:bg-[#141416]/[0.06]"}`}>
-            <BellIcon size={23} />{unread > 0 && <span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-pf-white" style={{ background: ORANGE }} />}
+            <BellIcon size={27} />{unread > 0 && <span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-pf-white" style={{ background: ORANGE }} />}
           </button>
           <Menu open={bell} onClose={() => setBell(false)} tour="notif-menu" className="right-0 w-[360px]">
             <div className="flex items-center justify-between px-3 pb-1.5 pt-1"><b className="text-[14px]">Notifikationer</b><span className="text-[12px] text-[#141416]/50">Seneste</span></div>
