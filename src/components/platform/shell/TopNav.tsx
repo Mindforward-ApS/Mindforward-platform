@@ -5,14 +5,14 @@
 // notifications, profile with its menu). Phones keep the top bar with the menu in a full-screen drawer.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { MiwaButton } from "./MiwaPanel";
 import { TopSearch } from "./TopSearch";
 import { Velkomst } from "@/components/platform/oversigt/Velkomst";
 import {
   BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
-  QuestionIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
+  QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
 } from "@phosphor-icons/react";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -166,19 +166,31 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
   );
 }
 
-/** Desktop sidebar (Marco 2026-12-06): dark brown like before (.app-side), logo, then the main items with their icons;
- *  the active one is the orange gradient pill (.app-nav-active). */
+/** Desktop sidebar (Marco 2026-12-06): dark brown like before (.app-side), logo with a fold button on its right, then
+ *  the main items with their icons; the active one is the orange gradient pill (.app-nav-active). Folded = icons only;
+ *  remembered in this browser ("menu-slim"). */
+const slimKey = "menu-slim";
+const readSlim = () => { try { return localStorage.getItem(slimKey) === "1"; } catch { return false; } };
+const onSlim = (cb: () => void) => { window.addEventListener("mf-slim", cb); return () => window.removeEventListener("mf-slim", cb); };
+
 export function SideNav({ logo }: { logo: ReactNode }) {
   const path = usePathname();
+  const slim = useSyncExternalStore(onSlim, readSlim, () => false);
+  const toggle = () => { try { localStorage.setItem(slimKey, slim ? "0" : "1"); } catch {} window.dispatchEvent(new Event("mf-slim")); };
   return (
-    <aside className="app-side sticky top-0 z-40 hidden h-svh w-60 shrink-0 flex-col px-3 lg:flex">
-      <Link href="/hjem" aria-label="Mindforward, til dashboard" className="flex h-[72px] shrink-0 items-center px-3">{logo}</Link>
+    <aside className={`app-side sticky top-0 z-40 hidden h-svh shrink-0 flex-col transition-[width] duration-200 lg:flex ${slim ? "w-[72px] px-3" : "w-60 px-3"}`}>
+      <div className={`flex h-[72px] shrink-0 items-center pb-2 ${slim ? "justify-center" : "justify-between gap-2 pl-3"}`}>
+        {!slim && <Link href="/hjem" aria-label="Mindforward, til dashboard" className="min-w-0">{logo}</Link>}
+        <button type="button" onClick={toggle} aria-pressed={slim} aria-label={slim ? "Fold menuen ud" : "Fold menuen ind"} title={slim ? "Fold menuen ud" : "Fold menuen ind"} className="grid size-9 shrink-0 place-items-center rounded-[10px] text-pf-white/70 transition hover:bg-pf-white/[0.08] hover:text-pf-white">
+          <SidebarSimpleIcon size={20} />
+        </button>
+      </div>
       <nav aria-label="Hovedmenu" className="mt-2 flex flex-col gap-1">
         {[...MAIN, ...MORE].map((i) => {
           const on = hit(path, i);
           return (
-            <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] px-3 text-[14px] font-semibold transition-colors ${on ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
-              <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" />{i.label}
+            <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
+              <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" />{!slim && i.label}
             </Link>
           );
         })}
