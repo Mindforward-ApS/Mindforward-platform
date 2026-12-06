@@ -166,18 +166,19 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
   );
 }
 
-/** Desktop sidebar (Marco 2026-12-06): logo, then the main items with their icons; the active one gets a soft fill. */
+/** Desktop sidebar (Marco 2026-12-06): dark brown like before (.app-side), logo, then the main items with their icons;
+ *  the active one is the orange gradient pill (.app-nav-active). */
 export function SideNav({ logo }: { logo: ReactNode }) {
   const path = usePathname();
   return (
-    <aside className="sticky top-0 z-40 hidden h-svh w-60 shrink-0 flex-col border-r border-[#ececef] bg-pf-white px-3 lg:flex">
+    <aside className="app-side sticky top-0 z-40 hidden h-svh w-60 shrink-0 flex-col px-3 lg:flex">
       <Link href="/hjem" aria-label="Mindforward, til dashboard" className="flex h-[72px] shrink-0 items-center px-3">{logo}</Link>
       <nav aria-label="Hovedmenu" className="mt-2 flex flex-col gap-1">
         {[...MAIN, ...MORE].map((i) => {
           const on = hit(path, i);
           return (
-            <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] px-3 text-[14px] transition ${on ? "bg-[#141416]/[0.05] font-semibold text-[#141416]" : "font-medium text-[#141416]/65 hover:bg-[#141416]/[0.04] hover:text-[#141416]"}`}>
-              <i.Icon size={20} weight={on ? "fill" : "regular"} className={on ? "text-[#FF7A2F]" : ""} />{i.label}
+            <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] px-3 text-[14px] font-semibold transition-colors ${on ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
+              <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" />{i.label}
             </Link>
           );
         })}
