@@ -4,7 +4,6 @@
 // of fixed cards: overall progress / numbers / next goal, your forløb and recent milestones on the left, all badges in one tall card on the right.
 // Real: streak and lessons done (when there are any). Example: points, place and badges match the rest of the platform
 // (sidebar level card, leaderboard, LAB_KURSER). The page never scrolls.
-import Image from "next/image";
 import Link from "next/link";
 import { useId, type ComponentType } from "react";
 import {
@@ -14,6 +13,7 @@ import {
 } from "@phosphor-icons/react";
 import { demoStreak } from "@/components/platform/demo-data";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
+import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import { BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
 
 export interface PraestationerData { streak: number; week: boolean[]; lessonsDone: number }
@@ -161,21 +161,9 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </div>
       </section>
 
-      {/* Your forløb */}
+      {/* Your forløb: the same cards as Mine kurser on the dashboard (Marco 2026-12-06), three per view here. */}
       <section className={`${CARD} border-l border-[#ececef] col-span-7 flex min-h-0 flex-col px-5 py-4`}>
-        <Head t="Dine forløb" more="Se alle" href="/forloeb" />
-        <div className="mt-3 grid min-h-0 flex-1 grid-cols-3 gap-3">
-          {LAB_KURSER.slice(0, 3).map((k) => (
-            <Link key={k.t} href={k.href} className="flex min-h-0 flex-col transition hover:opacity-90">
-              <span className="relative block min-h-0 flex-1 overflow-hidden rounded-[10px]"><Image src={k.img} alt="" fill sizes="160px" className="object-cover object-left-top" /></span>
-              <b className="mt-2 block truncate text-[13px] font-semibold">{k.t}</b>
-              <span className="mt-1.5 flex items-center gap-2">
-                <span className="flex-1"><Bar pct={(k.done / k.total) * 100} /></span>
-                <span className="text-[11.5px] font-semibold text-heading/70">{k.done} / {k.total}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
+        <MineKurserBoks title="Dine forløb" tour="pr-forloeb" perView={3} courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
       </section>
 
       {/* Next goal (Marco 2026-12-06: swapped with Dine forløb, so its bar isn't so long) */}
