@@ -87,7 +87,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       >
         {t.shell.skipToContent}
       </a>
-      <SideNav logo={<MindforwardLogo size={26} className="text-[#FF7A2F]!" />} />
+      <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Suspense fallback={<div className="h-[72px] shrink-0 bg-pf-white" />}>
           <Top />
