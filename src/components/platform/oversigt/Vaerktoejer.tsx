@@ -14,23 +14,23 @@ type Tile = { n: string; d: string; href: string; logo?: string; Icon?: Icon };
 const TILES: Record<Tab, Tile[]> = {
   // Connector names from the sandbox catalogue; they only connect to practice data in Øvemiljø.
   Connectors: [
-    { n: "Notion", d: "Noter, planer og dokumenter", href: "/sandkasse", logo: "/img/logos/notion.png" },
-    { n: "Fireflies", d: "Referater af dine møder", href: "/sandkasse", logo: "/img/logos/fireflies.png" },
-    { n: "Gamma", d: "Præsentationer på minutter", href: "/sandkasse", logo: "/img/logos/gamma.png" },
+    { n: "Notion", d: "Noter, planer og dokumenter", href: "/playbook/connectors#c-notion", logo: "/img/logos/notion.png" },
+    { n: "Fireflies", d: "Referater af dine møder", href: "/playbook/connectors#c-fireflies", logo: "/img/logos/fireflies.png" },
+    { n: "Gamma", d: "Præsentationer på minutter", href: "/playbook/connectors#c-gamma", logo: "/img/logos/gamma.png" },
   ],
   Skills: [
-    { n: "Mødereferat", d: "Beslutninger og ansvarlige på 1 minut", href: "/forloeb", Icon: ClipboardTextIcon },
-    { n: "Ugerapport", d: "Fra stikord til en klar rapport", href: "/forloeb", Icon: ChartBarIcon },
-    { n: "Feedback til teamet", d: "Konkret, venlig og ligetil", href: "/forloeb", Icon: UsersThreeIcon },
+    { n: "Mødereferat", d: "Beslutninger og ansvarlige på 1 minut", href: "/playbook/skills#skill-referat", Icon: ClipboardTextIcon },
+    { n: "Ugerapport", d: "Fra stikord til en klar rapport", href: "/playbook/skills#skill-ugerapport", Icon: ChartBarIcon },
+    { n: "Feedback til teamet", d: "Konkret, venlig og ligetil", href: "/playbook/skills#skill-feedback", Icon: UsersThreeIcon },
   ],
   Prompts: [
-    { n: "Ugerapport på 10 minutter", d: "Workflow · 10 min", href: "/playbook?p=ugerapport", Icon: ChartBarIcon },
-    { n: "Mødereferat på 5 punkter", d: "Skabelon · 4 min", href: "/playbook?p=moedereferat", Icon: ClipboardTextIcon },
-    { n: "Svar på en klage", d: "Prompt · 3 min", href: "/playbook?p=klage", Icon: ChatTextIcon },
+    { n: "Beslutningsoplæg på én side", d: "Prompt · 8 min", href: "/playbook/prompts#beslutning", Icon: ChartBarIcon },
+    { n: "Kommentér månedens tal", d: "Prompt · 5 min", href: "/playbook/prompts#tal", Icon: ClipboardTextIcon },
+    { n: "Besked til hele firmaet", d: "Prompt · 4 min", href: "/playbook/prompts#firmabesked", Icon: ChatTextIcon },
   ],
 };
-// "Se alle" opens Playbook on the same type (Playbook is the library of everything for your job title).
-const MORE: Record<Tab, string> = { Skills: "/playbook?type=Skills", Connectors: "/playbook?type=Connectors", Prompts: "/playbook?type=Prompts" };
+// "Se alle" opens that Playbook category (Playbook is the library of everything for your job title).
+const MORE: Record<Tab, string> = { Skills: "/playbook/skills", Connectors: "/playbook/connectors", Prompts: "/playbook/prompts" };
 
 export function Vaerktoejer() {
   const [tab, setTab] = useState<Tab>("Connectors"); // Connectors first (Marco 2026-12-06)

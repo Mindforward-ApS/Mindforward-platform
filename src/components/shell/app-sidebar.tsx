@@ -89,7 +89,10 @@ export function AppFrame({ children }: { children: ReactNode }) {
       >
         {t.shell.skipToContent}
       </a>
-      <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} />
+      {/* SideNav reads the path (usePathname), so it needs its own Suspense boundary on dynamic routes. */}
+      <Suspense fallback={<aside className="app-side sticky top-0 hidden h-svh w-60 shrink-0 lg:block" />}>
+        <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} />
+      </Suspense>
       <div className="flex min-w-0 flex-1 flex-col">
         <Suspense fallback={<div className="h-[72px] shrink-0 bg-pf-white" />}>
           <Top />
