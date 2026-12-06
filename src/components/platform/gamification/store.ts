@@ -78,6 +78,7 @@ function hudFor(xp: number, prev: Hud): Hud {
 }
 
 let seq = 0;
+let early: Partial<Prefs> = {};
 /** Badges already shown in this tab (seenAt is set right after, but a pull may race it). */
 const shown = new Set<string>();
 export const gamification = {
@@ -90,9 +91,11 @@ export const gamification = {
     if (state.ready) return;
     LEVEL_STEPS = levels.map((l) => l.minXp);
     TITLES = levels.map((l) => l.title);
-    set({ ready: true, hud, prefs, queue: unseen.map((b) => ({ key: `u${seq++}`, kind: "badge" as const, badge: b, counted: true })) });
+    // A setting changed before the server's numbers arrived wins over them.
+    set({ ready: true, hud, prefs: { ...prefs, ...early }, queue: unseen.map((b) => ({ key: `u${seq++}`, kind: "badge" as const, badge: b, counted: true })) });
   },
   setPrefs(p: Partial<Prefs>) {
+    if (!state.ready) early = { ...early, ...p };
     set({ prefs: { ...state.prefs, ...p } });
   },
   say(text: string) {

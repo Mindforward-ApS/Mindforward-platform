@@ -71,8 +71,8 @@ export function Practice({ v, lessonSlug, calm, state, onState, onMiwa }: {
       <p className="max-w-[70ch] text-[14.5px] leading-relaxed">{ex.instruction}</p>
 
       {/* Chat (looks like a chat tool, never like a vendor's app) */}
-      <section aria-label="Øvemiljø" className="flex min-h-[180px] flex-1 flex-col overflow-hidden rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#fbfbfc]">
-        <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
+      <section aria-label="Øvemiljø" className="flex min-h-[clamp(240px,40vh,460px)] flex-1 flex-col overflow-hidden rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#fbfbfc]">
+        <div ref={box} className="relative min-h-0 flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
           {msgs.length === 0 && <p className="text-[13.5px] text-heading/65">Byg din prompt nedenfor, og send den. Svaret kommer her.</p>}
           {msgs.map((m, i) =>
             m.from === "me" ? (

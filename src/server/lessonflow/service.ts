@@ -225,7 +225,8 @@ export async function completeFlowLesson(
   return { ok: true, gamification: mergeResults(results)!, module: mod };
 }
 
-async function moduleProgress(db: PrismaClient, owner: Owner, moduleId: string) {
+/** Lessons done in a module; completed when every ready lesson in it is done. */
+export async function moduleProgress(db: PrismaClient, owner: Owner, moduleId: string) {
   const lessons = await db.courseLesson.findMany({ where: { moduleId }, select: { id: true, status: true } });
   const done = await db.courseLessonCompletion.count({ where: { userId: owner.userId, organizationId: owner.organizationId, lessonId: { in: lessons.map((l) => l.id) } } });
   const ready = lessons.filter((l) => l.status === READY).length;

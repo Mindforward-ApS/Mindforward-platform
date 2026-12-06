@@ -229,3 +229,13 @@
 - **Spørgsmål:** I en virksomhedskonto tildeler admin sporet (`assignTrack`). Skal en medarbejder kunne skifte selv, eller kun privatkunder / kun når admin tillader det?
 - **Forslag:** Lad det være åbent for alle i preview; beslut før go-live.
 - **Blokerer:** Intet nu.
+
+## Lektionsflow v2 + gamification v1 (6. dec. 2026, branch `feat/lektionsflow-gamification`)
+- [ ] **Tutor i lektionen:** spec'en siger Miwa (orange maskot) i lektionerne og Sofia i videoen; beslutningen 1. dec. var Sofia som tutor. Bygget efter spec'en: Miwa-boblen bruger `miwa-star.webp` (stjernen, ikke en hjerne). · Blokerer: intet.
+- [ ] **Menuen er uændret:** spec'en nævner sidemenu med Spor/Badges/Tilgængelighed; menupunkter tilføjes ikke uden ja. Badges = Præstationer → `/praestationer/badges` (også fra badgetælleren), Tilgængelighed = Indstillinger → `/konto/tilgaengelighed` + knap i lektionens topbar. · Blokerer: intet.
+- [ ] **Orange og kontrast:** knapper med hvid tekst i det nye flow bruger en dybere orange (`ORANGE_AA`, ≥ 4,5:1, WCAG 2.2 AA); den lyse gradient bruges kun på bjælker og grafik. · Forslag: brug `ORANGE_AA` til alle knapper med hvid tekst på platformen. · Blokerer: intet.
+- [ ] **"Ren plade" stoler på klienten:** serveren tjekker, at alle svar er rigtige, men "rigtigt i første forsøg" meldes af browseren (badge + 5 XP). · Forslag: gem forkerte forsøg på serveren, hvis det bliver vigtigt. · Blokerer: intet.
+- [ ] **Hvornår er et modul/forløb gennemført:** et modul = alle lektioner med status klar i et modul med status klar (så et åbent modul med lektioner på vej kan få mission og gentagelse). Et forløb = ALLE lektioner klar og gennemført (Superbruger: Claude kan ikke låses op for tidligt). · Blokerer: intet.
+- [ ] **Badges (31):** 21 aktive (de 10 fra spec'en + vores nuværende med ny regel), 10 inaktive (Top 10 og Hjælpsom kollega venter på leaderboard/community). Nye badges uden grafik (`isNew` i `catalog.ts`) bruger sekskanten med et Phosphor-ikon, indtil Marco leverer grafik. · Blokerer: intet.
+- [ ] **Gentagelse som notifikation:** gentagelsesspørgsmålet vises på dashboardet; der findes endnu ingen rigtig notifikationstabel (klokken er eksempeldata). Inngest-cron `gamification.review-schedule` er sikkerhedsnet. · Blokerer: intet.
+- [ ] **Video:** eksempel-lektionen har kapitler + transskription, men ingen video-URL endnu ("Videoen med Sofia kommer snart"). · Blokerer: Se-formatet med rigtig video.

@@ -34,9 +34,13 @@ export function TopSearch({ open, onOpen, onClose }: { open: boolean; onOpen: ()
   const input = useRef<HTMLInputElement>(null);
   const hits = useMemo(() => (q.trim() ? ALL.filter((h) => norm(`${h.t} ${h.sub}`).includes(norm(q.trim()))).slice(0, 7) : []), [q]);
 
+  // Focus only when the search opens. (Before: this ran on every parent re-render while open, because onClose is a new
+  // function each time, and pulled keyboard focus back to the field — a keyboard trap.)
+  useEffect(() => {
+    if (open) input.current?.focus();
+  }, [open]);
   useEffect(() => {
     if (!open) return;
-    input.current?.focus();
     const down = (e: MouseEvent) => { if ((e.target as Element).closest?.('[aria-label="Rundvisning"]')) return; if (!box.current?.contains(e.target as Node)) onClose(); };
     document.addEventListener("mousedown", down);
     return () => document.removeEventListener("mousedown", down);

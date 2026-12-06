@@ -113,7 +113,7 @@ export function LessonFlow({ v }: { v: FlowView }) {
           ref={heading}
           tabIndex={-1}
           aria-label={`Trin ${step + 1} af 4: ${STEPS[step]}`}
-          className="min-h-0 overflow-y-auto rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-5 outline-none lg:p-6"
+          className="relative min-h-0 overflow-y-auto rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-5 outline-none lg:p-6"
         >
           {step === 0 && <Learn v={v} onFormat={() => v.tutorLines.formatSwitch && setMiwa(v.tutorLines.formatSwitch)} />}
           <div hidden={step !== 1} className="h-full">

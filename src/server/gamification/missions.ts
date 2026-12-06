@@ -1,7 +1,7 @@
 import "server-only";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { lessonContentSchema } from "@/lib/schemas/course";
-import { missionOf } from "@/server/lessonflow/service";
+import { missionOf, moduleProgress } from "@/server/lessonflow/service";
 import { localDay } from "./badge-rules";
 import { REVIEW_AFTER_DAYS, WORKDAY_MINUTES } from "./config";
 import { mergeResults, recordEvent, type EngineResult } from "./engine";
@@ -25,11 +25,11 @@ export async function getMission(db: PrismaClient, owner: Owner, moduleSlug: str
   });
   const mission = missionOf(mod?.mission);
   if (!mod || !mission) return null;
-  const [done, checkIn] = await Promise.all([
-    db.activityEvent.count({ where: { userId: owner.userId, type: "MODULE_COMPLETED", dedupeKey: `module:${mod.id}` } }),
+  const [progress, checkIn] = await Promise.all([
+    moduleProgress(db, owner, mod.id),
     db.missionCheckIn.findUnique({ where: { userId_organizationId_moduleId: { ...owner, moduleId: mod.id } }, select: { outcome: true, minutesSaved: true, createdAt: true } }),
   ]);
-  return { module: { id: mod.id, slug: mod.slug, nr: mod.nr, title: mod.title }, course: mod.level.course, mission, moduleCompleted: done > 0, checkIn };
+  return { module: { id: mod.id, slug: mod.slug, nr: mod.nr, title: mod.title }, course: mod.level.course, mission, moduleCompleted: progress.completed, checkIn };
 }
 
 export async function submitMission(
