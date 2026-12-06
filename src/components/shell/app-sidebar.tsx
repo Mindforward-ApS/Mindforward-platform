@@ -89,7 +89,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       </a>
       <SideNav logo={<MindforwardLogo size={26} className="text-[#FF7A2F]!" />} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <Suspense fallback={<div className="h-[72px] shrink-0 border-b border-[#ececef] bg-pf-white" />}>
+        <Suspense fallback={<div className="h-[72px] shrink-0 bg-pf-white" />}>
           <Top />
         </Suspense>
         <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 lg:px-8">

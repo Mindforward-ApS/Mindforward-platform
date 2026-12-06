@@ -81,7 +81,7 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
   }, []);
 
   return (
-    <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 border-b border-[#ececef] bg-pf-white text-[#141416] lg:px-6">
+    <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 bg-pf-white text-[#141416] lg:px-6">
       <button type="button" onClick={() => setMobile(true)} aria-label="Åbn menu" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06] lg:hidden"><ListIcon size={22} /></button>
       <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-4 shrink-0 lg:hidden">{logo}</Link>
 
