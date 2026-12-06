@@ -1,6 +1,6 @@
 import { cache, Suspense, type ReactNode } from "react";
 import { InviteButton } from "@/components/platform/shell/InviteButton";
-import { TopNav } from "@/components/platform/shell/TopNav";
+import { SideNav, TopNav } from "@/components/platform/shell/TopNav";
 import { Tour } from "@/components/platform/tour/Tour";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { demoStreak } from "@/components/platform/demo-data";
@@ -11,8 +11,9 @@ import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { activityStreak } from "@/server/platform/views";
 
-// Signed-in app frame (Marco 2026-12-02): a dark top bar with the menu (TopNav) and the page below it on the cream
-// background. The menu items live in TopNav.tsx. Phones: the menu opens as a full-screen drawer.
+// Signed-in app frame (Marco 2026-12-06): on desktop a sidebar with the logo and menu (SideNav), and a top bar with search,
+// Miwa, streak, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
+// Phones: no sidebar; the top bar has the logo and the menu opens as a full-screen drawer.
 
 function initials(name: string | null | undefined, email: string) {
   const source = name?.trim() || email.split("@")[0] || "";
@@ -75,23 +76,26 @@ async function Top() {
   );
 }
 
-/** The whole signed-in frame (Marco 2026-12-02: the sidebar became a top bar). `data-pf-main` is the page area. */
+/** The whole signed-in frame (Marco 2026-12-06: sidebar + top bar). `data-pf-main` is the page area. */
 export function AppFrame({ children }: { children: ReactNode }) {
   const t = getMessages();
   return (
-    <div className="app flex min-h-svh flex-1 flex-col">
+    <div className="app flex min-h-svh flex-1">
       <a
         href="#indhold"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-pf-white focus:px-3 focus:py-2"
       >
         {t.shell.skipToContent}
       </a>
-      <Suspense fallback={<div className="h-[72px] shrink-0" style={{ background: "#1f1512" }} />}>
-        <Top />
-      </Suspense>
-      <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 lg:px-8">
-        <div data-pf-page className="pt-2 pb-6">
-          {children}
+      <SideNav logo={<MindforwardLogo size={26} className="text-[#FF7A2F]!" />} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Suspense fallback={<div className="h-[72px] shrink-0 border-b border-[#ececef] bg-pf-white" />}>
+          <Top />
+        </Suspense>
+        <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 lg:px-8">
+          <div data-pf-page className="pt-2 pb-6">
+            {children}
+          </div>
         </div>
       </div>
     </div>

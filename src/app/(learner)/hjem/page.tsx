@@ -69,13 +69,13 @@ async function Content() {
         <section className="lg:border-l lg:border-[#141416]/10 lg:pl-5">
           <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">I dag</h2>
           <div className="mt-[clamp(6px,1.3vh,12px)] flex flex-col gap-[clamp(6px,1.3vh,12px)]">
-            <div data-tour="dagens-oevelse" className={`${CARD} flex items-center gap-4 p-3`}>
-              <span className="relative h-[72px] w-[124px] shrink-0 overflow-hidden rounded-[12px]"><Image src="/img/kort-mails.webp" alt="" fill sizes="124px" className="object-cover" /></span>
-              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[18px] font-semibold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
+            <div data-tour="dagens-oevelse" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-3`}>
+              <span className="relative aspect-[124/72] w-[clamp(84px,7vw,124px)] shrink-0 overflow-hidden rounded-[12px]"><Image src="/img/kort-mails.webp" alt="" fill sizes="124px" className="object-cover" /></span>
+              <span className="min-w-[150px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
               <Link href="/sandkasse" className={OUTLINE}>Start øvelse<ArrowRightIcon size={13} weight="bold" /></Link>
             </div>
-            <div data-tour="fra-leder" className={`${CARD} flex items-center gap-4 p-4`}>
-              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[18px] font-semibold">Fra din leder</b><b className="mt-1 block text-[14.5px]">Gennemfør lektion {current.done + 1}</b><span className="mt-0.5 block text-[13px] text-heading/65">En del af jeres AI-kompetenceforløb for teamet.</span></span>
+            <div data-tour="fra-leder" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-4`}>
+              <span className="min-w-[180px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Fra din leder</b><b className="mt-1 block text-[14.5px]">Gennemfør lektion {current.done + 1}</b><span className="mt-0.5 block text-[13px] text-heading/65">En del af jeres AI-kompetenceforløb for teamet.</span></span>
               <Link href={current.href} className={OUTLINE}>Inden fredag</Link>
             </div>
           </div>

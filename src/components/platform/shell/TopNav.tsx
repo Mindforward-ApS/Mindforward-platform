@@ -1,7 +1,8 @@
 "use client";
 
-// Top navigation (Marco 2026-12-03, simple like the reference): white bar, logo, text-only main items, one wide
-// search field in the middle, and small icons on the right (Miwa, streak, notifications, profile with its menu).
+// Navigation (Marco 2026-12-06: "make the topbar a sidebar instead again"): on desktop the logo and the main items sit in
+// a white sidebar (SideNav); the top bar keeps one wide search field and the small icons on the right (Miwa, streak,
+// notifications, profile with its menu). Phones keep the top bar with the menu in a full-screen drawer.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -9,7 +10,7 @@ import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { MiwaButton } from "./MiwaPanel";
 import { TopSearch } from "./TopSearch";
 import {
-  BellIcon, BookOpenIcon, CaretDownIcon, FireIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
+  BellIcon, BookOpenIcon, FireIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
   QuestionIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
 } from "@phosphor-icons/react";
 
@@ -64,14 +65,12 @@ export interface TopNavUser { name: string; photo: string | null; initials: stri
 
 export function TopNav({ user, streak, week, logo, preview, invite }: { user: TopNavUser | null; streak: number; week: boolean[]; logo: ReactNode; preview: boolean; invite: ReactNode }) {
   const path = usePathname();
-  const [more, setMore] = useState(false);
   const [me, setMe] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false); // search field focused: results drop down under it
   const [days, setDays] = useState(false);
   const [bell, setBell] = useState(false);
   const [unread, setUnread] = useState(NOTES.filter((n) => n.nyt).length); // streak hovered: the week opens in the bar and Spørg Miwa steps aside
-  const moreActive = MORE.some((i) => hit(path, i));
   // The guided tour opens the profile menu to show what is inside it.
   useEffect(() => { const f = (e: Event) => setMe((e as CustomEvent<boolean>).detail); window.addEventListener("mf-tour-menu", f); return () => window.removeEventListener("mf-tour-menu", f); }, []);
   // The tour shows the top bar in action: the week under the streak, the search field and the notifications.
@@ -80,22 +79,11 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
     window.addEventListener("mf-tour-ui", f);
     return () => window.removeEventListener("mf-tour-ui", f);
   }, []);
-  // Simple bar (Marco 2026-12-03): text-only items, the active one dark with a thin orange line under it.
-  const pill = (on: boolean) => `relative inline-flex h-[72px] shrink-0 items-center px-2.5 text-[13.5px] transition ${on ? "font-medium text-[#141416] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:rounded-full after:bg-[#FF7A2F]" : "text-[#141416]/65 hover:text-[#141416]"}`;
 
   return (
     <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 border-b border-[#ececef] bg-pf-white text-[#141416] lg:px-6">
       <button type="button" onClick={() => setMobile(true)} aria-label="Åbn menu" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06] lg:hidden"><ListIcon size={22} /></button>
-      <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-4 shrink-0">{logo}</Link>
-
-      {/* Main items */}
-      <nav aria-label="Hovedmenu" className="hidden shrink-0 items-center lg:flex">
-        {MAIN.map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={pill(on)}>{i.label}</Link>; })}
-        {MORE.length > 0 && <div className="relative">
-          <button type="button" data-tour="mere" onClick={() => setMore((o) => !o)} aria-expanded={more} className={pill(moreActive)} style={moreActive ? { background: ORANGE } : undefined}>Mere<CaretDownIcon size={13} weight="bold" /></button>
-          <Menu open={more} onClose={() => setMore(false)} className="left-0">{MORE.map((i) => <MenuLink key={i.href} i={i} onClick={() => setMore(false)} />)}</Menu>
-        </div>}
-      </nav>
+      <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-4 shrink-0 lg:hidden">{logo}</Link>
 
       <div className="flex min-w-0 flex-1 justify-center px-4"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
 
@@ -171,5 +159,25 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
         </div>
       )}
     </header>
+  );
+}
+
+/** Desktop sidebar (Marco 2026-12-06): logo, then the main items with their icons; the active one gets a soft fill. */
+export function SideNav({ logo }: { logo: ReactNode }) {
+  const path = usePathname();
+  return (
+    <aside className="sticky top-0 z-40 hidden h-svh w-60 shrink-0 flex-col border-r border-[#ececef] bg-pf-white px-3 lg:flex">
+      <Link href="/hjem" aria-label="Mindforward, til dashboard" className="flex h-[72px] shrink-0 items-center px-3">{logo}</Link>
+      <nav aria-label="Hovedmenu" className="mt-2 flex flex-col gap-1">
+        {[...MAIN, ...MORE].map((i) => {
+          const on = hit(path, i);
+          return (
+            <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] px-3 text-[14px] transition ${on ? "bg-[#141416]/[0.05] font-semibold text-[#141416]" : "font-medium text-[#141416]/65 hover:bg-[#141416]/[0.04] hover:text-[#141416]"}`}>
+              <i.Icon size={20} weight={on ? "fill" : "regular"} className={on ? "text-[#FF7A2F]" : ""} />{i.label}
+            </Link>
+          );
+        })}
+      </nav>
+    </aside>
   );
 }
