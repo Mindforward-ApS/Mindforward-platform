@@ -600,6 +600,12 @@ html:has(.app) {
 .app:has([data-pf-cream]) {
   background: #fff;
 }
+/* Dashboard background preview (Marco 2026-12-06, ?bg=a|b|c): the page and top bar get the colour, the sidebar stays
+   white, cards stay white so they stand out. a = warm cream, b = light grey, c = cream with a soft orange glow. */
+.app:has([data-pf-cream][data-bg="a"]) { background: #f7f2ee; }
+.app:has([data-pf-cream][data-bg="b"]) { background: #f4f4f6; }
+.app:has([data-pf-cream][data-bg="c"]) { background: radial-gradient(60% 50% at 85% 0%, rgb(255 122 47 / 0.12), transparent 70%), radial-gradient(50% 40% at 30% 100%, rgb(255 197 66 / 0.08), transparent 70%), #faf6f3; }
+.app:has([data-bg]) .app-top { background: transparent; }
 [data-pf-page]:has([data-pf-fill]) {
   padding-bottom: 0;
 }
