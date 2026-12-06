@@ -90,11 +90,6 @@ async function Content() {
           </div>
         </section>
       </div>
-
-      {/* Bottom row */}
-      <div className="grid shrink-0 gap-5 border-t border-[#141416]/10 pt-[clamp(10px,2vh,20px)] lg:grid-cols-2">
-        <div data-tour="bund-playbook" className="flex items-center justify-between gap-4 px-2"><span className="leading-tight"><b className="block text-[20px] font-semibold">Playbook</b><span className="mt-1 block text-[13.5px] text-heading/70">Færdige AI-skabeloner, prompts og workflows til dit arbejde.</span></span><Link href="/playbook" className={OUTLINE}>Åbn Playbook<ArrowRightIcon size={13} weight="bold" /></Link></div>
-      </div>
     </div>
   );
 }
