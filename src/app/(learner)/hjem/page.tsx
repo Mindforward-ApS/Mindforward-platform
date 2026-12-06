@@ -6,10 +6,11 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
-import { MiwaKort } from "@/components/platform/oversigt/MiwaKort";
+import { SofiaKort } from "@/components/platform/oversigt/SofiaKort";
 import { Vaerktoejer } from "@/components/platform/oversigt/Vaerktoejer";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
+import { demoCourse } from "@/server/courses/demo-forloeb";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -26,9 +27,10 @@ async function Content() {
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
     <div data-pf-cream data-pf-dash className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
-      {/* Miwa chat card in the left half, where the "Fortsæt lektion" card was (Marco 2026-12-06). */}
+      {/* Mød Sofia in the left half, where the "Fortsæt lektion" card was; she answers in the card (Marco 2026-12-06).
+          weekMinutes = this week's example total in Læringstid. */}
       <div className="grid min-h-[140px] flex-[1000_1_0%] gap-5 lg:max-h-[250px] lg:grid-cols-[1.75fr_1fr]">
-        <div data-tour="miwa-kort" className="min-h-[150px]"><MiwaKort /></div>
+        <div data-tour="miwa-kort" className="min-h-[150px]"><SofiaKort k={{ course: current.t, done: current.done, total: current.total, nextTitle: demoCourse(current.slug)?.lessons[current.done]?.t ?? null, nextHref: current.href, weekMinutes: 145 }} /></div>
         {/* Learning time per week, beside the Miwa card and above I dag (Marco 2026-12-06). */}
         <div className="hidden min-h-[150px] min-w-0 lg:block lg:pl-5"><Laeringstid /></div>
       </div>
