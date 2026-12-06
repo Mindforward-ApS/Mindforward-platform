@@ -161,22 +161,8 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </div>
       </section>
 
-      {/* Next goal */}
-      <section className={`${CARD} border-l border-[#ececef] col-span-7 flex min-h-0 flex-col px-5 py-4`}>
-        <Head t="Dit næste mål" />
-        <div className="flex min-h-0 flex-1 items-center gap-4">
-          <HexBadge Icon={RocketLaunchIcon} tone="ember" size={84} />
-          <span className="min-w-0 leading-snug">
-            <b className="block text-[16px] font-semibold">{LEVELS[1]}</b>
-            <span className="mt-1 block text-[13px] text-heading/70">Lås op for nye badges, forløb og fordele.</span>
-          </span>
-        </div>
-        <Bar pct={nextPct} />
-        <span className="mt-2 block text-center text-[13px] font-semibold">{nf.format(points)} / {nf.format(NEXT_AT)} point</span>
-      </section>
-
       {/* Your forløb */}
-      <section className={`${CARD} border-t border-[#ececef] col-span-5 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} border-l border-[#ececef] col-span-7 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Dine forløb" more="Se alle" href="/forloeb" />
         <div className="mt-3 grid min-h-0 flex-1 grid-cols-3 gap-3">
           {LAB_KURSER.slice(0, 3).map((k) => (
@@ -190,6 +176,20 @@ export function Praestationer({ data }: { data: PraestationerData }) {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* Next goal (Marco 2026-12-06: swapped with Dine forløb, so its bar isn't so long) */}
+      <section className={`${CARD} border-t border-[#ececef] col-span-5 flex min-h-0 flex-col px-5 py-4`}>
+        <Head t="Dit næste mål" />
+        <div className="flex min-h-0 flex-1 items-center gap-4">
+          <HexBadge Icon={RocketLaunchIcon} tone="ember" size={84} />
+          <span className="min-w-0 leading-snug">
+            <b className="block text-[16px] font-semibold">{LEVELS[1]}</b>
+            <span className="mt-1 block text-[13px] text-heading/70">Lås op for nye badges, forløb og fordele.</span>
+          </span>
+        </div>
+        <Bar pct={nextPct} />
+        <span className="mt-2 block text-center text-[13px] font-semibold">{nf.format(points)} / {nf.format(NEXT_AT)} point</span>
       </section>
 
       {/* Badges over the last two rows (Marco 2026-12-01: there will be many more than 5). Scrolls on its own. */}
