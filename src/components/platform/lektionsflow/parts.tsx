@@ -32,15 +32,23 @@ export function StepBar({ at }: { at: number }) {
   );
 }
 
-/** Sofia, the tutor in the courses: one short line per step, reacting to what the learner does. Polite live region. */
-export function TutorBubble({ line }: { line: string }) {
+/** Sofia, the tutor in the courses: one short line per step, reacting to what the learner does. Polite live region.
+ * `full`: Sofia full body in the grey beside the lesson, the speech bubble above her head (Marco 2026-12-07). */
+export function TutorBubble({ line, full = false }: { line: string; full?: boolean }) {
+  const bubble = (
+    <p aria-live="polite" className={`relative w-full rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[13.5px] leading-snug shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)] ${full ? "" : "min-w-0 flex-1"}`}>
+      <b className="block text-[12px] font-bold" style={{ color: ACCENT_TEXT }}>Sofia</b>
+      {line}
+      {full && <span aria-hidden className="absolute -bottom-[7px] left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-b border-r border-[var(--pf-ebe4e0)] bg-pf-white" />}
+    </p>
+  );
+  if (!full) return <div data-testid="tutor">{bubble}</div>;
   return (
-    <div className="flex items-end gap-2" data-testid="tutor">
-      <p aria-live="polite" className="relative min-w-0 flex-1 rounded-[16px] rounded-br-[4px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[13.5px] leading-snug shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
-        <b className="block text-[12px] font-bold" style={{ color: ACCENT_TEXT }}>Sofia</b>
-        {line}
-      </p>
-      <Image src="/img/sofia-avatar.webp" alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover ring-2 ring-[#FF7A2F]/60" />
+    <div className="flex h-full min-h-0 flex-col items-center gap-3" data-testid="tutor">
+      {bubble}
+      <div className="relative min-h-0 w-full flex-1">
+        <Image src="/img/sofia-4.webp" alt="" fill sizes="250px" className="object-contain object-bottom" priority />
+      </div>
     </div>
   );
 }

@@ -124,8 +124,8 @@ export function LessonFlow({ v }: { v: FlowView }) {
           </div>
           {step === 3 && done && <Done d={done} calm={calm} />}
         </section>
-        <aside className="hidden flex-col justify-end lg:flex" aria-label="Sofia">
-          <TutorBubble line={miwa} />
+        <aside className="hidden min-h-0 flex-col lg:flex" aria-label="Sofia">
+          <TutorBubble line={miwa} full />
         </aside>
       </div>
       <div className="lg:hidden"><TutorBubble line={miwa} /></div>
