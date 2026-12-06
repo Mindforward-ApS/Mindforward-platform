@@ -29,7 +29,8 @@ const TILES: Record<Tab, Tile[]> = {
     { n: "Svar på en klage", d: "Prompt · 3 min", href: "/playbook?p=klage", Icon: ChatTextIcon },
   ],
 };
-const MORE: Record<Tab, string> = { Skills: "/forloeb", Connectors: "/sandkasse", Prompts: "/playbook" };
+// "Se alle" opens Playbook on the same type (Playbook is the library of everything for your job title).
+const MORE: Record<Tab, string> = { Skills: "/playbook?type=Skills", Connectors: "/playbook?type=Connectors", Prompts: "/playbook?type=Prompts" };
 
 export function Vaerktoejer() {
   const [tab, setTab] = useState<Tab>("Connectors"); // Connectors first (Marco 2026-12-06)

@@ -7,6 +7,7 @@ import { demoStreak } from "@/components/platform/demo-data";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { avatarUrl, MARCO_PHOTO } from "@/lib/avatar";
 import { getMessages } from "@/lib/i18n";
+import { minStilling } from "@/lib/profil/stilling";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { activityStreak } from "@/server/platform/views";
@@ -41,7 +42,8 @@ const frameUser = cache(async () => {
     name: avatarUrl(ctx.user) === MARCO_PHOTO ? "Marco Nielsen" : ctx.user.name?.trim() || ctx.user.email,
     photo: avatarUrl(ctx.user),
     initials: initials(ctx.user.name, ctx.user.email),
-    role: membership ? t.orgAdmin.roles[membership.role] : t.platform.shell.privateRole,
+    // Job title first, then the access level in the platform's three roles (owners have admin rights): Direktør · Admin.
+    role: `${minStilling()} · ${membership ? (membership.role === "LEARNER" ? "Medarbejder" : "Admin") : t.platform.shell.privateRole}`,
     isCompanyAdmin,
   };
 });
