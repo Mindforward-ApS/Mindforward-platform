@@ -24,16 +24,22 @@ describe("content/forloeb/forloeb.json", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("opens exactly module 1 in each course, with text, exercise and check question in every lesson", () => {
+  it("opens exactly module 1 in each course (plus the lesson flow v2 example in Claude module 2), with text, exercise and check question in every lesson", () => {
+    // Lesson flow v2 (2026-12-06): Claude module 2 is open with one example lesson, claude-l02-01.
+    const example = (t: { id: string }, nr: number) => t.id === "claude" && nr === 2;
     for (const t of file.tracks) {
       const modules = t.levels.flatMap((l) => l.modules);
-      expect(modules.filter((m) => m.status === "klar").map((m) => m.nr)).toEqual([1]);
+      expect(modules.filter((m) => m.status === "klar").map((m) => m.nr)).toEqual(t.id === "claude" ? [1, 2] : [1]);
       for (const x of modules[0].lessons) {
         expect(x.status).toBe("klar");
         expect(x.content?.know.length).toBeGreaterThan(0);
         expect(x.content?.quiz.options).toHaveLength(3);
       }
-      for (const m of modules.slice(1)) expect(m.lessons.every((x) => x.status === "kommer-snart" && !x.content)).toBe(true);
+      for (const m of modules.slice(1)) {
+        const lessons = example(t, m.nr) ? m.lessons.slice(1) : m.lessons;
+        expect(lessons.every((x) => x.status === "kommer-snart" && !x.content)).toBe(true);
+      }
+      if (t.id === "claude") expect(modules[1].lessons[0]).toMatchObject({ id: "claude-l02-01", status: "klar", content: { flow: expect.any(Object) } });
       expect(t.levels.every((l) => l.test.status === "kommer-snart" && l.test.passPercent === 80)).toBe(true);
     }
   });
