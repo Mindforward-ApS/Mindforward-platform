@@ -85,7 +85,7 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
       <button type="button" onClick={() => setMobile(true)} aria-label="Åbn menu" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06] lg:hidden"><ListIcon size={22} /></button>
       <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-4 shrink-0 lg:hidden">{logo}</Link>
 
-      <div className="flex min-w-0 flex-1 justify-center px-4"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
+      <div className="flex min-w-0 flex-1 justify-end pl-4 pr-1"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
 
       {/* Right side: small icons only */}
       <div className="ml-auto flex shrink-0 items-center gap-1">
