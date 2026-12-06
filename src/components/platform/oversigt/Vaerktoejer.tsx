@@ -11,16 +11,16 @@ type Tab = "Skills" | "Connectors" | "Prompts";
 type Tile = { n: string; d: string; href: string; logo?: string; Icon?: Icon };
 
 const TILES: Record<Tab, Tile[]> = {
-  Skills: [
-    { n: "Mødereferat", d: "Beslutninger og ansvarlige på 1 minut", href: "/forloeb", Icon: ClipboardTextIcon },
-    { n: "Ugerapport", d: "Fra stikord til en klar rapport", href: "/forloeb", Icon: ChartBarIcon },
-    { n: "Feedback til teamet", d: "Konkret, venlig og ligetil", href: "/forloeb", Icon: UsersThreeIcon },
-  ],
   // Connector names from the sandbox catalogue; they only connect to practice data in Øvemiljø.
   Connectors: [
     { n: "Notion", d: "Noter, planer og dokumenter", href: "/sandkasse", logo: "/img/logos/notion.png" },
     { n: "Fireflies", d: "Referater af dine møder", href: "/sandkasse", logo: "/img/logos/fireflies.png" },
     { n: "Gamma", d: "Præsentationer på minutter", href: "/sandkasse", logo: "/img/logos/gamma.png" },
+  ],
+  Skills: [
+    { n: "Mødereferat", d: "Beslutninger og ansvarlige på 1 minut", href: "/forloeb", Icon: ClipboardTextIcon },
+    { n: "Ugerapport", d: "Fra stikord til en klar rapport", href: "/forloeb", Icon: ChartBarIcon },
+    { n: "Feedback til teamet", d: "Konkret, venlig og ligetil", href: "/forloeb", Icon: UsersThreeIcon },
   ],
   Prompts: [
     { n: "Ugerapport på 10 minutter", d: "Workflow · 10 min", href: "/playbook?p=ugerapport", Icon: ChartBarIcon },
@@ -31,7 +31,7 @@ const TILES: Record<Tab, Tile[]> = {
 const MORE: Record<Tab, string> = { Skills: "/forloeb", Connectors: "/sandkasse", Prompts: "/playbook" };
 
 export function Vaerktoejer() {
-  const [tab, setTab] = useState<Tab>("Skills");
+  const [tab, setTab] = useState<Tab>("Connectors"); // Connectors first (Marco 2026-12-06)
   return (
     <section data-tour="vaerktoejer" aria-label="Værktøjer" className="min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">

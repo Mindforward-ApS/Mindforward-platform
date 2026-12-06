@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
+import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import { MiwaKort } from "@/components/platform/oversigt/MiwaKort";
 import { Vaerktoejer } from "@/components/platform/oversigt/Vaerktoejer";
 import { requireActiveMembership } from "@/server/auth/authz";
@@ -28,6 +29,8 @@ async function Content() {
       {/* Miwa chat card in the left half, where the "Fortsæt lektion" card was (Marco 2026-12-06). */}
       <div className="grid min-h-[140px] flex-1 gap-5 lg:max-h-[250px] lg:grid-cols-[1.75fr_1fr]">
         <div data-tour="miwa-kort" className="min-h-[150px]"><MiwaKort /></div>
+        {/* Learning time per week, beside the Miwa card and above I dag (Marco 2026-12-06). */}
+        <div className="hidden min-h-[150px] min-w-0 lg:block lg:pl-5"><Laeringstid /></div>
       </div>
 
       <div className="grid shrink-0 gap-5 lg:grid-cols-[1.75fr_1fr]">
