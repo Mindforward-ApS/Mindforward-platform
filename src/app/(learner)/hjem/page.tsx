@@ -15,14 +15,10 @@ const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const OUTLINE = "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#FF7A2F] px-5 text-[13.5px] font-semibold text-[#d9541e] transition hover:bg-[#fff1e6]";
 
-// Dashboard (Marco 2026-12-02 reference): greeting, Sofia hero with the next lesson, Mine kurser and I dag side by
-// side, and Øvemiljø at the bottom. Course data = the example courses on Kurser; "Fra din leder" is example content.
+// Dashboard (Marco 2026-12-02 reference; greeting removed 2026-12-06): hero with the next lesson, Mine kurser and I dag side by
+// side. Course data = the example courses on Kurser; "Fra din leder" is example content.
 async function Content() {
-  const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
-  const first = ctx.user.name?.trim().split(/\s+/)[0] ?? "";
-  const name = first === "Marco" || ctx.user.email.startsWith("demo@") ? "Marco" : first;
-  const hour = Number(new Intl.DateTimeFormat("da-DK", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Copenhagen" }).format(new Date()));
-  const hello = hour < 10 ? "Godmorgen" : hour < 18 ? "Goddag" : "Godaften";
+  await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
 
   const current = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
   const nextLesson = demoCourse(current.slug)?.lessons[current.done];
@@ -31,12 +27,8 @@ async function Content() {
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
     <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
-      <header className="shrink-0">
-        <h1 className="text-[clamp(22px,3.4vh,28px)] font-extrabold leading-tight tracking-[-0.025em]">{hello}{name ? `, ${name}` : ""}</h1>
-      </header>
-
-      {/* Hero: Marco's background, Sofia cut out on top so she pokes up over the card (Marco 2026-12-02). */}
-      <div data-tour="hero" className="relative min-h-[140px] flex-1 lg:max-h-[250px]">
+      {/* Hero: Marco's background, half width, no Sofia (Marco 2026-12-06). */}
+      <div data-tour="hero" className="relative min-h-[140px] flex-1 lg:max-h-[250px] lg:w-1/2">
         <section className="relative h-full overflow-hidden rounded-[22px] bg-[#1a0f0c] text-white">
           <Image src="/img/hero-bg.webp" alt="" fill priority sizes="1400px" className="object-cover object-[75%_50%]" />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#1a0f0c]/90 via-[#1a0f0c]/45 to-transparent" />
@@ -51,7 +43,6 @@ async function Content() {
             </div>
           </div>
         </section>
-        <Image src="/img/sofia-hero-cut.png" alt="Sofia" width={574} height={640} priority unoptimized className="pointer-events-none absolute bottom-0 left-[70%] hidden h-[128%] w-auto -translate-x-1/2 select-none drop-shadow-[0_10px_30px_rgba(0,0,0,.45)] md:block" />
       </div>
 
       <div className="grid shrink-0 gap-5 lg:grid-cols-[1.75fr_1fr]">
