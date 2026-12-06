@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
+import { MiwaKort } from "@/components/platform/oversigt/MiwaKort";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { demoCourse } from "@/server/courses/demo-forloeb";
@@ -27,10 +28,11 @@ async function Content() {
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
     <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
-      {/* Hero: Marco's background, half width, no Sofia (Marco 2026-12-06). */}
-      <div data-tour="hero" className="relative min-h-[140px] flex-1 lg:max-h-[250px] lg:w-1/2">
+      {/* Hero (left half, Marco's new background) and the Miwa chat card where Sofia used to be (Marco 2026-12-06). */}
+      <div className="grid min-h-[140px] flex-1 gap-5 lg:max-h-[250px] lg:grid-cols-2">
+      <div data-tour="hero" className="relative min-h-[140px]">
         <section className="relative h-full overflow-hidden rounded-[22px] bg-[#1a0f0c] text-white">
-          <Image src="/img/hero-bg.webp" alt="" fill priority sizes="1400px" className="object-cover object-[75%_50%]" />
+          <Image src="/img/hero-bg-glow.webp" alt="" fill priority sizes="800px" className="object-cover" />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#1a0f0c]/90 via-[#1a0f0c]/45 to-transparent" />
           <div className="relative flex h-full max-w-[640px] flex-col justify-center px-10">
             <h2 className="text-[clamp(26px,4.4vh,38px)] font-extrabold leading-[1.05] tracking-[-0.03em]" style={{ color: "#fff" }}>{current.t}</h2>
@@ -43,6 +45,8 @@ async function Content() {
             </div>
           </div>
         </section>
+      </div>
+      <MiwaKort />
       </div>
 
       <div className="grid shrink-0 gap-5 lg:grid-cols-[1.75fr_1fr]">

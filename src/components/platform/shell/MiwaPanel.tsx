@@ -19,6 +19,13 @@ export function MiwaButton() {
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
+  const send = (q: string) => {
+    const text = q.trim();
+    if (!text) return;
+    setMsgs((m) => [...m, { from: "me", text }, { from: "miwa", text: answer(text) }]);
+    setDraft("");
+  };
+
   useEffect(() => {
     if (!open) return;
     input.current?.focus();
@@ -29,17 +36,13 @@ export function MiwaButton() {
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [msgs.length]);
   // Other parts of the platform can open Miwa (e.g. the dashboard): window.dispatchEvent(new Event("mf-miwa")).
   useEffect(() => {
-    const o = () => setOpen(true), c = () => setOpen(false);
+    // An event with a question as detail (the dashboard chat card) also asks it right away.
+    const o = (e: Event) => { setOpen(true); const q = (e as CustomEvent<unknown>).detail; if (typeof q === "string" && q.trim()) send(q); };
+    const c = () => setOpen(false);
     window.addEventListener("mf-miwa", o); window.addEventListener("mf-miwa-close", c);
     return () => { window.removeEventListener("mf-miwa", o); window.removeEventListener("mf-miwa-close", c); };
   }, []);
 
-  const send = (q: string) => {
-    const text = q.trim();
-    if (!text) return;
-    setMsgs((m) => [...m, { from: "me", text }, { from: "miwa", text: answer(text) }]);
-    setDraft("");
-  };
 
   return (
     <>
