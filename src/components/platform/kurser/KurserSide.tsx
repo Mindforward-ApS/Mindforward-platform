@@ -62,9 +62,10 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
       <section data-tour="ku-alle" className="flex min-h-0 flex-1 flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-[19px] font-bold">Alle kurser <span className="text-[13px] font-medium text-pf-muted">({courses.length})</span></h2>
-          <div className="inline-flex rounded-full bg-pf-white p-1">
+          {/* Same bar as Værktøjer on the dashboard (Marco 2026-12-07): grey track, white tile on the chosen filter. */}
+          <div role="group" aria-label="Vis" className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
             {FILTERS.map((f) => (
-              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`rounded-full px-3.5 py-1 text-[12.5px] font-semibold transition ${filter === f ? "bg-[linear-gradient(180deg,#FFC542_0%,#FF7A2F_50%,#EC333B_100%)] text-pf-white" : "text-heading hover:bg-[var(--pf-f3eeeb)]"}`}>{f}</button>
+              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`h-6 rounded-[6px] px-2 text-[12px] font-semibold transition ${filter === f ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>{f}</button>
             ))}
           </div>
         </div>
