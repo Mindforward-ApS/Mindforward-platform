@@ -1,0 +1,62 @@
+"use client";
+
+// "Værktøjer" under Mine kurser (Marco 2026-12-06: skills, connectors and prompts, like the old "Værktøjer til din
+// stilling" card with connectors for your role; no box around it). Three tabs; each shows three tiles that fit the role
+// chosen at sign-up. Example role: Ledelse, example content until roles and the catalogue are wired in.
+import Link from "next/link";
+import { useState } from "react";
+import { ChartBarIcon, ChatTextIcon, ClipboardTextIcon, UsersThreeIcon, type Icon } from "@phosphor-icons/react";
+
+type Tab = "Skills" | "Connectors" | "Prompts";
+type Tile = { n: string; d: string; href: string; logo?: string; Icon?: Icon };
+
+const TILES: Record<Tab, Tile[]> = {
+  Skills: [
+    { n: "Mødereferat", d: "Beslutninger og ansvarlige på 1 minut", href: "/forloeb", Icon: ClipboardTextIcon },
+    { n: "Ugerapport", d: "Fra stikord til en klar rapport", href: "/forloeb", Icon: ChartBarIcon },
+    { n: "Feedback til teamet", d: "Konkret, venlig og ligetil", href: "/forloeb", Icon: UsersThreeIcon },
+  ],
+  // Connector names from the sandbox catalogue; they only connect to practice data in Øvemiljø.
+  Connectors: [
+    { n: "Notion", d: "Noter, planer og dokumenter", href: "/sandkasse", logo: "/img/logos/notion.png" },
+    { n: "Fireflies", d: "Referater af dine møder", href: "/sandkasse", logo: "/img/logos/fireflies.png" },
+    { n: "Gamma", d: "Præsentationer på minutter", href: "/sandkasse", logo: "/img/logos/gamma.png" },
+  ],
+  Prompts: [
+    { n: "Ugerapport på 10 minutter", d: "Workflow · 10 min", href: "/playbook?p=ugerapport", Icon: ChartBarIcon },
+    { n: "Mødereferat på 5 punkter", d: "Skabelon · 4 min", href: "/playbook?p=moedereferat", Icon: ClipboardTextIcon },
+    { n: "Svar på en klage", d: "Prompt · 3 min", href: "/playbook?p=klage", Icon: ChatTextIcon },
+  ],
+};
+const MORE: Record<Tab, string> = { Skills: "/forloeb", Connectors: "/sandkasse", Prompts: "/playbook" };
+
+export function Vaerktoejer() {
+  const [tab, setTab] = useState<Tab>("Skills");
+  return (
+    <section data-tour="vaerktoejer" aria-label="Værktøjer" className="min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Værktøjer</h2>
+        <div className="flex items-center gap-2">
+          <div role="tablist" aria-label="Vis" className="flex rounded-[10px] bg-[#141416]/[0.05] p-1">
+            {(Object.keys(TILES) as Tab[]).map((t) => (
+              <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-7 rounded-[7px] px-3 text-[13px] font-semibold transition ${tab === t ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>{t}</button>
+            ))}
+          </div>
+          <Link href={MORE[tab]} className="ml-1 text-[13px] font-semibold text-heading/70 hover:text-heading hover:underline">Se alle</Link>
+        </div>
+      </div>
+      <ul role="tabpanel" aria-label={tab} className="mt-[clamp(8px,1.4vh,14px)] grid gap-3 sm:grid-cols-3">
+        {TILES[tab].map((x) => (
+          <li key={x.n} className="min-w-0">
+            <Link href={x.href} className="flex items-center gap-3 rounded-[14px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#FF7A2F]/50">
+              {x.logo
+                ? <img src={x.logo} alt="" className="size-10 shrink-0 rounded-[10px] object-contain" />
+                : x.Icon && <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#fff1e6] text-[#d9541e]"><x.Icon size={20} weight="duotone" /></span>}
+              <span className="min-w-0 leading-tight"><b className="block truncate text-[14px] font-semibold">{x.n}</b><span className="mt-0.5 block truncate text-[12px] text-heading/60">{x.d}</span></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

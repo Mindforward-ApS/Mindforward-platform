@@ -6,6 +6,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import { MiwaKort } from "@/components/platform/oversigt/MiwaKort";
+import { Vaerktoejer } from "@/components/platform/oversigt/Vaerktoejer";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 
@@ -26,12 +27,16 @@ async function Content() {
     <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
       {/* Miwa chat card in the left half, where the "Fortsæt lektion" card was (Marco 2026-12-06). */}
       <div className="grid min-h-[140px] flex-1 gap-5 lg:max-h-[250px] lg:grid-cols-[1.75fr_1fr]">
-        <div data-tour="miwa-kort" className="min-h-[200px]"><MiwaKort /></div>
+        <div data-tour="miwa-kort" className="min-h-[150px]"><MiwaKort /></div>
       </div>
 
       <div className="grid shrink-0 gap-5 lg:grid-cols-[1.75fr_1fr]">
-        {/* Mine kurser: one box with arrows, three course cards per view (Marco 2026-12-06 reference, no book icon). */}
-        <MineKurserBoks courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
+        {/* Left column: Mine kurser, and under it Værktøjer: skills, connectors and prompts (Marco 2026-12-06). */}
+        <div className="flex min-w-0 flex-col gap-[clamp(10px,2vh,20px)]">
+          {/* Mine kurser: one box with arrows, two course cards per view (Marco 2026-12-06 reference, no book icon). */}
+          <MineKurserBoks courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
+          <Vaerktoejer />
+        </div>
 
         {/* I dag */}
         <section className="lg:border-l lg:border-[#141416]/10 lg:pl-5">

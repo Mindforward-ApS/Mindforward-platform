@@ -22,7 +22,7 @@ export function MiwaKort() {
   };
 
   return (
-    <section aria-label="Spørg Miwa" className="relative flex h-full min-h-[200px] flex-col overflow-hidden rounded-[22px] bg-[#1a0f0c] p-[clamp(18px,2.6vh,28px)] text-white">
+    <section aria-label="Spørg Miwa" className="relative flex h-full min-h-[150px] flex-col overflow-hidden rounded-[22px] bg-[#1a0f0c] p-[clamp(18px,2.6vh,28px)] text-white">
       <Image src="/img/hero-bg-glow.webp" alt="" fill sizes="700px" className="object-cover object-[30%_50%] -scale-x-100" />
       <Image src="/img/miwa-star.webp" alt="" width={802} height={867} className="pointer-events-none absolute right-[4%] top-[7%] h-[52%] w-auto rotate-[8deg] drop-shadow-[0_18px_30px_rgba(0,0,0,.5)]" />
       <div className="relative max-w-[66%]">

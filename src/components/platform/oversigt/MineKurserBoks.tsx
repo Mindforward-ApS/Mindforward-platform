@@ -25,7 +25,7 @@ export function MineKurserBoks({ courses }: { courses: KursusKort[] }) {
   const arrow = (on: boolean) => `grid size-9 place-items-center rounded-[10px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
 
   return (
-    <section data-tour="mine-kurser" aria-label="Mine kurser" className="min-w-0 self-start rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(12px,1.8vh,18px)]">
+    <section data-tour="mine-kurser" aria-label="Mine kurser" className="min-w-0 rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(12px,1.8vh,18px)]">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Mine kurser</h2>
         <div className="flex items-center gap-2">
@@ -40,7 +40,7 @@ export function MineKurserBoks({ courses }: { courses: KursusKort[] }) {
           return (
             <li key={k.slug} className="relative min-w-0 snap-start">
               <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full flex-col rounded-[14px] border border-[#ececef] p-2.5 transition hover:border-[#FF7A2F]/50">
-                <span className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[10px]"><Image src={k.img} alt="" fill sizes="320px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} /></span>
+                <span className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[10px] [@media(max-height:760px)]:aspect-[2/1]"><Image src={k.img} alt="" fill sizes="320px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} /></span>
                 <span className="mt-2.5 flex items-center gap-2 px-0.5"><b className="min-w-0 flex-1 truncate text-[15px] font-semibold">{k.t}</b><span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold tabular-nums" aria-label={`${k.stars.toLocaleString("da-DK")} ud af 5 stjerner`}>{k.stars.toLocaleString("da-DK", { minimumFractionDigits: 1 })}<StarIcon size={15} weight="fill" className="text-[#FF7A2F]" /></span></span>
                 <span className="mt-2 flex items-center gap-2 px-0.5">
                   <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
