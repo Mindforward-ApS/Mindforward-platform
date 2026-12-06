@@ -1,7 +1,7 @@
 "use client";
 
 // Mine kurser on the dashboard (Marco 2026-12-06, from his reference, without the book icon by the title): one white box
-// with the title and ‹ › arrows, three course cards per view that slide sideways. Each card: picture with a heart, the
+// with the title and ‹ › arrows, two course cards per view that slide sideways. Each card: picture with a heart, the
 // title, a progress bar with the percent (and Fortsæt on the course in progress), and lessons · time under it.
 // Example courses (LAB_KURSER) until real data is wired in.
 import Image from "next/image";
@@ -16,7 +16,7 @@ export interface KursusKort { slug: string; t: string; img: string; done: number
 export function MineKurserBoks({ courses }: { courses: KursusKort[] }) {
   const row = useRef<HTMLUListElement>(null);
   const [saved, setSaved] = useState<string[]>([]);
-  const [edge, setEdge] = useState({ start: true, end: courses.length <= 3 });
+  const [edge, setEdge] = useState({ start: true, end: courses.length <= 2 });
   const onScroll = () => {
     const r = row.current;
     if (r) setEdge({ start: r.scrollLeft < 4, end: r.scrollLeft + r.clientWidth >= r.scrollWidth - 4 });
@@ -34,7 +34,7 @@ export function MineKurserBoks({ courses }: { courses: KursusKort[] }) {
           <button type="button" onClick={() => go(1)} disabled={edge.end} aria-label="Næste kurser" className={arrow(!edge.end)}><CaretRightIcon size={14} weight="bold" /></button>
         </div>
       </div>
-      <ul ref={row} onScroll={onScroll} className="mt-[clamp(8px,1.4vh,14px)] grid snap-x snap-mandatory auto-cols-[calc((100%-2rem)/3)] grid-flow-col gap-4 overflow-x-auto [scrollbar-width:none]">
+      <ul ref={row} onScroll={onScroll} className="mt-[clamp(8px,1.4vh,14px)] grid snap-x snap-mandatory auto-cols-[calc((100%-1rem)/2)] grid-flow-col gap-4 overflow-x-auto [scrollbar-width:none]">
         {courses.map((k) => {
           const p = Math.round((k.done / k.total) * 100), done = k.done >= k.total, on = saved.includes(k.slug);
           return (
