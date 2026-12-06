@@ -2,7 +2,7 @@
 
 // Trin 2 · Prøv: a practice chat that works like the real tool, with demo data only. The learner builds the prompt from
 // parts (chips fill in a suggestion; every part is also a labelled field and colour is never the only signal), sees
-// "Promptstyrke X/N" live and sends it. Missing parts give a generic answer and a tip from Miwa; all parts give a short,
+// "Promptstyrke X/N" live and sends it. Missing parts give a generic answer and a tip from Sofia; all parts give a short,
 // usable answer. The exercise is config (PracticeExercise), so new exercises need no new code.
 import { useEffect, useRef, useState } from "react";
 import { PaperPlaneTiltIcon, PlusIcon } from "@phosphor-icons/react";
@@ -10,7 +10,7 @@ import { sendPractice } from "@/app/(learner)/forloeb/flow-actions";
 import { gamification } from "@/components/platform/gamification/store";
 import { ACCENT_TEXT, ORANGE_AA } from "@/components/platform/gamification/tokens";
 import { evaluatePractice } from "@/lib/lesson-flow";
-import type { FlowView } from "@/server/lessonflow/service";
+import type { FlowView, LessonRef } from "@/server/lessonflow/service";
 import { Typed } from "./parts";
 
 // Part tints from the platform palette (peach, sand, grey); each part also carries its label.
@@ -23,9 +23,9 @@ export interface PracticeState {
   passedOnce: boolean;
 }
 
-export function Practice({ v, lessonSlug, calm, state, onState, onMiwa }: {
+export function Practice({ v, lesson, calm, state, onState, onMiwa }: {
   v: FlowView;
-  lessonSlug: string;
+  lesson: LessonRef;
   calm: boolean;
   state: PracticeState;
   onState: (s: PracticeState) => void;
@@ -48,7 +48,7 @@ export function Practice({ v, lessonSlug, calm, state, onState, onMiwa }: {
     setError("");
     const sent = { ...parts };
     setMsgs((m) => [...m, { from: "me", parts: sent }]);
-    const r = await sendPractice(lessonSlug, sent);
+    const r = await sendPractice(lesson, sent);
     setBusy(false);
     if (!r.ok) {
       setError(r.error === "PII" ? "Det ligner personoplysninger. Skriv noget opdigtet i stedet, og prøv igen." : "Beskeden kunne ikke sendes. Prøv igen.");

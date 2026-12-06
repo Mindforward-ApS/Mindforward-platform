@@ -6,7 +6,7 @@
 import { useRef, useState } from "react";
 import { CheckCircleIcon, XCircleIcon } from "@phosphor-icons/react";
 import { checkQuizAnswer } from "@/app/(learner)/forloeb/flow-actions";
-import type { FlowView } from "@/server/lessonflow/service";
+import type { FlowView, LessonRef } from "@/server/lessonflow/service";
 
 export interface QuizState {
   q: number;
@@ -19,7 +19,7 @@ export interface QuizState {
 
 export const initialQuiz = (n: number): QuizState => ({ q: 0, answers: Array(n).fill(null), wrong: Array.from({ length: n }, () => []), explanation: "" });
 
-export function Quiz({ v, lessonSlug, state, onState, onMiwa }: { v: FlowView; lessonSlug: string; state: QuizState; onState: (s: QuizState) => void; onMiwa: (line: string) => void }) {
+export function Quiz({ v, lesson, state, onState, onMiwa }: { v: FlowView; lesson: LessonRef; state: QuizState; onState: (s: QuizState) => void; onMiwa: (line: string) => void }) {
   const [pending, setPending] = useState<number | null>(null);
   const [error, setError] = useState("");
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -31,7 +31,7 @@ export function Quiz({ v, lessonSlug, state, onState, onMiwa }: { v: FlowView; l
     if (pending !== null || right !== null || wrong.includes(i)) return;
     setPending(i);
     setError("");
-    const r = await checkQuizAnswer(lessonSlug, state.q, i);
+    const r = await checkQuizAnswer(lesson, state.q, i);
     setPending(null);
     if (!r.ok) {
       setError("Svaret kunne ikke tjekkes. Prøv igen.");

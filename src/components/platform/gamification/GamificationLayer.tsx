@@ -10,13 +10,13 @@
 // Also applies the accessibility preferences to <html> so they hold everywhere.
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { LinkedinLogoIcon, TrophyIcon } from "@phosphor-icons/react";
+import { LinkedinLogoIcon, TrophyIcon, XIcon } from "@phosphor-icons/react";
 import { markBadgesSeen, pullUnlocks } from "@/app/(learner)/gamification-actions";
 import { HexBadge, toneFor } from "./HexBadge";
 import { gamification, useCalm, useGamification, type QueueItem } from "./store";
 import { ORANGE_AA } from "./tokens";
 
-const TOAST_MS = 3200;
+const TOAST_MS = 6000;
 
 function useApplyPrefs() {
   const prefs = useGamification((s) => s.prefs);
@@ -50,7 +50,7 @@ function flyToCounter(from: DOMRect | null, icon: string, calm: boolean, done: (
   }, 720);
 }
 
-function Toast({ item, onDone }: { item: Extract<QueueItem, { kind: "badge" }>; onDone: (r: DOMRect | null) => void }) {
+function Toast({ item, calm, onDone }: { item: Extract<QueueItem, { kind: "badge" }>; calm: boolean; onDone: (r: DOMRect | null) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const done = useRef(onDone);
   const [paused, setPaused] = useState(false);
@@ -67,13 +67,19 @@ function Toast({ item, onDone }: { item: Extract<QueueItem, { kind: "badge" }>; 
       ref={ref}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="gm-toast pointer-events-auto fixed left-1/2 top-4 z-[80] flex -translate-x-1/2 items-center gap-3 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white py-2.5 pl-3 pr-5 text-heading shadow-[0_18px_40px_-12px_rgba(26,15,12,.35)]"
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className="gm-toast pointer-events-auto fixed inset-x-0 top-4 z-[80] mx-auto flex w-[min(420px,calc(100vw-32px))] items-center gap-4 overflow-hidden rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white py-3.5 pl-4 pr-3 text-heading shadow-[0_24px_50px_-14px_rgba(26,15,12,.4)]"
     >
-      <HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={40} />
-      <div className="leading-tight">
-        <p className="text-[12.5px] font-semibold text-[#A93A0C]">Badge låst op</p>
-        <p className="text-[15px] font-bold">{item.badge.name}</p>
+      <span className={calm ? "" : "gm-pop"}><HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={60} /></span>
+      <div className="min-w-0 flex-1 leading-tight">
+        <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-[#A93A0C]">Badge låst op</p>
+        <p className="mt-0.5 text-[17px] font-extrabold">{item.badge.name}</p>
+        {item.badge.description && <p className="mt-1 text-[13px] leading-snug text-heading/70">{item.badge.description}</p>}
       </div>
+      <button type="button" onClick={() => done.current(ref.current?.getBoundingClientRect() ?? null)} aria-label="Luk" className="grid size-8 shrink-0 self-start place-items-center rounded-full hover:bg-[#f4f4f5]"><XIcon size={15} weight="bold" /></button>
+      {/* Time left before it closes (stops while paused). */}
+      {!calm && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#FF7A2F]/70" style={{ animation: `gm-shrink ${TOAST_MS}ms linear forwards`, animationPlayState: paused ? "paused" : "running" }} />}
     </div>
   );
 }
@@ -171,7 +177,7 @@ export function GamificationLayer() {
   return (
     <>
       <div aria-live="polite" aria-atomic="true" className="sr-only" data-testid="gm-announcer">{said}</div>
-      {head && head.kind === "badge" && head.badge.tier === "COMMON" && <Toast key={head.key} item={head} onDone={finish(head)} />}
+      {head && head.kind === "badge" && head.badge.tier === "COMMON" && <Toast key={head.key} item={head} calm={calm} onDone={finish(head)} />}
       {head && (head.kind === "level" || head.badge.tier === "RARE") && <Scene key={head.key} item={head} calm={calm} onDone={finish(head)} />}
     </>
   );

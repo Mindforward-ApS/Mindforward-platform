@@ -1,6 +1,6 @@
 "use client";
 
-// Gentagelse (spec 2, "Efter modulet"): three days after a module Miwa asks one question from it on the dashboard.
+// Gentagelse (spec 2, "Efter modulet"): three days after a module Sofia (the course tutor) asks one question from it on the dashboard.
 // About 30 seconds, no timer, never fails: a wrong answer explains and the learner can try again.
 import Image from "next/image";
 import { useState } from "react";
@@ -38,9 +38,9 @@ export function ReviewCard({ r }: { r: DueReview }) {
   return (
     <section aria-labelledby="rv-title" className="rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4" data-testid="gentagelse">
       <div className="flex items-start gap-3">
-        <Image src="/img/miwa-star.webp" alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
+        <Image src="/img/sofia-avatar.webp" alt="" width={40} height={40} className="size-10 shrink-0 rounded-full object-cover" />
         <div className="min-w-0 flex-1">
-          <p className="text-[12.5px] font-semibold" style={{ color: ACCENT_TEXT }}>Miwa · Gentagelse fra {r.moduleTitle} · ca. 30 sek</p>
+          <p className="text-[12.5px] font-semibold" style={{ color: ACCENT_TEXT }}>Sofia · Gentagelse fra {r.moduleTitle} · ca. 30 sek</p>
           <h2 id="rv-title" className="mt-0.5 text-[15.5px] font-bold leading-snug">{r.question}</h2>
         </div>
       </div>

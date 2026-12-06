@@ -5,7 +5,7 @@ import { getDueReview, getTimeSaver } from "@/server/gamification/missions";
 import { ReviewCard } from "./ReviewCard";
 import { TimeSaver } from "./TimeSaver";
 
-// Dashboard additions (gamification v1): the review question when one is due, and the time saver.
+// Dashboard additions (gamification v1): Sofia's review question when one is due, and the time saver.
 async function Load() {
   const ctx = await getAuthContext();
   const orgId = ctx?.session.activeOrganizationId;

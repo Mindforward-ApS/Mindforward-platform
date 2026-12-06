@@ -8,11 +8,15 @@ import { AuthzError, requireActiveMembership } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { recordEvent, mergeResults, type EngineResult } from "@/server/gamification/engine";
 import { prismaStore } from "@/server/gamification/store";
-import { checkFlowAnswer, completeFlowLesson, getFlowContent } from "@/server/lessonflow/service";
+import { checkFlowAnswer, completeFlowLesson, resolveFlow } from "@/server/lessonflow/service";
 
 // Lesson flow v2 actions (Marco 2026-12-06). Each authenticates first; progress is for this user in the active org.
 
-const slug = z.string().regex(/^[a-z]+-l\d{2}-\d{2}$/);
+// A real lesson (slug) or a lesson in one of the example courses on Kurser.
+const ref = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("db"), slug: z.string().regex(/^[a-z]+-l\d{2}-\d{2}$/) }).strict(),
+  z.object({ kind: z.literal("demo"), spor: z.string().regex(/^[a-z-]{2,40}$/), nr: z.number().int().min(1).max(50) }).strict(),
+]);
 type Fail = { ok: false; error: "UNAUTHORIZED" | "INVALID" | "NOT_FOUND" | "WRONG" };
 
 async function actor() {
@@ -25,29 +29,30 @@ function authFail(err: unknown): Fail {
   throw err;
 }
 
-export async function checkQuizAnswer(lessonSlug: string, question: number, chosen: number) {
-  const p = z.object({ lessonSlug: slug, question: z.number().int().min(0).max(2), chosen: z.number().int().min(0).max(3) }).safeParse({ lessonSlug, question, chosen });
+export async function checkQuizAnswer(lesson: unknown, question: number, chosen: number) {
+  const p = z.object({ lesson: ref, question: z.number().int().min(0).max(2), chosen: z.number().int().min(0).max(3) }).safeParse({ lesson, question, chosen });
   if (!p.success) return { ok: false, error: "INVALID" } as const;
   try {
     await actor();
   } catch (err) {
     return authFail(err);
   }
-  return checkFlowAnswer(db(), p.data.lessonSlug, p.data.question, p.data.chosen);
+  return checkFlowAnswer(db(), p.data.lesson, p.data.question, p.data.chosen);
 }
 
-export async function completeLesson(lessonSlug: string, raw: unknown) {
+export async function completeLesson(lesson: unknown, raw: unknown) {
   const p = z
     .object({ answers: z.array(z.number().int().min(0).max(3)).min(1).max(3), firstTryAll: z.boolean(), secondsSpent: z.number().min(0).max(86_400) })
     .safeParse(raw);
-  if (!slug.safeParse(lessonSlug).success || !p.success) return { ok: false, error: "INVALID" } as const;
+  const l = ref.safeParse(lesson);
+  if (!l.success || !p.success) return { ok: false, error: "INVALID" } as const;
   let who;
   try {
     who = await actor();
   } catch (err) {
     return authFail(err);
   }
-  const r = await completeFlowLesson(db(), who, lessonSlug, p.data);
+  const r = await completeFlowLesson(db(), who, l.data, p.data);
   if (r.ok) revalidatePath("/forloeb", "layout");
   return r;
 }
@@ -67,17 +72,19 @@ export interface PracticeResult {
  * model writes the answer through the AI gateway (rate limit, PII gate, caps). If AI fails, the exercise's fallback
  * answer for that state is used, so the exercise always works.
  */
-export async function sendPractice(lessonSlug: string, rawParts: unknown): Promise<PracticeResult | Fail | { ok: false; error: "PII" }> {
+export async function sendPractice(lesson: unknown, rawParts: unknown): Promise<PracticeResult | Fail | { ok: false; error: "PII" }> {
   const parts = z.record(z.string().regex(/^[a-z]+$/), z.string().max(1_000)).safeParse(rawParts);
-  if (!slug.safeParse(lessonSlug).success || !parts.success) return { ok: false, error: "INVALID" };
+  const l = ref.safeParse(lesson);
+  if (!l.success || !parts.success) return { ok: false, error: "INVALID" };
   let who;
   try {
     who = await actor();
   } catch (err) {
     return authFail(err);
   }
-  const found = await getFlowContent(db(), lessonSlug);
+  const found = await resolveFlow(db(), l.data);
   if (!found) return { ok: false, error: "NOT_FOUND" };
+  const lessonKey = l.data.kind === "db" ? l.data.slug : `demo:${l.data.spor}:${l.data.nr}`;
   const ex = found.flow.practice;
   const evaln = evaluatePractice(ex, parts.data);
   const prompt = assemblePrompt(ex, parts.data);
@@ -109,7 +116,7 @@ export async function sendPractice(lessonSlug: string, rawParts: unknown): Promi
   }
 
   const store = prismaStore(db());
-  const results = [await recordEvent(store, who, "PRACTICE_SENT", { lessonSlug, exercise: ex.id, strength: evaln.strength })];
-  if (evaln.complete) results.push(await recordEvent(store, who, "PRACTICE_PASSED", { lessonSlug, exercise: ex.id }, `practice:${ex.id}`));
+  const results = [await recordEvent(store, who, "PRACTICE_SENT", { lesson: lessonKey, exercise: ex.id, strength: evaln.strength })];
+  if (evaln.complete) results.push(await recordEvent(store, who, "PRACTICE_PASSED", { lesson: lessonKey, exercise: ex.id }, `practice:${lessonKey}:${ex.id}`));
   return { ok: true, reply, source, met: evaln.met, missing: evaln.missing, passed: evaln.complete, gamification: mergeResults(results) };
 }

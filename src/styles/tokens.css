@@ -831,13 +831,14 @@ html[data-a11y-calm] *, html[data-a11y-calm] ::before, html[data-a11y-calm] ::af
 [data-lf-root] :focus-visible, .gm-toast :focus-visible, [role="dialog"] :focus-visible { outline: 3px solid #A93A0C; outline-offset: 2px; border-radius: 10px; }
 
 /* Unlock motion (all of it disappears in calm mode and with prefers-reduced-motion). */
-@keyframes gm-toast-in { from { opacity: 0; transform: translate(-50%, -16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes gm-toast-in { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
 .gm-toast { animation: gm-toast-in 260ms cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes gm-pop { 0% { transform: scale(.2) rotate(-25deg); opacity: 0; } 60% { transform: scale(1.12) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
 .gm-pop { animation: gm-pop 620ms cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes gm-confetti { 0% { transform: translateY(-10vh) rotate(0); opacity: 1; } 100% { transform: translateY(105vh) rotate(540deg); opacity: .9; } }
 .gm-confetti { position: absolute; top: 0; width: 9px; height: 14px; border-radius: 2px; animation: gm-confetti 2.4s cubic-bezier(.3, .6, .4, 1) both; }
 .gm-fly { position: fixed; z-index: 95; width: 40px; height: 44px; pointer-events: none; background: linear-gradient(180deg, #FFC542, #FF7A2F 50%, #EC333B); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: transform 700ms cubic-bezier(.5, 0, .2, 1), opacity 700ms ease-in; }
+@keyframes gm-shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @keyframes gm-hop { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-5px) scale(1.12); } }
 .gm-hop { animation: gm-hop 420ms ease-out; }
 @keyframes lf-check { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }

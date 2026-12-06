@@ -3,7 +3,7 @@
 // Lesson flow v2 (Marco 2026-12-06): Lær → Prøv → Quiz → Gennemført on one screen that never scrolls (only the step
 // card scrolls inside). Top: breadcrumb, streak, XP and the badge counter. Under it the segmented step bar. Bottom: a
 // fixed bar with Tilbage, the time left and one primary button; when the button is blocked the bar says why.
-// Miwa sits bottom right and says one short line per step. Everything works with the keyboard alone.
+// Sofia (the tutor) sits bottom right and says one short line per step. Everything works with the keyboard alone.
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, CaretRightIcon } from "@phosphor-icons/react";
@@ -15,7 +15,7 @@ import { ORANGE_AA } from "@/components/platform/gamification/tokens";
 import type { FlowView } from "@/server/lessonflow/service";
 import { Done, type DoneData } from "./Done";
 import { Learn } from "./Learn";
-import { MiwaBubble, StepBar, STEPS } from "./parts";
+import { StepBar, STEPS, TutorBubble } from "./parts";
 import { Practice, type PracticeState } from "./Practice";
 import { initialQuiz, Quiz, type QuizState } from "./Quiz";
 
@@ -58,7 +58,7 @@ export function LessonFlow({ v }: { v: FlowView }) {
     setError("");
     const firstTryAll = quiz.wrong.every((w) => w.length === 0);
     const seconds = Math.round((Date.now() - started.current) / 1000);
-    const r = await completeLesson(v.lesson.slug, { answers: quiz.answers, firstTryAll, secondsSpent: seconds });
+    const r = await completeLesson(v.ref, { answers: quiz.answers, firstTryAll, secondsSpent: seconds });
     setSaving(false);
     if (!r.ok) {
       setError("Lektionen kunne ikke gemmes. Prøv igen.");
@@ -68,8 +68,8 @@ export function LessonFlow({ v }: { v: FlowView }) {
       ? { kind: "lesson", href: v.nextHref, title: v.nextTitle ?? "Næste lektion" }
       : v.missionTitle
         ? { kind: "mission", href: v.missionHref, title: v.missionTitle }
-        : { kind: "course", href: `/forloeb/${v.course.slug}`, title: `Tilbage til ${v.course.toolName}` };
-    setDone({ xpGained: r.gamification.xpGained, seconds, quiz: { right: v.quiz.length, of: v.quiz.length, firstTry: firstTryAll }, module: r.module, next });
+        : { kind: "course", href: v.course.href, title: `Tilbage til ${v.course.toolName}` };
+    setDone({ xpGained: r.gamification.xpGained, seconds, quiz: { right: v.quiz.length, of: v.quiz.length, firstTry: firstTryAll }, module: r.module, next, badges: r.gamification.unlockedBadges.map(({ id, name, icon, tier }) => ({ id, name, icon, tier })) });
     goStep(3);
     gamification.announce(r.gamification);
   };
@@ -87,7 +87,7 @@ export function LessonFlow({ v }: { v: FlowView }) {
     else if (step > 0 && step < 3) goStep(step - 1);
   };
 
-  const base = `/forloeb/${v.course.slug}`;
+  const base = v.course.href;
   return (
     <div data-lf-root className="flex flex-col gap-3 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
       {/* Top bar: breadcrumb + streak, XP, badges, accessibility */}
@@ -96,7 +96,7 @@ export function LessonFlow({ v }: { v: FlowView }) {
           <ol className="flex min-w-0 items-center gap-2 text-[14px] font-medium">
             <li className="truncate"><Link href={base} className="hover:underline">{v.course.toolName}</Link></li>
             <li aria-hidden><CaretRightIcon size={12} weight="bold" className="text-heading/55" /></li>
-            <li className="truncate"><Link href={`${base}/modul/${v.module.slug}`} className="hover:underline">Modul {v.module.nr}: {v.module.title}</Link></li>
+            <li className="truncate"><Link href={v.module.href} className="hover:underline">Modul {v.module.nr}: {v.module.title}</Link></li>
             <li aria-hidden><CaretRightIcon size={12} weight="bold" className="text-heading/55" /></li>
             <li aria-current="page" className="shrink-0 font-semibold">Lektion {v.position} af {v.total}</li>
           </ol>
@@ -107,7 +107,7 @@ export function LessonFlow({ v }: { v: FlowView }) {
 
       <StepBar at={step} />
 
-      {/* The step, with Miwa bottom right */}
+      {/* The step, with Sofia bottom right */}
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_250px]">
         <section
           ref={heading}
@@ -117,18 +117,18 @@ export function LessonFlow({ v }: { v: FlowView }) {
         >
           {step === 0 && <Learn v={v} onFormat={() => v.tutorLines.formatSwitch && setMiwa(v.tutorLines.formatSwitch)} />}
           <div hidden={step !== 1} className="h-full">
-            <Practice v={v} lessonSlug={v.lesson.slug} calm={calm} state={practice} onState={setPractice} onMiwa={setMiwa} />
+            <Practice v={v} lesson={v.ref} calm={calm} state={practice} onState={setPractice} onMiwa={setMiwa} />
           </div>
           <div hidden={step !== 2}>
-            <Quiz v={v} lessonSlug={v.lesson.slug} state={quiz} onState={setQuiz} onMiwa={setMiwa} />
+            <Quiz v={v} lesson={v.ref} state={quiz} onState={setQuiz} onMiwa={setMiwa} />
           </div>
           {step === 3 && done && <Done d={done} calm={calm} />}
         </section>
-        <aside className="hidden flex-col justify-end lg:flex" aria-label="Miwa">
-          <MiwaBubble line={miwa} />
+        <aside className="hidden flex-col justify-end lg:flex" aria-label="Sofia">
+          <TutorBubble line={miwa} />
         </aside>
       </div>
-      <div className="lg:hidden"><MiwaBubble line={miwa} /></div>
+      <div className="lg:hidden"><TutorBubble line={miwa} /></div>
 
       {/* Bottom bar */}
       <div className="flex shrink-0 items-center gap-3 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2.5">

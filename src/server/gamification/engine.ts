@@ -19,6 +19,7 @@ export interface XpGrant {
 export interface BadgeRow {
   id: string;
   name: string;
+  description: string;
   icon: string;
   tier: "COMMON" | "RARE";
   active: boolean;
@@ -43,6 +44,7 @@ export interface GamificationStore {
 export interface UnlockedBadge {
   id: string;
   name: string;
+  description: string;
   icon: string;
   tier: "COMMON" | "RARE";
   /** "Kun X % har denne" (RARE only). */
@@ -89,7 +91,7 @@ export async function evaluateBadges(store: GamificationStore, actor: Actor, eve
     const current = Math.min(rule.target, Math.max(0, await rule.current(facts, event)));
     if (rule.showProgress) await store.setProgress(actor.userId, b.id, current, rule.target);
     if (current >= rule.target && (await store.unlock(actor, b.id))) {
-      unlocked.push({ id: b.id, name: b.name, icon: b.icon, tier: b.tier, ...(b.tier === "RARE" ? { sharePct: await store.badgeShare(b.id) } : {}) });
+      unlocked.push({ id: b.id, name: b.name, description: b.description, icon: b.icon, tier: b.tier, ...(b.tier === "RARE" ? { sharePct: await store.badgeShare(b.id) } : {}) });
     }
   }
   return unlocked;

@@ -1,6 +1,6 @@
 "use client";
 
-// Small building blocks for lesson flow v2: Miwa's bubble, the segmented step bar, typed text and keyboard-friendly
+// Small building blocks for lesson flow v2: Sofia's bubble (Sofia is the tutor in the courses, Marco 2026-12-06), the segmented step bar, typed text and keyboard-friendly
 // segmented controls (tablist / radiogroup with arrow keys).
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
@@ -32,15 +32,15 @@ export function StepBar({ at }: { at: number }) {
   );
 }
 
-/** Miwa, the tutor: one short line per step, reacting to what the learner does. Polite live region. */
-export function MiwaBubble({ line }: { line: string }) {
+/** Sofia, the tutor in the courses: one short line per step, reacting to what the learner does. Polite live region. */
+export function TutorBubble({ line }: { line: string }) {
   return (
-    <div className="flex items-end gap-2" data-testid="miwa">
+    <div className="flex items-end gap-2" data-testid="tutor">
       <p aria-live="polite" className="relative min-w-0 flex-1 rounded-[16px] rounded-br-[4px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[13.5px] leading-snug shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
-        <b className="block text-[12px] font-bold" style={{ color: ACCENT_TEXT }}>Miwa</b>
+        <b className="block text-[12px] font-bold" style={{ color: ACCENT_TEXT }}>Sofia</b>
         {line}
       </p>
-      <Image src="/img/miwa-star.webp" alt="" width={56} height={56} className="size-14 shrink-0 object-contain" />
+      <Image src="/img/sofia-avatar.webp" alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover ring-2 ring-[#FF7A2F]/60" />
     </div>
   );
 }

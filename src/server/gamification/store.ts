@@ -43,7 +43,7 @@ export function prismaStore(db: PrismaClient, now: () => Date = () => new Date()
       return paid;
     },
 
-    activeBadges: () => db.badge.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true, icon: true, tier: true, active: true } }),
+    activeBadges: () => db.badge.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true, description: true, icon: true, tier: true, active: true } }),
 
     async unlockedIds(userId) {
       const rows = await db.userBadge.findMany({ where: { userId }, select: { badgeId: true } });

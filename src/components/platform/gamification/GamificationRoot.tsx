@@ -14,7 +14,7 @@ async function Load() {
   const [hud, prefs, unseen] = await Promise.all([
     getHud(db(), userId),
     getPreferences(db(), userId),
-    db().userBadge.findMany({ where: { userId, seenAt: null, badge: { active: true } }, orderBy: { unlockedAt: "asc" }, take: 10, select: { badge: { select: { id: true, name: true, icon: true, tier: true } } } }),
+    db().userBadge.findMany({ where: { userId, seenAt: null, badge: { active: true } }, orderBy: { unlockedAt: "asc" }, take: 10, select: { badge: { select: { id: true, name: true, description: true, icon: true, tier: true } } } }),
   ]);
   return <GamificationInit hud={hud} prefs={prefs} unseen={unseen.map((u) => u.badge)} levels={LEVELS.map((l) => ({ title: l.title, minXp: l.minXp }))} />;
 }

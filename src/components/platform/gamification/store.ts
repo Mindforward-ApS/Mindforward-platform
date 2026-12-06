@@ -9,6 +9,7 @@ import { useSyncExternalStore } from "react";
 export interface UnlockBadge {
   id: string;
   name: string;
+  description?: string;
   icon: string;
   tier: "COMMON" | "RARE";
   sharePct?: number;

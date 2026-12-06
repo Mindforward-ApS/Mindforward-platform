@@ -112,7 +112,7 @@ export async function pullUnlocks() {
     const who = await actor();
     const [hud, unseen] = await Promise.all([
       getHud(db(), who.userId),
-      db().userBadge.findMany({ where: { userId: who.userId, seenAt: null, badge: { active: true } }, orderBy: { unlockedAt: "asc" }, take: 10, select: { badge: { select: { id: true, name: true, icon: true, tier: true } } } }),
+      db().userBadge.findMany({ where: { userId: who.userId, seenAt: null, badge: { active: true } }, orderBy: { unlockedAt: "asc" }, take: 10, select: { badge: { select: { id: true, name: true, description: true, icon: true, tier: true } } } }),
     ]);
     return { ok: true as const, hud, unseen: unseen.map((u) => u.badge) };
   } catch (err) {

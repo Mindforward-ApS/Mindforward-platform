@@ -30,7 +30,7 @@ function memoryStore(opts: { today?: string; days?: string[]; minutes?: number; 
       }
       return paid;
     },
-    activeBadges: async () => BADGE_CATALOG.filter((b) => b.active).map((b) => ({ id: b.id, name: b.name, icon: b.icon, tier: b.tier, active: true })),
+    activeBadges: async () => BADGE_CATALOG.filter((b) => b.active).map((b) => ({ id: b.id, name: b.name, description: b.description, icon: b.icon, tier: b.tier, active: true })),
     unlockedIds: async (u) => new Set([...badges].filter((k) => k.startsWith(`${u}|`)).map((k) => k.split("|")[1]!)),
     async unlock(a, id) {
       const k = `${a.userId}|${id}`;
@@ -111,7 +111,7 @@ describe("idempotency", () => {
   });
 
   it("merges several results into one answer", () => {
-    const r = (xp: number, badges: string[], lvl?: number) => ({ duplicate: false, xpGained: xp, totalXp: 0, level: { nr: 1, title: "" }, ...(lvl ? { newLevel: { nr: lvl, title: "x" } } : {}), unlockedBadges: badges.map((id) => ({ id, name: id, icon: "", tier: "COMMON" as const })) });
+    const r = (xp: number, badges: string[], lvl?: number) => ({ duplicate: false, xpGained: xp, totalXp: 0, level: { nr: 1, title: "" }, ...(lvl ? { newLevel: { nr: lvl, title: "x" } } : {}), unlockedBadges: badges.map((id) => ({ id, name: id, description: "", icon: "", tier: "COMMON" as const })) });
     expect(mergeResults([r(20, ["a"]), r(5, ["b"], 2)])).toMatchObject({ xpGained: 25, newLevel: { nr: 2 }, unlockedBadges: [{ id: "a" }, { id: "b" }] });
     expect(mergeResults([])).toBeNull();
   });
