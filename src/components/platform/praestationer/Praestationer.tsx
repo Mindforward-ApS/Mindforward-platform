@@ -6,50 +6,31 @@
 // (sidebar level card, leaderboard, LAB_KURSER). The page never scrolls.
 import Link from "next/link";
 import { useId, type ComponentType } from "react";
-import {
-  ArrowRightIcon, CalendarCheckIcon, ChartBarIcon, ChatTextIcon, EnvelopeSimpleIcon, FireIcon, GearSixIcon,
-  GraduationCapIcon, HandHeartIcon, LightningIcon, LockSimpleIcon, MagnifyingGlassIcon, NotePencilIcon, RocketLaunchIcon, SealCheckIcon,
-  ShieldCheckIcon, StarIcon, StudentIcon, TrophyIcon, UsersThreeIcon, type IconProps,
-} from "@phosphor-icons/react";
+import { ArrowRightIcon, LockSimpleIcon, RocketLaunchIcon, type IconProps } from "@phosphor-icons/react";
 import { demoStreak } from "@/components/platform/demo-data";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import { BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
+import { HexBadge as SharedHexBadge, toneFor } from "@/components/platform/gamification/HexBadge";
 
-export interface PraestationerData { streak: number; week: boolean[]; lessonsDone: number }
+export interface PraestationerData {
+  streak: number;
+  week: boolean[];
+  lessonsDone: number;
+  /** Gamification v1 (2026-12-06): the real badges (shared hex look) and XP level. */
+  badges: { id: string; name: string; icon: string; tier: "COMMON" | "RARE"; unlocked: boolean }[];
+  xp: { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number };
+}
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 // No card frames (Marco 2026-12-03): sections sit on the white page, split by thin lines.
 const BOX = "rounded-[14px] border border-[#ececef] bg-pf-white";
 const nf = new Intl.NumberFormat("da-DK");
 
-// Level ladder and points, the same numbers as the sidebar card ("160 point til Øvet") and the leaderboard.
-const LEVELS = ["Begynder", "Øvet", "Erfaren", "Ekspert"];
-const NEXT_AT = 3010;
+// Level and XP come from gamification v1 (src/server/gamification/config.ts); the badges from the badge table.
 const EXERCISES = { done: 9, total: 12 };
 type Icon = ComponentType<IconProps>;
 type Tone = "fire" | "ember" | "lock";
-const BADGES: { t: string; Icon: Icon; tone: Tone }[] = [
-  { t: "Første prompt", Icon: RocketLaunchIcon, tone: "fire" },
-  { t: "Forløbsmester", Icon: GraduationCapIcon, tone: "ember" },
-  { t: "Øvelsesmester", Icon: LightningIcon, tone: "fire" },
-  { t: "Top 10", Icon: StarIcon, tone: "ember" },
-  { t: "Holdspiller", Icon: UsersThreeIcon, tone: "lock" },
-  { t: "7 dage i træk", Icon: FireIcon, tone: "lock" },
-  { t: "Mailmester", Icon: EnvelopeSimpleIcon, tone: "lock" },
-  { t: "Dataknuser", Icon: ChartBarIcon, tone: "lock" },
-  { t: "Automatisør", Icon: GearSixIcon, tone: "lock" },
-  { t: "Hjælpsom kollega", Icon: HandHeartIcon, tone: "lock" },
-  { t: "Certificeret", Icon: SealCheckIcon, tone: "lock" },
-  { t: "Ekspert", Icon: TrophyIcon, tone: "lock" },
-  { t: "Prompt-starter", Icon: ChatTextIcon, tone: "lock" },
-  { t: "Researcher", Icon: MagnifyingGlassIcon, tone: "lock" },
-  { t: "Mødemester", Icon: NotePencilIcon, tone: "lock" },
-  { t: "30 dage i træk", Icon: CalendarCheckIcon, tone: "lock" },
-  { t: "Sikker bruger", Icon: ShieldCheckIcon, tone: "lock" },
-  { t: "Mentor", Icon: StudentIcon, tone: "lock" },
-];
-const BADGES_TOTAL = BADGES.length;
 
 // Pointy-top hexagon in a 100×110 box.
 const HEX = "50,4 94,29 94,81 50,106 6,81 6,29";
@@ -117,16 +98,14 @@ function Head({ t, more, href }: { t: string; more?: string; href?: string }) {
 }
 
 export function Praestationer({ data }: { data: PraestationerData }) {
-  const me = BOARD.find((p) => p.name === ME);
-  const points = me?.points ?? 0;
   const place = [...BOARD].sort((a, b) => b.points - a.points).findIndex((p) => p.name === ME) + 1;
   const modulesTotal = LAB_KURSER.reduce((s, k) => s + k.total, 0);
   const modulesDone = data.lessonsDone || LAB_KURSER.reduce((s, k) => s + k.done, 0);
   const started = LAB_KURSER.filter((k) => k.done > 0).length;
   // Real streak when there is one, otherwise the same example as the Dashboard.
   const { streak } = data.streak ? data : demoStreak;
-  const earned = BADGES.filter((b) => b.tone !== "lock").length;
-  const nextPct = Math.round((points / NEXT_AT) * 100);
+  const earned = data.badges.filter((b) => b.unlocked).length;
+  const nextPct = data.xp.pct;
   const bars = [
     { t: "Forløb startet", v: started, of: LAB_KURSER.length },
     { t: "Moduler gennemført", v: modulesDone, of: modulesTotal },
@@ -176,10 +155,10 @@ export function Praestationer({ data }: { data: PraestationerData }) {
             <div className="flex items-center gap-4">
               <HexBadge Icon={RocketLaunchIcon} tone="ember" size={48} />
               <span className="min-w-0 flex-1 leading-snug">
-                <b className="block text-[16px] font-semibold">{LEVELS[1]}</b>
+                <b className="block text-[16px] font-semibold">{data.xp.next?.title ?? data.xp.level}</b>
                 <span className="mt-0.5 block truncate text-[13px] text-heading/70">Lås op for nye badges, forløb og fordele.</span>
               </span>
-              <span className="shrink-0 text-[13px] font-semibold tabular-nums">{nf.format(points)} / {nf.format(NEXT_AT)} point</span>
+              <span className="shrink-0 text-[13px] font-semibold tabular-nums">{nf.format(data.xp.xp)} / {nf.format(data.xp.next?.minXp ?? data.xp.xp)} XP</span>
             </div>
             <span className="mt-3 block"><Bar pct={nextPct} /></span>
           </div>
@@ -200,15 +179,15 @@ export function Praestationer({ data }: { data: PraestationerData }) {
 
       {/* Badges (there will be many more): tight rows that fit their content; the rest scrolls inside the card. */}
       <section data-tour="pr-badges" className="flex min-h-0 min-w-0 flex-col">
-        <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} more="Se dine certifikater" href="/certifikater" />
-        <div className={`${BOX} mt-[clamp(8px,1.4vh,14px)] grid min-h-0 flex-1 auto-rows-max grid-cols-6 content-start gap-x-3 gap-y-5 overflow-y-auto px-4 py-5 [scrollbar-width:none]`}>
-          {BADGES.map(({ t, Icon, tone }) => (
-            <div key={t} className="flex flex-col items-center gap-1.5">
-              <HexBadge Icon={Icon} tone={tone} size={46} />
-              <b className={`px-1 text-center text-[12px] font-semibold leading-tight ${tone === "lock" ? "text-heading/50" : ""}`}>{t}</b>
+        <Head t={`Dine badges (${earned} af ${data.badges.length})`} more="Se dine certifikater" href="/certifikater" />
+        <Link href="/praestationer/badges" aria-label={`Se alle badges: ${earned} af ${data.badges.length} låst op`} className={`${BOX} mt-[clamp(8px,1.4vh,14px)] grid min-h-0 flex-1 auto-rows-max grid-cols-6 content-start gap-x-3 gap-y-5 overflow-y-auto px-4 py-5 [scrollbar-width:none] hover:border-[#141416]/30`}>
+          {data.badges.map((b) => (
+            <div key={b.id} className="flex flex-col items-center gap-1.5">
+              <SharedHexBadge icon={b.icon} tone={toneFor(b.tier, b.unlocked)} size={46} />
+              <b className={`px-1 text-center text-[12px] font-semibold leading-tight ${b.unlocked ? "" : "text-heading/60"}`}>{b.name}</b>
             </div>
           ))}
-        </div>
+        </Link>
       </section>
     </div>
   );

@@ -8,6 +8,7 @@ import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import { SofiaKort } from "@/components/platform/oversigt/SofiaKort";
 import { Vaerktoejer } from "@/components/platform/oversigt/Vaerktoejer";
+import { DashboardExtras } from "@/components/platform/gamification/DashboardExtras";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { demoCourse } from "@/server/courses/demo-forloeb";
@@ -59,6 +60,8 @@ async function Content() {
               <span className="min-w-[180px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Fra din leder</b><b className="mt-1 block text-[14.5px]">Gennemfør lektion {current.done + 1}</b><span className="mt-0.5 block text-[13px] text-heading/65">En del af jeres AI-kompetenceforløb for teamet.</span></span>
               <Link href={current.href} className={OUTLINE}>Inden fredag</Link>
             </div>
+            {/* Gamification v1: Miwa's review question (when due) and the time saver. */}
+            <DashboardExtras />
           </div>
         </section>
       </div>

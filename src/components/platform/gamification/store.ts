@@ -78,6 +78,8 @@ function hudFor(xp: number, prev: Hud): Hud {
 }
 
 let seq = 0;
+/** Badges already shown in this tab (seenAt is set right after, but a pull may race it). */
+const shown = new Set<string>();
 export const gamification = {
   get: () => state,
   subscribe(l: () => void) {
@@ -112,10 +114,19 @@ export const gamification = {
     ];
     if (parts.length) gamification.say(parts.join(" "));
   },
+  /** Server-side unlocks (øvemiljø): queue the unseen badges not shown yet and take the fresh HUD numbers. */
+  receive(hud: Hud, unseen: UnlockBadge[]) {
+    const queued = new Set(state.queue.flatMap((q) => (q.kind === "badge" ? [q.badge.id] : [])));
+    const fresh = unseen.filter((b) => !queued.has(b.id) && !shown.has(b.id));
+    if (!fresh.length) return set({ hud: { ...hud, badges: { ...hud.badges, unlocked: hud.badges.unlocked } } });
+    set({ hud, queue: [...state.queue, ...fresh.map((b) => ({ key: `p${seq++}`, kind: "badge" as const, badge: b, counted: true }))] });
+    gamification.say(fresh.map((b) => `Badge låst op: ${b.name}.`).join(" "));
+  },
   /** The head of the queue is done: drop it and hop the counter if it was a badge. */
   shift() {
     const [head, ...rest] = state.queue;
     if (!head) return;
+    if (head.kind === "badge") shown.add(head.badge.id);
     const hud = head.kind === "badge" && !head.counted ? { ...state.hud, badges: { ...state.hud.badges, unlocked: Math.min(state.hud.badges.total || Infinity, state.hud.badges.unlocked + 1) } } : state.hud;
     set({ queue: rest, hud, bump: head.kind === "badge" ? state.bump + 1 : state.bump });
   },

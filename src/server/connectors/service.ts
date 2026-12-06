@@ -5,6 +5,8 @@ import { consumeRateLimit } from "@/server/security/rate-limit";
 import { matchIndustryCode, type CodeSystem } from "./industry-match";
 import { cachedLookup, CVR_PATTERN, erstProvider, fixtureProvider, type CompanyInfo, type CompanyLookupProvider } from "./lookup";
 import { scoreConnectors, type Availability, type ConnectorPlatformKey, type ScoredConnector } from "./scoring";
+import { recordEvent } from "@/server/gamification/engine";
+import { prismaStore } from "@/server/gamification/store";
 
 // Work profile + connector recommendations: loads data for the pure functions and stores the learner's answers.
 // Always scoped to (organizationId, userId) of the caller's active membership.
@@ -87,10 +89,13 @@ export async function systemsForProfile(db: PrismaClient, s: Scope) {
 
 export async function saveSystems(db: PrismaClient, s: Scope, systemIds: string[]) {
   const valid = await db.system.findMany({ where: { id: { in: systemIds } }, select: { id: true } });
-  return db.workProfile.update({
+  const profile = await db.workProfile.update({
     where: { organizationId_userId: { organizationId: s.organizationId, userId: s.userId } },
     data: { selectedSystemIds: valid.map((v) => v.id), completedAt: new Date() },
   });
+  // Gamification v1: onboarding is done (CVR, job role, AI tool) → "Hej Miwa" can unlock. Idempotent, best effort.
+  await recordEvent(prismaStore(db), { userId: s.userId, organizationId: s.organizationId }, "ONBOARDING_DONE", {}, "onboarding").catch(() => undefined);
+  return profile;
 }
 
 export async function skipProfile(db: PrismaClient, s: Scope) {

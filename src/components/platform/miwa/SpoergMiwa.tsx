@@ -11,6 +11,8 @@ import {
 } from "@phosphor-icons/react";
 import { answer } from "@/components/platform/oversigt/MiniMiwa";
 import { Avatar, ME } from "@/components/platform/leaderboard/Leaderboard";
+import { recordClientEvent } from "@/app/(learner)/gamification-actions";
+import { gamification } from "@/components/platform/gamification/store";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
@@ -121,6 +123,8 @@ export function SpoergMiwa() {
     grew.current = true;
     setChats((cs) => cs.map((c) => (c.id === chat.id ? { ...c, msgs: [...c.msgs, { from: "me", text }, { from: "miwa", text: answer(text) }] } : c)));
     setDraft("");
+    // Gamification v1: "Hej Miwa" and "Spørgelysten" count questions to the tutor.
+    void recordClientEvent({ type: "TUTOR_QUESTION" }).then((r) => r.ok && gamification.announce(r.gamification));
   }
   function open(id: number) {
     grew.current = false;

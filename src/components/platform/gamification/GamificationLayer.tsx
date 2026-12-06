@@ -11,7 +11,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { LinkedinLogoIcon, TrophyIcon } from "@phosphor-icons/react";
-import { markBadgesSeen } from "@/app/(learner)/gamification-actions";
+import { markBadgesSeen, pullUnlocks } from "@/app/(learner)/gamification-actions";
 import { HexBadge, toneFor } from "./HexBadge";
 import { gamification, useCalm, useGamification, type QueueItem } from "./store";
 import { ORANGE_AA } from "./tokens";
@@ -130,8 +130,28 @@ function Scene({ item, calm, onDone }: { item: QueueItem; calm: boolean; onDone:
   );
 }
 
+/** Features that record events on the server (øvemiljø) fire "mf-activity"; then we ask for new unlocks. */
+function usePullOnActivity() {
+  useEffect(() => {
+    let t = 0;
+    const pull = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(async () => {
+        const r = await pullUnlocks();
+        if (r.ok) gamification.receive(r.hud, r.unseen);
+      }, 250);
+    };
+    window.addEventListener("mf-activity", pull);
+    return () => {
+      window.removeEventListener("mf-activity", pull);
+      window.clearTimeout(t);
+    };
+  }, []);
+}
+
 export function GamificationLayer() {
   useApplyPrefs();
+  usePullOnActivity();
   const calm = useCalm();
   const head = useGamification((s) => s.queue[0]);
   const said = useGamification((s) => s.said);

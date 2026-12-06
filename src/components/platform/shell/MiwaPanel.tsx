@@ -7,6 +7,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PaperPlaneTiltIcon, XIcon } from "@phosphor-icons/react";
 import { answer } from "@/components/platform/oversigt/MiniMiwa";
+import { recordClientEvent } from "@/app/(learner)/gamification-actions";
+import { gamification } from "@/components/platform/gamification/store";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const SUGGEST = ["Hvordan skriver jeg en god prompt?", "Hvad må jeg indsætte i AI?", "Lav en quiz om det, jeg har lært"];
@@ -24,6 +26,8 @@ export function MiwaButton() {
     if (!text) return;
     setMsgs((m) => [...m, { from: "me", text }, { from: "miwa", text: answer(text) }]);
     setDraft("");
+    // Gamification v1: "Hej Miwa" and "Spørgelysten" count questions to the tutor.
+    void recordClientEvent({ type: "TUTOR_QUESTION" }).then((r) => r.ok && gamification.announce(r.gamification));
   };
 
   useEffect(() => {
