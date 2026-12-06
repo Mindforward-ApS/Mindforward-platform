@@ -2,7 +2,8 @@
 
 // "Værktøjer" under Mine kurser (Marco 2026-12-06: skills, connectors and prompts, like the old "Værktøjer til din
 // stilling" card with connectors for your role; no box around it). Three tabs; each shows three tiles that fit the role
-// chosen at sign-up. Example role: Ledelse, example content until roles and the catalogue are wired in.
+// chosen at sign-up; the tiles grow on taller screens so there is no big empty gap at the bottom. Example role: Ledelse,
+// example content until roles and the catalogue are wired in.
 import Link from "next/link";
 import { useState } from "react";
 import { ChartBarIcon, ChatTextIcon, ClipboardTextIcon, UsersThreeIcon, type Icon } from "@phosphor-icons/react";
@@ -48,11 +49,11 @@ export function Vaerktoejer() {
       <ul role="tabpanel" aria-label={tab} className="mt-[clamp(8px,1.4vh,14px)] grid gap-3 sm:grid-cols-3">
         {TILES[tab].map((x) => (
           <li key={x.n} className="min-w-0">
-            <Link href={x.href} className="flex items-center gap-3 rounded-[14px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#FF7A2F]/50">
+            <Link href={x.href} className="flex h-[clamp(62px,calc((100vh-720px)*0.35+62px),112px)] items-center gap-3.5 rounded-[14px] border border-[#ececef] bg-pf-white px-3 transition hover:border-[#FF7A2F]/50">
               {x.logo
-                ? <img src={x.logo} alt="" className="size-10 shrink-0 rounded-[10px] object-contain" />
-                : x.Icon && <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#fff1e6] text-[#d9541e]"><x.Icon size={20} weight="duotone" /></span>}
-              <span className="min-w-0 leading-tight"><b className="block truncate text-[14px] font-semibold">{x.n}</b><span className="mt-0.5 block truncate text-[12px] text-heading/60">{x.d}</span></span>
+                ? <img src={x.logo} alt="" className="size-[clamp(40px,calc((100vh-720px)*0.09+40px),56px)] shrink-0 rounded-[10px] object-contain" />
+                : x.Icon && <span className="grid size-[clamp(40px,calc((100vh-720px)*0.09+40px),56px)] shrink-0 place-items-center rounded-[12px] bg-[#fff1e6] text-[#d9541e]"><x.Icon size={24} weight="duotone" /></span>}
+              <span className="min-w-0 leading-tight"><b className="block truncate text-[15px] font-semibold">{x.n}</b><span className="mt-1 block truncate text-[12.5px] text-heading/60">{x.d}</span></span>
             </Link>
           </li>
         ))}
