@@ -140,11 +140,12 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   ];
 
   return (
-    <div className="grid grid-cols-12 gap-x-0 gap-y-0 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:grid-rows-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.1fr)]">
+    <div className="grid grid-cols-12 gap-x-0 gap-y-0 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:grid-rows-[minmax(0,1.45fr)_minmax(0,0.95fr)_minmax(0,0.85fr)]">
       <h1 className="sr-only">Præstationer</h1>
 
-      {/* Overall progress */}
-      <section data-tour="pr-fremgang" className={`${CARD} col-span-5 flex min-h-0 flex-col px-5 py-4`}>
+      {/* Overall progress, in a card (Marco 2026-12-06). The first row is taller so Dine forløb gets more room;
+          badges are smaller with two rows visible. */}
+      <section data-tour="pr-fremgang" className={`${CARD} m-2 rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white col-span-5 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Din samlede fremgang" />
         <div className="flex min-h-0 flex-1 items-center gap-7">
           <Ring pct={overall} size={150} />
@@ -161,16 +162,16 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </div>
       </section>
 
-      {/* Your forløb: the same cards as Mine kurser on the dashboard (Marco 2026-12-06), three per view here. */}
+      {/* Your forløb: the same cards as Mine kurser on the dashboard, two per view (Marco 2026-12-06). */}
       <section className={`${CARD} border-l border-[#ececef] col-span-7 flex min-h-0 flex-col px-5 py-4`}>
-        <MineKurserBoks title="Dine forløb" tour="pr-forloeb" perView={3} courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
+        <MineKurserBoks title="Dine forløb" tour="pr-forloeb" fit courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
       </section>
 
       {/* Next goal (Marco 2026-12-06: swapped with Dine forløb, so its bar isn't so long) */}
-      <section className={`${CARD} border-t border-[#ececef] col-span-5 flex min-h-0 flex-col px-5 py-4`}>
+      <section className={`${CARD} m-2 rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white col-span-5 flex min-h-0 flex-col px-5 py-4`}>
         <Head t="Dit næste mål" />
-        <div className="flex min-h-0 flex-1 items-center gap-4">
-          <HexBadge Icon={RocketLaunchIcon} tone="ember" size={84} />
+        <div className="my-2 flex min-h-0 flex-1 items-center gap-4">
+          <HexBadge Icon={RocketLaunchIcon} tone="ember" size={52} />
           <span className="min-w-0 leading-snug">
             <b className="block text-[16px] font-semibold">{LEVELS[1]}</b>
             <span className="mt-1 block text-[13px] text-heading/70">Lås op for nye badges, forløb og fordele.</span>
@@ -184,12 +185,12 @@ export function Praestationer({ data }: { data: PraestationerData }) {
       <div className="col-span-7 flex min-h-0 flex-col border-l border-t border-[#ececef] lg:row-span-2">
       <section data-tour="pr-badges" className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-4`}>
         <Head t={`Dine badges (${earned} af ${BADGES_TOTAL})`} more="Se dine certifikater" href="/certifikater" />
-        {/* Three rows visible, the rest scrolls inside. */}
-        <div className="mt-3 grid min-h-0 flex-1 auto-rows-[calc((100%-1.5rem)/3)] grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
+        {/* Two rows visible (smaller, Marco 2026-12-06), the rest scrolls inside. */}
+        <div className="mt-3 grid min-h-0 flex-1 auto-rows-[calc((100%-0.75rem)/2)] grid-cols-6 gap-3 overflow-y-auto [scrollbar-width:none]">
           {BADGES.map(({ t, Icon, tone }) => (
-            <div key={t} className="flex flex-col items-center justify-center gap-2.5">
-              <HexBadge Icon={Icon} tone={tone} size={50} />
-              <b className={`px-1 text-center text-[12.5px] font-bold leading-tight ${tone === "lock" ? "text-heading/50" : ""}`}>{t}</b>
+            <div key={t} className="flex flex-col items-center justify-center gap-1.5">
+              <HexBadge Icon={Icon} tone={tone} size={42} />
+              <b className={`px-1 text-center text-[12px] font-bold leading-tight ${tone === "lock" ? "text-heading/50" : ""}`}>{t}</b>
             </div>
           ))}
         </div>
