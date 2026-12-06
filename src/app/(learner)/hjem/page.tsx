@@ -24,7 +24,7 @@ async function Content() {
 
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
-    <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+    <div data-pf-cream className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-5rem)]">
       {/* Miwa chat card in the left half, where the "Fortsæt lektion" card was (Marco 2026-12-06). */}
       <div className="grid min-h-[140px] flex-1 gap-5 lg:max-h-[250px] lg:grid-cols-[1.75fr_1fr]">
         <div data-tour="miwa-kort" className="min-h-[150px]"><MiwaKort /></div>
