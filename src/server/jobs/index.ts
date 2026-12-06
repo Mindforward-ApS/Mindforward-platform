@@ -10,6 +10,7 @@ import { ownerDigestJob } from "./digest-owner-daily";
 import { retentionPurgeMiscJob } from "./retention-purge-misc";
 import { retentionPurgePromptTextJob } from "./retention-purge-prompt-text";
 import { sandboxExpireJob } from "./sandbox-expire";
+import { reviewScheduleJob } from "./review-schedule";
 
 export { inngest } from "./client";
-export const functions = [helloJob, retentionPurgePromptTextJob, stripeEventJob, withdrawalJob, sandboxExpireJob, consentExpireUnconfirmedJob, ...contentFunctions, certificateCheckJob, gdprEraseUserJob, reportGenerateJob, monthlyComposeCyclesJob, monthlyAssignUsersJob, monthlyRemindersJob, marketingNurtureJob, aiBudgetWatchJob, ownerDigestJob, retentionPurgeMiscJob];
+export const functions = [helloJob, retentionPurgePromptTextJob, stripeEventJob, withdrawalJob, sandboxExpireJob, consentExpireUnconfirmedJob, ...contentFunctions, certificateCheckJob, gdprEraseUserJob, reportGenerateJob, monthlyComposeCyclesJob, monthlyAssignUsersJob, monthlyRemindersJob, marketingNurtureJob, aiBudgetWatchJob, ownerDigestJob, retentionPurgeMiscJob, reviewScheduleJob];

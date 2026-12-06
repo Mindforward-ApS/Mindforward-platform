@@ -1,0 +1,158 @@
+"use client";
+
+// Unlock experience (spec 5.2), mounted once in the learner layout:
+// - COMMON badge → toast at the top for ~3 s, never interrupts.
+// - RARE badge and level up → full scene (dark overlay, pop, orange confetti, "Kun X % har denne", Del på LinkedIn /
+//   Fortsæt, Miwa).
+// - Afterwards the badge flies to the badge counter (data-badge-target) and the counter hops.
+// - One at a time from the queue; every unlock is also announced as text in a polite live region.
+// - Calm mode (setting or prefers-reduced-motion) removes all movement.
+// Also applies the accessibility preferences to <html> so they hold everywhere.
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { LinkedinLogoIcon, TrophyIcon } from "@phosphor-icons/react";
+import { markBadgesSeen } from "@/app/(learner)/gamification-actions";
+import { HexBadge, toneFor } from "./HexBadge";
+import { gamification, useCalm, useGamification, type QueueItem } from "./store";
+import { ORANGE_AA } from "./tokens";
+
+const TOAST_MS = 3200;
+
+function useApplyPrefs() {
+  const prefs = useGamification((s) => s.prefs);
+  useEffect(() => {
+    const el = document.documentElement;
+    el.toggleAttribute("data-a11y-large", prefs.largeText);
+    el.toggleAttribute("data-a11y-contrast", prefs.highContrast);
+    el.toggleAttribute("data-a11y-dyslexia", prefs.dyslexia);
+    el.toggleAttribute("data-a11y-calm", prefs.calm);
+  }, [prefs]);
+}
+
+/** Moves a copy of the badge from `from` to the counter, then calls done. Skipped in calm mode. */
+function flyToCounter(from: DOMRect | null, icon: string, calm: boolean, done: () => void) {
+  const target = document.querySelector<HTMLElement>("[data-badge-target]");
+  const to = target?.getBoundingClientRect();
+  if (calm || !from || !to || to.width === 0) return done();
+  const ghost = document.createElement("div");
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.className = "gm-fly";
+  ghost.dataset.icon = icon;
+  Object.assign(ghost.style, { left: `${from.left + from.width / 2 - 20}px`, top: `${from.top + from.height / 2 - 22}px` });
+  document.body.appendChild(ghost);
+  requestAnimationFrame(() => {
+    ghost.style.transform = `translate(${to.left + to.width / 2 - (from.left + from.width / 2)}px, ${to.top + to.height / 2 - (from.top + from.height / 2)}px) scale(.35)`;
+    ghost.style.opacity = "0.2";
+  });
+  window.setTimeout(() => {
+    ghost.remove();
+    done();
+  }, 720);
+}
+
+function Toast({ item, onDone }: { item: Extract<QueueItem, { kind: "badge" }>; onDone: (r: DOMRect | null) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const done = useRef(onDone);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    done.current = onDone;
+  });
+  useEffect(() => {
+    if (paused) return;
+    const t = window.setTimeout(() => done.current(ref.current?.getBoundingClientRect() ?? null), TOAST_MS);
+    return () => window.clearTimeout(t);
+  }, [paused]);
+  return (
+    <div
+      ref={ref}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="gm-toast pointer-events-auto fixed left-1/2 top-4 z-[80] flex -translate-x-1/2 items-center gap-3 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white py-2.5 pl-3 pr-5 text-heading shadow-[0_18px_40px_-12px_rgba(26,15,12,.35)]"
+    >
+      <HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={40} />
+      <div className="leading-tight">
+        <p className="text-[12.5px] font-semibold text-[#A93A0C]">Badge låst op</p>
+        <p className="text-[15px] font-bold">{item.badge.name}</p>
+      </div>
+    </div>
+  );
+}
+
+const CONFETTI = Array.from({ length: 36 }, (_, i) => i);
+
+function Scene({ item, calm, onDone }: { item: QueueItem; calm: boolean; onDone: (r: DOMRect | null) => void }) {
+  const go = useRef<HTMLButtonElement>(null);
+  const share = useRef<HTMLAnchorElement>(null);
+  const badge = useRef<HTMLDivElement>(null);
+  const close = () => onDone(badge.current?.getBoundingClientRect() ?? null);
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null;
+    go.current?.focus();
+    return () => prev?.focus?.();
+  }, []);
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") close();
+    if (e.key === "Tab") {
+      // Focus stays in the dialog: two buttons.
+      e.preventDefault();
+      (document.activeElement === go.current ? share.current : go.current)?.focus();
+    }
+  };
+  const isLevel = item.kind === "level";
+  const title = isLevel ? item.level.title : item.badge.name;
+  const url = typeof window === "undefined" ? "" : `${window.location.origin}/praestationer`;
+  const linkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  return (
+    <div className="fixed inset-0 z-[90] grid place-items-center bg-[#1a0f0c]/80 p-4" onKeyDown={onKey}>
+      {!calm && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          {CONFETTI.map((i) => <span key={i} className="gm-confetti" style={{ left: `${(i * 97) % 100}%`, animationDelay: `${(i % 9) * 0.09}s`, background: ["#FFC542", "#FF7A2F", "#EC333B", "#FF9A3C"][i % 4] }} />)}
+        </div>
+      )}
+      <div role="dialog" aria-modal="true" aria-labelledby="gm-scene-title" aria-describedby="gm-scene-desc" className="relative w-full max-w-[420px] rounded-[24px] bg-pf-white px-8 pb-7 pt-9 text-center text-heading">
+        <Image src="/img/miwa-star.webp" alt="Miwa" width={72} height={72} className="absolute -top-9 right-6 size-[72px] object-contain" />
+        <div ref={badge} className={`mx-auto grid w-fit place-items-center ${calm ? "" : "gm-pop"}`}>
+          {isLevel ? <span className="grid size-[104px] place-items-center rounded-full text-pf-white" style={{ background: ORANGE_AA }}><TrophyIcon size={46} weight="fill" /></span> : <HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={104} />}
+        </div>
+        <p className="mt-5 text-[13px] font-bold uppercase tracking-[0.08em] text-[#A93A0C]">{isLevel ? "Nyt niveau" : "Sjældent badge"}</p>
+        <h2 id="gm-scene-title" className="mt-1 text-[26px] font-extrabold leading-tight tracking-[-0.02em]">{title}</h2>
+        <p id="gm-scene-desc" className="mt-1.5 text-[14.5px] text-heading/70">
+          {isLevel ? `Du er nu på niveau ${item.level.nr}.` : `Kun ${item.badge.sharePct ?? 1} % har denne.`}
+        </p>
+        <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+          <a ref={share} href={linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+            <LinkedinLogoIcon size={17} weight="fill" />Del på LinkedIn<span className="sr-only"> (åbner i en ny fane)</span>
+          </a>
+          <button ref={go} type="button" onClick={close} className="inline-flex h-11 flex-1 items-center justify-center rounded-full px-6 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE_AA }}>Fortsæt</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function GamificationLayer() {
+  useApplyPrefs();
+  const calm = useCalm();
+  const head = useGamification((s) => s.queue[0]);
+  const said = useGamification((s) => s.said);
+  const busy = useRef(false);
+
+  const finish = (item: QueueItem) => (rect: DOMRect | null) => {
+    if (busy.current) return;
+    busy.current = true;
+    const icon = item.kind === "badge" ? item.badge.icon : "Trophy";
+    flyToCounter(rect, icon, calm || item.kind === "level", () => {
+      busy.current = false;
+      gamification.shift();
+      if (item.kind === "badge") void markBadgesSeen([item.badge.id]);
+    });
+  };
+
+  return (
+    <>
+      <div aria-live="polite" aria-atomic="true" className="sr-only" data-testid="gm-announcer">{said}</div>
+      {head && head.kind === "badge" && head.badge.tier === "COMMON" && <Toast key={head.key} item={head} onDone={finish(head)} />}
+      {head && (head.kind === "level" || head.badge.tier === "RARE") && <Scene key={head.key} item={head} calm={calm} onDone={finish(head)} />}
+    </>
+  );
+}

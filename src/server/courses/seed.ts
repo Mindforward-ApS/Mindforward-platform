@@ -37,7 +37,8 @@ export async function seedCourses(db: PrismaClient, file: CourseFile = loadCours
       counts.tests++;
 
       for (const [mi, m] of l.modules.entries()) {
-        const moduleData = { levelId: level.id, nr: m.nr, title: m.title, description: m.description, status: STATUS[m.status], sortOrder: mi };
+        const mission = m.mission ? ({ ...m.mission, reviewQuestionIds: m.reviewQuestionIds ?? [] } as Prisma.InputJsonObject) : Prisma.DbNull;
+        const moduleData = { levelId: level.id, nr: m.nr, title: m.title, description: m.description, status: STATUS[m.status], mission, sortOrder: mi };
         const mod = await db.courseModule.upsert({ where: { slug: m.id }, create: { slug: m.id, ...moduleData }, update: moduleData, select: { id: true } });
         counts.modules++;
 

@@ -1240,15 +1240,174 @@
               "nr": 2,
               "title": "Din første samtale",
               "description": "Skriv din første prompt, ret svaret, og forstå, hvorfor Claude nogle gange siger nej.",
-              "status": "kommer-snart",
+              "status": "klar",
               "lessons": [
                 {
                   "id": "claude-l02-01",
                   "nr": "2.1",
                   "title": "Prompting – hvad er det?",
-                  "minutes": 5,
+                  "minutes": 6,
                   "badges": [],
-                  "status": "kommer-snart"
+                  "status": "klar",
+                  "content": {
+                    "know": [
+                      "En prompt er den besked, du skriver til Claude. Prompting betyder at skrive den besked, så du får et svar, du kan bruge.",
+                      "Claude kender ikke dig, dit job eller din opgave. Det ved kun det, der står i din prompt. Skriver du kort og generelt, får du et kort og generelt svar.",
+                      "En god prompt har tre dele. En rolle: hvem skal Claude være? En opgave: hvad skal Claude gøre? Et format: hvordan skal svaret se ud, fx tre punkter eller en mail på fem linjer?",
+                      "Du behøver ikke skrive langt. Én sætning med de tre dele er ofte nok. Er svaret ikke godt nok, så skriv bare, hvad der skal ændres."
+                    ],
+                    "tryIt": {
+                      "where": "oevemiljoe",
+                      "text": "Byg en prompt med rolle, opgave og format i øvemiljøet, og se forskellen på svaret.",
+                      "prefill": "Du er en erfaren sælger. Skriv en kort opfølgningsmail til en kunde efter et møde. Brug fem linjer og en venlig tone.",
+                      "fallbackText": "Åbn Claude, og skriv en prompt med en rolle, en opgave og et format."
+                    },
+                    "quiz": {
+                      "question": "Hvilke tre dele gør en prompt god?",
+                      "options": [
+                        "Rolle, opgave og format",
+                        "Høflighed, længde og emojis",
+                        "Navn, dato og underskrift"
+                      ],
+                      "correctIndex": 0
+                    },
+                    "flow": {
+                      "roleHooks": {
+                        "default": "For dig: svar, du kan bruge med det samme, i stedet for svar, du skal skrive om.",
+                        "SALES": "For dig som sælger: hurtigere tilbud og mails, der lyder som dig.",
+                        "HR": "For dig i HR: jobopslag og svar til medarbejdere, der rammer tonen første gang.",
+                        "FINANCE": "For dig i økonomi: korte forklaringer af tal, som andre forstår.",
+                        "CUSTOMER_SERVICE": "For dig i kundeservice: svar til kunder, der er venlige og præcise.",
+                        "LEADERSHIP": "For dig som leder: klare beskeder til dit team på kortere tid.",
+                        "OPERATIONS": "For dig i drift: tjeklister og vejledninger, der er lige til at bruge.",
+                        "OTHER": "For dig: svar, du kan bruge med det samme, i stedet for svar, du skal skrive om."
+                      },
+                      "content": {
+                        "bullets": [
+                          "En prompt er den besked, du skriver til Claude.",
+                          "Claude ved kun det, der står i din prompt.",
+                          "En god prompt har tre dele: rolle, opgave og format.",
+                          "Rolle: hvem skal Claude være?",
+                          "Opgave: hvad skal Claude gøre?",
+                          "Format: hvordan skal svaret se ud?",
+                          "Passer svaret ikke, så skriv, hvad der skal ændres."
+                        ],
+                        "short": [
+                          "En prompt er den besked, du skriver til Claude. Prompting betyder at skrive den besked, så du får et svar, du kan bruge.",
+                          "Claude kender ikke dig, dit job eller din opgave. Det ved kun det, der står i din prompt. Skriver du kort og generelt, får du et kort og generelt svar.",
+                          "En god prompt har tre dele. En rolle: hvem skal Claude være? En opgave: hvad skal Claude gøre? Et format: hvordan skal svaret se ud, fx tre punkter eller en mail på fem linjer?",
+                          "Du behøver ikke skrive langt. Én sætning med de tre dele er ofte nok. Er svaret ikke godt nok, så skriv bare, hvad der skal ændres."
+                        ],
+                        "long": [
+                          "En prompt er den besked, du skriver til Claude. Det kan være et spørgsmål, en opgave eller et stykke tekst, du vil have hjælp til. Prompting betyder at skrive den besked, så du får et svar, du kan bruge med det samme.",
+                          "Claude er en sprogmodel. Det betyder, at Claude skriver det svar, der passer bedst til det, du har skrevet. Claude kender ikke dig, din virksomhed eller din kunde. Det ved kun det, der står i din prompt. Derfor giver en kort og generel prompt også et kort og generelt svar.",
+                          "Den første del er rollen. Rollen fortæller Claude, hvem det skal være, fx ”Du er en erfaren sælger” eller ”Du er min assistent”. Rollen påvirker ordvalg, tone og hvad Claude lægger vægt på.",
+                          "Den anden del er opgaven. Opgaven fortæller, hvad Claude skal gøre, og gerne for hvem: ”Skriv en opfølgningsmail til en kunde efter vores møde i går.” Jo mere konkret opgaven er, jo mindre skal Claude gætte.",
+                          "Den tredje del er formatet. Formatet fortæller, hvordan svaret skal se ud: ”fem linjer”, ”tre punkter”, ”en tabel” eller ”en venlig og uformel tone”. Uden format bestemmer Claude selv, og så bliver svaret tit for langt.",
+                          "Du behøver ikke skrive langt. Én sætning med de tre dele er ofte nok. Og du kan altid fortsætte samtalen: Skriv ”gør det kortere” eller ”mere uformelt”, så retter Claude svaret til. Det er helt normalt at bruge to eller tre beskeder, før svaret sidder.",
+                          "Husk: Del aldrig personoplysninger eller fortrolige tal i en prompt, medmindre din arbejdsplads har sagt, at det er i orden. Det lærer du mere om i modul 4."
+                        ]
+                      },
+                      "video": {
+                        "url": null,
+                        "captions": null,
+                        "chapters": [
+                          {
+                            "at": 0,
+                            "title": "Hvad er en prompt?"
+                          },
+                          {
+                            "at": 40,
+                            "title": "De tre dele"
+                          },
+                          {
+                            "at": 95,
+                            "title": "Ret svaret til"
+                          }
+                        ],
+                        "transcript": [
+                          "Hej, jeg hedder Sofia. I den her lektion ser vi på prompting.",
+                          "En prompt er den besked, du skriver til Claude. Claude ved kun det, der står i din prompt.",
+                          "En god prompt har tre dele: en rolle, en opgave og et format.",
+                          "Rollen siger, hvem Claude skal være. Opgaven siger, hvad Claude skal gøre. Formatet siger, hvordan svaret skal se ud.",
+                          "Og passer svaret ikke helt, så skriv bare, hvad der skal ændres. Det er helt normalt."
+                        ]
+                      },
+                      "tutorLines": {
+                        "learn": "Vælg den måde, du lærer bedst på. Du kan skifte når som helst.",
+                        "practice": "Prøv at bygge en prompt. Start med en rolle.",
+                        "quiz": "Tag den med ro. Der er ingen tid, og du kan prøve igen.",
+                        "done": "Flot! Nu ved du, hvad en god prompt består af.",
+                        "wrong": "Ikke helt. Tænk på øvelsen: hvad gjorde svaret bedre?",
+                        "right": "Rigtigt!",
+                        "formatSwitch": "Godt valg. Indholdet er det samme."
+                      },
+                      "practice": {
+                        "id": "prompt-tre-dele",
+                        "kind": "prompt-builder",
+                        "instruction": "Byg en prompt, der beder om en opfølgningsmail til en kunde. Brug chipsene, eller skriv selv. Send den, og se svaret.",
+                        "parts": [
+                          {
+                            "id": "role",
+                            "label": "Rolle",
+                            "example": "Du er en erfaren sælger.",
+                            "help": "Hvem skal Claude være?"
+                          },
+                          {
+                            "id": "task",
+                            "label": "Opgave",
+                            "example": "Skriv en opfølgningsmail til en kunde efter vores møde i går om et nyt lagersystem.",
+                            "help": "Hvad skal Claude gøre, og for hvem?"
+                          },
+                          {
+                            "id": "format",
+                            "label": "Format",
+                            "example": "Brug højst fem linjer og en venlig tone.",
+                            "help": "Hvordan skal svaret se ud?"
+                          }
+                        ],
+                        "requiredParts": [
+                          "role",
+                          "format"
+                        ],
+                        "minSends": 1,
+                        "blockedReason": "Send en prompt med rolle og format",
+                        "systemPrompt": "Eleven øver sig i at skrive prompts med tre dele: rolle, opgave og format. Svar på elevens prompt, som en assistent ville. Mangler prompten en rolle eller et format, så giv et generelt, lidt langt og upersonligt svar, der viser, hvorfor delene mangler. Har prompten både rolle, opgave og format, så giv et kort, brugbart svar, der følger formatet præcist. Brug pladsholdere som [kundens navn] og [dit navn]. Højst 120 ord.",
+                        "fallback": {
+                          "generic": "Her er et forslag til en mail:\n\nKære kunde\n\nTak for mødet. Det var godt at tale sammen. Vi har talt om mange ting, og jeg håber, at du fik svar på dine spørgsmål. Hvis du har flere spørgsmål, er du velkommen til at kontakte mig. Vi ser frem til at høre fra dig og til et eventuelt videre samarbejde.\n\nMed venlig hilsen",
+                          "good": "Hej [kundens navn]\n\nTak for et godt møde i går om det nye lagersystem.\nSom aftalt sender jeg et overblik over løsningen og prisen i morgen.\nSkal vi finde 20 minutter i næste uge til at gennemgå det?\n\nVenlig hilsen\n[dit navn]"
+                        },
+                        "tips": {
+                          "role": "Lidt generisk. Tilføj en rolle.",
+                          "task": "Hvad skal Claude gøre? Tilføj en opgave.",
+                          "format": "Svaret blev langt. Tilføj et format, fx fem linjer."
+                        },
+                        "success": "Se forskellen! Med rolle, opgave og format fik du et svar, du kan bruge."
+                      },
+                      "quiz": [
+                        {
+                          "question": "Hvilke tre dele gør en prompt god?",
+                          "options": [
+                            "Rolle, opgave og format",
+                            "Høflighed, længde og emojis",
+                            "Navn, dato og underskrift"
+                          ],
+                          "correctIndex": 0,
+                          "explanation": "Tænk på øvelsen: svaret blev bedre, da du tilføjede rolle, opgave og format."
+                        },
+                        {
+                          "question": "Dit svar fra Claude blev alt for langt. Hvad tilføjer du til prompten?",
+                          "options": [
+                            "En rolle",
+                            "Et format, fx ”højst fem linjer”",
+                            "Ordet ”venligst”"
+                          ],
+                          "correctIndex": 1,
+                          "explanation": "Tænk på øvelsen: formatet bestemmer, hvordan svaret ser ud, og hvor langt det bliver."
+                        }
+                      ]
+                    }
+                  }
                 },
                 {
                   "id": "claude-l02-02",
@@ -1282,6 +1441,16 @@
                   "badges": [],
                   "status": "kommer-snart"
                 }
+              ],
+              "mission": {
+                "title": "Brug Claude til dit næste mødereferat",
+                "description": "Næste gang du har holdt et møde, så giv Claude dine stikord. Skriv en prompt med rolle, opgave og format, fx: ”Du er min assistent. Lav et kort referat af stikordene herunder. Brug tre punkter: beslutninger, opgaver og næste møde.” Ret svaret til, og send det.",
+                "minutesSaved": 15,
+                "xp": 40
+              },
+              "reviewQuestionIds": [
+                "claude-l02-01#0",
+                "claude-l02-01#1"
               ]
             },
             {

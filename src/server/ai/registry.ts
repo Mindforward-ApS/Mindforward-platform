@@ -5,6 +5,7 @@ import { contentClassifyPromptV1, contentDraftPromptV1, contentVerifyPromptV1 } 
 import { supportAgentV1 } from "./prompts/support-agent.v1";
 import { connectorDemoV1 } from "./prompts/connector-demo.v1";
 import { sofiaAssessV1, sofiaHintV1, sofiaReplyV1 } from "./prompts/sofia-tutor.v1";
+import { practiceExerciseV1 } from "./prompts/practice-exercise.v1";
 
 // Prompt registry (docs/02 § 6): all versions per key + the active one. ACTIVE is config, so a prompt can be rolled
 // back by changing one line (later: a FeatureFlag value) without touching call sites.
@@ -20,6 +21,7 @@ const PROMPTS: Record<string, Record<string, PromptDefinition>> = {
   "sofia-reply": { v1: sofiaReplyV1 },
   "sofia-assess": { v1: sofiaAssessV1 },
   "sofia-hint": { v1: sofiaHintV1 },
+  "practice-exercise": { v1: practiceExerciseV1 },
 };
 
 const ACTIVE: Record<string, string> = {
@@ -33,6 +35,7 @@ const ACTIVE: Record<string, string> = {
   "sofia-reply": "v1",
   "sofia-assess": "v1",
   "sofia-hint": "v1",
+  "practice-exercise": "v1",
 };
 
 export class UnknownPromptError extends Error {}

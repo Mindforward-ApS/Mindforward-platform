@@ -13,6 +13,8 @@ import { getCourseOverview, getLesson, isCourseSlug } from "@/server/courses/ser
 import { LAB_KURSER, lockedBy } from "@/components/platform/kurser/lab-kurser";
 import { Laast } from "@/components/platform/lektion/Laast";
 import { db } from "@/server/db";
+import { LessonFlow } from "@/components/platform/lektionsflow/LessonFlow";
+import { getLessonFlow } from "@/server/lessonflow/service";
 
 // Lektion in the new look (Marco 2026-12-01 reference): video frame, module lessons, tabs; the check questions are
 // answered together in the module quiz (/forloeb/[spor]/modul/[modul]). Only lessons with status "klar" open; locked lessons keep greb's locked notice.
@@ -25,6 +27,10 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${lektion}`);
   const learner = firstName(ctx.user.name);
   const t = getMessages().courses;
+  // Lesson flow v2 (Marco 2026-12-06): lessons with a `flow` in their content get the four-step flow; others keep
+  // the lesson page below unchanged.
+  const flow = await getLessonFlow(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }, spor, lektion, ctx.membership.jobRole);
+  if (flow.kind === "ok") return <div data-pf-cream><LessonFlow v={flow.view} /></div>;
   const found = await getLesson(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }, spor, lektion);
   if (found.kind === "missing") notFound();
   if (found.kind === "locked") {

@@ -2,6 +2,7 @@ import "server-only";
 import type { CourseContentStatus, PrismaClient } from "@/generated/prisma/client";
 import { isCorrectAnswer } from "@/lib/course-quiz";
 import { lessonContentSchema, type LessonContent } from "@/lib/schemas/course";
+import { afterLessonCompleted } from "@/server/lessonflow/service";
 
 // Forløb (ChatGPT, Claude, Copilot): read models for the overview and lesson pages, and lesson completion.
 // Progress is per user, per organization (the active membership, like Assignment) and per course.
@@ -223,6 +224,8 @@ export async function answerLesson(db: PrismaClient, owner: Owner, lessonSlug: s
       create: { organizationId: owner.organizationId, userId: owner.userId, lessonId: lesson.id, courseId: lesson.module.level.courseId },
       update: {},
     });
+    // Gamification v1: XP, badges, module/course completion (idempotent, so answering again changes nothing).
+    await afterLessonCompleted(db, owner, lesson.id);
   }
   return { ok: true, correct };
 }
