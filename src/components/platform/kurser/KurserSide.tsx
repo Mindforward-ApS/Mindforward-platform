@@ -1,12 +1,13 @@
 "use client";
 
-// Kurser (Marco 2026-11-30): page heading like Udforsk/Præstationer, a wide "Fortsæt hvor du slap" card with a small
-// learning-time card beside it, then every course as the same card as "Fortsæt læringen" on the dashboard, in a grid
+// Kurser (Marco 2026-11-30): page heading like Udforsk/Præstationer, a wide "Fortsæt hvor du slap" card with the
+// dashboard's Læringstid card beside it (2026-12-06), then every course as the same card as "Fortsæt læringen" on the dashboard, in a grid
 // with status filters. Real data; example courses (marked) only when the database has none.
 import Link from "next/link";
 import { useState } from "react";
 import { ChatCircleDotsIcon, LockSimpleIcon, MicrosoftOutlookLogoIcon, PlayIcon, SparkleIcon } from "@phosphor-icons/react";
 import { LAB_KURSER } from "./lab-kurser";
+import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import { fmtMin, type LearningDay, type OverblikCourse } from "./Overblik";
 
 const LOOK: Record<string, { bg: string; fg: string; Icon: typeof SparkleIcon; d: string }> = {
@@ -20,25 +21,17 @@ const EXAMPLE: OverblikCourse[] = [
   { slug: "chatgpt", title: "ChatGPT i hverdagen", level: "Begynder", status: "Ikke startet", p: 0, done: 0, total: 8, minutes: 80, modules: [], nextHref: null },
   { slug: "copilot", title: "Copilot i Microsoft 365", level: "Begynder", status: "Færdig", p: 100, done: 6, total: 6, minutes: 60, modules: [], nextHref: null },
 ];
-// Example minutes for the last 7 days, labelled with the real weekdays so today is always the last bar.
-const DOW = ["Søn", "Man", "Tir", "Ons", "Tor", "Fre", "Lør"];
-const EXAMPLE_MINUTES = [25, 40, 15, 55, 30, 0, 20];
-const exampleDays = (): LearningDay[] => EXAMPLE_MINUTES.map((minutes, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return { label: DOW[d.getDay()], minutes }; });
 const FILTERS = ["Alle", "I gang", "Ikke startet", "Færdig"] as const;
 
 
 export function KurserSide({ courses: real, days: realDays }: { courses: OverblikCourse[]; days: LearningDay[] }) {
   // The same courses as the dashboard, with their pictures (Marco 2026-11-30). Real course data comes later.
-  void real; void EXAMPLE;
-  const demo = true;
+  // Real learning days are not shown yet: the Læringstid card uses example minutes like the dashboard.
+  void real; void EXAMPLE; void realDays;
   const courses: (OverblikCourse & { img?: string; d?: string; locked?: string })[] = LAB_KURSER.map((k, i) => ({ locked: k.locked ? LAB_KURSER[i - 1].t : undefined, slug: k.slug, title: k.t, d: k.d, img: k.img || undefined, level: "Begynder", status: k.done === 0 ? "Ikke startet" : k.done >= k.total ? "Færdig" : "I gang", p: Math.round((k.done / k.total) * 100), done: k.done, total: k.total, minutes: k.min, modules: [], nextHref: k.href }));
-  const days = demo || realDays.every((d) => d.minutes === 0) ? exampleDays() : realDays.slice(-7);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("Alle");
   const current = courses.find((c) => c.status === "I gang") ?? courses.find((c) => c.status === "Ikke startet" && !c.locked);
   const shown = courses.filter((c) => filter === "Alle" || c.status === filter);
-  const GOAL = 20, LAST_WEEK = 145;
-  const total = days.reduce((s, d) => s + d.minutes, 0), max = Math.max(GOAL * 1.4, ...days.map((d) => d.minutes));
-  const delta = total - LAST_WEEK;
   const href = (c: OverblikCourse) => c.nextHref ?? `/forloeb/${c.slug}`;
 
   return (
@@ -62,31 +55,8 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
             </Link>
           );
         })()}
-        {/* Learning time */}
-        <div data-tour="ku-tid" className="flex flex-col rounded-[20px] bg-pf-white p-5">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-[15px] font-semibold">Læringstid</h2>
-            <span className="text-[12px] text-pf-muted">Seneste 7 dage</span>
-          </div>
-          {/* Total, compared with last week (Marco 2026-11-30, option 3). Example figure until real history exists. */}
-          <div className="mt-1 flex items-baseline gap-2">
-            <b className="text-[26px] font-bold tracking-[-0.02em]">{fmtMin(total)}</b>
-            <span className={`text-[12.5px] font-semibold ${delta >= 0 ? "text-[#2f9b67]" : "text-[#EC333B]"}`}>{delta >= 0 ? "+" : "−"}{fmtMin(Math.abs(delta))} fra sidste uge</span>
-          </div>
-          {/* Bars with the daily goal as a dashed line (option 1): days that reach the goal are orange, the rest grey.
-              Hover shows the minutes. */}
-          <div className="relative mt-auto flex h-[88px] items-end gap-2 pt-3">
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 z-[1] border-t border-dashed border-[#141416]/30" style={{ bottom: `${18 + 16 + (GOAL / max) * 48}px` }} />
-            <span className="pointer-events-none absolute right-0 z-[1] -translate-y-full pb-0.5 text-[10px] font-semibold text-[#141416]/50" style={{ bottom: `${18 + 16 + (GOAL / max) * 48}px` }}>Mål {GOAL} min</span>
-            {days.map((d, i) => (
-              <div key={i} className="group relative flex flex-1 flex-col items-center gap-1">
-                <span className={`flex w-full items-start justify-center rounded-t-[6px] pt-1 text-[9.5px] font-bold leading-none ${d.minutes >= GOAL ? "text-white" : "text-[#141416]/55"}`} style={{ height: d.minutes === 0 ? "3px" : `${16 + (d.minutes / max) * 48}px`, background: d.minutes >= GOAL ? "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" : "var(--pf-f3eeeb)" }} title={`${d.label}: ${d.minutes} min`}>{d.minutes > 0 && `${d.minutes} min`}</span>
-                {d.minutes === 0 && <span className="-order-1 text-[9.5px] font-bold leading-none text-[#141416]/45">0 min</span>}
-                <span className={`text-[10.5px] ${i === days.length - 1 ? "font-bold text-[#141416]" : "text-pf-muted"}`}>{d.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Learning time: the same card as on the dashboard (Marco 2026-12-06). */}
+        <div data-tour="ku-tid" className="min-h-0 min-w-0"><Laeringstid /></div>
       </section>
 
       <section data-tour="ku-alle" className="flex min-h-0 flex-1 flex-col">
