@@ -69,7 +69,7 @@ async function Content() {
                     <span className="relative h-[clamp(40px,7.5vh,68px)] w-[clamp(72px,13.3vh,120px)] shrink-0 overflow-hidden rounded-[12px]"><Image src={k.img} alt="" fill sizes="120px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} /></span>
                     <span className="min-w-0 flex-1">
                       <b className="block truncate text-[15.5px] font-semibold">{k.t}</b>
-                      <span className="mt-1.5 flex items-center gap-3"><span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span><b className="w-12 text-right text-[15px] tabular-nums">{p}%</b>{done && <CheckIcon size={16} weight="bold" className="text-[#FF7A2F]" />}</span>
+                      <span className="mt-1.5 flex items-center gap-3"><span className="h-2 w-[clamp(110px,45%,240px)] shrink-0 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span><b className="text-[15px] tabular-nums">{p}%</b>{done && <CheckIcon size={16} weight="bold" className="text-[#FF7A2F]" />}{!done && !k.locked && p > 0 && <span className="text-[13.5px] font-semibold text-[#d9541e]">Fortsæt</span>}</span>
                       <span className="mt-1 flex items-center gap-1.5 truncate text-[12.5px] text-heading/65"><PlayIcon size={11} />{sub}</span>
                     </span>
                   </Link>
