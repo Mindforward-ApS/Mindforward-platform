@@ -31,7 +31,7 @@ async function Content() {
 
       <div className="grid shrink-0 gap-5 lg:grid-cols-[1.75fr_1fr]">
         {/* Mine kurser: one box with arrows, three course cards per view (Marco 2026-12-06 reference, no book icon). */}
-        <MineKurserBoks courses={LAB_KURSER.map(({ slug, t, img, done, total, min, locked, href }) => ({ slug, t, img, done, total, min, locked, href }))} />
+        <MineKurserBoks courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
 
         {/* I dag */}
         <section className="lg:border-l lg:border-[#141416]/10 lg:pl-5">

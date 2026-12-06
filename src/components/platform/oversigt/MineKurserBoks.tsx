@@ -2,16 +2,16 @@
 
 // Mine kurser on the dashboard (Marco 2026-12-06, from his reference, without the book icon by the title): one white box
 // with the title and ‹ › arrows, two course cards per view that slide sideways. Each card: picture with a heart, the
-// title, a progress bar with the percent (and Fortsæt on the course in progress), and lessons · time under it.
+// title with its star rating, a progress bar with the percent (and Fortsæt on the course in progress), and lessons · time under it.
 // Example courses (LAB_KURSER) until real data is wired in.
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { CaretLeftIcon, CaretRightIcon, CheckIcon, ClockIcon, HeartIcon, ListChecksIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon, CheckIcon, ClockIcon, HeartIcon, ListChecksIcon, StarIcon } from "@phosphor-icons/react";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
-export interface KursusKort { slug: string; t: string; img: string; done: number; total: number; min: number; locked: boolean; href: string }
+export interface KursusKort { slug: string; t: string; img: string; done: number; total: number; min: number; stars: number; locked: boolean; href: string }
 
 export function MineKurserBoks({ courses }: { courses: KursusKort[] }) {
   const row = useRef<HTMLUListElement>(null);
@@ -41,7 +41,7 @@ export function MineKurserBoks({ courses }: { courses: KursusKort[] }) {
             <li key={k.slug} className="relative min-w-0 snap-start">
               <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full flex-col rounded-[14px] border border-[#ececef] p-2.5 transition hover:border-[#FF7A2F]/50">
                 <span className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[10px]"><Image src={k.img} alt="" fill sizes="320px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} /></span>
-                <b className="mt-2.5 block truncate px-0.5 text-[15px] font-semibold">{k.t}</b>
+                <span className="mt-2.5 flex items-center gap-2 px-0.5"><b className="min-w-0 flex-1 truncate text-[15px] font-semibold">{k.t}</b><span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold tabular-nums" aria-label={`${k.stars.toLocaleString("da-DK")} ud af 5 stjerner`}>{k.stars.toLocaleString("da-DK", { minimumFractionDigits: 1 })}<StarIcon size={15} weight="fill" className="text-[#FF7A2F]" /></span></span>
                 <span className="mt-2 flex items-center gap-2 px-0.5">
                   <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
                   <b className="text-[13.5px] tabular-nums text-heading">{p}%</b>
