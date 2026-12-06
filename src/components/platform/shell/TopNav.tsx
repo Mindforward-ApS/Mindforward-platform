@@ -39,7 +39,7 @@ const NOTES = [
   { t: "Sofia: Din næste lektion venter. Lektion 4 i Byg en app med Claude.", when: "For 10 minutter siden", href: "/forloeb/byg-en-app/4", nyt: true },
   { t: "Fra din leder: Gennemfør lektion 4 inden fredag.", when: "I dag kl. 08.30", href: "/forloeb/byg-en-app/4", nyt: true },
   { t: "Nyt badge låst op: Øvelsesmester.", when: "I går", href: "/praestationer", nyt: true },
-  { t: "Ny skabelon i Playbook: Svar på en klage.", when: "I går", href: "/playbook?p=klage", nyt: false },
+  { t: "Ny skabelon i Playbook: Svar på en klage.", when: "I går", href: "/playbook/prompts?vis=alle#klage", nyt: false },
   { t: "Tag en lektion i dag, så holder du din stime i live.", when: "2 dage siden", href: "/forloeb", nyt: false },
 ];
 
