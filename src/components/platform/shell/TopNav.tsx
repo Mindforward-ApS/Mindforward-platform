@@ -9,6 +9,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { MiwaButton } from "./MiwaPanel";
 import { TopSearch } from "./TopSearch";
+import { Velkomst } from "@/components/platform/oversigt/Velkomst";
 import {
   BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
   QuestionIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
@@ -85,6 +86,8 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
       <button type="button" onClick={() => setMobile(true)} aria-label="Åbn menu" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06] lg:hidden"><ListIcon size={22} /></button>
       <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-4 shrink-0 lg:hidden">{logo}</Link>
 
+      {/* Dashboard only: a welcome message on the left, above the Miwa card (Marco 2026-12-06). */}
+      {path === "/hjem" && <div className="hidden min-w-0 lg:-ml-1 lg:block"><Velkomst name={user?.name.split(/\s+/)[0] ?? ""} /></div>}
       <div className="flex min-w-0 flex-1 justify-end pl-4 pr-1"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
 
       {/* Right side: small icons only */}
