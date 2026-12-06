@@ -472,6 +472,13 @@ model User {
   certificateShares       CertificateShare[]
   workProfiles            WorkProfile[]
   connectorDemoRuns       ConnectorDemoRun[]
+  userBadges              UserBadge[]
+  badgeProgress           BadgeProgress[]
+  activityEvents          ActivityEvent[]
+  xpEntries               XpEntry[]
+  learnerPreference       LearnerPreference?
+  missionCheckIns         MissionCheckIn[]
+  reviewPrompts           ReviewPrompt[]
 
   @@map("user")
 }
@@ -1833,10 +1840,13 @@ model CourseModule {
   description String
   status      CourseContentStatus @default(COMING_SOON)
   sortOrder   Int                 @default(0)
+  mission     Json? // { title, description, minutesSaved, xp } — validated by src/lib/schemas/course.ts
   createdAt   DateTime            @default(now())
   updatedAt   DateTime            @updatedAt
 
-  lessons CourseLesson[]
+  lessons         CourseLesson[]
+  missionCheckIns MissionCheckIn[]
+  reviewPrompts   ReviewPrompt[]
 
   @@index([levelId, sortOrder])
   @@map("course_module")
@@ -1892,8 +1902,155 @@ model CourseLessonCompletion {
   lessonId       String
   lesson         CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   completedAt    DateTime     @default(now())
+  firstTryAll    Boolean? // every quiz question right on the first try (lesson flow v2; null for older lessons)
+  secondsSpent   Int? // time in the lesson flow (v2)
 
   @@unique([organizationId, userId, lessonId])
   @@index([organizationId, userId, courseId])
   @@map("course_lesson_completion")
+}
+
+// ─── Gamification v1 (Marco 2026-12-06): XP, levels, badges, missions, review ───────────────────────────────
+// Every row carries userId and, where it exists, organizationId (+ departmentId, reserved for later) so team
+// features can be built on the data later. Badge rules live in code: src/server/gamification/badge-rules.ts.
+
+enum BadgeTier {
+  COMMON
+  RARE
+}
+
+/// Badge catalogue. `id` is the stable slug ("ren-plade"); icon = Phosphor icon name drawn in the hex badge.
+model Badge {
+  id          String    @id
+  name        String
+  description String // how to unlock it, shown as the hint
+  icon        String
+  tier        BadgeTier @default(COMMON)
+  hidden      Boolean   @default(false)
+  active      Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  userBadges UserBadge[]
+  progress   BadgeProgress[]
+
+  @@map("badge")
+}
+
+model UserBadge {
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId        String
+  badge          Badge     @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  organizationId String?
+  unlockedAt     DateTime  @default(now())
+  seenAt         DateTime? // null = unlock not shown yet
+
+  @@id([userId, badgeId])
+  @@index([badgeId])
+  @@map("user_badge")
+}
+
+model BadgeProgress {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId   String
+  badge     Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  current   Int      @default(0)
+  target    Int
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, badgeId])
+  @@map("badge_progress")
+}
+
+/// One row per thing a learner did (LESSON_COMPLETED, QUIZ_PASSED, PRACTICE_SENT, MISSION_COMPLETED …).
+/// dedupeKey makes recordEvent idempotent: the same action twice is stored once.
+model ActivityEvent {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String?
+  departmentId   String?
+  type           String
+  payload        Json     @default("{}")
+  dedupeKey      String?
+  createdAt      DateTime @default(now())
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, type, createdAt])
+  @@index([organizationId, createdAt])
+  @@map("activity_event")
+}
+
+/// XP ledger. sourceKey is unique per user, so the same source never pays twice.
+model XpEntry {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String?
+  departmentId   String?
+  source         String // LESSON_COMPLETED, QUIZ_FIRST_TRY, MISSION_COMPLETED, REVIEW_ANSWERED
+  sourceKey      String
+  amount         Int
+  createdAt      DateTime @default(now())
+
+  @@unique([userId, sourceKey])
+  @@index([organizationId, createdAt])
+  @@map("xp_entry")
+}
+
+/// Per user, everywhere: learn format, reading depth and the accessibility panel.
+model LearnerPreference {
+  userId       String   @id
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  learnFormat  String   @default("read") // read | watch | listen
+  readDepth    String   @default("short") // bullets | short | long
+  ttsRate      Float    @default(1)
+  largeText    Boolean  @default(false)
+  highContrast Boolean  @default(false)
+  dyslexia     Boolean  @default(false)
+  calm         Boolean  @default(false)
+  updatedAt    DateTime @updatedAt
+
+  @@map("learner_preference")
+}
+
+/// Mission check-in after a module (feeds the time saver and, later, ROI reports per org/department).
+model MissionCheckIn {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  departmentId   String?
+  moduleId       String
+  module         CourseModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  outcome        String // good | okay | failed
+  minutesSaved   Int
+  note           String?
+  createdAt      DateTime     @default(now())
+
+  @@unique([userId, organizationId, moduleId])
+  @@index([organizationId, createdAt])
+  @@map("mission_check_in")
+}
+
+/// Review three days after a module: one question from the module, answered on the dashboard.
+model ReviewPrompt {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  moduleId       String
+  module         CourseModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  questionKey    String // "<lessonSlug>#<question index>"
+  dueAt          DateTime
+  answeredAt     DateTime?
+  correct        Boolean?
+  createdAt      DateTime     @default(now())
+
+  @@unique([userId, organizationId, moduleId])
+  @@index([dueAt])
+  @@map("review_prompt")
 }

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { seedBadges } from "@/server/gamification/seed";
 import { z } from "zod";
 import type { LicenseTier, Prisma, PrismaClient, TrackKey } from "@/generated/prisma/client";
 import { paidPlans } from "@/lib/config/plans";
@@ -123,5 +124,6 @@ export async function seedAll(db: PrismaClient, approved?: Set<string>) {
   const modules = await seedModules(db, approved);
   const contentSources = await seedContentSources(db);
   await seedConnectors(db);
-  return { tracks: TRACKS.length, plans: await db.plan.count({ where: { active: true } }), modules, contentSources, industries: await db.industry.count({ where: { isActive: true } }) };
+  const badges = await seedBadges(db);
+  return { badges, tracks: TRACKS.length, plans: await db.plan.count({ where: { active: true } }), modules, contentSources, industries: await db.industry.count({ where: { isActive: true } }) };
 }
