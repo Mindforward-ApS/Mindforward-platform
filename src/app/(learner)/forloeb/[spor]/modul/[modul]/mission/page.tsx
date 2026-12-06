@@ -36,7 +36,7 @@ async function Content({ params }: { params: Promise<{ spor: string; modul: stri
 
 export default function Page(props: PageProps<"/forloeb/[spor]/modul/[modul]/mission">) {
   return (
-    <div data-pf-cream>
+    <div data-pf-cream data-pf-dash>
       <Suspense>
         <Content params={props.params} />
       </Suspense>

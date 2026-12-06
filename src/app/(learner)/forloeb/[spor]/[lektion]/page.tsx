@@ -30,7 +30,7 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
   // Lesson flow v2 (Marco 2026-12-06): every lesson that can be opened uses the four-step flow (its own `flow`, or one
   // built from its content). The older lesson page below now only shows the locked notice.
   const flow = await getLessonFlow(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }, spor, lektion, ctx.membership.jobRole);
-  if (flow.kind === "ok") return <div data-pf-cream><LessonFlow v={flow.view} /></div>;
+  if (flow.kind === "ok") return <div data-pf-cream data-pf-dash><LessonFlow v={flow.view} /></div>;
   const found = await getLesson(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }, spor, lektion);
   if (found.kind === "missing") notFound();
   if (found.kind === "locked") {
@@ -105,7 +105,7 @@ async function DemoLesson({ spor, nr }: { spor: string; nr: number }) {
   if (!demo || !card || !l) notFound();
   // Lesson flow v2 on every Kurser lesson (Marco 2026-12-06), the example courses too.
   const flow = getDemoLessonFlow(spor, nr, ctx.membership.jobRole);
-  if (flow.kind === "ok") return <div data-pf-cream><LessonFlow v={flow.view} /></div>;
+  if (flow.kind === "ok") return <div data-pf-cream data-pf-dash><LessonFlow v={flow.view} /></div>;
   const base = `/forloeb/${spor}`;
   const quizHref = `${base}/modul/1`;
   return (

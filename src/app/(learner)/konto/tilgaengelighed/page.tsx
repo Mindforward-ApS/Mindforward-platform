@@ -23,7 +23,7 @@ async function Content() {
 
 export default function Page() {
   return (
-    <div data-pf-cream>
+    <div data-pf-cream data-pf-dash>
       <Suspense>
         <Content />
       </Suspense>
