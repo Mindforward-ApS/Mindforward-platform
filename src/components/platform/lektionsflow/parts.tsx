@@ -2,7 +2,6 @@
 
 // Small building blocks for lesson flow v2: Sofia's bubble (Sofia is the tutor in the courses, Marco 2026-12-06), the segmented step bar, typed text and keyboard-friendly
 // segmented controls (tablist / radiogroup with arrow keys).
-import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { CheckIcon } from "@phosphor-icons/react";
 import { ACCENT_TEXT, BAR } from "@/components/platform/gamification/tokens";
@@ -34,7 +33,7 @@ export function StepBar({ at }: { at: number }) {
 
 /** Sofia, the tutor in the courses: one short line per step, reacting to what the learner does. Polite live region.
  * `full`: Sofia full body in the grey beside the lesson, the speech bubble above her head (Marco 2026-12-07). */
-export function TutorBubble({ line, full = false }: { line: string; full?: boolean }) {
+export function TutorBubble({ line, full = false, figure }: { line: string; full?: boolean; figure?: ReactNode }) {
   const bubble = (
     <p aria-live="polite" className={`relative w-full rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[13.5px] leading-snug shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)] ${full ? "" : "min-w-0 flex-1"}`}>
       <b className="block text-[12px] font-bold" style={{ color: ACCENT_TEXT }}>Sofia</b>
@@ -47,7 +46,7 @@ export function TutorBubble({ line, full = false }: { line: string; full?: boole
     <div className="flex h-full min-h-0 flex-col items-center gap-3" data-testid="tutor">
       {bubble}
       <div className="relative min-h-0 w-full flex-1">
-        <Image src="/img/sofia-4.webp" alt="" fill sizes="250px" className="object-contain object-bottom" priority />
+        {figure}
       </div>
     </div>
   );

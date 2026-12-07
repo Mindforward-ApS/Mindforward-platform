@@ -16,6 +16,7 @@ import type { FlowView } from "@/server/lessonflow/service";
 import { Done, type DoneData } from "./Done";
 import { Learn } from "./Learn";
 import { StepBar, STEPS, TutorBubble } from "./parts";
+import { SofiaFigur, type SofiaMoment } from "./SofiaFigur";
 import { Practice, type PracticeState } from "./Practice";
 import { initialQuiz, Quiz, type QuizState } from "./Quiz";
 
@@ -46,6 +47,8 @@ export function LessonFlow({ v }: { v: FlowView }) {
   const lastQ = quiz.q === v.quiz.length - 1;
   const answered = quiz.answers[quiz.q] !== null;
   const blocked = step === 1 ? (practiceOk ? "" : v.practice.blockedReason) : step === 2 && !answered ? "Vælg det rigtige svar for at gå videre. Du kan prøve så mange gange, du vil." : "";
+  // Sofia's moments: wave when the lesson opens, celebrate on Gennemført, otherwise talk when her line changes.
+  const moment: { kind: SofiaMoment; key: string | number } = step === 3 ? { kind: "celebrate", key: "done" } : miwa === v.tutorLines.learn && step === 0 ? { kind: "wave", key: "open" } : { kind: "talk", key: miwa };
   const left = Math.max(0, Math.ceil(v.lesson.minutes * WEIGHT.slice(step).reduce((s, w) => s + w, 0)));
 
   const goStep = (s: number) => {
@@ -125,7 +128,7 @@ export function LessonFlow({ v }: { v: FlowView }) {
           {step === 3 && done && <Done d={done} calm={calm} />}
         </section>
         <aside className="hidden min-h-0 flex-col lg:flex" aria-label="Sofia">
-          <TutorBubble line={miwa} full />
+          <TutorBubble line={miwa} full figure={<SofiaFigur moment={moment} calm={calm} />} />
         </aside>
       </div>
       <div className="lg:hidden"><TutorBubble line={miwa} /></div>
