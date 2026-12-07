@@ -18,7 +18,7 @@ export function HudPills() {
   const total = useGamification((s) => s.hud.badges.total);
   const bump = useGamification((s) => s.bump);
   return (
-    <div className="flex items-center gap-2">
+    <div data-gami className="flex items-center gap-2">
       <span className={PILL} title="Arbejdsdage i træk">
         <FireIcon size={16} weight="fill" style={{ color: ACCENT_TEXT }} aria-hidden />
         {streak}<span className="sr-only"> arbejdsdage i træk</span>

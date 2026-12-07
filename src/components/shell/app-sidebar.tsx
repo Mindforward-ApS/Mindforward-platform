@@ -3,18 +3,16 @@ import { InviteButton } from "@/components/platform/shell/InviteButton";
 import { SideNav, TopNav } from "@/components/platform/shell/TopNav";
 import { Tour } from "@/components/platform/tour/Tour";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
-import { demoStreak } from "@/components/platform/demo-data";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { avatarUrl, MARCO_PHOTO } from "@/lib/avatar";
 import { getMessages } from "@/lib/i18n";
 import { minStilling } from "@/lib/profil/stilling";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
-import { activityStreak } from "@/server/platform/views";
 import { getXpSummary } from "@/server/gamification/collection";
 
 // Signed-in app frame (Marco 2026-12-06): on desktop a sidebar with the logo and menu (SideNav), and a top bar with search,
-// Miwa, streak, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
+// Miwa, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
 // Phones: no sidebar; the top bar has the logo and the menu opens as a full-screen drawer.
 
 function initials(name: string | null | undefined, email: string) {
@@ -49,17 +47,8 @@ const frameUser = cache(async () => {
   };
 });
 
-// Streak for the top bar: the real one, otherwise the shared example (same as Dashboard and Præstationer).
-async function frameStreak(): Promise<{ streak: number; week: boolean[] }> {
-  const ctx = await getAuthContext().catch(() => null);
-  const orgId = ctx?.session.activeOrganizationId;
-  if (!ctx || !orgId) return demoStreak;
-  const r = await activityStreak(db(), { userId: ctx.user.id, organizationId: orgId }).catch(() => null);
-  return r?.streak ? r : demoStreak;
-}
-
 async function Top() {
-  const [user, { streak, week }] = await Promise.all([frameUser(), frameStreak()]);
+  const user = await frameUser();
   const preview = process.env.PREVIEW_AUTO_LOGIN === "1" && process.env.VERCEL_ENV !== "production";
   // First-login tour by Sofia and Miwa; in the frame so it can walk across pages.
   const first = user?.name.split(/\s+/)[0] ?? "";
@@ -69,8 +58,6 @@ async function Top() {
     <Tour name={first} nextHref={next.href} />
     <TopNav
       user={user && { name: user.name, photo: user.photo, initials: user.initials, role: user.role, isCompanyAdmin: user.isCompanyAdmin }}
-      streak={streak}
-      week={week}
       preview={preview}
       logo={<MindforwardLogo size={26} className="text-[#FF7A2F]!" />}
       invite={<InviteButton isCompanyAdmin={Boolean(user?.isCompanyAdmin)} />}

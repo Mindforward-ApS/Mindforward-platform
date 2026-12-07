@@ -8,7 +8,7 @@ export default function LearnerLayout({ children }: { children: React.ReactNode 
     <>
       <AppFrame>{children}</AppFrame>
       {/* Gamification v1: unlock toasts/scenes, screen-reader announcements and the accessibility settings. */}
-      <GamificationRoot />
+      <div data-gami className="contents"><GamificationRoot /></div>
     </>
   );
 }

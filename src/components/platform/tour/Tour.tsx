@@ -28,7 +28,7 @@ const steps = (name: string): Step[] => [
   { who: "miwa", path: "/playbook", target: "pb-valgt", title: "Playbook", text: "Færdige prompts. Kopiér eller prøv dem." },
   { who: "miwa", path: "/sandkasse", target: "/sandkasse", title: "Øvemiljø", text: "Øv med øvedata. Du kan ikke gøre noget forkert." },
   { who: "sofia", path: "/praestationer", target: "pr-fremgang", title: "Din fremgang", text: "Point, niveau og badges." },
-  { who: "sofia", path: "/praestationer", target: "streak", ui: { days: true }, title: "Dage i træk", text: "Hold musen over flammen, så ser du din uge." },
+  { who: "sofia", path: "/hjem", target: "streak", title: "Dage i træk", text: "Her ser du, hvor mange dage i træk du har lært, og din uge." },
   { who: "miwa", path: "/praestationer", target: "soeg-aaben", ui: { search: true }, title: "Søg", text: "Find kurser, skabeloner og sider på et øjeblik." },
   { who: "sofia", path: "/praestationer", target: "notif-menu", ui: { bell: true }, title: "Notifikationer", text: "Det seneste fra mig og din leder." },
   { who: "miwa", path: "/praestationer", target: "css:#miwa-panel", ui: { miwa: true }, title: "Og her er jeg", text: "Spørg Miwa åbner mig fra alle sider. Spørg om alt." },

@@ -62,21 +62,60 @@ function MenuLink({ i, onClick }: { i: Item; onClick: () => void }) {
   return <Link href={i.href} onClick={onClick} className="flex h-10 items-center gap-3 rounded-[10px] px-3 text-[14px] font-medium text-[#141416]/85 hover:bg-[#141416]/[0.05] hover:text-[#141416]"><i.Icon size={18} />{i.label}</Link>;
 }
 
+// Profile menu settings (Marco 2026-12-07): Tema and Sprog (dark mode and English are not built yet, shown locked),
+// and Gamification on/off, which works: off hides everything tagged data-gami (XP, level, streak, badge toasts).
+const gamiKey = "mf-gami-off";
+const readGamiOff = () => { try { return localStorage.getItem(gamiKey) === "1"; } catch { return false; } };
+const onGami = (cb: () => void) => { window.addEventListener("mf-gami", cb); return () => window.removeEventListener("mf-gami", cb); };
+export function useGamiSync() {
+  const off = useSyncExternalStore(onGami, readGamiOff, () => false);
+  useEffect(() => { document.documentElement.dataset.gami = off ? "off" : ""; }, [off]);
+  return off;
+}
+
+function Seg({ label, options }: { label: string; options: { t: string; on: boolean; soon?: boolean }[] }) {
+  return (
+    <div className="flex items-center justify-between gap-3 px-3 py-1.5">
+      <span className="text-[13.5px] font-medium text-[#141416]/85">{label}</span>
+      <div className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
+        {options.map((o) => (
+          <span key={o.t} title={o.soon ? "Kommer snart" : undefined} aria-disabled={o.soon || undefined} className={`flex h-7 items-center gap-1 rounded-[6px] px-2.5 text-[12.5px] font-semibold ${o.on ? "bg-pf-white text-[#141416] shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-[#141416]/40"}`}>{o.t}{o.soon && <LockSimpleIcon size={10} weight="fill" />}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MenuPrefs() {
+  const off = useGamiSync();
+  const toggle = () => { try { localStorage.setItem(gamiKey, off ? "0" : "1"); } catch {} window.dispatchEvent(new Event("mf-gami")); };
+  return (
+    <div className="flex flex-col">
+      <Seg label="Tema" options={[{ t: "Lys", on: true }, { t: "Mørk", on: false, soon: true }]} />
+      <Seg label="Sprog" options={[{ t: "DA", on: true }, { t: "ENG", on: false, soon: true }]} />
+      <button type="button" role="switch" aria-checked={!off} onClick={toggle} className="flex items-center justify-between gap-3 rounded-[10px] px-3 py-2 text-left hover:bg-[#141416]/[0.05]">
+        <span className="leading-tight"><span className="block text-[13.5px] font-medium text-[#141416]/85">Gamification</span><span className="block text-[11.5px] text-[#141416]/50">XP, niveau, streak og badges</span></span>
+        <span className={`relative h-6 w-10 shrink-0 rounded-full transition ${off ? "bg-[#141416]/15" : ""}`} style={off ? undefined : { background: ORANGE }}><span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left] ${off ? "left-0.5" : "left-[18px]"}`} /></span>
+      </button>
+    </div>
+  );
+}
+
 export interface TopNavUser { name: string; photo: string | null; initials: string; role: string; isCompanyAdmin: boolean }
 
-export function TopNav({ user, streak, week, logo, preview, invite }: { user: TopNavUser | null; streak: number; week: boolean[]; logo: ReactNode; preview: boolean; invite: ReactNode }) {
+export function TopNav({ user, logo, preview, invite }: { user: TopNavUser | null; logo: ReactNode; preview: boolean; invite: ReactNode }) {
   const path = usePathname();
+  useGamiSync(); // gamification on/off applies on every page, not only when the menu is open
   const [me, setMe] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false); // search field focused: results drop down under it
-  const [days, setDays] = useState(false);
   const [bell, setBell] = useState(false);
-  const [unread, setUnread] = useState(NOTES.filter((n) => n.nyt).length); // streak hovered: the week opens in the bar and Spørg Miwa steps aside
+  const [unread, setUnread] = useState(NOTES.filter((n) => n.nyt).length);
   // The guided tour opens the profile menu to show what is inside it.
   useEffect(() => { const f = (e: Event) => setMe((e as CustomEvent<boolean>).detail); window.addEventListener("mf-tour-menu", f); return () => window.removeEventListener("mf-tour-menu", f); }, []);
-  // The tour shows the top bar in action: the week under the streak, the search field and the notifications.
+  // The tour shows the top bar in action: the search field and the notifications.
   useEffect(() => {
-    const f = (e: Event) => { const d = (e as CustomEvent<{ days?: boolean; search?: boolean; bell?: boolean }>).detail; setDays(Boolean(d.days)); setSearch(Boolean(d.search)); setBell(Boolean(d.bell)); };
+    const f = (e: Event) => { const d = (e as CustomEvent<{ search?: boolean; bell?: boolean }>).detail; setSearch(Boolean(d.search)); setBell(Boolean(d.bell)); };
     window.addEventListener("mf-tour-ui", f);
     return () => window.removeEventListener("mf-tour-ui", f);
   }, []);
@@ -87,27 +126,14 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
       <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-4 shrink-0 lg:hidden">{logo}</Link>
 
       {/* Dashboard only: a welcome message on the left, above the Miwa card (Marco 2026-12-06). */}
-      {path === "/hjem" && <div className="hidden min-w-0 lg:-ml-1 lg:block"><Velkomst name={user?.name.split(/\s+/)[0] ?? ""} /></div>}
+      <FoldButton />
+      {path === "/hjem" && <div className="hidden min-w-0 lg:ml-3 lg:block"><Velkomst name={user?.name.split(/\s+/)[0] ?? ""} /></div>}
       <div className="flex min-w-0 flex-1 justify-end pl-4 pr-1"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
 
       {/* Right side: small icons only */}
       <div className="ml-auto flex shrink-0 items-center gap-3">
-        <div className={days ? "hidden" : "contents"}><MiwaButton /></div>
-        {/* Streak (Marco 2026-12-02): hover shows all 7 days right here in the bar; Spørg Miwa hides meanwhile. Our own
-            gradient flame (flamme.webp), Marco 2026-12-06. */}
-        <Link href="/praestationer" data-tour="streak" onMouseEnter={() => setDays(true)} onMouseLeave={() => setDays(false)} onFocus={() => setDays(true)} onBlur={() => setDays(false)} className={`hidden h-10 items-center gap-1 rounded-full px-2.5 font-medium transition sm:inline-flex text-[13.5px] ${days ? "bg-[#141416]/[0.05]" : "hover:bg-[#141416]/[0.05]"}`} title="Dage i træk">
-          <img src="/img/flamme.webp" alt="" className="h-[22px] w-auto" />{streak}<span className="sr-only"> {streak === 1 ? "dag" : "dage"} i træk</span>
-          {days && (
-            <span className="ml-2 flex items-center gap-2.5 border-l border-[#e6e6e9] pl-3" aria-label="Ugen">
-              {["M", "T", "O", "T", "F", "L", "S"].map((d, k) => (
-                <span key={k} className="flex flex-col items-center leading-none">
-                  <img src={week[k] ? "/img/flamme.webp" : "/img/flamme-graa.webp"} alt="" className={`h-4 w-auto ${week[k] ? "" : "opacity-25"}`} />
-                  <span className={`mt-0.5 text-[10px] ${week[k] ? "text-[#141416]" : "text-[#141416]/45"}`}>{d}</span>
-                </span>
-              ))}
-            </span>
-          )}
-        </Link>
+        <MiwaButton />
+        {/* Streak moved to the dashboard as its own card (Marco 2026-12-07); not in the top bar any more. */}
         {/* Notifications (Marco 2026-12-02): the bell drops down the latest ones right under it. Example content. */}
         <div className="relative">
           <button type="button" data-tour="notif" onClick={() => { setBell((o) => !o); setUnread(0); }} aria-expanded={bell} aria-label={unread ? `Notifikationer, ${unread} nye` : "Notifikationer"} className={`relative grid size-10 place-items-center rounded-full ${bell ? "bg-[#141416]/[0.06]" : "hover:bg-[#141416]/[0.06]"}`}>
@@ -135,7 +161,11 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
             <Menu open={me} onClose={() => setMe(false)} tour="profil-menu" className="right-0 w-[260px]">
               <div className="px-3 pb-2 pt-1.5 leading-tight"><b className="block truncate text-[14px]">{user.name}</b><span className="text-[12px] text-[#141416]/55">{user.role}</span></div>
               <div className="my-1 h-px bg-[#141416]/[0.06]" />
-              {ACCOUNT.map((i) => <MenuLink key={i.href} i={i} onClick={() => setMe(false)} />)}
+              {/* Indstillinger lives in the sidebar now (Marco 2026-12-07); Hjælp stays here too. */}
+              <MenuLink i={ACCOUNT[1]!} onClick={() => setMe(false)} />
+              <div className="my-1 h-px bg-[#141416]/[0.06]" />
+              <MenuPrefs />
+              <div className="my-1 h-px bg-[#141416]/[0.06]" />
               <div className="px-1.5 py-1">{invite}</div>
               {preview && (
                 <>
@@ -167,7 +197,8 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
 }
 
 /** Desktop sidebar (Marco 2026-12-06): dark brown like before (.app-side), logo with a fold button on its right, then
- *  the main items with their icons; the active one is the orange gradient pill (.app-nav-active). Folded = icons only;
+ *  the main items with their icons; the active one is the orange gradient pill (.app-nav-active). Folded = icons only
+ *  (the fold button is in the top bar, FoldButton);
  *  remembered in this browser ("menu-slim"). The items are grouped in sections with small headings (Træning, Fremgang,
  *  Konto), and the learner's level card (gamification v1: title, XP bar, XP to the next level) sits at the bottom (Marco 2026-12-07). */
 export interface SideLevel { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number }
@@ -189,17 +220,24 @@ const slimKey = "menu-slim";
 const readSlim = () => { try { return localStorage.getItem(slimKey) === "1"; } catch { return false; } };
 const onSlim = (cb: () => void) => { window.addEventListener("mf-slim", cb); return () => window.removeEventListener("mf-slim", cb); };
 
-export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel }) {
-  const path = usePathname();
+/** Fold the sidebar in/out (Marco 2026-12-07: the button sits in the top bar, outside the sidebar). */
+function FoldButton() {
   const slim = useSyncExternalStore(onSlim, readSlim, () => false);
   const toggle = () => { try { localStorage.setItem(slimKey, slim ? "0" : "1"); } catch {} window.dispatchEvent(new Event("mf-slim")); };
   return (
+    <button type="button" onClick={toggle} aria-pressed={slim} aria-label={slim ? "Fold menuen ud" : "Fold menuen ind"} title={slim ? "Fold menuen ud" : "Fold menuen ind"} className="hidden size-10 shrink-0 place-items-center rounded-[10px] text-[#141416]/60 transition hover:bg-[#141416]/[0.06] hover:text-[#141416] lg:grid">
+      <SidebarSimpleIcon size={21} />
+    </button>
+  );
+}
+
+export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel }) {
+  const path = usePathname();
+  const slim = useSyncExternalStore(onSlim, readSlim, () => false);
+  return (
     <aside className={`app-side sticky top-0 z-40 hidden h-svh shrink-0 flex-col transition-[width] duration-200 lg:flex ${slim ? "w-[72px] px-3" : "w-60 px-3"}`}>
-      <div className={`flex h-[72px] shrink-0 items-center pb-2 ${slim ? "justify-center" : "justify-between gap-2 pl-3"}`}>
+      <div className={`flex h-[72px] shrink-0 items-center pb-2 ${slim ? "justify-center" : "pl-3"}`}>
         {!slim && <Link href="/hjem" aria-label="Mindforward, til dashboard" className="min-w-0">{logo}</Link>}
-        <button type="button" onClick={toggle} aria-pressed={slim} aria-label={slim ? "Fold menuen ud" : "Fold menuen ind"} title={slim ? "Fold menuen ud" : "Fold menuen ind"} className="grid size-9 shrink-0 place-items-center rounded-[10px] text-pf-white/70 transition hover:bg-pf-white/[0.08] hover:text-pf-white">
-          <SidebarSimpleIcon size={20} />
-        </button>
       </div>
       <nav aria-label="Hovedmenu" className="mt-2 flex flex-col">
         {SIDE_SECTIONS().map((sec, n) => (
@@ -230,14 +268,14 @@ export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel })
         {level && !slim && (
           <>
           {/* Orange card like Marco's reference (2026-12-07): title, a line, white pill button. */}
-          <div className="relative overflow-hidden rounded-[18px] p-4 text-white shadow-[0_14px_30px_-14px_rgba(236,51,59,.6)]" style={{ background: "radial-gradient(120% 90% at 100% 0%, rgba(255,197,66,.55) 0%, transparent 60%), linear-gradient(160deg, #FF8A3D 0%, #F2602F 55%, #E2453A 100%)" }}>
+          <div data-gami className="relative mb-3 overflow-hidden rounded-[18px] p-4 text-white shadow-[0_14px_30px_-14px_rgba(236,51,59,.6)]" style={{ background: "radial-gradient(120% 90% at 100% 0%, rgba(255,197,66,.55) 0%, transparent 60%), linear-gradient(160deg, #FF8A3D 0%, #F2602F 55%, #E2453A 100%)" }}>
             <b className="block text-[17px] font-bold leading-tight">{level.level}</b>
             <span className="mt-1 block text-[12.5px] leading-snug text-white/85">{level.next ? `${level.next.minXp - level.xp} XP til ${level.next.title}` : "Du har nået højeste niveau"}</span>
             <Link href="/praestationer" className="mt-3.5 flex h-10 items-center justify-center gap-1.5 rounded-full bg-white text-[13.5px] font-semibold text-[#E2453A] transition hover:bg-white/90">Se præstationer<ArrowUpIcon size={14} weight="bold" /></Link>
           </div>
           </>
         )}
-        <nav aria-label="Konto" className={`flex flex-col gap-1 ${level && !slim ? "mt-3" : ""}`}>
+        <nav aria-label="Konto" className="flex flex-col gap-1">
           {[ACCOUNT[0]!, ACCOUNT[1]!].map((i) => {
             const on = hit(path, i);
             return (

@@ -5,7 +5,7 @@
 // Esc or the cross closes it; the conversation stays while you move around. No AI yet: example answers.
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { PaperPlaneTiltIcon, XIcon } from "@phosphor-icons/react";
+import { ChatCircleDotsIcon, PaperPlaneTiltIcon, XIcon } from "@phosphor-icons/react";
 import { answer } from "@/components/platform/oversigt/MiniMiwa";
 import { recordClientEvent } from "@/app/(learner)/gamification-actions";
 import { gamification } from "@/components/platform/gamification/store";
@@ -51,7 +51,7 @@ export function MiwaButton() {
   return (
     <>
       <button type="button" data-tour="miwa" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="miwa-panel" aria-label="Spørg Miwa" title="Spørg Miwa" className={`grid size-10 place-items-center rounded-full transition ${open ? "bg-[#141416]/[0.08]" : "hover:bg-[#141416]/[0.06]"}`}>
-        <Image src="/img/miwa-star.webp" alt="" width={26} height={26} className="h-[22px] w-auto" />
+        <ChatCircleDotsIcon size={25} />
       </button>
 
       {/* Panel from the right, under the top bar */}
