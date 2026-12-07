@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // Preview only (Marco 2026-12-01: "fjern /log-ind og /opret så man ikke møder det"): on a preview with
 // PREVIEW_AUTO_LOGIN=1, the sign-in and sign-up pages send you straight in as the demo user (/api/dev/adgang).
 // Same two locks as src/server/auth/preview-access.ts; in production this does nothing and the real pages show.
+// The root "/" too (Marco 2026-12-07: "localhost:4410 linker til min hjemmeside"): locally you land on the dashboard.
 export function proxy(request: NextRequest) {
   if (process.env.PREVIEW_AUTO_LOGIN !== "1" || process.env.VERCEL_ENV === "production") return NextResponse.next();
   const next = request.nextUrl.searchParams.get("next");
@@ -12,4 +13,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(url, 307);
 }
 
-export const config = { matcher: ["/log-ind", "/opret"] };
+export const config = { matcher: ["/", "/log-ind", "/opret"] };
