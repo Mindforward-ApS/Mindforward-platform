@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { waitForLink } from "./outbox";
+import { loginWithCode } from "./login";
 
 // Lesson flow v2 + gamification v1 (Marco 2026-12-06): the example lesson "Prompting – hvad er det?" from start to
 // finish with the keyboard only, the badge unlock announced as text, calm mode, and axe (WCAG 2.2 AA) on the lesson
@@ -14,11 +14,7 @@ async function signIn(page: Page, path: string) {
     // Sign in, reset this demo user's gamification, then open the page.
     await page.goto(`/api/dev/adgang?til=${encodeURIComponent(`/api/dev/gamification?nulstil=1&til=${encodeURIComponent(path)}`)}`);
   } else {
-    const email = `lf-${randomUUID().slice(0, 8)}@example.test`;
-    await page.goto("/opret");
-    await page.getByLabel("Email").fill(email);
-    await page.getByRole("button", { name: "Send login-link" }).click();
-    await page.goto(await waitForLink(email, "magic-link"));
+    await loginWithCode(page, `lf-${randomUUID().slice(0, 8)}@example.test`);
     await page.goto(path);
   }
   await page.waitForLoadState("networkidle");
