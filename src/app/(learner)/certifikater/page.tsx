@@ -31,7 +31,7 @@ async function Content() {
         icon="award"
         title={a.emptyTitle}
         action={
-          <ButtonLink href="/moduler" variant="secondary" trailingIcon="arrowRight">
+          <ButtonLink href="/forloeb" variant="secondary" trailingIcon="arrowRight">
             {m.player.list.toModules}
           </ButtonLink>
         }

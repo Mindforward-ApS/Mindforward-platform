@@ -5,6 +5,9 @@ import { loadChatTurns, sessionState, type Owner } from "./service";
 import { loadSkin } from "./skin";
 import { buildSheetCells } from "./tools";
 import { formatDayLabel, loadWorld, resolveDay } from "./world";
+import { loadConnectorCatalog } from "./connector-catalog";
+import { loadCustomizeCatalog } from "./customize-catalog";
+import { loadPluginDirectory } from "./chatgpt-plugins";
 
 /** Seed world + session overlay → serializable props for the sandbox UI (own session only). */
 export async function buildSandboxProps(db: PrismaClient, owner: Owner, session: SandboxSession): Promise<SandboxProps> {
@@ -19,6 +22,9 @@ export async function buildSandboxProps(db: PrismaClient, owner: Owner, session:
   return {
     sessionId: session.id,
     skin: loadSkin(session.skinKey),
+    // The sidebar-chat track has its own tool's plugin directory; the other tracks use the connector catalog.
+    ...(session.skinKey === "chatgpt" ? { catalog: loadPluginDirectory().items, pluginSections: loadPluginDirectory().sections } : { catalog: loadConnectorCatalog() }),
+    customize: loadCustomizeCatalog(session.skinKey === "copilot" ? "cowork" : "catalog"),
     initialState: state,
     conversationId,
     turns: turns.map((t) => ({ seq: t.seq, role: t.role, text: t.text })),

@@ -17,6 +17,8 @@ export async function postIntent(sessionId: string, intent: Intent): Promise<{ o
   try {
     const res = await fetch(actionsUrl(sessionId), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(intent) });
     const body = (await res.json().catch(() => ({ error: "INTERNAL" }))) as { state?: SandboxState } & ApiError;
+    // Gamification v1: tell the unlock layer something happened (it asks the server for new badges). No network here.
+    if (res.ok) window.dispatchEvent(new Event("mf-activity"));
     return res.ok && body.state ? { ok: true, state: body.state } : { ok: false, error: body };
   } catch {
     return { ok: false, error: { error: "NETWORK" } };
@@ -63,6 +65,7 @@ export async function streamChat(
       else if (event === "error") failure = { error: String(data.error), message: typeof data.message === "string" ? data.message : undefined };
     }
   }
+  if (!failure) window.dispatchEvent(new Event("mf-activity"));
   return failure;
 }
 

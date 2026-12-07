@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { waitForLink } from "./outbox";
+import { loginWithCode } from "./login";
 
 // M3: open the free-play sandbox for the ChatGPT track and chat with the (mocked, AI_MOCK=1) practice model.
 test("learner opens the sandbox from /konto, sends a chat message and sees an Øvemodel answer", async ({ page }) => {
@@ -14,25 +14,20 @@ test("learner opens the sandbox from /konto, sends a chat message and sees an Ø
     if (url.protocol.startsWith("http") && url.origin !== ownOrigin && !monitoring) external.push(url.origin);
   });
 
-  await page.goto("/opret");
-  await page.getByLabel("Email").fill(email);
-  await page.getByRole("button", { name: "Send login-link" }).click();
-  await expect(page.getByRole("heading", { name: "Tjek din mail" })).toBeVisible();
-  await page.goto(await waitForLink(email, "magic-link"));
+  await loginWithCode(page, email);
   await expect(page).toHaveURL(/\/hjem$/);
-  await page.goto("/konto");
-
-  await page.getByTestId("sandbox-links").getByRole("link", { name: /ChatGPT/ }).click();
+  // Indstillinger shows "Skift retning" instead of sandbox links (2026-12-01); open the sandbox directly.
+  await page.goto("/sandkasse/chatgpt");
   await expect(page).toHaveURL(/\/sandkasse\/chatgpt$/);
   await expect(page.getByTestId("sandbox-disclaimer")).toHaveText("Øvemiljø. Ikke tilknyttet eller godkendt af OpenAI, Microsoft, Anthropic eller Google.");
   await expect(page.getByTestId("sandbox-nav").getByRole("button", { name: "Ny chat" })).toBeVisible();
 
   // Client-side PII block: never sent.
-  await page.getByLabel("Skriv til Øvemodel …").fill("Mit CPR er 010190-1234");
+  await page.getByLabel("Spørg Øvemodel").fill("Mit CPR er 010190-1234");
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.getByTestId("pii-blocked")).toContainText("CPR-nummer");
 
-  await page.getByLabel("Skriv til Øvemodel …").fill("Hvem er du?");
+  await page.getByLabel("Spørg Øvemodel").fill("Hvem er du?");
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.getByTestId("model-label").first()).toHaveText("Øvemodel");
   await expect(page.getByTestId("sandbox-chat")).toContainText("Dette er et testsvar fra øvemodellen.");

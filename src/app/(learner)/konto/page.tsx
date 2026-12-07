@@ -4,18 +4,23 @@ import { LegalLinksCard } from "@/components/legal/legal-links-card";
 import { SettingsItem, SettingsList, SettingsRow } from "@/components/account/settings";
 import { AccountDataLinks } from "@/components/admin/account-data-links";
 import { needsFirstLoginInfo } from "@/server/admin/first-login";
-import { TrainingReminders } from "@/components/monthly/training-reminders";
-import { Icon } from "@/components/ui/icons";
-import { SupportLauncher } from "@/components/support/support-widget";
-import { Badge, ButtonLink, Card, DescriptionList, Notice, Page } from "@/components/ui/primitives";
+import { Badge, ButtonLink, Card, DescriptionList, Notice } from "@/components/ui/primitives";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { format, getMessages } from "@/lib/i18n";
+import { getMessages } from "@/lib/i18n";
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
-import { signOut, switchOrganization } from "./actions";
+import { Indstillinger } from "@/components/platform/indstillinger/Indstillinger";
+import { avatarUrl, PREVIEW_DEMO_EMAIL } from "@/lib/avatar";
+import { subscriptionView } from "@/server/billing/view";
+import { paymentOverview } from "@/server/billing/payment-overview";
+import { Betaling } from "@/components/platform/indstillinger/Betaling";
+import { trainingRemindersEnabled } from "@/server/modules/monthly-queries";
+import { switchOrganization } from "./actions";
+import { Retning } from "@/components/platform/indstillinger/Retning";
+import { currentTrackKey } from "@/server/platform/tracks";
 
-async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string }> }) {
+async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; fane?: string }> }) {
   const m = getMessages();
   const t = m.account;
   const ctx = await guardPage(() => requireUser(), "/konto");
@@ -33,46 +38,40 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
     orderBy: { sortOrder: "asc" },
     select: { key: true, displayName: true },
   });
-  const ts = m.sandbox;
+  const currentTrack = active ? await currentTrackKey(db(), { userId: ctx.user.id, organizationId: active.organization.id }) : null;
   const others = memberships.filter((x) => x.organization.id !== active?.organization.id);
+  // Saved card + recent payments (read-only from Stripe); never shown to learners in a company account.
+  const canSeePayments = Boolean(active && (active.organization.type !== "BUSINESS" || active.role !== "LEARNER"));
+  const [extra, reminders, sub, payments] = await Promise.all([
+    db().user.findUnique({ where: { id: ctx.user.id }, select: { image: true, createdAt: true, twoFactorEnabled: true } }),
+    trainingRemindersEnabled(db(), ctx.user.id),
+    active ? subscriptionView(db(), active.organization.id).catch(() => null) : null,
+    canSeePayments && active ? paymentOverview(db(), active.organization.id) : null,
+  ]);
+  const demo = ctx.user.email === PREVIEW_DEMO_EMAIL;
   const isBusinessAdmin = Boolean(active && active.role !== "LEARNER" && active.organization.type === "BUSINESS");
 
   return (
     <>
       {sp.fejl === "adgang" && <Notice tone="error">{m.business.errors.notAllowed}</Notice>}
-
-      {/* Wide screens: two columns of settings cards (dashboard layout, Marco 14 Oct 2026). */}
-      <div className="grid items-start gap-6 xl:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-6">
-          <Card
-            title={t.profile.title}
-            description={t.profile.description}
-            footer={
-              <form action={signOut}>
-                <SubmitButton variant="secondary">{m.auth.logout}</SubmitButton>
-              </form>
-            }
-          >
-            <DescriptionList
-              items={[
-                [
-                  t.profile.name,
-                  ctx.user.name || (
-                    <span key="noname" className="text-ink-subtle">
-                      {t.profile.noName}
-                    </span>
-                  ),
-                ],
-                [
-                  t.profile.email,
-                  <span key="email" className="break-all">
-                    {ctx.user.email}
-                  </span>,
-                ],
-              ]}
-            />
-          </Card>
-
+      {/* Platform look (Marco 2026-11-30): a menu of sections on the left; "Konto" is the default. */}
+      <Indstillinger
+        admin={{ company: isBusinessAdmin }}
+        name={demo && ctx.user.name === "Marco Demo" ? "Marco Nielsen" : ctx.user.name || ctx.user.email}
+        email={ctx.user.email}
+        photo={avatarUrl({ image: extra?.image, email: ctx.user.email })}
+        initials={((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase()}
+        memberSince={(extra?.createdAt ?? new Date()).toLocaleDateString("da-DK", { month: "short", year: "numeric" })}
+        twoFactor={Boolean(extra?.twoFactorEnabled)}
+        reminders={reminders}
+        abonnement={sub && (sub.live || process.env.PREVIEW_AUTO_LOGIN !== "1"
+          ? { planName: sub.planName, statusName: sub.statusName, endDate: sub.endDate, business: sub.org.type === "BUSINESS" }
+          // Preview without a real subscription: example values, marked Eksempeldata like the payment cards (Marco 2026-12-01).
+          : { planName: "Pro", statusName: "Aktiv", endDate: "Alle funktioner", business: sub.org.type === "BUSINESS", demo: true })}
+        start={sp.fane}
+        sektioner={{
+          betaling: canSeePayments ? <Betaling data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} /> : null,
+          organisation: (
           <Card
             title={t.organization.title}
             description={t.organization.description}
@@ -137,63 +136,30 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
               </div>
             )}
           </Card>
-
-          <TrainingReminders userId={ctx.user.id} />
-        </div>
-        <div className="flex min-w-0 flex-col gap-6">
+          ),
+          traening: (
           <Card title={t.training.title} description={t.training.description} padded={false}>
             <SettingsList label={t.training.title}>
-              <SettingsRow id="row-modules" href="/moduler" icon="book" label={m.player.list.toModules} hint={t.training.modulesHint} />
+              <SettingsRow id="row-modules" href="/plan" label={m.player.list.toModules} hint={t.training.modulesHint} />
+              <SettingsRow id="row-a11y" href="/konto/tilgaengelighed" label="Tilgængelighed" hint="Større tekst, høj kontrast, ordblindevenlig og rolig tilstand" />
             </SettingsList>
-            {active && (
-              <section className="border-t border-line" data-testid="sandbox-links" aria-labelledby="sandbox-heading">
-                <h3 id="sandbox-heading" className="px-6 pt-4 text-overline text-ink-muted uppercase">
-                  {ts.accountHeading}
-                </h3>
-                {tracks.length === 0 ? (
-                  <p className="px-6 py-4 text-body-sm text-ink-muted">{ts.noTracks}</p>
-                ) : (
-                  <ul className="divide-y divide-line">
-                    {tracks.map((tr) => (
-                      <li key={tr.key}>
-                        <a
-                          href={`/sandkasse/${tr.key.toLowerCase()}`}
-                          className="group flex items-center gap-4 px-6 py-3.5 transition-colors hover:bg-sunken focus-visible:-outline-offset-2"
-                        >
-                          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                            <span className="text-label text-ink">{tr.displayName}</span>
-                            <span className="text-body-sm text-ink-muted">{format(ts.practiceFor, { product: tr.displayName })}</span>
-                          </span>
-                          <span className="flex shrink-0 items-center gap-1.5 text-label text-accent">
-                            <span className="hidden sm:inline">{ts.accountLink}</span>
-                            <span className="sr-only sm:hidden">{ts.accountLink}</span>
-                            <Icon name="arrowRight" className="transition-transform duration-[120ms] group-hover:translate-x-0.5" />
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            )}
+            {active && <Retning tracks={tracks} current={currentTrack} />}
           </Card>
-
-          <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} />
-          <LegalLinksCard />
-        </div>
-      </div>
+          ),
+          data: <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} />,
+          juridisk: <LegalLinksCard />,
+        }}
+      />
     </>
   );
 }
 
 export default function AccountPage(props: PageProps<"/konto">) {
-  const t = getMessages().account;
   return (
-    <Page title={t.title} lead={t.lead} width="app">
+    <div data-pf-cream>
       <Suspense>
-        <Content searchParams={props.searchParams as Promise<{ fejl?: string }>} />
+        <Content searchParams={props.searchParams as Promise<{ fejl?: string; fane?: string }>} />
       </Suspense>
-      <SupportLauncher t={getMessages().support.widget} />
-    </Page>
+    </div>
   );
 }

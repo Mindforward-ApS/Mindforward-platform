@@ -443,34 +443,48 @@ model User {
   trainingRemindersEnabled Boolean      @default(true) // SERVICE reminders day 1/14/25 opt-out
   lastActiveAt             DateTime?
   deletionRequestedAt      DateTime? // GDPR erasure: hard-deleted by job within 30 days
+  // Sign-up form (onboarding, Marco 11 Nov 2026). `name` keeps "Fornavn Efternavn" for Better Auth and emails.
+  firstName                String?
+  lastName                 String?
+  phone                    String? // E.164, e.g. +4512345678
 
-  sessions             Session[]
-  accounts             Account[]
-  twoFactors           TwoFactor[]
-  memberships          Membership[]
-  invitationsSent      Invitation[]
-  assignments          Assignment[]          @relation("AssignmentLearner")
-  assignmentsCreated   Assignment[]          @relation("AssignmentAssigner")
-  attempts             Attempt[]
-  certificates         Certificate[]
-  monthlyAssignments   MonthlyAssignment[]
-  placementResults     PlacementResult[]
-  consentRecords       ConsentRecord[]
-  emailMessages        EmailMessage[]
-  supportConversations SupportConversation[]
-  escalations          Escalation[]          @relation("EscalationUser")
-  escalationsResolved  Escalation[]          @relation("EscalationResolver")
-  auditLogs            AuditLog[]
-  sandboxSessions      SandboxSession[]
-  sandboxEvents        SandboxEvent[]
-  aiUsageDaily         AiUsageDaily[]
-  aiCalls              AiCall[]
-  withdrawalRequests   WithdrawalRequest[]
-  trackEnrollments     TrackEnrollment[]
-  credentialTransfers  CredentialTransfer[]
-  certificateShares    CertificateShare[]
-  workProfiles         WorkProfile[]
-  connectorDemoRuns    ConnectorDemoRun[]
+  sessions                Session[]
+  accounts                Account[]
+  twoFactors              TwoFactor[]
+  memberships             Membership[]
+  invitationsSent         Invitation[]
+  assignments             Assignment[]             @relation("AssignmentLearner")
+  assignmentsCreated      Assignment[]             @relation("AssignmentAssigner")
+  attempts                Attempt[]
+  certificates            Certificate[]
+  courseLessonCompletions CourseLessonCompletion[]
+  monthlyAssignments      MonthlyAssignment[]
+  placementResults        PlacementResult[]
+  consentRecords          ConsentRecord[]
+  emailMessages           EmailMessage[]
+  supportConversations    SupportConversation[]
+  escalations             Escalation[]             @relation("EscalationUser")
+  escalationsResolved     Escalation[]             @relation("EscalationResolver")
+  auditLogs               AuditLog[]
+  sandboxSessions         SandboxSession[]
+  sandboxEvents           SandboxEvent[]
+  aiUsageDaily            AiUsageDaily[]
+  aiCalls                 AiCall[]
+  withdrawalRequests      WithdrawalRequest[]
+  trackEnrollments        TrackEnrollment[]
+  credentialTransfers     CredentialTransfer[]
+  certificateShares       CertificateShare[]
+  workProfiles            WorkProfile[]
+  connectorDemoRuns       ConnectorDemoRun[]
+  userBadges              UserBadge[]
+  badgeProgress           BadgeProgress[]
+  activityEvents          ActivityEvent[]
+  xpEntries               XpEntry[]
+  learnerPreference       LearnerPreference?
+  missionCheckIns         MissionCheckIn[]
+  reviewPrompts           ReviewPrompt[]
+  onboardingProfiles      OnboardingProfile[]
+  calendarEvents          CalendarEvent[]
 
   @@map("user")
 }
@@ -585,25 +599,28 @@ model Organization {
   dpaVersion              String?
   deletedAt               DateTime? // soft delete → hard delete job after 30 days (legal records kept)
 
-  members               Membership[]
-  invitations           Invitation[]
-  subscriptions         Subscription[]
-  assignments           Assignment[]
-  attempts              Attempt[]
-  certificates          Certificate[]
-  monthlyAssignments    MonthlyAssignment[]
-  placementResults      PlacementResult[]
-  emailMessages         EmailMessage[]
-  supportConversations  SupportConversation[]
-  escalations           Escalation[]
-  auditLogs             AuditLog[]
-  sandboxSessions       SandboxSession[]
-  withdrawalRequests    WithdrawalRequest[]
-  trackEnrollments      TrackEnrollment[]
-  credentialTransfersIn CredentialTransfer[]
-  certificateShares     CertificateShare[]
-  workProfiles          WorkProfile[]
-  connectorDemoRuns     ConnectorDemoRun[]
+  members                 Membership[]
+  invitations             Invitation[]
+  subscriptions           Subscription[]
+  assignments             Assignment[]
+  attempts                Attempt[]
+  certificates            Certificate[]
+  courseLessonCompletions CourseLessonCompletion[]
+  monthlyAssignments      MonthlyAssignment[]
+  placementResults        PlacementResult[]
+  emailMessages           EmailMessage[]
+  supportConversations    SupportConversation[]
+  escalations             Escalation[]
+  auditLogs               AuditLog[]
+  sandboxSessions         SandboxSession[]
+  withdrawalRequests      WithdrawalRequest[]
+  trackEnrollments        TrackEnrollment[]
+  credentialTransfersIn   CredentialTransfer[]
+  certificateShares       CertificateShare[]
+  workProfiles            WorkProfile[]
+  connectorDemoRuns       ConnectorDemoRun[]
+  onboardingProfiles      OnboardingProfile[]
+  calendarEvents          CalendarEvent[]
 
   @@index([type])
   @@map("organization")
@@ -772,6 +789,8 @@ model Track {
   contentSources   ContentSource[]
   sandboxSessions  SandboxSession[]
   enrollments      TrackEnrollment[]
+  courses          Course[]
+  onboardingProfiles OnboardingProfile[]
 
   @@map("track")
 }
@@ -876,6 +895,49 @@ model TrackEnrollment {
   @@unique([organizationId, userId, trackId])
   @@index([trackId, active])
   @@map("track_enrollment")
+}
+
+/// Privat membership chosen in onboarding (Marco 11 Nov 2026). Only SINGLE has Stripe billing today (B2C_MONTHLY).
+enum PersonalPlanChoice {
+  SINGLE // Enkelt bruger
+  FRIEND // Med en ven
+  STUDENT // Studerende eller jobsøgende
+}
+
+/// Erhverv team size chosen in onboarding.
+enum TeamSizeBand {
+  SIZE_1_9
+  SIZE_10_PLUS
+  ENTERPRISE
+}
+
+enum OnboardingStartPath {
+  PLACEMENT_TEST // Tag niveautesten
+  FROM_SCRATCH // Start fra bunden
+}
+
+/// Answers from the sign-up onboarding, per user per organization, so the platform can personalise.
+/// The track itself also lives in TrackEnrollment and the test result in PlacementResult.
+model OnboardingProfile {
+  id             String               @id @default(cuid())
+  userId         String
+  user           User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  personalPlan   PersonalPlanChoice? // Privat only
+  friendEmail    String? // FRIEND: the friend to invite (no billing support yet)
+  studentEmail   String? // STUDENT: proof by study mail (upload not built yet)
+  teamSizeBand   TeamSizeBand? // Erhverv (OWNER) only
+  startPath      OnboardingStartPath?
+  trackId        String?
+  track          Track?               @relation(fields: [trackId], references: [id], onDelete: SetNull)
+  completedAt    DateTime? // set when "Din plan er klar" is shown
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@map("onboarding_profile")
 }
 
 model PlacementResult {
@@ -1765,4 +1827,308 @@ model CompanyLookupCache {
   fetchedAt DateTime @default(now())
 
   @@map("company_lookup_cache")
+}
+
+// ───────────────────────────── Forløb (courses) ─────────────────────────────
+// Step-by-step courses per tool (ChatGPT, Claude, Copilot): levels → modules → lessons, plus a test per level.
+// Separate from Module/ModuleVersion on purpose: those feed the module catalog, placement plans, monthly packages and
+// the content engine; course modules must not appear there. Content comes from content/forloeb/forloeb.json via
+// `pnpm db:seed:forloeb` (idempotent upserts on the JSON ids, stored in `slug`). Additive tables only.
+
+/// "klar" = can be opened; "kommer-snart" = visible, greyed out, cannot be opened. Unlocked per row without code changes.
+enum CourseContentStatus {
+  READY       @map("klar")
+  COMING_SOON @map("kommer-snart")
+}
+
+model Course {
+  id         String              @id @default(cuid())
+  slug       String              @unique // JSON id, also the URL segment: /forloeb/<slug>
+  trackId    String
+  track      Track               @relation(fields: [trackId], references: [id])
+  toolName   String // "ChatGPT" — text only, never a logo
+  toolUrl    String
+  headline   String
+  disclaimer String
+  status     CourseContentStatus @default(COMING_SOON)
+  sortOrder  Int                 @default(0)
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  levels      CourseLevel[]
+  completions CourseLessonCompletion[]
+
+  @@index([trackId])
+  @@map("course")
+}
+
+model CourseLevel {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  nr        Int
+  name      String // "Grøn"
+  title     String
+  outcome   String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  modules CourseModule[]
+  test    CourseTest?
+
+  @@index([courseId, sortOrder])
+  @@map("course_level")
+}
+
+model CourseModule {
+  id          String              @id @default(cuid())
+  slug        String              @unique
+  levelId     String
+  level       CourseLevel         @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  nr          Int
+  title       String
+  description String
+  status      CourseContentStatus @default(COMING_SOON)
+  sortOrder   Int                 @default(0)
+  mission     Json? // { title, description, minutesSaved, xp } — validated by src/lib/schemas/course.ts
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  lessons         CourseLesson[]
+  missionCheckIns MissionCheckIn[]
+  reviewPrompts   ReviewPrompt[]
+
+  @@index([levelId, sortOrder])
+  @@map("course_module")
+}
+
+model CourseLesson {
+  id        String              @id @default(cuid())
+  slug      String              @unique
+  moduleId  String
+  module    CourseModule        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  nr        String // "1.1"
+  title     String
+  minutes   Int
+  badges    String[]            @default([]) // shown in JSON order
+  status    CourseContentStatus @default(COMING_SOON)
+  content   Json? // { know, tryIt, quiz } — only for READY lessons; validated by src/lib/schemas/course.ts
+  sortOrder Int                 @default(0)
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  completions CourseLessonCompletion[]
+
+  @@index([moduleId, sortOrder])
+  @@map("course_lesson")
+}
+
+/// One test after each level. The questions come later; only title/description/time/pass mark for now.
+model CourseTest {
+  id          String              @id @default(cuid())
+  slug        String              @unique
+  levelId     String              @unique
+  level       CourseLevel         @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  minutes     Int
+  passPercent Int                 @default(80)
+  status      CourseContentStatus @default(COMING_SOON)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  @@map("course_test")
+}
+
+/// A lesson is completed when its check question was answered correctly. Per user, per org (like Assignment), per course.
+model CourseLessonCompletion {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId       String
+  course         Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessonId       String
+  lesson         CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completedAt    DateTime     @default(now())
+  firstTryAll    Boolean? // every quiz question right on the first try (lesson flow v2; null for older lessons)
+  secondsSpent   Int? // time in the lesson flow (v2)
+
+  @@unique([organizationId, userId, lessonId])
+  @@index([organizationId, userId, courseId])
+  @@map("course_lesson_completion")
+}
+
+// ─── Gamification v1 (Marco 2026-12-06): XP, levels, badges, missions, review ───────────────────────────────
+// Every row carries userId and, where it exists, organizationId (+ departmentId, reserved for later) so team
+// features can be built on the data later. Badge rules live in code: src/server/gamification/badge-rules.ts.
+
+enum BadgeTier {
+  COMMON
+  RARE
+}
+
+/// Badge catalogue. `id` is the stable slug ("ren-plade"); icon = Phosphor icon name drawn in the hex badge.
+model Badge {
+  id          String    @id
+  name        String
+  description String // how to unlock it, shown as the hint
+  icon        String
+  tier        BadgeTier @default(COMMON)
+  hidden      Boolean   @default(false)
+  active      Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  userBadges UserBadge[]
+  progress   BadgeProgress[]
+
+  @@map("badge")
+}
+
+model UserBadge {
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId        String
+  badge          Badge     @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  organizationId String?
+  unlockedAt     DateTime  @default(now())
+  seenAt         DateTime? // null = unlock not shown yet
+
+  @@id([userId, badgeId])
+  @@index([badgeId])
+  @@map("user_badge")
+}
+
+model BadgeProgress {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId   String
+  badge     Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  current   Int      @default(0)
+  target    Int
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, badgeId])
+  @@map("badge_progress")
+}
+
+/// One row per thing a learner did (LESSON_COMPLETED, QUIZ_PASSED, PRACTICE_SENT, MISSION_COMPLETED …).
+/// dedupeKey makes recordEvent idempotent: the same action twice is stored once.
+model ActivityEvent {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String?
+  departmentId   String?
+  type           String
+  payload        Json     @default("{}")
+  dedupeKey      String?
+  createdAt      DateTime @default(now())
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, type, createdAt])
+  @@index([organizationId, createdAt])
+  @@map("activity_event")
+}
+
+/// XP ledger. sourceKey is unique per user, so the same source never pays twice.
+model XpEntry {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String?
+  departmentId   String?
+  source         String // LESSON_COMPLETED, QUIZ_FIRST_TRY, MISSION_COMPLETED, REVIEW_ANSWERED
+  sourceKey      String
+  amount         Int
+  createdAt      DateTime @default(now())
+
+  @@unique([userId, sourceKey])
+  @@index([organizationId, createdAt])
+  @@map("xp_entry")
+}
+
+/// Per user, everywhere: learn format, reading depth and the accessibility panel.
+model LearnerPreference {
+  userId       String   @id
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  learnFormat  String   @default("read") // read | watch | listen
+  readDepth    String   @default("short") // bullets | short | long
+  ttsRate      Float    @default(1)
+  largeText    Boolean  @default(false)
+  highContrast Boolean  @default(false)
+  dyslexia     Boolean  @default(false)
+  calm         Boolean  @default(false)
+  updatedAt    DateTime @updatedAt
+
+  @@map("learner_preference")
+}
+
+/// Mission check-in after a module (feeds the time saver and, later, ROI reports per org/department).
+model MissionCheckIn {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  departmentId   String?
+  moduleId       String
+  module         CourseModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  outcome        String // good | okay | failed
+  minutesSaved   Int
+  note           String?
+  createdAt      DateTime     @default(now())
+
+  @@unique([userId, organizationId, moduleId])
+  @@index([organizationId, createdAt])
+  @@map("mission_check_in")
+}
+
+/// Review three days after a module: one question from the module, answered on the dashboard.
+model ReviewPrompt {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  moduleId       String
+  module         CourseModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  questionKey    String // "<lessonSlug>#<question index>"
+  dueAt          DateTime
+  answeredAt     DateTime?
+  correct        Boolean?
+  createdAt      DateTime     @default(now())
+
+  @@unique([userId, organizationId, moduleId])
+  @@index([dueAt])
+  @@map("review_prompt")
+}
+
+/// Kalender (/kalender): the learner's own planned blocks. Completed lessons and øvemiljø sessions are computed, not stored.
+enum CalendarEventType {
+  LESSON // "Lektion"
+  PRACTICE // "Øvelse"
+  MEETING // "Holdmøde"
+}
+
+model CalendarEvent {
+  id             String            @id @default(cuid())
+  userId         String
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  title          String            @db.VarChar(120)
+  type           CalendarEventType
+  startsAt       DateTime
+  endsAt         DateTime // > startsAt, at most 12 h later (enforced in src/lib/schemas/calendar.ts)
+  href           String? // internal path only
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([userId, startsAt])
+  @@index([organizationId])
+  @@map("calendar_event")
 }

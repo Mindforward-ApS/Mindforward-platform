@@ -39,6 +39,9 @@ export interface StripeGateway {
   billingPortal: { sessions: { create(params: Stripe.BillingPortal.SessionCreateParams): Promise<{ url: string }> } };
   refunds: { create(params: Stripe.RefundCreateParams, options?: Stripe.RequestOptions): Promise<{ id: string; amount: number }> };
   webhooks: { constructEvent(payload: string, header: string, secret: string): unknown };
+  // Read-only, for the payment card on Indstillinger (Marco 2026-11-30). Optional: the fake gateway does not implement them.
+  paymentMethods?: { list(params: Stripe.PaymentMethodListParams): Promise<{ data: Stripe.PaymentMethod[] }> };
+  invoicesList?: (params: Stripe.InvoiceListParams) => Promise<{ data: Stripe.Invoice[] }>;
 }
 
 /** Secret used by the fake Stripe to sign the events it emits (tests/e2e only). */
@@ -74,12 +77,13 @@ export function getStripe(): StripeGateway {
   } else {
     if (!env.STRIPE_SECRET_KEY || env.STRIPE_SECRET_KEY === "sk_test_") throw new Error("STRIPE_SECRET_KEY mangler");
     // SDK handles timeout + retries (idempotency keys make POST retries safe; docs: CLAUDE.md "eksterne kald").
-    globalForStripe.stripeGateway = new Stripe(env.STRIPE_SECRET_KEY, {
+    const sdk = new Stripe(env.STRIPE_SECRET_KEY, {
       apiVersion: STRIPE_API_VERSION,
       maxNetworkRetries: 2,
       timeout: 15_000,
       appInfo: { name: "greb" },
     });
+    globalForStripe.stripeGateway = Object.assign(sdk, { invoicesList: (p: Stripe.InvoiceListParams) => sdk.invoices.list(p) });
   }
   return globalForStripe.stripeGateway;
 }

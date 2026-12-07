@@ -1,4 +1,5 @@
 import "server-only";
+import { sandboxGamification } from "@/server/gamification/sandbox-hook";
 import type { Prisma, PrismaClient, SandboxSession, TrackKey } from "@/generated/prisma/client";
 import { defaultTarget, parseSandboxEvent, type SandboxEventInput, type SandboxEventRecord } from "./events";
 import { applyEvent, initialState, normalizeState, type SandboxState } from "./reducer";
@@ -129,7 +130,7 @@ export async function appendEvents(db: PrismaClient, owner: Owner, sessionId: st
     throw new SandboxError("INVALID_EVENT", 400);
   }
 
-  return db.$transaction(async (tx) => {
+  const result = await db.$transaction(async (tx) => {
     const owned = await tx.sandboxSession.count({ where: { id: sessionId, userId: owner.userId, organizationId: owner.organizationId, status: "ACTIVE" } });
     if (owned === 0) throw new SandboxError("SESSION_NOT_FOUND", 404);
     const locked = await tx.sandboxSession.update({
@@ -164,6 +165,9 @@ export async function appendEvents(db: PrismaClient, owner: Owner, sessionId: st
     await tx.sandboxSession.update({ where: { id: sessionId }, data: { state: state as unknown as Prisma.InputJsonValue } });
     return { events: records, state };
   });
+  // Gamification v1 (after the transaction, best effort): first prompt, first connector, first automation.
+  await sandboxGamification(db, owner, result.events, result.state);
+  return result;
 }
 
 /** "Nulstil øvemiljø": state back to seed; old events are kept as evidence (docs/04 § 12). */

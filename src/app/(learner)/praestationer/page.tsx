@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { Praestationer } from "@/components/platform/praestationer/Praestationer";
+import { requireActiveMembership } from "@/server/auth/authz";
+import { guardPage } from "@/server/auth/page-guard";
+import { db } from "@/server/db";
+import { activityStreak, listCourseViews } from "@/server/platform/views";
+import { getBadgeCollection, getXpSummary } from "@/server/gamification/collection";
+
+export const metadata: Metadata = { title: "Præstationer" };
+
+// Præstationer (Marco 2026-11-30): level, progress, forløb, badges and recent milestones. Real: streak and lessons done.
+async function Content() {
+  const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/praestationer");
+  const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
+  const [streak, courses, badges, xp] = await Promise.all([activityStreak(db(), owner), listCourseViews(db(), owner), getBadgeCollection(db(), ctx.user.id), getXpSummary(db(), ctx.user.id)]);
+  return <Praestationer data={{ streak: streak.streak, week: streak.week, lessonsDone: courses.reduce((s, c) => s + c.done, 0), badges, xp }} />;
+}
+
+export default function Page() {
+  return (
+    <div data-pf-cream>
+      <Suspense>
+        <Content />
+      </Suspense>
+    </div>
+  );
+}

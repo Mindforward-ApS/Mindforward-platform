@@ -1,6 +1,7 @@
 // Typed audit actions (docs/02-arkitektur.md § 2). Extend the union; never store prompt text or secrets in metadata.
 export const AUDIT_ACTIONS = [
   "ORG_CREATED",
+  "ORG_RENAMED", // onboarding: OWNER corrects the company name
   "MEMBER_JOINED",
   "MEMBER_ROLE_CHANGED",
   "INVITATION_CREATED",
@@ -36,6 +37,7 @@ export const AUDIT_ACTIONS = [
   "MEMBER_JOINED_BY_LINK",
   "MEMBER_JOINED_BY_DOMAIN",
   "MEMBER_TRACK_ASSIGNED",
+  "OWN_TRACK_CHANGED", // the learner picked another retning in Indstillinger (2026-12-01)
   "MEMBER_JOB_ROLE_CHANGED",
   "MEMBER_DEACTIVATED",
   "MEMBER_REACTIVATED",

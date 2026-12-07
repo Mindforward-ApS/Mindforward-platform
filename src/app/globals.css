@@ -71,3 +71,10 @@
     }
   }
 }
+
+/* Oversigt day panel (Marco 2026-11-30): on wide screens the bell and profile live at the top of the panel, so the top bar hides its own. */
+@media (min-width: 80rem) { .app:has([data-pf-dagpanel]) [data-topbar-icons] { display: none; } }
+
+/* Welcome card: the flame colours drift slowly (Marco 2026-11-30). Still for reduced motion. */
+@keyframes flowFire { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@media (prefers-reduced-motion: reduce) { [style*="flowFire"] { animation: none !important; } }
