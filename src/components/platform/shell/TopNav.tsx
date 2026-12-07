@@ -11,7 +11,7 @@ import { MiwaButton } from "./MiwaPanel";
 import { TopSearch } from "./TopSearch";
 import { Velkomst } from "@/components/platform/oversigt/Velkomst";
 import {
-  ArrowRightIcon, BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
+  ArrowUpIcon, BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
   QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
 } from "@phosphor-icons/react";
 
@@ -216,13 +216,12 @@ export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel })
       </nav>
       {level && !slim && (
         <div className="mt-auto pb-5 pt-4">
-          <Link href="/praestationer" className="block rounded-[14px] border-[0.5px] border-pf-white/40 p-4 transition hover:bg-pf-white/[0.04]">
-            <span className="block text-[11px] font-medium text-pf-white/60">Dit niveau</span>
-            <b className="mt-0.5 block text-[18px] font-bold leading-tight text-pf-white">{level.level}</b>
-            <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-pf-white/10"><span className="block h-full rounded-full" style={{ width: `${Math.max(level.pct, 3)}%`, background: ORANGE }} /></span>
-            <span className="mt-1.5 block text-[11px] text-pf-white/60">{level.next ? `${level.next.minXp - level.xp} XP til ${level.next.title}` : "Højeste niveau nået"}</span>
-            <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-bold text-pf-white/75">Se dine præstationer<ArrowRightIcon size={12} weight="bold" /></span>
-          </Link>
+          {/* Orange card like Marco's reference (2026-12-07): title, a line, white pill button. */}
+          <div className="relative overflow-hidden rounded-[18px] p-4 text-white shadow-[0_14px_30px_-14px_rgba(236,51,59,.6)]" style={{ background: "radial-gradient(120% 90% at 100% 0%, rgba(255,197,66,.55) 0%, transparent 60%), linear-gradient(160deg, #FF8A3D 0%, #F2602F 55%, #E2453A 100%)" }}>
+            <b className="block text-[17px] font-bold leading-tight">{level.level}</b>
+            <span className="mt-1 block text-[12.5px] leading-snug text-white/85">{level.next ? `${level.next.minXp - level.xp} XP til ${level.next.title}` : "Du har nået højeste niveau"}</span>
+            <Link href="/praestationer" className="mt-3.5 flex h-10 items-center justify-center gap-1.5 rounded-full bg-white text-[13.5px] font-semibold text-[#E2453A] transition hover:bg-white/90">Se præstationer<ArrowUpIcon size={14} weight="bold" /></Link>
+          </div>
         </div>
       )}
     </aside>
