@@ -8,6 +8,10 @@ import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import { SofiaKort } from "@/components/platform/oversigt/SofiaKort";
 import { Vaerktoejer } from "@/components/platform/oversigt/Vaerktoejer";
+import { StreakKort } from "@/components/platform/oversigt/StreakKort";
+import { demoStreak } from "@/components/platform/demo-data";
+import { db } from "@/server/db";
+import { activityStreak } from "@/server/platform/views";
 import { DashboardExtras } from "@/components/platform/gamification/DashboardExtras";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
@@ -21,7 +25,10 @@ const OUTLINE = "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bor
 // Dashboard (Marco 2026-12-02 reference; 2026-12-06: no greeting, the Fortsæt lektion card replaced by the Miwa chat
 // card): Miwa chat card, then Mine kurser and I dag side by side. Course data = the example courses on Kurser; "Fra din leder" is example content.
 async function Content() {
-  await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
+  const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
+  // Real streak when there is one, otherwise the shared example (same as the top bar and Præstationer).
+  const real = await activityStreak(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }).catch(() => null);
+  const { streak, week } = real?.streak ? real : demoStreak;
 
   const current = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
 
@@ -49,10 +56,12 @@ async function Content() {
 
         {/* I dag */}
         <section className="lg:border-l lg:border-[#141416]/10 lg:pl-5">
+          {/* Streak in full size under Læringstid; I dag moves down under it (Marco 2026-12-07). */}
+          <div className="mb-[clamp(10px,2vh,20px)] hidden lg:block"><StreakKort streak={streak} week={week} /></div>
           <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">I dag</h2>
           <div className="mt-[clamp(6px,1.3vh,12px)] flex flex-col gap-[clamp(6px,1.3vh,12px)]">
             <div data-tour="dagens-oevelse" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-3`}>
-              <span className="relative aspect-[124/72] w-[clamp(84px,7vw,124px)] shrink-0 overflow-hidden rounded-[12px]"><Image src="/img/kort-mails.webp" alt="" fill sizes="124px" className="object-cover" /></span>
+              <span className="relative aspect-[124/72] w-[clamp(84px,7vw,124px)] shrink-0 overflow-hidden rounded-[12px] [@media(max-height:800px)]:hidden"><Image src="/img/kort-mails.webp" alt="" fill sizes="124px" className="object-cover" /></span>
               <span className="min-w-[150px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
               <Link href="/sandkasse" className={OUTLINE}>Start øvelse<ArrowRightIcon size={13} weight="bold" /></Link>
             </div>
@@ -61,7 +70,7 @@ async function Content() {
               <Link href={current.href} className={OUTLINE}>Inden fredag</Link>
             </div>
             {/* Gamification v1: Miwa's review question (when due) and the time saver. */}
-            <DashboardExtras />
+            <div data-gami className="contents"><DashboardExtras /></div>
           </div>
         </section>
       </div>
