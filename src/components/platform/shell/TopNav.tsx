@@ -171,14 +171,14 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
  *  remembered in this browser ("menu-slim"). The items are grouped in sections with small headings (Træning, Fremgang,
  *  Konto), and the learner's level card (gamification v1: title, XP bar, XP to the next level) sits at the bottom (Marco 2026-12-07). */
 export interface SideLevel { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number }
-// Sections (Marco 2026-12-07): Dashboard alone, then Træning, Fremgang and Konto, each with a small heading.
+// Sections (Marco 2026-12-07): Dashboard alone, then Træning and Fremgang with a small heading. Indstillinger and Hjælp
+// sit under the level card at the bottom.
 const SIDE_SECTIONS = (): { title?: string; items: Item[] }[] => {
   const by = (href: string) => [...MAIN, ...MORE, ...ACCOUNT].find((i) => i.href === href)!;
   return [
     { items: [by("/hjem")] },
     { title: "Træning", items: [by("/forloeb"), by("/sandkasse"), by("/playbook")] },
     { title: "Fremgang", items: [by("/praestationer"), ...MORE] },
-    { title: "Konto", items: [by("/hjaelp"), by("/konto")] },
   ];
 };
 const slimKey = "menu-slim";
@@ -214,16 +214,28 @@ export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel })
           </div>
         ))}
       </nav>
-      {level && !slim && (
-        <div className="mt-auto pb-5 pt-4">
+      <div className="mt-auto pb-4 pt-4">
+        {level && !slim && (
+          <>
           {/* Orange card like Marco's reference (2026-12-07): title, a line, white pill button. */}
           <div className="relative overflow-hidden rounded-[18px] p-4 text-white shadow-[0_14px_30px_-14px_rgba(236,51,59,.6)]" style={{ background: "radial-gradient(120% 90% at 100% 0%, rgba(255,197,66,.55) 0%, transparent 60%), linear-gradient(160deg, #FF8A3D 0%, #F2602F 55%, #E2453A 100%)" }}>
             <b className="block text-[17px] font-bold leading-tight">{level.level}</b>
             <span className="mt-1 block text-[12.5px] leading-snug text-white/85">{level.next ? `${level.next.minXp - level.xp} XP til ${level.next.title}` : "Du har nået højeste niveau"}</span>
             <Link href="/praestationer" className="mt-3.5 flex h-10 items-center justify-center gap-1.5 rounded-full bg-white text-[13.5px] font-semibold text-[#E2453A] transition hover:bg-white/90">Se præstationer<ArrowUpIcon size={14} weight="bold" /></Link>
           </div>
-        </div>
-      )}
+          </>
+        )}
+        <nav aria-label="Konto" className={`flex flex-col gap-1 ${level && !slim ? "mt-3" : ""}`}>
+          {[ACCOUNT[0]!, ACCOUNT[1]!].map((i) => {
+            const on = hit(path, i);
+            return (
+              <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
+              <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" />{!slim && i.label}
+            </Link>
+            );
+          })}
+        </nav>
+      </div>
     </aside>
   );
 }
