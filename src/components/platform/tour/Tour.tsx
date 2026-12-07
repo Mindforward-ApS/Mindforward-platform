@@ -22,8 +22,8 @@ interface Step { who: Who; path: string; target?: string; title: string; text: s
 const steps = (name: string): Step[] => [
   { who: "sofia", path: "/hjem", title: `Hej ${name}, jeg er Sofia`, text: "Din tutor. Miwa og jeg viser dig hurtigt det vigtigste." },
   { who: "sofia", path: "/hjem", target: "mine-kurser", title: "Her starter du hver dag", text: "Dine kurser står her. Tryk på det, du er i gang med, for at fortsætte." },
-  { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:[aria-label='Lektionens trin']", title: "Sådan er en lektion", text: "Se, Prøv, Feedback, Videre. Ti minutter." },
-  { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:section[aria-label='Øvelse']", click: "proev-selv", title: "Du prøver selv", text: "Opgaven åbner ved siden af lektionen, og jeg giver dig feedback." },
+  { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:[aria-label='Lektionens trin']", title: "Sådan er en lektion", text: "Lær, Prøv, Quiz og Gennemført. Cirka fem minutter." },
+  { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:aside[aria-label='Sofia']", title: "Jeg er med hele vejen", text: "Jeg står ved siden af lektionen og hjælper dig i hvert trin." },
   { who: "sofia", path: "/forloeb", target: "ku-alle", title: "Dine kurser", text: "De åbner ét ad gangen." },
   { who: "miwa", path: "/playbook", target: "pb-valgt", title: "Playbook", text: "Færdige prompts. Kopiér eller prøv dem." },
   { who: "miwa", path: "/sandkasse", target: "/sandkasse", title: "Øvemiljø", text: "Øv med øvedata. Du kan ikke gøre noget forkert." },
@@ -51,6 +51,9 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   const path = usePathname();
   const [i, setI] = useState<number | null>(null);
   const [rect, setRect] = useState<DOMRect | null>(null);
+  // The step's element is not on the page (e.g. hidden on a phone): show the bubble in the middle instead of waiting
+  // forever behind the dark layer (that locked the platform, 2026-12-07).
+  const [lost, setLost] = useState(false);
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const all = steps(name || "der");
@@ -69,7 +72,7 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const go = (n: number) => { setRect(null); setHover(false); setI(n); try { sessionStorage.setItem(STEP, String(n)); } catch { /* private mode */ } };
+  const go = (n: number) => { setRect(null); setLost(false); setHover(false); setI(n); try { sessionStorage.setItem(STEP, String(n)); } catch { /* private mode */ } };
   const close = () => {
     setI(null);
     window.dispatchEvent(new CustomEvent("mf-tour-menu", { detail: false }));
@@ -88,7 +91,13 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
     window.dispatchEvent(new Event(ui?.miwa ? "mf-miwa" : "mf-miwa-close"));
     if (click) window.setTimeout(() => (document.querySelector(`[data-tour="${click}"]`) as HTMLElement | null)?.click(), 120);
     let tries = 0;
-    const measure = () => { const el = find(target); setRect(el ? el.getBoundingClientRect() : null); };
+    const measure = () => {
+      const el = find(target);
+      const r = el?.getBoundingClientRect();
+      const visible = r && r.width > 0 && r.height > 0;
+      setRect(visible ? r : null);
+      setLost(Boolean(target) && !visible);
+    };
     const id = window.setInterval(() => { tries++; const el = find(target); if ((el && tries > (ui || click ? 5 : 0)) || !target || tries > 40) { window.clearInterval(id); measure(); } }, 80);
     window.addEventListener("resize", measure);
     return () => { window.clearInterval(id); window.removeEventListener("resize", measure); };
@@ -103,7 +112,7 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   });
 
   // Autoplay: the next step comes by itself once the current one is shown (not on the first and last step).
-  const shown = i !== null && s && onPath(path, s.path) && (!s.target || rect);
+  const shown = i !== null && s && onPath(path, s.path) && (!s.target || rect || lost);
   useEffect(() => {
     if (!shown || paused || hover || i === null || i === 0 || i >= all.length - 1) return;
     const id = window.setTimeout(() => go(i + 1), AUTO_MS);
@@ -112,7 +121,7 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   }, [shown, paused, hover, i]);
 
   if (i === null || !s) return null;
-  const arriving = !onPath(path, s.path) || (s.target && !rect);
+  const arriving = !onPath(path, s.path) || (s.target && !rect && !lost);
   const last = i === all.length - 1;
   const pad = 8;
   const below = rect && rect.bottom + 230 < window.innerHeight;
@@ -132,6 +141,8 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
       ) : (
         <div className="fixed inset-0 bg-[#1a0f0c]/62" />
       )}
+      {/* Always a way out, also while a page is loading (never lock the platform). */}
+      {arriving && <button type="button" onClick={close} className="fixed bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#141416] shadow-lg">Spring turen over</button>}
       {!arriving && (
         <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="fixed w-[360px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[20px] bg-white p-4 text-[#141416] shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300" style={bubble}>
           <div className="flex items-start gap-3">
