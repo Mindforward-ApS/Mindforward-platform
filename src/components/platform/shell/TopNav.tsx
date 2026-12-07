@@ -12,7 +12,7 @@ import { TopSearch } from "./TopSearch";
 import { Velkomst } from "@/components/platform/oversigt/Velkomst";
 import {
   ArrowUpIcon, BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
-  QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
+  QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, LockSimpleIcon, type Icon,
 } from "@phosphor-icons/react";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -173,12 +173,16 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
 export interface SideLevel { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number }
 // Sections (Marco 2026-12-07): Dashboard alone, then Træning and Fremgang with a small heading. Indstillinger and Hjælp
 // sit under the level card at the bottom.
-const SIDE_SECTIONS = (): { title?: string; items: Item[] }[] => {
+// Not open yet (Marco 2026-12-07): shown greyed out with a lock; hovering says it is coming. They open by switching on the
+// flag in src/lib/config/features.ts, which also puts the real link in their place.
+const SOON_COMMUNITY: Item = { href: "/community", label: "Community", Icon: UsersThreeIcon };
+const SOON_LEADERBOARD: Item = { href: "/leaderboard", label: "Leaderboard", Icon: RankingIcon };
+const SIDE_SECTIONS = (): { title?: string; items: Item[]; soon?: Item[] }[] => {
   const by = (href: string) => [...MAIN, ...MORE, ...ACCOUNT].find((i) => i.href === href)!;
   return [
     { items: [by("/hjem")] },
-    { title: "Træning", items: [by("/forloeb"), by("/sandkasse"), by("/playbook")] },
-    { title: "Fremgang", items: [by("/praestationer"), ...MORE] },
+    { title: "Træning", items: [by("/forloeb"), by("/sandkasse"), by("/playbook")], soon: COMMUNITY_ENABLED ? [] : [SOON_COMMUNITY] },
+    { title: "Fremgang", items: [by("/praestationer"), ...MORE], soon: LEADERBOARD_ENABLED ? [] : [SOON_LEADERBOARD] },
   ];
 };
 const slimKey = "menu-slim";
@@ -211,6 +215,14 @@ export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel })
             </Link>
               );
             })}
+            {sec.soon?.map((i) => (
+              <span key={i.href} tabIndex={0} aria-disabled="true" aria-label={`${i.label}, låst, kommer snart`} title={slim ? `${i.label}: låst, kommer snart` : undefined} className={`group relative flex h-11 cursor-default items-center gap-3 rounded-[12px] text-[14px] font-semibold text-pf-white/35 outline-none hover:bg-pf-white/[0.04] ${slim ? "justify-center" : "px-3"}`}>
+                <i.Icon size={20} className="shrink-0" />
+                {/* Hover swaps the name for "Låst · kommer snart" (a tooltip outside would be cut off by the sidebar). */}
+                {!slim && <span className="flex-1"><span className="group-hover:hidden group-focus:hidden">{i.label}</span><span className="hidden text-pf-white/70 group-hover:inline group-focus:inline">Låst · kommer snart</span></span>}
+                {!slim && <LockSimpleIcon size={14} weight="fill" className="shrink-0 text-pf-white/35" />}
+              </span>
+            ))}
           </div>
         ))}
       </nav>
