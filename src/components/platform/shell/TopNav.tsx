@@ -168,10 +168,19 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
 
 /** Desktop sidebar (Marco 2026-12-06): dark brown like before (.app-side), logo with a fold button on its right, then
  *  the main items with their icons; the active one is the orange gradient pill (.app-nav-active). Folded = icons only;
- *  remembered in this browser ("menu-slim"). Hjælp and Indstillinger sit right under Præstationer, and the learner's
- *  level card (gamification v1: title, XP bar, XP to the next level) sits at the bottom (Marco 2026-12-07). */
+ *  remembered in this browser ("menu-slim"). The items are grouped in sections with small headings (Træning, Fremgang,
+ *  Konto), and the learner's level card (gamification v1: title, XP bar, XP to the next level) sits at the bottom (Marco 2026-12-07). */
 export interface SideLevel { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number }
-const SIDE_ITEMS = (): Item[] => [...MAIN, ...MORE, ACCOUNT[1]!, ACCOUNT[0]!];
+// Sections (Marco 2026-12-07): Dashboard alone, then Træning, Fremgang and Konto, each with a small heading.
+const SIDE_SECTIONS = (): { title?: string; items: Item[] }[] => {
+  const by = (href: string) => [...MAIN, ...MORE, ...ACCOUNT].find((i) => i.href === href)!;
+  return [
+    { items: [by("/hjem")] },
+    { title: "Træning", items: [by("/forloeb"), by("/sandkasse"), by("/playbook")] },
+    { title: "Fremgang", items: [by("/praestationer"), ...MORE] },
+    { title: "Konto", items: [by("/hjaelp"), by("/konto")] },
+  ];
+};
 const slimKey = "menu-slim";
 const readSlim = () => { try { return localStorage.getItem(slimKey) === "1"; } catch { return false; } };
 const onSlim = (cb: () => void) => { window.addEventListener("mf-slim", cb); return () => window.removeEventListener("mf-slim", cb); };
@@ -188,15 +197,22 @@ export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel })
           <SidebarSimpleIcon size={20} />
         </button>
       </div>
-      <nav aria-label="Hovedmenu" className="mt-2 flex flex-col gap-1">
-        {SIDE_ITEMS().map((i) => {
-          const on = hit(path, i);
-          return (
-            <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
+      <nav aria-label="Hovedmenu" className="mt-2 flex flex-col">
+        {SIDE_SECTIONS().map((sec, n) => (
+          <div key={sec.title ?? "top"} className={`flex flex-col gap-1 ${n > 0 ? "mt-5" : ""}`}>
+            {sec.title && (slim
+              ? <span aria-hidden className="mx-auto mb-1 h-px w-6 bg-pf-white/15" />
+              : <span className="mb-1 px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-pf-white/45">{sec.title}</span>)}
+            {sec.items.map((i) => {
+              const on = hit(path, i);
+              return (
+                <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
               <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" />{!slim && i.label}
             </Link>
-          );
-        })}
+              );
+            })}
+          </div>
+        ))}
       </nav>
       {level && !slim && (
         <div className="mt-auto pb-5 pt-4">
