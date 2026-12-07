@@ -11,6 +11,7 @@ import { minStilling } from "@/lib/profil/stilling";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { activityStreak } from "@/server/platform/views";
+import { getXpSummary } from "@/server/gamification/collection";
 
 // Signed-in app frame (Marco 2026-12-06): on desktop a sidebar with the logo and menu (SideNav), and a top bar with search,
 // Miwa, streak, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
@@ -78,6 +79,13 @@ async function Top() {
   );
 }
 
+/** Sidebar with the learner's real level for the card at the bottom (XP from gamification v1). */
+async function Side() {
+  const ctx = await getAuthContext().catch(() => null);
+  const xp = ctx ? await getXpSummary(db(), ctx.user.id).catch(() => null) : null;
+  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} />;
+}
+
 /** The whole signed-in frame (Marco 2026-12-06: sidebar + top bar). `data-pf-main` is the page area. */
 export function AppFrame({ children }: { children: ReactNode }) {
   const t = getMessages();
@@ -91,7 +99,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       </a>
       {/* SideNav reads the path (usePathname), so it needs its own Suspense boundary on dynamic routes. */}
       <Suspense fallback={<aside className="app-side sticky top-0 hidden h-svh w-60 shrink-0 lg:block" />}>
-        <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} />
+        <Side />
       </Suspense>
       <div className="flex min-w-0 flex-1 flex-col">
         <Suspense fallback={<div className="h-[72px] shrink-0 bg-pf-white" />}>

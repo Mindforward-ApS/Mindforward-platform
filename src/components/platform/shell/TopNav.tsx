@@ -11,7 +11,7 @@ import { MiwaButton } from "./MiwaPanel";
 import { TopSearch } from "./TopSearch";
 import { Velkomst } from "@/components/platform/oversigt/Velkomst";
 import {
-  BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
+  ArrowRightIcon, BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
   QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, type Icon,
 } from "@phosphor-icons/react";
 
@@ -168,12 +168,15 @@ export function TopNav({ user, streak, week, logo, preview, invite }: { user: To
 
 /** Desktop sidebar (Marco 2026-12-06): dark brown like before (.app-side), logo with a fold button on its right, then
  *  the main items with their icons; the active one is the orange gradient pill (.app-nav-active). Folded = icons only;
- *  remembered in this browser ("menu-slim"). */
+ *  remembered in this browser ("menu-slim"). Hjælp and Indstillinger sit right under Præstationer, and the learner's
+ *  level card (gamification v1: title, XP bar, XP to the next level) sits at the bottom (Marco 2026-12-07). */
+export interface SideLevel { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number }
+const SIDE_ITEMS = (): Item[] => [...MAIN, ...MORE, ACCOUNT[1]!, ACCOUNT[0]!];
 const slimKey = "menu-slim";
 const readSlim = () => { try { return localStorage.getItem(slimKey) === "1"; } catch { return false; } };
 const onSlim = (cb: () => void) => { window.addEventListener("mf-slim", cb); return () => window.removeEventListener("mf-slim", cb); };
 
-export function SideNav({ logo }: { logo: ReactNode }) {
+export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel }) {
   const path = usePathname();
   const slim = useSyncExternalStore(onSlim, readSlim, () => false);
   const toggle = () => { try { localStorage.setItem(slimKey, slim ? "0" : "1"); } catch {} window.dispatchEvent(new Event("mf-slim")); };
@@ -186,7 +189,7 @@ export function SideNav({ logo }: { logo: ReactNode }) {
         </button>
       </div>
       <nav aria-label="Hovedmenu" className="mt-2 flex flex-col gap-1">
-        {[...MAIN, ...MORE].map((i) => {
+        {SIDE_ITEMS().map((i) => {
           const on = hit(path, i);
           return (
             <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
@@ -195,6 +198,17 @@ export function SideNav({ logo }: { logo: ReactNode }) {
           );
         })}
       </nav>
+      {level && !slim && (
+        <div className="mt-auto pb-5 pt-4">
+          <Link href="/praestationer" className="block rounded-[14px] border-[0.5px] border-pf-white/40 p-4 transition hover:bg-pf-white/[0.04]">
+            <span className="block text-[11px] font-medium text-pf-white/60">Dit niveau</span>
+            <b className="mt-0.5 block text-[18px] font-bold leading-tight text-pf-white">{level.level}</b>
+            <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-pf-white/10"><span className="block h-full rounded-full" style={{ width: `${Math.max(level.pct, 3)}%`, background: ORANGE }} /></span>
+            <span className="mt-1.5 block text-[11px] text-pf-white/60">{level.next ? `${level.next.minXp - level.xp} XP til ${level.next.title}` : "Højeste niveau nået"}</span>
+            <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-bold text-pf-white/75">Se dine præstationer<ArrowRightIcon size={12} weight="bold" /></span>
+          </Link>
+        </div>
+      )}
     </aside>
   );
 }
