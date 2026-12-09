@@ -1,0 +1,165 @@
+{
+  "comment": "Udkast til quiz, skrevet af Claude 9. december 2026 ud fra lektionernes tekst. Skal læses af Nicholas.",
+  "lessons": {
+    "claude-1-1": [
+      {
+        "question": "Du har fået et svar fra Claude, der skal justeres lidt. Hvad gør du?",
+        "options": [
+          "Skriver videre i samme samtale og beder om justeringen",
+          "Starter en ny samtale og stiller spørgsmålet forfra",
+          "Kopierer svaret ind i en ny samtale med din rettelse"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude kan se alt, hvad I har skrevet i den samme samtale. Skal svaret justeres, skriver du bare videre."
+      },
+      {
+        "question": "Du skifter til et helt nyt emne. Hvad er det bedste?",
+        "options": [
+          "At fortsætte i den samtale, du allerede har åben",
+          "At slette den gamle samtale først",
+          "At starte en ny samtale"
+        ],
+        "correctIndex": 2,
+        "explanation": "Skifter du emne, starter du en ny samtale. Så blander det gamle emne sig ikke i svaret."
+      },
+      {
+        "question": "En knap er flyttet, efter Claude er blevet opdateret. Hvordan finder du den?",
+        "options": [
+          "Leder samme sted på skærmen som før",
+          "Leder efter knappens navn",
+          "Venter, til den kommer tilbage på sin gamle plads"
+        ],
+        "correctIndex": 1,
+        "explanation": "Knapperne flytter sig, når Anthropic opdaterer appen. Navnene skifter sjældnere, så led efter navnet."
+      }
+    ],
+    "claude-1-2": [
+      {
+        "question": "Din arbejdsplads har en fælles Claude-løsning. Hvor skal et internt notat opsummeres?",
+        "options": [
+          "På din private Pro-konto, fordi den er betalt",
+          "På arbejdskontoen",
+          "På din private Free-konto, hvis du sletter navnene"
+        ],
+        "correctIndex": 1,
+        "explanation": "Har I en fælles løsning, bruger du den til alt arbejde. En betalt privat konto er stadig en privat konto."
+      },
+      {
+        "question": "Hvad er den vigtigste forskel på en privat konto og en arbejdskonto?",
+        "options": [
+          "Aftalen bagved, fx om samtalerne bruges til træning",
+          "Hvor pæn skærmen ser ud",
+          "Hvor hurtigt Claude svarer"
+        ],
+        "correctIndex": 0,
+        "explanation": "De to slags konti ser næsten ens ud, men aftalen bagved er forskellig. På arbejdskontoen bruges samtalerne som standard ikke til træning."
+      },
+      {
+        "question": "Du ved ikke, om din arbejdsplads har en fælles løsning. Hvad gør du?",
+        "options": [
+          "Bruger din private konto til alt, indtil nogen siger noget",
+          "Opretter selv en arbejdskonto i virksomhedens navn",
+          "Spørger din leder eller IT"
+        ],
+        "correctIndex": 2,
+        "explanation": "Er du i tvivl om, hvad I har, så spørg din leder eller IT. Det er et spørgsmål, de gerne vil have."
+      }
+    ],
+    "claude-1-3": [
+      {
+        "question": "Du skal have omskrevet én sætning, så den lyder venligere. Hvad vælger du?",
+        "options": [
+          "Den hurtige model",
+          "Den store model med ekstra grundighed",
+          "Det er lige meget, de bruger lige meget af grænsen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Den hurtige model er nok til det enkle. Kunne en dygtig kollega svare med det samme, er der ingen grund til at vente."
+      },
+      {
+        "question": "Hvornår betaler det sig at bruge en stor model og lade Claude tænke længere?",
+        "options": [
+          "Når du vil have tre idéer til en emnelinje",
+          "Når du skal have rettet en stavefejl",
+          "Når Claude skal læse et langt dokument og veje flere ting op mod hinanden"
+        ],
+        "correctIndex": 2,
+        "explanation": "Den store model og mere grundighed betaler sig ved det svære: sammenligne, finde fejl i en plan eller læse noget langt."
+      },
+      {
+        "question": "Hvorfor skal du ikke bruge den store model til alt?",
+        "options": [
+          "Fordi den skriver på engelsk",
+          "Fordi den bruger mere af din grænse",
+          "Fordi den ikke kan læse filer"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hvert abonnement har en grænse pr. fem timer og pr. uge, og den store model bruger mere af den. Brug den, hvor den gør en forskel."
+      }
+    ],
+    "claude-1-4": [
+      {
+        "question": "Du vil have hjælp til noget, der ikke skal ligge i din historik. Hvad bruger du?",
+        "options": [
+          "En inkognito-chat",
+          "En almindelig chat, som du sletter bagefter",
+          "Et projekt"
+        ],
+        "correctIndex": 0,
+        "explanation": "En inkognito-chat bliver ikke gemt i din liste over samtaler og bliver ikke brugt til træning."
+      },
+      {
+        "question": "Du har slået træning fra på din private konto. Må du så sende kundens navn og kontraktbeløb?",
+        "options": [
+          "Ja, nu bliver det ikke brugt til noget",
+          "Ja, hvis du bruger en inkognito-chat",
+          "Nej, indstillingen ændrer ikke på, hvad du må dele"
+        ],
+        "correctIndex": 2,
+        "explanation": "Indstillingerne styrer, hvad Anthropic gør med teksten. Hvad du må sende, bestemmer jeres regler, så fjern navne og tal, når opgaven kan løses uden dem."
+      },
+      {
+        "question": "Hvad gør du først, når en prompt indeholder en kundes navn, mail og aftalens beløb?",
+        "options": [
+          "Sender den, som den er, fra arbejdskontoen",
+          "Erstatter navn, mail og beløb med neutrale ord som \"kunden\" og \"en større aftale\"",
+          "Sletter hele prompten og skriver opgaven helt generelt"
+        ],
+        "correctIndex": 1,
+        "explanation": "Du behøver ikke slette det hele. Erstat det, der peger på en person eller er fortroligt, og lad situationen blive stående."
+      }
+    ],
+    "claude-1-5": [
+      {
+        "question": "Du logger ind på Claude med din mail. Hvorfor er det vigtigt at beskytte den mail godt?",
+        "options": [
+          "Fordi den, der kan komme ind i mailen, også kan komme ind i Claude",
+          "Fordi Claude ellers sender reklamer til den",
+          "Fordi mailen bestemmer, hvilken model du får"
+        ],
+        "correctIndex": 0,
+        "explanation": "Den mail, du logger ind med, er nøglen til din konto. Brug en adgangskode, du ikke bruger andre steder, og slå totrinsbekræftelse til."
+      },
+      {
+        "question": "Du har brugt Claude på computeren i mødelokalet. Hvad gør du bagefter?",
+        "options": [
+          "Lukker browseren",
+          "Logger ud",
+          "Lader den stå, så du kan fortsætte senere"
+        ],
+        "correctIndex": 1,
+        "explanation": "Har du brugt Claude på en fælles computer, så log ud bagefter. Ellers kan den næste ved computeren læse dine samtaler."
+      },
+      {
+        "question": "Du delte et link til en samtale med en vikar for en måned siden. Hvad gør du nu?",
+        "options": [
+          "Ingenting, linket virker kun for vikaren",
+          "Deler linket med flere, så alle har det samme",
+          "Fjerner linket, når det ikke skal bruges mere"
+        ],
+        "correctIndex": 2,
+        "explanation": "Alle, der får et delt link, kan se samtalen. Fjern linket, når det ikke skal bruges mere."
+      }
+    ]
+  }
+}

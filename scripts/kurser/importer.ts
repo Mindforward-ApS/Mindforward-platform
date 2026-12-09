@@ -14,7 +14,9 @@ const quizDir = join(SRC, "quiz");
 if (existsSync(quizDir)) for (const f of readdirSync(quizDir).filter((x) => x.endsWith(".json"))) Object.assign(QUIZ, JSON.parse(readFileSync(join(quizDir, f), "utf8")).lessons);
 
 const sofia = (s: string) => s.replace(/\bMiwas\b/g, "Sofias").replace(/\bMiwa\b/g, "Sofia");
-const clean = (s: string) => sofia(s.trim());
+// TJEK-noter er til Nicholas og redaktionen, ikke til brugeren: de bliver i Markdown, men fjernes fra det, der vises.
+const noTjek = (s: string) => s.replace(/\s*\(TJEK[^)]*\)/g, "").replace(/[ \t]*TJEK:?[^\n]*?(?:\.(?=\s|$)|$)/gm, "");
+const clean = (s: string) => sofia(noTjek(s).trim());
 const none = (s: string | undefined) => !s || /^(ingen|ikke relevant)\.?$/i.test(s.trim());
 
 /** Felterne i en blok: "- Nøgle: værdi", hvor indrykkede linjer bagefter hører til værdien. */
@@ -199,6 +201,12 @@ const modulesIn = (dir: string, prefix: string) =>
     .sort((a, b) => Number(/modul-(\d+)/.exec(a)![1]) - Number(/modul-(\d+)/.exec(b)![1]))
     .map((f) => moduleFile(join(SRC, dir, f)));
 
+/** Claude og Copilot: strukturen, hvor de moduler, der er skrevet (claude-modul-N-*.md), erstatter deres struktur. */
+function withWritten(structure: ModuleJson[], written: ModuleJson[]): { status: "klar" | "kommer-snart"; modules: ModuleJson[] } {
+  const modules = structure.map((m) => written.find((w) => w.nr === m.nr) ?? m);
+  return { status: written.length ? "klar" : "kommer-snart", modules };
+}
+
 const courses: KursusJson[] = [
   {
     slug: "forstaa-ai",
@@ -221,16 +229,14 @@ const courses: KursusJson[] = [
     tool: "claude",
     title: "Claude",
     subtitle: "Fra første samtale til Claude Code.",
-    status: "kommer-snart",
-    modules: structureFile(join(SRC, "claude-forloeb/struktur.md"), "claude"),
+    ...withWritten(structureFile(join(SRC, "claude-forloeb/struktur.md"), "claude"), modulesIn("claude-forloeb", "claude-modul-")),
   },
   {
     slug: "copilot",
     tool: "copilot",
     title: "Copilot",
     subtitle: "Copilot i Word, Outlook, Excel og Teams.",
-    status: "kommer-snart",
-    modules: structureFile(join(SRC, "copilot-forloeb/struktur.md"), "copilot"),
+    ...withWritten(structureFile(join(SRC, "copilot-forloeb/struktur.md"), "copilot"), modulesIn("copilot-forloeb", "copilot-modul-")),
   },
 ];
 

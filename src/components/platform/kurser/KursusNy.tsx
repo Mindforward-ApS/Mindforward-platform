@@ -52,7 +52,7 @@ export function KursusNy({ k }: { k: KursusSummary }) {
         {k.modules.map((m) => (
           <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[18px] border border-[#e6e6e9] bg-pf-white p-3">
             <div className="flex items-center gap-4">
-              <ModulFelt kursus={k.title} tool={k.tool} nr={m.nr} muted={k.status !== "klar"} className="aspect-[16/9] w-[132px] shrink-0 rounded-[10px]" />
+              <ModulFelt kursus={k.title} tool={k.tool} nr={m.nr} muted={!m.lessons.some((l) => l.ready)} className="aspect-[16/9] w-[132px] shrink-0 rounded-[10px]" />
               <div className="min-w-0">
                 <span className="block text-[12px] font-semibold text-heading/55">
                   Modul {m.nr} · Niveau {m.level}
