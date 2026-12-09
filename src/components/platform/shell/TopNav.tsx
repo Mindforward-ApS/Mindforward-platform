@@ -238,6 +238,13 @@ export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel })
     <aside className={`app-side sticky top-0 z-40 hidden h-svh shrink-0 flex-col transition-[width] duration-200 lg:flex ${slim ? "w-[72px] px-3" : "w-60 px-3"}`}>
       <div className={`flex h-[72px] shrink-0 items-center pb-2 ${slim ? "justify-center" : "pl-3"}`}>
         {!slim && <Link href="/hjem" aria-label="Mindforward, til dashboard" className="min-w-0">{logo}</Link>}
+        {/* Folded: the brand mark (the brain) at the top instead of the wordmark (Marco 2026-12-09). */}
+        {slim && (
+          <Link href="/hjem" aria-label="Mindforward, til dashboard" className="grid size-11 place-items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static PNG from /public */}
+            <img src="/img/mindforward-maerke.png" alt="" width={36} height={36} className="size-9 object-contain" draggable={false} />
+          </Link>
+        )}
       </div>
       <nav aria-label="Hovedmenu" className="mt-2 flex flex-col">
         {SIDE_SECTIONS().map((sec, n) => (
