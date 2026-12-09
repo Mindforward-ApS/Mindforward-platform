@@ -14,6 +14,7 @@ import { ACCENT_TEXT, ORANGE_AA } from "@/components/platform/gamification/token
 import { SofiaFigur, type SofiaMoment } from "@/components/platform/lektionsflow/SofiaFigur";
 import { TutorBubble } from "@/components/platform/lektionsflow/parts";
 import type { LektionView, ViewProev } from "@/server/kurser/lektion";
+import { gradeAnswer } from "@/app/(learner)/forloeb/kurser-actions";
 import { markerGennemfoert } from "./kursus-fremdrift";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -21,8 +22,9 @@ const LINE = "var(--pf-ebe4e0)";
 
 type Step = { kind: "block"; i: number; label: string } | { kind: "quiz"; label: string } | { kind: "done"; label: string };
 type Outcome = "selv" | "hint" | "loesning";
-type ProevState = { variant: "own" | "example"; text: string; pick: string | null; checked: boolean; attempts: number; hints: number; ticks: string[]; outcome: Outcome | null; wrong: boolean };
-const freshProev = (): ProevState => ({ variant: "own", text: "", pick: null, checked: false, attempts: 0, hints: 0, ticks: [], outcome: null, wrong: false });
+type Grade = { feedback: string; criteria: { id: string; met: boolean; note: string }[] };
+type ProevState = { variant: "own" | "example"; text: string; pick: string | null; checked: boolean; attempts: number; hints: number; ticks: string[]; outcome: Outcome | null; wrong: boolean; grade: Grade | null; grading: boolean; notice: string };
+const freshProev = (): ProevState => ({ variant: "own", text: "", pick: null, checked: false, attempts: 0, hints: 0, ticks: [], outcome: null, wrong: false, grade: null, grading: false, notice: "" });
 
 // ── Tekst: afsnit, punktlister og **fed** ──────────────────────────────────────────────────────────────────────
 function Inline({ s }: { s: string }) {
@@ -94,9 +96,11 @@ export function LektionNy({ v }: { v: LektionView }) {
     if (step.kind === "done") return v.outro || "Godt klaret.";
     if (step.kind === "quiz") return "Tre hurtige spørgsmål, så du er sikker på det vigtigste.";
     const b = v.blocks[step.i]!;
+    const s = ps(step.i);
+    if (b.kind === "proev" && s.grading) return "Jeg læser dit svar …";
+    if (b.kind === "proev" && s.grade) return s.grade.feedback;
     if (step.i === 0) return v.intro;
     if (b.kind === "se") return "Læs det her. Det tager et par minutter.";
-    const s = ps(step.i);
     if (s.outcome) return s.outcome === "selv" ? "Flot. Det klarede du selv." : "Godt. Nu ved du, hvordan det skal se ud.";
     if (s.wrong) return b.hints[Math.min(s.hints, 1)] ? `Ikke helt. ${b.hints[Math.min(s.hints, 1)]}` : "Ikke helt. Prøv igen.";
     return "Nu er det din tur.";
@@ -166,7 +170,7 @@ export function LektionNy({ v }: { v: LektionView }) {
             )}
             {step.kind === "block" && (() => {
               const b = v.blocks[step.i]!;
-              return b.kind === "se" ? <Se b={b} /> : <Proev b={b} s={ps(step.i)} set={(p) => setPs(step.i, p)} sandboxHref={v.sandboxHref} />;
+              return b.kind === "se" ? <Se b={b} /> : <Proev b={b} s={ps(step.i)} set={(p) => setPs(step.i, p)} sandboxHref={v.sandboxHref} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: step.i, variant, answer })} />;
             })()}
             {step.kind === "quiz" && <Quiz v={v} state={quiz} setState={setQuiz} />}
             {step.kind === "done" && <Done v={v} proev={proev} />}
@@ -248,7 +252,7 @@ function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }
 }
 
 // ── Prøv (PRØV) ─────────────────────────────────────────────────────────────────────────────────────────────
-function Proev({ b, s, set, sandboxHref }: { b: ViewProev; s: ProevState; set: (p: Partial<ProevState>) => void; sandboxHref: string }) {
+function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState; set: (p: Partial<ProevState>) => void; sandboxHref: string; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
   const choose = b.options.length > 0 && b.answer !== null;
   const task = s.variant === "own" ? b.tasks.own : b.tasks.example;
   const criteria = b.criteria.filter((c) => !(c.onlyOwn && s.variant === "example"));
@@ -262,7 +266,20 @@ function Proev({ b, s, set, sandboxHref }: { b: ViewProev; s: ProevState; set: (
       set(right ? { checked: true, wrong: false, outcome: s.hints ? "hint" : "selv" } : { checked: true, wrong: true, attempts: s.attempts + 1, hints: Math.min(2, s.hints + 1) });
       return;
     }
-    if (!s.checked) return set({ checked: true });
+    if (!s.checked) {
+      // Sofia bedømmer svaret. Kan hun ikke svare, tjekker eleven selv mod kriterierne (som før).
+      set({ grading: true, notice: "", grade: null });
+      void grade(s.variant, s.text.trim()).then((r) => {
+        if (r.ok) {
+          set({ grading: false, grade: { feedback: r.feedback, criteria: r.criteria }, ...(r.passed ? { outcome: s.hints ? "hint" : "selv", wrong: false } : { wrong: true, attempts: s.attempts + 1, hints: Math.min(2, s.hints + 1) }) });
+        } else if (r.error === "PII") {
+          set({ grading: false, notice: "Fjern navne, CPR-numre og kontaktoplysninger på rigtige personer, og prøv igen." });
+        } else {
+          set({ grading: false, checked: true, notice: "Sofia kan ikke svare lige nu. Tjek selv dit svar mod kriterierne." });
+        }
+      });
+      return;
+    }
     if (passes(criteria, s.ticks)) set({ outcome: s.hints ? "hint" : "selv", wrong: false });
     else set({ wrong: true, attempts: s.attempts + 1, hints: Math.min(2, s.hints + 1) });
   };
@@ -316,6 +333,31 @@ function Proev({ b, s, set, sandboxHref }: { b: ViewProev; s: ProevState; set: (
         </a>
       )}
 
+      {s.notice && <p role="status" className="rounded-[12px] bg-[#fdf0ea] px-4 py-3 text-[14px] leading-relaxed text-[#A93A0C]">{s.notice}</p>}
+      {!choose && s.grade && (
+        <div role="status" className="rounded-[14px] border border-[#e6e6e9] p-4">
+          <p className="flex items-start gap-2.5 text-[14.5px] leading-relaxed">
+            <b className="shrink-0 text-[12.5px]" style={{ color: ACCENT_TEXT }}>Sofia</b>
+            <span>{s.grade.feedback}</span>
+          </p>
+          <ul className="mt-3 flex flex-col gap-2 border-t border-[#f0f0f2] pt-3">
+            {s.grade.criteria.map((g) => {
+              const c = criteria.find((x) => x.id === g.id);
+              return (
+                <li key={g.id} className="flex items-start gap-3 text-[14px] leading-snug">
+                  <span aria-hidden className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${g.met ? "text-white" : "border-2 border-[#d4d4d8]"}`} style={g.met ? { background: "#2f9b67" } : undefined}>{g.met && <CheckIcon size={12} weight="bold" />}</span>
+                  <span>
+                    <span className="font-semibold">{c?.text ?? g.id}</span>
+                    <span className="sr-only">{g.met ? " (opfyldt)" : " (mangler)"}</span>
+                    {g.note && <span className="block text-heading/65">{g.note}</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
       {!choose && s.checked && (
         <fieldset className="rounded-[14px] border border-[#e6e6e9] p-4" disabled={Boolean(s.outcome)}>
           <legend className="px-1 text-[13px] font-semibold">Tjek dit svar: Hvad er med?</legend>
@@ -341,8 +383,8 @@ function Proev({ b, s, set, sandboxHref }: { b: ViewProev; s: ProevState; set: (
 
       {!s.outcome && (
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim()} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#141416] px-5 text-[14px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
-            {choose ? "Tjek mit svar" : s.checked ? "Det er med" : "Tjek mod kriterierne"}
+          <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#141416] px-5 text-[14px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
+            {choose ? "Tjek mit svar" : s.checked ? "Det er med" : s.grading ? "Sofia læser dit svar …" : s.grade ? "Få ny feedback" : "Få feedback fra Sofia"}
           </button>
           {s.hints < 2 && (
             <button type="button" onClick={() => set({ hints: s.hints + 1 })} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#141416]/20 px-4 text-[14px] font-semibold hover:bg-[#f7f7f8]">
