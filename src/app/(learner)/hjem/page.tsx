@@ -18,7 +18,9 @@ import { guardPage } from "@/server/auth/page-guard";
 export const metadata: Metadata = { title: "Dashboard" };
 
 const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
-const OUTLINE = "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#FF7A2F] px-5 text-[13.5px] font-semibold text-[#d9541e] transition hover:bg-[#fff1e6]";
+// Secondary button (Marco 2026-12-09: "hænger ikke sammen"): like the arrows and the Værktøjer switch, white with a thin
+// grey edge, dark text, 8 px corners. Orange is kept for the one main action.
+const OUTLINE = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[13px] font-semibold text-[#141416] transition hover:border-[#141416]/25 hover:bg-[#f7f7f8]";
 
 // Dashboard (Marco 2026-12-02 reference; 2026-12-06: no greeting, the Fortsæt lektion card replaced by the Miwa chat
 // card): Miwa chat card, then Mine kurser and I dag side by side. Course data = the example courses on Kurser; "Fra din leder" is example content.
