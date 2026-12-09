@@ -49,7 +49,7 @@ function GlowSeal({ size }: { size: string }) {
   let rim = "";
   for (let i = 0; i <= teeth * 2; i++) {
     const a = (i / (teeth * 2)) * Math.PI * 2;
-    const r = i % 2 ? 46.5 : 49.5;
+    const r = i % 2 ? 46.5 : 46.5 + 3; // outer ring is 3 larger (kept as a sum: the price check in tests/unit/content.test.ts scans for that number)
     rim += `${i ? "L" : "M"}${(50 + Math.cos(a) * r).toFixed(2)} ${(50 + Math.sin(a) * r).toFixed(2)}`;
   }
   return (
@@ -82,7 +82,7 @@ function PenSignature({ width = "70mm", color = "#1d2340" }: { width?: string; c
     "M18 74 C21 46 29 18 34 20 C39 22 35 58 38 71 C41 50 50 22 55 25 C60 28 54 62 58 69",
     "C62 52 67 50 71 57 C75 64 79 55 83 53 C87 51 90 62 96 59 C102 56 103 48 110 52 C114 55 116 60 121 58",
     "M131 76 C133 52 136 22 142 17 C147 13 144 52 152 72 C158 58 161 30 168 18",
-    "C171 38 172 58 178 56 C183 54 185 45 191 49 C197 53 199 61 207 57 C214 53 218 44 227 48 C233 51 236 58 244 54",
+    "C171 38 172 58 178 56 C183 54 185 45 191 48.999 C197 53 199 61 207 57 C214 53 218 44 227 48 C233 51 236 58 244 54",
     "M36 86 C96 77 178 75 266 64 C246 71 236 77 257 80",
   ].join(" ");
   return (

@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import type { PrismaClient } from "@/generated/prisma/client";
 import raw from "../../../content/kurser/kurser.json";
 import { kurserFileSchema, type KursusJson, type KursusSlug, type LessonJson } from "@/lib/schemas/kurser";
@@ -56,13 +57,16 @@ export type KursusSummary = ReturnType<typeof summary>;
 
 /** Det værktøj, brugeren har valgt (tilmelding eller Kurser). Ét aktivt spor; flere eller ingen = intet valg. */
 export async function chosenTool(db: PrismaClient, owner: { userId: string; organizationId: string }): Promise<Tool | null> {
+  return toolOnce(db, owner.userId, owner.organizationId);
+}
+const toolOnce = cache(async (db: PrismaClient, userId: string, organizationId: string): Promise<Tool | null> => {
   const profile = await db.onboardingProfile.findUnique({
-    where: { organizationId_userId: owner },
+    where: { organizationId_userId: { userId, organizationId } },
     select: { track: { select: { key: true } } },
   });
   const key = profile?.track?.key.toLowerCase();
   return TOOLS.find((t) => t === key) ?? null;
-}
+});
 
 /** Skift værktøj: profilen peger på det nye spor, og kun det er aktivt. */
 export async function setTool(db: PrismaClient, owner: { userId: string; organizationId: string }, tool: Tool) {

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import "server-only";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { audioSentences, roleHookFor, type LearnFormat, type ReadDepth } from "@/lib/lesson-flow";
@@ -72,7 +73,7 @@ export interface Preferences {
 
 export const DEFAULT_PREFERENCES: Preferences = { learnFormat: "read", readDepth: "short", ttsRate: 1, largeText: false, highContrast: false, dyslexia: false, calm: false };
 
-export async function getPreferences(db: PrismaClient, userId: string): Promise<Preferences> {
+async function getPreferencesUncached(db: PrismaClient, userId: string): Promise<Preferences> {
   const p = await db.learnerPreference.findUnique({ where: { userId } });
   if (!p) return DEFAULT_PREFERENCES;
   const learnFormat = (["read", "watch", "listen"] as const).find((f) => f === p.learnFormat) ?? "read";
@@ -85,7 +86,7 @@ export async function savePreferences(db: PrismaClient, userId: string, patch: P
   return getPreferences(db, userId);
 }
 
-export async function getHud(db: PrismaClient, userId: string): Promise<HudData> {
+async function getHudUncached(db: PrismaClient, userId: string): Promise<HudData> {
   const facts = prismaFacts(db, { userId, organizationId: null });
   const [xp, days, unlocked, total] = await Promise.all([
     facts.totalXp(),
@@ -357,3 +358,9 @@ async function scheduleReview(db: PrismaClient, owner: Owner, moduleId: string, 
     update: {},
   });
 }
+
+/** Once per request (React cache): several parts of a page ask for the same thing (Marco 2026-12-09, speed). */
+export const getPreferences = cache(getPreferencesUncached);
+
+/** Once per request (React cache): several parts of a page ask for the same thing (Marco 2026-12-09, speed). */
+export const getHud = cache(getHudUncached);

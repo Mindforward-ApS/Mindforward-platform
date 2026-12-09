@@ -19,6 +19,17 @@ export function SofiaFigur({ moment, calm }: { moment: { kind: SofiaMoment; key:
   const [active, setActive] = useState<Clip>("rest");
   const lastTalk = useRef(0);
   const refs = useRef<Partial<Record<Clip, HTMLVideoElement | null>>>({});
+  // Speed (Marco 2026-12-09): rest and wave load at once; talk and celebrate wait until the page is idle.
+  const [warm, setWarm] = useState(false);
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setWarm(true));
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(() => setWarm(true), 1500);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if (!moment || calm) return;
@@ -42,7 +53,7 @@ export function SofiaFigur({ moment, calm }: { moment: { kind: SofiaMoment; key:
           src={`/video/sofia/${c}.mp4`}
           muted
           playsInline
-          preload="auto"
+          preload={c === "rest" || c === "wave" || warm ? "auto" : "none"}
           aria-hidden
           className={`absolute inset-0 size-full object-contain object-bottom transition-opacity duration-300 ease-out ${shown === c ? "opacity-100" : "opacity-0"}`}
         />
