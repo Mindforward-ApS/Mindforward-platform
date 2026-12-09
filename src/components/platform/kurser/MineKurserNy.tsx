@@ -1,7 +1,7 @@
 "use client";
 
 // Mine kurser på dashboardet med de nye kurser (Marco 2026-12-09): ét kort pr. modul i Forstå AI og det valgte
-// værktøj, i samme kort som før. Moduler, man er i gang med, står først.
+// værktøj, i samme kort som før, i kursets rækkefølge (Forstå AI 1–6, så værktøjets moduler).
 import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { ModulFelt } from "./ModulFelt";
@@ -26,10 +26,8 @@ export function MineKurserNy({ kurser, title, tour, perView, fit }: { kurser: Ku
           locked: false,
           href: next ? `/forloeb/${k.slug}/${next.key}` : `/forloeb/${k.slug}#modul-${m.nr}`,
           felt: <ModulFelt kursus={k.title} tool={k.tool} nr={m.nr} muted={ready.length === 0} className="absolute inset-0" />,
-          started: n > 0 && n < ready.length,
         };
       }),
-    )
-    .sort((a, b) => Number(b.started) - Number(a.started));
+    );
   return <MineKurserBoks courses={cards} title={title} tour={tour} perView={perView} fit={fit} />;
 }
