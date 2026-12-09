@@ -1,0 +1,773 @@
+{
+  "comment": "Udkast til quiz, skrevet af Claude 9. december 2026 ud fra lektionernes tekst. Skal læses af Nicholas.",
+  "lessons": {
+    "chatgpt-1-1": [
+      {
+        "question": "Du har fået et svar, der skal justeres lidt. Hvad gør du?",
+        "options": [
+          "Starter en ny samtale og stiller spørgsmålet forfra",
+          "Skriver videre i samme samtale og beder om justeringen",
+          "Kopierer svaret ind i en ny samtale med din rettelse"
+        ],
+        "correctIndex": 1,
+        "explanation": "ChatGPT kan se alt, hvad I har skrevet i den samme samtale. Skal svaret justeres, skriver du bare videre."
+      },
+      {
+        "question": "Du bruger den samme samtale hver uge. Hvordan finder du den nemt igen?",
+        "options": [
+          "Giver den et navn og fastgør den",
+          "Leder efter den længere nede i listen hver gang",
+          "Starter en ny samtale hver uge med samme spørgsmål"
+        ],
+        "correctIndex": 0,
+        "explanation": "Giv samtalen et navn, der siger, hvad den handler om, og fastgør den. Så ligger den øverst."
+      },
+      {
+        "question": "En knap er flyttet, efter appen er blevet opdateret. Hvordan finder du den?",
+        "options": [
+          "Venter, til den kommer tilbage på sin gamle plads",
+          "Leder samme sted på skærmen som før",
+          "Leder efter knappens navn"
+        ],
+        "correctIndex": 2,
+        "explanation": "Knapperne flytter sig lidt, når appen opdateres. Navnene skifter sjældnere, så led efter navnet."
+      }
+    ],
+    "chatgpt-1-2": [
+      {
+        "question": "I har ingen fælles løsning. Hvornår må du bruge din private konto til arbejde?",
+        "options": [
+          "Til opgaver uden noget fortroligt i",
+          "Til alt, så længe du er logget ind",
+          "Aldrig, heller ikke til helt almindelige opgaver"
+        ],
+        "correctIndex": 0,
+        "explanation": "Uden en fælles løsning kan du bruge en privat konto til arbejdsopgaver, hvor der ikke står noget fortroligt."
+      },
+      {
+        "question": "Du ved ikke, om din arbejdsplads har en fælles ChatGPT-løsning. Hvad gør du?",
+        "options": [
+          "Køber selv et betalt abonnement til arbejdet",
+          "Bruger din private konto, indtil nogen siger noget",
+          "Spørger din leder eller IT"
+        ],
+        "correctIndex": 2,
+        "explanation": "Lektionen siger det kort: Er du i tvivl, så spørg din leder eller IT. Det er et spørgsmål, de gerne vil have."
+      },
+      {
+        "question": "Din arbejdsplads har en fælles ChatGPT-løsning. Du skal opsummere et internt notat. Hvad gør du?",
+        "options": [
+          "Bruger din private konto, fordi den er hurtigst at åbne",
+          "Bruger arbejdskontoen, logget ind med din arbejdsmail",
+          "Bruger din private konto og sletter navnene først"
+        ],
+        "correctIndex": 1,
+        "explanation": "Har I en fælles løsning, bruger du den til alt arbejde. Internt materiale hører kun hjemme dér."
+      }
+    ],
+    "chatgpt-1-3": [
+      {
+        "question": "Du skal sammenligne tre tilbud og anbefale ét. Hvilket svar vælger du?",
+        "options": [
+          "Hurtigt svar, fordi det sparer tid",
+          "Grundigt svar, fordi opgaven kræver afvejning",
+          "Det er lige meget, svaret bliver det samme"
+        ],
+        "correctIndex": 1,
+        "explanation": "Grundigt svar er til det, du selv ville bruge tid på, fx at sammenligne flere muligheder og anbefale én."
+      },
+      {
+        "question": "Du skal bare gøre en sætning mere høflig. Hvad vælger du?",
+        "options": [
+          "Hurtigt svar",
+          "Grundigt svar",
+          "Begge dele, så du kan sammenligne"
+        ],
+        "correctIndex": 0,
+        "explanation": "Kunne en dygtig kollega svare uden at tænke sig om? Så vælger du hurtigt svar."
+      },
+      {
+        "question": "Du får et tyndt svar på en svær opgave. Hvad prøver du først?",
+        "options": [
+          "Skriver hele prompten om fra bunden",
+          "Venter på, at ChatGPT selv skifter til et grundigt svar",
+          "Beder om et grundigt svar på den samme prompt"
+        ],
+        "correctIndex": 2,
+        "explanation": "ChatGPT skifter ikke selv op. Bed om et grundigt svar, før du skriver prompten om."
+      }
+    ],
+    "chatgpt-1-4": [
+      {
+        "question": "Du har slået træning fra. Hvad gør du med kundens navn og aftalens beløb?",
+        "options": [
+          "Lader dem stå, for teksten bliver ikke brugt til træning",
+          "Fjerner dem, når opgaven kan løses uden dem",
+          "Lader dem stå, hvis du bruger en midlertidig chat"
+        ],
+        "correctIndex": 1,
+        "explanation": "Indstillingerne ændrer, hvad OpenAI gør med teksten. De giver dig ikke lov til at sende noget, du ikke må dele."
+      },
+      {
+        "question": "Du gør en klagemail klar til ChatGPT. Hvad skal blive stående?",
+        "options": [
+          "Kundens navn og telefonnummer",
+          "Aftalens præcise beløb og rabatsatsen",
+          "Selve situationen: en klage over en forsinket levering"
+        ],
+        "correctIndex": 2,
+        "explanation": "Navne, kontaktoplysninger og fortrolige tal skal ud. Situationen skal blive, så svaret stadig kan bruges."
+      },
+      {
+        "question": "En samtale må ikke ligge i din historik bagefter. Hvad vælger du?",
+        "options": [
+          "En midlertidig chat",
+          "En almindelig chat med træning slået fra",
+          "En ny almindelig chat, som du sletter bagefter"
+        ],
+        "correctIndex": 0,
+        "explanation": "En midlertidig chat bliver ikke gemt i din liste, bliver ikke brugt til træning og husker ikke noget til næste gang."
+      }
+    ],
+    "chatgpt-1-5": [
+      {
+        "question": "Du bruger samme adgangskode til ChatGPT og din private mail. Hvorfor er det et problem?",
+        "options": [
+          "Bliver den anden tjeneste hacket, følger adgangskoden med",
+          "ChatGPT kan se din mail, når koden er den samme",
+          "Det gør det langsommere at logge ind"
+        ],
+        "correctIndex": 0,
+        "explanation": "Brug en adgangskode, du ikke bruger andre steder. Bliver en anden tjeneste hacket, følger koden ellers med."
+      },
+      {
+        "question": "Du har brugt ChatGPT på den fælles computer i mødelokalet. Hvad gør du bagefter?",
+        "options": [
+          "Lukker browseren",
+          "Logger ud",
+          "Sletter samtalen fra listen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Log ud på computere, du deler med andre. At lukke browseren er ikke nok, og det var et af Kims huller."
+      },
+      {
+        "question": "En anden kender din adgangskode. Hvad forhindrer dem i at logge ind?",
+        "options": [
+          "At træning er slået fra i dine indstillinger",
+          "At du har låst én følsom samtale",
+          "Totrinsbekræftelse med en kode fra din telefon"
+        ],
+        "correctIndex": 2,
+        "explanation": "Med totrinsbekræftelse skal der både en adgangskode og en kode fra din telefon til for at logge ind."
+      }
+    ],
+    "chatgpt-2-1": [
+      {
+        "question": "Du har rettet udkastet tre gange, og det sidder stadig ikke. Hvad nu?",
+        "options": [
+          "Begynder forfra med en bedre beskrivelse af opgaven",
+          "Fortsætter med flere rettelser, til det sidder",
+          "Beder om tre nye versioner og vælger den bedste"
+        ],
+        "correctIndex": 0,
+        "explanation": "Skal du rette mere end tre gange, var udkastet forkert bestilt. Så er det hurtigere at begynde forfra med en bedre beskrivelse."
+      },
+      {
+        "question": "Ét ord i teksten er forkert. Hvad er hurtigst?",
+        "options": [
+          "At forklare ChatGPT, hvilket ord der skal rettes",
+          "At bede om en ny version uden ordet",
+          "At rette ordet selv direkte i teksten"
+        ],
+        "correctIndex": 2,
+        "explanation": "Du kan skrive direkte i teksten. Det er tit hurtigere at rette et ord selv end at forklare, hvilket ord der skal rettes."
+      },
+      {
+        "question": "Andet afsnit i dit udkast er for langt. Resten er godt. Hvad skriver du?",
+        "options": [
+          "Lav en ny version af teksten",
+          "Gør andet afsnit kortere, og behold resten uændret",
+          "Skriv hele teksten igen, bare kortere"
+        ],
+        "correctIndex": 1,
+        "explanation": "Beder du om en ny version, får du en helt anden tekst, og det gode forsvinder. Ret kun dér, hvor det halter."
+      }
+    ],
+    "chatgpt-2-2": [
+      {
+        "question": "Du dikterer en opgave til ChatGPT. Hvad gør den største forskel for svaret?",
+        "options": [
+          "At du taler langsomt og tydeligt",
+          "At du får al baggrunden med",
+          "At du bruger mikrofonen frem for tastaturet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Det er længden og baggrunden, der gør forskellen. Du kan få samme effekt ved at skrive langt og rodet."
+      },
+      {
+        "question": "Du har dikteret, hvad der er sket. Hvad slutter du med?",
+        "options": [
+          "Hvad du vil have tilbage, fx et oplæg med tre pointer",
+          "En tak til ChatGPT for hjælpen",
+          "Hvor lang tid du har brugt på opgaven"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fortæl til sidst, hvad du vil have tilbage, fx \"Gør det til et oplæg på fem minutter med tre pointer\"."
+      },
+      {
+        "question": "Du sidder i et åbent kontor og kan ikke tale højt. Hvad gør du?",
+        "options": [
+          "Venter, til du kan diktere i fred",
+          "Skriver en kort prompt, som du plejer",
+          "Skriver langt og rodet, som du ville sige det"
+        ],
+        "correctIndex": 2,
+        "explanation": "Du kan skrive på samme måde, som du ville tale: langt, rodet og med det hele. Det er baggrunden, der hjælper."
+      }
+    ],
+    "chatgpt-2-3": [
+      {
+        "question": "Referatet har en frist, som ingen sagde højt på mødet. Hvad betyder det?",
+        "options": [
+          "At ChatGPT har gættet den",
+          "At den kom fra en anden del af optagelsen",
+          "At ChatGPT har regnet den rigtigt ud fra sammenhængen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Står der en dato, som ingen sagde højt, så har ChatGPT gættet. Tjek altid frister, før du sender."
+      },
+      {
+        "question": "Du er i tvivl, om noget blev besluttet eller kun foreslået. Hvad gør du?",
+        "options": [
+          "Lader det stå som en beslutning",
+          "Retter det selv til et forslag uden at spørge",
+          "Spørger, hvor i optagelsen det blev besluttet"
+        ],
+        "correctIndex": 2,
+        "explanation": "Spørg ind: \"Hvor i optagelsen blev det besluttet?\" Kan ChatGPT ikke pege på stedet, skal det ud."
+      },
+      {
+        "question": "Du vil have et referat, folk faktisk bruger. Hvad beder du om?",
+        "options": [
+          "Et referat af mødet",
+          "Beslutninger, hvem der gør hvad, og frister",
+          "En fuld udskrift af alt, der blev sagt"
+        ],
+        "correctIndex": 1,
+        "explanation": "Beder du bare om et referat, får du en genfortælling. Bed om beslutninger, ansvarlige og frister."
+      }
+    ],
+    "chatgpt-3-1": [
+      {
+        "question": "Du skal vurdere, om I kan opsige en aftale. Hvad spørger du kontrakten om?",
+        "options": [
+          "Opsummér dokumentet",
+          "Hvad står der om opsigelse, varsel og bod?",
+          "Er det her en god kontrakt?"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fortæl, hvad du skal beslutte. \"Opsummér dokumentet\" giver et svar, men sjældent det, du skal bruge."
+      },
+      {
+        "question": "ChatGPT svarer på et spørgsmål om kontrakten uden at sige, hvor det står. Hvad gør du?",
+        "options": [
+          "Beder den citere afsnittet og sige, hvilken side det er på",
+          "Bruger svaret, den har jo læst hele filen",
+          "Stiller det samme spørgsmål igen i en ny samtale"
+        ],
+        "correctIndex": 0,
+        "explanation": "Lange dokumenter kan blive læst upræcist. Et svar uden henvisning er et gæt, indtil du har set stedet."
+      },
+      {
+        "question": "Du vil uploade en kontrakt med en kunde. Hvor hører den hjemme?",
+        "options": [
+          "På din private konto med træning slået fra",
+          "I en midlertidig chat på din private konto",
+          "På arbejdskontoen"
+        ],
+        "correctIndex": 2,
+        "explanation": "En kontrakt med en kunde er fortrolig og hører hjemme på arbejdskontoen, som du lærte i Vælg den rigtige konto."
+      }
+    ],
+    "chatgpt-3-2": [
+      {
+        "question": "Du vil finde problemer i jeres leveringer. Hvilken prompt giver det bedste svar?",
+        "options": [
+          "Analysér arket grundigt",
+          "Find de uger, hvor leveringstiden var mere end 20 % over gennemsnittet",
+          "Fortæl mig noget interessant om arket"
+        ],
+        "correctIndex": 1,
+        "explanation": "\"Analysér arket\" giver en beskrivelse af arket. Sig præcist, hvad du leder efter, så får du et svar."
+      },
+      {
+        "question": "Du har tjekket ét tal i dit eget ark, og det stemmer. Hvad ved du nu?",
+        "options": [
+          "At hele analysen er rigtig",
+          "At du ikke behøver tjekke mere",
+          "At dét tal stemmer, og intet om resten"
+        ],
+        "correctIndex": 2,
+        "explanation": "Stemmer ét tal, er det ikke bevis for, at alt er rigtigt. Stemmer det ikke, ved du, at du skal stoppe."
+      },
+      {
+        "question": "En kolonne i dit regneark hedder \"LT\". Hvad gør du, før du spørger?",
+        "options": [
+          "Skriver, at LT er leveringstid i dage",
+          "Lader ChatGPT gætte ud fra overskriften",
+          "Sletter kolonnen, så den ikke forvirrer"
+        ],
+        "correctIndex": 0,
+        "explanation": "ChatGPT gætter ud fra overskrifterne. Skriv, hvad kolonnerne betyder."
+      }
+    ],
+    "chatgpt-3-3": [
+      {
+        "question": "ChatGPT's svar har ingen kilder. Hvad betyder det?",
+        "options": [
+          "At den ikke har slået noget op",
+          "At kilderne er skjult under svaret",
+          "At svaret allerede er tjekket"
+        ],
+        "correctIndex": 0,
+        "explanation": "Har ChatGPT søgt, står der kilder ved svaret. Står der ingen kilder, har den ikke slået noget op."
+      },
+      {
+        "question": "Svaret har en kilde ved hvert tal. Hvad gør du, før du bruger det?",
+        "options": [
+          "Bruger det, kilderne gør svaret rigtigt",
+          "Åbner kilden og ser, om der står det samme",
+          "Beder ChatGPT bekræfte, at kilderne er rigtige"
+        ],
+        "correctIndex": 1,
+        "explanation": "Kilder gør ikke et svar rigtigt. Åbn kilden, og se, om der står det, ChatGPT skriver."
+      },
+      {
+        "question": "En pris i din research kommer fra en side uden dato. Hvad gør du?",
+        "options": [
+          "Bruger prisen, den står jo på leverandørens egen side",
+          "Lægger lidt til prisen for en sikkerheds skyld",
+          "Finder den aktuelle prisliste, før du bruger prisen"
+        ],
+        "correctIndex": 2,
+        "explanation": "Se på datoen. En prisliste fra sidste år er ikke en pris."
+      }
+    ],
+    "chatgpt-4-1": [
+      {
+        "question": "Du vil skrive en vigtig kundes navn i dine faste instruktioner. Hvad gør du?",
+        "options": [
+          "Skriver det, så ChatGPT husker kunden hver gang",
+          "Lader være, for instruktionerne følger med i alle samtaler",
+          "Skriver det sidst, så det får mindre vægt"
+        ],
+        "correctIndex": 1,
+        "explanation": "Navne og andet fortroligt hører ikke hjemme i instruktionerne. De følger med i alle samtaler."
+      },
+      {
+        "question": "Du har skrevet dine faste instruktioner. Hvordan tester du dem?",
+        "options": [
+          "Spørger ChatGPT, om den har forstået dem",
+          "Skriver dem en gang til i samme samtale",
+          "Starter en ny samtale og stiller et almindeligt spørgsmål"
+        ],
+        "correctIndex": 2,
+        "explanation": "Start en ny samtale, stil et almindeligt spørgsmål uden at forklare noget, og se, om tone og længde passer."
+      },
+      {
+        "question": "Du retter næsten hvert svar til at være kortere. Hvor skriver du det?",
+        "options": [
+          "I dine faste instruktioner",
+          "I hver eneste prompt",
+          "I en midlertidig chat"
+        ],
+        "correctIndex": 0,
+        "explanation": "Det, du ellers retter i hvert svar, hører hjemme i de faste instruktioner. Så skriver du det kun én gang."
+      }
+    ],
+    "chatgpt-4-2": [
+      {
+        "question": "ChatGPT tror fejlagtigt, at du arbejder i salg. Hvad gør du?",
+        "options": [
+          "Retter oplysningen i oversigten over, hvad den husker",
+          "Skriver i hver ny samtale, at du ikke arbejder i salg",
+          "Sletter hele hukommelsen og starter forfra"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ret fejlen dér, hvor den står. At skrive det hver gang skal gentages, og at slette alt fjerner også det nyttige."
+      },
+      {
+        "question": "Du vil have et svar, der ikke er farvet af det, ChatGPT husker. Hvad gør du?",
+        "options": [
+          "Beder den glemme alt om dig",
+          "Bruger en midlertidig chat",
+          "Skriver i dine faste instruktioner, at den skal se bort fra hukommelsen"
+        ],
+        "correctIndex": 1,
+        "explanation": "En midlertidig chat bruger ikke hukommelsen og lægger ikke noget til."
+      },
+      {
+        "question": "ChatGPT ved noget om dig, som du aldrig har skrevet i indstillingerne. Hvorfor?",
+        "options": [
+          "Din administrator har lagt det ind",
+          "Den har fundet det på nettet",
+          "Den har noteret det fra jeres samtaler"
+        ],
+        "correctIndex": 2,
+        "explanation": "Faste instruktioner skriver du selv. Hukommelsen bygger ChatGPT op, mens I taler sammen."
+      }
+    ],
+    "chatgpt-4-3": [
+      {
+        "question": "Du har en regel, der kun gælder én fast kunde. Hvor skriver du den?",
+        "options": [
+          "I projektets egne instruktioner",
+          "I dine faste instruktioner",
+          "I en almindelig samtale"
+        ],
+        "correctIndex": 0,
+        "explanation": "Projektets instruktioner lægges oven på dine faste instruktioner. Skriv det, der er særligt for opgaven, dér."
+      },
+      {
+        "question": "Du har sat et projekt op. Hvordan ved du, at det virker?",
+        "options": [
+          "Det har fået et navn, der passer",
+          "Alle filerne er lagt ind",
+          "En ny samtale i projektet svarer rigtigt uden forklaring"
+        ],
+        "correctIndex": 2,
+        "explanation": "Start en ny samtale i projektet, og stil et spørgsmål uden at forklare noget. Passer tone og viden, virker det."
+      },
+      {
+        "question": "Hvilken opgave bør du lave et projekt til?",
+        "options": [
+          "En enkelt mail til en ny leverandør",
+          "En kunde, du skriver med hver uge, med de samme filer",
+          "Et hurtigt spørgsmål om en formel"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lav et projekt, når opgaven kommer igen, bruger de samme filer eller kræver bestemte regler. En enkelt mail kræver ikke et projekt."
+      }
+    ],
+    "chatgpt-5-1": [
+      {
+        "question": "Du forbinder din kalender til ChatGPT for første gang. Hvilken adgang vælger du?",
+        "options": [
+          "Læseadgang",
+          "Skriveadgang, så den kan booke møder",
+          "Skriveadgang til alle dine programmer på én gang"
+        ],
+        "correctIndex": 0,
+        "explanation": "Start med læseadgang. Du kan udvide senere, og de fleste opgaver kræver ikke mere."
+      },
+      {
+        "question": "ChatGPT har læseadgang til din kalender. Hvilken opgave kan den løse?",
+        "options": [
+          "Book et møde torsdag kl. 10, og send invitationen",
+          "Find tre ledige tider på 45 minutter i næste uge",
+          "Ryd op i kalenderen, og slet det uvigtige"
+        ],
+        "correctIndex": 1,
+        "explanation": "Med læseadgang kan ChatGPT se og søge. Den kan ikke oprette, sende eller slette noget."
+      },
+      {
+        "question": "På arbejdskontoen kan du ikke finde et plugin, du har brug for. Hvad gør du?",
+        "options": [
+          "Forbinder det via din private konto i stedet",
+          "Venter på næste opdatering af appen",
+          "Spørger IT, for det er nok slået fra hos jer"
+        ],
+        "correctIndex": 2,
+        "explanation": "På arbejdskontoen bestemmer en administrator, hvilke plugins der er tilladt. Spørg IT."
+      }
+    ],
+    "chatgpt-5-2": [
+      {
+        "question": "Udkastet til mailen er klar. Hvilke tre ting tjekker du?",
+        "options": [
+          "Hvem der får den, hvad den lover, og hvad der er vedhæftet",
+          "Stavning, længde og emnelinje",
+          "Tone, hilsen og underskrift"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tjek modtager og kopi, hvad mailen lover, og om det er den rigtige fil, der er vedhæftet."
+      },
+      {
+        "question": "Hvilket udkast skal du læse mest grundigt, før du godkender?",
+        "options": [
+          "En mødeindkaldelse til en kollega",
+          "En kort bekræftelse på en intern aftale",
+          "Et svar på en klage fra en vigtig kunde"
+        ],
+        "correctIndex": 2,
+        "explanation": "Jo større konsekvens, jo mere skal du selv læse. Det er dit navn, der står under."
+      },
+      {
+        "question": "ChatGPT skal skrive en mail til en kunde for dig. Hvad skriver du først?",
+        "options": [
+          "Send den, så snart den er klar",
+          "Lav et udkast, og send ikke noget, før jeg har godkendt",
+          "Skriv mailen. ChatGPT spørger jo altid selv først"
+        ],
+        "correctIndex": 1,
+        "explanation": "Skriv selv i prompten, at intet må sendes før din godkendelse. Stol ikke kun på, at ChatGPT spørger."
+      }
+    ],
+    "chatgpt-5-3": [
+      {
+        "question": "Du har et regneark åbent og vil markere de forsinkede leveringer. Hvor gør du det?",
+        "options": [
+          "I ChatGPT-panelet i Excel",
+          "I chatten, og så kopierer du svaret over",
+          "I en planlagt opgave"
+        ],
+        "correctIndex": 0,
+        "explanation": "Brug panelet, når opgaven handler om den fil, du sidder med. Panelet kan se arket og arbejde i det."
+      },
+      {
+        "question": "Du skal undersøge fragtleverandører på nettet. Hvor gør du det?",
+        "options": [
+          "I ChatGPT-panelet i Word",
+          "I chatten",
+          "I ChatGPT-panelet i Excel"
+        ],
+        "correctIndex": 1,
+        "explanation": "Brug chatten, når opgaven er bredere end filen, fx research eller idéer."
+      },
+      {
+        "question": "Hvorfor er panelet i Word smart, når du vil stramme et afsnit?",
+        "options": [
+          "Det svarer altid bedre end chatten",
+          "Det bruger dine projekter og din hukommelse",
+          "Det kan se dokumentet og foreslå ændringer direkte i det"
+        ],
+        "correctIndex": 2,
+        "explanation": "I chatten skal du selv flytte svaret over. I panelet arbejder ChatGPT i det dokument, du har åbent."
+      }
+    ],
+    "chatgpt-6-1": [
+      {
+        "question": "Du ved endnu ikke helt, hvad du vil have. Hvad bruger du?",
+        "options": [
+          "En samtale",
+          "En agent",
+          "En planlagt opgave"
+        ],
+        "correctIndex": 0,
+        "explanation": "Brug en samtale, når du vil tænke sammen med ChatGPT eller er i tvivl om, hvad du vil have."
+      },
+      {
+        "question": "Hvornår skal en agent stoppe og spørge dig?",
+        "options": [
+          "Før den søger på nettet",
+          "Før den skriver et udkast",
+          "Før den sender, køber, sletter eller deler noget"
+        ],
+        "correctIndex": 2,
+        "explanation": "Alt, der kan gøres om, kan agenten klare selv. Før den sender, køber, sletter eller deler, skal den spørge."
+      },
+      {
+        "question": "Hvilken opgave passer bedst til en agent?",
+        "options": [
+          "Gør denne mail til kunden lidt venligere",
+          "Find priser hos tre leverandører, saml dem i et ark, og anbefal én",
+          "Hvad er forskellen på en klage og en reklamation?"
+        ],
+        "correctIndex": 1,
+        "explanation": "En agent er til opgaver med flere trin og et færdigt resultat. Ét spørgsmål og ét svar klares hurtigere i en samtale."
+      }
+    ],
+    "chatgpt-6-2": [
+      {
+        "question": "En kollega skriver til en agent: \"Find den bedste fragtleverandør til os.\" Hvad mangler mest?",
+        "options": [
+          "Hvad den skal aflevere, hvad den ikke må, og hvornår den skal spørge",
+          "Et mere præcist ord end \"bedste\"",
+          "En opfordring til at være grundig"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fortæl agenten fire ting: hvad den skal nå, hvad du vil have tilbage, hvad den ikke må, og hvornår den skal spørge."
+      },
+      {
+        "question": "Agenten har afleveret et regneark. Hvordan læser du det?",
+        "options": [
+          "Hurtigt, for agenten har selv fundet kilderne",
+          "Som en ny kollegas arbejde: er kilderne rigtige, og mangler der noget?",
+          "Du tjekker kun, at formatet er, som du bad om"
+        ],
+        "correctIndex": 1,
+        "explanation": "Læs resultatet, som du ville læse en ny kollegas arbejde. Det, du lærte om at tjekke kilder, gælder også her."
+      },
+      {
+        "question": "Hvem skal du forestille dig, når du skriver en opgave til en agent?",
+        "options": [
+          "En kollega, der kender jer godt",
+          "En søgemaskine, der skal have søgeord",
+          "En ny, dygtig kollega, der ikke kender jer"
+        ],
+        "correctIndex": 2,
+        "explanation": "Skriv opgaven, som du ville give den til en ny kollega: dygtig, men uden at kende jer."
+      }
+    ],
+    "chatgpt-6-3": [
+      {
+        "question": "Slide tre har for meget tekst. Resten er fint. Hvad skriver du?",
+        "options": [
+          "Lav præsentationen igen",
+          "Skær slide tre ned til tre punkter, og behold resten",
+          "Gør hele præsentationen kortere"
+        ],
+        "correctIndex": 1,
+        "explanation": "Peg på det sted, der halter, og ret kun det. Beder du om en ny, mister du det, der var godt."
+      },
+      {
+        "question": "Grafen i rapporten ser flot ud. Hvad gør du, før du sender den?",
+        "options": [
+          "Sender den, for grafen er lavet ud fra dine egne filer",
+          "Beder om pænere farver",
+          "Holder mindst ét tal op mod kilden"
+        ],
+        "correctIndex": 2,
+        "explanation": "En pæn graf kan godt vise et forkert tal. Hold mindst ét tal op mod kilden."
+      },
+      {
+        "question": "Du skal have en rapport til ledelsen fra en agent. Hvad fortæller du først?",
+        "options": [
+          "Hvem der skal se den, og hvad de skal beslutte",
+          "Hvilken skrifttype og farve den skal have",
+          "At den skal være så grundig som muligt"
+        ],
+        "correctIndex": 0,
+        "explanation": "En rapport til ledelsen og en rapport til teamet er to forskellige rapporter. Sig, hvem der skal se den, og hvad de skal bruge den til."
+      }
+    ],
+    "chatgpt-6-4": [
+      {
+        "question": "Hvorfor skal en planlagt opgave være mere præcis end en almindelig prompt?",
+        "options": [
+          "Den kører uden dig, så ingen retter den undervejs",
+          "Den koster mere at køre",
+          "Den kan kun læse korte beskeder"
+        ],
+        "correctIndex": 0,
+        "explanation": "En opgave, der kører uden dig, skal være mere præcis end en, du selv sidder ved."
+      },
+      {
+        "question": "Din ugentlige status skal ende hos kunden. Hvad skriver du i opgaven?",
+        "options": [
+          "Send den direkte til kunden hver mandag",
+          "Vis den til mig først, og send ikke før jeg har godkendt",
+          "Send den til kunden og mig på samme tid"
+        ],
+        "correctIndex": 1,
+        "explanation": "Skal resultatet til andre, så lad opgaven vente, til du har sagt ja."
+      },
+      {
+        "question": "En planlagt opgave sender den samme status uge efter uge. Hvad er en sandsynlig årsag?",
+        "options": [
+          "Dit abonnement er udløbet",
+          "ChatGPT har glemt, hvad den skal",
+          "Filen, den bygger på, bliver ikke opdateret"
+        ],
+        "correctIndex": 2,
+        "explanation": "En opgave, der bygger på en fil, som ikke bliver opdateret, sender den samme status uge efter uge."
+      }
+    ],
+    "chatgpt-7-1": [
+      {
+        "question": "Du har lavet en skill ud fra en god samtale. Hvordan tester du den?",
+        "options": [
+          "På det eksempel, den blev lavet ud fra",
+          "På et nyt eksempel",
+          "Ved at spørge ChatGPT, om skillen er god"
+        ],
+        "correctIndex": 1,
+        "explanation": "Prøv altid skillen af på et nyt eksempel. Passer resultatet ikke, så ret det trin, der gik galt."
+      },
+      {
+        "question": "Du skriver en skill til klagesvar. Hvad holder du ude af den?",
+        "options": [
+          "De trin, du tager hver gang",
+          "Formatet for svaret",
+          "Kundenavne og andet fortroligt"
+        ],
+        "correctIndex": 2,
+        "explanation": "Skriv aldrig kundenavne eller andet fortroligt ind i en skill. Den kan blive delt."
+      },
+      {
+        "question": "Hvornår er det tid til at gemme en arbejdsgang som en skill?",
+        "options": [
+          "Når du har løst opgaven mindst tre gange på samme måde",
+          "Første gang du løser en ny slags opgave",
+          "Når en opgave kun skal løses én gang"
+        ],
+        "correctIndex": 0,
+        "explanation": "Lav en skill, når du har løst opgaven mindst tre gange på samme måde, og resultatet skal se ens ud hver gang."
+      }
+    ],
+    "chatgpt-7-2": [
+      {
+        "question": "Du bygger en agent til teamet. Hvad skal den være til?",
+        "options": [
+          "Én afgrænset opgave",
+          "Alt, hvad kunderne spørger om",
+          "Flest mulige opgaver, så den bliver brugt meget"
+        ],
+        "correctIndex": 0,
+        "explanation": "En agent til teamet skal have én opgave. \"Alt\" er ikke en opgave."
+      },
+      {
+        "question": "Agenten skal lave udkast til klagesvar. Hvilken adgang giver du den?",
+        "options": [
+          "Adgang til mail, så den selv kan sende svarene",
+          "Kun det, opgaven kræver, fx læseadgang til retningslinjerne",
+          "Adgang til alle delte mapper for en sikkerheds skyld"
+        ],
+        "correctIndex": 1,
+        "explanation": "Giv kun den adgang, opgaven kræver. Skal agenten ikke sende mails, så giv den ikke lov."
+      },
+      {
+        "question": "Hvilken test er den vigtigste, før du deler agenten?",
+        "options": [
+          "En helt almindelig opgave",
+          "En opgave, hvor alle oplysninger er med",
+          "En opgave, agenten skal sige nej til"
+        ],
+        "correctIndex": 2,
+        "explanation": "Test med en opgave, agenten ikke skal løse. En agent til klagesvar skal sige fra, hvis nogen beder om et tilbud."
+      }
+    ],
+    "chatgpt-7-3": [
+      {
+        "question": "Det, du deler, må kun dit team se. Hvordan deler du det?",
+        "options": [
+          "Med et åbent link i en mail",
+          "Med bestemte personer",
+          "Med et link i en fælles kanal"
+        ],
+        "correctIndex": 1,
+        "explanation": "Et link kan sendes videre. Del med bestemte personer, når du kan."
+      },
+      {
+        "question": "Du deler en skill med en kollega. Hvad skal beskeden fortælle?",
+        "options": [
+          "At skillen er klar, og at kollegaen bare skal prøve den",
+          "Hvor mange trin den har, og hvor mange gange den er testet",
+          "Hvad den er til, hvordan man bruger den, og hvad man selv skal tjekke"
+        ],
+        "correctIndex": 2,
+        "explanation": "Fortæl tre ting: hvad det er til, hvordan man bruger det, og hvad man selv skal tjekke."
+      },
+      {
+        "question": "Du vil dele en lang samtale med en kollega. Hvad gør du først?",
+        "options": [
+          "Læser den igennem, som kollegaen vil se den",
+          "Sender linket med det samme",
+          "Deler den med et åbent link, så alle kan se den"
+        ],
+        "correctIndex": 0,
+        "explanation": "Deler du en samtale, følger alt i den med, også det, du har glemt. Læs den igennem først."
+      }
+    ]
+  }
+}

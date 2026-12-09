@@ -164,3 +164,14 @@ Marco ≤ 2 timer/uge efter launch: 1-klik-godkendelse af indhold, læse daglig 
 - **Mit hold er kun for Admin** og viser navn, score, fremskridt og seneste aktivitet. Aldrig det, en medarbejder skriver i øvemiljøet.
 - **Kolleger ser ikke hinandens resultater.** En medarbejder ser kun sit eget fremskridt.
 - **Community:** ingen medlemsliste. Et navn (og virksomheden, hvis man siger ja) vises kun ved egne opslag.
+
+## 10j. Nye kurser fra lektionsskabelonen (besluttet af Marco 9. dec. 2026)
+- **Kurserne er Nicholas' pakke fra 8. dec. 2026** (`content/kurser/kilde/`): Forstå AI (6 moduler, 17 lektioner), ChatGPT (7 moduler, 24 lektioner), Claude (8 moduler, 30 lektioner) og Copilot (8 moduler, 28 lektioner). De afløser eksempelkurserne og de gamle forløb på Kurser, Dashboardet og lektionssiderne.
+- **Forstå AI er for alle. ChatGPT, Claude og Copilot ser man kun, hvis man har valgt det værktøj** (ved tilmelding eller på Kurser). Uden valg vises kun Forstå AI.
+- **Markdown er kilden.** `pnpm kurser:import` læser filerne og skriver `content/kurser/kurser.json`. Feltnavnene fra `lektionsskabelon.md` bruges uændret.
+- **Tutoren hedder Sofia.** "Miwa" i Nicholas' filer skiftes til Sofia ved import.
+- **Quizzen bliver** efter hver lektion (det afviger fra lektionsskabelonen, der siger, at den er udgået). Spørgsmålene ligger i `content/kurser/kilde/quiz/` og er udkast, der skal læses af Nicholas.
+- **Rollerne tilpasses i øvemiljøet og i øvelsernes eksempler** (rollevarianterne), ikke med egne rolleforløb.
+- **Indtil Sofias bedømmelse er bygget** tjekker brugeren selv frie opgaver mod kriterierne (alle skal-kriterier; ved fire kriterier må ét af de øvrige mangle). "Vælg den bedste" tjekkes mod facit i koden.
+- **Niveautesten og planen bruger stadig de gamle kernemoduler**, indtil Nicholas og juristen har set Forstå AI.
+- **Midlertidigt:** gennemførte lektioner gemmes i browseren, ikke i databasen. Claude og Copilot står som "kommer snart" med indholdet fra strukturen.

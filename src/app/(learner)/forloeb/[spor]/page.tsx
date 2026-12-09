@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { KursusSide } from "@/components/platform/kurser/KursusSide";
+import { KursusNy } from "@/components/platform/kurser/KursusNy";
+import { kursus, summary } from "@/server/kurser/catalog";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { getCourseOverview, isCourseSlug } from "@/server/courses/service";
@@ -12,6 +14,16 @@ import { courseView } from "@/server/platform/views";
 
 async function Overview({ params }: { params: Promise<{ spor: string }> }) {
   const { spor } = await params;
+  // De nye kurser (Marco 2026-12-09) går forud for de gamle forløb med samme adresse.
+  const ny = kursus(spor);
+  if (ny) {
+    await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}`);
+    return (
+      <div data-pf-cream>
+        <KursusNy k={summary(ny)} />
+      </div>
+    );
+  }
   if (!isCourseSlug(spor)) notFound();
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}`);
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };

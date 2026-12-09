@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
-import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
+import { MineKurserNy } from "@/components/platform/kurser/MineKurserNy";
+import { chosenTool, summary, visibleKurser } from "@/server/kurser/catalog";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import { SofiaKort } from "@/components/platform/oversigt/SofiaKort";
 import { Vaerktoejer } from "@/components/platform/oversigt/Vaerktoejer";
@@ -15,7 +15,6 @@ import { activityStreak } from "@/server/platform/views";
 import { DashboardExtras } from "@/components/platform/gamification/DashboardExtras";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
-import { demoCourse } from "@/server/courses/demo-forloeb";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -30,7 +29,11 @@ async function Content() {
   const real = await activityStreak(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }).catch(() => null);
   const { streak, week } = real?.streak ? real : demoStreak;
 
-  const current = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
+  const tool = await chosenTool(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId });
+  // Sofia-kortet peger på første lektion i det første kursus (fremdriften i de nye kurser ligger i browseren indtil videre).
+  const k0 = visibleKurser(tool)[0]!;
+  const l0 = k0.modules[0]!.lessons[0]!;
+  const first = { course: k0.title, title: l0.title, nr: l0.nr, total: k0.modules.reduce((s, m) => s + m.lessons.length, 0), href: `/forloeb/${k0.slug}/${l0.nr.replace(".", "-")}` };
 
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
@@ -38,7 +41,7 @@ async function Content() {
       {/* Mød Sofia in the left half, where the "Fortsæt lektion" card was; she answers in the card (Marco 2026-12-06).
           weekMinutes = this week's example total in Læringstid. */}
       <div className="grid min-h-[140px] flex-[1000_1_0%] gap-5 lg:max-h-[250px] lg:grid-cols-[1.75fr_1fr]">
-        <div data-tour="miwa-kort" className="min-h-[150px]"><SofiaKort k={{ course: current.t, done: current.done, total: current.total, nextTitle: demoCourse(current.slug)?.lessons[current.done]?.t ?? null, nextHref: current.href, weekMinutes: 145 }} /></div>
+        <div data-tour="miwa-kort" className="min-h-[150px]"><SofiaKort k={{ course: first.course, done: 0, total: first.total, nextTitle: first.title, nextHref: first.href, weekMinutes: 145 }} /></div>
         {/* Learning time per week, beside the Miwa card and above I dag (Marco 2026-12-06). */}
         <div className="hidden min-h-[150px] min-w-0 lg:block lg:pl-5"><Laeringstid /></div>
       </div>
@@ -48,7 +51,7 @@ async function Content() {
             spacers share the free height, so Mine kurser → Værktøjer and Værktøjer → the bottom of the screen are equal. */}
         <div className="flex min-w-0 flex-col">
           {/* Mine kurser: one box with arrows, two course cards per view (Marco 2026-12-06 reference, no book icon). */}
-          <MineKurserBoks courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
+          <MineKurserNy kurser={visibleKurser(tool).map(summary)} />
           <span aria-hidden className="min-h-[20px] flex-1" />
           <Vaerktoejer />
           <span aria-hidden className="min-h-[20px] flex-1" />
@@ -66,8 +69,8 @@ async function Content() {
               <Link href="/sandkasse" className={OUTLINE}>Start øvelse<ArrowRightIcon size={13} weight="bold" /></Link>
             </div>
             <div data-tour="fra-leder" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-4`}>
-              <span className="min-w-[180px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Fra din leder</b><b className="mt-1 block text-[14.5px]">Gennemfør lektion {current.done + 1}</b><span className="mt-0.5 block text-[13px] text-heading/65">En del af jeres AI-kompetenceforløb for teamet.</span></span>
-              <Link href={current.href} className={OUTLINE}>Inden fredag</Link>
+              <span className="min-w-[180px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Fra din leder</b><b className="mt-1 block text-[14.5px]">Gennemfør lektion {first.nr} i {first.course}</b><span className="mt-0.5 block text-[13px] text-heading/65">En del af jeres AI-kompetenceforløb for teamet.</span></span>
+              <Link href={first.href} className={OUTLINE}>Inden fredag</Link>
             </div>
             {/* Gamification v1: Miwa's review question (when due) and the time saver. */}
             <div data-gami className="contents"><DashboardExtras /></div>

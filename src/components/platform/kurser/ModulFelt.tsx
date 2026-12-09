@@ -1,0 +1,20 @@
+// Billedfeltet på et modulkort (Kurser, Dashboard): de nye moduler har ingen billeder endnu, så feltet er platformens
+// brune flade med modulets nummer i vores orange og kursets navn (Marco 2026-12-09).
+import { BrandIcon } from "@/components/ui/brand-icon";
+
+const STAGE = "radial-gradient(120% 70% at 85% 0%, oklch(0.42 0.08 32 / 0.55), transparent 70%), linear-gradient(160deg, #2e1f1c 0%, #201613 55%, #1a0f0c 100%)";
+const ORANGE_TEXT = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+
+export function ModulFelt({ kursus, tool, nr, muted = false, className = "" }: { kursus: string; tool: "chatgpt" | "claude" | "copilot" | null; nr: number; muted?: boolean; className?: string }) {
+  return (
+    <span aria-hidden className={`${className.includes("absolute") ? "" : "relative"} block overflow-hidden ${muted ? "opacity-70 grayscale-[0.4]" : ""} ${className}`} style={{ background: STAGE }}>
+      <span className="absolute top-2.5 left-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.04em] text-white/80 uppercase">
+        {tool && <BrandIcon brand={tool} size={16} className="rounded-[4px]" />}
+        {kursus}
+      </span>
+      <span className="absolute right-3 bottom-0 bg-clip-text text-[clamp(44px,7vh,72px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-transparent" style={{ backgroundImage: ORANGE_TEXT }}>
+        {nr}
+      </span>
+    </span>
+  );
+}

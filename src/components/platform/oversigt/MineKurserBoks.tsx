@@ -6,12 +6,12 @@
 // at the far right under it (no Fortsæt, Marco 2026-12-06). Example courses (LAB_KURSER) until real data is wired in.
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { CaretLeftIcon, CaretRightIcon, CheckIcon, ClockIcon, HeartIcon, ListChecksIcon, StarIcon } from "@phosphor-icons/react";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
-export interface KursusKort { slug: string; t: string; img: string; done: number; total: number; min: number; stars: number; locked: boolean; href: string }
+export interface KursusKort { slug: string; t: string; img: string; done: number; total: number; min: number; stars: number; locked: boolean; href: string; /** Modulkort uden billede (de nye kurser): det brune felt med nummeret i stedet. */ felt?: ReactNode }
 
 // title / tour / perView let Præstationer reuse the same look for "Dine forløb" (Marco 2026-12-06).
 export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-kurser", perView = 2, fit = false }: { courses: KursusKort[]; title?: string; tour?: string; perView?: 2 | 3; fit?: boolean }) {
@@ -40,12 +40,12 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
       </div>
       <ul ref={row} onScroll={onScroll} className={`mt-[clamp(8px,1.4vh,14px)] grid snap-x snap-mandatory ${perView === 3 ? "auto-cols-[calc((100%-2rem)/3)]" : "auto-cols-[calc((100%-1rem)/2)]"} grid-flow-col gap-4 overflow-x-auto [scrollbar-width:none] ${fit ? "min-h-0 flex-1" : ""}`}>
         {courses.map((k) => {
-          const p = Math.round((k.done / k.total) * 100), done = k.done >= k.total, on = saved.includes(k.slug);
+          const p = k.total ? Math.round((k.done / k.total) * 100) : 0, done = k.done >= k.total, on = saved.includes(k.slug);
           return (
             <li key={k.slug} className={`relative min-w-0 snap-start ${fit ? "min-h-0" : ""}`}>
               <Link href={k.locked ? "/forloeb" : k.href} className={`group flex h-full flex-col rounded-[14px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#FF7A2F]/50`}>
-                <span className={`relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[10px] ${fit ? "" : "[@media(max-height:760px)]:aspect-[2/1]"}`}><Image src={k.img} alt="" fill sizes="320px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} /></span>
-                <span className="mt-2.5 flex shrink-0 items-center gap-2 px-0.5"><b className={`min-w-0 flex-1 truncate font-semibold ${compact ? "text-[14px]" : "text-[15px]"}`}>{k.t}</b><span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold tabular-nums" aria-label={`${k.stars.toLocaleString("da-DK")} ud af 5 stjerner`}>{k.stars.toLocaleString("da-DK", { minimumFractionDigits: 1 })}<StarIcon size={15} weight="fill" className="text-[#FF7A2F]" /></span></span>
+                <span className={`relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[10px] ${fit ? "" : "[@media(max-height:760px)]:aspect-[2/1]"}`}>{k.felt ?? <Image src={k.img} alt="" fill sizes="320px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} />}</span>
+                <span className="mt-2.5 flex shrink-0 items-center gap-2 px-0.5"><b className={`min-w-0 flex-1 truncate font-semibold ${compact ? "text-[14px]" : "text-[15px]"}`}>{k.t}</b>{k.stars > 0 && <span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold tabular-nums" aria-label={`${k.stars.toLocaleString("da-DK")} ud af 5 stjerner`}>{k.stars.toLocaleString("da-DK", { minimumFractionDigits: 1 })}<StarIcon size={15} weight="fill" className="text-[#FF7A2F]" /></span>}</span>
                 <span className="mx-0.5 mt-2 block h-1.5 shrink-0 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
                 <span className={`mt-1.5 flex shrink-0 items-center whitespace-nowrap px-0.5 text-heading/70 ${compact ? "gap-2 text-[12px]" : "gap-3 text-[12.5px]"}`}>
                   {compact

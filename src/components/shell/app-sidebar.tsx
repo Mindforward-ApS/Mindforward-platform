@@ -2,7 +2,6 @@ import { cache, Suspense, type ReactNode } from "react";
 import { InviteButton } from "@/components/platform/shell/InviteButton";
 import { SideNav, TopNav } from "@/components/platform/shell/TopNav";
 import { Tour } from "@/components/platform/tour/Tour";
-import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { avatarUrl, MARCO_PHOTO } from "@/lib/avatar";
 import { getMessages } from "@/lib/i18n";
@@ -52,7 +51,8 @@ async function Top() {
   const preview = process.env.PREVIEW_AUTO_LOGIN === "1" && process.env.VERCEL_ENV !== "production";
   // First-login tour by Sofia and Miwa; in the frame so it can walk across pages.
   const first = user?.name.split(/\s+/)[0] ?? "";
-  const next = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
+  // Rundvisningen slutter i første lektion i Forstå AI (de nye kurser, Marco 2026-12-09).
+  const next = { href: "/forloeb/forstaa-ai/1-1" };
   return (
     <>
     <Tour name={first} nextHref={next.href} />

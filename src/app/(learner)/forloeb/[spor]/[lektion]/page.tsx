@@ -15,12 +15,26 @@ import { Laast } from "@/components/platform/lektion/Laast";
 import { db } from "@/server/db";
 import { LessonFlow } from "@/components/platform/lektionsflow/LessonFlow";
 import { getDemoLessonFlow, getLessonFlow } from "@/server/lessonflow/service";
+import { LektionNy } from "@/components/platform/kurser/LektionNy";
+import { kursus } from "@/server/kurser/catalog";
+import { lektionView } from "@/server/kurser/lektion";
 
 // Lektion in the new look (Marco 2026-12-01 reference): video frame, module lessons, tabs; the check questions are
 // answered together in the module quiz (/forloeb/[spor]/modul/[modul]). Only lessons with status "klar" open; locked lessons keep greb's locked notice.
 
 async function Lesson({ params }: { params: Promise<{ spor: string; lektion: string }> }) {
   const { spor, lektion } = await params;
+  // De nye kurser (Marco 2026-12-09) går forud for de gamle forløb og eksempelkurserne.
+  if (kursus(spor)) {
+    const c = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${lektion}`);
+    const v = await lektionView(db(), { userId: c.user.id, organizationId: c.membership.organizationId }, { firstName: firstName(c.user.name), jobRole: c.membership.jobRole ?? null }, spor, lektion);
+    if (!v) notFound();
+    return (
+      <div data-pf-cream data-pf-dash>
+        <LektionNy key={v.id} v={v} />
+      </div>
+    );
+  }
   const demo = demoCourse(spor);
   if (demo) return <DemoLesson spor={spor} nr={Number(lektion)} />;
   if (!isCourseSlug(spor)) notFound();
