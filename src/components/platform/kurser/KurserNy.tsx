@@ -65,7 +65,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
   };
 
   return (
-    <div className="flex flex-col gap-5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+    <div className="flex flex-col gap-5 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
       <h1 className="sr-only">Kurser</h1>
 
       <section className="grid h-[260px] shrink-0 gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">

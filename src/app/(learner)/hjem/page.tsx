@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MineKurserNy } from "@/components/platform/kurser/MineKurserNy";
-import { FlugtMed } from "@/components/platform/oversigt/FlugtMed";
 import { chosenTool, summary, visibleKurser } from "@/server/kurser/catalog";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import { SofiaKort } from "@/components/platform/oversigt/SofiaKort";
@@ -46,23 +45,24 @@ async function Content() {
         <div className="hidden min-h-[150px] min-w-0 lg:block lg:pl-5"><Laeringstid /></div>
       </div>
 
-      <div className="grid flex-[1_0_auto] gap-5 lg:grid-cols-[1.75fr_1fr]">
-        {/* Left column: Mine kurser, and under it Værktøjer: skills, connectors and prompts (Marco 2026-12-06). The two
-            spacers share the free height, so Mine kurser → Værktøjer and Værktøjer → the bottom of the screen are equal. */}
-        <div className="flex min-w-0 flex-col">
-          {/* Mine kurser: one box with arrows, two course cards per view (Marco 2026-12-06 reference, no book icon). */}
+      {/* One grid for both columns (Marco 2026-12-09, no jump on load): left = Mine kurser, a free row, Værktøjer and a
+          free row of the same height (Mine kurser → Værktøjer = Værktøjer → bottom, Marco 2026-12-06). I dag spans the
+          first three rows, so it ends exactly level with Værktøjer, and Dagens øvelse takes the free height. */}
+      <div className="grid flex-[1_0_auto] gap-5 lg:grid-cols-[1.75fr_1fr] lg:grid-rows-[auto_minmax(20px,1fr)_auto_minmax(20px,1fr)] lg:gap-y-0">
+        {/* Mine kurser: one box with arrows, two course cards per view (Marco 2026-12-06 reference, no book icon). */}
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <MineKurserNy kurser={visibleKurser(tool).map(summary)} />
-          <span aria-hidden className="min-h-[20px] flex-1" />
+        </div>
+        <div className="min-w-0 lg:col-start-1 lg:row-start-3">
           <Vaerktoejer />
-          <span aria-hidden className="min-h-[20px] flex-1" />
         </div>
 
         {/* I dag */}
-        <section className="flex flex-col lg:border-l lg:border-[#141416]/10 lg:pl-5">
+        <section className="flex min-h-0 flex-col lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:border-l lg:border-[#141416]/10 lg:pl-5">
           {/* Streak in full size under Læringstid; I dag moves down under it (Marco 2026-12-07). */}
           <div className="mb-[clamp(10px,2vh,20px)] hidden lg:block"><StreakKort streak={streak} week={week} /></div>
           <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">I dag</h2>
-          <FlugtMed target='[data-tour="vaerktoejer"]' className="mt-[clamp(6px,1.3vh,12px)] flex min-h-0 flex-col gap-[clamp(6px,1.3vh,12px)]">
+          <div className="mt-[clamp(6px,1.3vh,12px)] flex min-h-0 flex-1 flex-col gap-[clamp(6px,1.3vh,12px)]">
             {/* Dagens øvelse fills the free height in the column, so there is no gap at the bottom (Marco 2026-12-09). */}
             <div data-tour="dagens-oevelse" className={`${CARD} flex min-h-0 flex-1 items-center gap-x-4 p-3`}>
               <span className="relative aspect-[124/72] w-[clamp(96px,9vw,160px)] shrink-0 self-center overflow-hidden rounded-[12px] [@media(max-height:800px)]:hidden"><Image src="/img/kort-mails.webp" alt="" fill sizes="160px" className="object-cover" /></span>
@@ -74,7 +74,7 @@ async function Content() {
             </div>
             {/* Gamification v1: Miwa's review question (when due) and the time saver. */}
             <div data-gami className="contents"><DashboardExtras /></div>
-          </FlugtMed>
+          </div>
         </section>
       </div>
     </div>

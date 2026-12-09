@@ -120,7 +120,7 @@ export function LektionNy({ v }: { v: LektionView }) {
   const go = (d: number) => setAt((a) => Math.min(steps.length - 1, Math.max(0, a + d)));
 
   return (
-    <div className="flex flex-col gap-3 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+    <div className="flex flex-col gap-3 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
       <div className="flex shrink-0 flex-wrap items-center gap-3">
         <nav aria-label="Brødkrummer" className="min-w-0 flex-1">
           <ol className="flex min-w-0 items-center gap-2 text-[14px] font-medium">

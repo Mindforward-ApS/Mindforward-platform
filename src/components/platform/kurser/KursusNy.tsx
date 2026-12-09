@@ -20,7 +20,7 @@ export function KursusNy({ k }: { k: KursusSummary }) {
   const next = ready.find((l) => !done.includes(l.id));
 
   return (
-    <div className="flex flex-col gap-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+    <div className="flex flex-col gap-4 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
       <header className="flex shrink-0 flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <Link href="/forloeb" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-heading/60 hover:text-heading">
