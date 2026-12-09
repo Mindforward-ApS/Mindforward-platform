@@ -336,11 +336,8 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
       {s.notice && <p role="status" className="rounded-[12px] bg-[#fdf0ea] px-4 py-3 text-[14px] leading-relaxed text-[#A93A0C]">{s.notice}</p>}
       {!choose && s.grade && (
         <div role="status" className="rounded-[14px] border border-[#e6e6e9] p-4">
-          <p className="flex items-start gap-2.5 text-[14.5px] leading-relaxed">
-            <b className="shrink-0 text-[12.5px]" style={{ color: ACCENT_TEXT }}>Sofia</b>
-            <span>{s.grade.feedback}</span>
-          </p>
-          <ul className="mt-3 flex flex-col gap-2 border-t border-[#f0f0f2] pt-3">
+          {/* Sofia's sentence is in her speech bubble only (Marco 2026-12-09); here the criteria. */}
+          <ul className="flex flex-col gap-2">
             {s.grade.criteria.map((g) => {
               const c = criteria.find((x) => x.id === g.id);
               return (
@@ -438,19 +435,14 @@ function Quiz({ v, state, setState }: { v: LektionView; state: { pick: (number |
               const tone = checked && on ? (right ? "border-[#2f9b67] bg-[#eef8f2]" : "border-[#d9541e] bg-[#fdf0ea]") : on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[#e6e6e9] hover:border-[#141416]/25";
               return (
                 <label key={oi} className={`flex cursor-pointer items-center gap-3 rounded-[12px] border-[1.5px] px-4 py-2.5 text-[15px] transition has-focus-visible:ring-2 has-focus-visible:ring-[#FF7A2F]/30 ${tone} ${right ? "pointer-events-none" : ""}`}>
-                  <input type="radio" name={`q${qi}`} className="sr-only" checked={on} onChange={() => setState({ pick: state.pick.map((p, i) => (i === qi ? oi : p)), checked: state.checked.map((c, i) => (i === qi ? false : c)) })} />
+                  <input type="radio" name={`q${qi}`} className="sr-only" checked={on} onChange={() => setState({ pick: state.pick.map((p, i) => (i === qi ? oi : p)), checked: state.checked.map((c, i) => (i === qi ? true : c)) })} />
                   <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${on ? "border-[#FF7A2F]" : "border-[#d4d4d8]"}`}>{on && <span className="size-2.5 rounded-full bg-[#FF7A2F]" />}</span>
                   {o}
                   {checked && on && (right ? <CheckIcon size={16} weight="bold" className="ml-auto text-[#2f9b67]" /> : <XIcon size={16} weight="bold" className="ml-auto text-[#d9541e]" />)}
                 </label>
               );
             })}
-            {checked && !right && <p className="rounded-[10px] bg-[#fdf0ea] px-3.5 py-2.5 text-[14px] leading-relaxed">{q.explanation} Prøv igen.</p>}
-            {!checked && (
-              <button type="button" disabled={pick === null} onClick={() => setState({ ...state, checked: state.checked.map((c, i) => (i === qi ? true : c)) })} className="mt-1 inline-flex h-9 w-fit items-center rounded-full bg-[#141416] px-4 text-[13.5px] font-semibold text-white hover:bg-[#2a2a2e] disabled:opacity-40">
-                Tjek svaret
-              </button>
-            )}
+            {checked && !right && <p role="status" className="rounded-[10px] bg-[#fdf0ea] px-3.5 py-2.5 text-[14px] leading-relaxed">{q.explanation} Prøv igen.</p>}
           </fieldset>
         );
       })}
