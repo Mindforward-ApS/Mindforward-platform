@@ -859,36 +859,6 @@ html[data-a11y-calm] *, html[data-a11y-calm] ::before, html[data-a11y-calm] ::af
   .gm-fly { transition: none !important; }
 }
 
-/* ───── TEST (Marco 2026-12-09): knapperne på dashboardet i satin dark luxe, sort med hvid skrift. Slet blokken
-   og data-satin i hjem/page.tsx for at gå tilbage. ───── */
-[data-satin] :is(
-  a[class*="border-[1.5px] border-[#FF7A2F]"],
-  button[aria-label="Forrige kurser"], button[aria-label="Næste kurser"],
-  button[aria-label="Forrige uge"], button[aria-label="Næste uge"],
-  button[aria-label="Send"]
-) {
-  color: #fff !important;
-  border-color: transparent !important;
-  background:
-    radial-gradient(120% 70% at 50% -10%, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.04) 45%, transparent 70%),
-    linear-gradient(180deg, #3a3a3e 0%, #1c1c1f 45%, #0c0c0e 100%) !important;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    inset 0 -1px 0 rgb(0 0 0 / 0.45),
-    0 0 0 1px rgb(12 12 14 / 0.9),
-    0 10px 20px -10px rgb(12 12 14 / 0.6),
-    0 2px 4px rgb(12 12 14 / 0.16) !important;
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-[data-satin] :is(
-  a[class*="border-[1.5px] border-[#FF7A2F]"],
-  button[aria-label="Forrige kurser"]:enabled, button[aria-label="Næste kurser"]:enabled,
-  button[aria-label="Forrige uge"]:enabled, button[aria-label="Næste uge"]:enabled,
-  button[aria-label="Send"]:enabled
-):hover { filter: brightness(1.15); transform: translateY(-1px); }
-[data-satin] :is(button[aria-label="Forrige kurser"], button[aria-label="Næste kurser"], button[aria-label="Forrige uge"], button[aria-label="Næste uge"]):disabled { opacity: 0.35; }
-[data-satin] :is(button, a) svg { color: inherit; }
-
 /* Certifikat V7: silkebølgen i topfeltet (fra mindforward-platform globals.css). */
 @keyframes silk-drift { 0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); } 50% { transform: translate(-49%, -51.5%) rotate(-1.2deg) scale(1.03); } }
 .silk-drift { transform: translate(-50%, -50%); animation: silk-drift 22s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
