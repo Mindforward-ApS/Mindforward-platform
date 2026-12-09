@@ -26,7 +26,8 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
     if (r) setEdge({ start: r.scrollLeft < 4, end: r.scrollLeft + r.clientWidth >= r.scrollWidth - 4 });
   };
   const go = (dir: number) => row.current?.scrollBy({ left: dir * row.current.clientWidth, behavior: "smooth" });
-  const arrow = (on: boolean) => `grid size-9 place-items-center rounded-[10px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
+  // 28 px like the Værktøjer switch below (Marco 2026-12-09: the arrows were too big).
+  const arrow = (on: boolean) => `grid size-7 place-items-center rounded-[8px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
 
   return (
     <section data-tour={tour} aria-label={title} className={fit ? "flex min-h-0 min-w-0 flex-1 flex-col" : "min-w-0"}>
@@ -34,8 +35,8 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
         <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{title}</h2>
         <div className="flex items-center gap-2">
           <Link href={moreHref} className="mr-1 text-[13px] font-semibold text-heading/70 hover:text-heading hover:underline">Se alle</Link>
-          <button type="button" onClick={() => go(-1)} disabled={edge.start} aria-label="Forrige kurser" className={arrow(!edge.start)}><CaretLeftIcon size={14} weight="bold" /></button>
-          <button type="button" onClick={() => go(1)} disabled={edge.end} aria-label="Næste kurser" className={arrow(!edge.end)}><CaretRightIcon size={14} weight="bold" /></button>
+          <button type="button" onClick={() => go(-1)} disabled={edge.start} aria-label="Forrige kurser" className={arrow(!edge.start)}><CaretLeftIcon size={12} weight="bold" /></button>
+          <button type="button" onClick={() => go(1)} disabled={edge.end} aria-label="Næste kurser" className={arrow(!edge.end)}><CaretRightIcon size={12} weight="bold" /></button>
         </div>
       </div>
       <ul ref={row} onScroll={onScroll} className={`mt-[clamp(8px,1.4vh,14px)] grid snap-x snap-mandatory ${perView === 3 ? "auto-cols-[calc((100%-2rem)/3)]" : "auto-cols-[calc((100%-1rem)/2)]"} grid-flow-col gap-4 overflow-x-auto [scrollbar-width:none] ${fit ? "min-h-0 flex-1" : ""}`}>
