@@ -80,7 +80,7 @@ export function Laeringstid() {
                   <li key={d} className="relative flex h-full flex-1 items-end justify-center" onMouseEnter={() => setHover(d)} onMouseLeave={() => setHover(null)}>
                     <span className="sr-only">{DAYS[d]}: {fmt(m)}</span>
                     {on && <span className="absolute z-10 whitespace-nowrap rounded-[6px] bg-[#141416] px-1.5 py-0.5 text-[11px] font-semibold text-white" style={{ bottom: `calc(${Math.min(m, MAX) / MAX * 100}% + 6px)` }}>{fmt(m)}</span>}
-                    <span className="block w-full max-w-[22px] rounded-t-[4px] transition-[height] duration-300" style={{ height: m ? `${Math.max((Math.min(m, MAX) / MAX) * 100, 3)}%` : "2px", background: on ? ORANGE : "#e9e7ec" }} />
+                    <span className="block w-full max-w-[22px] rounded-t-[4px] transition-[height] duration-300" style={{ height: m ? `${Math.max((Math.min(m, MAX) / MAX) * 100, 3)}%` : "2px", background: on ? ORANGE : "var(--lt-bar, #e9e7ec)" }} />
                   </li>
                 );
               })}

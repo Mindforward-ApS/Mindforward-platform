@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/dark.css";
 
 /* ───────── Website motion and surfaces, carried into the app (Marco 15 Oct 2026) ─────────
    Everything is visible at rest: animations only run from a visible state and are switched off by

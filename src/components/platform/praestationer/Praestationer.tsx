@@ -47,7 +47,7 @@ function HexBadge({ Icon, tone, size }: { Icon: Icon; tone: Tone; size: number }
   const id = useId();
   const c = TONES[tone];
   return (
-    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size * 1.1 }}>
+    <span data-badge-locked={tone === "lock" || undefined} className="relative grid shrink-0 place-items-center" style={{ width: size, height: size * 1.1 }}>
       <svg viewBox="0 0 100 110" className="absolute inset-0 size-full drop-shadow-[0_6px_10px_rgba(120,50,10,.22)]" aria-hidden>
         <defs>
           <linearGradient id={`${id}r`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c.rim[0]} /><stop offset=".5" stopColor={c.rim[1]} /><stop offset="1" stopColor={c.rim[2]} /></linearGradient>

@@ -17,8 +17,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={defaultLocale} className="h-full antialiased" suppressHydrationWarning>
       <head>
-        {/* Folded sidebar before the first paint, so the page never jumps on load (Marco 2026-12-09). */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(document.cookie.split("; ").indexOf("mf-slim=1")>-1)document.documentElement.dataset.slim="1"}catch(e){}` }} />
+        {/* Folded sidebar and dark mode before the first paint, so the page never jumps or flashes white (Marco 2026-12-09). */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var c=document.cookie.split("; ");if(c.indexOf("mf-slim=1")>-1)document.documentElement.dataset.slim="1";if(c.indexOf("mf-theme=dark")>-1)document.documentElement.dataset.theme="dark"}catch(e){}` }} />
       </head>
       <body className="flex min-h-full flex-col bg-bg font-sans text-fg">
         <CookieBanner t={t.placement.cookieBanner} />

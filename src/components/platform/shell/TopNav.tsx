@@ -73,25 +73,41 @@ export function useGamiSync() {
   return off;
 }
 
-function Seg({ label, options }: { label: string; options: { t: string; on: boolean; soon?: boolean }[] }) {
+// Dark mode (Marco 2026-12-09): a cookie, so the server knows it, and <html data-theme> set before the first paint.
+const THEME_COOKIE = "mf-theme";
+const readDark = () => { try { return document.cookie.split("; ").includes(`${THEME_COOKIE}=dark`); } catch { return false; } };
+const onTheme = (cb: () => void) => { window.addEventListener("mf-theme", cb); return () => window.removeEventListener("mf-theme", cb); };
+function setDark(v: boolean) {
+  document.cookie = `${THEME_COOKIE}=${v ? "dark" : "light"}; path=/; max-age=31536000; samesite=lax`;
+  if (v) document.documentElement.dataset.theme = "dark";
+  else delete document.documentElement.dataset.theme;
+  window.dispatchEvent(new Event("mf-theme"));
+}
+
+function Seg({ label, options }: { label: string; options: { t: string; on: boolean; soon?: boolean; onClick?: () => void }[] }) {
   return (
     <div className="flex items-center justify-between gap-3 px-3 py-1.5">
       <span className="text-[13.5px] font-medium text-[#141416]/85">{label}</span>
       <div className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
         {options.map((o) => (
-          <span key={o.t} title={o.soon ? "Kommer snart" : undefined} aria-disabled={o.soon || undefined} className={`flex h-7 items-center gap-1 rounded-[6px] px-2.5 text-[12.5px] font-semibold ${o.on ? "bg-pf-white text-[#141416] shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-[#141416]/40"}`}>{o.t}{o.soon && <LockSimpleIcon size={10} weight="fill" />}</span>
+          o.onClick ? (
+            <button key={o.t} type="button" aria-pressed={o.on} onClick={o.onClick} className={`flex h-7 items-center gap-1 rounded-[6px] px-2.5 text-[12.5px] font-semibold transition ${o.on ? "bg-pf-white text-[#141416] shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-[#141416]/55 hover:text-[#141416]"}`}>{o.t}</button>
+          ) : (
+            <span key={o.t} title={o.soon ? "Kommer snart" : undefined} aria-disabled={o.soon || undefined} className={`flex h-7 items-center gap-1 rounded-[6px] px-2.5 text-[12.5px] font-semibold ${o.on ? "bg-pf-white text-[#141416] shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-[#141416]/40"}`}>{o.t}{o.soon && <LockSimpleIcon size={10} weight="fill" />}</span>
+          )
         ))}
       </div>
     </div>
   );
 }
 
-function MenuPrefs() {
+function MenuPrefs({ initialDark }: { initialDark: boolean }) {
   const off = useGamiSync();
+  const dark = useSyncExternalStore(onTheme, readDark, () => initialDark);
   const toggle = () => { try { localStorage.setItem(gamiKey, off ? "0" : "1"); } catch {} window.dispatchEvent(new Event("mf-gami")); };
   return (
     <div className="flex flex-col">
-      <Seg label="Tema" options={[{ t: "Lys", on: true }, { t: "Mørk", on: false, soon: true }]} />
+      <Seg label="Tema" options={[{ t: "Lys", on: !dark, onClick: () => setDark(false) }, { t: "Mørk", on: dark, onClick: () => setDark(true) }]} />
       <Seg label="Sprog" options={[{ t: "DA", on: true }, { t: "ENG", on: false, soon: true }]} />
       <button type="button" role="switch" aria-checked={!off} onClick={toggle} className="flex items-center justify-between gap-3 rounded-[10px] px-3 py-2 text-left hover:bg-[#141416]/[0.05]">
         <span className="leading-tight"><span className="block text-[13.5px] font-medium text-[#141416]/85">Gamification</span><span className="block text-[11.5px] text-[#141416]/50">XP, niveau, streak og badges</span></span>
@@ -103,7 +119,7 @@ function MenuPrefs() {
 
 export interface TopNavUser { name: string; photo: string | null; initials: string; role: string; isCompanyAdmin: boolean }
 
-export function TopNav({ user, logo, preview, invite, initialSlim = false }: { user: TopNavUser | null; logo: ReactNode; preview: boolean; invite: ReactNode; initialSlim?: boolean }) {
+export function TopNav({ user, logo, preview, invite, initialSlim = false, initialDark = false }: { user: TopNavUser | null; logo: ReactNode; preview: boolean; invite: ReactNode; initialSlim?: boolean; initialDark?: boolean }) {
   const path = usePathname();
   useGamiSync(); // gamification on/off applies on every page, not only when the menu is open
   const [me, setMe] = useState(false);
@@ -164,7 +180,7 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false }: { u
               {/* Indstillinger lives in the sidebar now (Marco 2026-12-07); Hjælp stays here too. */}
               <MenuLink i={ACCOUNT[1]!} onClick={() => setMe(false)} />
               <div className="my-1 h-px bg-[#141416]/[0.06]" />
-              <MenuPrefs />
+              <MenuPrefs initialDark={initialDark} />
               <div className="my-1 h-px bg-[#141416]/[0.06]" />
               <div className="px-1.5 py-1">{invite}</div>
               {preview && (
@@ -287,7 +303,7 @@ export function SideNav({ logo, level, initialSlim = false }: { logo: ReactNode;
           <div data-gami className="relative mb-3 overflow-hidden rounded-[18px] p-4 text-white shadow-[0_14px_30px_-14px_rgba(236,51,59,.6)]" style={{ background: "radial-gradient(120% 90% at 100% 0%, rgba(255,197,66,.55) 0%, transparent 60%), linear-gradient(160deg, #FF8A3D 0%, #F2602F 55%, #E2453A 100%)" }}>
             <b className="block text-[17px] font-bold leading-tight">{level.level}</b>
             <span className="mt-1 block text-[12.5px] leading-snug text-white/85">{level.next ? `${level.next.minXp - level.xp} XP til ${level.next.title}` : "Du har nået højeste niveau"}</span>
-            <Link href="/praestationer" className="mt-3.5 flex h-10 items-center justify-center gap-1.5 rounded-full bg-white text-[13.5px] font-semibold text-[#E2453A] transition hover:bg-white/90">Se præstationer<ArrowUpIcon size={14} weight="bold" /></Link>
+            <Link href="/praestationer" data-keep-light className="mt-3.5 flex h-10 items-center justify-center gap-1.5 rounded-full bg-white text-[13.5px] font-semibold text-[#E2453A] transition hover:bg-white/90">Se præstationer<ArrowUpIcon size={14} weight="bold" /></Link>
           </div>
           </>
         )}
