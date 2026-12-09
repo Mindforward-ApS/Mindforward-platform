@@ -246,6 +246,8 @@ export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel })
           </Link>
         )}
       </div>
+      {/* Folded menu: the active item has no box; its icon gets our orange gradient (Marco 2026-12-09). */}
+      <svg width="0" height="0" className="absolute" aria-hidden><defs><linearGradient id="sideFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFC542" /><stop offset=".5" stopColor="#FF7A2F" /><stop offset="1" stopColor="#EC333B" /></linearGradient></defs></svg>
       <nav aria-label="Hovedmenu" className="mt-2 flex flex-col">
         {SIDE_SECTIONS().map((sec, n) => (
           <div key={sec.title ?? "top"} className={`flex flex-col gap-1 ${n > 0 ? "mt-5" : ""}`}>
@@ -255,8 +257,8 @@ export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel })
             {sec.items.map((i) => {
               const on = hit(path, i);
               return (
-                <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
-              <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" />{!slim && i.label}
+                <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? (slim ? "text-[#FF7A2F]" : "app-nav-active") : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
+              <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" style={on && slim ? { fill: "url(#sideFire)" } : undefined} />{!slim && i.label}
             </Link>
               );
             })}
@@ -286,8 +288,8 @@ export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel })
           {[ACCOUNT[0]!, ACCOUNT[1]!].map((i) => {
             const on = hit(path, i);
             return (
-              <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "app-nav-active" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
-              <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" />{!slim && i.label}
+              <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? (slim ? "text-[#FF7A2F]" : "app-nav-active") : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
+              <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" style={on && slim ? { fill: "url(#sideFire)" } : undefined} />{!slim && i.label}
             </Link>
             );
           })}
