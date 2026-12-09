@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Praestationer } from "@/components/platform/praestationer/Praestationer";
+import { CertFit } from "@/components/platform/certifikat/CertFit";
+import { CertV7 } from "@/components/platform/certifikat/CertV7";
 import { chosenTool, summary, visibleKurser } from "@/server/kurser/catalog";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
@@ -16,7 +18,32 @@ async function Content() {
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
   const [streak, courses, badges, xp] = await Promise.all([activityStreak(db(), owner), listCourseViews(db(), owner), getBadgeCollection(db(), ctx.user.id), getXpSummary(db(), ctx.user.id)]);
   const tool = await chosenTool(db(), owner);
-  return <Praestationer kurser={visibleKurser(tool).map(summary)} data={{ streak: streak.streak, week: streak.week, lessonsDone: courses.reduce((s, c) => s + c.done, 0), badges, xp }} />;
+  const kurser = visibleKurser(tool);
+  // Det godkendte certifikat (V7) for hvert kursus, med brugerens navn; dato, score og ID kommer, når det er udstedt.
+  const certs = Object.fromEntries(
+    kurser.map((k) => [
+      k.slug,
+      <CertFit key={k.slug}>
+        <CertV7
+          d={{
+            name: ctx.user.name,
+            course: k.title,
+            level: `${k.modules.length} moduler`,
+            skills: k.modules.slice(0, 4).map((m) => m.title),
+            hours: `${Math.round(k.modules.flatMap((m) => m.lessons).reduce((s, l) => s + l.minutes, 0) / 60)} timer`,
+            date: "—",
+            id: "Låst",
+            verifyUrl: "https://mindforward.dk",
+            signer: "Marco Nielsen",
+            signerTitle: "Stifter, Mindforward",
+            score: "—",
+            tasks: "—",
+          }}
+        />
+      </CertFit>,
+    ]),
+  );
+  return <Praestationer kurser={kurser.map(summary)} certs={certs} data={{ streak: streak.streak, week: streak.week, lessonsDone: courses.reduce((s, c) => s + c.done, 0), badges, xp }} />;
 }
 
 export default function Page() {
