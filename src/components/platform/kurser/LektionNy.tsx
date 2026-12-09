@@ -9,8 +9,6 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretRightIcon, CheckIcon, LightbulbIcon, PlayIcon, XIcon } from "@phosphor-icons/react";
-import { A11yButton } from "@/components/platform/gamification/A11yPanel";
-import { HudPills } from "@/components/platform/gamification/HudPills";
 import { useCalm } from "@/components/platform/gamification/store";
 import { ACCENT_TEXT, ORANGE_AA } from "@/components/platform/gamification/tokens";
 import { SofiaFigur, type SofiaMoment } from "@/components/platform/lektionsflow/SofiaFigur";
@@ -133,8 +131,6 @@ export function LektionNy({ v }: { v: LektionView }) {
             <li aria-current="page" className="shrink-0 font-semibold">Lektion {v.lesson.nr}</li>
           </ol>
         </nav>
-        <HudPills />
-        <A11yButton />
       </div>
 
       <ol aria-label="Lektionens trin" className="grid shrink-0 gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
