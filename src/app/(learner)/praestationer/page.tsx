@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Praestationer } from "@/components/platform/praestationer/Praestationer";
+import { chosenTool, summary, visibleKurser } from "@/server/kurser/catalog";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
@@ -14,7 +15,8 @@ async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/praestationer");
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
   const [streak, courses, badges, xp] = await Promise.all([activityStreak(db(), owner), listCourseViews(db(), owner), getBadgeCollection(db(), ctx.user.id), getXpSummary(db(), ctx.user.id)]);
-  return <Praestationer data={{ streak: streak.streak, week: streak.week, lessonsDone: courses.reduce((s, c) => s + c.done, 0), badges, xp }} />;
+  const tool = await chosenTool(db(), owner);
+  return <Praestationer kurser={visibleKurser(tool).map(summary)} data={{ streak: streak.streak, week: streak.week, lessonsDone: courses.reduce((s, c) => s + c.done, 0), badges, xp }} />;
 }
 
 export default function Page() {

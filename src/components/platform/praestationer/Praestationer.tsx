@@ -9,7 +9,8 @@ import { useId, type ComponentType } from "react";
 import { ArrowRightIcon, LockSimpleIcon, RocketLaunchIcon, type IconProps } from "@phosphor-icons/react";
 import { demoStreak } from "@/components/platform/demo-data";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
-import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
+import { CertifikatBoks } from "@/components/platform/kurser/CertifikatBoks";
+import type { KursusSummary } from "@/server/kurser/catalog";
 import { BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
 import { HexBadge as SharedHexBadge, toneFor } from "@/components/platform/gamification/HexBadge";
 
@@ -97,7 +98,7 @@ function Head({ t, more, href }: { t: string; more?: string; href?: string }) {
   );
 }
 
-export function Praestationer({ data }: { data: PraestationerData }) {
+export function Praestationer({ data, kurser }: { data: PraestationerData; kurser: KursusSummary[] }) {
   const place = [...BOARD].sort((a, b) => b.points - a.points).findIndex((p) => p.name === ME) + 1;
   const modulesTotal = LAB_KURSER.reduce((s, k) => s + k.total, 0);
   const modulesDone = data.lessonsDone || LAB_KURSER.reduce((s, k) => s + k.done, 0);
@@ -142,9 +143,9 @@ export function Praestationer({ data }: { data: PraestationerData }) {
         </div>
       </section>
 
-      {/* Your forløb: the same cards as Mine kurser on the dashboard, two per view. */}
+      {/* Certifikater (Marco 2026-12-09, was "Dine forløb"): one card per certificate, the same cards as Mine kurser. */}
       <div className="flex min-h-0 min-w-0 flex-col">
-        <MineKurserBoks title="Dine forløb" tour="pr-forloeb" fit courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
+        <CertifikatBoks kurser={kurser} />
       </div>
 
       {/* Left, second row: next goal (compact), then the latest achievements fill the rest. */}

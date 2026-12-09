@@ -14,7 +14,7 @@ const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 export interface KursusKort { slug: string; t: string; img: string; done: number; total: number; min: number; stars: number; locked: boolean; href: string; /** Modulkort uden billede (de nye kurser): det brune felt med nummeret i stedet. */ felt?: ReactNode }
 
 // title / tour / perView let Præstationer reuse the same look for "Dine forløb" (Marco 2026-12-06).
-export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-kurser", perView = 2, fit = false }: { courses: KursusKort[]; title?: string; tour?: string; perView?: 2 | 3; fit?: boolean }) {
+export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-kurser", perView = 2, fit = false, moreHref = "/forloeb" }: { courses: KursusKort[]; title?: string; tour?: string; perView?: 2 | 3; fit?: boolean; moreHref?: string }) {
   // fit = used inside Præstationer's grid (the row there follows the cards' own height; whole 16:9 pictures).
   // Three per view = a shorter lessons/time line so the percent stays inside.
   const compact = perView === 3;
@@ -33,7 +33,7 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{title}</h2>
         <div className="flex items-center gap-2">
-          <Link href="/forloeb" className="mr-1 text-[13px] font-semibold text-heading/70 hover:text-heading hover:underline">Se alle</Link>
+          <Link href={moreHref} className="mr-1 text-[13px] font-semibold text-heading/70 hover:text-heading hover:underline">Se alle</Link>
           <button type="button" onClick={() => go(-1)} disabled={edge.start} aria-label="Forrige kurser" className={arrow(!edge.start)}><CaretLeftIcon size={14} weight="bold" /></button>
           <button type="button" onClick={() => go(1)} disabled={edge.end} aria-label="Næste kurser" className={arrow(!edge.end)}><CaretRightIcon size={14} weight="bold" /></button>
         </div>
