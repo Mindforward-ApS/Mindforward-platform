@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { cache, Suspense, type ReactNode } from "react";
 import { InviteButton } from "@/components/platform/shell/InviteButton";
 import { SideNav, TopNav } from "@/components/platform/shell/TopNav";
@@ -61,16 +62,22 @@ async function Top() {
       preview={preview}
       logo={<MindforwardLogo size={26} className="text-[#FF7A2F]!" />}
       invite={<InviteButton isCompanyAdmin={Boolean(user?.isCompanyAdmin)} />}
+      initialSlim={await slimFromCookie()}
     />
     </>
   );
+}
+
+/** The folded sidebar is a cookie (Marco 2026-12-09), so the server draws the same width as the browser. */
+async function slimFromCookie() {
+  return (await cookies()).get("mf-slim")?.value === "1";
 }
 
 /** Sidebar with the learner's real level for the card at the bottom (XP from gamification v1). */
 async function Side() {
   const ctx = await getAuthContext().catch(() => null);
   const xp = ctx ? await getXpSummary(db(), ctx.user.id).catch(() => null) : null;
-  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} />;
+  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} initialSlim={await slimFromCookie()} />;
 }
 
 /** The whole signed-in frame (Marco 2026-12-06: sidebar + top bar). `data-pf-main` is the page area. */
@@ -85,6 +92,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
         {t.shell.skipToContent}
       </a>
       {/* SideNav reads the path (usePathname), so it needs its own Suspense boundary on dynamic routes. */}
+      {/* The placeholder has the sidebar's width; <html data-slim> (set before paint) makes it narrow when folded. */}
       <Suspense fallback={<aside className="app-side sticky top-0 hidden h-svh w-60 shrink-0 lg:block" />}>
         <Side />
       </Suspense>

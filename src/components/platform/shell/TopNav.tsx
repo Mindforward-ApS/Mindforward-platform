@@ -103,7 +103,7 @@ function MenuPrefs() {
 
 export interface TopNavUser { name: string; photo: string | null; initials: string; role: string; isCompanyAdmin: boolean }
 
-export function TopNav({ user, logo, preview, invite }: { user: TopNavUser | null; logo: ReactNode; preview: boolean; invite: ReactNode }) {
+export function TopNav({ user, logo, preview, invite, initialSlim = false }: { user: TopNavUser | null; logo: ReactNode; preview: boolean; invite: ReactNode; initialSlim?: boolean }) {
   const path = usePathname();
   useGamiSync(); // gamification on/off applies on every page, not only when the menu is open
   const [me, setMe] = useState(false);
@@ -126,7 +126,7 @@ export function TopNav({ user, logo, preview, invite }: { user: TopNavUser | nul
       <Link href="/hjem" aria-label="Mindforward, til dashboard" className="mr-4 shrink-0 lg:hidden">{logo}</Link>
 
       {/* Dashboard only: a welcome message on the left, above the Miwa card (Marco 2026-12-06). */}
-      <FoldButton />
+      <FoldButton initialSlim={initialSlim} />
       {path === "/hjem" && <div className="hidden min-w-0 lg:ml-3 lg:block"><Velkomst name={user?.name.split(/\s+/)[0] ?? ""} /></div>}
       <div className="flex min-w-0 flex-1 justify-end pl-4 pr-1"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
 
@@ -216,14 +216,21 @@ const SIDE_SECTIONS = (): { title?: string; items: Item[]; soon?: Item[] }[] => 
     { title: "Fremgang", items: [by("/praestationer"), ...MORE], soon: LEADERBOARD_ENABLED ? [] : [SOON_LEADERBOARD] },
   ];
 };
-const slimKey = "menu-slim";
-const readSlim = () => { try { return localStorage.getItem(slimKey) === "1"; } catch { return false; } };
+// Folded sidebar (Marco 2026-12-09: "hardlock" the layout): the choice lives in a cookie, so the server draws the right
+// width, and the script in the root layout sets <html data-slim> before the first paint. It only changes on a click.
+const SLIM_COOKIE = "mf-slim";
+const readSlim = () => { try { return document.cookie.split("; ").includes(`${SLIM_COOKIE}=1`); } catch { return false; } };
 const onSlim = (cb: () => void) => { window.addEventListener("mf-slim", cb); return () => window.removeEventListener("mf-slim", cb); };
+function setSlim(v: boolean) {
+  document.cookie = `${SLIM_COOKIE}=${v ? "1" : "0"}; path=/; max-age=31536000; samesite=lax`;
+  document.documentElement.dataset.slim = v ? "1" : "";
+  window.dispatchEvent(new Event("mf-slim"));
+}
 
 /** Fold the sidebar in/out (Marco 2026-12-07: the button sits in the top bar, outside the sidebar). */
-function FoldButton() {
-  const slim = useSyncExternalStore(onSlim, readSlim, () => false);
-  const toggle = () => { try { localStorage.setItem(slimKey, slim ? "0" : "1"); } catch {} window.dispatchEvent(new Event("mf-slim")); };
+function FoldButton({ initialSlim }: { initialSlim: boolean }) {
+  const slim = useSyncExternalStore(onSlim, readSlim, () => initialSlim);
+  const toggle = () => setSlim(!slim);
   return (
     <button type="button" onClick={toggle} aria-pressed={slim} aria-label={slim ? "Fold menuen ud" : "Fold menuen ind"} title={slim ? "Fold menuen ud" : "Fold menuen ind"} className="hidden size-10 shrink-0 place-items-center rounded-[10px] text-[#141416]/60 transition hover:bg-[#141416]/[0.06] hover:text-[#141416] lg:grid">
       <SidebarSimpleIcon size={21} />
@@ -231,9 +238,9 @@ function FoldButton() {
   );
 }
 
-export function SideNav({ logo, level }: { logo: ReactNode; level?: SideLevel }) {
+export function SideNav({ logo, level, initialSlim = false }: { logo: ReactNode; level?: SideLevel; initialSlim?: boolean }) {
   const path = usePathname();
-  const slim = useSyncExternalStore(onSlim, readSlim, () => false);
+  const slim = useSyncExternalStore(onSlim, readSlim, () => initialSlim);
   return (
     <aside className={`app-side sticky top-0 z-40 hidden h-svh shrink-0 flex-col transition-[width] duration-200 lg:flex ${slim ? "w-[72px] px-3" : "w-60 px-3"}`}>
       <div className={`flex h-[72px] shrink-0 items-center pb-2 ${slim ? "justify-center" : "pl-3"}`}>
