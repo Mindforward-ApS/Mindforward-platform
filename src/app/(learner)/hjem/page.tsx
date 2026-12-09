@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MineKurserNy } from "@/components/platform/kurser/MineKurserNy";
+import { FlugtMed } from "@/components/platform/oversigt/FlugtMed";
 import { chosenTool, summary, visibleKurser } from "@/server/kurser/catalog";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import { SofiaKort } from "@/components/platform/oversigt/SofiaKort";
@@ -57,14 +58,15 @@ async function Content() {
         </div>
 
         {/* I dag */}
-        <section className="lg:border-l lg:border-[#141416]/10 lg:pl-5">
+        <section className="flex flex-col lg:border-l lg:border-[#141416]/10 lg:pl-5">
           {/* Streak in full size under Læringstid; I dag moves down under it (Marco 2026-12-07). */}
           <div className="mb-[clamp(10px,2vh,20px)] hidden lg:block"><StreakKort streak={streak} week={week} /></div>
           <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">I dag</h2>
-          <div className="mt-[clamp(6px,1.3vh,12px)] flex flex-col gap-[clamp(6px,1.3vh,12px)]">
-            <div data-tour="dagens-oevelse" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-3`}>
-              <span className="relative aspect-[124/72] w-[clamp(84px,7vw,124px)] shrink-0 overflow-hidden rounded-[12px] [@media(max-height:800px)]:hidden"><Image src="/img/kort-mails.webp" alt="" fill sizes="124px" className="object-cover" /></span>
-              <span className="min-w-[150px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
+          <FlugtMed target='[data-tour="vaerktoejer"]' className="mt-[clamp(6px,1.3vh,12px)] flex min-h-0 flex-col gap-[clamp(6px,1.3vh,12px)]">
+            {/* Dagens øvelse fills the free height in the column, so there is no gap at the bottom (Marco 2026-12-09). */}
+            <div data-tour="dagens-oevelse" className={`${CARD} flex min-h-0 flex-1 items-center gap-x-4 p-3`}>
+              <span className="relative aspect-[124/72] w-[clamp(96px,9vw,160px)] shrink-0 self-center overflow-hidden rounded-[12px] [@media(max-height:800px)]:hidden"><Image src="/img/kort-mails.webp" alt="" fill sizes="160px" className="object-cover" /></span>
+              <span className="min-w-[150px] flex-1 self-center leading-tight"><b className="block text-[18px] font-semibold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
             </div>
             <div data-tour="fra-leder" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-4`}>
               <span className="min-w-[180px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Fra din leder</b><b className="mt-1 block text-[14.5px]">Gennemfør lektion {first.nr} i {first.course}</b><span className="mt-0.5 block text-[13px] text-heading/65">En del af jeres AI-kompetenceforløb for teamet.</span></span>
@@ -72,7 +74,7 @@ async function Content() {
             </div>
             {/* Gamification v1: Miwa's review question (when due) and the time saver. */}
             <div data-gami className="contents"><DashboardExtras /></div>
-          </div>
+          </FlugtMed>
         </section>
       </div>
     </div>
