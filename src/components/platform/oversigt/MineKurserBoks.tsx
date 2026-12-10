@@ -27,7 +27,7 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
   };
   const go = (dir: number) => row.current?.scrollBy({ left: dir * row.current.clientWidth, behavior: "smooth" });
   // 28 px like the Værktøjer switch below (Marco 2026-12-09: the arrows were too big).
-  const arrow = (on: boolean) => `grid size-7 place-items-center rounded-[9px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
+  const arrow = (on: boolean) => `grid size-7 place-items-center rounded-[8px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
 
   return (
     <section data-tour={tour} aria-label={title} className={fit ? "flex min-h-0 min-w-0 flex-1 flex-col" : "min-w-0"}>
