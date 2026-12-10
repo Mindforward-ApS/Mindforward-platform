@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { SupportLauncher } from "@/components/support/support-widget";
 import { Badge, ButtonLink, Card, DescriptionList, Notice, Page, type Tone } from "@/components/ui/primitives";
@@ -20,6 +21,8 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const v = await subscriptionView(db(), ctx.membership.organizationId);
 
+  // Employees in a company never see the subscription (Marco 2026-12-10): back to Indstillinger.
+  if (v.org.type === "BUSINESS" && ctx.membership.role === "LEARNER") redirect("/konto");
   if (v.org.type === "BUSINESS") {
     return (
       <Card

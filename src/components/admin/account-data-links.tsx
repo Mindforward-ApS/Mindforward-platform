@@ -10,7 +10,7 @@ import { ActionForm } from "./action-form";
 // /konto settings list (plain text rows, Marco 2026-11-30): company overview (admins), subscription, certificates, "Mine data", support, and the
 // verified-domain join offer (M7).
 
-export async function AccountDataLinks({ user, isBusinessAdmin }: { user: { id: string; email: string; emailVerified: boolean }; isBusinessAdmin: boolean }) {
+export async function AccountDataLinks({ user, isBusinessAdmin, subscription }: { user: { id: string; email: string; emailVerified: boolean }; isBusinessAdmin: boolean; subscription: boolean }) {
   const m = getMessages();
   const t = m.orgAdmin;
   const a = m.account.settings;
@@ -25,10 +25,12 @@ export async function AccountDataLinks({ user, isBusinessAdmin }: { user: { id: 
           </ActionForm>
         </Card>
       )}
-      <Card title={a.title} description={a.description} padded={false} data-testid="account-data-links">
-        <SettingsList label={a.title}>
-          {isBusinessAdmin && <SettingsRow id="row-company" href="/virksomhed" icon="grid" label={t.overview.title} hint={a.companyHint} />}
-          <SettingsRow id="row-subscription" href="/konto?fane=abonnement" label={m.billing.account.accountLink} hint={a.subscriptionHint} />
+      {/* Without the subscription row the card is only about data and help (Marco 2026-12-10). */}
+      <Card title={subscription ? a.title : "Data og hjælp"} description={subscription ? a.description : "Certifikater, dine data og hjælp."} padded={false} data-testid="account-data-links">
+        <SettingsList label={subscription ? a.title : "Data og hjælp"}>
+          {isBusinessAdmin && <SettingsRow id="row-company" href="/virksomhed" label={t.overview.title} hint={a.companyHint} />}
+          {/* Employees in a company never see the subscription (Marco 2026-12-10): only admins and personal accounts. */}
+          {subscription && <SettingsRow id="row-subscription" href="/konto?fane=abonnement" label={m.billing.account.accountLink} hint={a.subscriptionHint} />}
           <SettingsRow id="row-certificates" href="/certifikater" label={t.certificates.title} hint={a.certificatesHint} />
           <SettingsRow id="row-data" href="/konto/data" label={t.myData.title} hint={a.myDataHint} />
           <SettingsRow id="row-support" href="/konto/support" label={m.support.widget.title} hint={a.supportHint} />

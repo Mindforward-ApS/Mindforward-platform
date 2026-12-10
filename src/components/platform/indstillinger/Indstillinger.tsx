@@ -112,8 +112,8 @@ function ForetrukkenLaering({ l }: { l: Learning }) {
           <span className="mb-1 block text-[13px] font-semibold">Læringsmål</span>
           <div className="flex flex-wrap gap-1.5">
             {l.goals.map((g) => (
-              <span key={g} className="inline-flex h-7 items-center gap-1 rounded-full bg-[#ffe9da] pl-2.5 pr-1.5 text-[12.5px] font-medium text-[#d9541e]">
-                {g}<button type="button" aria-label={`Fjern ${g}`} onClick={() => l.setGoals(l.goals.filter((x) => x !== g))} className="grid size-4 place-items-center rounded-full hover:bg-pf-white/70"><XIcon size={11} weight="bold" /></button>
+              <span key={g} className="inline-flex h-7 items-center gap-1 rounded-full border border-[#e6e6e9] bg-pf-white pl-2.5 pr-1.5 text-[12.5px] font-medium text-heading">
+                {g}<button type="button" aria-label={`Fjern ${g}`} onClick={() => l.setGoals(l.goals.filter((x) => x !== g))} className="grid size-4 place-items-center rounded-full hover:bg-[#141416]/[0.06]"><XIcon size={11} weight="bold" /></button>
               </span>
             ))}
             {next && <button type="button" onClick={() => l.setGoals([...l.goals, next])} className="inline-flex h-7 items-center gap-1 rounded-[8px] border border-dashed border-heading/25 px-2.5 text-[12.5px] font-medium hover:bg-[#f7f7f8]"><PlusIcon size={11} weight="bold" />Tilføj</button>}
@@ -312,13 +312,16 @@ function Sprog() {
   );
 }
 
-export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, twoFactor, reminders, abonnement, sektioner, start, admin }: {
+export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, twoFactor, reminders, abonnement, sektioner, start, admin, subscription }: {
   name: string; email: string; photo: string | null; initials: string; memberSince: string; twoFactor: boolean; reminders: boolean;
   abonnement: Abonnement | null; sektioner: IndstillingerSektioner; start?: string;
   /** Admin pages shown as links at the bottom of the menu (Marco 2026-12-01: under Indstillinger, not in the sidebar). */
   admin?: { company: boolean };
+  /** false for employees in a company: no Abonnement tab at all (Marco 2026-12-10). */
+  subscription: boolean;
 }) {
-  const pick = (f?: string): Sektion => (MENU.some((x) => x.k === f) ? (f as Sektion) : (f && OLD[f]) || "konto");
+  const menu = MENU.filter((x) => subscription || x.k !== "abonnement");
+  const pick = (f?: string): Sektion => (menu.some((x) => x.k === f) ? (f as Sektion) : (f && OLD[f]) || "konto");
   const [tab, setTab] = useState<Sektion>(() => pick(start));
   // A link to ?fane=… while already on Indstillinger (e.g. the Abonnement row) switches the tab too.
   const [prevStart, setPrevStart] = useState(start);
@@ -331,7 +334,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
     laering: <div className={stack}><div className="grid min-h-[236px]"><ForetrukkenLaering l={l} /></div>{sektioner.traening}</div>,
     udseende: <div className={stack}><Sprog /><Udseende /></div>,
     privatliv: <div className={stack}>{sektioner.data}{sektioner.juridisk}</div>,
-    abonnement: <div className={stack}><AbonnementKort a={abonnement} />{sektioner.betaling}</div>,
+    abonnement: subscription ? <div className={stack}><AbonnementKort a={abonnement} />{sektioner.betaling}</div> : null,
     teams: sektioner.organisation,
     integrationer: <Integrationer />,
   };
@@ -341,9 +344,9 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
       <h1 className="sr-only">Indstillinger</h1>
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[288px_minmax(0,1fr)]">
         <nav aria-label="Indstillinger" className={`${CARD} flex min-h-0 flex-col p-2.5`}>
-          {MENU.map(({ k, t, s, Icon }, i) => {
+          {menu.map(({ k, t, s, Icon }, i) => {
             const on = tab === k;
-            const line = i > 0 && !on && MENU[i - 1].k !== tab;
+            const line = i > 0 && !on && menu[i - 1]!.k !== tab;
             return (
               <button key={k} type="button" onClick={() => setTab(k)} aria-current={on ? "page" : undefined}
                 className={`relative flex min-h-[60px] flex-1 items-center gap-3.5 rounded-[10px] px-3.5 text-left transition ${on ? "bg-[#141416]/[0.06]" : "hover:bg-[#f7f7f8]"}`}>

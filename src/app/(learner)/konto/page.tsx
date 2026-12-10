@@ -45,7 +45,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   const [extra, reminders, sub, payments] = await Promise.all([
     db().user.findUnique({ where: { id: ctx.user.id }, select: { image: true, createdAt: true, twoFactorEnabled: true } }),
     trainingRemindersEnabled(db(), ctx.user.id),
-    active ? subscriptionView(db(), active.organization.id).catch(() => null) : null,
+    canSeePayments && active ? subscriptionView(db(), active.organization.id).catch(() => null) : null,
     canSeePayments && active ? paymentOverview(db(), active.organization.id) : null,
   ]);
   const demo = ctx.user.email === PREVIEW_DEMO_EMAIL;
@@ -57,6 +57,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
       {/* Platform look (Marco 2026-11-30): a menu of sections on the left; "Konto" is the default. */}
       <Indstillinger
         admin={{ company: isBusinessAdmin }}
+        subscription={canSeePayments}
         name={demo && ctx.user.name === "Marco Demo" ? "Marco Nielsen" : ctx.user.name || ctx.user.email}
         email={ctx.user.email}
         photo={avatarUrl({ image: extra?.image, email: ctx.user.email })}
@@ -146,7 +147,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
             {active && <Retning tracks={tracks} current={currentTrack} />}
           </Card>
           ),
-          data: <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} />,
+          data: <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} subscription={canSeePayments} />,
           juridisk: <LegalLinksCard />,
         }}
       />
