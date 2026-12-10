@@ -9,7 +9,9 @@ import { useMemo, useState } from "react";
 import { BellRingingIcon, CaretDownIcon, CaretUpIcon, CheckIcon, DownloadSimpleIcon, EnvelopeSimpleIcon, LockSimpleIcon, MagnifyingGlassIcon, SparkleIcon, UserPlusIcon, XIcon } from "@phosphor-icons/react";
 import { Demo } from "@/components/platform/ui";
 
-const O = "var(--pf-e2643f)", GREEN = "var(--pf-5cbf8f)", AMBER = "var(--pf-f0b03c)", INK = "var(--pf-201613)", LINE = "var(--pf-f1e9e4)";
+// The platform orange (Marco 2026-12-10): the same gradient as the dashboard buttons, not the old flat coral.
+const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+const O = "#FF7A2F", GREEN = "var(--pf-5cbf8f)", AMBER = "var(--pf-f0b03c)", INK = "var(--pf-201613)", LINE = "var(--pf-f1e9e4)";
 const card = "relative min-w-0 rounded-[10px] bg-pf-white";
 
 export type State = "new" | "idle" | "active" | "done";
@@ -67,7 +69,7 @@ function BulkDialog({ b }: { b: Bulk }) {
         <div className="fixed inset-0 z-[60] grid place-items-center bg-[var(--pf-201613)]/40 p-4 backdrop-blur-[2px]" onClick={() => b.setTarget(null)}>
           <div role="dialog" aria-modal aria-label={`Skub ${t.label}`} className="w-full max-w-[500px] rounded-[10px] bg-pf-white p-6 shadow-[0_30px_80px_-20px_rgba(32,22,19,.5)]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: O }}><BellRingingIcon size={20} weight="fill" /></span>
+              <span className="grid size-11 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: ORANGE }}><BellRingingIcon size={20} weight="fill" /></span>
               <div className="min-w-0 flex-1"><p className="flex items-center gap-2 text-[16px] font-semibold text-heading">Skub {t.list.length.toLocaleString("da-DK")} {t.list.length === 1 ? "person" : "personer"} <Demo /></p><p className="text-[12px] text-pf-muted">{t.label}</p></div>
               <button onClick={() => b.setTarget(null)} aria-label="Luk" className="grid size-8 place-items-center rounded-full text-pf-muted hover:bg-[var(--pf-f3eeeb)]"><XIcon size={15} /></button>
             </div>
@@ -82,7 +84,7 @@ function BulkDialog({ b }: { b: Bulk }) {
             <p className="mt-3 flex items-center gap-1.5 text-[11.5px] text-pf-muted"><LockSimpleIcon size={13} />Skubbet er privat. Ingen kan se, hvem ellers fik det.</p>
             <div className="mt-5 flex justify-end gap-2">
               <button onClick={() => b.setTarget(null)} className="h-10 rounded-[8px] px-4 text-[13px] font-medium text-heading hover:bg-[var(--pf-f3eeeb)]">Annuller</button>
-              <button onClick={b.send} disabled={!text.trim()} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] px-5 text-[13px] font-semibold text-pf-white disabled:opacity-40" style={{ background: O }}><BellRingingIcon size={14} weight="fill" />Send {t.list.length.toLocaleString("da-DK")} skub</button>
+              <button onClick={b.send} disabled={!text.trim()} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] px-5 text-[13px] font-semibold text-pf-white disabled:opacity-40" style={{ background: ORANGE }}><BellRingingIcon size={14} weight="fill" />Send {t.list.length.toLocaleString("da-DK")} skub</button>
             </div>
           </div>
         </div>
@@ -96,7 +98,7 @@ function BulkBtn({ b, label, list, dark, small }: { b: Bulk; label: string; list
   const open = list.filter((p) => !b.sent.has(p.id));
   if (!list.length) return null;
   if (!open.length) return <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 font-semibold ${small ? "h-7 text-[11px]" : "h-9 text-[12px]"}`} style={{ color: "var(--pf-2f8a5c)", background: dark ? "var(--pf-rgba-92-191-143-15)" : "var(--pf-e8f6ee)" }}><CheckIcon size={12} weight="bold" />Skubbet</span>;
-  return <button onClick={() => b.setTarget({ label, list: open })} className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[8px] px-3.5 font-semibold text-pf-white transition hover:-translate-y-px ${small ? "h-7 text-[11px]" : "h-9 text-[12px]"}`} style={{ background: O }}><BellRingingIcon size={small ? 12 : 13} weight="fill" />Skub{list.length > 1 ? ` ${open.length.toLocaleString("da-DK")}` : ""}</button>;
+  return <button onClick={() => b.setTarget({ label, list: open })} className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[8px] px-3.5 font-semibold text-pf-white transition hover:-translate-y-px ${small ? "h-7 text-[11px]" : "h-9 text-[12px]"}`} style={{ background: ORANGE }}><BellRingingIcon size={small ? 12 : 13} weight="fill" />Skub{list.length > 1 ? ` ${open.length.toLocaleString("da-DK")}` : ""}</button>;
 }
 
 function Header({ sub }: { sub: string }) {
