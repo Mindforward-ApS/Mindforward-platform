@@ -76,12 +76,11 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
       </div>
 
       {/* Sofia's answer, between the headline and the input bar. Only the latest question and answer. */}
-      <div ref={area} aria-live="polite" className="relative min-h-0 flex-1 overflow-y-auto [mask-image:linear-gradient(to_bottom,transparent,black_10px)] pt-1 pr-2 [scrollbar-width:none]">
+      <div ref={area} aria-live="polite" className="relative min-h-0 flex-1 overflow-y-auto pt-1 pr-2 [scrollbar-width:none]">
         {msg && (
-          <div className="flex flex-col gap-1">
-            <p className="self-end truncate rounded-[12px] rounded-br-[4px] bg-[#141416]/[0.06] px-3 py-1 text-[12.5px] text-heading/80 max-w-full">{msg.q}</p>
-            {/* Sofia's answer as a speech bubble from her (Marco 2026-12-10): right-aligned, tail pointing at her. */}
-            <div className="relative mt-1 self-end max-w-[92%] rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
+          <div className="flex min-h-full flex-col gap-2">
+            {/* Sofia's answer as a speech bubble up by her (Marco 2026-12-10): top right, tail pointing at her. */}
+            <div className="relative self-end max-w-[92%] rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
               <span aria-hidden className="absolute top-3 -right-[7px] size-3.5 rotate-45 border-t border-r border-[var(--pf-ebe4e0)] bg-pf-white" />
               {msg.r === null
                 ? <p className="text-[13px] text-heading/55">Sofia skriver …</p>
@@ -92,6 +91,8 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
                   </div>
                 )}
             </div>
+            {/* Your question: bottom left, just above the + button (Marco 2026-12-10). */}
+            <p className="mt-auto self-start truncate rounded-[12px] rounded-bl-[4px] bg-[#141416]/[0.06] px-3 py-1 text-[12.5px] text-heading/80 max-w-[80%]">{msg.q}</p>
           </div>
         )}
       </div>
