@@ -542,7 +542,8 @@
   --pf-ece5e0: #ece5e0;
   --pf-f3d9cf: #f3d9cf;
   --pf-f6c9b6: #f6c9b6;
-  background: #fff;
+  /* Light grey behind every page, like the dashboard (Marco 2026-12-10); cards stay white. */
+  background: #f4f4f6;
   color: var(--text);
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
@@ -605,13 +606,8 @@ html:has(.app) {
 .app :is(h1, h2, h3, h4):not(.mf-sandbox *) {
   font-weight: 600 !important;
 }
-/* Pages that want the website's cream page behind white cards, and pages that fill the window to the bottom. */
-.app:has([data-pf-cream]) {
-  background: #fff;
-}
-/* Dashboard background (Marco 2026-12-06, picked B of three): light grey behind the page and top bar; cards stay white. */
-.app:has([data-pf-cream][data-pf-dash]) { background: #f4f4f6; }
-.app:has([data-pf-dash]) .app-top { background: transparent; }
+/* The top bar sits on the same grey as the page on every page (Marco 2026-12-10, was the dashboard only). */
+.app .app-top { background: transparent; }
 [data-pf-page]:has([data-pf-fill]) {
   padding-bottom: 0;
 }
@@ -790,8 +786,8 @@ html[data-gami="off"] [data-gami] { display: none !important; }
 
 /* Preview role switch: on the dashboard it sits left of the fixed profile panel (340px). */
 
-/* New look everywhere in the platform (Marco 2026-12-01): cream page behind every app page, also the older ones. */
-.app:not(:has(.mf-sandbox)) { background: #fff; }
+/* Light grey behind every platform page, like the dashboard (Marco 2026-12-10); the practice room keeps its own look. */
+.app:not(:has(.mf-sandbox)) { background: #f4f4f6; }
 
 /* Older pages inside the platform (Marco 2026-12-01: "lav det hele hurtigt"): same heading, width and hero text as
    the new pages, without rewriting every page. */
@@ -826,8 +822,8 @@ html[data-gami="off"] [data-gami] { display: none !important; }
 /* White page background (Marco 2026-12-03). White cards without a border get a light edge so they still read as cards. */
 [data-pf-main] .bg-pf-white:not([class*="border"]):not(button):not(a):not(input):not(span) { box-shadow: 0 0 0 1px var(--pf-ebe4e0); }
 
-/* White everywhere behind the app too (no warm body colour peeking through). */
-body:has(.app) { background: #fff; }
+/* The same grey behind the app too (no other colour peeking through). */
+body:has(.app) { background: #f4f4f6; }
 
 /* ─── Gamification v1 + lesson flow v2 (Marco 2026-12-06) ─────────────────────────────────────────────────────── */
 /* Accessibility panel (saved per user, applied on <html> by GamificationLayer). */

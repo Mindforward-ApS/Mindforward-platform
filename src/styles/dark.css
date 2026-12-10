@@ -42,7 +42,7 @@ html[data-theme="dark"] .app {
   --pf-fff: #211714;
   background: #17100e;
 }
-html[data-theme="dark"] .app:has([data-pf-cream][data-pf-dash]), html[data-theme="dark"] .app:has([data-pf-cream]) { background: #17100e; }
+html[data-theme="dark"] .app, html[data-theme="dark"] .app:has([data-pf-cream][data-pf-dash]), html[data-theme="dark"] .app:has([data-pf-cream]) { background: #17100e; }
 html[data-theme="dark"] .app .app-top, html[data-theme="dark"] .app header.app-top { background: transparent; }
 html[data-theme="dark"] .app .bg-pf-white, html[data-theme="dark"] .app .bg-white { background-color: #211714; }
 html[data-theme="dark"] .app .app-card { background: #211714; border-color: rgb(255 255 255 / 0.09); }
@@ -101,6 +101,7 @@ html[data-theme="dark"] .app .border-\[\#141416\]\/15 { border-color: rgb(255 25
 html[data-theme="dark"] .app .border-\[\#141416\]\/20 { border-color: rgb(255 255 255 / 0.16000000000000003); }
 html[data-theme="dark"] .app .border-\[\#141416\]\/25 { border-color: rgb(255 255 255 / 0.2); }
 html[data-theme="dark"] .app .border-\[\#141416\]\/30 { border-color: rgb(255 255 255 / 0.24); }
+html[data-theme="dark"] .app .border-\[\#141416\]\/\[0\.06\] { border-color: rgb(255 255 255 / 0.048); }
 html[data-theme="dark"] .app .border-\[\#141416\]\/\[0\.07\] { border-color: rgb(255 255 255 / 0.05600000000000001); }
 html[data-theme="dark"] .app .border-\[\#141416\]\/\[0\.08\] { border-color: rgb(255 255 255 / 0.064); }
 html[data-theme="dark"] .app .border-\[\#cfe9da\] { border-color: rgb(47 155 103 / 0.4); }
@@ -122,6 +123,7 @@ html[data-theme="dark"] .app .text-\[\#141416\]\/75 { color: rgb(243 236 233 / 0
 html[data-theme="dark"] .app .text-\[\#141416\]\/80 { color: rgb(243 236 233 / 0.8); }
 html[data-theme="dark"] .app .text-\[\#141416\]\/85 { color: rgb(243 236 233 / 0.85); }
 html[data-theme="dark"] .app .text-\[\#1F7A4D\] { color: #5cbf8f; }
+html[data-theme="dark"] .app .text-\[\#201613\] { color: rgb(243 236 233 / 1); }
 html[data-theme="dark"] .app .text-\[\#2f7a4f\] { color: #5cbf8f; }
 html[data-theme="dark"] .app .text-\[\#7a5600\] { color: #ff9a5c; }
 html[data-theme="dark"] .app .text-\[\#A93A0C\] { color: #ff9a5c; }

@@ -99,7 +99,7 @@ html[data-theme="dark"] body {{ background: {BG}; }}
 {chr(10).join(vars_)}
   background: {BG};
 }}
-{S}:has([data-pf-cream][data-pf-dash]), {S}:has([data-pf-cream]) {{ background: {BG}; }}
+{S}, {S}:has([data-pf-cream][data-pf-dash]), {S}:has([data-pf-cream]) {{ background: {BG}; }}
 {S} .app-top, {S} header.app-top {{ background: transparent; }}
 {S} .bg-pf-white, {S} .bg-white {{ background-color: {SURF}; }}
 {S} .app-card {{ background: {SURF}; border-color: {LINE}; }}

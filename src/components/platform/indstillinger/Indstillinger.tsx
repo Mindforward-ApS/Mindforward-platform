@@ -340,7 +340,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
   };
 
   return (
-    <div className="flex flex-col text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+    <div className="flex flex-col text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
       <h1 className="sr-only">Indstillinger</h1>
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[288px_minmax(0,1fr)]">
         <nav aria-label="Indstillinger" className={`${CARD} flex min-h-0 flex-col p-2.5`}>
