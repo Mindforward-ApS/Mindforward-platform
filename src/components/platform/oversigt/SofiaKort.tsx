@@ -18,31 +18,28 @@ type Msg = { q: string; r: Reply | null };
 
 const min = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} t ${m % 60} min` : `${m} min`);
 
-// Pages Sofia can send you to, found by the words people use for them.
+// Pages Sofia can send you to, found by the words people use for them. Short answers + one button (Marco 2026-12-10:
+// "kort tekst og en knap").
 const PAGES: { words: string[]; label: string; href: string; text: string }[] = [
-  { words: ["kurser", "kursus", "forløb"], label: "Åbn Kurser", href: "/forloeb", text: "Alle dine kurser ligger under Kurser." },
-  { words: ["playbook", "prompt", "skabelon", "workflow"], label: "Åbn Playbook", href: "/playbook", text: "I Playbook finder du færdige prompts og skabeloner, du kan kopiere." },
-  { words: ["øvemiljø", "øve", "øv ", "sandkasse", "øvelse"], label: "Åbn Øvemiljø", href: "/sandkasse", text: "I Øvemiljø kan du prøve det af med øvedata. Du kan ikke gøre noget forkert." },
-  { words: ["præstation", "badge", "point", "niveau", "streak", "stime"], label: "Åbn Præstationer", href: "/praestationer", text: "Dine point, badges og dage i træk står under Præstationer." },
-  { words: ["indstilling", "profil", "konto", "adgangskode"], label: "Åbn Indstillinger", href: "/konto", text: "Det finder du under Indstillinger." },
-  { words: ["hjælp", "support", "fejl", "virker ikke"], label: "Åbn Hjælp", href: "/hjaelp", text: "Under Hjælp kan du søge i svarene eller skrive til os." },
+  { words: ["kurser", "kursus", "forløb"], label: "Kurser", href: "/forloeb", text: "Dine kurser ligger her." },
+  { words: ["playbook", "prompt", "skabelon", "workflow"], label: "Playbook", href: "/playbook", text: "Færdige prompts ligger her." },
+  { words: ["øvemiljø", "øve", "øv ", "sandkasse", "øvelse"], label: "Øvemiljø", href: "/sandkasse", text: "Prøv det af her." },
+  { words: ["præstation", "badge", "point", "niveau", "streak", "stime"], label: "Præstationer", href: "/praestationer", text: "Dine point og badges." },
+  { words: ["indstilling", "profil", "konto", "adgangskode"], label: "Indstillinger", href: "/konto", text: "Det finder du her." },
+  { words: ["hjælp", "support", "fejl", "virker ikke"], label: "Hjælp", href: "/hjaelp", text: "Vi hjælper dig her." },
 ];
 
 function reply(q: string, k: SofiaKontekst): Reply {
   const s = q.toLowerCase();
   const pct = Math.round((k.done / k.total) * 100);
-  const next = k.nextTitle ? `lektion ${k.done + 1}: ${k.nextTitle}` : "næste lektion";
-  if (/hvor langt|fremskridt|status|procent|hvordan går/.test(s))
-    return { text: `Du er ${pct}% inde i ${k.course} (${k.done} af ${k.total} lektioner). Næste er ${next}.`, go: { label: `Fortsæt ${next.split(":")[0]}`, href: k.nextHref } };
-  if (/næste|fortsæt|hvor var jeg|lektion/.test(s))
-    return { text: `Din næste er ${next} i ${k.course}. Den tager cirka 10 minutter.`, go: { label: "Start lektionen", href: k.nextHref } };
-  if (/tid|minutter|timer|hvor meget/.test(s))
-    return { text: `Du har lært i ${min(k.weekMinutes)} i denne uge. Flot, hold det kørende.` };
+  if (/hvor langt|fremskridt|status|procent|hvordan går/.test(s)) return { text: `Du er ${pct}% inde.`, go: { label: "Fortsæt", href: k.nextHref } };
+  if (/næste|fortsæt|hvor var jeg|lektion/.test(s)) return { text: k.nextTitle ? `Næste: ${k.nextTitle}.` : "Din næste lektion.", go: { label: "Start", href: k.nextHref } };
+  if (/tid|minutter|timer|hvor meget/.test(s)) return { text: `${min(k.weekMinutes)} denne uge. Flot!` };
   const page = PAGES.find((p) => p.words.some((w) => s.includes(w)));
   if (page) return { text: page.text, go: { label: page.label, href: page.href } };
-  if (/^(hej|hejsa|goddag|godmorgen|godaften)\b/.test(s)) return { text: "Hej! Spørg mig, hvor langt du er, eller hvad du skal lave nu." };
-  if (/tak/.test(s)) return { text: "Det var så lidt. Sig til, hvis du skal videre." };
-  return { text: "Det kan jeg ikke svare på endnu. Spørg mig, hvor langt du er, eller bed mig åbne Kurser, Playbook eller Øvemiljø." };
+  if (/^(hej|hejsa|goddag|godmorgen|godaften)\b/.test(s)) return { text: "Hej! Hvad skal vi lave?" };
+  if (/tak/.test(s)) return { text: "Det var så lidt." };
+  return { text: "Det kan jeg ikke endnu.", go: { label: "Kurser", href: "/forloeb" } };
 }
 
 export function SofiaKort({ k }: { k: SofiaKontekst }) {
@@ -78,13 +75,13 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
         </div>
         {/* Sofia's answer as a speech bubble up by her (Marco 2026-12-10): top right, tail pointing at her. */}
         {msg && (
-            <div className="absolute top-0 right-0 z-10 w-[calc(100%-clamp(150px,30%,260px)-16px)] rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
+            <div className="absolute top-1 right-0 z-10 max-w-[calc(100%-clamp(150px,30%,260px)-16px)] rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
               <span aria-hidden className="absolute top-3 -right-[7px] size-3.5 rotate-45 border-t border-r border-[var(--pf-ebe4e0)] bg-pf-white" />
               {msg.r === null
                 ? <p className="text-[13px] text-heading/55">Sofia skriver …</p>
                 : (
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                    <p className="text-[clamp(13px,1.8vh,15px)] leading-snug text-heading">{msg.r.text}</p>
+                    <p className="text-[14px] leading-snug text-heading">{msg.r.text}</p>
                     {msg.r.go && <Link href={msg.r.go.href} className="inline-flex h-7 items-center gap-1.5 rounded-[8px] px-2.5 text-[12.5px] font-semibold text-white transition hover:-translate-y-px" style={{ background: ORANGE }}>{msg.r.go.label}<ArrowRightIcon size={13} weight="bold" /></Link>}
                   </div>
                 )}
