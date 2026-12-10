@@ -74,10 +74,11 @@ export function MiwaButton() {
         </svg>
       </button>
 
-      {/* Panel from the right, under the top bar */}
+      {/* Panel from the right, under the top bar, on the same level as it: no dimming, no shadow, a thin line like the
+          other cards (Marco 2026-12-10). Clicking outside still closes it. */}
       <div className={`fixed inset-0 top-[72px] z-[60] transition ${open ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
-        <button type="button" tabIndex={-1} aria-label="Luk Miwa" onClick={() => setOpen(false)} className={`absolute inset-0 bg-[#1a0f0c]/25 transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`} />
-        <aside id="miwa-panel" aria-label="Spørg Miwa" className={`absolute inset-y-0 right-0 flex w-[420px] max-w-full flex-col bg-pf-white text-[#141416] shadow-[-24px_0_48px_-20px_rgba(32,22,19,.45)] transition-transform duration-300 ease-[cubic-bezier(.2,.7,.2,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
+        <button type="button" tabIndex={-1} aria-label="Luk Miwa" onClick={() => setOpen(false)} className="absolute inset-0 cursor-default" />
+        <aside id="miwa-panel" aria-label="Spørg Miwa" className={`absolute inset-y-0 right-0 flex w-[420px] max-w-full flex-col border-l border-[#e6e6e9] bg-pf-white text-[#141416] transition-transform duration-300 ease-[cubic-bezier(.2,.7,.2,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
           <header className="flex shrink-0 items-center gap-3 border-b border-[#f0f0f2] px-5 py-4">
             <Image src="/img/chat-robot.webp" alt="" width={256} height={256} className="size-11 shrink-0" />
             <span className="min-w-0 flex-1 leading-tight"><b className="block text-[16px] font-semibold">Miwa</b><span className="text-[12.5px] text-[#141416]/55">Din AI-hjælper · svarer med det samme</span></span>
