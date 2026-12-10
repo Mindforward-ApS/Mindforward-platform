@@ -46,6 +46,22 @@ export function MiwaButton() {
   const sendRef = useRef(send);
   useEffect(() => { sendRef.current = send; });
 
+  // Where the card sits: from the top of the Mød Sofia card (dashboard) or under the top bar, down to the bottom.
+  const [place, setPlace] = useState<React.CSSProperties>({ top: 84, right: 32, bottom: 16, width: 460 });
+  useEffect(() => {
+    if (!open) return;
+    const measure = () => {
+      const sofia = document.querySelector('[data-tour="miwa-kort"]')?.getBoundingClientRect();
+      const main = document.querySelector("[data-pf-main]")?.getBoundingClientRect();
+      const right = main ? Math.max(16, window.innerWidth - main.right + 32) : 32;
+      setPlace(sofia && sofia.height > 0
+        ? { top: sofia.top, right, bottom: 16, width: 460 }
+        : { top: 84, right, bottom: 16, width: 460 });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     input.current?.focus();
@@ -74,11 +90,11 @@ export function MiwaButton() {
         </svg>
       </button>
 
-      {/* Panel from the right, under the top bar, on the same level as it: no dimming, no shadow, a thin line like the
-          other cards (Marco 2026-12-10). Clicking outside still closes it. */}
-      <div className={`fixed inset-0 top-[72px] z-[60] transition ${open ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
+      {/* Floating chat card (Marco 2026-12-10): on the dashboard it starts level with the top of the Mød Sofia card and
+          runs to the bottom of the window, in over the right-hand column; elsewhere it starts under the top bar. Clicking outside closes it. */}
+      <div className={`fixed inset-0 z-[60] ${open ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
         <button type="button" tabIndex={-1} aria-label="Luk Miwa" onClick={() => setOpen(false)} className="absolute inset-0 cursor-default" />
-        <aside id="miwa-panel" aria-label="Spørg Miwa" className={`absolute inset-y-0 right-0 flex w-[420px] max-w-full flex-col border-l border-[#e6e6e9] bg-pf-white text-[#141416] transition-transform duration-300 ease-[cubic-bezier(.2,.7,.2,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
+        <aside id="miwa-panel" aria-label="Spørg Miwa" style={place} className={`absolute flex max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[10px] border border-[#e6e6e9] bg-pf-white text-[#141416] shadow-[0_24px_60px_-24px_rgba(32,22,19,.35)] transition duration-200 ease-[cubic-bezier(.2,.7,.2,1)] ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}>
           <header className="flex shrink-0 items-center gap-3 border-b border-[#f0f0f2] px-5 py-4">
             <Image src="/img/chat-robot.webp" alt="" width={256} height={256} className="size-11 shrink-0" />
             <span className="min-w-0 flex-1 leading-tight"><b className="block text-[16px] font-semibold">Miwa</b><span className="text-[12.5px] text-[#141416]/55">Din AI-hjælper · svarer med det samme</span></span>
