@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon, ArrowUpIcon, PlusIcon } from "@phosphor-icons/react";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const SUGGEST = ["Hvor langt er jeg?", "Hvad er min næste lektion?", "Åbn Playbook"];
+const SUGGEST = ["Hvad skal jeg lave nu?", "Hvor langt er jeg?", "Åbn Playbook"];
 
 export interface SofiaKontekst { course: string; done: number; total: number; nextTitle: string | null; nextHref: string; weekMinutes: number }
 type Reply = { text: string; go?: { label: string; href: string } };
@@ -32,7 +32,11 @@ const PAGES: { words: string[]; label: string; href: string; text: string }[] = 
 function reply(q: string, k: SofiaKontekst): Reply {
   const s = q.toLowerCase();
   const pct = Math.round((k.done / k.total) * 100);
-  if (/hvor langt|fremskridt|status|procent|hvordan går/.test(s)) return { text: `Du er ${pct}% inde.`, go: { label: "Fortsæt", href: k.nextHref } };
+  // Progress only means something with a next step (Marco 2026-12-10: "Du er 0% inde" is useless).
+  if (/hvor langt|fremskridt|status|procent|hvordan går|hvad skal jeg/.test(s))
+    return k.done === 0
+      ? { text: "Du er klar til din første lektion.", go: { label: "Start", href: k.nextHref } }
+      : { text: `${k.done} af ${k.total} lektioner klaret. ${pct >= 50 ? "Godt gået!" : "Godt i gang!"}`, go: { label: "Fortsæt", href: k.nextHref } };
   if (/næste|fortsæt|hvor var jeg|lektion/.test(s)) return { text: k.nextTitle ? `Næste: ${k.nextTitle}.` : "Din næste lektion.", go: { label: "Start", href: k.nextHref } };
   if (/tid|minutter|timer|hvor meget/.test(s)) return { text: `${min(k.weekMinutes)} denne uge. Flot!` };
   const page = PAGES.find((p) => p.words.some((w) => s.includes(w)));
