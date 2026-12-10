@@ -81,11 +81,10 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
 
       {/* Sofia's answer, between the headline and the input bar. Only the latest question and answer. */}
       <div ref={area} aria-live="polite" className="relative min-h-[40px] flex-1 pt-1 pr-2">
-        {/* Sofia's answer (Marco's sketch 2026-12-10): a square speech bubble in the free space under the subtitle,
-            right side, its tail pointing up at her face. */}
+        {/* Sofia's answer in the free space under the subtitle, right side by her; plain text and a button, no bubble
+            (Marco 2026-12-10: "hvad hvis du fjerner tale bubblen"). */}
         {msg && (
-          <div className="absolute top-1/2 right-[4%] z-10 max-w-[58%] -translate-y-1/2 rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
-            <span aria-hidden className="absolute -top-[7px] right-6 size-3.5 rotate-45 border-t border-l border-[var(--pf-ebe4e0)] bg-pf-white" />
+          <div className="absolute top-1/2 right-[4%] z-10 max-w-[58%] -translate-y-1/2">
             {msg.r === null
               ? <p className="text-[13px] text-heading/55">Sofia skriver …</p>
               : (
