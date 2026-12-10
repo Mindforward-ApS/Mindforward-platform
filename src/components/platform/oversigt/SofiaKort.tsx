@@ -66,16 +66,18 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
   };
 
   return (
-    <section aria-label="Mød Sofia" className="relative flex h-full min-h-[150px] flex-col overflow-hidden rounded-[22px] bg-[#1a0f0c] p-[clamp(18px,2.6vh,28px)] text-white">
+    <section aria-label="Mød Sofia" className="relative flex h-full min-h-[150px] gap-[clamp(12px,2vw,28px)] overflow-hidden rounded-[22px] bg-[#1a0f0c] p-[clamp(18px,2.6vh,28px)] text-white">
       <Image src="/img/hero-bg-glow.webp" alt="" fill sizes="700px" className="object-cover object-[30%_50%] -scale-x-100" />
-      <Image src="/img/sofia-hero-cut.png" alt="" width={574} height={640} className="pointer-events-none absolute bottom-0 right-[3%] h-[96%] w-auto select-none drop-shadow-[0_10px_30px_rgba(0,0,0,.45)]" />
-      <div className="relative max-w-[66%]">
+      {/* Left: headline, Sofia's answer and the input bar. Right: Sofia in full figure, as in the lessons (Marco
+          2026-12-10), standing on the bottom edge beside the send button. */}
+      <div className="relative flex min-w-0 flex-1 flex-col">
+      <div className="relative">
         <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] transition-[font-size] duration-200 ${msg ? "text-[clamp(18px,2.6vh,24px)]" : "text-[clamp(22px,3.4vh,32px)]"}`} style={{ color: "#fff" }}>Mød Sofia, din læringsmakker</h2>
         {!msg && <p className="mt-1.5 text-[clamp(13px,1.8vh,15.5px)] leading-snug text-white/80">Spørg om alt i dine kurser, prompts eller AI i dit arbejde.</p>}
       </div>
 
       {/* Sofia's answer, between the headline and the input bar. Only the latest question and answer. */}
-      <div ref={area} aria-live="polite" className="relative mr-[clamp(130px,30%,230px)] mt-1.5 min-h-0 flex-1 overflow-y-auto [mask-image:linear-gradient(to_bottom,transparent,black_10px)] pt-1 [scrollbar-width:none]">
+      <div ref={area} aria-live="polite" className="relative mt-1.5 min-h-0 flex-1 overflow-y-auto [mask-image:linear-gradient(to_bottom,transparent,black_10px)] pt-1 [scrollbar-width:none]">
         {msg && (
           <div className="flex flex-col gap-1">
             <p className="self-end truncate rounded-[12px] rounded-br-[4px] bg-white/12 px-3 py-1 text-[12.5px] text-white/85 max-w-full">{msg.q}</p>
@@ -91,7 +93,7 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
         )}
       </div>
 
-      <div className="relative mr-[clamp(130px,30%,230px)] pt-2">
+      <div className="relative pt-2">
         {ideas && (
           <div className="absolute bottom-[calc(100%-4px)] left-0 z-10 flex flex-col items-start gap-1.5 pb-2">
             {SUGGEST.map((s) => <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-white/15 bg-[#1a0f0c]/80 px-3.5 py-1.5 text-left text-[13px] font-medium text-white backdrop-blur-md hover:bg-[#1a0f0c]">{s}</button>)}
@@ -104,6 +106,8 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
           <button type="submit" aria-label="Send" disabled={!draft.trim()} className="grid size-9 shrink-0 place-items-center rounded-[10px] text-white transition disabled:opacity-45" style={{ background: ORANGE }}><ArrowUpIcon size={16} weight="bold" /></button>
         </form>
       </div>
+      </div>
+      <Image src="/img/sofia-4.webp" alt="" width={574} height={1800} priority className="pointer-events-none relative -mb-[clamp(18px,2.6vh,28px)] h-[calc(100%+clamp(18px,2.6vh,28px)-8px)] w-auto shrink-0 self-end select-none drop-shadow-[0_10px_30px_rgba(0,0,0,.45)]" />
     </section>
   );
 }
