@@ -7,7 +7,7 @@ const ORANGE_TEXT = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 10
 
 // Modules with a cover picture (Marco 2026-12-10): public/img/moduler/<tool or forstaa-ai>-<nr>.webp. The rest keep
 // the brown field.
-const COVERS = new Set(["chatgpt-1", "claude-1", "copilot-1", "forstaa-ai-2"]);
+const COVERS = new Set(["chatgpt-1", "claude-1", "copilot-1", "forstaa-ai-1", "forstaa-ai-2"]);
 
 export function ModulFelt({ kursus, tool, nr, muted = false, className = "" }: { kursus: string; tool: "chatgpt" | "claude" | "copilot" | null; nr: number; muted?: boolean; className?: string }) {
   const key = `${tool ?? (kursus === "Forstå AI" ? "forstaa-ai" : "")}-${nr}`;
