@@ -18,7 +18,7 @@ function ItemBox({ x }: { x: Item }) {
   const copy = async () => { if (!x.prompt) return; try { await navigator.clipboard.writeText(x.prompt); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* not allowed */ } };
   const openLabel = x.kind === "GitHub" ? "Åbn på GitHub" : x.kind === "YouTube" ? "Se på YouTube" : "Læs kilden";
   return (
-    <article id={x.id} className="flex scroll-mt-4 flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 target:border-[#FF7A2F]">
+    <article id={x.id} className="flex scroll-mt-4 flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 target:border-[#141416]/30">
       <div className="flex items-start gap-3.5">
         <div className="min-w-0">
           <h3 className="text-[17px] font-semibold leading-snug">{x.t}</h3>
