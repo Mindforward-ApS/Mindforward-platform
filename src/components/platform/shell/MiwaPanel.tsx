@@ -51,10 +51,10 @@ export function MiwaButton() {
   return (
     <>
       <button type="button" data-tour="miwa" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="miwa-panel" aria-label="Spørg Miwa" title="Spørg Miwa" className={`grid size-10 place-items-center rounded-full transition ${open ? "bg-[#141416]/[0.08]" : "hover:bg-[#141416]/[0.06]"}`}>
-        {/* Two AI sparkles in black, like the bell next to it (Marco 2026-12-10). */}
-        <svg viewBox="0 0 24 24" className="size-[26px] text-[#141416]" aria-hidden>
-          <path fill="currentColor" d="M10 3.5c.5 3.9 2.6 6 6.5 6.5-3.9.5-6 2.6-6.5 6.5-.5-3.9-2.6-6-6.5-6.5 3.9-.5 6-2.6 6.5-6.5Z" />
-          <path fill="currentColor" d="M18 13.5c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5Z" />
+        {/* Two AI sparkles as a black outline like the bell next to it, the small one above the big one (Marco 2026-12-10). */}
+        <svg viewBox="0 0 24 24" className="size-[26px] text-[#141416]" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" aria-hidden>
+          <path d="M9 7.5c.5 3.9 2.6 6 6.5 6.5-3.9.5-6 2.6-6.5 6.5-.5-3.9-2.6-6-6.5-6.5 3.9-.5 6-2.6 6.5-6.5Z" />
+          <path d="M17.5 1.5c.4 2.8 1.7 4.1 4.5 4.5-2.8.4-4.1 1.7-4.5 4.5-.4-2.8-1.7-4.1-4.5-4.5 2.8-.4 4.1-1.7 4.5-4.5Z" />
         </svg>
       </button>
 
