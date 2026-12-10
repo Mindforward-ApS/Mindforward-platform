@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  ArrowRightIcon, CaretDownIcon, CaretRightIcon, ChatCircleIcon, CheckIcon, CreditCardIcon, GearIcon, GraduationCapIcon,
+  ArrowRightIcon, CaretDownIcon, CaretRightIcon, CreditCardIcon, GearIcon, GraduationCapIcon,
   MagicWandIcon, MagnifyingGlassIcon, MegaphoneIcon, PaperPlaneTiltIcon, StackIcon,
   UsersThreeIcon, XIcon,
 } from "@phosphor-icons/react";
@@ -63,8 +63,6 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
   const [query, setQuery] = useState(initialQuery);
   const [open, setOpen] = useState<number | null>(null);
   const [all, setAll] = useState(false);
-  const [fb, setFb] = useState<"closed" | "open" | "sent">("closed");
-  const [fbText, setFbText] = useState("");
 
   const q = query.trim();
   const guides = q ? GUIDES.filter((g) => hit(q, g.t, g.s, g.k)) : GUIDES;
@@ -188,36 +186,16 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
           </div>
         </section>
 
-        <aside className="flex min-h-0 flex-col gap-3.5">
-          <div className={`${CARD} flex h-[196px] shrink-0 flex-col p-5`}>
-            {fb === "closed" ? (
-              <>
-                <div className="flex items-start gap-3.5">
-                  <span className="leading-tight"><h2 className="text-[16px] font-bold">Har du stadig brug for hjælp?</h2><span className="mt-1 block text-[13px] text-heading/65">Vores supportteam er klar til at hjælpe.</span></span>
-                </div>
-                <Link href="/konto/support" className="mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-[8px] text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" />Kontakt support</Link>
-                <button type="button" onClick={() => setFb("open")} className="mt-2.5 inline-flex h-11 items-center justify-center gap-2 rounded-[8px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] text-[14px] font-semibold transition hover:bg-[#f0f0f2]"><ChatCircleIcon size={18} />Send feedback</button>
-              </>
-            ) : fb === "open" ? (
-              <form onSubmit={(e) => { e.preventDefault(); if (fbText.trim()) setFb("sent"); }} className="flex h-full flex-col">
-                <label htmlFor="hj-fb" className="text-[15px] font-bold">Send feedback</label>
-                <textarea id="hj-fb" autoFocus value={fbText} onChange={(e) => setFbText(e.target.value)} maxLength={1000} placeholder="Hvad kan vi gøre bedre?" className="mt-2 min-h-0 flex-1 resize-none rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-3 py-2 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
-                <div className="mt-2.5 flex items-center gap-2">
-                  <span className="mr-auto whitespace-nowrap text-[11.5px] text-heading/55">Ikke sendt endnu (demo)</span>
-                  <button type="button" onClick={() => setFb("closed")} className="h-9 rounded-[8px] px-3 text-[13px] font-semibold hover:bg-[#f7f7f8]">Annullér</button>
-                  <button type="submit" disabled={!fbText.trim()} className="h-9 rounded-[8px] px-4 text-[13px] font-semibold text-pf-white disabled:opacity-50" style={{ background: ORANGE }}>Send</button>
-                </div>
-              </form>
-            ) : (
-              <div className="flex h-full flex-col">
-                <p className="flex items-center gap-2 text-[15px] font-semibold"><CheckIcon size={18} weight="bold" className="text-[#FF7A2F]" />Tak for din feedback</p>
-                <p className="mt-1.5 text-[13px] leading-snug text-heading/65">Den er ikke sendt endnu (demo). Når feedback er koblet på, lander den hos teamet.</p>
-                <button type="button" onClick={() => { setFb("closed"); setFbText(""); }} className="mt-auto inline-flex h-11 items-center justify-center rounded-[8px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] text-[14px] font-semibold hover:bg-[#f0f0f2]">Luk</button>
-              </div>
-            )}
+        <aside className="flex min-h-0 flex-col">
+          {/* Heading above the card like the other columns, so the card lines up with the FAQ card; no feedback button
+              (Marco 2026-12-10). */}
+          <Head t="Har du stadig brug for hjælp?" />
+          <div className={`${CARD} mt-2 flex shrink-0 flex-col p-5`}>
+            <p className="text-[13.5px] text-heading/65">Vores supportteam er klar til at hjælpe.</p>
+            <Link href="/konto/support" className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-[8px] text-[14px] font-semibold text-pf-white" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" />Kontakt support</Link>
           </div>
 
-          <div className={`${CARD} flex min-h-0 flex-1 flex-col p-5`}>
+          <div className={`${CARD} mt-3.5 flex min-h-0 flex-1 flex-col p-5`}>
             <div className="flex items-baseline justify-between gap-3"><h2 className="text-[16px] font-bold">Status &amp; opdateringer</h2><Link href="/hjem?tur=1" className="text-[13px] font-semibold hover:underline">Tag rundvisningen igen</Link></div>
             {/* No green box, just a green lamp that blinks slowly (Marco 2026-12-01). */}
             <p className="flex flex-1 items-center justify-center gap-2.5 py-4 text-[14px] font-semibold"><span aria-hidden className="size-2.5 rounded-full bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18),0_0_10px_rgba(47,155,103,.55)] animate-[pulse_3s_ease-in-out_infinite] motion-reduce:animate-none" />Ingen driftsforstyrrelser</p>
