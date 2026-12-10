@@ -3,7 +3,8 @@
 // AI-adoption card in the sidebar (Marco 2026-12-10), where the level card sits for personal accounts. Companies only.
 // Once a week a small quiz: "Har du brugt AI i dit arbejde denne uge?", then "Har du brugt noget af det, du har lært
 // her?" (skipped after "Ikke endnu"). Afterwards: how many of the last weeks you used AI and the time saved this month.
-// The sidebar's own colour with a thin border.
+// The sidebar's own colour with a thin border; the answers look like the sidebar's menu items (grey text, a soft box
+// on hover), Marco 2026-12-10.
 import { useState, useTransition } from "react";
 import { answerAdoption, answerApplied } from "@/app/(learner)/adoption-actions";
 import { formatMinutes } from "@/components/platform/gamification/TimeSaver";
@@ -58,14 +59,14 @@ export function AdoptionCard({ a }: { a: SideAdoption }) {
     });
 
   return (
-    <div data-tour="ai-adoption" className="relative mb-2 overflow-hidden rounded-[10px] border border-white/15 px-3.5 py-2.5 text-white">
+    <div data-tour="ai-adoption" className="relative mb-3 overflow-hidden rounded-[10px] border border-white/15 px-3.5 pt-2.5 pb-1.5 text-pf-white/75">
       {step !== "done" ? (
         <>
-          <span className="absolute top-2.5 right-3 text-[11.5px] font-semibold text-white/55">{step + 1}/2</span>
+          <span className="absolute top-2.5 right-3 text-[11.5px] font-semibold text-pf-white/45">{step + 1}/2</span>
           <b className="block pr-7 text-[14px] font-bold leading-snug">{STEPS[step].q}</b>
-          <div role="group" aria-label="Dit svar" aria-busy={pending} className="mt-2 flex flex-col gap-1">
+          <div role="group" aria-label="Dit svar" aria-busy={pending} className="-mx-2 mt-1.5 flex flex-col">
             {STEPS[step].choices.map((c) => (
-              <button key={c.v} type="button" disabled={pending} onClick={() => pick(c.v)} data-keep-light className="h-7 rounded-[6px] bg-white text-[12.5px] font-semibold text-[#201613] transition hover:bg-white/90 disabled:opacity-60">
+              <button key={c.v} type="button" disabled={pending} onClick={() => pick(c.v)} className="flex h-7 items-center rounded-[12px] px-2 text-left text-[13.5px] font-semibold text-pf-white/75 transition-colors hover:bg-pf-white/[0.06] hover:text-pf-white disabled:opacity-60">
                 {c.t}
               </button>
             ))}
@@ -73,10 +74,10 @@ export function AdoptionCard({ a }: { a: SideAdoption }) {
         </>
       ) : (
         <>
-          <span className="block text-[12.5px] font-semibold text-white/85">AI i dit arbejde</span>
+          <span className="block text-[12.5px] font-semibold">AI i dit arbejde</span>
           <b className="mt-0.5 block text-[17px] font-bold leading-tight">{a.used} af {a.of} uger</b>
-          <span className="mt-1 block text-[12.5px] leading-snug text-white/85">Sparet {formatMinutes(a.minutesSaved)} denne måned</span>
-          <button type="button" onClick={() => setStep(0)} className="mt-2 text-[12.5px] font-semibold text-white underline decoration-white/50 underline-offset-2 hover:decoration-white">
+          <span className="mt-1 block text-[12.5px] leading-snug">Sparet {formatMinutes(a.minutesSaved)} denne måned</span>
+          <button type="button" onClick={() => setStep(0)} className="mt-2 text-[12.5px] font-semibold underline decoration-pf-white/40 underline-offset-2 hover:text-pf-white hover:decoration-pf-white">
             Skift ugens svar
           </button>
         </>
