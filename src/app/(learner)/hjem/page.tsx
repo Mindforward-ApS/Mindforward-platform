@@ -55,12 +55,12 @@ async function Content() {
 
         {/* Right column: Læringstid, streak and Til dig */}
         <section data-miwa-cover className="flex min-h-0 flex-col lg:border-l lg:border-[#141416]/10 lg:pl-5">
-          {/* Learning time per week, above the streak and Til dig (Marco 2026-12-06); it takes the free height, Til dig is as tall as its list (Marco 2026-12-10). */}
-          <div className="mb-[clamp(10px,2.2vh,20px)] hidden min-h-[140px] min-w-0 flex-1 lg:block"><Laeringstid /></div>
+          {/* Learning time per week, above the streak and Til dig (Marco 2026-12-06); the same height as before; Til dig takes the free height with as many messages as fit (Marco 2026-12-10). */}
+          <div className="mb-[clamp(10px,2.2vh,20px)] hidden h-[clamp(140px,calc(100svh-650px),250px)] min-w-0 shrink-0 lg:block"><Laeringstid /></div>
           {/* Streak in full size under Læringstid; I dag moves down under it (Marco 2026-12-07). */}
           <div className="mb-[clamp(10px,2vh,20px)] hidden lg:block"><StreakKort streak={streak} week={week} /></div>
           <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">Til dig</h2>
-          <div className="mt-[clamp(6px,1.3vh,12px)] flex shrink-0 flex-col gap-[clamp(6px,1.3vh,12px)]">
+          <div className="mt-[clamp(6px,1.3vh,12px)] flex min-h-0 flex-1 flex-col gap-[clamp(6px,1.3vh,12px)]">
             {/* Til dig (Marco 2026-12-10, replaces Dagens øvelse, Fra din leder and the time saver card): one list of
                 what needs you now. Example rows until skub and the week goal run on real data. */}
             <TilDig
@@ -68,6 +68,9 @@ async function Content() {
                 { key: "skub", title: "Mette Holm skubbede dig", when: "i går", isNew: true, detail: `Hej ${firstName}. Du er godt i gang med dit kursus. Næste lektion tager 10 minutter. Tag den, før ugen er gået.` },
                 { key: "uge", title: "Du mangler 10 % af ugens mål", when: "2 dage tilbage", detail: "Én lektion mere, så er du i mål.", href: first.href },
                 { key: "oevelse", title: "Du nåede ikke Dagens øvelse i går", when: "10 min", detail: "Forbedr en kundemail med AI", href: "/sandkasse" },
+                { key: "tildelt", title: "Mette Holm har tildelt dig et modul", when: "2 dage siden", detail: "Forstå AI, modul 2. Frist fredag.", href: "/forloeb/forstaa-ai" },
+                { key: "sofia", title: "Sofia har et spørgsmål til dig", when: "30 sek", detail: "Ét spørgsmål fra det modul, du sluttede i mandags." },
+                { key: "playbook", title: "Ny i Playbook: Mødereferat på 2 minutter", when: "i dag", detail: "En færdig prompt, du kan bruge med det samme.", href: "/playbook" },
               ]}
             />
             {/* Gamification v1: Sofia's review question (when due); the time saver only for personal accounts. */}
