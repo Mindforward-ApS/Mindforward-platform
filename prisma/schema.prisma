@@ -482,6 +482,7 @@ model User {
   xpEntries               XpEntry[]
   learnerPreference       LearnerPreference?
   missionCheckIns         MissionCheckIn[]
+  aiAdoptionCheckIns      AiAdoptionCheckIn[]
   reviewPrompts           ReviewPrompt[]
   onboardingProfiles      OnboardingProfile[]
   calendarEvents          CalendarEvent[]
@@ -2131,4 +2132,28 @@ model CalendarEvent {
   @@index([userId, startsAt])
   @@index([organizationId])
   @@map("calendar_event")
+}
+
+/// How often the employee answered "Har du brugt AI i dit arbejde denne uge?" (Marco 2026-12-10, the AI-adoption card).
+enum AiAdoptionUsage {
+  OFTEN // "Ja, flere gange"
+  ONCE // "Ja, én gang"
+  NOT_YET // "Ikke endnu"
+}
+
+/// AI-adoption measure: one answer per person per week (Monday, Copenhagen time). Leaders only ever see totals.
+model AiAdoptionCheckIn {
+  id             String          @id @default(cuid())
+  userId         String
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  departmentId   String?
+  weekStart      String // YYYY-MM-DD, the Monday of the week in Copenhagen time
+  usage          AiAdoptionUsage
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@unique([userId, organizationId, weekStart])
+  @@index([organizationId, weekStart])
+  @@map("ai_adoption_check_in")
 }

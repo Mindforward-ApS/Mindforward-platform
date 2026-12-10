@@ -10,6 +10,7 @@ import { minStilling } from "@/lib/profil/stilling";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { getXpSummary } from "@/server/gamification/collection";
+import { getAdoption } from "@/server/adoption/service";
 
 // Signed-in app frame (Marco 2026-12-06): on desktop a sidebar with the logo and menu (SideNav), and a top bar with search,
 // Miwa, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
@@ -81,8 +82,11 @@ async function Side() {
   const ctx = await getAuthContext().catch(() => null);
   const orgId = ctx?.session.activeOrganizationId;
   const org = orgId ? await db().organization.findUnique({ where: { id: orgId }, select: { type: true } }).catch(() => null) : null;
-  const xp = ctx && org?.type !== "BUSINESS" ? await getXpSummary(db(), ctx.user.id).catch(() => null) : null;
-  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} initialSlim={await slimFromCookie()} />;
+  const business = org?.type === "BUSINESS";
+  const xp = ctx && !business ? await getXpSummary(db(), ctx.user.id).catch(() => null) : null;
+  // Companies get the AI-adoption card in the same place (Marco 2026-12-10).
+  const adoption = ctx && orgId && business ? await getAdoption(db(), ctx.user.id, orgId).catch(() => null) : null;
+  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} adoption={adoption ?? undefined} initialSlim={await slimFromCookie()} />;
 }
 
 /** The whole signed-in frame (Marco 2026-12-06: sidebar + top bar). `data-pf-main` is the page area. */

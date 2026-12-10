@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { MiwaButton } from "./MiwaPanel";
+import { AdoptionCard, type SideAdoption } from "./AdoptionCard";
 import { TopSearch } from "./TopSearch";
 import { Velkomst } from "@/components/platform/oversigt/Velkomst";
 import {
@@ -254,7 +255,7 @@ function FoldButton({ initialSlim }: { initialSlim: boolean }) {
   );
 }
 
-export function SideNav({ logo, level, initialSlim = false }: { logo: ReactNode; level?: SideLevel; initialSlim?: boolean }) {
+export function SideNav({ logo, level, adoption, initialSlim = false }: { logo: ReactNode; level?: SideLevel; adoption?: SideAdoption; initialSlim?: boolean }) {
   const path = usePathname();
   const slim = useSyncExternalStore(onSlim, readSlim, () => initialSlim);
   return (
@@ -297,6 +298,8 @@ export function SideNav({ logo, level, initialSlim = false }: { logo: ReactNode;
         ))}
       </nav>
       <div className="mt-auto pb-4 pt-4">
+        {/* Companies: the AI-adoption card instead of the level card (no XP in B2B, 00 § 10k). */}
+        {adoption && !slim && <AdoptionCard a={adoption} />}
         {level && !slim && (
           <>
           {/* Orange card like Marco's reference (2026-12-07): title, a line, white pill button. */}
