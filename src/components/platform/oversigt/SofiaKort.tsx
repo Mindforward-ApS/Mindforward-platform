@@ -70,17 +70,15 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
       {/* Left: headline, Sofia's answer and the input bar. Right: Sofia as in the lessons (Marco 2026-12-10), larger
           (about 1.75× the card, Marco: "gør Sofia større"), from the top edge down, cut off at the card's bottom. */}
       <div className="relative flex min-w-0 flex-1 flex-col">
-      <div className="relative">
-        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] transition-[font-size] duration-200 ${msg ? "sr-only" : "text-[clamp(22px,3.4vh,32px)]"}`}>Mød Sofia, din læringsmakker</h2>
+      {/* Top row: the headline is always there (Marco 2026-12-10); Sofia's answer sits beside it, up by her. */}
+      <div className="relative flex items-start gap-4">
+        <div className={msg ? "w-[clamp(150px,30%,260px)] shrink-0" : ""}>
+        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] transition-[font-size] duration-200 ${msg ? "text-[clamp(18px,2.6vh,24px)]" : "text-[clamp(22px,3.4vh,32px)]"}`}>Mød Sofia, din læringsmakker</h2>
         {!msg && <p className="mt-1.5 text-[clamp(13px,1.8vh,15.5px)] leading-snug text-heading/65">Spørg om alt i dine kurser, prompts eller AI i dit arbejde.</p>}
-      </div>
-
-      {/* Sofia's answer, between the headline and the input bar. Only the latest question and answer. */}
-      <div ref={area} aria-live="polite" className="relative min-h-0 flex-1 overflow-y-auto pt-1 pr-2 [scrollbar-width:none]">
+        </div>
+        {/* Sofia's answer as a speech bubble up by her (Marco 2026-12-10): top right, tail pointing at her. */}
         {msg && (
-          <div className="flex min-h-full flex-col gap-2">
-            {/* Sofia's answer as a speech bubble up by her (Marco 2026-12-10): top right, tail pointing at her. */}
-            <div className="relative self-end max-w-[92%] rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
+            <div className="absolute top-0 right-0 z-10 w-[calc(100%-clamp(150px,30%,260px)-16px)] rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
               <span aria-hidden className="absolute top-3 -right-[7px] size-3.5 rotate-45 border-t border-r border-[var(--pf-ebe4e0)] bg-pf-white" />
               {msg.r === null
                 ? <p className="text-[13px] text-heading/55">Sofia skriver …</p>
@@ -91,6 +89,13 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
                   </div>
                 )}
             </div>
+        )}
+      </div>
+
+      {/* Sofia's answer, between the headline and the input bar. Only the latest question and answer. */}
+      <div ref={area} aria-live="polite" className="relative min-h-0 flex-1 overflow-y-auto pt-1 pr-2 [scrollbar-width:none]">
+        {msg && (
+          <div className="flex min-h-full flex-col gap-2">
             {/* Your question: bottom left, just above the + button (Marco 2026-12-10). */}
             <p className="mt-auto self-start truncate rounded-[12px] rounded-bl-[4px] bg-[#141416]/[0.06] px-3 py-1 text-[12.5px] text-heading/80 max-w-[80%]">{msg.q}</p>
           </div>
