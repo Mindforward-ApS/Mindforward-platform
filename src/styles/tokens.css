@@ -815,7 +815,7 @@ html[data-gami="off"] [data-gami] { display: none !important; }
 }
 /* Very short windows (≤ 760 px): menu rows a little lower, so the AI-adoption card keeps its size (Marco 2026-12-10). */
 @media (max-height: 760px) {
-  .app-side nav a { height: clamp(28px, 4vh, 40px); }
+  .app-side nav a { height: 28px; }
 }
 
 

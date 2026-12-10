@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { AuthzError, requireActiveMembership } from "@/server/auth/authz";
 import { db } from "@/server/db";
-import { saveAdoption, saveApplied } from "@/server/adoption/service";
+import { saveAdoption, saveFollowUp } from "@/server/adoption/service";
 
 // AI-adoption card in the sidebar (Marco 2026-12-10): the employee's answer for this week. Companies only.
 
@@ -39,15 +39,21 @@ export async function answerAdoption(raw: unknown): Promise<{ ok: true } | Fail>
   return { ok: true };
 }
 
-const appliedInput = z.enum(["YES", "SOME", "NO"]);
+// Questions 2–4 (Marco 2026-12-10). The note is the employee's own words; admins never see it.
+const followUp = z.union([
+  z.object({ applied: z.enum(["YES", "SOME", "NO"]) }).strict(),
+  z.object({ learnedNew: z.enum(["MANY", "ONE", "NONE"]) }).strict(),
+  z.object({ note: z.string().trim().min(2).max(1000) }).strict(),
+]);
 
-/** Second question: "Har du brugt noget af det, du har lært her?" */
-export async function answerApplied(raw: unknown): Promise<{ ok: true } | Fail> {
-  const parsed = appliedInput.safeParse(raw);
+/** Questions 2–4: "Har du brugt noget af det, du har lært her?", "Har du lært en ny skill eller funktion, du ikke
+ *  kendte?" and "Hvordan har du implementeret det i dit arbejde?" (free text). */
+export async function answerFollowUp(raw: unknown): Promise<{ ok: true } | Fail> {
+  const parsed = followUp.safeParse(raw);
   if (!parsed.success) return { ok: false, error: "INVALID" };
   const owner = await companyOwner();
   if ("ok" in owner) return owner;
-  if (!(await saveApplied(db(), owner, parsed.data))) return { ok: false, error: "INVALID" };
-  revalidatePath("/", "layout");
+  if (!(await saveFollowUp(db(), owner, parsed.data))) return { ok: false, error: "INVALID" };
+  if ("note" in parsed.data) revalidatePath("/", "layout");
   return { ok: true };
 }

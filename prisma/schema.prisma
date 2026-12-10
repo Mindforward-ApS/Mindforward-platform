@@ -2148,6 +2148,13 @@ enum AiAdoptionApplied {
   NO // "Nej, ikke endnu"
 }
 
+/// Third question in the weekly check-in (Marco 2026-12-10).
+enum AiAdoptionLearned {
+  MANY // "Ja, flere"
+  ONE // "Ja, én"
+  NONE // "Nej, ikke denne uge"
+}
+
 /// AI-adoption measure: one answer per person per week (Monday, Copenhagen time). Leaders only ever see totals.
 model AiAdoptionCheckIn {
   id             String          @id @default(cuid())
@@ -2158,6 +2165,8 @@ model AiAdoptionCheckIn {
   weekStart      String // YYYY-MM-DD, the Monday of the week in Copenhagen time
   usage          AiAdoptionUsage
   applied        AiAdoptionApplied? // second question: "Har du brugt noget af det, du har lært her?"
+  learnedNew     AiAdoptionLearned? // third: "Har du lært en ny skill eller funktion, du ikke kendte?"
+  note           String?            @db.VarChar(1000) // fourth, free text: "Hvordan har du implementeret det i dit arbejde?" Never shown to admins.
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
 
