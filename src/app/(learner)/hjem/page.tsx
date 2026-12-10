@@ -72,7 +72,7 @@ async function Content() {
                 <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[#A93A0C]"><span aria-hidden className="size-1.5 rounded-full bg-[#FF7A2F]" />1 ny</span>
               </div>
               <div className="flex gap-2.5">
-                <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#141416] text-[12px] font-semibold text-white">MH</span>
+                <span aria-hidden className="relative size-8 shrink-0 overflow-hidden rounded-full"><Image src="/img/leder-mette.webp" alt="" fill sizes="32px" className="object-cover" /></span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[12.5px] leading-none"><b className="font-semibold">Mette Holm</b> <span className="text-heading/50">· Din leder · i går</span></p>
                   <p className="mt-1.5 rounded-[8px] rounded-tl-[2px] bg-[#f4f4f6] px-3 py-2 text-[13.5px] leading-snug">Hej {ctx.user.name.split(/\s+/)[0]}. Du er godt i gang med dit kursus. Næste lektion tager 10 minutter. Tag den, før ugen er gået.</p>
