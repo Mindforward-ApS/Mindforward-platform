@@ -50,11 +50,11 @@ function hit(q: string, ...text: string[]) {
   return tokens(q).every((t) => hay.includes(t) || (t.length >= 5 && hay.includes(t.slice(0, Math.max(4, t.length - 2)))));
 }
 
-function Head({ t, more, onMore }: { t: string; more: string; onMore: () => void }) {
+function Head({ t, more, onMore }: { t: string; more?: string; onMore?: () => void }) {
   return (
     <div className="flex h-7 items-center justify-between">
       <h2 className="text-[18px] font-bold tracking-[-0.01em]">{t}</h2>
-      <button type="button" onClick={onMore} className="text-[13px] font-semibold hover:underline">{more}</button>
+      {more && <button type="button" onClick={onMore} className="text-[13px] font-semibold hover:underline">{more}</button>}
     </div>
   );
 }
@@ -125,7 +125,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
       {/* Guides, questions, support */}
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)_340px] gap-4 [&>*]:min-h-0 [&>*]:overflow-y-auto [&>*]:[scrollbar-width:none]">
         <section className="flex min-h-0 flex-col">
-          <Head t="Populære guides" more="Se alle guides" onMore={showAll} />
+          <Head t="Populære guides" />
           <div className={`${CARD} mt-2 min-h-0 flex-1 overflow-y-auto px-2 py-1 [scrollbar-width:none]`}>
             {guides.length === 0 && <p className="px-3 py-6 text-[13.5px] text-heading/60">Ingen guides matcher “{q}”.</p>}
             <ul>
@@ -150,7 +150,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
         </section>
 
         <section className="flex min-h-0 flex-col">
-          <Head t={all ? "Alle hjælpeartikler" : "Ofte stillede spørgsmål"} more={all ? "Vis færre" : "Se alle spørgsmål"} onMore={() => (all ? setAll(false) : showAll())} />
+          <Head t={all ? "Alle hjælpeartikler" : "Ofte stillede spørgsmål"} more={all ? "Vis færre" : undefined} onMore={() => setAll(false)} />
           <div className={`${CARD} mt-2 min-h-0 flex-1 overflow-y-auto px-4 py-1 [scrollbar-width:none]`}>
             <p className="sr-only" aria-live="polite">{q ? `${faq.length + extra.length} svar på ${q}` : ""}</p>
             <ul>
