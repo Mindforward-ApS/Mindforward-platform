@@ -69,32 +69,33 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
       <div className="relative flex min-w-0 flex-1 flex-col">
       {/* Top row: the headline is always there (Marco 2026-12-10); Sofia's answer sits beside it, up by her. */}
       <div className="relative flex items-start gap-4">
-        <div className={msg ? "w-[clamp(150px,30%,260px)] shrink-0" : ""}>
-        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] transition-[font-size] duration-200 ${msg ? "text-[clamp(18px,2.6vh,24px)]" : "text-[clamp(22px,3.4vh,32px)]"}`}>Mød Sofia, din læringsmakker</h2>
-        {!msg && <p className="mt-1.5 text-[clamp(13px,1.8vh,15.5px)] leading-snug text-heading/65">Spørg om alt i dine kurser, prompts eller AI i dit arbejde.</p>}
+        <div>
+        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] text-[clamp(22px,3.4vh,32px)]`}>Mød Sofia, din læringsmakker</h2>
+        <p className="mt-1.5 text-[clamp(13px,1.8vh,15.5px)] leading-snug text-heading/65">Spørg om alt i dine kurser, prompts eller AI i dit arbejde.</p>
         </div>
-        {/* Sofia's answer as a speech bubble up by her (Marco 2026-12-10): top right, tail pointing at her. */}
-        {msg && (
-            <div className="absolute top-1 right-0 z-10 max-w-[calc(100%-clamp(150px,30%,260px)-16px)] rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
-              <span aria-hidden className="absolute top-3 -right-[7px] size-3.5 rotate-45 border-t border-r border-[var(--pf-ebe4e0)] bg-pf-white" />
-              {msg.r === null
-                ? <p className="text-[13px] text-heading/55">Sofia skriver …</p>
-                : (
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                    <p className="text-[14px] leading-snug text-heading">{msg.r.text}</p>
-                    {msg.r.go && <Link href={msg.r.go.href} className="inline-flex h-7 items-center gap-1.5 rounded-[8px] px-2.5 text-[12.5px] font-semibold text-white transition hover:-translate-y-px" style={{ background: ORANGE }}>{msg.r.go.label}<ArrowRightIcon size={13} weight="bold" /></Link>}
-                  </div>
-                )}
-            </div>
-        )}
       </div>
 
       {/* Sofia's answer, between the headline and the input bar. Only the latest question and answer. */}
-      <div ref={area} aria-live="polite" className="relative min-h-0 flex-1 overflow-y-auto pt-1 pr-2 [scrollbar-width:none]">
+      <div ref={area} aria-live="polite" className="relative min-h-[40px] flex-1 pt-1 pr-2">
+        {/* Sofia's answer (Marco's sketch 2026-12-10): a square speech bubble in the free space under the subtitle,
+            right side, its tail pointing up at her face. */}
+        {msg && (
+          <div className="absolute top-1/2 right-[4%] z-10 max-w-[58%] -translate-y-1/2 rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
+            <span aria-hidden className="absolute -top-[7px] right-6 size-3.5 rotate-45 border-t border-l border-[var(--pf-ebe4e0)] bg-pf-white" />
+            {msg.r === null
+              ? <p className="text-[13px] text-heading/55">Sofia skriver …</p>
+              : (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                  <p className="text-[14px] leading-snug text-heading">{msg.r.text}</p>
+                  {msg.r.go && <Link href={msg.r.go.href} className="inline-flex h-7 items-center gap-1.5 rounded-[8px] px-2.5 text-[12.5px] font-semibold text-white transition hover:-translate-y-px" style={{ background: ORANGE }}>{msg.r.go.label}<ArrowRightIcon size={13} weight="bold" /></Link>}
+                </div>
+              )}
+          </div>
+        )}
         {msg && (
           <div className="flex min-h-full flex-col gap-2">
             {/* Your question: bottom left, just above the + button (Marco 2026-12-10). */}
-            <p className="mt-auto self-start truncate rounded-[12px] rounded-bl-[4px] bg-[#141416]/[0.06] px-3 py-1 text-[12.5px] text-heading/80 max-w-[80%]">{msg.q}</p>
+            <p className="mt-auto self-start truncate rounded-[12px] rounded-bl-[4px] bg-[#141416]/[0.06] px-3 py-1 text-[12.5px] text-heading/80 max-w-[40%]">{msg.q}</p>
           </div>
         )}
       </div>
