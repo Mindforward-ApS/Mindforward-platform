@@ -110,10 +110,10 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
           </div>
         )}
         <form onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex h-[52px] items-center gap-2 rounded-[10px] border border-[#e6e6e9] bg-[#f7f7f8] pl-2 pr-2 focus-within:border-[#141416]/30">
-          <button type="button" onClick={() => setIdeas((o) => !o)} aria-expanded={ideas} aria-label="Forslag til spørgsmål" className="grid size-9 shrink-0 place-items-center rounded-[9px] bg-[#141416] text-white transition hover:bg-[#2a2a2e]"><PlusIcon size={16} weight="bold" className={`transition-transform ${ideas ? "rotate-45" : ""}`} /></button>
+          <button type="button" onClick={() => setIdeas((o) => !o)} aria-expanded={ideas} aria-label="Forslag til spørgsmål" className="grid size-9 shrink-0 place-items-center rounded-[4px] bg-[#141416] text-white transition hover:bg-[#2a2a2e]"><PlusIcon size={16} weight="bold" className={`transition-transform ${ideas ? "rotate-45" : ""}`} /></button>
           <label htmlFor="sofia-kort" className="sr-only">Skriv til Sofia</label>
           <input id="sofia-kort" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Skriv dit spørgsmål her …" className="min-w-0 flex-1 bg-transparent px-1 text-[14px] text-heading outline-none placeholder:text-heading/45" />
-          <button type="submit" aria-label="Send" disabled={!draft.trim()} className="grid size-9 shrink-0 place-items-center rounded-[9px] text-white transition disabled:opacity-45" style={{ background: ORANGE }}><ArrowUpIcon size={16} weight="bold" /></button>
+          <button type="submit" aria-label="Send" disabled={!draft.trim()} className="grid size-9 shrink-0 place-items-center rounded-[4px] text-white transition disabled:opacity-45" style={{ background: ORANGE }}><ArrowUpIcon size={16} weight="bold" /></button>
         </form>
       </div>
       </div>
