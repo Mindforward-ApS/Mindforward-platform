@@ -2141,6 +2141,13 @@ enum AiAdoptionUsage {
   NOT_YET // "Ikke endnu"
 }
 
+/// Second question in the weekly check-in (Marco 2026-12-10): used something learned on Mindforward?
+enum AiAdoptionApplied {
+  YES // "Ja"
+  SOME // "Lidt"
+  NO // "Nej, ikke endnu"
+}
+
 /// AI-adoption measure: one answer per person per week (Monday, Copenhagen time). Leaders only ever see totals.
 model AiAdoptionCheckIn {
   id             String          @id @default(cuid())
@@ -2150,6 +2157,7 @@ model AiAdoptionCheckIn {
   departmentId   String?
   weekStart      String // YYYY-MM-DD, the Monday of the week in Copenhagen time
   usage          AiAdoptionUsage
+  applied        AiAdoptionApplied? // second question: "Har du brugt noget af det, du har lært her?"
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
 
