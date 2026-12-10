@@ -32,7 +32,7 @@ export function Laeringstid() {
   const shown = hover ?? focus;
   const total = week.reduce((a, b) => a + b, 0);
   // Same arrows as Mine kurser (Marco 2026-12-09: nothing else is round): 8 px corners, black when you can go that way.
-  const arrow = (on: boolean) => `grid size-6 place-items-center rounded-[4px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
+  const arrow = (on: boolean) => `grid size-5 place-items-center rounded-[4px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
 
   return (
     <section data-tour="laeringstid" aria-label="Læringstid pr. uge" className="flex h-full min-h-[150px] min-w-0 flex-col rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(10px,1.6vh,16px)]">
@@ -58,8 +58,8 @@ export function Laeringstid() {
       <div className="mt-[clamp(4px,1vh,10px)] flex items-center justify-between">
         <p className="text-[13px] font-semibold">{wk + 1}/{month.weeks.length} uger <span className="font-normal text-heading/55">· {fmt(total)} i alt</span></p>
         <div className="flex gap-1.5">
-          <button type="button" onClick={() => setWk((w) => w - 1)} disabled={wk === 0} aria-label="Forrige uge" className={arrow(wk > 0)}><CaretLeftIcon size={11} weight="bold" /></button>
-          <button type="button" onClick={() => setWk((w) => w + 1)} disabled={wk === month.weeks.length - 1} aria-label="Næste uge" className={arrow(wk < month.weeks.length - 1)}><CaretRightIcon size={11} weight="bold" /></button>
+          <button type="button" onClick={() => setWk((w) => w - 1)} disabled={wk === 0} aria-label="Forrige uge" className={arrow(wk > 0)}><CaretLeftIcon size={10} weight="bold" /></button>
+          <button type="button" onClick={() => setWk((w) => w + 1)} disabled={wk === month.weeks.length - 1} aria-label="Næste uge" className={arrow(wk < month.weeks.length - 1)}><CaretRightIcon size={10} weight="bold" /></button>
         </div>
       </div>
 
