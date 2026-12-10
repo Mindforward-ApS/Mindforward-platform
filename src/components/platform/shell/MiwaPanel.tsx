@@ -2,11 +2,13 @@
 
 // Spørg Miwa as a chat you can open from every page (Marco 2026-12-02: "en chatbot man kan åbne alle steder fra, men
 // ikke nede i hjørnet"): a button in the top bar opens a panel that slides in from the right over the page you are on.
-// Esc or the cross closes it; the conversation stays while you move around. No AI yet: example answers.
+// Esc or the cross closes it; the conversation stays while you move around. Real AI via the gateway; example answers only as fallback.
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PaperPlaneTiltIcon, XIcon } from "@phosphor-icons/react";
 import { answer } from "@/components/platform/oversigt/MiniMiwa";
+import { miwaReply } from "@/app/(learner)/miwa-actions";
 import { recordClientEvent } from "@/app/(learner)/gamification-actions";
 import { gamification } from "@/components/platform/gamification/store";
 
@@ -21,14 +23,28 @@ export function MiwaButton() {
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
+  const path = usePathname();
+  const [busy, setBusy] = useState(false);
+  const history = useRef<Msg[]>([]);
+  useEffect(() => { history.current = msgs; }, [msgs]);
+
+  // Real AI answer (Marco 2026-12-10); the example answers only when the AI fails, so Miwa never stays silent.
   const send = (q: string) => {
     const text = q.trim();
-    if (!text) return;
-    setMsgs((m) => [...m, { from: "me", text }, { from: "miwa", text: answer(text) }]);
+    if (!text || busy) return;
+    const turns: Msg[] = [...history.current, { from: "me" as const, text }].slice(-20);
+    setMsgs((m) => [...m, { from: "me" as const, text }]);
     setDraft("");
+    setBusy(true);
+    void miwaReply(turns, path).then((r) => {
+      const reply = r.ok ? r.text : r.error === "PII" ? "Det ligner personoplysninger eller fortrolige tal. Fjern dem og spørg igen." : r.error === "LIMIT" ? "Du har stillet mange spørgsmål i dag. Prøv igen lidt senere." : answer(text);
+      setMsgs((m) => [...m, { from: "miwa" as const, text: reply }]);
+    }).catch(() => setMsgs((m) => [...m, { from: "miwa" as const, text: answer(text) }])).finally(() => setBusy(false));
     // Gamification v1: "Hej Miwa" and "Spørgelysten" count questions to the tutor.
     void recordClientEvent({ type: "TUTOR_QUESTION" }).then((r) => r.ok && gamification.announce(r.gamification));
   };
+  const sendRef = useRef(send);
+  useEffect(() => { sendRef.current = send; });
 
   useEffect(() => {
     if (!open) return;
@@ -41,7 +57,7 @@ export function MiwaButton() {
   // Other parts of the platform can open Miwa (e.g. the dashboard): window.dispatchEvent(new Event("mf-miwa")).
   useEffect(() => {
     // An event with a question as detail (the dashboard chat card) also asks it right away.
-    const o = (e: Event) => { setOpen(true); const q = (e as CustomEvent<unknown>).detail; if (typeof q === "string" && q.trim()) send(q); };
+    const o = (e: Event) => { setOpen(true); const q = (e as CustomEvent<unknown>).detail; if (typeof q === "string" && q.trim()) sendRef.current(q); };
     const c = () => setOpen(false);
     window.addEventListener("mf-miwa", o); window.addEventListener("mf-miwa-close", c);
     return () => { window.removeEventListener("mf-miwa", o); window.removeEventListener("mf-miwa-close", c); };
@@ -77,12 +93,13 @@ export function MiwaButton() {
             {msgs.map((m, i) => m.from === "me"
               ? <div key={i} className="flex justify-end"><p className="max-w-[85%] rounded-[16px] rounded-br-[6px] px-4 py-2.5 text-[14px] leading-relaxed text-white" style={{ background: ORANGE }}>{m.text}</p></div>
               : <p key={i} className="max-w-[85%] whitespace-pre-line rounded-[16px] rounded-bl-[6px] bg-[#f4f4f5] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p>)}
+            {busy && <p className="w-fit rounded-[16px] rounded-bl-[6px] bg-[#f4f4f5] px-4 py-2.5 text-[14px] text-[#141416]/55">Miwa skriver …</p>}
           </div>
           <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="shrink-0 border-t border-[#f0f0f2] p-4">
             <div className="flex items-end gap-2 rounded-[16px] border border-[#e6e6e9] p-1.5 pl-3 focus-within:border-[#FF7A2F]">
               <label htmlFor="miwa-draft-panel" className="sr-only">Skriv til Miwa</label>
               <textarea ref={input} id="miwa-draft-panel" rows={1} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(draft); } }} placeholder="Spørg Miwa om alt …" className="max-h-28 min-h-10 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-[#141416]/45" />
-              <button type="submit" aria-label="Send" disabled={!draft.trim()} className="grid size-10 shrink-0 place-items-center rounded-full text-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>
+              <button type="submit" aria-label="Send" disabled={!draft.trim() || busy} className="grid size-10 shrink-0 place-items-center rounded-full text-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>
             </div>
             <p className="mt-1.5 px-1 text-[11.5px] text-[#141416]/50">Skriv ikke personoplysninger eller fortrolige tal.</p>
           </form>
