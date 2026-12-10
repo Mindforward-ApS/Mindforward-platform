@@ -19,7 +19,7 @@ export function Playbook() {
     <div data-pf-cream data-pf-dash className="flex flex-col pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)] lg:pb-5">
       <h1 className="sr-only">Playbook</h1>
       <div className="flex min-h-9 shrink-0 flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{scope === "Alle" ? "Hele Playbook" : `Til dig som ${stilling.toLowerCase()}`}</h2>
+        <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{scope === "Alle" ? "Hele Playbook" : "Din skræddersyede playbook"}</h2>
         <Tabs label="Vis" items={["Min stilling", "Alle"] as const} value={scope} onChange={setScope} />
       </div>
 
