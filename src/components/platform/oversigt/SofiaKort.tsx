@@ -66,26 +66,25 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
   };
 
   return (
-    <section aria-label="Mød Sofia" className="relative flex h-full min-h-[150px] gap-[clamp(12px,2vw,28px)] overflow-hidden rounded-[22px] bg-[#1a0f0c] p-[clamp(18px,2.6vh,28px)] text-white">
-      <Image src="/img/hero-bg-glow.webp" alt="" fill sizes="700px" className="object-cover object-[30%_50%] -scale-x-100" />
+    <section aria-label="Mød Sofia" className="relative flex h-full min-h-[150px] gap-[clamp(12px,2vw,28px)] overflow-hidden rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(18px,2.6vh,28px)] text-heading">
       {/* Left: headline, Sofia's answer and the input bar. Right: Sofia in full figure, as in the lessons (Marco
           2026-12-10), standing on the bottom edge beside the send button. */}
       <div className="relative flex min-w-0 flex-1 flex-col">
       <div className="relative">
-        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] transition-[font-size] duration-200 ${msg ? "text-[clamp(18px,2.6vh,24px)]" : "text-[clamp(22px,3.4vh,32px)]"}`} style={{ color: "#fff" }}>Mød Sofia, din læringsmakker</h2>
-        {!msg && <p className="mt-1.5 text-[clamp(13px,1.8vh,15.5px)] leading-snug text-white/80">Spørg om alt i dine kurser, prompts eller AI i dit arbejde.</p>}
+        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] transition-[font-size] duration-200 ${msg ? "text-[clamp(18px,2.6vh,24px)]" : "text-[clamp(22px,3.4vh,32px)]"}`} >Mød Sofia, din læringsmakker</h2>
+        {!msg && <p className="mt-1.5 text-[clamp(13px,1.8vh,15.5px)] leading-snug text-heading/65">Spørg om alt i dine kurser, prompts eller AI i dit arbejde.</p>}
       </div>
 
       {/* Sofia's answer, between the headline and the input bar. Only the latest question and answer. */}
       <div ref={area} aria-live="polite" className="relative mt-1.5 min-h-0 flex-1 overflow-y-auto [mask-image:linear-gradient(to_bottom,transparent,black_10px)] pt-1 [scrollbar-width:none]">
         {msg && (
           <div className="flex flex-col gap-1">
-            <p className="self-end truncate rounded-[12px] rounded-br-[4px] bg-white/12 px-3 py-1 text-[12.5px] text-white/85 max-w-full">{msg.q}</p>
+            <p className="self-end truncate rounded-[12px] rounded-br-[4px] bg-[#141416]/[0.06] px-3 py-1 text-[12.5px] text-heading/80 max-w-full">{msg.q}</p>
             {msg.r === null
-              ? <p className="self-start text-[13px] text-white/60">Sofia skriver …</p>
+              ? <p className="self-start text-[13px] text-heading/55">Sofia skriver …</p>
               : (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <p className="text-[clamp(13px,1.8vh,15px)] leading-snug text-white"><b className="font-semibold text-[#ffb27a]">Sofia: </b>{msg.r.text}</p>
+                  <p className="text-[clamp(13px,1.8vh,15px)] leading-snug text-heading"><b className="font-semibold text-[#A93A0C]">Sofia: </b>{msg.r.text}</p>
                   {msg.r.go && <Link href={msg.r.go.href} className="inline-flex h-7 items-center gap-1.5 rounded-[9px] px-2.5 text-[12.5px] font-semibold text-white transition hover:-translate-y-px" style={{ background: ORANGE }}>{msg.r.go.label}<ArrowRightIcon size={13} weight="bold" /></Link>}
                 </div>
               )}
@@ -96,18 +95,18 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
       <div className="relative pt-2">
         {ideas && (
           <div className="absolute bottom-[calc(100%-4px)] left-0 z-10 flex flex-col items-start gap-1.5 pb-2">
-            {SUGGEST.map((s) => <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-white/15 bg-[#1a0f0c]/80 px-3.5 py-1.5 text-left text-[13px] font-medium text-white backdrop-blur-md hover:bg-[#1a0f0c]">{s}</button>)}
+            {SUGGEST.map((s) => <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-[#e6e6e9] bg-pf-white px-3.5 py-1.5 text-left text-[13px] font-medium text-heading shadow-[0_4px_14px_-6px_rgba(20,20,22,.18)] hover:bg-[#f7f7f8]">{s}</button>)}
           </div>
         )}
-        <form onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex h-[52px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/10 pl-2 pr-2 backdrop-blur-md focus-within:border-white/30">
-          <button type="button" onClick={() => setIdeas((o) => !o)} aria-expanded={ideas} aria-label="Forslag til spørgsmål" className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-white text-[#141416] transition hover:bg-white/90"><PlusIcon size={16} weight="bold" className={`transition-transform ${ideas ? "rotate-45" : ""}`} /></button>
+        <form onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex h-[52px] items-center gap-2 rounded-[14px] border border-[#e6e6e9] bg-[#f7f7f8] pl-2 pr-2 focus-within:border-[#141416]/30">
+          <button type="button" onClick={() => setIdeas((o) => !o)} aria-expanded={ideas} aria-label="Forslag til spørgsmål" className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-[#141416] text-white transition hover:bg-[#2a2a2e]"><PlusIcon size={16} weight="bold" className={`transition-transform ${ideas ? "rotate-45" : ""}`} /></button>
           <label htmlFor="sofia-kort" className="sr-only">Skriv til Sofia</label>
-          <input id="sofia-kort" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Skriv dit spørgsmål her …" className="min-w-0 flex-1 bg-transparent px-1 text-[14px] text-white outline-none placeholder:text-white/55" />
+          <input id="sofia-kort" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Skriv dit spørgsmål her …" className="min-w-0 flex-1 bg-transparent px-1 text-[14px] text-heading outline-none placeholder:text-heading/45" />
           <button type="submit" aria-label="Send" disabled={!draft.trim()} className="grid size-9 shrink-0 place-items-center rounded-[10px] text-white transition disabled:opacity-45" style={{ background: ORANGE }}><ArrowUpIcon size={16} weight="bold" /></button>
         </form>
       </div>
       </div>
-      <Image src="/img/sofia-4.webp" alt="" width={574} height={1800} priority className="pointer-events-none relative -mb-[clamp(18px,2.6vh,28px)] h-[calc(100%+clamp(18px,2.6vh,28px)-8px)] w-auto shrink-0 self-end select-none drop-shadow-[0_10px_30px_rgba(0,0,0,.45)]" />
+      <Image src="/img/sofia-4.webp" alt="" width={574} height={1800} priority className="pointer-events-none relative -mb-[clamp(18px,2.6vh,28px)] h-[calc(100%+clamp(18px,2.6vh,28px)-8px)] w-auto shrink-0 self-end select-none drop-shadow-[0_10px_24px_rgba(26,15,12,.18)]" />
     </section>
   );
 }

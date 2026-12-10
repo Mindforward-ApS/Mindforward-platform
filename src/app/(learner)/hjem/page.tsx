@@ -43,8 +43,8 @@ async function Content() {
           answers can be read). Left: Mød Sofia takes all free height, then Mine kurser and Værktøjer. Right: Læringstid,
           the streak and I dag, where Dagens øvelse takes the free height. Both columns end at the same line. */}
       <div className="grid gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[1.75fr_1fr] lg:pb-[clamp(8px,1.6vh,16px)]">
-        <div className="flex min-w-0 flex-col gap-[clamp(10px,2.2vh,20px)] lg:min-h-0">
-          <div data-tour="miwa-kort" className="min-h-[170px] lg:min-h-0 lg:flex-1"><SofiaKort k={{ course: first.course, done: 0, total: first.total, nextTitle: first.title, nextHref: first.href, weekMinutes: 145 }} /></div>
+        <div className="flex min-w-0 flex-col gap-[clamp(10px,2.2vh,20px)] lg:min-h-0 lg:justify-between">
+          <div data-tour="miwa-kort" className="min-h-[170px] lg:min-h-0 lg:flex-1 lg:max-h-[clamp(200px,42vh,360px)]"><SofiaKort k={{ course: first.course, done: 0, total: first.total, nextTitle: first.title, nextHref: first.href, weekMinutes: 145 }} /></div>
           {/* Mine kurser: low cards with the picture on the left (Marco 2026-12-10). */}
           <div className="min-w-0 shrink-0">
             <MineKurserNy slim kurser={visibleKurser(tool).map(summary)} />

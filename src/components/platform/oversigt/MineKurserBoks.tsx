@@ -45,7 +45,7 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
           if (slim) return (
             <li key={k.slug} className="min-w-0 snap-start">
               <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full items-center gap-[clamp(12px,1.6vw,20px)] rounded-[14px] border border-[#ececef] bg-pf-white p-3 transition hover:border-[#FF7A2F]/50">
-                <span className="relative aspect-[16/9] w-[clamp(150px,min(18vh,13vw),230px)] shrink-0 overflow-hidden rounded-[10px]">{k.felt ?? <Image src={k.img} alt="" fill sizes="200px" className="object-cover" />}</span>
+                <span className="relative aspect-[16/9] w-[clamp(150px,min(20vh,13.5vw),240px)] shrink-0 overflow-hidden rounded-[10px]">{k.felt ?? <Image src={k.img} alt="" fill sizes="200px" className="object-cover" />}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-2 pr-1">
                   <b className="line-clamp-2 text-[clamp(15px,2vh,17px)] leading-snug font-semibold">{k.t}</b>
                   <span className="block h-1.5 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
