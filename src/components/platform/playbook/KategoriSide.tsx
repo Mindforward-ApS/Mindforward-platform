@@ -9,7 +9,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowSquareOutIcon, CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { minStilling } from "@/lib/profil/stilling";
 import { CATEGORIES, PLAYS, type Item } from "./data";
-import { KindMark, Mark, Tabs } from "./parts";
+import { Tabs } from "./parts";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
@@ -20,7 +20,6 @@ function ItemBox({ x }: { x: Item }) {
   return (
     <article id={x.id} className="flex scroll-mt-4 flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 target:border-[#FF7A2F]">
       <div className="flex items-start gap-3.5">
-        <Mark x={x} size={44} />
         <div className="min-w-0">
           <h3 className="text-[17px] font-semibold leading-snug">{x.t}</h3>
           <p className="mt-0.5 text-[13.5px] text-heading/65">{x.d}</p>
@@ -55,7 +54,6 @@ export function KategoriSide({ slug }: { slug: string }) {
       <Link href="/playbook" className="inline-flex w-fit shrink-0 items-center gap-1.5 text-[13.5px] font-semibold text-heading/70 hover:text-heading"><ArrowLeftIcon size={14} weight="bold" />Playbook</Link>
       <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3.5">
-          <KindMark kind={c.kind} size={44} />
           <div>
             <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.02em]">{c.t} <span className="text-[15px] font-medium text-heading/45">({items.length})</span></h1>
             <p className="text-[13.5px] text-heading/60">{c.d} {scope === "Alle" ? "Alle stillinger." : `Udvalgt til dig som ${stilling.toLowerCase()}.`}</p>

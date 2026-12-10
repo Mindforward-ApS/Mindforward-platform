@@ -8,7 +8,7 @@ import { useState } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { minStilling } from "@/lib/profil/stilling";
 import { CATEGORIES, PLAYS } from "./data";
-import { KindMark, Tabs } from "./parts";
+import { Tabs } from "./parts";
 
 export function Playbook() {
   const stilling = minStilling();
@@ -29,11 +29,11 @@ export function Playbook() {
           return (
             <li key={c.slug} className="min-h-0">
               <Link href={`/playbook/${c.slug}${scope === "Alle" ? "?vis=alle" : ""}`} className="group flex h-full min-h-[190px] flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 transition hover:-translate-y-0.5 hover:border-[#FF7A2F]/50">
+                {/* No icon tiles (Marco 2026-12-10): title and count on one line. */}
                 <span className="flex items-center justify-between gap-3">
-                  <KindMark kind={c.kind} size={48} />
+                  <b className="block text-[20px] font-semibold tracking-[-0.02em]">{c.t}</b>
                   <span className="rounded-full bg-[#141416]/[0.05] px-2.5 py-1 text-[12.5px] font-semibold tabular-nums">{items.length}</span>
                 </span>
-                <b className="mt-4 block text-[20px] font-semibold tracking-[-0.02em]">{c.t}</b>
                 <span className="mt-1 text-[13.5px] leading-snug text-heading/60">{c.d}</span>
                 <ul className="mt-3 flex min-h-0 flex-col gap-1 overflow-hidden text-[13px] text-heading/75">
                   {items.slice(0, 3).map((x) => <li key={x.id} className="truncate">· {x.t}</li>)}
