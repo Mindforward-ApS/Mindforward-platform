@@ -74,10 +74,13 @@ async function slimFromCookie() {
   return (await cookies()).get("mf-slim")?.value === "1";
 }
 
-/** Sidebar with the learner's real level for the card at the bottom (XP from gamification v1). */
+/** Sidebar with the learner's real level for the card at the bottom (XP from gamification v1). No XP in B2B (00 § 10k):
+ *  the card only shows in personal accounts, never in a company. */
 async function Side() {
   const ctx = await getAuthContext().catch(() => null);
-  const xp = ctx ? await getXpSummary(db(), ctx.user.id).catch(() => null) : null;
+  const orgId = ctx?.session.activeOrganizationId;
+  const org = orgId ? await db().organization.findUnique({ where: { id: orgId }, select: { type: true } }).catch(() => null) : null;
+  const xp = ctx && org?.type !== "BUSINESS" ? await getXpSummary(db(), ctx.user.id).catch(() => null) : null;
   return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} initialSlim={await slimFromCookie()} />;
 }
 
