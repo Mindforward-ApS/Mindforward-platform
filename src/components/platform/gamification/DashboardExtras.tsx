@@ -15,7 +15,7 @@ async function Load() {
   return (
     <>
       {review && <ReviewCard r={review} />}
-      <div className="rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-3"><TimeSaver minutes={saver.minutes} compact /></div>
+      <div className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-3"><TimeSaver minutes={saver.minutes} compact /></div>
     </>
   );
 }
@@ -23,7 +23,7 @@ async function Load() {
 export function DashboardExtras() {
   return (
     // The time saver's place is kept while it loads, so the cards above it don't jump (Marco 2026-12-09).
-    <Suspense fallback={<div aria-hidden className="rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-3"><div className="h-11" /></div>}>
+    <Suspense fallback={<div aria-hidden className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-3"><div className="h-11" /></div>}>
       <Load />
     </Suspense>
   );

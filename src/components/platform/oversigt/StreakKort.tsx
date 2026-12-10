@@ -4,7 +4,7 @@ const DAYS = ["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"];
 
 export function StreakKort({ streak, week }: { streak: number; week: boolean[] }) {
   return (
-    <section data-gami data-tour="streak" aria-label="Dage i træk" className="flex items-center gap-4 rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3 [@media(max-height:800px)]:py-2">
+    <section data-gami data-tour="streak" aria-label="Dage i træk" className="flex items-center gap-4 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3 [@media(max-height:800px)]:py-2">
       <div className="flex shrink-0 items-center gap-2.5">
         <img src="/img/flamme.webp" alt="" className="h-9 w-auto" />
         <span className="leading-tight"><b className="block text-[22px] font-bold tabular-nums">{streak}</b><span className="text-[12px] text-heading/60">{streak === 1 ? "dag" : "dage"} i træk</span></span>

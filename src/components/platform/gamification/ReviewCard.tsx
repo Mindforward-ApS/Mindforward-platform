@@ -36,7 +36,7 @@ export function ReviewCard({ r }: { r: DueReview }) {
     }
   };
   return (
-    <section aria-labelledby="rv-title" className="rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4" data-testid="gentagelse">
+    <section aria-labelledby="rv-title" className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4" data-testid="gentagelse">
       <div className="flex items-start gap-3">
         <Image src="/img/sofia-avatar.webp" alt="" width={40} height={40} className="size-10 shrink-0 rounded-full object-cover" />
         <div className="min-w-0 flex-1">

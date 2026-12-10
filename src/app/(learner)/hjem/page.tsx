@@ -17,7 +17,7 @@ import { guardPage } from "@/server/auth/page-guard";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 // Secondary button (Marco 2026-12-09: "hænger ikke sammen"): like the arrows and the Værktøjer switch, white with a thin
 // grey edge, dark text, 8 px corners. Orange is kept for the one main action.
 const OUTLINE = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[13px] font-semibold text-[#141416] transition hover:border-[#141416]/25 hover:bg-[#f7f7f8]";
@@ -65,7 +65,7 @@ async function Content() {
           <div className="mt-[clamp(6px,1.3vh,12px)] flex min-h-0 flex-1 flex-col gap-[clamp(6px,1.3vh,12px)]">
             {/* Dagens øvelse fills the free height in the column, so there is no gap at the bottom (Marco 2026-12-09). */}
             <div data-tour="dagens-oevelse" className={`${CARD} flex min-h-[64px] flex-1 items-center gap-x-4 p-3`}>
-              <span className="relative aspect-[124/72] w-[clamp(96px,9vw,160px)] shrink-0 self-center overflow-hidden rounded-[12px] [@media(max-height:800px)]:hidden"><Image src="/img/kort-mails.webp" alt="" fill sizes="160px" className="object-cover" /></span>
+              <span className="relative aspect-[124/72] w-[clamp(96px,9vw,160px)] shrink-0 self-center overflow-hidden rounded-[6px] [@media(max-height:800px)]:hidden"><Image src="/img/kort-mails.webp" alt="" fill sizes="160px" className="object-cover" /></span>
               <span className="min-w-[150px] flex-1 self-center leading-tight"><b className="block text-[18px] font-semibold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
             </div>
             <div data-tour="fra-leder" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-4`}>

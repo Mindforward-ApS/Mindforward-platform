@@ -35,7 +35,7 @@ export function Laeringstid() {
   const arrow = (on: boolean) => `grid size-6 place-items-center rounded-[7px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
 
   return (
-    <section data-tour="laeringstid" aria-label="Læringstid pr. uge" className="flex h-full min-h-[150px] min-w-0 flex-col rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(10px,1.6vh,16px)]">
+    <section data-tour="laeringstid" aria-label="Læringstid pr. uge" className="flex h-full min-h-[150px] min-w-0 flex-col rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(10px,1.6vh,16px)]">
       <div className="flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-1.5 text-[16px] font-semibold tracking-[-0.01em]">
           Læringstid

@@ -66,7 +66,7 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
   };
 
   return (
-    <section aria-label="Mød Sofia" className="relative flex h-full min-h-[150px] gap-[clamp(12px,2vw,28px)] overflow-hidden rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(18px,2.6vh,28px)] text-heading">
+    <section aria-label="Mød Sofia" className="relative flex h-full min-h-[150px] gap-[clamp(12px,2vw,28px)] overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(18px,2.6vh,28px)] text-heading">
       {/* Left: headline, Sofia's answer and the input bar. Right: Sofia in full figure, as in the lessons (Marco
           2026-12-10), standing on the bottom edge beside the send button. */}
       <div className="relative flex min-w-0 flex-1 flex-col">
