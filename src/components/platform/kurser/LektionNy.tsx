@@ -186,12 +186,12 @@ export function LektionNy({ v }: { v: LektionView }) {
 
       <div className="flex shrink-0 items-center gap-3 rounded-[16px] border bg-pf-white px-3 py-2.5" style={{ borderColor: LINE }}>
         {at > 0 && step.kind !== "done" ? (
-          <button type="button" onClick={() => go(-1)} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+          <button type="button" onClick={() => go(-1)} className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
             <ArrowLeftIcon size={15} weight="bold" aria-hidden />
             Tilbage
           </button>
         ) : (
-          <Link href={v.course.href} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+          <Link href={v.course.href} className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
             <ArrowLeftIcon size={15} weight="bold" aria-hidden />
             {v.course.title}
           </Link>
@@ -202,7 +202,7 @@ export function LektionNy({ v }: { v: LektionView }) {
           </p>
         </div>
         {step.kind === "done" ? (
-          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-11 items-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white hover:brightness-110" style={{ background: ORANGE_AA }}>
+          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-11 items-center gap-2 rounded-[10px] px-6 text-[14px] font-semibold text-pf-white hover:brightness-110" style={{ background: ORANGE_AA }}>
             {v.next ? "Næste lektion" : "Til kurset"}
             <ArrowRightIcon size={15} weight="bold" aria-hidden />
           </Link>
@@ -212,7 +212,7 @@ export function LektionNy({ v }: { v: LektionView }) {
             onClick={() => (blocked ? setNudge((n) => n + 1) : go(1))}
             aria-disabled={blocked ? true : undefined}
             aria-describedby={blocked ? "ln-reason" : undefined}
-            className={`inline-flex h-11 items-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-110"}`}
+            className={`inline-flex h-11 items-center gap-2 rounded-[10px] px-6 text-[14px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-110"}`}
             style={{ background: ORANGE_AA }}
           >
             {steps[at + 1]?.kind === "done" ? "Afslut lektionen" : "Fortsæt"}
@@ -380,16 +380,16 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
 
       {!s.outcome && (
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#141416] px-5 text-[14px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
+          <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#141416] px-5 text-[14px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
             {choose ? "Tjek mit svar" : s.checked ? "Det er med" : s.grading ? "Sofia læser dit svar …" : s.grade ? "Få ny feedback" : "Få feedback fra Sofia"}
           </button>
           {s.hints < 2 && (
-            <button type="button" onClick={() => set({ hints: s.hints + 1 })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#141416]/20 px-4 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+            <button type="button" onClick={() => set({ hints: s.hints + 1 })} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[#141416]/20 px-4 text-[14px] font-semibold hover:bg-[#f7f7f8]">
               <LightbulbIcon size={15} /> Få et hint
             </button>
           )}
           {canSolution && (
-            <button type="button" onClick={() => set({ outcome: "loesning", hints: 3, pick: b.answer ?? s.pick })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#141416]/20 px-4 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+            <button type="button" onClick={() => set({ outcome: "loesning", hints: 3, pick: b.answer ?? s.pick })} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[#141416]/20 px-4 text-[14px] font-semibold hover:bg-[#f7f7f8]">
               Vis et eksempel på en god løsning
             </button>
           )}
