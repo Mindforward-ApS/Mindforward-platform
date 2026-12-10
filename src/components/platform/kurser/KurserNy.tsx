@@ -80,7 +80,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
               kursus={current.kursus.title}
               tool={current.kursus.tool}
               nr={current.m.nr}
-              className="h-full w-[42%] shrink-0 rounded-[14px] ring-1 ring-white/10"
+              className="aspect-[16/9] h-full shrink-0 rounded-[14px] ring-1 ring-white/10"
             />
             <span className="min-w-0 flex-1">
               <span className="block text-[12px] font-semibold tracking-[0.06em] text-[#ffb27a] uppercase">

@@ -5,7 +5,19 @@ import { BrandIcon } from "@/components/ui/brand-icon";
 const STAGE = "radial-gradient(120% 70% at 85% 0%, oklch(0.42 0.08 32 / 0.55), transparent 70%), linear-gradient(160deg, #2e1f1c 0%, #201613 55%, #1a0f0c 100%)";
 const ORANGE_TEXT = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
+// Modules with a cover picture (Marco 2026-12-10): public/img/moduler/<tool>-<nr>.webp. The rest keep the brown field.
+const COVERS = new Set(["chatgpt-1", "claude-1", "copilot-1"]);
+
 export function ModulFelt({ kursus, tool, nr, muted = false, className = "" }: { kursus: string; tool: "chatgpt" | "claude" | "copilot" | null; nr: number; muted?: boolean; className?: string }) {
+  const cover = tool && COVERS.has(`${tool}-${nr}`) ? `/img/moduler/${tool}-${nr}.webp` : null;
+  if (cover) {
+    return (
+      <span aria-hidden className={`${className.includes("absolute") ? "" : "relative"} block overflow-hidden bg-[#f4f4f6] ${muted ? "opacity-70" : ""} ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static WebP from /public */}
+        <img src={cover} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />
+      </span>
+    );
+  }
   return (
     <span aria-hidden className={`${className.includes("absolute") ? "" : "relative"} block overflow-hidden ${muted ? "opacity-70 grayscale-[0.4]" : ""} ${className}`} style={{ background: STAGE }}>
       <span className="absolute top-2.5 left-3 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.04em] text-white/80 uppercase">
