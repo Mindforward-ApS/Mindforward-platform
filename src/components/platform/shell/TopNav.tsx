@@ -55,7 +55,7 @@ function Menu({ open, onClose, children, className = "", tour }: { open: boolean
     return () => { document.removeEventListener("mousedown", down); document.removeEventListener("keydown", key); };
   }, [open, onClose]);
   if (!open) return null;
-  return <div ref={ref} data-tour={tour} className={`absolute top-[calc(100%+10px)] z-50 min-w-[220px] rounded-[14px] border border-[#e6e6e9] bg-pf-white p-1.5 shadow-[0_18px_40px_-16px_rgba(20,20,22,.25)] ${className}`}>{children}</div>;
+  return <div ref={ref} data-tour={tour} className={`absolute top-[calc(100%+10px)] z-50 min-w-[220px] rounded-[10px] border border-[#e6e6e9] bg-pf-white p-1.5 shadow-[0_18px_40px_-16px_rgba(20,20,22,.25)] ${className}`}>{children}</div>;
 }
 
 function MenuLink({ i, onClick }: { i: Item; onClick: () => void }) {
@@ -187,9 +187,9 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
                 <>
                   <div className="my-1 h-px bg-[#141416]/[0.06]" />
                   <p className="px-3 pb-1 pt-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#141416]/45">Skift profil (preview)</p>
-                  <div className="mx-1.5 mb-1 flex rounded-full bg-[#141416]/[0.05] p-1">
+                  <div className="mx-1.5 mb-1 flex rounded-[8px] bg-[#141416]/[0.05] p-1">
                     {([["medarbejder", "Medarbejder", !user.isCompanyAdmin], ["admin", "Admin", user.isCompanyAdmin]] as const).map(([k, t, on]) => (
-                      <a key={k} href={`/api/dev/rolle?til=${k}`} className={`flex h-8 flex-1 items-center justify-center rounded-full text-[13px] font-semibold ${on ? "text-pf-white" : "text-[#141416]/70 hover:text-[#141416]"}`} style={on ? { background: ORANGE } : undefined}>{t}</a>
+                      <a key={k} href={`/api/dev/rolle?til=${k}`} className={`flex h-8 flex-1 items-center justify-center rounded-[6px] text-[13px] font-semibold ${on ? "text-pf-white" : "text-[#141416]/70 hover:text-[#141416]"}`} style={on ? { background: ORANGE } : undefined}>{t}</a>
                     ))}
                   </div>
                 </>
@@ -300,10 +300,10 @@ export function SideNav({ logo, level, initialSlim = false }: { logo: ReactNode;
         {level && !slim && (
           <>
           {/* Orange card like Marco's reference (2026-12-07): title, a line, white pill button. */}
-          <div data-gami className="relative mb-3 overflow-hidden rounded-[18px] p-4 text-white shadow-[0_14px_30px_-14px_rgba(236,51,59,.6)]" style={{ background: "radial-gradient(120% 90% at 100% 0%, rgba(255,197,66,.55) 0%, transparent 60%), linear-gradient(160deg, #FF8A3D 0%, #F2602F 55%, #E2453A 100%)" }}>
+          <div data-gami className="relative mb-3 overflow-hidden rounded-[10px] p-4 text-white shadow-[0_14px_30px_-14px_rgba(236,51,59,.6)]" style={{ background: "radial-gradient(120% 90% at 100% 0%, rgba(255,197,66,.55) 0%, transparent 60%), linear-gradient(160deg, #FF8A3D 0%, #F2602F 55%, #E2453A 100%)" }}>
             <b className="block text-[17px] font-bold leading-tight">{level.level}</b>
             <span className="mt-1 block text-[12.5px] leading-snug text-white/85">{level.next ? `${level.next.minXp - level.xp} XP til ${level.next.title}` : "Du har nået højeste niveau"}</span>
-            <Link href="/praestationer" data-keep-light className="mt-3.5 flex h-10 items-center justify-center gap-1.5 rounded-full bg-white text-[13.5px] font-semibold text-[#E2453A] transition hover:bg-white/90">Se præstationer<ArrowUpIcon size={14} weight="bold" /></Link>
+            <Link href="/praestationer" data-keep-light className="mt-3.5 flex h-10 items-center justify-center gap-1.5 rounded-[8px] bg-white text-[13.5px] font-semibold text-[#E2453A] transition hover:bg-white/90">Se præstationer<ArrowUpIcon size={14} weight="bold" /></Link>
           </div>
           </>
         )}

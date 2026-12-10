@@ -97,7 +97,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
                   <span className="block h-full rounded-full" style={{ background: BAR, width: `${Math.max(current.p, 3)}%` }} />
                 </span>
                 <span
-                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white transition group-hover:-translate-y-px"
+                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-white transition group-hover:-translate-y-px"
                   style={{ background: ORANGE }}
                 >
                   <PlayIcon size={14} weight="fill" />

@@ -38,7 +38,7 @@ export function KursusNy({ k }: { k: KursusSummary }) {
             </span>
             <span className="shrink-0 text-[13px] font-semibold tabular-nums">{p}% gennemført</span>
             {next && (
-              <Link href={`/forloeb/${k.slug}/${next.key}`} className="inline-flex h-9 shrink-0 items-center rounded-full px-4 text-[13px] font-semibold text-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>
+              <Link href={`/forloeb/${k.slug}/${next.key}`} className="inline-flex h-9 shrink-0 items-center rounded-[8px] px-4 text-[13px] font-semibold text-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>
                 {n ? "Fortsæt" : "Start"}
               </Link>
             )}
