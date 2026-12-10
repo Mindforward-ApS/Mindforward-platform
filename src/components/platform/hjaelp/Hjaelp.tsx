@@ -103,7 +103,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
             })}
           </div>
         </div>
-        <Image src="/img/chat-robot.webp" alt="Miwa" width={256} height={256} priority className="absolute top-1/2 right-[1%] h-[136px] w-auto -translate-y-1/2 drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
+        <Image src="/img/chat-robot.webp" alt="Miwa" width={256} height={256} priority className="absolute top-1/2 right-[5%] h-[150px] w-auto -translate-y-1/2 drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
       </section>
 
       {/* Topics */}
