@@ -39,34 +39,31 @@ async function Content() {
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
     <div data-pf-cream data-pf-dash className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
-      {/* Mød Sofia in the left half, where the "Fortsæt lektion" card was; she answers in the card (Marco 2026-12-06).
-          weekMinutes = this week's example total in Læringstid. */}
-      <div className="grid min-h-[140px] flex-[1000_1_0%] gap-5 lg:max-h-[250px] lg:grid-cols-[1.75fr_1fr]">
-        <div data-tour="miwa-kort" className="min-h-[150px]"><SofiaKort k={{ course: first.course, done: 0, total: first.total, nextTitle: first.title, nextHref: first.href, weekMinutes: 145 }} /></div>
-        {/* Learning time per week, beside the Miwa card and above I dag (Marco 2026-12-06). */}
-        <div className="hidden min-h-[150px] min-w-0 lg:block lg:pl-5"><Laeringstid /></div>
-      </div>
-
-      {/* One grid for both columns (Marco 2026-12-09, no jump on load): left = Mine kurser, a free row, Værktøjer and a
-          free row of the same height (Mine kurser → Værktøjer = Værktøjer → bottom, Marco 2026-12-06). I dag spans the
-          first three rows, so it ends exactly level with Værktøjer, and Dagens øvelse takes the free height. */}
-      <div className="grid flex-[1_0_auto] gap-5 lg:grid-cols-[1.75fr_1fr] lg:grid-rows-[auto_minmax(20px,1fr)_auto_minmax(20px,1fr)] lg:gap-y-0">
-        {/* Mine kurser: one box with arrows, two course cards per view (Marco 2026-12-06 reference, no book icon). */}
-        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-          <MineKurserNy kurser={visibleKurser(tool).map(summary)} />
-        </div>
-        <div className="min-w-0 lg:col-start-1 lg:row-start-3">
-          <Vaerktoejer />
+      {/* Two columns that each fill the window (Marco 2026-12-10: Mine kurser lower, more room for Mød Sofia so her
+          answers can be read). Left: Mød Sofia takes all free height, then Mine kurser and Værktøjer. Right: Læringstid,
+          the streak and I dag, where Dagens øvelse takes the free height. Both columns end at the same line. */}
+      <div className="grid gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[1.75fr_1fr] lg:pb-[clamp(8px,2.2vh,20px)]">
+        <div className="flex min-w-0 flex-col gap-[clamp(10px,2.2vh,20px)] lg:min-h-0">
+          <div data-tour="miwa-kort" className="min-h-[170px] lg:min-h-0 lg:flex-1"><SofiaKort k={{ course: first.course, done: 0, total: first.total, nextTitle: first.title, nextHref: first.href, weekMinutes: 145 }} /></div>
+          {/* Mine kurser: low cards with the picture on the left (Marco 2026-12-10). */}
+          <div className="min-w-0 shrink-0">
+            <MineKurserNy slim kurser={visibleKurser(tool).map(summary)} />
+          </div>
+          <div className="min-w-0 shrink-0">
+            <Vaerktoejer />
+          </div>
         </div>
 
         {/* I dag */}
-        <section className="flex min-h-0 flex-col lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:border-l lg:border-[#141416]/10 lg:pl-5">
+        <section className="flex min-h-0 flex-col lg:border-l lg:border-[#141416]/10 lg:pl-5">
+          {/* Learning time per week, above the streak and I dag (Marco 2026-12-06). */}
+          <div className="mb-[clamp(10px,2vh,20px)] hidden h-[clamp(170px,calc(100svh-640px),300px)] min-w-0 shrink-0 lg:block"><Laeringstid /></div>
           {/* Streak in full size under Læringstid; I dag moves down under it (Marco 2026-12-07). */}
           <div className="mb-[clamp(10px,2vh,20px)] hidden lg:block"><StreakKort streak={streak} week={week} /></div>
           <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">I dag</h2>
           <div className="mt-[clamp(6px,1.3vh,12px)] flex min-h-0 flex-1 flex-col gap-[clamp(6px,1.3vh,12px)]">
             {/* Dagens øvelse fills the free height in the column, so there is no gap at the bottom (Marco 2026-12-09). */}
-            <div data-tour="dagens-oevelse" className={`${CARD} flex min-h-0 flex-1 items-center gap-x-4 p-3`}>
+            <div data-tour="dagens-oevelse" className={`${CARD} flex min-h-[64px] flex-1 items-center gap-x-4 p-3`}>
               <span className="relative aspect-[124/72] w-[clamp(96px,9vw,160px)] shrink-0 self-center overflow-hidden rounded-[12px] [@media(max-height:800px)]:hidden"><Image src="/img/kort-mails.webp" alt="" fill sizes="160px" className="object-cover" /></span>
               <span className="min-w-[150px] flex-1 self-center leading-tight"><b className="block text-[18px] font-semibold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
             </div>

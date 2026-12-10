@@ -14,7 +14,7 @@ const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 export interface KursusKort { slug: string; t: string; img: string; done: number; total: number; min: number; stars: number; locked: boolean; href: string; /** Modulkort uden billede (de nye kurser): det brune felt med nummeret i stedet. */ felt?: ReactNode }
 
 // title / tour / perView let Præstationer reuse the same look for "Dine forløb" (Marco 2026-12-06).
-export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-kurser", perView = 2, fit = false, moreHref = "/forloeb" }: { courses: KursusKort[]; title?: string; tour?: string; perView?: 2 | 3; fit?: boolean; moreHref?: string }) {
+export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-kurser", perView = 2, fit = false, moreHref = "/forloeb", slim = false }: { courses: KursusKort[]; title?: string; tour?: string; perView?: 2 | 3; fit?: boolean; moreHref?: string; /** Low cards: picture on the left (dashboard, Marco 2026-12-10: more room for Mød Sofia). */ slim?: boolean }) {
   // fit = used inside Præstationer's grid (the row there follows the cards' own height; whole 16:9 pictures).
   // Three per view = a shorter lessons/time line so the percent stays inside.
   const compact = perView === 3;
@@ -42,6 +42,18 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
       <ul ref={row} onScroll={onScroll} className={`mt-[clamp(8px,1.4vh,14px)] grid snap-x snap-mandatory ${perView === 3 ? "auto-cols-[calc((100%-2rem)/3)]" : "auto-cols-[calc((100%-1rem)/2)]"} grid-flow-col gap-4 overflow-x-auto [scrollbar-width:none] ${fit ? "min-h-0 flex-1" : ""}`}>
         {courses.map((k) => {
           const p = k.total ? Math.round((k.done / k.total) * 100) : 0, done = k.done >= k.total, on = saved.includes(k.slug);
+          if (slim) return (
+            <li key={k.slug} className="min-w-0 snap-start">
+              <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full items-center gap-3 rounded-[14px] border border-[#ececef] bg-pf-white p-2 transition hover:border-[#FF7A2F]/50">
+                <span className="relative aspect-[16/9] w-[clamp(96px,8.5vw,132px)] shrink-0 overflow-hidden rounded-[9px]">{k.felt ?? <Image src={k.img} alt="" fill sizes="132px" className="object-cover" />}</span>
+                <span className="flex min-w-0 flex-1 flex-col gap-1.5 pr-1">
+                  <span className="flex items-center gap-2"><b className="min-w-0 flex-1 truncate text-[14.5px] font-semibold">{k.t}</b><b className="shrink-0 text-[13px] tabular-nums">{p}%</b></span>
+                  <span className="block h-1.5 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
+                  <span className="truncate text-[12.5px] text-heading/65">{k.total} lektioner · {k.min} min</span>
+                </span>
+              </Link>
+            </li>
+          );
           return (
             <li key={k.slug} className={`relative min-w-0 snap-start ${fit ? "min-h-0" : ""}`}>
               <Link href={k.locked ? "/forloeb" : k.href} className={`group flex h-full flex-col rounded-[14px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#FF7A2F]/50`}>

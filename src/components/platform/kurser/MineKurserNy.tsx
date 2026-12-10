@@ -14,12 +14,14 @@ export function MineKurserNy({
   tour,
   perView,
   fit,
+  slim,
 }: {
   kurser: KursusSummary[];
   title?: string;
   tour?: string;
   perView?: 2 | 3;
   fit?: boolean;
+  slim?: boolean;
 }) {
   const done = useGennemfoert();
   const cards = modulerIRaekkefoelge(kurser).map(({ kursus: k, m }) => {
@@ -39,5 +41,5 @@ export function MineKurserNy({
       felt: <ModulFelt kursus={k.title} tool={k.tool} nr={m.nr} muted={ready.length === 0} className="absolute inset-0" />,
     };
   });
-  return <MineKurserBoks courses={cards} title={title} tour={tour} perView={perView} fit={fit} />;
+  return <MineKurserBoks courses={cards} title={title} tour={tour} perView={perView} fit={fit} slim={slim} />;
 }
