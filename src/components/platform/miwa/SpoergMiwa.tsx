@@ -48,7 +48,7 @@ function MiwaFace({ size }: { size: number }) {
   return (
     // No frame around Miwa (Marco 2026-12-01).
     <span className="grid shrink-0 place-items-center" style={{ width: size, height: size }}>
-      <Image src="/img/miwa-star.webp" alt="" width={size} height={size} className="h-full w-auto object-contain" />
+      <Image src="/img/chat-robot.webp" alt="" width={size} height={size} className="h-full w-auto object-contain" />
     </span>
   );
 }

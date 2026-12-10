@@ -39,7 +39,7 @@ const AUTO_MS = 3800; // each step plays by itself; hover the bubble or press pa
 function Face({ who, size }: { who: Who; size: number }) {
   return who === "sofia"
     ? <Image src="/img/sofia-avatar.webp" alt="Sofia" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-[#FF7A2F]/60" style={{ width: size, height: size }} />
-    : <span className="grid shrink-0 place-items-center rounded-full bg-[#fff1e6] ring-2 ring-[#FF7A2F]/60" style={{ width: size, height: size }}><Image src="/img/miwa-star.webp" alt="Miwa" width={size} height={size} className="h-[86%] w-auto" /></span>;
+    : <span className="grid shrink-0 place-items-center rounded-full bg-[#fff1e6] ring-2 ring-[#FF7A2F]/60" style={{ width: size, height: size }}><Image src="/img/chat-robot.webp" alt="Miwa" width={size} height={size} className="h-[86%] w-auto" /></span>;
 }
 
 const find = (target?: string) => (target ? document.querySelector(target.startsWith("css:") ? target.slice(4) : `[data-tour="${target}"]`) : null);

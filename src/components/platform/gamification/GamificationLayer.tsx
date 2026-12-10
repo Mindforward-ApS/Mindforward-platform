@@ -116,7 +116,7 @@ function Scene({ item, calm, onDone }: { item: QueueItem; calm: boolean; onDone:
         </div>
       )}
       <div role="dialog" aria-modal="true" aria-labelledby="gm-scene-title" aria-describedby="gm-scene-desc" className="relative w-full max-w-[420px] rounded-[10px] bg-pf-white px-8 pb-7 pt-9 text-center text-heading">
-        <Image src="/img/miwa-star.webp" alt="Miwa" width={72} height={72} className="absolute -top-9 right-6 size-[72px] object-contain" />
+        <Image src="/img/chat-robot.webp" alt="Miwa" width={72} height={72} className="absolute -top-9 right-6 size-[72px] object-contain" />
         <div ref={badge} className={`mx-auto grid w-fit place-items-center ${calm ? "" : "gm-pop"}`}>
           {isLevel ? <span className="grid size-[104px] place-items-center rounded-full text-pf-white" style={{ background: ORANGE_AA }}><TrophyIcon size={46} weight="fill" /></span> : <HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={104} />}
         </div>

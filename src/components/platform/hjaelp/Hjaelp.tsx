@@ -103,7 +103,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
             })}
           </div>
         </div>
-        <Image src="/img/miwa-star.webp" alt="Miwa" width={200} height={216} priority className="absolute -bottom-[34px] right-[5%] h-[200px] w-auto drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
+        <Image src="/img/chat-robot.webp" alt="Miwa" width={256} height={256} priority className="absolute top-1/2 right-[1%] h-[136px] w-auto -translate-y-1/2 drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
       </section>
 
       {/* Topics */}
@@ -133,7 +133,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
                   <Link href={g.href} className="group flex flex-1 items-center gap-4 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
                     <span className="relative h-[64px] w-[112px] shrink-0 overflow-hidden rounded-[10px]" style={g.img === "miwa" ? { background: BROWN } : undefined}>
                       {g.img === "miwa"
-                        ? <Image src="/img/miwa-star.webp" alt="" width={74} height={80} className="absolute -bottom-2 left-1/2 h-[66px] w-auto -translate-x-1/2" />
+                        ? <Image src="/img/chat-robot.webp" alt="" width={128} height={128} className="absolute top-1/2 left-1/2 h-[52px] w-auto -translate-x-1/2 -translate-y-1/2" />
                         : <Image src={g.img} alt="" fill sizes="112px" className="object-cover" />}
                       <span className="absolute bottom-1.5 right-1.5 rounded-[6px] bg-[rgba(32,22,19,.72)] px-1.5 py-px text-[11px] font-semibold tabular-nums text-pf-white">{g.dur}</span>
                     </span>
