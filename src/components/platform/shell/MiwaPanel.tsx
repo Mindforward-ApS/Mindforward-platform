@@ -52,11 +52,11 @@ export function MiwaButton() {
     if (!open) return;
     const measure = () => {
       const sofia = document.querySelector('[data-tour="miwa-kort"]')?.getBoundingClientRect();
-      const main = document.querySelector("[data-pf-main]")?.getBoundingClientRect();
-      const right = main ? Math.max(16, window.innerWidth - main.right + 32) : 32;
-      setPlace(sofia && sofia.height > 0
-        ? { top: sofia.top, right: 0, bottom: 0, width: right + 460 }
-        : { top: 72, right: 0, bottom: 0, width: right + 460 });
+      // The right-hand column's cards start 20 px inside the column (pl-5); the panel reaches 8 px past them.
+      const col = document.querySelector("[data-miwa-cover]")?.getBoundingClientRect();
+      setPlace(sofia && sofia.height > 0 && col && col.width > 0
+        ? { top: sofia.top, right: 0, bottom: 0, width: window.innerWidth - (col.left + 20 - 8) }
+        : { top: 72, right: 0, bottom: 0, width: 492 });
     };
     measure();
     window.addEventListener("resize", measure);

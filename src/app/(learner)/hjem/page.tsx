@@ -52,7 +52,7 @@ async function Content() {
         </div>
 
         {/* I dag */}
-        <section className="flex min-h-0 flex-col lg:border-l lg:border-[#141416]/10 lg:pl-5">
+        <section data-miwa-cover className="flex min-h-0 flex-col lg:border-l lg:border-[#141416]/10 lg:pl-5">
           {/* Learning time per week, above the streak and I dag (Marco 2026-12-06); the same height as before (max 250 px). */}
           <div className="mb-[clamp(10px,2.2vh,20px)] hidden h-[clamp(140px,calc(100svh-650px),250px)] min-w-0 shrink-0 lg:block"><Laeringstid /></div>
           {/* Streak in full size under Læringstid; I dag moves down under it (Marco 2026-12-07). */}
