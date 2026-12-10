@@ -18,8 +18,8 @@ export interface TilDigRow {
 
 export function TilDig({ rows, children }: { rows: TilDigRow[]; children?: ReactNode }) {
   return (
-    <div data-tour="til-dig" className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white">
-      <ul className="min-h-0 flex-1 overflow-hidden px-3.5">
+    <div data-tour="til-dig" className="flex flex-col overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white">
+      <ul className="px-3.5">
         {rows.map((r) => {
           const body = (
             <>
