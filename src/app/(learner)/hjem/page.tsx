@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { MineKurserNy } from "@/components/platform/kurser/MineKurserNy";
 import { chosenTool, summary, visibleKurser } from "@/server/kurser/catalog";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
@@ -18,9 +19,6 @@ import { guardPage } from "@/server/auth/page-guard";
 export const metadata: Metadata = { title: "Dashboard" };
 
 const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
-// Secondary button (Marco 2026-12-09: "hænger ikke sammen"): like the arrows and the Værktøjer switch, white with a thin
-// grey edge, dark text, 8 px corners. Orange is kept for the one main action.
-const OUTLINE = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[13px] font-semibold text-[#141416] transition hover:border-[#141416]/25 hover:bg-[#f7f7f8]";
 
 // Dashboard (Marco 2026-12-02 reference; 2026-12-06: no greeting, the Fortsæt lektion card replaced by the Miwa chat
 // card): Miwa chat card, then Mine kurser and I dag side by side. Course data = the example courses on Kurser; "Fra din leder" is example content.
@@ -68,9 +66,25 @@ async function Content() {
               <span className="relative aspect-[124/72] w-[clamp(96px,9vw,160px)] shrink-0 self-center overflow-hidden rounded-[6px] [@media(max-height:800px)]:hidden"><Image src="/img/kort-mails.webp" alt="" fill sizes="160px" className="object-cover" /></span>
               <span className="min-w-[150px] flex-1 self-center leading-tight"><b className="block text-[18px] font-semibold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
             </div>
-            <div data-tour="fra-leder" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-4`}>
-              <span className="min-w-[180px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Fra din leder</b><b className="mt-1 block text-[14.5px]">Gennemfør lektion {first.nr} i {first.course}</b><span className="mt-0.5 block text-[13px] text-heading/65">En del af jeres AI-kompetenceforløb for teamet.</span></span>
-              <Link href={first.href} className={OUTLINE}>Inden fredag</Link>
+            {/* Fra din leder as a message thread (Marco 2026-12-10: "ligesom en notifikationstråd"): who wrote it and
+                when, the message, and the lesson it points to as an attachment with the deadline. Example content until
+                leaders can send assignments. */}
+            <div data-tour="fra-leder" className={`${CARD} flex flex-col gap-2.5 p-3.5`}>
+              <div className="flex items-center justify-between gap-2">
+                <b className="text-[15px] font-semibold">Fra din leder</b>
+                <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[#A93A0C]"><span aria-hidden className="size-1.5 rounded-full bg-[#FF7A2F]" />1 ny</span>
+              </div>
+              <div className="flex gap-2.5">
+                <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#141416] text-[12px] font-semibold text-white">MH</span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[12.5px] leading-none"><b className="font-semibold">Mette Holm</b> <span className="text-heading/50">· Din leder · i går</span></p>
+                  <p className="mt-1.5 rounded-[8px] rounded-tl-[2px] bg-[#f4f4f6] px-3 py-2 text-[13.5px] leading-snug">Tag lige lektion {first.nr} inden fredag. Den er en del af teamets AI-forløb.</p>
+                  <Link href={first.href} className="mt-2 flex items-center gap-2.5 rounded-[8px] border border-[#e6e6e9] px-2.5 py-2 transition hover:border-[#141416]/25 hover:bg-[#f7f7f8]">
+                    <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-semibold">{first.nr} {first.title}</b><span className="text-[12px] text-heading/55">{first.course} · frist fredag</span></span>
+                    <ArrowRightIcon size={14} weight="bold" className="shrink-0 text-heading/60" />
+                  </Link>
+                </div>
+              </div>
             </div>
             {/* Gamification v1: Miwa's review question (when due) and the time saver. */}
             <div data-gami className="contents"><DashboardExtras /></div>
