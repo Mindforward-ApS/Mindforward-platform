@@ -59,14 +59,14 @@ export function AdoptionCard({ a }: { a: SideAdoption }) {
     });
 
   return (
-    <div data-tour="ai-adoption" className="relative mb-3 overflow-hidden rounded-[10px] border border-white/15 px-3.5 pt-2.5 pb-1.5 text-pf-white/75">
+    <div data-tour="ai-adoption" className="relative mb-5 overflow-hidden rounded-[10px] border border-white/15 px-3.5 py-2.5 text-pf-white/75">
       {step !== "done" ? (
         <>
           <span className="absolute top-2.5 right-3 text-[11.5px] font-semibold text-pf-white/45">{step + 1}/2</span>
           <b className="block pr-7 text-[14px] font-bold leading-snug">{STEPS[step].q}</b>
           <div role="group" aria-label="Dit svar" aria-busy={pending} className="-mx-2 mt-1.5 flex flex-col">
             {STEPS[step].choices.map((c) => (
-              <button key={c.v} type="button" disabled={pending} onClick={() => pick(c.v)} className="flex h-7 items-center rounded-[12px] px-2 text-left text-[13.5px] font-semibold text-pf-white/75 transition-colors hover:bg-pf-white/[0.06] hover:text-pf-white disabled:opacity-60">
+              <button key={c.v} type="button" disabled={pending} onClick={() => pick(c.v)} className="flex h-8 items-center rounded-[12px] px-2 text-left text-[13.5px] font-semibold text-pf-white/75 transition-colors hover:bg-pf-white/[0.06] hover:text-pf-white disabled:opacity-60">
                 {c.t}
               </button>
             ))}
