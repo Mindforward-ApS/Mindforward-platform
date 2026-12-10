@@ -175,3 +175,7 @@ Marco ≤ 2 timer/uge efter launch: 1-klik-godkendelse af indhold, læse daglig 
 - **Indtil Sofias bedømmelse er bygget** tjekker brugeren selv frie opgaver mod kriterierne (alle skal-kriterier; ved fire kriterier må ét af de øvrige mangle). "Vælg den bedste" tjekkes mod facit i koden.
 - **Niveautesten og planen bruger stadig de gamle kernemoduler**, indtil Nicholas og juristen har set Forstå AI.
 - **Midlertidigt:** gennemførte lektioner gemmes i browseren, ikke i databasen. Claude og Copilot står som "kommer snart" med indholdet fra strukturen.
+
+## 10k. Ingen XP i B2B (besluttet af Marco 10. dec. 2026)
+- **XP og XP-niveauerne (Nysgerrig, Prøver, Bruger, Automatør, Superbruger) er kun til B2C** (`Organization.type = PERSONAL`). I virksomheder (`BUSINESS`) vises de slet ikke, og admin kan heller ikke slå dem til.
+- Hvad der står i stedet for niveaukortet i sidebaren for B2B, er ikke besluttet endnu.
