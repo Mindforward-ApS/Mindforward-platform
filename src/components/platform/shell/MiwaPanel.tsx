@@ -51,7 +51,12 @@ export function MiwaButton() {
   return (
     <>
       <button type="button" data-tour="miwa" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="miwa-panel" aria-label="Spørg Miwa" title="Spørg Miwa" className={`grid size-10 place-items-center rounded-full transition ${open ? "bg-[#141416]/[0.08]" : "hover:bg-[#141416]/[0.06]"}`}>
-        <Image src="/img/miwa-robot.png" alt="" width={256} height={256} className="size-[30px]" />
+        {/* Two AI sparkles in the platform's orange gradient (Marco 2026-12-10). */}
+        <svg viewBox="0 0 24 24" className="size-[26px]" aria-hidden>
+          <defs><linearGradient id="aiStars" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFC542" /><stop offset=".5" stopColor="#FF7A2F" /><stop offset="1" stopColor="#EC333B" /></linearGradient></defs>
+          <path fill="url(#aiStars)" d="M10 3.5c.5 3.9 2.6 6 6.5 6.5-3.9.5-6 2.6-6.5 6.5-.5-3.9-2.6-6-6.5-6.5 3.9-.5 6-2.6 6.5-6.5Z" />
+          <path fill="url(#aiStars)" d="M18 13.5c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5Z" />
+        </svg>
       </button>
 
       {/* Panel from the right, under the top bar */}
