@@ -44,10 +44,10 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
           const p = k.total ? Math.round((k.done / k.total) * 100) : 0, done = k.done >= k.total, on = saved.includes(k.slug);
           if (slim) return (
             <li key={k.slug} className="min-w-0 snap-start">
-              <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full items-center gap-4 rounded-[14px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#FF7A2F]/50">
-                <span className="relative aspect-[16/9] w-[clamp(120px,10vw,160px)] shrink-0 overflow-hidden rounded-[10px]">{k.felt ?? <Image src={k.img} alt="" fill sizes="200px" className="object-cover" />}</span>
+              <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full items-center gap-[clamp(12px,1.6vw,20px)] rounded-[14px] border border-[#ececef] bg-pf-white p-3 transition hover:border-[#FF7A2F]/50">
+                <span className="relative aspect-[16/9] w-[clamp(150px,min(18vh,13vw),230px)] shrink-0 overflow-hidden rounded-[10px]">{k.felt ?? <Image src={k.img} alt="" fill sizes="200px" className="object-cover" />}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-2 pr-1">
-                  <b className="line-clamp-2 text-[15.5px] leading-snug font-semibold">{k.t}</b>
+                  <b className="line-clamp-2 text-[clamp(15px,2vh,17px)] leading-snug font-semibold">{k.t}</b>
                   <span className="block h-1.5 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
                   <span className="flex items-center gap-2 text-[13px] text-heading/65"><span className="min-w-0 flex-1 truncate">{k.total} lektioner · {k.min} min</span><b className="shrink-0 text-[13.5px] tabular-nums text-heading">{p}%</b></span>
                 </span>
