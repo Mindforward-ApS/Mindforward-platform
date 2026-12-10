@@ -42,12 +42,12 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
       <ul ref={row} onScroll={onScroll} className={`mt-[clamp(8px,1.4vh,14px)] grid snap-x snap-mandatory ${perView === 3 ? "auto-cols-[calc((100%-2rem)/3)]" : "auto-cols-[calc((100%-1rem)/2)]"} grid-flow-col gap-4 overflow-x-auto [scrollbar-width:none] ${fit ? "min-h-0 flex-1" : ""}`}>
         {courses.map((k) => {
           const p = k.total ? Math.round((k.done / k.total) * 100) : 0, done = k.done >= k.total, on = saved.includes(k.slug);
-          // Dashboard (fit): the card fills the height it is given; the picture takes what the text leaves (cropped,
-          // never stretched). Otherwise a low card with the picture on the left.
+          // Dashboard (fit): picture on top in its own 16:9 shape, so nothing is cut off (Marco 2026-12-10). Otherwise a
+          // low card with the picture on the left.
           if (slim && fit) return (
             <li key={k.slug} className="min-h-0 min-w-0 snap-start">
               <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full flex-col gap-2.5 rounded-[10px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#FF7A2F]/50">
-                <span className="relative min-h-[60px] w-full flex-1 overflow-hidden rounded-[6px]">{k.felt ?? <Image src={k.img} alt="" fill sizes="420px" className="object-cover" />}</span>
+                <span className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[6px]">{k.felt ?? <Image src={k.img} alt="" fill sizes="420px" className="object-cover" />}</span>
                 <span className="flex shrink-0 flex-col gap-1.5 px-0.5">
                   <b className="truncate text-[15.5px] font-semibold">{k.t}</b>
                   <span className="block h-1.5 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
