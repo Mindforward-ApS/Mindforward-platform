@@ -67,8 +67,8 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
 
   return (
     <section aria-label="Mød Sofia" className="relative flex h-full min-h-[150px] gap-[clamp(12px,2vw,28px)] overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(18px,2.6vh,28px)] text-heading">
-      {/* Left: headline, Sofia's answer and the input bar. Right: Sofia in full figure, as in the lessons (Marco
-          2026-12-10), standing on the bottom edge beside the send button. */}
+      {/* Left: headline, Sofia's answer and the input bar. Right: Sofia as in the lessons (Marco 2026-12-10), larger
+          (about 1.75× the card, Marco: "gør Sofia større"), from the top edge down, cut off at the card's bottom. */}
       <div className="relative flex min-w-0 flex-1 flex-col">
       <div className="relative">
         <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] transition-[font-size] duration-200 ${msg ? "text-[clamp(18px,2.6vh,24px)]" : "text-[clamp(22px,3.4vh,32px)]"}`} >Mød Sofia, din læringsmakker</h2>
@@ -106,7 +106,7 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
         </form>
       </div>
       </div>
-      <Image src="/img/sofia-4.webp" alt="" width={574} height={1800} priority className="pointer-events-none relative -mb-[clamp(18px,2.6vh,28px)] h-[calc(100%+clamp(18px,2.6vh,28px)-8px)] w-auto shrink-0 self-end select-none drop-shadow-[0_10px_24px_rgba(26,15,12,.18)]" />
+      <Image src="/img/sofia-4.webp" alt="" width={574} height={1800} priority className="pointer-events-none relative -mt-[calc(clamp(18px,2.6vh,28px)-14px)] -mb-[calc(var(--sofia-h)-100%-clamp(18px,2.6vh,28px)+14px)] h-[var(--sofia-h)] w-auto shrink-0 self-start select-none drop-shadow-[0_10px_24px_rgba(26,15,12,.18)]" style={{ ["--sofia-h" as string]: "calc((100% + 2 * clamp(18px, 2.6vh, 28px)) * 1.75)" }} />
     </section>
   );
 }
