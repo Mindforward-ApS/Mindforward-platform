@@ -346,10 +346,10 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
             const line = i > 0 && !on && MENU[i - 1].k !== tab;
             return (
               <button key={k} type="button" onClick={() => setTab(k)} aria-current={on ? "page" : undefined}
-                className={`relative flex min-h-[60px] flex-1 items-center gap-3.5 rounded-[10px] px-3.5 text-left transition ${on ? "bg-[#ffe9da]" : "hover:bg-[#f7f7f8]"}`}>
+                className={`relative flex min-h-[60px] flex-1 items-center gap-3.5 rounded-[10px] px-3.5 text-left transition ${on ? "bg-[#141416]/[0.06]" : "hover:bg-[#f7f7f8]"}`}>
                 {line && <span aria-hidden className="absolute inset-x-3.5 top-0 border-t border-[#f0f0f2]" />}
-                <Icon size={24} className={on ? "text-[#d9541e]" : ""} />
-                <span className="min-w-0 leading-tight"><b className={`block text-[14.5px] font-bold ${on ? "text-[#d9541e]" : ""}`}>{t}</b><span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{s}</span></span>
+                <Icon size={24} />
+                <span className="min-w-0 leading-tight"><b className={`block text-[14.5px] font-bold`}>{t}</b><span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{s}</span></span>
               </button>
             );
           })}
