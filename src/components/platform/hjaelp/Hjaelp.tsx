@@ -83,7 +83,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
   }
 
   return (
-    <div className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
+    <div className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
       <h1 className="sr-only">Hjælpecenter</h1>
 
       {/* Banner */}
@@ -112,10 +112,10 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
       <section className="shrink-0">
         <Head t="Udforsk hjælp efter emne" more="Se alle emner" onMore={showAll} />
         <div className="mt-2 grid grid-cols-6 gap-3">
-          {TOPICS.map(({ Icon, t, d, href }) => (
-            <Link key={t} href={href} className="group relative h-[124px] rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 pr-3.5 transition hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(32,22,19,.4)]">
-              <Icon size={26} weight="duotone" className="text-[#FF7A2F]" />
-              <b className="mt-1.5 block whitespace-nowrap text-[14px] font-bold tracking-[-0.01em]">{t}</b>
+          {TOPICS.map(({ t, d, href }) => (
+            // No icons (Marco 2026-12-10): title and line only, so the cards are lower and the page ends with a gap.
+            <Link key={t} href={href} className="group relative rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 pr-3.5 transition hover:-translate-y-px hover:border-[#141416]/30">
+              <b className="block whitespace-nowrap text-[14px] font-bold tracking-[-0.01em]">{t}</b>
               <span className="mt-0.5 block text-[12px] leading-snug text-heading/65">{d}</span>
             </Link>
           ))}
