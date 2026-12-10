@@ -19,7 +19,9 @@ export interface TilDigRow {
   isNew?: boolean;
 }
 
-export function TilDig({ rows, children }: { rows: TilDigRow[]; children?: ReactNode }) {
+export function TilDig({ rows: all, max = 4, children }: { rows: TilDigRow[]; max?: number; children?: ReactNode }) {
+  // At most `max` messages (Marco 2026-12-10: four).
+  const rows = all.slice(0, max);
   const list = useRef<HTMLUListElement>(null);
   const [fit, setFit] = useState(rows.length);
   useLayoutEffect(() => {
