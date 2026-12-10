@@ -71,23 +71,27 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
           (about 1.75× the card, Marco: "gør Sofia større"), from the top edge down, cut off at the card's bottom. */}
       <div className="relative flex min-w-0 flex-1 flex-col">
       <div className="relative">
-        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] transition-[font-size] duration-200 ${msg ? "text-[clamp(18px,2.6vh,24px)]" : "text-[clamp(22px,3.4vh,32px)]"}`} >Mød Sofia, din læringsmakker</h2>
+        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] transition-[font-size] duration-200 ${msg ? "sr-only" : "text-[clamp(22px,3.4vh,32px)]"}`}>Mød Sofia, din læringsmakker</h2>
         {!msg && <p className="mt-1.5 text-[clamp(13px,1.8vh,15.5px)] leading-snug text-heading/65">Spørg om alt i dine kurser, prompts eller AI i dit arbejde.</p>}
       </div>
 
       {/* Sofia's answer, between the headline and the input bar. Only the latest question and answer. */}
-      <div ref={area} aria-live="polite" className="relative mt-1.5 min-h-0 flex-1 overflow-y-auto [mask-image:linear-gradient(to_bottom,transparent,black_10px)] pt-1 [scrollbar-width:none]">
+      <div ref={area} aria-live="polite" className="relative min-h-0 flex-1 overflow-y-auto [mask-image:linear-gradient(to_bottom,transparent,black_10px)] pt-1 pr-2 [scrollbar-width:none]">
         {msg && (
           <div className="flex flex-col gap-1">
             <p className="self-end truncate rounded-[12px] rounded-br-[4px] bg-[#141416]/[0.06] px-3 py-1 text-[12.5px] text-heading/80 max-w-full">{msg.q}</p>
-            {msg.r === null
-              ? <p className="self-start text-[13px] text-heading/55">Sofia skriver …</p>
-              : (
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <p className="text-[clamp(13px,1.8vh,15px)] leading-snug text-heading"><b className="font-semibold text-[#A93A0C]">Sofia: </b>{msg.r.text}</p>
-                  {msg.r.go && <Link href={msg.r.go.href} className="inline-flex h-7 items-center gap-1.5 rounded-[9px] px-2.5 text-[12.5px] font-semibold text-white transition hover:-translate-y-px" style={{ background: ORANGE }}>{msg.r.go.label}<ArrowRightIcon size={13} weight="bold" /></Link>}
-                </div>
-              )}
+            {/* Sofia's answer as a speech bubble from her (Marco 2026-12-10): right-aligned, tail pointing at her. */}
+            <div className="relative mt-1 self-end max-w-[92%] rounded-[12px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2 shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)]">
+              <span aria-hidden className="absolute top-3 -right-[7px] size-3.5 rotate-45 border-t border-r border-[var(--pf-ebe4e0)] bg-pf-white" />
+              {msg.r === null
+                ? <p className="text-[13px] text-heading/55">Sofia skriver …</p>
+                : (
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                    <p className="text-[clamp(13px,1.8vh,15px)] leading-snug text-heading">{msg.r.text}</p>
+                    {msg.r.go && <Link href={msg.r.go.href} className="inline-flex h-7 items-center gap-1.5 rounded-[8px] px-2.5 text-[12.5px] font-semibold text-white transition hover:-translate-y-px" style={{ background: ORANGE }}>{msg.r.go.label}<ArrowRightIcon size={13} weight="bold" /></Link>}
+                  </div>
+                )}
+            </div>
           </div>
         )}
       </div>
