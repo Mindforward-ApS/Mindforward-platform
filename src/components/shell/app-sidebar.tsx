@@ -44,6 +44,7 @@ const frameUser = cache(async () => {
     // Job title first, then the access level in the platform's three roles (owners have admin rights): Direktør · Admin.
     role: `${minStilling()} · ${membership ? (membership.role === "LEARNER" ? "Medarbejder" : "Admin") : t.platform.shell.privateRole}`,
     isCompanyAdmin,
+    isPersonal: membership?.organization.type !== "BUSINESS",
   };
 });
 
@@ -58,7 +59,7 @@ async function Top() {
     <>
     <Tour name={first} nextHref={next.href} />
     <TopNav
-      user={user && { name: user.name, photo: user.photo, initials: user.initials, role: user.role, isCompanyAdmin: user.isCompanyAdmin }}
+      user={user && { name: user.name, photo: user.photo, initials: user.initials, role: user.role, isCompanyAdmin: user.isCompanyAdmin, isPersonal: user.isPersonal }}
       preview={preview}
       logo={<MindforwardLogo size={26} className="text-[#FF7A2F]!" />}
       invite={<InviteButton isCompanyAdmin={Boolean(user?.isCompanyAdmin)} />}

@@ -117,7 +117,7 @@ function MenuPrefs({ initialDark }: { initialDark: boolean }) {
   );
 }
 
-export interface TopNavUser { name: string; photo: string | null; initials: string; role: string; isCompanyAdmin: boolean }
+export interface TopNavUser { name: string; photo: string | null; initials: string; role: string; isCompanyAdmin: boolean; isPersonal?: boolean }
 
 export function TopNav({ user, logo, preview, invite, initialSlim = false, initialDark = false }: { user: TopNavUser | null; logo: ReactNode; preview: boolean; invite: ReactNode; initialSlim?: boolean; initialDark?: boolean }) {
   const path = usePathname();
@@ -188,7 +188,7 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
                   <div className="my-1 h-px bg-[#141416]/[0.06]" />
                   <p className="px-3 pb-1 pt-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#141416]/45">Skift profil (preview)</p>
                   <div className="mx-1.5 mb-1 flex rounded-[10px] bg-[#141416]/[0.05] p-1">
-                    {([["medarbejder", "Medarbejder", !user.isCompanyAdmin], ["admin", "Admin", user.isCompanyAdmin]] as const).map(([k, t, on]) => (
+                    {([["admin", "Admin", user.isCompanyAdmin], ["medarbejder", "Medarbejder", !user.isCompanyAdmin && !user.isPersonal], ["privat", "Privat", Boolean(user.isPersonal)]] as const).map(([k, t, on]) => (
                       <a key={k} href={`/api/dev/rolle?til=${k}`} className={`flex h-8 flex-1 items-center justify-center rounded-[8px] text-[13px] font-semibold ${on ? "text-pf-white" : "text-[#141416]/70 hover:text-[#141416]"}`} style={on ? { background: ORANGE } : undefined}>{t}</a>
                     ))}
                   </div>
