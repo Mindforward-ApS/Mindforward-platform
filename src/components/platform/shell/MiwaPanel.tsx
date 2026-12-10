@@ -102,19 +102,19 @@ export function MiwaButton() {
             <button type="button" onClick={() => setOpen(false)} aria-label="Luk" className="grid size-9 place-items-center rounded-full hover:bg-[#f0f0f2]"><XIcon size={17} weight="bold" /></button>
           </header>
           <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-5 [scrollbar-width:none]" aria-live="polite">
-            <p className="max-w-[85%] rounded-[16px] rounded-bl-[6px] bg-[#f4f4f5] px-4 py-2.5 text-[14px] leading-relaxed">Hej! Jeg er Miwa. Spørg mig om alt, der har med AI i dit arbejde at gøre.</p>
+            <p className="max-w-[85%] rounded-[10px] rounded-bl-[6px] bg-[#f4f4f5] px-4 py-2.5 text-[14px] leading-relaxed">Hej! Jeg er Miwa. Spørg mig om alt, der har med AI i dit arbejde at gøre.</p>
             {msgs.length === 0 && (
               <div className="flex flex-col items-start gap-2 pt-1">
-                {SUGGEST.map((s) => <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-[#e6e6e9] px-3.5 py-1.5 text-left text-[13px] font-medium hover:bg-[#f7f7f8]">{s}</button>)}
+                {SUGGEST.map((s) => <button key={s} type="button" onClick={() => send(s)} className="rounded-[8px] border border-[#e6e6e9] px-3.5 py-1.5 text-left text-[13px] font-medium hover:bg-[#f7f7f8]">{s}</button>)}
               </div>
             )}
             {msgs.map((m, i) => m.from === "me"
-              ? <div key={i} className="flex justify-end"><p className="max-w-[85%] rounded-[16px] rounded-br-[6px] px-4 py-2.5 text-[14px] leading-relaxed text-white" style={{ background: ORANGE }}>{m.text}</p></div>
-              : <p key={i} className="max-w-[85%] whitespace-pre-line rounded-[16px] rounded-bl-[6px] bg-[#f4f4f5] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p>)}
-            {busy && <p className="w-fit rounded-[16px] rounded-bl-[6px] bg-[#f4f4f5] px-4 py-2.5 text-[14px] text-[#141416]/55">Miwa skriver …</p>}
+              ? <div key={i} className="flex justify-end"><p className="max-w-[85%] rounded-[10px] rounded-br-[6px] px-4 py-2.5 text-[14px] leading-relaxed text-white" style={{ background: ORANGE }}>{m.text}</p></div>
+              : <p key={i} className="max-w-[85%] whitespace-pre-line rounded-[10px] rounded-bl-[6px] bg-[#f4f4f5] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p>)}
+            {busy && <p className="w-fit rounded-[10px] rounded-bl-[6px] bg-[#f4f4f5] px-4 py-2.5 text-[14px] text-[#141416]/55">Miwa skriver …</p>}
           </div>
           <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="shrink-0 border-t border-[#f0f0f2] p-4">
-            <div className="flex items-end gap-2 rounded-[16px] border border-[#e6e6e9] p-1.5 pl-3 focus-within:border-[#FF7A2F]">
+            <div className="flex items-end gap-2 rounded-[10px] border border-[#e6e6e9] p-1.5 pl-3 focus-within:border-[#FF7A2F]">
               <label htmlFor="miwa-draft-panel" className="sr-only">Skriv til Miwa</label>
               <textarea ref={input} id="miwa-draft-panel" rows={1} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(draft); } }} placeholder="Spørg Miwa om alt …" className="max-h-28 min-h-10 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-[#141416]/45" />
               <button type="submit" aria-label="Send" disabled={!draft.trim() || busy} className="grid size-10 shrink-0 place-items-center rounded-full text-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>

@@ -11,7 +11,7 @@ import { Cover } from "./Cover";
 
 const O = "var(--pf-e2643f)";
 const GREEN = "var(--pf-5cbf8f)";
-const card = "relative min-w-0 rounded-[16px] bg-pf-white";
+const card = "relative min-w-0 rounded-[10px] bg-pf-white";
 export const fmtMin = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} t ${m % 60 ? `${m % 60} m` : ""}`.trim() : `${m} min`);
 
 export type OverblikStatus = "I gang" | "Ikke startet" | "Færdig";
@@ -61,7 +61,7 @@ export function KurserOverblik({ courses, days }: { courses: OverblikCourse[]; d
   return (
     // lg+: the page fills the window and only the "Alle kurser" box scrolls (Marco 2026-11-03).
     <div className="flex flex-col gap-3 lg:h-[max(560px,calc(100svh-5.9rem))]">
-      <section className="grid shrink-0 gap-6 overflow-hidden rounded-[16px] p-6 text-pf-white xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] xl:p-8" style={{ background: STAGE }}>
+      <section className="grid shrink-0 gap-6 overflow-hidden rounded-[10px] p-6 text-pf-white xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] xl:p-8" style={{ background: STAGE }}>
         <div className="min-w-0">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -76,8 +76,8 @@ export function KurserOverblik({ courses, days }: { courses: OverblikCourse[]; d
           <ul className="mt-6 grid gap-3 sm:grid-cols-3">
             {shown.map((c, i) => (
               <li key={c.slug}>
-                <Link href={href(c.slug)} className={`group flex h-full flex-col rounded-[16px] p-3 transition hover:-translate-y-0.5 ${i === 0 ? "bg-[var(--pf-4a332c)]" : "bg-pf-white/[0.06] hover:bg-pf-white/[0.09]"}`}>
-                  <Cover slug={c.slug} sizes="240px" className="h-[118px] rounded-[11px]" />
+                <Link href={href(c.slug)} className={`group flex h-full flex-col rounded-[10px] p-3 transition hover:-translate-y-0.5 ${i === 0 ? "bg-[var(--pf-4a332c)]" : "bg-pf-white/[0.06] hover:bg-pf-white/[0.09]"}`}>
+                  <Cover slug={c.slug} sizes="240px" className="h-[118px] rounded-[10px]" />
                   <p className="mt-3 line-clamp-2 min-h-[2.5em] text-[14.5px] font-semibold leading-[1.25] text-pf-white">{c.title}</p>
                   <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-pf-white/50">Lektion {c.done}/{c.total}</p>
                   <div className="mt-2"><Segments c={c} dark /></div>
@@ -94,7 +94,7 @@ export function KurserOverblik({ courses, days }: { courses: OverblikCourse[]; d
           <div><h2 className="text-[15.5px] font-semibold leading-[1.2] tracking-[-0.01em] text-heading">Alle kurser</h2><small className="mt-px block text-[11.5px] text-pf-muted">Sorteret efter hvor langt du er</small></div>
           <div className="flex flex-wrap items-center gap-1.5">
             {FILTERS.map((c) => (
-              <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={`h-8 rounded-full px-3.5 text-[12px] font-medium transition ${cat === c ? "bg-[var(--pf-201613)] text-pf-white" : "bg-[var(--pf-f3eeeb)] text-heading hover:bg-[var(--pf-ebe4e0)]"}`}>{c}</button>
+              <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={`h-8 rounded-[8px] px-3.5 text-[12px] font-medium transition ${cat === c ? "bg-[var(--pf-201613)] text-pf-white" : "bg-[var(--pf-f3eeeb)] text-heading hover:bg-[var(--pf-ebe4e0)]"}`}>{c}</button>
             ))}
           </div>
         </div>
@@ -119,7 +119,7 @@ export function KurserOverblik({ courses, days }: { courses: OverblikCourse[]; d
                   </td>
                   <td className="px-3 tabular-nums"><span className="text-pf-muted">–</span></td>
                   <td className="px-3 text-right">
-                    <Link href={c.status === "I gang" && c.nextHref ? c.nextHref : href(c.slug)} className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[11.5px] font-semibold transition ${c.status === "I gang" ? "text-pf-white hover:brightness-95" : "border border-[var(--pf-e6dcd6)] text-heading hover:bg-pf-white"}`} style={c.status === "I gang" ? { background: O } : undefined}>
+                    <Link href={c.status === "I gang" && c.nextHref ? c.nextHref : href(c.slug)} className={`inline-flex h-8 items-center gap-1.5 rounded-[8px] px-3.5 text-[11.5px] font-semibold transition ${c.status === "I gang" ? "text-pf-white hover:brightness-95" : "border border-[var(--pf-e6dcd6)] text-heading hover:bg-pf-white"}`} style={c.status === "I gang" ? { background: O } : undefined}>
                       {c.status === "I gang" ? "Fortsæt" : c.status === "Færdig" ? "Se kurset" : "Start"}<ArrowRightIcon size={12} weight="bold" />
                     </Link>
                   </td>
@@ -150,7 +150,7 @@ function LearningCurve({ days: series }: { days: LearningDay[] }) {
   }, "");
   const hi = min.indexOf(Math.max(...min));
   return (
-    <div className="flex min-w-0 flex-col rounded-[16px] bg-pf-white/[0.05] p-5">
+    <div className="flex min-w-0 flex-col rounded-[10px] bg-pf-white/[0.05] p-5">
       <div className="flex items-start justify-between gap-3">
         <div><p className="text-[15px] font-semibold text-pf-white">Læringstid</p><p className="mt-0.5 text-[11.5px] text-pf-white/55">Seneste 7 dage</p></div>
         <p className="text-right"><span className="text-[24px] font-semibold tracking-[-0.03em] text-pf-white">{sum >= 60 ? `${Math.floor(sum / 60)} t ${sum % 60} m` : `${sum} m`}</span>{change !== null && <span className={`block text-[11px] font-semibold ${change >= 0 ? "text-[var(--pf-7fd6a6)]" : "text-pf-white/55"}`}>{change >= 0 ? "↑" : "↓"} {Math.abs(change)} % fra sidste uge</span>}</p>

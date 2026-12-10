@@ -100,7 +100,7 @@ function IntroTabs({ intro }: { intro: ModuleIntro }) {
             onClick={() => setTab(key)}
             onKeyDown={(e) => onKey(e, i)}
             className={cx(
-              "h-11 rounded-full px-5.5 text-label transition-colors duration-[120ms]",
+              "h-11 rounded-[8px] px-5.5 text-label transition-colors duration-[120ms]",
               tab === key ? "bg-tint text-tint-ink" : "text-ink-muted hover:bg-sunken hover:text-ink",
             )}
           >
@@ -178,7 +178,7 @@ export function ModuleView({ slug, initial, intro }: { slug: string; initial: Pl
           <IntroTabs intro={intro} />
         </div>
         <aside className="flex flex-col gap-6 xl:sticky xl:top-6">
-          <section className="flex flex-col overflow-hidden rounded-card border border-line bg-surface">
+          <section className="flex flex-col overflow-hidden rounded-[10px] border border-line bg-surface">
             <ModuleCover seed={slug} size="lg" priority />
             <div className="flex flex-col gap-4 p-6 sm:px-7">
               <p className="text-body-sm text-ink-muted">{format(t.intro.passRule, { pct: num(intro.passPct) })}</p>

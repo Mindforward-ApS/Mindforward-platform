@@ -71,13 +71,13 @@ export function Practice({ v, lesson, calm, state, onState, onMiwa }: {
       <p className="max-w-[70ch] text-[14.5px] leading-relaxed">{ex.instruction}</p>
 
       {/* Chat (looks like a chat tool, never like a vendor's app) */}
-      <section aria-label="Øvemiljø" className="flex min-h-[clamp(240px,40vh,460px)] flex-1 flex-col overflow-hidden rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#fbfbfc]">
+      <section aria-label="Øvemiljø" className="flex min-h-[clamp(240px,40vh,460px)] flex-1 flex-col overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#fbfbfc]">
         <div ref={box} className="relative min-h-0 flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
           {msgs.length === 0 && <p className="text-[13.5px] text-heading/65">Byg din prompt nedenfor, og send den. Svaret kommer her.</p>}
           {msgs.map((m, i) =>
             m.from === "me" ? (
               <div key={i} className="flex justify-end">
-                <p className="max-w-[88%] rounded-[16px] rounded-br-[6px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[14px] leading-relaxed">
+                <p className="max-w-[88%] rounded-[10px] rounded-br-[6px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[14px] leading-relaxed">
                   <span className="sr-only">Din prompt: </span>
                   {ex.parts.filter((p) => m.parts[p.id]?.trim()).map((p) => (
                     <span key={p.id} className="mr-1 rounded-[6px] px-1 py-0.5 [box-decoration-break:clone]" style={{ background: tint(p.id) }}>
@@ -87,7 +87,7 @@ export function Practice({ v, lesson, calm, state, onState, onMiwa }: {
                 </p>
               </div>
             ) : (
-              <div key={i} className="max-w-[92%] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3">
+              <div key={i} className="max-w-[92%] rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3">
                 <p className="text-[12px] font-semibold text-heading/65">Øvemodel</p>
                 <p className="mt-1 text-[14px] leading-relaxed"><Typed text={m.text} calm={calm || m.typed} onDone={() => { if (!m.typed) setMsgs((all) => all.map((x, j) => (j === i && x.from === "ai" ? { ...x, typed: true } : x))); }} /></p>
               </div>
@@ -118,7 +118,7 @@ export function Practice({ v, lesson, calm, state, onState, onMiwa }: {
                       className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#fbfbfc] px-3 text-[14px] outline-none placeholder:text-heading/55 focus:border-[#A93A0C]"
                     />
                     {!filled && (
-                      <button type="button" onClick={() => setParts((x) => ({ ...x, [p.id]: p.example }))} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-full border border-[#141416]/15 px-3 text-[12.5px] font-semibold hover:bg-[#f7f7f8]">
+                      <button type="button" onClick={() => setParts((x) => ({ ...x, [p.id]: p.example }))} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-[8px] border border-[#141416]/15 px-3 text-[12.5px] font-semibold hover:bg-[#f7f7f8]">
                         <PlusIcon size={13} weight="bold" aria-hidden />{p.label}<span className="sr-only">: brug forslag</span>
                       </button>
                     )}
@@ -134,7 +134,7 @@ export function Practice({ v, lesson, calm, state, onState, onMiwa }: {
               </span>
               Promptstyrke {evaln.strength}/{evaln.of}
             </div>
-            <button type="submit" disabled={busy || evaln.strength === 0} className="ml-auto inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white disabled:opacity-50" style={{ background: ORANGE_AA }}>
+            <button type="submit" disabled={busy || evaln.strength === 0} className="ml-auto inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-pf-white disabled:opacity-50" style={{ background: ORANGE_AA }}>
               Send<PaperPlaneTiltIcon size={15} weight="fill" aria-hidden />
             </button>
           </div>

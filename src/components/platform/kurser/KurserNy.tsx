@@ -73,14 +73,14 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
           <Link
             href={current.href}
             data-tour="ku-fortsaet"
-            className="group relative flex items-center gap-6 overflow-hidden rounded-[20px] p-2 pr-6 text-pf-white"
+            className="group relative flex items-center gap-6 overflow-hidden rounded-[10px] p-2 pr-6 text-pf-white"
             style={{ background: STAGE }}
           >
             <ModulFelt
               kursus={current.kursus.title}
               tool={current.kursus.tool}
               nr={current.m.nr}
-              className="aspect-[16/9] h-full shrink-0 rounded-[14px] ring-1 ring-white/10"
+              className="aspect-[16/9] h-full shrink-0 rounded-[10px] ring-1 ring-white/10"
             />
             <span className="min-w-0 flex-1">
               <span className="block text-[12px] font-semibold tracking-[0.06em] text-[#ffb27a] uppercase">
@@ -107,7 +107,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
             </span>
           </Link>
         ) : (
-          <div className="rounded-[20px]" style={{ background: STAGE }} />
+          <div className="rounded-[10px]" style={{ background: STAGE }} />
         )}
         <div data-tour="ku-tid" className="min-h-0 min-w-0">
           <Laeringstid />
@@ -154,7 +154,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
           </div>
         </div>
         {!tool && (
-          <p className="mt-3 rounded-[14px] border border-[#e6e6e9] bg-pf-white px-4 py-3 text-[13.5px] text-heading/75">
+          <p className="mt-3 rounded-[10px] border border-[#e6e6e9] bg-pf-white px-4 py-3 text-[13.5px] text-heading/75">
             Vælg dit værktøj ovenfor, så kommer kurset til det her. Forstå AI er for alle.
           </p>
         )}
@@ -163,14 +163,14 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
             <li key={c.key}>
               <Link
                 href={c.href}
-                className="flex h-full items-center gap-5 rounded-[18px] border border-[#e6e6e9] bg-pf-white p-2 transition hover:border-[#141416]/25"
+                className="flex h-full items-center gap-5 rounded-[10px] border border-[#e6e6e9] bg-pf-white p-2 transition hover:border-[#141416]/25"
               >
                 <ModulFelt
                   kursus={c.kursus.title}
                   tool={c.kursus.tool}
                   nr={c.m.nr}
                   muted={c.soon}
-                  className="aspect-[16/9] h-full max-h-[150px] min-h-[64px] shrink-0 rounded-[12px]"
+                  className="aspect-[16/9] h-full max-h-[150px] min-h-[64px] shrink-0 rounded-[10px]"
                 />
                 <span className="min-w-0 flex-1 leading-snug">
                   <span className="block truncate text-[12px] font-semibold text-heading/55">

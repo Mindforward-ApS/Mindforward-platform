@@ -116,7 +116,7 @@ export function LessonFlow({ v }: { v: FlowView }) {
           ref={heading}
           tabIndex={-1}
           aria-label={`Trin ${step + 1} af 4: ${STEPS[step]}`}
-          className="relative min-h-0 overflow-y-auto rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-5 outline-none lg:p-6"
+          className="relative min-h-0 overflow-y-auto rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-5 outline-none lg:p-6"
         >
           {step === 0 && <Learn v={v} onFormat={() => v.tutorLines.formatSwitch && setMiwa(v.tutorLines.formatSwitch)} />}
           <div hidden={step !== 1} className="h-full">
@@ -134,13 +134,13 @@ export function LessonFlow({ v }: { v: FlowView }) {
       <div className="lg:hidden"><TutorBubble line={miwa} /></div>
 
       {/* Bottom bar */}
-      <div className="flex shrink-0 items-center gap-3 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2.5">
+      <div className="flex shrink-0 items-center gap-3 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-2.5">
         {step > 0 && step < 3 ? (
-          <button type="button" onClick={back} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" aria-hidden />Tilbage</button>
+          <button type="button" onClick={back} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" aria-hidden />Tilbage</button>
         ) : step === 0 && v.prevHref ? (
-          <Link href={v.prevHref} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" aria-hidden />Forrige lektion</Link>
+          <Link href={v.prevHref} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" aria-hidden />Forrige lektion</Link>
         ) : (
-          <Link href={base} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" aria-hidden />{v.course.toolName}</Link>
+          <Link href={base} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" aria-hidden />{v.course.toolName}</Link>
         )}
         <div className="min-w-0 flex-1 text-center text-[13.5px]">
           <p id="lf-reason" role="status" key={nudge} className={`font-semibold ${blocked ? "text-[#A93A0C]" : "text-heading/70"} ${nudge && !calm ? "gm-hop" : ""}`}>
@@ -153,13 +153,13 @@ export function LessonFlow({ v }: { v: FlowView }) {
             onClick={onPrimary}
             aria-disabled={blocked || saving ? true : undefined}
             aria-describedby={blocked ? "lf-reason" : undefined}
-            className={`inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white ${blocked || saving ? "opacity-50" : "hover:brightness-110"}`}
+            className={`inline-flex h-11 items-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white ${blocked || saving ? "opacity-50" : "hover:brightness-110"}`}
             style={{ background: ORANGE_AA }}
           >
             {primaryLabel}<ArrowRightIcon size={15} weight="bold" aria-hidden />
           </button>
         ) : done ? (
-          <Link href={done.next.href} className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white hover:brightness-110" style={{ background: ORANGE_AA }}>
+          <Link href={done.next.href} className="inline-flex h-11 items-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white hover:brightness-110" style={{ background: ORANGE_AA }}>
             {done.next.kind === "lesson" ? "Næste lektion" : done.next.kind === "mission" ? "Til missionen" : "Til forløbet"}<ArrowRightIcon size={15} weight="bold" aria-hidden />
           </Link>
         ) : null}

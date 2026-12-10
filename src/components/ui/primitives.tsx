@@ -82,7 +82,7 @@ export function Card({
   "data-testid"?: string;
 }) {
   return (
-    <section className={cx("overflow-hidden rounded-xl border border-line bg-surface shadow-sm app:rounded-[18px] app:border-[var(--pf-ebe4e0)] app:bg-pf-white app:shadow-none", className)} {...rest}>
+    <section className={cx("overflow-hidden rounded-[10px] border border-line bg-surface shadow-sm app:rounded-[10px] app:border-[var(--pf-ebe4e0)] app:bg-pf-white app:shadow-none", className)} {...rest}>
       {(title || actions) && (
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-6 py-4 app:py-5 app:sm:px-7">
           <div className="flex min-w-0 flex-col gap-1">
@@ -101,7 +101,7 @@ export function Card({
 /** Small figure tile for dashboards. */
 export function Stat({ label, value, hint, icon }: { label: ReactNode; value: ReactNode; hint?: ReactNode; icon?: IconName }) {
   return (
-    <div data-spot className="flex flex-col gap-3 overflow-hidden rounded-xl border border-line bg-surface p-6 shadow-sm app:rounded-card app:shadow-none app:sm:px-7">
+    <div data-spot className="flex flex-col gap-3 overflow-hidden rounded-[10px] border border-line bg-surface p-6 shadow-sm app:rounded-[10px] app:shadow-none app:sm:px-7">
       <p className="flex items-center gap-2.5 text-label text-ink-muted">
         {icon && <AppIcon name={icon} size="xs" />}
         {label}
@@ -114,7 +114,7 @@ export function Stat({ label, value, hint, icon }: { label: ReactNode; value: Re
 
 export function EmptyState({ icon = "sparkle", title, children, action }: { icon?: IconName; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-dashed border-line-strong/40 bg-surface px-6 py-16 text-center app:rounded-[18px] app:border-solid app:border-[var(--pf-ebe4e0)] app:bg-pf-white sm:py-20">
+    <div className="flex w-full flex-col items-center gap-4 rounded-[10px] border border-dashed border-line-strong/40 bg-surface px-6 py-16 text-center app:rounded-[10px] app:border-solid app:border-[var(--pf-ebe4e0)] app:bg-pf-white sm:py-20">
       <AppIcon name={icon} size="xl" className="app:hidden" />
       <p className="text-title-2 text-ink app:text-[20px] app:font-bold">{title}</p>
       {children && <div className="max-w-md text-body text-ink-muted app:text-[14px]">{children}</div>}
@@ -152,7 +152,7 @@ export function DescriptionList({ items }: { items: [ReactNode, ReactNode][] }) 
 export function Table({ children, className }: { children: ReactNode; className?: string }) {
   return (
     // tabIndex: on phones the table scrolls sideways, and a scrollable region must be reachable by keyboard (WCAG 2.1.1).
-    <div tabIndex={0} className={cx("overflow-x-auto rounded-xl border border-line bg-surface shadow-sm app:rounded-card app:shadow-none", className)}>
+    <div tabIndex={0} className={cx("overflow-x-auto rounded-[10px] border border-line bg-surface shadow-sm app:rounded-[10px] app:shadow-none", className)}>
       <table className="w-full border-collapse text-left text-body-sm [&_tbody_tr]:border-t [&_tbody_tr]:border-line [&_tbody_tr:hover]:bg-sunken/60 [&_td]:px-5 [&_td]:py-3.5 [&_td]:align-middle [&_td]:text-ink [&_th]:bg-sunken [&_th]:px-5 [&_th]:py-3 [&_th]:text-caption [&_th]:font-semibold [&_th]:tracking-[0.02em] [&_th]:text-ink-muted">
         {children}
       </table>
@@ -167,7 +167,7 @@ type Size = "sm" | "md" | "lg";
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className = "") {
   const base =
-    "group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border app:rounded-full text-label transition-[background-color,box-shadow,color,border-color] duration-[120ms] ease-out select-none disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
+    "group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border app:rounded-[8px] text-label transition-[background-color,box-shadow,color,border-color] duration-[120ms] ease-out select-none disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
   const sizes: Record<Size, string> = { sm: "h-9 px-3.5", md: "h-11 px-5", lg: "h-13 px-6 text-body font-medium" };
   const looks: Record<Variant, string> = {
     primary:
@@ -245,7 +245,7 @@ export function TextLink({ href, className = "", children, ...props }: AnchorHTM
 /* ───────────────────────── Forms ───────────────────────── */
 
 const controlClass =
-  "w-full rounded-sm app:rounded-xl border border-line-strong bg-surface px-3 text-body text-ink shadow-xs transition-[border-color,box-shadow] duration-[120ms] placeholder:text-ink-subtle focus:border-accent focus:shadow-ring focus:outline-none disabled:bg-sunken disabled:text-ink-subtle aria-[invalid=true]:border-danger";
+  "w-full rounded-sm app:rounded-[10px] border border-line-strong bg-surface px-3 text-body text-ink shadow-xs transition-[border-color,box-shadow] duration-[120ms] placeholder:text-ink-subtle focus:border-accent focus:shadow-ring focus:outline-none disabled:bg-sunken disabled:text-ink-subtle aria-[invalid=true]:border-danger";
 
 function FieldShell({ label, help, error, children }: { label: ReactNode; help?: ReactNode; error?: ReactNode; children: ReactNode }) {
   return (
@@ -327,7 +327,7 @@ export function Badge({
   ...rest
 }: { tone?: Tone; icon?: IconName; dot?: boolean; children: ReactNode; className?: string; "data-testid"?: string }) {
   return (
-    <span {...rest} className={cx("inline-flex h-[22px] items-center gap-[5px] rounded-xs app:rounded-full app:px-2.5 px-2 text-caption font-[550] whitespace-nowrap", badgeTones[tone], className)}>
+    <span {...rest} className={cx("inline-flex h-[22px] items-center gap-[5px] rounded-xs app:rounded-[6px] app:px-2.5 px-2 text-caption font-[550] whitespace-nowrap", badgeTones[tone], className)}>
       {dot && <span className="size-1.5 rounded-full bg-rav" />}
       {icon && <Icon name={icon} size={12} strokeWidth={2} />}
       {children}
@@ -364,7 +364,7 @@ export function Notice({
   const look = noticeLook[tone];
   const alert = tone === "error" || tone === "danger";
   return (
-    <div {...rest} role={alert ? "alert" : "status"} className={cx("flex gap-3 rounded-md border px-4 py-3.5 app:rounded-2xl", look.box, className)}>
+    <div {...rest} role={alert ? "alert" : "status"} className={cx("flex gap-3 rounded-md border px-4 py-3.5 app:rounded-[10px]", look.box, className)}>
       <Icon name={icon ?? look.icon} size={18} className={cx("mt-px", look.accent)} />
       <div className="flex min-w-0 flex-col gap-0.5 text-body-sm">
         {title && (

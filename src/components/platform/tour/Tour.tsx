@@ -137,14 +137,14 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   return (
     <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label="Rundvisning">
       {rect ? (
-        <div className="pointer-events-none fixed rounded-[16px] transition-all duration-200" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #FF7A2F, 0 0 28px 6px rgba(255,122,47,.55), 0 0 0 9999px rgba(26,15,12,.62)" }} />
+        <div className="pointer-events-none fixed rounded-[10px] transition-all duration-200" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #FF7A2F, 0 0 28px 6px rgba(255,122,47,.55), 0 0 0 9999px rgba(26,15,12,.62)" }} />
       ) : (
         <div className="fixed inset-0 bg-[#1a0f0c]/62" />
       )}
       {/* Always a way out, also while a page is loading (never lock the platform). */}
-      {arriving && <button type="button" onClick={close} className="fixed bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#141416] shadow-lg">Spring turen over</button>}
+      {arriving && <button type="button" onClick={close} className="fixed bottom-6 left-1/2 -translate-x-1/2 rounded-[8px] bg-white px-5 py-2.5 text-[14px] font-semibold text-[#141416] shadow-lg">Spring turen over</button>}
       {!arriving && (
-        <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="fixed w-[360px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[20px] bg-white p-4 text-[#141416] shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300" style={bubble}>
+        <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="fixed w-[360px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[10px] bg-white p-4 text-[#141416] shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300" style={bubble}>
           <div className="flex items-start gap-3">
             <Face who={s.who} size={48} />
             <div className="min-w-0 flex-1">
@@ -160,8 +160,8 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
             <span className="ml-auto flex gap-2">
               {i > 0 && <button type="button" onClick={() => go(i - 1)} aria-label="Tilbage" className="grid size-10 place-items-center rounded-full border border-[#141416]/15 hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" /></button>}
               {last
-                ? <a href={nextHref} onClick={close} className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>Start første lektion<ArrowRightIcon size={14} weight="bold" /></a>
-                : <button type="button" onClick={() => go(i + 1)} className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>{i === 0 ? "Vis mig rundt" : "Næste"}<ArrowRightIcon size={14} weight="bold" /></button>}
+                ? <a href={nextHref} onClick={close} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>Start første lektion<ArrowRightIcon size={14} weight="bold" /></a>
+                : <button type="button" onClick={() => go(i + 1)} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>{i === 0 ? "Vis mig rundt" : "Næste"}<ArrowRightIcon size={14} weight="bold" /></button>}
             </span>
           </div>
           {i > 0 && !last && !paused && !hover && <span key={i} aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#FF7A2F] [animation:tourbar_linear_forwards]" style={{ animationDuration: `${AUTO_MS}ms` }} />}

@@ -68,7 +68,7 @@ export function MiniMiwa() {
 
   return (
     <>
-      <section className="relative mt-7 flex min-h-[211px] flex-1 flex-col rounded-[18px] px-4 pb-4 pt-9 text-pf-white" style={{ background: glow }}>
+      <section className="relative mt-7 flex min-h-[211px] flex-1 flex-col rounded-[10px] px-4 pb-4 pt-9 text-pf-white" style={{ background: glow }}>
         <Image src="/img/miwa-star.webp" alt="Miwa" width={68} height={74} className="absolute -top-8 left-4 h-[68px] w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,.35)]" />
         <p className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[var(--pf-ffb27a)]">Spørg Miwa</p>
         <h3 className="mt-1 text-[17px] font-semibold leading-snug tracking-[-0.01em] !text-pf-white">Hvad skal vi tage i dag?</h3>
@@ -85,7 +85,7 @@ export function MiniMiwa() {
           </div>
           <div ref={list} className="mt-4 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-0.5" aria-live="polite">
             {msgs.map((m, i) => (
-              <p key={i} className={`max-w-[88%] rounded-[14px] px-3 py-2 text-[13px] leading-snug ${m.from === "me" ? "self-end bg-[var(--coral)] text-pf-white" : "self-start bg-pf-white/10 text-pf-white"}`}>{m.text}</p>
+              <p key={i} className={`max-w-[88%] rounded-[10px] px-3 py-2 text-[13px] leading-snug ${m.from === "me" ? "self-end bg-[var(--coral)] text-pf-white" : "self-start bg-pf-white/10 text-pf-white"}`}>{m.text}</p>
             ))}
           </div>
           <div className="mt-3"><Composer draft={draft} setDraft={setDraft} onSend={send} listening={listening} onMic={mic} dark /></div>

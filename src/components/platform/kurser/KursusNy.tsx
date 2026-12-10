@@ -50,7 +50,7 @@ export function KursusNy({ k }: { k: KursusSummary }) {
 
       <ol className="grid min-h-0 flex-1 content-start gap-3 overflow-y-auto pb-2 [scrollbar-width:none] lg:grid-cols-2">
         {k.modules.map((m) => (
-          <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[18px] border border-[#e6e6e9] bg-pf-white p-3">
+          <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white p-3">
             <div className="flex items-center gap-4">
               <ModulFelt kursus={k.title} tool={k.tool} nr={m.nr} muted={!m.lessons.some((l) => l.ready)} className="aspect-[16/9] w-[132px] shrink-0 rounded-[10px]" />
               <div className="min-w-0">

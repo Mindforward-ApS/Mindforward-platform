@@ -89,7 +89,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ platform?: st
       )}
 
       {rec.unavailable.length > 0 && (
-        <section className="flex flex-col gap-3 rounded-2xl border border-dashed border-line-strong/40 p-5 sm:p-6" data-testid="unavailable">
+        <section className="flex flex-col gap-3 rounded-[10px] border border-dashed border-line-strong/40 p-5 sm:p-6" data-testid="unavailable">
           <h2 className="text-title-3 text-ink">{format(t.results.unavailableTitle, { platform: platformName })}</h2>
           <p className="text-body-sm text-ink-muted">{format(t.results.unavailableLead, { platform: platformName })}</p>
           <ul className="flex flex-wrap gap-2">

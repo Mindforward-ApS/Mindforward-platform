@@ -92,7 +92,7 @@ export function Grupper({ kind }: { kind: Kind }) {
   return (
     <div className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
       <h1 className="sr-only">{title}</h1>
-      <CommunityTabs active={net ? 1 : 2} action={<button type="button" className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />{net ? "Opret netværk" : "Opret organisation"}</button>} />
+      <CommunityTabs active={net ? 1 : 2} action={<button type="button" className="ml-auto inline-flex h-11 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />{net ? "Opret netværk" : "Opret organisation"}</button>} />
 
       <div className={`${CARD} grid min-h-0 flex-1 overflow-hidden lg:grid-cols-[300px_minmax(0,1fr)]`}>
         {/* Your groups */}
@@ -101,12 +101,12 @@ export function Grupper({ kind }: { kind: Kind }) {
           <label className="relative mt-3 block">
             <span className="sr-only">Søg</span>
             <MagnifyingGlassIcon size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-heading/50" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={net ? "Søg i netværk …" : "Søg i organisationer …"} className="h-10 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={net ? "Søg i netværk …" : "Søg i organisationer …"} className="h-10 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
           </label>
           <ul className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
             {list.map((x) => (
               <li key={x.id}>
-                <button type="button" onClick={() => setSel(x.id)} aria-pressed={x.id === g.id} className={`flex w-full items-center gap-3 rounded-[14px] p-2.5 text-left transition ${x.id === g.id ? "bg-[#fff1e6]" : "hover:bg-[#f7f7f8]"}`}>
+                <button type="button" onClick={() => setSel(x.id)} aria-pressed={x.id === g.id} className={`flex w-full items-center gap-3 rounded-[10px] p-2.5 text-left transition ${x.id === g.id ? "bg-[#fff1e6]" : "hover:bg-[#f7f7f8]"}`}>
                   <Face g={x} size={42} />
                   <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-bold">{x.name}</b><span className="mt-0.5 block text-[12.5px] text-heading/55">{x.n} medlemmer · {x.sub}</span></span>
                 </button>
@@ -123,7 +123,7 @@ export function Grupper({ kind }: { kind: Kind }) {
                   return (
                     <li key={s.name} className="flex items-center gap-2.5">
                       <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-bold">{s.name}</b><span className="text-[11.5px] text-heading/55">{s.n} medlemmer</span></span>
-                      <button type="button" onClick={() => setJoined((j) => (on ? j.filter((x) => x !== s.name) : [...j, s.name]))} className={`h-8 shrink-0 rounded-full px-3 text-[12px] font-semibold transition ${on ? "bg-[#f0f0f2] text-heading/70" : "border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>{on ? "Medlem" : "Bliv medlem"}</button>
+                      <button type="button" onClick={() => setJoined((j) => (on ? j.filter((x) => x !== s.name) : [...j, s.name]))} className={`h-8 shrink-0 rounded-[8px] px-3 text-[12px] font-semibold transition ${on ? "bg-[#f0f0f2] text-heading/70" : "border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>{on ? "Medlem" : "Bliv medlem"}</button>
                     </li>
                   );
                 })}
@@ -144,13 +144,13 @@ export function Grupper({ kind }: { kind: Kind }) {
             </div>
             <div className="mt-3 flex items-center gap-4">
               <p className="min-w-0 flex-1 text-[14px] leading-relaxed text-heading/75">{g.about}</p>
-              <Link href="/beskeder" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-[var(--pf-ebe4e0)] px-4 text-[13px] font-semibold hover:bg-[#f7f7f8]"><ChatsCircleIcon size={17} />Skriv til gruppen</Link>
-              <button type="button" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}><UserPlusIcon size={17} weight="bold" />Inviter</button>
+              <Link href="/beskeder" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[8px] border border-[var(--pf-ebe4e0)] px-4 text-[13px] font-semibold hover:bg-[#f7f7f8]"><ChatsCircleIcon size={17} />Skriv til gruppen</Link>
+              <button type="button" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[8px] px-4 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}><UserPlusIcon size={17} weight="bold" />Inviter</button>
             </div>
             <div className="mt-4 flex items-center gap-3 border-t border-[#f0f0f2] pt-4">
               <Avatar name={ME} size={40} />
-              <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder={`Skriv et opslag til ${g.name} …`} className="h-11 flex-1 rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
-              <button type="button" onClick={share} disabled={!draft.trim()} className="inline-flex h-11 items-center rounded-full border border-[var(--pf-ebe4e0)] px-5 text-[14px] font-semibold transition hover:bg-[#f7f7f8] disabled:opacity-50">Del</button>
+              <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder={`Skriv et opslag til ${g.name} …`} className="h-11 flex-1 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+              <button type="button" onClick={share} disabled={!draft.trim()} className="inline-flex h-11 items-center rounded-[8px] border border-[var(--pf-ebe4e0)] px-5 text-[14px] font-semibold transition hover:bg-[#f7f7f8] disabled:opacity-50">Del</button>
             </div>
           </section>
 

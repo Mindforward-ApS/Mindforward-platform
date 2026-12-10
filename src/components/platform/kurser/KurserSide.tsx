@@ -43,9 +43,9 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
         {current && (() => {
           const look = LOOK[current.slug] ?? FALLBACK;
           return (
-            <Link href={href(current)} data-tour="ku-fortsaet" className="group relative flex items-center gap-6 overflow-hidden rounded-[20px] p-6 pl-[469px] text-pf-white" style={{ background: "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)" }}>
+            <Link href={href(current)} data-tour="ku-fortsaet" className="group relative flex items-center gap-6 overflow-hidden rounded-[10px] p-6 pl-[469px] text-pf-white" style={{ background: "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)" }}>
               {/* The picture fills the card's left side, edge to edge (top, left and bottom). */}
-              {current.img ? <img src={current.img} alt="" className="absolute inset-y-2 left-2 h-[calc(100%-1rem)] w-[437px] rounded-[14px] object-cover" /> : <span className="grid size-24 shrink-0 place-items-center rounded-[18px]" style={{ background: look.bg }}><look.Icon size={46} weight="fill" style={{ color: look.fg }} /></span>}
+              {current.img ? <img src={current.img} alt="" className="absolute inset-y-2 left-2 h-[calc(100%-1rem)] w-[437px] rounded-[10px] object-cover" /> : <span className="grid size-24 shrink-0 place-items-center rounded-[10px]" style={{ background: look.bg }}><look.Icon size={46} weight="fill" style={{ color: look.fg }} /></span>}
               <span className="min-w-0 flex-1">
                 <span className="block -translate-y-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#ffb27a]">Fortsæt hvor du slap</span>
                 <b className="mt-1 block -translate-y-2 text-[22px] font-semibold leading-tight">{current.title}</b>
@@ -76,8 +76,8 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
             const sub = done ? "Kursus fuldført" : c.locked ? `Starter efter: ${c.locked}` : c.status === "I gang" ? `Næste: Lektion ${c.done + 1}` : "Klar til at starte";
             return (
               <li key={c.slug}>
-                <Link href={c.locked ? "/forloeb" : href(c)} aria-disabled={c.locked ? true : undefined} className={`flex h-full items-center gap-5 rounded-[18px] border border-[#e6e6e9] bg-pf-white p-2 transition ${c.locked ? "cursor-default" : "hover:border-[#141416]/25"}`}>
-                  <span className="relative h-full max-h-[150px] min-h-[64px] aspect-[16/9] shrink-0 overflow-hidden rounded-[12px]">
+                <Link href={c.locked ? "/forloeb" : href(c)} aria-disabled={c.locked ? true : undefined} className={`flex h-full items-center gap-5 rounded-[10px] border border-[#e6e6e9] bg-pf-white p-2 transition ${c.locked ? "cursor-default" : "hover:border-[#141416]/25"}`}>
+                  <span className="relative h-full max-h-[150px] min-h-[64px] aspect-[16/9] shrink-0 overflow-hidden rounded-[10px]">
                     {c.img && <img src={c.img} alt="" className={`absolute inset-0 size-full object-cover ${c.locked ? "opacity-60 grayscale" : ""}`} />}
                     {c.locked && <span className="absolute inset-0 grid place-items-center"><span className="grid size-8 place-items-center rounded-full bg-[#201613]/75 text-pf-white"><LockSimpleIcon size={15} weight="fill" /></span></span>}
                   </span>
@@ -94,7 +94,7 @@ export function KurserSide({ courses: real, days: realDays }: { courses: Overbli
               </li>
             );
           })}
-          {shown.length === 0 && <li className="rounded-[16px] bg-pf-white px-5 py-8 text-center text-[13px] text-pf-muted lg:col-span-2">Ingen kurser i denne kategori.</li>}
+          {shown.length === 0 && <li className="rounded-[10px] bg-pf-white px-5 py-8 text-center text-[13px] text-pf-muted lg:col-span-2">Ingen kurser i denne kategori.</li>}
         </ul>
       </section>
     </div>

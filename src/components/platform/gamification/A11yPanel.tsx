@@ -33,7 +33,7 @@ export function A11ySettings() {
           const on = prefs[o.key];
           return (
             <li key={o.key}>
-              <button type="button" role="switch" aria-checked={on} onClick={() => toggle(o.key)} className="flex w-full items-center gap-4 rounded-[14px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3 text-left hover:bg-[#f7f7f8]">
+              <button type="button" role="switch" aria-checked={on} onClick={() => toggle(o.key)} className="flex w-full items-center gap-4 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3 text-left hover:bg-[#f7f7f8]">
                 <span className="min-w-0 flex-1">
                   <b className="block text-[14.5px] font-semibold">{o.label}</b>
                   <span className="block text-[13px] text-heading/70">{o.help}</span>
@@ -78,11 +78,11 @@ export function A11yButton() {
   }, [open]);
   return (
     <div ref={ref} className="relative">
-      <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={id} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#141416]/15 bg-pf-white px-3.5 text-[13.5px] font-semibold hover:border-[#141416]/35">
+      <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={id} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#141416]/15 bg-pf-white px-3.5 text-[13.5px] font-semibold hover:border-[#141416]/35">
         <WheelchairIcon size={17} weight="bold" />Tilgængelighed
       </button>
       {open && (
-        <div id={id} role="region" aria-label="Tilgængelighed" className="absolute right-0 top-12 z-50 w-[340px] rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 shadow-[0_24px_60px_-20px_rgba(26,15,12,.35)]">
+        <div id={id} role="region" aria-label="Tilgængelighed" className="absolute right-0 top-12 z-50 w-[340px] rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 shadow-[0_24px_60px_-20px_rgba(26,15,12,.35)]">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-[16px] font-bold">Tilgængelighed</h2>
             <button type="button" onClick={() => { setOpen(false); btn.current?.focus(); }} aria-label="Luk" className="grid size-8 place-items-center rounded-full hover:bg-[#f4f4f5]"><XIcon size={16} weight="bold" /></button>

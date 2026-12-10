@@ -259,7 +259,7 @@ export function Normal({ today: initialToday, now: initialNow, events: initial }
     <div className="flex min-h-[calc(100svh-7rem)] gap-4">
       {/* Left column, as in an ordinary calendar app */}
       <aside className="hidden w-[232px] shrink-0 flex-col gap-5 lg:flex">
-        <button type="button" onClick={() => { setOpen(null); setDraft({ day: cur, s: 9 * 60, e: 9 * 60 + 30, title: "", type: "Lektion" }); }} className="flex h-12 w-fit items-center gap-2 rounded-[14px] bg-pf-white pl-4 pr-5 text-[0.9375rem] font-medium shadow-[0_1px_3px_rgba(32,22,19,0.15)] transition hover:shadow-md" style={{ color: INK }}>
+        <button type="button" onClick={() => { setOpen(null); setDraft({ day: cur, s: 9 * 60, e: 9 * 60 + 30, title: "", type: "Lektion" }); }} className="flex h-12 w-fit items-center gap-2 rounded-[10px] bg-pf-white pl-4 pr-5 text-[0.9375rem] font-medium shadow-[0_1px_3px_rgba(32,22,19,0.15)] transition hover:shadow-md" style={{ color: INK }}>
           <PlusIcon size={20} weight="bold" style={{ color: CORAL }} />Opret
         </button>
         <div>
@@ -285,16 +285,16 @@ export function Normal({ today: initialToday, now: initialNow, events: initial }
       </aside>
 
       {/* Calendar */}
-      <section className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[18px] bg-pf-white">
+      <section className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] bg-pf-white">
         <header className="flex flex-wrap items-center gap-2 px-4 py-3">
-          <button type="button" onClick={() => setCur(TODAY)} className="h-9 rounded-full border px-4 text-[0.875rem] font-medium hover:bg-[var(--pf-f5f0ed)]" style={{ borderColor: LINE, color: INK }}>I dag</button>
+          <button type="button" onClick={() => setCur(TODAY)} className="h-9 rounded-[8px] border px-4 text-[0.875rem] font-medium hover:bg-[var(--pf-f5f0ed)]" style={{ borderColor: LINE, color: INK }}>I dag</button>
           <button type="button" aria-label="Forrige" onClick={() => step(-1)} className="grid size-9 place-items-center rounded-full hover:bg-[var(--pf-f3eeeb)]" style={{ color: INK }}><CaretLeftIcon size={18} /></button>
           <button type="button" aria-label="Næste" onClick={() => step(1)} className="grid size-9 place-items-center rounded-full hover:bg-[var(--pf-f3eeeb)]" style={{ color: INK }}><CaretRightIcon size={18} /></button>
           <h1 className="ml-2 text-[1.375rem] font-normal" style={{ color: INK }}>{title}</h1>
           {emptyWeek && <p className="text-[0.8125rem]" style={{ color: MUTED }}>Træk i kalenderen for at planlægge din første lektion</p>}
           <div className="ml-auto flex rounded-full border p-0.5" style={{ borderColor: LINE }}>
             {([["dag", "Dag"], ["uge", "Uge"], ["maaned", "Måned"]] as [View, string][]).map(([v, l]) => (
-              <button key={v} type="button" onClick={() => setView(v)} className="h-8 rounded-full px-4 text-[0.875rem] font-medium" style={view === v ? { background: "var(--pf-f3d9cf)", color: INK } : { color: MUTED }}>{l}</button>
+              <button key={v} type="button" onClick={() => setView(v)} className="h-8 rounded-[8px] px-4 text-[0.875rem] font-medium" style={view === v ? { background: "var(--pf-f3d9cf)", color: INK } : { color: MUTED }}>{l}</button>
             ))}
           </div>
         </header>
@@ -380,7 +380,7 @@ export function Normal({ today: initialToday, now: initialNow, events: initial }
 
       {/* Event details */}
       {openEv && (
-        <div className="fixed left-1/2 top-1/3 z-50 w-[22rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-[16px] bg-pf-white p-5 shadow-[0_24px_60px_-20px_rgba(32,22,19,0.5)] ring-1 ring-[var(--pf-ebe4e0)]">
+        <div className="fixed left-1/2 top-1/3 z-50 w-[22rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-[10px] bg-pf-white p-5 shadow-[0_24px_60px_-20px_rgba(32,22,19,0.5)] ring-1 ring-[var(--pf-ebe4e0)]">
           <div className="flex justify-end gap-1" style={{ color: MUTED }}>
             {!openEv.done && <button type="button" aria-label="Slet" onClick={() => { removeWithUndo(openEv); setOpen(null); }} className="grid size-8 place-items-center rounded-full hover:bg-[var(--pf-f3eeeb)]"><TrashIcon size={16} /></button>}
             <button type="button" aria-label="Luk" onClick={() => setOpen(null)} className="grid size-8 place-items-center rounded-full hover:bg-[var(--pf-f3eeeb)]"><XIcon size={16} /></button>
@@ -389,21 +389,21 @@ export function Normal({ today: initialToday, now: initialNow, events: initial }
             <span className="mt-1.5 size-3.5 shrink-0 rounded-[4px]" style={{ background: CAL[openEv.type].c }} />
             <div><p className="text-[1.25rem] leading-snug" style={{ color: INK }}>{openEv.title}</p><p className="mt-1 text-[0.875rem]" style={{ color: MUTED }}>{dateText(openEv.day)} · {hhmm(openEv.s)}–{hhmm(openEv.e)}</p><p className="text-[0.875rem]" style={{ color: MUTED }}>{CAL[openEv.type].label}{openEv.done && " · Gennemført"}</p></div>
           </div>
-          {openEv.type !== "Holdmøde" && openEv.href && <Link href={openEv.href} className="mt-5 flex h-10 items-center justify-center rounded-full text-[0.875rem] font-semibold" style={{ background: CORAL, color: INK }}>Åbn</Link>}
+          {openEv.type !== "Holdmøde" && openEv.href && <Link href={openEv.href} className="mt-5 flex h-10 items-center justify-center rounded-[8px] text-[0.875rem] font-semibold" style={{ background: CORAL, color: INK }}>Åbn</Link>}
         </div>
       )}
 
       {/* Quick create */}
       {draft && (
-        <div className="fixed left-1/2 top-1/3 z-50 w-[22rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-[16px] bg-pf-white p-5 shadow-[0_24px_60px_-20px_rgba(32,22,19,0.5)] ring-1 ring-[var(--pf-ebe4e0)]">
+        <div className="fixed left-1/2 top-1/3 z-50 w-[22rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-[10px] bg-pf-white p-5 shadow-[0_24px_60px_-20px_rgba(32,22,19,0.5)] ring-1 ring-[var(--pf-ebe4e0)]">
           <input autoFocus value={draft.title} maxLength={120} onChange={(e) => setDraft({ ...draft, title: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") saveDraft(); }} placeholder="Tilføj titel" className="w-full border-b pb-2 text-[1.25rem] outline-none focus:border-[var(--pf-e8664a)]" style={{ borderColor: LINE, color: INK }} />
           <p className="mt-3 text-[0.875rem]" style={{ color: MUTED }}>{dateText(draft.day)} · {hhmm(draft.s)}–{hhmm(draft.e)}</p>
           <div className="mt-3 flex gap-2">
-            {(Object.keys(CAL) as T[]).map((k) => <button key={k} type="button" onClick={() => setDraft({ ...draft, type: k })} className="flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.8125rem]" style={{ borderColor: draft.type === k ? CAL[k].c : LINE, color: INK }}><span className="size-2 rounded-full" style={{ background: CAL[k].c }} />{k}</button>)}
+            {(Object.keys(CAL) as T[]).map((k) => <button key={k} type="button" onClick={() => setDraft({ ...draft, type: k })} className="flex items-center gap-1.5 rounded-[8px] border px-3 py-1 text-[0.8125rem]" style={{ borderColor: draft.type === k ? CAL[k].c : LINE, color: INK }}><span className="size-2 rounded-full" style={{ background: CAL[k].c }} />{k}</button>)}
           </div>
           <div className="mt-5 flex justify-end gap-2">
-            <button type="button" onClick={() => setDraft(null)} className="h-9 rounded-full px-4 text-[0.875rem] font-medium hover:bg-[var(--pf-f3eeeb)]" style={{ color: INK }}>Annullér</button>
-            <button type="button" onClick={saveDraft} className="h-9 rounded-full px-5 text-[0.875rem] font-semibold" style={{ background: CORAL, color: INK }}>Gem</button>
+            <button type="button" onClick={() => setDraft(null)} className="h-9 rounded-[8px] px-4 text-[0.875rem] font-medium hover:bg-[var(--pf-f3eeeb)]" style={{ color: INK }}>Annullér</button>
+            <button type="button" onClick={saveDraft} className="h-9 rounded-[8px] px-5 text-[0.875rem] font-semibold" style={{ background: CORAL, color: INK }}>Gem</button>
           </div>
         </div>
       )}

@@ -33,7 +33,7 @@ export function Betaling({ data, photo }: { data: PaymentOverview | null; photo?
   const d = demo ? EXAMPLE : data;
   const kr = (n: number, c: string) => new Intl.NumberFormat("da-DK", { style: "currency", currency: c }).format(n);
   return (
-    <section className="rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-4">
+    <section className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-4">
       <div className="flex h-7 items-center justify-between">
         <h2 className="flex items-center gap-2.5 text-[17px] font-bold"><CreditCardIcon size={22} />Betalingsmetoder {demo && <Demo />}</h2>
         <Link href="/konto/abonnement" aria-label="Administrér betaling" className="grid size-8 place-items-center rounded-full text-heading hover:bg-[var(--pf-f3eeeb)]"><DotsThreeVerticalIcon size={18} weight="bold" /></Link>
@@ -42,7 +42,7 @@ export function Betaling({ data, photo }: { data: PaymentOverview | null; photo?
         {d.cards.map((c, i) => {
           const dark = i === 0;
           return (
-            <div key={c.id} className={`relative flex h-[190px] flex-col justify-between overflow-hidden rounded-[16px] p-5 ${dark ? "bg-[#0d0f14] text-pf-white" : "bg-[#e6f4fb] text-heading"}`}>
+            <div key={c.id} className={`relative flex h-[190px] flex-col justify-between overflow-hidden rounded-[10px] p-5 ${dark ? "bg-[#0d0f14] text-pf-white" : "bg-[#e6f4fb] text-heading"}`}>
               <span aria-hidden className={`absolute -bottom-16 -right-10 size-56 rounded-full ${dark ? "bg-pf-white/[0.04]" : "bg-pf-white/50"}`} />
               <div className="relative flex items-start justify-between">
                 <b className="font-mono text-[18px] tracking-[0.06em]">•••• {c.last4}</b>

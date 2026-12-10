@@ -73,7 +73,7 @@ export function Bar({ value, dark }: { value: number; dark?: boolean }) {
 }
 
 export function Card({ children, className = "", dark }: { children: React.ReactNode; className?: string; dark?: boolean }) {
-  return <div className={`${dark ? "app-card-dark" : "app-card"} rounded-[12px] ${className}`}>{children}</div>;
+  return <div className={`${dark ? "app-card-dark" : "app-card"} rounded-[10px] ${className}`}>{children}</div>;
 }
 
 /** Marks example data where greb has no real data yet (calendar events, messages, "Skub" …). */

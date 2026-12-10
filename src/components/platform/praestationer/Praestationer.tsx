@@ -27,7 +27,7 @@ export interface PraestationerData {
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 // No card frames (Marco 2026-12-03): sections sit on the white page, split by thin lines.
-const BOX = "rounded-[14px] border border-[#ececef] bg-pf-white";
+const BOX = "rounded-[10px] border border-[#ececef] bg-pf-white";
 const nf = new Intl.NumberFormat("da-DK");
 
 // Level and XP come from gamification v1 (src/server/gamification/config.ts); the badges from the badge table.

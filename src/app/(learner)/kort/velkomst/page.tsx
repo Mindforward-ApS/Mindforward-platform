@@ -45,20 +45,20 @@ async function Content() {
           {/* Three empty cards under the welcome card (Marco 2026-11-30); content comes next. */}
           <div className="grid grid-cols-3 gap-4">
             {COURSES.slice(0, 3).map((c, k) => (
-              <section key={c.t} className="flex flex-col rounded-[16px] bg-white p-3">
-                <img src={c.img} alt="" className="h-[148px] w-full rounded-[12px] object-cover" />
+              <section key={c.t} className="flex flex-col rounded-[10px] bg-white p-3">
+                <img src={c.img} alt="" className="h-[148px] w-full rounded-[10px] object-cover" />
                 <div className="flex flex-1 flex-col px-1 pb-0.5 pt-2.5">
                   <h3 className="truncate text-[15px] font-semibold text-[#141416]">{c.t}</h3>
                   <p className="mt-0.5 text-[12.5px] text-[#141416]/55">{c.done} af {c.total} lektioner · {c.min} min tilbage</p>
                   {/* Progress line */}
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#f0f0f2]"><div className="h-full rounded-full" style={{ width: `${Math.round((c.done / c.total) * 100)}%`, background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} /></div>
-                  <Link href="/forloeb" className={`mt-3 inline-flex h-9 w-full items-center justify-center rounded-full text-[13px] font-semibold transition ${k === 0 ? "text-white" : "bg-[#f0f0f2] text-[#141416] hover:bg-[#e6e6e9]"}`} style={k === 0 ? { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" } : undefined}>{c.done ? "Fortsæt" : "Start"}</Link>
+                  <Link href="/forloeb" className={`mt-3 inline-flex h-9 w-full items-center justify-center rounded-[8px] text-[13px] font-semibold transition ${k === 0 ? "text-white" : "bg-[#f0f0f2] text-[#141416] hover:bg-[#e6e6e9]"}`} style={k === 0 ? { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" } : undefined}>{c.done ? "Fortsæt" : "Start"}</Link>
                 </div>
               </section>
             ))}
           </div>
           {/* Weekly streak (from the earlier dashboard): this week's days, practised days as our flame. */}
-          <section className="flex items-center gap-6 rounded-[16px] bg-white px-6 py-4">
+          <section className="flex items-center gap-6 rounded-[10px] bg-white px-6 py-4">
             <div className="shrink-0 leading-tight"><b className="block text-[22px] font-semibold tracking-[-0.02em] text-[#141416]">3 dage i træk</b><span className="text-[13px] text-[#141416]/55">Bliv ved, du er godt i gang</span></div>
             <div className="grid flex-1 grid-cols-7 gap-2">
               {["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"].map((d, i) => (
@@ -76,7 +76,7 @@ async function Content() {
           </div>
           <div className="grid grid-cols-4 gap-4">
             {TOOLS.map((t) => (
-              <Link key={t.n} href="/playbook" className="flex items-center gap-3 rounded-[16px] bg-white px-4 py-5 transition hover:-translate-y-0.5">
+              <Link key={t.n} href="/playbook" className="flex items-center gap-3 rounded-[10px] bg-white px-4 py-5 transition hover:-translate-y-0.5">
                 <img src={t.logo} alt="" className="size-10 shrink-0 rounded-[10px] object-contain" />
                 <span className="min-w-0 leading-tight"><b className="block truncate text-[14px] font-semibold text-[#141416]">{t.n}</b><span className="block truncate text-[12px] text-[#141416]/55">{t.d}</span></span>
               </Link>
@@ -86,7 +86,7 @@ async function Content() {
         {/* Profile card on the right: only the photo with an orange ring. */}
         <section className="fixed inset-y-0 right-0 z-30 flex w-[340px] flex-col items-center bg-white pt-14 text-[#141416]" style={{ boxShadow: "-1px 0 0 rgba(32,22,19,.06)" }}>
           <h2 className="absolute left-6 top-5 text-[22px] font-bold tracking-[-0.02em] text-[#141416]">Din profil</h2>
-          <button type="button" aria-label="Mere" className="absolute right-4 top-4 grid size-9 place-items-center rounded-full text-[#141416]/70 hover:bg-[#f0f0f2] hover:text-[#141416]"><DotsThreeVerticalIcon size={22} weight="bold" /></button>
+          <button type="button" aria-label="Mere" className="absolute right-4 top-4 grid size-9 place-items-center rounded-[4px] text-[#141416]/70 hover:bg-[#f0f0f2] hover:text-[#141416]"><DotsThreeVerticalIcon size={22} weight="bold" /></button>
           {/* Orange progress ring, not full: how far you are toward today's goal. */}
           <span className="relative size-[116px] rounded-full" style={{ boxShadow: "0 14px 28px -12px rgba(32,22,19,.25)" }}>
             <svg viewBox="0 0 116 116" className="absolute inset-0 size-full rotate-90" aria-hidden>
@@ -101,7 +101,7 @@ async function Content() {
           {/* Three round shortcuts: notifications, messages, Miwa. */}
           <div className="mt-4 flex gap-3">
             {([[BellRingingIcon, "Notifikationer", "/beskeder", true], [ChatsCircleIcon, "Beskeder", "/beskeder", false], [SparkleIcon, "Spørg Miwa", "/miwa", false]] as const).map(([Icon, label, href, dot]) => (
-              <Link key={label} href={href} aria-label={label} title={label} className="relative grid size-11 place-items-center rounded-full bg-white text-[#141416] shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_18px_-8px_rgba(32,22,19,.35),0_0_0_1px_rgba(32,22,19,.1)]">
+              <Link key={label} href={href} aria-label={label} title={label} className="relative grid size-11 place-items-center rounded-[4px] bg-white text-[#141416] shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_18px_-8px_rgba(32,22,19,.35),0_0_0_1px_rgba(32,22,19,.1)]">
                 <Icon size={22} weight="duotone" />
                 {dot && <span className="absolute right-2.5 top-2.5 size-2 rounded-full ring-2 ring-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} />}
               </Link>

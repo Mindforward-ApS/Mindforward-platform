@@ -8,7 +8,7 @@ import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { ONBOARDING, store, useStore, type Kontekst } from "./store";
 import { BTN, CARD, GHOST, ORANGE } from "./ui";
 
-const FIELD = "w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-2.5 text-[14px] outline-none focus:border-[#FF7A2F]";
+const FIELD = "w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-2.5 text-[14px] outline-none focus:border-[#FF7A2F]";
 
 function KontekstKort() {
   const k = useStore(() => store.kontekst(), null);
@@ -58,7 +58,7 @@ function ProjektKort() {
           {items.map((a) => (
             <li key={a.lektion} className="py-3">
               <div className="flex items-baseline justify-between gap-3"><b className="text-[14.5px]">{a.titel}</b><span className="text-[12px] text-heading/50">{a.dato}</span></div>
-              <p className="mt-1.5 line-clamp-4 whitespace-pre-line rounded-[12px] bg-[#f7f7f8] p-3 text-[13.5px] leading-relaxed text-heading/80">{a.tekst}</p>
+              <p className="mt-1.5 line-clamp-4 whitespace-pre-line rounded-[10px] bg-[#f7f7f8] p-3 text-[13.5px] leading-relaxed text-heading/80">{a.tekst}</p>
               <div className="mt-2 flex gap-4 text-[13px] font-semibold">
                 <button type="button" onClick={() => navigator.clipboard?.writeText(a.tekst)} className="text-heading/70 hover:underline">Kopiér</button>
                 <button type="button" onClick={() => store.sletArtefakt(a.lektion)} className="text-heading/60 hover:underline">Slet</button>

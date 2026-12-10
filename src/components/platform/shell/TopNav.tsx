@@ -205,7 +205,7 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
         <div className="fixed inset-0 z-50 flex flex-col bg-pf-white p-4 lg:hidden">
           <div className="flex items-center justify-between">{logo}<button type="button" onClick={() => setMobile(false)} aria-label="Luk menu" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06]"><XIcon size={22} /></button></div>
           <nav aria-label="Hovedmenu" className="mt-4 flex flex-col gap-1">
-            {[...MAIN, ...MORE, ...ACCOUNT].map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} onClick={() => setMobile(false)} className={`flex h-12 items-center gap-3 rounded-[12px] px-4 text-[15px] font-semibold ${on ? "text-pf-white" : "text-[#141416]/85"}`} style={on ? { background: ORANGE } : undefined}><i.Icon size={20} />{i.label}</Link>; })}
+            {[...MAIN, ...MORE, ...ACCOUNT].map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} onClick={() => setMobile(false)} className={`flex h-12 items-center gap-3 rounded-[10px] px-4 text-[15px] font-semibold ${on ? "text-pf-white" : "text-[#141416]/85"}`} style={on ? { background: ORANGE } : undefined}><i.Icon size={20} />{i.label}</Link>; })}
           </nav>
         </div>
       )}
@@ -281,13 +281,13 @@ export function SideNav({ logo, level, adoption, initialSlim = false }: { logo: 
             {sec.items.map((i) => {
               const on = hit(path, i);
               return (
-                <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "text-pf-white" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
+                <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[10px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "text-pf-white" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
               <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" style={on ? { fill: "url(#sideFire)" } : undefined} />{!slim && i.label}
             </Link>
               );
             })}
             {sec.soon?.map((i) => (
-              <span key={i.href} tabIndex={0} aria-disabled="true" aria-label={`${i.label}, låst, kommer snart`} title={slim ? `${i.label}: låst, kommer snart` : undefined} className={`group relative flex h-11 cursor-default items-center gap-3 rounded-[12px] text-[14px] font-semibold text-pf-white/35 outline-none hover:bg-pf-white/[0.04] ${slim ? "justify-center" : "px-3"}`}>
+              <span key={i.href} tabIndex={0} aria-disabled="true" aria-label={`${i.label}, låst, kommer snart`} title={slim ? `${i.label}: låst, kommer snart` : undefined} className={`group relative flex h-11 cursor-default items-center gap-3 rounded-[10px] text-[14px] font-semibold text-pf-white/35 outline-none hover:bg-pf-white/[0.04] ${slim ? "justify-center" : "px-3"}`}>
                 <i.Icon size={20} className="shrink-0" />
                 {/* Hover swaps the name for "Låst · kommer snart" (a tooltip outside would be cut off by the sidebar). */}
                 {!slim && <span className="flex-1"><span className="group-hover:hidden group-focus:hidden">{i.label}</span><span className="hidden text-pf-white/70 group-hover:inline group-focus:inline">Låst · kommer snart</span></span>}
@@ -314,7 +314,7 @@ export function SideNav({ logo, level, adoption, initialSlim = false }: { logo: 
           {[ACCOUNT[0]!, ACCOUNT[1]!].map((i) => {
             const on = hit(path, i);
             return (
-              <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[12px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "text-pf-white" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
+              <Link key={i.href} href={i.href} data-tour={i.href} aria-current={on ? "page" : undefined} aria-label={slim ? i.label : undefined} title={slim ? i.label : undefined} className={`flex h-11 items-center gap-3 rounded-[10px] text-[14px] font-semibold transition-colors ${slim ? "justify-center" : "px-3"} ${on ? "text-pf-white" : "text-pf-white/75 hover:bg-pf-white/[0.06] hover:text-pf-white"}`}>
               <i.Icon size={20} weight={on ? "fill" : "regular"} className="shrink-0" style={on ? { fill: "url(#sideFire)" } : undefined} />{!slim && i.label}
             </Link>
             );

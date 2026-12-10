@@ -16,7 +16,7 @@ export interface Anbefalet { title: string; meta: string; href: string }
 
 export function Streak({ days, week }: { days: number; week: boolean[] }) {
   return (
-    <section className="rounded-[16px] bg-pf-white p-4 sm:px-5">
+    <section className="rounded-[10px] bg-pf-white p-4 sm:px-5">
       <div className="flex items-start justify-between">
         <h3 className="text-[15px] font-semibold text-heading">Din streak</h3>
         <span className="grid size-8 place-items-center rounded-full bg-[var(--pf-fde8dc)] text-[var(--coral)]"><FireIcon size={16} weight="fill" /></span>
@@ -36,7 +36,7 @@ export function Streak({ days, week }: { days: number; week: boolean[] }) {
 
 export function Badges() {
   return (
-    <section className="flex flex-col rounded-[16px] bg-pf-white p-4 sm:px-5">
+    <section className="flex flex-col rounded-[10px] bg-pf-white p-4 sm:px-5">
       <div className="flex items-start justify-between">
         <h3 className="flex items-center gap-2 text-[15px] font-semibold text-heading">Seneste badges <Demo /></h3>
         <span className="grid size-8 place-items-center rounded-full bg-[#fff1c2] text-[#b98a00]"><MedalIcon size={16} weight="fill" /></span>
@@ -49,7 +49,7 @@ export function Badges() {
           </div>
         ))}
       </div>
-      <Link href="/praestationer" className="mx-auto mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-accent transition-colors hover:bg-[var(--pf-f7f2ee)]">Se alle badges <ArrowRightIcon size={13} weight="bold" /></Link>
+      <Link href="/praestationer" className="mx-auto mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-[8px] px-3 text-[12.5px] font-semibold text-accent transition-colors hover:bg-[var(--pf-f7f2ee)]">Se alle badges <ArrowRightIcon size={13} weight="bold" /></Link>
     </section>
   );
 }
@@ -63,7 +63,7 @@ export function AnbefaletTilDig({ items }: { items: Anbefalet[] }) {
       </div>
       <div className="mt-3 grid gap-4 sm:grid-cols-3">
         {items.slice(0, 3).map((m) => (
-          <Link key={m.href + m.title} href={m.href} className="group flex items-center gap-3 rounded-[16px] bg-pf-white px-4 py-3 transition duration-200 hover:shadow-[0_8px_26px_rgba(40,22,14,.055)] motion-safe:hover:-translate-y-px">
+          <Link key={m.href + m.title} href={m.href} className="group flex items-center gap-3 rounded-[10px] bg-pf-white px-4 py-3 transition duration-200 hover:shadow-[0_8px_26px_rgba(40,22,14,.055)] motion-safe:hover:-translate-y-px">
             <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-[var(--pf-f3eeeb)] text-heading"><PlayIcon size={14} weight="fill" /></span>
             <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px] font-semibold text-heading">{m.title}</b><span className="text-[11px] text-pf-muted">{m.meta}</span></span>
             <ArrowRightIcon size={15} className="shrink-0 text-pf-muted transition-transform group-hover:translate-x-0.5 group-hover:text-heading motion-reduce:transition-none" />

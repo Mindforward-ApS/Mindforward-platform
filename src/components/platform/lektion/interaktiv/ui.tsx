@@ -9,9 +9,9 @@ import type { Outcome } from "./indhold";
 export const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 export const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 export const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
-export const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
-export const BTN = "inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white transition hover:brightness-105 disabled:opacity-45";
-export const GHOST = "inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#141416]/20 bg-pf-white px-5 text-[14px] font-semibold transition hover:bg-[#f7f7f8] disabled:opacity-45";
+export const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+export const BTN = "inline-flex h-11 items-center justify-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white transition hover:brightness-105 disabled:opacity-45";
+export const GHOST = "inline-flex h-11 items-center justify-center gap-2 rounded-[8px] border border-[#141416]/20 bg-pf-white px-5 text-[14px] font-semibold transition hover:bg-[#f7f7f8] disabled:opacity-45";
 
 export type Phase = "se" | "proev" | "videre";
 export const OUTCOME: Record<Outcome, { label: string; tone: string }> = {
@@ -28,7 +28,7 @@ export function Sofia({ size = 40 }: { size?: number }) {
 /** Sofia speaks in brown cards, never as a chat bubble, so it is always clear who is talking. */
 export function SofiaCard({ children, title }: { children: React.ReactNode; title?: string }) {
   return (
-    <div className="flex gap-3 rounded-[16px] p-4 text-pf-white" style={{ background: BROWN }}>
+    <div className="flex gap-3 rounded-[10px] p-4 text-pf-white" style={{ background: BROWN }}>
       <Sofia size={38} />
       <div className="min-w-0 flex-1">
         <p className="text-[12.5px] font-semibold text-[#FFC542]">Sofia{title ? ` · ${title}` : ""}</p>

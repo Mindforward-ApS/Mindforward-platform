@@ -19,7 +19,7 @@ export function AdminShell({ title, lead, actions, children }: { title: string; 
 
 export function Section({ title, description, actions, children, testId }: { title: string; description?: ReactNode; actions?: ReactNode; children: ReactNode; testId?: string }) {
   return (
-    <section className="overflow-hidden rounded-card border border-line bg-surface" data-testid={testId}>
+    <section className="overflow-hidden rounded-[10px] border border-line bg-surface" data-testid={testId}>
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-6 py-5 sm:px-7">
         <div className="flex flex-col gap-1">
           <h2 className="text-[1.125rem] leading-snug font-semibold tracking-[-0.01em] text-ink">{title}</h2>

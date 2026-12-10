@@ -35,7 +35,7 @@ export function StepBar({ at }: { at: number }) {
  * `full`: Sofia full body in the grey beside the lesson, the speech bubble above her head (Marco 2026-12-07). */
 export function TutorBubble({ line, full = false, figure }: { line: string; full?: boolean; figure?: ReactNode }) {
   const bubble = (
-    <p aria-live="polite" className={`relative w-full rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[13.5px] leading-snug shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)] ${full ? "" : "min-w-0 flex-1"}`}>
+    <p aria-live="polite" className={`relative w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[13.5px] leading-snug shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)] ${full ? "" : "min-w-0 flex-1"}`}>
       <b className="block text-[12px] font-bold" style={{ color: ACCENT_TEXT }}>Sofia</b>
       {line}
       {full && <span aria-hidden className="absolute -bottom-[7px] left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-b border-r border-[var(--pf-ebe4e0)] bg-pf-white" />}
@@ -108,7 +108,7 @@ export function Segmented<T extends string>({
   };
   const item = role === "tablist" ? "tab" : "radio";
   return (
-    <div role={role} aria-label={label} className={`inline-flex rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] p-[3px] font-semibold ${size === "sm" ? "text-[12.5px]" : "text-[13.5px]"}`}>
+    <div role={role} aria-label={label} className={`inline-flex rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] p-[3px] font-semibold ${size === "sm" ? "text-[12.5px]" : "text-[13.5px]"}`}>
       {options.map((o, i) => {
         const on = o.id === value;
         return (

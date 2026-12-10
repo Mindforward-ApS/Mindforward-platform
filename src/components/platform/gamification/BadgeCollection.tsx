@@ -44,7 +44,7 @@ export function BadgeCollection({ badges, xp }: { badges: BadgeCard[]; xp: { xp:
       </div>
       <ul tabIndex={0} aria-label="Alle badges" className="relative grid min-h-0 flex-1 auto-rows-max grid-cols-2 content-start gap-3 overflow-y-auto pb-4 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {badges.map((b) => (
-          <li key={b.id} className={`flex gap-3.5 rounded-[16px] border bg-pf-white p-4 ${b.unlocked ? "border-[var(--pf-ebe4e0)]" : "border-dashed border-[#141416]/20"}`} data-testid={`badge-${b.id}`}>
+          <li key={b.id} className={`flex gap-3.5 rounded-[10px] border bg-pf-white p-4 ${b.unlocked ? "border-[var(--pf-ebe4e0)]" : "border-dashed border-[#141416]/20"}`} data-testid={`badge-${b.id}`}>
             <HexBadge icon={b.icon} tone={toneFor(b.tier, b.unlocked)} size={52} />
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-center gap-x-2 leading-tight">

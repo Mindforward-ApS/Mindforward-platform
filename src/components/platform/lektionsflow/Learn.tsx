@@ -51,12 +51,12 @@ function Watch({ video }: { video: FlowView["video"] }) {
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <div>
         {video.url ? (
-          <video ref={ref} controls preload="metadata" className="aspect-video w-full rounded-[16px] bg-[#1a0f0c]" crossOrigin="anonymous">
+          <video ref={ref} controls preload="metadata" className="aspect-video w-full rounded-[10px] bg-[#1a0f0c]" crossOrigin="anonymous">
             <source src={video.url} />
             {video.captions && <track kind="captions" src={video.captions} srcLang="da" label="Dansk" default={captions} />}
           </video>
         ) : (
-          <div className="grid aspect-video w-full place-items-center rounded-[16px] bg-[#201613] text-pf-white">
+          <div className="grid aspect-video w-full place-items-center rounded-[10px] bg-[#201613] text-pf-white">
             <div className="text-center">
               <span className="mx-auto grid size-14 place-items-center rounded-full bg-pf-white/15"><PlayIcon size={24} weight="fill" aria-hidden /></span>
               <p className="mt-3 text-[14px] font-semibold">Videoen med Sofia kommer snart</p>
@@ -65,7 +65,7 @@ function Watch({ video }: { video: FlowView["video"] }) {
           </div>
         )}
         <div className="mt-2 flex items-center gap-2 text-[13px]">
-          <button type="button" role="switch" aria-checked={captions} onClick={() => setCaptions((c) => !c)} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#141416]/15 px-3 font-semibold">
+          <button type="button" role="switch" aria-checked={captions} onClick={() => setCaptions((c) => !c)} className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-[#141416]/15 px-3 font-semibold">
             <ClosedCaptioningIcon size={15} weight="bold" aria-hidden />Undertekster: {captions ? "Til" : "Fra"}
           </button>
           <span className="text-heading/60">Plads til tegnsprog kommer senere.</span>
@@ -114,10 +114,10 @@ function Listen({ sentences }: { sentences: string[] }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" onClick={toggle} className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE_AA }}>
+        <button type="button" onClick={toggle} className="inline-flex h-11 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE_AA }}>
           {state === "playing" ? <><PauseIcon size={16} weight="fill" aria-hidden />Pause</> : <><PlayIcon size={16} weight="fill" aria-hidden />{state === "paused" ? "Fortsæt" : "Afspil"}</>}
         </button>
-        {state !== "idle" && <button type="button" onClick={() => { tts.stop(); setState("idle"); setAt(-1); }} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#141416]/20 px-4 text-[14px] font-semibold"><StopIcon size={15} weight="fill" aria-hidden />Stop</button>}
+        {state !== "idle" && <button type="button" onClick={() => { tts.stop(); setState("idle"); setAt(-1); }} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-4 text-[14px] font-semibold"><StopIcon size={15} weight="fill" aria-hidden />Stop</button>}
         <label className="flex items-center gap-2 text-[13.5px] font-semibold">
           Tempo
           <input type="range" min={0.7} max={1.4} step={0.1} value={rate} onChange={(e) => setRate(Number(e.target.value))} aria-valuetext={`${rate.toFixed(1)} gange`} className="w-32 accent-[#A93A0C]" />
@@ -152,7 +152,7 @@ export function Learn({ v, onFormat }: { v: FlowView; onFormat: () => void }) {
         <Segmented label="Vælg format" role="tablist" panelId="lf-format" value={format} options={FORMATS} onChange={(f) => save({ learnFormat: f })} />
         {format === "read" && <Segmented label="Vælg dybde" role="radiogroup" size="sm" value={depth} options={DEPTHS} onChange={(d) => save({ readDepth: d })} />}
       </div>
-      <div id="lf-format" role="tabpanel" aria-label={format === "read" ? "Læs" : format === "watch" ? "Se" : "Hør"} tabIndex={0} className="rounded-[12px] outline-offset-4">
+      <div id="lf-format" role="tabpanel" aria-label={format === "read" ? "Læs" : format === "watch" ? "Se" : "Hør"} tabIndex={0} className="rounded-[10px] outline-offset-4">
         {format === "read" && <Read content={v.content} depth={depth} />}
         {format === "watch" && <Watch video={v.video} />}
         {format === "listen" && <Listen sentences={v.audio} />}

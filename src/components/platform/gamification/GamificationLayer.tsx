@@ -69,7 +69,7 @@ function Toast({ item, calm, onDone }: { item: Extract<QueueItem, { kind: "badge
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="gm-toast pointer-events-auto fixed inset-x-0 top-4 z-[80] mx-auto flex w-[min(420px,calc(100vw-32px))] items-center gap-4 overflow-hidden rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white py-3.5 pl-4 pr-3 text-heading shadow-[0_24px_50px_-14px_rgba(26,15,12,.4)]"
+      className="gm-toast pointer-events-auto fixed inset-x-0 top-4 z-[80] mx-auto flex w-[min(420px,calc(100vw-32px))] items-center gap-4 overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white py-3.5 pl-4 pr-3 text-heading shadow-[0_24px_50px_-14px_rgba(26,15,12,.4)]"
     >
       <span className={calm ? "" : "gm-pop"}><HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={60} /></span>
       <div className="min-w-0 flex-1 leading-tight">
@@ -115,7 +115,7 @@ function Scene({ item, calm, onDone }: { item: QueueItem; calm: boolean; onDone:
           {CONFETTI.map((i) => <span key={i} className="gm-confetti" style={{ left: `${(i * 97) % 100}%`, animationDelay: `${(i % 9) * 0.09}s`, background: ["#FFC542", "#FF7A2F", "#EC333B", "#FF9A3C"][i % 4] }} />)}
         </div>
       )}
-      <div role="dialog" aria-modal="true" aria-labelledby="gm-scene-title" aria-describedby="gm-scene-desc" className="relative w-full max-w-[420px] rounded-[24px] bg-pf-white px-8 pb-7 pt-9 text-center text-heading">
+      <div role="dialog" aria-modal="true" aria-labelledby="gm-scene-title" aria-describedby="gm-scene-desc" className="relative w-full max-w-[420px] rounded-[10px] bg-pf-white px-8 pb-7 pt-9 text-center text-heading">
         <Image src="/img/miwa-star.webp" alt="Miwa" width={72} height={72} className="absolute -top-9 right-6 size-[72px] object-contain" />
         <div ref={badge} className={`mx-auto grid w-fit place-items-center ${calm ? "" : "gm-pop"}`}>
           {isLevel ? <span className="grid size-[104px] place-items-center rounded-full text-pf-white" style={{ background: ORANGE_AA }}><TrophyIcon size={46} weight="fill" /></span> : <HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={104} />}
@@ -126,10 +126,10 @@ function Scene({ item, calm, onDone }: { item: QueueItem; calm: boolean; onDone:
           {isLevel ? `Du er nu på niveau ${item.level.nr}.` : `Kun ${item.badge.sharePct ?? 1} % har denne.`}
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-          <a ref={share} href={linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+          <a ref={share} href={linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[8px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
             <LinkedinLogoIcon size={17} weight="fill" />Del på LinkedIn<span className="sr-only"> (åbner i en ny fane)</span>
           </a>
-          <button ref={go} type="button" onClick={close} className="inline-flex h-11 flex-1 items-center justify-center rounded-full px-6 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE_AA }}>Fortsæt</button>
+          <button ref={go} type="button" onClick={close} className="inline-flex h-11 flex-1 items-center justify-center rounded-[8px] px-6 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE_AA }}>Fortsæt</button>
         </div>
       </div>
     </div>

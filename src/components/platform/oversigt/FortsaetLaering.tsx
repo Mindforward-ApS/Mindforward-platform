@@ -53,8 +53,8 @@ export function FortsaetLaering({ courses: real, tools = [] }: { courses: MineKu
           const look = LOOK[c.slug] ?? FALLBACK, st = status(c.p), on = saved.includes(c.slug);
           const minutes = c.next?.minutes;
           return (
-            <article key={c.slug} className={`flex min-h-0 snap-start flex-col rounded-[16px] bg-pf-white p-4 sm:p-3 ${c.p > 0 && c.p < 100 ? "ring-1 ring-[var(--coral)]/35" : ""}`}>
-              <Link href={c.next?.href ?? c.href} tabIndex={-1} aria-hidden className="relative grid min-h-[88px] flex-1 place-items-center sm:min-h-[44px] rounded-[12px] transition hover:brightness-[.97]" style={{ background: look.bg }}>
+            <article key={c.slug} className={`flex min-h-0 snap-start flex-col rounded-[10px] bg-pf-white p-4 sm:p-3 ${c.p > 0 && c.p < 100 ? "ring-1 ring-[var(--coral)]/35" : ""}`}>
+              <Link href={c.next?.href ?? c.href} tabIndex={-1} aria-hidden className="relative grid min-h-[88px] flex-1 place-items-center sm:min-h-[44px] rounded-[10px] transition hover:brightness-[.97]" style={{ background: look.bg }}>
                 <look.Icon size={44} weight="fill" style={{ color: look.fg }} />
                 <span className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.04em] ${st.tag}`}>{st.label}</span>
               </Link>

@@ -24,7 +24,7 @@ const JOB_ROLES = ["SALES", "HR", "FINANCE", "CUSTOMER_SERVICE", "LEADERSHIP", "
 function ReportPreview({ doc }: { doc: ReportDocument }) {
   const t = getMessages().orgAdmin.report;
   return (
-    <article className="flex flex-col gap-8 rounded-card border border-line bg-surface px-6 py-8 sm:px-10 sm:py-12 print:border-0 print:p-0">
+    <article className="flex flex-col gap-8 rounded-[10px] border border-line bg-surface px-6 py-8 sm:px-10 sm:py-12 print:border-0 print:p-0">
       <header className="flex flex-col gap-4 border-b border-line pb-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-overline text-ink-muted uppercase">{t.documentLabel}</p>
@@ -75,7 +75,7 @@ function ReportPreview({ doc }: { doc: ReportDocument }) {
 
       <section className="flex flex-col gap-3">
         <h4 className="text-title-3 text-ink">{t.tableTitle}</h4>
-        <div tabIndex={0} className="overflow-x-auto rounded-2xl border border-line print:overflow-visible">
+        <div tabIndex={0} className="overflow-x-auto rounded-[10px] border border-line print:overflow-visible">
           <table className="w-full border-collapse text-left text-body-sm">
             <thead>
               <tr>

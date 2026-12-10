@@ -14,7 +14,7 @@ import { courseTitle, plan, week, type PlanEvent } from "@/components/platform/d
 const O = "#FF7A2F", INK = "var(--pf-201613)", GREY = "#a99e99", LINE = "var(--pf-f1e9e4)";
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const card = "relative min-w-0 rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const card = "relative min-w-0 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const STAGE = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 const TODAY = week.today, NOW = week.now;
 const DOW = ["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"];
@@ -39,7 +39,7 @@ function Head({ title, children }: { title: string; children?: React.ReactNode }
   return (
     <header className="flex flex-wrap items-end justify-between gap-3 px-1 pt-1">
       <div><h1 className="text-[24px] font-bold leading-none tracking-[-0.02em] text-heading">{title}</h1><p className="mt-1.5 text-[13px] text-heading/55">10 minutter ad gangen er nok. Sæt tiden af, så bliver det en vane.</p></div>
-      <div className="flex items-center gap-2">{children}<Demo /><button className="inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[13px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}><PlusIcon size={14} weight="bold" />Planlæg tid</button></div>
+      <div className="flex items-center gap-2">{children}<Demo /><button className="inline-flex h-10 items-center gap-1.5 rounded-[8px] px-5 text-[13px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}><PlusIcon size={14} weight="bold" />Planlæg tid</button></div>
     </header>
   );
 }
@@ -49,7 +49,7 @@ function Nav({ label }: { label: string }) {
     <div className="flex items-center gap-2">
       <p className="mr-1 text-[20px] font-bold tracking-[-0.02em] text-heading">{label}</p>
       <button aria-label="Forrige" className="grid size-8 place-items-center rounded-full border border-[#141416]/20 text-heading/70 hover:border-[#141416]/40 hover:text-heading"><CaretLeftIcon size={13} weight="bold" /></button>
-      <button className="h-8 rounded-full border border-[#141416]/20 px-3.5 text-[12.5px] font-semibold text-heading/80 hover:border-[#141416]/40 hover:text-heading">I dag</button>
+      <button className="h-8 rounded-[8px] border border-[#141416]/20 px-3.5 text-[12.5px] font-semibold text-heading/80 hover:border-[#141416]/40 hover:text-heading">I dag</button>
       <button aria-label="Næste" className="grid size-8 place-items-center rounded-full border border-[#141416]/20 text-heading/70 hover:border-[#141416]/40 hover:text-heading"><CaretRightIcon size={13} weight="bold" /></button>
     </div>
   );
@@ -194,14 +194,14 @@ export function Kalender() {
           <p className="mt-3 flex items-center gap-1.5 text-[12px] text-heading/50"><span aria-hidden>⠿</span>Træk en aftale til en anden dag eller et andet tidspunkt. Den lægger sig på hele kvarter.</p>
         </div>
         <aside className="flex min-h-0 flex-col gap-3 overflow-y-auto [scrollbar-width:none]">
-          <div className="rounded-[18px] p-5 text-pf-white" style={{ background: STAGE }}>
+          <div className="rounded-[10px] p-5 text-pf-white" style={{ background: STAGE }}>
             <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-pf-white/55"><i className="size-2 animate-pulse rounded-full" style={{ background: O }} />Nu · kl. {NOW.replace(":", ".")}</p>
             {next ? (
               <>
                 <p className="mt-3 text-[11.5px] text-pf-white/55">Næste · {next.start}–{next.end}</p>
                 <p className="mt-1 text-[20px] font-semibold leading-tight">{next.title}</p>
                 <p className="mt-1 text-[12px] text-pf-white/60">{course(next)}</p>
-                <Link href={next.href} className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full text-[13px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>{next.type === "Øvelse" ? "Åbn øvemiljøet" : "Start lektionen"} <ArrowRightIcon size={13} weight="bold" /></Link>
+                <Link href={next.href} className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] text-[13px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>{next.type === "Øvelse" ? "Åbn øvemiljøet" : "Start lektionen"} <ArrowRightIcon size={13} weight="bold" /></Link>
               </>
             ) : <p className="mt-3 text-[15px] font-semibold">Ikke mere i dag</p>}
           </div>
@@ -229,7 +229,7 @@ export function Kalender() {
       {undo && (
         <div role="status" className="fixed bottom-20 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-3 rounded-full bg-[var(--pf-201613)] py-2 pl-4 pr-2 text-[13px] text-pf-white shadow-[0_12px_32px_rgba(32,22,19,.35)]">
           <CheckIcon size={13} weight="bold" style={{ color: O }} /><span className="max-w-[60vw] truncate">{undo.text}</span>
-          <button onClick={() => { setEvs(undo.prev); setUndo(null); }} className="h-8 rounded-full bg-pf-white/10 px-3 text-[12px] font-semibold hover:bg-pf-white/20">Fortryd</button>
+          <button onClick={() => { setEvs(undo.prev); setUndo(null); }} className="h-8 rounded-[8px] bg-pf-white/10 px-3 text-[12px] font-semibold hover:bg-pf-white/20">Fortryd</button>
         </div>
       )}
     </div>

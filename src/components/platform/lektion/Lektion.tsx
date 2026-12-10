@@ -53,22 +53,22 @@ function Notes({ slug }: { slug: string }) {
   const [text, setText] = useState("");
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after hydration
   useEffect(() => { try { setText(localStorage.getItem(key) ?? ""); } catch { /* private mode */ } }, [key]);
-  return <textarea value={text} onChange={(e) => { setText(e.target.value); try { localStorage.setItem(key, e.target.value); } catch { /* private mode */ } }} placeholder="Skriv dine egne noter til lektionen. De gemmes kun på denne computer." className="h-full min-h-[120px] w-full resize-none rounded-[14px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] p-4 text-[14px] leading-relaxed outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />;
+  return <textarea value={text} onChange={(e) => { setText(e.target.value); try { localStorage.setItem(key, e.target.value); } catch { /* private mode */ } }} placeholder="Skriv dine egne noter til lektionen. De gemmes kun på denne computer." className="h-full min-h-[120px] w-full resize-none rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] p-4 text-[14px] leading-relaxed outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />;
 }
 
 function Feedback({ a, onNext, onRetry, criteria }: { a: Assessment; onNext: () => void; onRetry?: () => void; criteria: boolean }) {
   const [disagree, setDisagree] = useState(false);
   const o = OUTCOME[a.outcome];
   return (
-    <div className="flex gap-3 rounded-[16px] p-4 text-pf-white" style={{ background: BROWN }}>
+    <div className="flex gap-3 rounded-[10px] p-4 text-pf-white" style={{ background: BROWN }}>
       <Sofia size={38} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2"><p className="text-[12.5px] font-semibold text-[#FFC542]">Sofia · Bedømmelse</p><span className={`rounded-full px-2.5 py-0.5 text-[12px] font-bold ${o.tone}`}>{o.label}</span></div>
         {criteria && <ul className="mt-2 flex flex-wrap gap-1.5">{CRITERIA.map((c) => <li key={c.id} className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] ${a.met[c.id] ? "bg-pf-white/15" : "border border-pf-white/25 text-pf-white/60"}`}>{a.met[c.id] && <CheckIcon size={11} weight="bold" className="text-[#FFC542]" />}{c.label}</li>)}</ul>}
         <p className="mt-2 text-[14px] leading-relaxed text-pf-white/90">{a.good}{a.improve ? ` ${a.improve}` : ""} {a.suggestion}</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          {a.outcome !== "loest" && onRetry && <button type="button" onClick={onRetry} className="inline-flex h-9 items-center rounded-full border border-pf-white/30 px-4 text-[13px] font-semibold hover:bg-pf-white/10">Prøv igen</button>}
-          <button type="button" onClick={onNext} className="inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold" style={{ background: ORANGE }}>Videre<ArrowRightIcon size={13} weight="bold" /></button>
+          {a.outcome !== "loest" && onRetry && <button type="button" onClick={onRetry} className="inline-flex h-9 items-center rounded-[8px] border border-pf-white/30 px-4 text-[13px] font-semibold hover:bg-pf-white/10">Prøv igen</button>}
+          <button type="button" onClick={onNext} className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-4 text-[13px] font-semibold" style={{ background: ORANGE }}>Videre<ArrowRightIcon size={13} weight="bold" /></button>
           <button type="button" onClick={() => setDisagree(true)} disabled={disagree} className="ml-auto text-[12px] text-pf-white/55 hover:underline disabled:no-underline">{disagree ? "Tak, vi kigger på det" : "Det er jeg uenig i"}</button>
         </div>
       </div>
@@ -181,11 +181,11 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
         <p className="mt-0.5 text-[12.5px] text-heading/60">{done} af {d.module.total} lektioner gennemført</p>
         <ol className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto border-t border-[#f0f0f2] pt-1 [scrollbar-width:none]">
           {lessons.map((l) => {
-            const row = `flex items-center gap-3 rounded-[12px] px-2 py-2 text-[13.5px] ${l.current ? "bg-[#fff1e6] font-semibold text-[#d9541e]" : ""}`;
+            const row = `flex items-center gap-3 rounded-[10px] px-2 py-2 text-[13.5px] ${l.current ? "bg-[#fff1e6] font-semibold text-[#d9541e]" : ""}`;
             const inner = <><Mark done={l.completed} current={l.current} /><span className="min-w-0 flex-1 truncate">{l.nr}. {l.title}</span><span className={`shrink-0 tabular-nums ${l.current ? "" : "text-heading/55"}`}>{l.ready ? `${l.minutes} min` : "Snart"}</span></>;
             return <li key={l.href}>{l.ready && !l.current ? <Link href={l.href} className={`${row} hover:bg-[#f7f7f8]`}>{inner}</Link> : <div aria-current={l.current ? "step" : undefined} className={`${row} ${l.ready ? "" : "text-heading/45"}`}>{inner}</div>}</li>;
           })}
-          <li><Link href={d.module.quizHref} className="flex items-center gap-3 rounded-[12px] px-2 py-2 text-[13.5px] hover:bg-[#f7f7f8]"><Mark done={false} current={false} /><span className="min-w-0 flex-1 truncate">{lessons.length + 1}. Modulquiz</span><span className="text-heading/55">–</span></Link></li>
+          <li><Link href={d.module.quizHref} className="flex items-center gap-3 rounded-[10px] px-2 py-2 text-[13.5px] hover:bg-[#f7f7f8]"><Mark done={false} current={false} /><span className="min-w-0 flex-1 truncate">{lessons.length + 1}. Modulquiz</span><span className="text-heading/55">–</span></Link></li>
         </ol>
       </aside>
     );
@@ -205,36 +205,36 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
         <header className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[#f0f0f2] px-4 py-3">
           <div className="min-w-0 flex-1 leading-tight"><b className="block text-[15px] font-semibold">Øvelse · {ex.kind === "fri" ? "Fri opgave" : "Vælg og begrund"}</b>{ex.kind === "fri" && <span className="text-[12px] text-heading/55">{sent} af {MAX_MESSAGES} beskeder</span>}</div>
           {ex.kind === "fri" && (
-            <div className="inline-flex rounded-[12px] border border-[var(--pf-ebe4e0)] p-[3px] text-[12.5px] font-medium">
+            <div className="inline-flex rounded-[10px] border border-[var(--pf-ebe4e0)] p-[3px] text-[12.5px] font-medium">
               {([["own", "Min egen opgave"], ["case", "Eksempel-case"]] as const).map(([k, t]) => <button key={k} type="button" onClick={() => switchVariant(k)} aria-pressed={variant === k} className={`h-8 rounded-[9px] px-3 ${variant === k ? "text-pf-white" : "hover:bg-[#f4f4f5]"}`} style={variant === k ? { background: ORANGE } : undefined}>{t}</button>)}
             </div>
           )}
         </header>
         <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 [scrollbar-width:none]" aria-live="polite">
           {ex.kind === "fri" ? msgs.map((m, i) => {
-            if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[85%] whitespace-pre-line rounded-[16px] rounded-br-[6px] bg-[#ffe9da] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
-            if (m.from === "ai") return <div key={i} className="max-w-[92%] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3"><p className="text-[12px] font-semibold text-heading/55">Øvemodel</p><p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed">{m.text}</p></div>;
+            if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[85%] whitespace-pre-line rounded-[10px] rounded-br-[6px] bg-[#ffe9da] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
+            if (m.from === "ai") return <div key={i} className="max-w-[92%] rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3"><p className="text-[12px] font-semibold text-heading/55">Øvemodel</p><p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed">{m.text}</p></div>;
             return <SofiaCard key={i} title={m.kind === "task" ? "Din opgave" : m.kind === "hint" ? "Hjælp" : m.kind === "warn" ? "Pas på dine data" : undefined}>{m.text}</SofiaCard>;
           }) : (
             <>
               <SofiaCard title="Din opgave">{ex.question} Vælg ét svar, og skriv én sætning om hvorfor.</SofiaCard>
               <ul className="flex flex-col gap-2">
                 {ex.options.map((o, i) => (
-                  <li key={o}><button type="button" onClick={() => { setPick(i); setResult(null); }} aria-pressed={pick === i} className={`flex w-full items-start gap-3 rounded-[14px] border px-4 py-3 text-left text-[14px] transition ${pick === i ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}><b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${pick === i ? "text-pf-white" : "border border-[#141416]/20"}`} style={pick === i ? { background: ORANGE } : undefined}>{"ABCD"[i]}</b><span className="pt-0.5">{o}</span></button></li>
+                  <li key={o}><button type="button" onClick={() => { setPick(i); setResult(null); }} aria-pressed={pick === i} className={`flex w-full items-start gap-3 rounded-[10px] border px-4 py-3 text-left text-[14px] transition ${pick === i ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}><b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${pick === i ? "text-pf-white" : "border border-[#141416]/20"}`} style={pick === i ? { background: ORANGE } : undefined}>{"ABCD"[i]}</b><span className="pt-0.5">{o}</span></button></li>
                 ))}
               </ul>
-              <label className="block"><span className="text-[13px] font-semibold">Hvorfor? (én sætning)</span><input value={why} onChange={(e) => { setWhy(e.target.value); setResult(null); }} placeholder="Skriv kort, hvorfor du valgte det" className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#FF7A2F]" /></label>
+              <label className="block"><span className="text-[13px] font-semibold">Hvorfor? (én sætning)</span><input value={why} onChange={(e) => { setWhy(e.target.value); setResult(null); }} placeholder="Skriv kort, hvorfor du valgte det" className="mt-1.5 h-11 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#FF7A2F]" /></label>
               {HINTS.slice(0, hints).map((h, i) => <SofiaCard key={h} title={`Hjælp ${i + 1} af 3`}>{h}</SofiaCard>)}
             </>
           )}
-          {busy === "reply" && <div className="max-w-[92%] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3"><p className="text-[12px] font-semibold text-heading/55">Øvemodel</p><p className="mt-1 animate-pulse text-[14px] text-heading/60">Skriver …</p></div>}
+          {busy === "reply" && <div className="max-w-[92%] rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3"><p className="text-[12px] font-semibold text-heading/55">Øvemodel</p><p className="mt-1 animate-pulse text-[14px] text-heading/60">Skriver …</p></div>}
           {(busy === "hint" || busy === "assess") && <SofiaCard title={busy === "hint" ? "Hjælp" : "Bedømmelse"}><span className="animate-pulse">Sofia tænker …</span></SofiaCard>}
           {result && <Feedback a={result} criteria={ex.kind === "fri"} onNext={finish} onRetry={() => { setResult(null); document.getElementById("lk-draft")?.focus(); }} />}
         </div>
         <div className="shrink-0 border-t border-[#f0f0f2] p-3">
           {ex.kind === "fri" && (
             <>
-              <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#FF7A2F]">
+              <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#FF7A2F]">
                 <label htmlFor="lk-draft" className="sr-only">Skriv din prompt</label>
                 <textarea id="lk-draft" rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} disabled={sent >= MAX_MESSAGES} placeholder="Skriv din prompt …" className="max-h-28 min-h-11 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-heading/45" />
                 <button type="submit" aria-label="Send" disabled={!draft.trim() || sent >= MAX_MESSAGES || busy !== ""} className="grid size-10 shrink-0 place-items-center rounded-full text-pf-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>
@@ -282,7 +282,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
 
       {/* Video + side (lesson list in SE, the exercise in PRØV, Sofia's wrap-up in VIDERE) and tabs */}
       <div className={`grid min-h-0 flex-1 gap-x-4 gap-y-3.5 ${phase === "se" ? "grid-cols-[minmax(0,1fr)_340px] grid-rows-[330px_minmax(0,1fr)] [grid-template-areas:'video_side'_'tabs_tabs']" : "grid-cols-[minmax(0,1fr)_minmax(0,1fr)] grid-rows-[230px_minmax(0,1fr)] [grid-template-areas:'video_side'_'tabs_side']"}`}>
-        <div className="relative overflow-hidden rounded-[18px] bg-[#201613] [grid-area:video]">
+        <div className="relative overflow-hidden rounded-[10px] bg-[#201613] [grid-area:video]">
           <Image src={d.cover} alt="" fill sizes="800px" className="object-cover opacity-80" priority />
           <span className="absolute inset-0 bg-gradient-to-t from-[#1a0f0c]/70 via-transparent to-transparent" />
           <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#201613]/55 text-pf-white backdrop-blur"><PlayIcon size={26} weight="fill" /></span>
@@ -316,7 +316,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
 
       {/* Prev / next: "Prøv selv" after SE, "Videre" after the first assessment, "Næste lektion" at the end */}
       <div className="flex shrink-0 items-center justify-between pb-1">
-        {d.prev ? <Link href={d.prev} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#141416]/20 bg-pf-white px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" />Forrige lektion</Link> : <span />}
+        {d.prev ? <Link href={d.prev} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 bg-pf-white px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" />Forrige lektion</Link> : <span />}
         {phase === "se" && <button type="button" data-tour="proev-selv" onClick={startTry} className={BTN} style={{ background: ORANGE }}>Prøv selv<ArrowRightIcon size={15} weight="bold" /></button>}
         {phase === "proev" && <button type="button" onClick={finish} disabled={!result} className={BTN} style={{ background: ORANGE }}>Videre<ArrowRightIcon size={15} weight="bold" /></button>}
         {phase === "videre" && <Link href={nextHref} className={BTN} style={{ background: ORANGE }}>{nextHref === d.module.quizHref ? "Til modulquizzen" : "Næste lektion"}<ArrowRightIcon size={15} weight="bold" /></Link>}

@@ -113,7 +113,7 @@ export function StaticNavList({ items, label }: { items: NavItem[]; label: strin
 export function PromoCard({ href }: { title?: string; body?: string; cta?: string; href: string }) {
   const pct = 62;
   return (
-    <div className="rounded-[14px] border-[0.5px] border-pf-white/45 p-4">
+    <div className="rounded-[10px] border-[0.5px] border-pf-white/45 p-4">
       <div className="text-[0.6875rem] font-medium text-pf-white/60">Dit niveau</div>
       <div className="mt-0.5 text-[1.125rem] font-bold leading-tight text-pf-white">Begynder</div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-pf-white/10">

@@ -56,14 +56,14 @@ export function DagPanel({ greeting, initials, photo, tasks }: { greeting: strin
     <>
       {/* Icons sit outside the panel, just left of it on the search row (Marco 2026-11-30). */}
       <div className="hidden justify-end gap-2 xl:fixed xl:right-[324px] xl:top-[14px] xl:z-30 xl:flex">
-        <Link href="/beskeder" aria-label="Notifikationer" className="relative grid size-9 place-items-center rounded-full bg-pf-white text-heading shadow-[0_1px_2px_rgba(32,22,19,.05)] hover:bg-[var(--pf-f3eeeb)]">
+        <Link href="/beskeder" aria-label="Notifikationer" className="relative grid size-9 place-items-center rounded-[4px] bg-pf-white text-heading shadow-[0_1px_2px_rgba(32,22,19,.05)] hover:bg-[var(--pf-f3eeeb)]">
           <BellIcon size={17} /><span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-[var(--coral)] ring-2 ring-pf-white" />
         </Link>
         <Link href="/beskeder" aria-label="Beskeder" className="grid size-9 place-items-center rounded-full bg-pf-white text-heading shadow-[0_1px_2px_rgba(32,22,19,.05)] hover:bg-[var(--pf-f3eeeb)]"><ChatCircleIcon size={17} /></Link>
         <Link href="/konto" aria-label="Mere" className="grid size-9 place-items-center rounded-full bg-pf-white text-heading shadow-[0_1px_2px_rgba(32,22,19,.05)] hover:bg-[var(--pf-f3eeeb)]"><DotsThreeIcon size={18} weight="bold" /></Link>
       </div>
     {/* On wide screens the panel runs the full window height along the right edge, with square corners (Marco 2026-11-30). */}
-    <aside className="flex min-h-0 flex-col gap-4 [@media(max-height:860px)]:gap-3 rounded-[16px] bg-pf-white px-[18px] pb-4 pt-3.5 xl:fixed xl:inset-y-0 xl:right-0 xl:z-30 xl:w-[312px] xl:overflow-hidden xl:rounded-none xl:pt-6">
+    <aside className="flex min-h-0 flex-col gap-4 [@media(max-height:860px)]:gap-3 rounded-[10px] bg-pf-white px-[18px] pb-4 pt-3.5 xl:fixed xl:inset-y-0 xl:right-0 xl:z-30 xl:w-[312px] xl:overflow-hidden xl:rounded-none xl:pt-6">
 
       <div className="flex flex-col items-center text-center">
         <Ring pct={pct} initials={initials} photo={photo} />
@@ -74,7 +74,7 @@ export function DagPanel({ greeting, initials, photo, tasks }: { greeting: strin
         <div className="flex items-center justify-between">
           <strong className="text-[15px] font-semibold capitalize text-heading">{picked.toLocaleDateString("da-DK", { month: "long", year: "numeric" })}</strong>
           <div className="flex items-center gap-1">
-            <button type="button" onClick={() => setShowMonth(!showMonth)} aria-expanded={showMonth} className="mr-1 rounded-full px-2 py-1 text-[11.5px] font-semibold text-[var(--coral)] hover:bg-[var(--pf-f3eeeb)]">{showMonth ? "Se uge" : "Se måned"}</button>
+            <button type="button" onClick={() => setShowMonth(!showMonth)} aria-expanded={showMonth} className="mr-1 rounded-[8px] px-2 py-1 text-[11.5px] font-semibold text-[var(--coral)] hover:bg-[var(--pf-f3eeeb)]">{showMonth ? "Se uge" : "Se måned"}</button>
             <button type="button" aria-label={showMonth ? "Forrige måned" : "Forrige uge"} onClick={() => (showMonth ? shiftMonth(-1) : shift(-7))} className="grid size-7 place-items-center rounded-full text-pf-muted hover:bg-[var(--pf-f3eeeb)] hover:text-heading"><CaretLeftIcon size={13} weight="bold" /></button>
             <button type="button" aria-label={showMonth ? "Næste måned" : "Næste uge"} onClick={() => (showMonth ? shiftMonth(1) : shift(7))} className="grid size-7 place-items-center rounded-full text-pf-muted hover:bg-[var(--pf-f3eeeb)] hover:text-heading"><CaretRightIcon size={13} weight="bold" /></button>
           </div>
@@ -100,7 +100,7 @@ export function DagPanel({ greeting, initials, photo, tasks }: { greeting: strin
               const today = same(d, now), sel = same(d, picked);
               return (
                 <button key={i} type="button" onClick={() => setPicked(d)} aria-pressed={sel} aria-label={`${d.toLocaleDateString("da-DK", { weekday: "long", day: "numeric", month: "long" })}${today ? ", i dag" : ""}`}
-                  className={`flex flex-col items-center gap-1 rounded-[14px] py-3 transition ${today ? "bg-[var(--coral)] text-pf-white" : sel ? "bg-[var(--ink)] text-pf-white" : "text-heading hover:bg-[var(--pf-f3eeeb)]"}`}>
+                  className={`flex flex-col items-center gap-1 rounded-[10px] py-3 transition ${today ? "bg-[var(--coral)] text-pf-white" : sel ? "bg-[var(--ink)] text-pf-white" : "text-heading hover:bg-[var(--pf-f3eeeb)]"}`}>
                   <span className={`text-[12px] font-medium ${today || sel ? "text-pf-white/80" : "text-pf-muted"}`}>{WD[i]}</span>
                   <span className="text-[18px] font-semibold leading-none">{d.getDate()}</span>
                 </button>

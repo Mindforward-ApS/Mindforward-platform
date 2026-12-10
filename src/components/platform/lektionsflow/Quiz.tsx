@@ -65,7 +65,7 @@ export function Quiz({ v, lesson, state, onState, onMiwa }: { v: FlowView; lesso
                 aria-pressed={isRight}
                 aria-disabled={right !== null || isWrong || undefined}
                 aria-describedby={isWrong && state.explanation ? "lf-expl" : undefined}
-                className={`flex w-full items-center gap-4 rounded-[16px] border-2 px-4 py-4 text-left text-[15.5px] transition-colors ${tone} ${pending === i ? "opacity-70" : ""}`}
+                className={`flex w-full items-center gap-4 rounded-[10px] border-2 px-4 py-4 text-left text-[15.5px] transition-colors ${tone} ${pending === i ? "opacity-70" : ""}`}
               >
                 <b className={`grid size-9 shrink-0 place-items-center rounded-full text-[14px] ${isRight ? "bg-[#1F7A4D] text-pf-white" : isWrong ? "bg-[#B42318] text-pf-white" : "border-2 border-[#141416]/20"}`} aria-hidden>{"ABCD"[i]}</b>
                 <span className="min-w-0 flex-1"><span className="sr-only">Svar {"ABCD"[i]}: </span>{o}</span>
@@ -78,7 +78,7 @@ export function Quiz({ v, lesson, state, onState, onMiwa }: { v: FlowView; lesso
       </ul>
       <div aria-live="polite" className="max-w-[720px]">
         {state.explanation && right === null && (
-          <p id="lf-expl" className="rounded-[14px] border border-[#B42318]/30 bg-[#fdeeed] px-4 py-3 text-[14.5px] leading-relaxed">
+          <p id="lf-expl" className="rounded-[10px] border border-[#B42318]/30 bg-[#fdeeed] px-4 py-3 text-[14.5px] leading-relaxed">
             <b>Ikke helt.</b> {state.explanation} Prøv igen.
           </p>
         )}

@@ -237,7 +237,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         </Notice>
       )}
 
-      <div className="flex flex-col gap-3 rounded-card border border-line bg-surface px-6 py-5 sm:flex-row sm:items-center sm:gap-6 sm:px-7">
+      <div className="flex flex-col gap-3 rounded-[10px] border border-line bg-surface px-6 py-5 sm:flex-row sm:items-center sm:gap-6 sm:px-7">
         <p className="flex shrink-0 items-center gap-2 text-body-sm text-ink" data-testid="seat-usage">
           <Icon name="users" className="text-ink-muted" />
           {format(t.seats.usage, { used, limit: ent.seatLimit })}
@@ -250,7 +250,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         </TextLink>
       </div>
 
-      <section className="overflow-hidden rounded-card border border-line bg-surface">
+      <section className="overflow-hidden rounded-[10px] border border-line bg-surface">
         <div className="flex flex-col gap-4 border-b border-line px-6 py-5 sm:px-7 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="text-[1.125rem] font-semibold text-ink lg:pb-2">{t.members.listTitle}</h2>
           <form method="get" className="grid grid-cols-2 items-end gap-3 sm:flex sm:flex-wrap" aria-label={t.members.filters.title}>

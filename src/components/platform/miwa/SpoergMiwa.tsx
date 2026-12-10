@@ -15,7 +15,7 @@ import { recordClientEvent } from "@/app/(learner)/gamification-actions";
 import { gamification } from "@/components/platform/gamification/store";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 
 const PROMISES = ["Få svar på spørgsmål, døgnet rundt", "Hjælp til forløb, opgaver og øvelser", "Personlige læringsplaner", "Forklaringer i et enkelt sprog"];
 const ACTIONS = ["Opsummér et modul", "Lav en quiz", "Forklar et begreb", "Giv eksempler", "Lav en læringsplan"];
@@ -162,14 +162,14 @@ export function SpoergMiwa() {
           <div className="flex flex-col gap-3.5 px-6 py-6">
             {chat.msgs.map((m, i) => m.from === "me" ? (
               <div key={i} className="flex items-start justify-end gap-3">
-                <p className="max-w-[70%] rounded-[16px] bg-[#ffe9da] px-5 py-3 text-[14.5px] leading-relaxed">{m.text}</p>
+                <p className="max-w-[70%] rounded-[10px] bg-[#ffe9da] px-5 py-3 text-[14.5px] leading-relaxed">{m.text}</p>
                 <Avatar name={ME} size={42} />
               </div>
             ) : (
               <div key={i} className="flex items-start gap-3">
                 <MiwaFace size={42} />
                 <div className="min-w-0 max-w-[90%] flex-1">
-                  <p className="inline-block rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-3 text-[14.5px] leading-relaxed">{m.text}</p>
+                  <p className="inline-block rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-3 text-[14.5px] leading-relaxed">{m.text}</p>
                   {m.plan && <Plan />}
                   <div className="mt-2 flex items-center gap-1 text-heading/60">
                     {m.follow && <p className="mr-auto px-1 text-[14.5px] text-heading">{m.follow}</p>}
@@ -182,7 +182,7 @@ export function SpoergMiwa() {
         </div>
 
         {/* Composer */}
-        <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="m-4 mt-0 flex h-[64px] shrink-0 items-center gap-2 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 shadow-[0_10px_24px_-18px_rgba(32,22,19,.4)] focus-within:border-[#FF7A2F]">
+        <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="m-4 mt-0 flex h-[64px] shrink-0 items-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 shadow-[0_10px_24px_-18px_rgba(32,22,19,.4)] focus-within:border-[#FF7A2F]">
           <button type="button" aria-label="Vedhæft" className="grid size-10 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"><PlusIcon size={18} /></button>
           <label htmlFor="miwa-draft" className="sr-only">Skriv til Miwa</label>
           <input id="miwa-draft" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={listening ? "Miwa lytter …" : "Skriv dit spørgsmål her …"} className="h-full min-w-0 flex-1 bg-transparent px-2 text-[15px] outline-none placeholder:text-heading/45" />
@@ -205,7 +205,7 @@ export function SpoergMiwa() {
           <ul className="mt-2.5 space-y-2">
             {ACTIONS.map((t) => (
               <li key={t}>
-                <button type="button" onClick={() => send(t)} className="flex h-[46px] w-full items-center rounded-[12px] border border-[var(--pf-ebe4e0)] px-4 text-left text-[14px] font-medium transition hover:bg-[#f7f7f8]">{t}</button>
+                <button type="button" onClick={() => send(t)} className="flex h-[46px] w-full items-center rounded-[10px] border border-[var(--pf-ebe4e0)] px-4 text-left text-[14px] font-medium transition hover:bg-[#f7f7f8]">{t}</button>
               </li>
             ))}
           </ul>

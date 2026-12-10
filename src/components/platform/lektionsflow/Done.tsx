@@ -53,14 +53,14 @@ export function Done({ d, calm }: { d: DoneData; calm: boolean }) {
       </p>
       <dl className="mt-5 grid w-full grid-cols-3 gap-2.5">
         {stats.map((s) => (
-          <div key={s.t} className="rounded-[14px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-3">
+          <div key={s.t} className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-3">
             <dt className="text-[12.5px] font-semibold text-heading/65">{s.t}</dt>
             <dd className="mt-0.5 text-[15.5px] font-bold">{s.v}</dd>
           </div>
         ))}
       </dl>
       {d.badges.length > 0 && (
-        <section aria-label="Nye badges" className="mt-5 w-full rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#fffaf6] px-4 py-3.5">
+        <section aria-label="Nye badges" className="mt-5 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#fffaf6] px-4 py-3.5">
           <p className="text-[12.5px] font-bold uppercase tracking-[0.06em]" style={{ color: ACCENT_TEXT }}>{d.badges.length === 1 ? "Nyt badge" : "Nye badges"}</p>
           <ul className="mt-2 flex flex-wrap justify-center gap-5">
             {d.badges.map((b) => (
@@ -72,8 +72,8 @@ export function Done({ d, calm }: { d: DoneData; calm: boolean }) {
           </ul>
         </section>
       )}
-      <Link href={d.next.href} className="mt-5 flex w-full items-center gap-4 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3.5 text-left hover:border-[#141416]/35">
-        <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-[#ffe9da]" aria-hidden>{d.next.kind === "mission" ? <FlagIcon size={20} weight="fill" style={{ color: ACCENT_TEXT }} /> : <ArrowRightIcon size={20} weight="bold" style={{ color: ACCENT_TEXT }} />}</span>
+      <Link href={d.next.href} className="mt-5 flex w-full items-center gap-4 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3.5 text-left hover:border-[#141416]/35">
+        <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-[#ffe9da]" aria-hidden>{d.next.kind === "mission" ? <FlagIcon size={20} weight="fill" style={{ color: ACCENT_TEXT }} /> : <ArrowRightIcon size={20} weight="bold" style={{ color: ACCENT_TEXT }} />}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-[12.5px] font-semibold text-heading/65">{d.next.kind === "mission" ? "Modulets mission" : d.next.kind === "lesson" ? "Næste lektion" : "Forløbet"}</span>
           <b className="block truncate text-[15.5px]">{d.next.title}</b>

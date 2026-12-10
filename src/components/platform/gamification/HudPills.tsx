@@ -7,7 +7,7 @@ import { FireIcon, TrophyIcon } from "@phosphor-icons/react";
 import { useCalm, useGamification } from "./store";
 import { ACCENT_TEXT } from "./tokens";
 
-const PILL = "inline-flex h-10 items-center gap-1.5 rounded-full border border-[#141416]/12 bg-pf-white px-3 text-[13.5px] font-semibold tabular-nums";
+const PILL = "inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#141416]/12 bg-pf-white px-3 text-[13.5px] font-semibold tabular-nums";
 
 export function HudPills() {
   const calm = useCalm();

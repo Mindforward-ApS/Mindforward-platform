@@ -163,7 +163,7 @@ export function Leaderboard() {
                         <h1 className="mt-2 text-[32px] md:text-[42px] font-extrabold leading-[1.08] tracking-[-0.035em]">Se hvor du ligger<br />blandt alle kolleger</h1>
             <p className="mt-3 max-w-[400px] text-[15px] leading-relaxed text-heading/85">Gennemfør forløb, optjen point og klatr op ad listen. Vis hvad du kan!</p>
           </div>
-          <div className="w-[244px] shrink-0 rounded-[18px] bg-pf-white/90 p-5 shadow-[0_12px_30px_-16px_rgba(32,22,19,.25)] ring-1 ring-[rgba(32,22,19,.05)]">
+          <div className="w-[244px] shrink-0 rounded-[10px] bg-pf-white/90 p-5 shadow-[0_12px_30px_-16px_rgba(32,22,19,.25)] ring-1 ring-[rgba(32,22,19,.05)]">
             <span className="flex items-center gap-2 text-[14px] font-medium"><StarIcon weight="fill" size={20} className="text-[#f5b81c]" />Din score</span>
             <div className="mt-1.5 flex items-baseline gap-3"><b className="text-[30px] font-extrabold tracking-[-0.02em]">{nf.format(me.points)}</b><span className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-[var(--pf-5cbf8f)]"><ArrowUpIcon size={12} weight="bold" />+120</span></div>
             {/* Your place instead of a curve (Marco 2026-11-30): where you are and whether you are climbing. */}
@@ -186,7 +186,7 @@ export function Leaderboard() {
       {/* Ranking card */}
       <section className="relative -mt-px border-t border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3 md:px-6 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-          <div className="inline-flex max-w-full overflow-x-auto rounded-[12px] border border-[var(--pf-ebe4e0)] p-[3px]">
+          <div className="inline-flex max-w-full overflow-x-auto rounded-[10px] border border-[var(--pf-ebe4e0)] p-[3px]">
             {TABS.map(({ key, label }, k) => (
               <button key={key} type="button" onClick={() => setTab(key)} aria-pressed={tab === key} className={`relative inline-flex h-8 shrink-0 items-center rounded-[9px] px-4 text-[14px] font-medium transition ${tab === key ? "text-pf-white shadow-[0_6px_14px_-6px_rgba(236,51,59,.55)]" : "text-heading hover:bg-[var(--pf-f7f2ee)]"} ${k && tab !== key && TABS[k - 1].key !== tab ? "before:absolute before:left-0 before:top-1/2 before:h-5 before:w-px before:-translate-y-1/2 before:bg-[var(--pf-ebe4e0)]" : ""}`} style={tab === key ? { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" } : undefined}>
                 {label}
@@ -212,7 +212,7 @@ export function Leaderboard() {
             {rows.map((p) => {
               const rank = ranked.indexOf(p) + 1, mine = p.name === ME;
               return (
-                <div role="row" key={p.name} className={`grid grid-cols-[36px_minmax(0,1fr)_72px] md:grid-cols-[72px_minmax(0,441px)_120px_170px_minmax(190px,1fr)_48px] items-center rounded-[12px] px-2 py-1.5 ${mine ? "bg-[#fde3d3]" : rank % 2 ? "bg-[#f7f7f8]" : "bg-pf-white"}`}>
+                <div role="row" key={p.name} className={`grid grid-cols-[36px_minmax(0,1fr)_72px] md:grid-cols-[72px_minmax(0,441px)_120px_170px_minmax(190px,1fr)_48px] items-center rounded-[10px] px-2 py-1.5 ${mine ? "bg-[#fde3d3]" : rank % 2 ? "bg-[#f7f7f8]" : "bg-pf-white"}`}>
                   <span role="cell" className="grid place-items-center">
                     {rank <= 3
                       ? <span className="relative grid size-9 place-items-center" aria-label={`Nr. ${rank}`}>

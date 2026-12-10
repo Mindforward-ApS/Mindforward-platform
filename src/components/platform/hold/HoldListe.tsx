@@ -10,7 +10,7 @@ import { BellRingingIcon, CaretDownIcon, CaretUpIcon, CheckIcon, DownloadSimpleI
 import { Demo } from "@/components/platform/ui";
 
 const O = "var(--pf-e2643f)", GREEN = "var(--pf-5cbf8f)", AMBER = "var(--pf-f0b03c)", INK = "var(--pf-201613)", LINE = "var(--pf-f1e9e4)";
-const card = "relative min-w-0 rounded-[16px] bg-pf-white";
+const card = "relative min-w-0 rounded-[10px] bg-pf-white";
 
 export type State = "new" | "idle" | "active" | "done";
 export type P = { id: number; name: string; first: string; initials: string; dept: string; role: string; tool: string; progress: number; score: number | null; lastDays: number; state: State };
@@ -65,7 +65,7 @@ function BulkDialog({ b }: { b: Bulk }) {
     <>
       {t && (
         <div className="fixed inset-0 z-[60] grid place-items-center bg-[var(--pf-201613)]/40 p-4 backdrop-blur-[2px]" onClick={() => b.setTarget(null)}>
-          <div role="dialog" aria-modal aria-label={`Skub ${t.label}`} className="w-full max-w-[500px] rounded-[18px] bg-pf-white p-6 shadow-[0_30px_80px_-20px_rgba(32,22,19,.5)]" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-modal aria-label={`Skub ${t.label}`} className="w-full max-w-[500px] rounded-[10px] bg-pf-white p-6 shadow-[0_30px_80px_-20px_rgba(32,22,19,.5)]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: O }}><BellRingingIcon size={20} weight="fill" /></span>
               <div className="min-w-0 flex-1"><p className="flex items-center gap-2 text-[16px] font-semibold text-heading">Skub {t.list.length.toLocaleString("da-DK")} {t.list.length === 1 ? "person" : "personer"} <Demo /></p><p className="text-[12px] text-pf-muted">{t.label}</p></div>
@@ -73,16 +73,16 @@ function BulkDialog({ b }: { b: Bulk }) {
             </div>
             <div className="mt-4 flex -space-x-2">{t.list.slice(0, 8).map((p) => <span key={p.id} className="rounded-full ring-2 ring-pf-white"><Initials p={p} size={30} /></span>)}{t.list.length > 8 && <span className="grid size-[30px] place-items-center rounded-full bg-[var(--pf-201613)] text-[10px] font-semibold text-pf-white ring-2 ring-pf-white">+{t.list.length - 8}</span>}</div>
             <label className="mt-5 block text-[12px] font-semibold text-heading" htmlFor="bulk-text">Besked</label>
-            <textarea id="bulk-text" value={text} onChange={(e) => setText(e.target.value)} rows={4} className="mt-1.5 w-full resize-none rounded-[12px] border border-[var(--pf-ece4df)] p-3 text-[13.5px] leading-[1.55] text-heading outline-none focus:border-[var(--pf-201613)]" />
+            <textarea id="bulk-text" value={text} onChange={(e) => setText(e.target.value)} rows={4} className="mt-1.5 w-full resize-none rounded-[10px] border border-[var(--pf-ece4df)] p-3 text-[13.5px] leading-[1.55] text-heading outline-none focus:border-[var(--pf-201613)]" />
             <p className="mt-1 flex items-center gap-1 text-[11px] text-pf-muted"><SparkleIcon size={12} weight="fill" style={{ color: O }} />{"{fornavn}"} skiftes ud med hver persons navn. Hver får sin egen besked.</p>
-            <label className="mt-4 flex cursor-pointer items-center justify-between rounded-[12px] bg-[var(--pf-f7f2ee)] px-3.5 py-3">
+            <label className="mt-4 flex cursor-pointer items-center justify-between rounded-[10px] bg-[var(--pf-f7f2ee)] px-3.5 py-3">
               <span className="flex items-center gap-2 text-[13px] text-heading"><EnvelopeSimpleIcon size={16} />Send også på mail</span>
               <button type="button" role="switch" aria-checked={mail} onClick={() => setMail(!mail)} className="relative h-6 w-10 rounded-full transition" style={{ background: mail ? INK : "var(--pf-d9ccc5)" }}><span className="absolute top-0.5 size-5 rounded-full bg-pf-white transition-all" style={{ left: mail ? 18 : 2 }} /></button>
             </label>
             <p className="mt-3 flex items-center gap-1.5 text-[11.5px] text-pf-muted"><LockSimpleIcon size={13} />Skubbet er privat. Ingen kan se, hvem ellers fik det.</p>
             <div className="mt-5 flex justify-end gap-2">
-              <button onClick={() => b.setTarget(null)} className="h-10 rounded-full px-4 text-[13px] font-medium text-heading hover:bg-[var(--pf-f3eeeb)]">Annuller</button>
-              <button onClick={b.send} disabled={!text.trim()} className="inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[13px] font-semibold text-pf-white disabled:opacity-40" style={{ background: O }}><BellRingingIcon size={14} weight="fill" />Send {t.list.length.toLocaleString("da-DK")} skub</button>
+              <button onClick={() => b.setTarget(null)} className="h-10 rounded-[8px] px-4 text-[13px] font-medium text-heading hover:bg-[var(--pf-f3eeeb)]">Annuller</button>
+              <button onClick={b.send} disabled={!text.trim()} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] px-5 text-[13px] font-semibold text-pf-white disabled:opacity-40" style={{ background: O }}><BellRingingIcon size={14} weight="fill" />Send {t.list.length.toLocaleString("da-DK")} skub</button>
             </div>
           </div>
         </div>
@@ -96,14 +96,14 @@ function BulkBtn({ b, label, list, dark, small }: { b: Bulk; label: string; list
   const open = list.filter((p) => !b.sent.has(p.id));
   if (!list.length) return null;
   if (!open.length) return <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 font-semibold ${small ? "h-7 text-[11px]" : "h-9 text-[12px]"}`} style={{ color: "var(--pf-2f8a5c)", background: dark ? "var(--pf-rgba-92-191-143-15)" : "var(--pf-e8f6ee)" }}><CheckIcon size={12} weight="bold" />Skubbet</span>;
-  return <button onClick={() => b.setTarget({ label, list: open })} className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 font-semibold text-pf-white transition hover:-translate-y-px ${small ? "h-7 text-[11px]" : "h-9 text-[12px]"}`} style={{ background: O }}><BellRingingIcon size={small ? 12 : 13} weight="fill" />Skub{list.length > 1 ? ` ${open.length.toLocaleString("da-DK")}` : ""}</button>;
+  return <button onClick={() => b.setTarget({ label, list: open })} className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[8px] px-3.5 font-semibold text-pf-white transition hover:-translate-y-px ${small ? "h-7 text-[11px]" : "h-9 text-[12px]"}`} style={{ background: O }}><BellRingingIcon size={small ? 12 : 13} weight="fill" />Skub{list.length > 1 ? ` ${open.length.toLocaleString("da-DK")}` : ""}</button>;
 }
 
 function Header({ sub }: { sub: string }) {
   return (
     <header className="flex flex-wrap items-end justify-between gap-3 px-1 pt-1">
       <div><h1 className="text-[28px] font-semibold leading-none tracking-[-0.025em] text-heading">Mit hold</h1><p className="mt-1.5 text-[12.5px] text-pf-muted">{sub}</p></div>
-      <div className="flex items-center gap-2"><Link href="/virksomhed/rapport" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-pf-white px-3.5 text-[12.5px] font-medium text-heading hover:bg-[var(--pf-f3eeeb)]"><DownloadSimpleIcon size={14} />Eksportér</Link><Link href="/virksomhed/medarbejdere" className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold text-pf-white" style={{ background: INK }}><UserPlusIcon size={14} />Inviter</Link></div>
+      <div className="flex items-center gap-2"><Link href="/virksomhed/rapport" className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-pf-white px-3.5 text-[12.5px] font-medium text-heading hover:bg-[var(--pf-f3eeeb)]"><DownloadSimpleIcon size={14} />Eksportér</Link><Link href="/virksomhed/medarbejdere" className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3.5 text-[12.5px] font-semibold text-pf-white" style={{ background: INK }}><UserPlusIcon size={14} />Inviter</Link></div>
     </header>
   );
 }
@@ -145,7 +145,7 @@ export function HoldListe({ people, depts, tools, orgName }: { people: P[]; dept
     <div data-pf-fill className="flex flex-col gap-3 lg:h-[max(600px,calc(100svh-5.9rem))]">
       <Header sub={`${orgName} · ${people.length.toLocaleString("da-DK")} ${people.length === 1 ? "medarbejder" : "medarbejdere"} i ${depts.length} ${depts.length === 1 ? "afdeling" : "afdelinger"}`} />
       <section className="flex flex-wrap gap-2">
-        {chips.map(([k, t, n]) => <button key={k} onClick={() => { setState(k); reset(); }} aria-pressed={state === k} className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[12.5px] font-medium transition ${state === k ? "bg-[var(--pf-201613)] text-pf-white" : "bg-pf-white text-heading hover:bg-[var(--pf-f3eeeb)]"}`}>{k !== "alle" && <i className="size-2 rounded-full" style={{ background: STATE[k as State].bar }} />}{t}<span className={`tabular-nums ${state === k ? "text-pf-white/60" : "text-pf-muted"}`}>{n}</span></button>)}
+        {chips.map(([k, t, n]) => <button key={k} onClick={() => { setState(k); reset(); }} aria-pressed={state === k} className={`inline-flex h-9 items-center gap-2 rounded-[8px] px-4 text-[12.5px] font-medium transition ${state === k ? "bg-[var(--pf-201613)] text-pf-white" : "bg-pf-white text-heading hover:bg-[var(--pf-f3eeeb)]"}`}>{k !== "alle" && <i className="size-2 rounded-full" style={{ background: STATE[k as State].bar }} />}{t}<span className={`tabular-nums ${state === k ? "text-pf-white/60" : "text-pf-muted"}`}>{n}</span></button>)}
       </section>
       <section className={`${card} flex min-h-0 flex-1 flex-col p-[18px] pb-3`}>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -156,11 +156,11 @@ export function HoldListe({ people, depts, tools, orgName }: { people: P[]; dept
           <span className="ml-auto text-[12px] tabular-nums text-pf-muted">{list.length.toLocaleString("da-DK")} personer</span>
         </div>
         {sel.size > 0 && (
-          <div className="mt-3 flex shrink-0 flex-wrap items-center gap-3 rounded-[12px] px-3.5 py-2.5 text-pf-white" style={{ background: INK }}>
+          <div className="mt-3 flex shrink-0 flex-wrap items-center gap-3 rounded-[10px] px-3.5 py-2.5 text-pf-white" style={{ background: INK }}>
             <span className="text-[13px] font-semibold">{sel.size} valgt</span>
             <button onClick={() => setSel(new Set())} className="text-[12px] text-pf-white/60 underline underline-offset-4 hover:text-pf-white">Fravælg</button>
             <span className="ml-auto flex gap-2">
-              <Link href="/virksomhed/rapport" className="inline-flex h-8 items-center gap-1.5 rounded-full bg-pf-white/10 px-3 text-[12px] font-medium hover:bg-pf-white/15"><DownloadSimpleIcon size={13} />Eksportér</Link>
+              <Link href="/virksomhed/rapport" className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-pf-white/10 px-3 text-[12px] font-medium hover:bg-pf-white/15"><DownloadSimpleIcon size={13} />Eksportér</Link>
               <BulkBtn b={b} label={`${sel.size} valgte personer`} list={selected} dark small />
             </span>
           </div>

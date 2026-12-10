@@ -20,7 +20,7 @@ export function UgeKalender() {
   const shift = (n: number) => { const d = new Date(picked); if (month) d.setMonth(d.getMonth() + n, 1); else d.setDate(d.getDate() + n * 7); setPicked(d); };
   const cell = (d: Date) => {
     const t = same(d, now), s = same(d, picked);
-    return `grid place-items-center rounded-[12px] font-semibold transition ${t ? "bg-[linear-gradient(180deg,#FFC542_0%,#FF7A2F_50%,#EC333B_100%)] text-white" : s ? "bg-[#201613] text-white" : "text-[#141416] hover:bg-[#f0f0f2]"}`;
+    return `grid place-items-center rounded-[10px] font-semibold transition ${t ? "bg-[linear-gradient(180deg,#FFC542_0%,#FF7A2F_50%,#EC333B_100%)] text-white" : s ? "bg-[#201613] text-white" : "text-[#141416] hover:bg-[#f0f0f2]"}`;
   };
   return (
     <section className="w-full px-6">
@@ -74,7 +74,7 @@ export function VigtigstIDag() {
         {TODAY.map((x) => {
           const ok = false;
           return (
-            <li key={x.t} className="flex items-center gap-3 rounded-[12px] bg-white px-3 py-2 shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)]">
+            <li key={x.t} className="flex items-center gap-3 rounded-[10px] bg-white px-3 py-2 shadow-[0_6px_14px_-6px_rgba(32,22,19,.3),0_0_0_1px_rgba(32,22,19,.06)]">
               <a href={x.href} className="min-w-0 flex-1 leading-tight">
                 <span className={`block truncate text-[13px] font-semibold ${ok ? "text-[#141416]/45 line-through" : "text-[#141416]"}`}>{x.t}</span>
                 <span className="text-[11.5px] text-[#141416]/50">{x.m}</span>

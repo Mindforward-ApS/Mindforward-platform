@@ -156,7 +156,7 @@ export function LektionNy({ v }: { v: LektionView }) {
       </ol>
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_250px]">
-        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className="relative min-h-0 overflow-y-auto rounded-[18px] border bg-pf-white p-5 outline-none lg:p-7" style={{ borderColor: LINE }}>
+        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className="relative min-h-0 overflow-y-auto rounded-[10px] border bg-pf-white p-5 outline-none lg:p-7" style={{ borderColor: LINE }}>
           <div className="mx-auto max-w-[720px]">
             {at === 0 && (
               <div className="mb-5">
@@ -184,7 +184,7 @@ export function LektionNy({ v }: { v: LektionView }) {
         <TutorBubble line={line} />
       </div>
 
-      <div className="flex shrink-0 items-center gap-3 rounded-[16px] border bg-pf-white px-3 py-2.5" style={{ borderColor: LINE }}>
+      <div className="flex shrink-0 items-center gap-3 rounded-[10px] border bg-pf-white px-3 py-2.5" style={{ borderColor: LINE }}>
         {at > 0 && step.kind !== "done" ? (
           <button type="button" onClick={() => go(-1)} className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
             <ArrowLeftIcon size={15} weight="bold" aria-hidden />
@@ -230,7 +230,7 @@ function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }
   return (
     <div className="flex flex-col gap-5">
       {b.video && (
-        <div className="overflow-hidden rounded-[14px] border border-[#e6e6e9]">
+        <div className="overflow-hidden rounded-[10px] border border-[#e6e6e9]">
           <div className="flex aspect-[16/7] flex-col items-center justify-center gap-2 bg-[#201613] text-center text-white">
             <span className="grid size-12 place-items-center rounded-full bg-white/10"><PlayIcon size={20} weight="fill" /></span>
             <b className="px-6 text-[15px] font-semibold">{b.video.title}</b>
@@ -300,7 +300,7 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
       </div>
       <p className="text-[16px] leading-relaxed font-medium">{task}</p>
       {b.material && !choose && (
-        <div className="rounded-[12px] border border-[#e6e6e9] bg-[#fafafa] px-4 py-3 text-[14.5px] leading-relaxed text-heading/85">
+        <div className="rounded-[10px] border border-[#e6e6e9] bg-[#fafafa] px-4 py-3 text-[14.5px] leading-relaxed text-heading/85">
           <span className="mb-1 block text-[12px] font-semibold text-heading/55">Materiale</span>
           <Rich text={b.material} />
         </div>
@@ -313,7 +313,7 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
             const on = s.pick === o.letter;
             const right = s.outcome && o.letter === b.answer;
             return (
-              <label key={o.letter} className={`flex cursor-pointer items-start gap-3 rounded-[14px] border-[1.5px] px-4 py-3 transition has-focus-visible:ring-2 has-focus-visible:ring-[#FF7A2F]/30 ${right ? "border-[#2f9b67] bg-[#eef8f2]" : on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[#e6e6e9] hover:border-[#141416]/25"}`}>
+              <label key={o.letter} className={`flex cursor-pointer items-start gap-3 rounded-[10px] border-[1.5px] px-4 py-3 transition has-focus-visible:ring-2 has-focus-visible:ring-[#FF7A2F]/30 ${right ? "border-[#2f9b67] bg-[#eef8f2]" : on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[#e6e6e9] hover:border-[#141416]/25"}`}>
                 <input type="radio" name="vaelg" className="sr-only" checked={on} onChange={() => set({ pick: o.letter, wrong: false })} />
                 <span className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-bold ${on || right ? "text-white" : "bg-[#f4f4f6] text-heading/70"}`} style={right ? { background: "#2f9b67" } : on ? { background: BAR } : undefined}>{o.letter}</span>
                 <span className="pt-0.5 text-[15px] leading-snug">{o.text}</span>
@@ -325,7 +325,7 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
 
       <label className="flex flex-col gap-1.5">
         <span className="text-[13px] font-semibold text-heading/75">{choose ? "Din begrundelse (én sætning)" : "Dit svar"}</span>
-        <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? "Jeg vælger …, fordi …" : "Skriv her, eller prøv det i øvemiljøet og indsæt resultatet."} className="w-full resize-y rounded-[12px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#FF7A2F] focus:ring-2 focus:ring-[#FF7A2F]/20" />
+        <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? "Jeg vælger …, fordi …" : "Skriv her, eller prøv det i øvemiljøet og indsæt resultatet."} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#FF7A2F] focus:ring-2 focus:ring-[#FF7A2F]/20" />
       </label>
       {freeForm && !s.outcome && (
         <a href={`${sandboxHref}?tekst=${encodeURIComponent(s.text.trim() || task).slice(0, 900)}`} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
@@ -333,9 +333,9 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
         </a>
       )}
 
-      {s.notice && <p role="status" className="rounded-[12px] bg-[#fdf0ea] px-4 py-3 text-[14px] leading-relaxed text-[#A93A0C]">{s.notice}</p>}
+      {s.notice && <p role="status" className="rounded-[10px] bg-[#fdf0ea] px-4 py-3 text-[14px] leading-relaxed text-[#A93A0C]">{s.notice}</p>}
       {!choose && s.grade && (
-        <div role="status" className="rounded-[14px] border border-[#e6e6e9] p-4">
+        <div role="status" className="rounded-[10px] border border-[#e6e6e9] p-4">
           {/* Sofia's sentence is in her speech bubble only (Marco 2026-12-09); here the criteria. */}
           <ul className="flex flex-col gap-2">
             {s.grade.criteria.map((g) => {
@@ -356,7 +356,7 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
       )}
 
       {!choose && s.checked && (
-        <fieldset className="rounded-[14px] border border-[#e6e6e9] p-4" disabled={Boolean(s.outcome)}>
+        <fieldset className="rounded-[10px] border border-[#e6e6e9] p-4" disabled={Boolean(s.outcome)}>
           <legend className="px-1 text-[13px] font-semibold">Tjek dit svar: Hvad er med?</legend>
           <ul className="mt-1 flex flex-col gap-2">
             {criteria.map((c) => {
@@ -399,7 +399,7 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
       {s.hints > 0 && (
         <ol className="flex flex-col gap-2">
           {b.hints.slice(0, s.outcome === "loesning" ? 3 : Math.min(2, s.hints)).map((h, i) => h && (
-            <li key={i} className="rounded-[12px] bg-[#fff7f0] px-4 py-3 text-[14.5px] leading-relaxed">
+            <li key={i} className="rounded-[10px] bg-[#fff7f0] px-4 py-3 text-[14.5px] leading-relaxed">
               <b className="mr-1.5 text-[12.5px]" style={{ color: ACCENT_TEXT }}>{i === 2 ? "Eksempel på en god løsning" : `Hint ${i + 1}`}</b>
               {h}
             </li>
@@ -407,7 +407,7 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
         </ol>
       )}
       {s.outcome && b.facit && (
-        <div className="rounded-[12px] border border-[#cfe9da] bg-[#eef8f2] px-4 py-3 text-[14.5px] leading-relaxed">
+        <div className="rounded-[10px] border border-[#cfe9da] bg-[#eef8f2] px-4 py-3 text-[14.5px] leading-relaxed">
           <b className="mr-1.5 text-[12.5px] text-[#2f7a4f]">Facit</b>
           {b.facit}
         </div>
@@ -434,7 +434,7 @@ function Quiz({ v, state, setState }: { v: LektionView; state: { pick: (number |
               const on = pick === oi;
               const tone = checked && on ? (right ? "border-[#2f9b67] bg-[#eef8f2]" : "border-[#d9541e] bg-[#fdf0ea]") : on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[#e6e6e9] hover:border-[#141416]/25";
               return (
-                <label key={oi} className={`flex cursor-pointer items-center gap-3 rounded-[12px] border-[1.5px] px-4 py-2.5 text-[15px] transition has-focus-visible:ring-2 has-focus-visible:ring-[#FF7A2F]/30 ${tone} ${right ? "pointer-events-none" : ""}`}>
+                <label key={oi} className={`flex cursor-pointer items-center gap-3 rounded-[10px] border-[1.5px] px-4 py-2.5 text-[15px] transition has-focus-visible:ring-2 has-focus-visible:ring-[#FF7A2F]/30 ${tone} ${right ? "pointer-events-none" : ""}`}>
                   <input type="radio" name={`q${qi}`} className="sr-only" checked={on} onChange={() => setState({ pick: state.pick.map((p, i) => (i === qi ? oi : p)), checked: state.checked.map((c, i) => (i === qi ? true : c)) })} />
                   <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${on ? "border-[#FF7A2F]" : "border-[#d4d4d8]"}`}>{on && <span className="size-2.5 rounded-full bg-[#FF7A2F]" />}</span>
                   {o}
@@ -463,7 +463,7 @@ function Done({ v, proev }: { v: LektionView; proev: Record<number, ProevState> 
       <p className="text-[15.5px] leading-relaxed text-heading/80">{v.outro}</p>
       <p className="text-[14px] text-heading/60">Du klarede øvelserne {how}.</p>
       {v.next && (
-        <div className="mt-2 w-full rounded-[14px] border border-[#e6e6e9] px-4 py-3">
+        <div className="mt-2 w-full rounded-[10px] border border-[#e6e6e9] px-4 py-3">
           <span className="block text-[12px] font-semibold text-heading/55">Næste lektion · {v.next.minutes} min</span>
           <b className="text-[16px]">{v.next.title}</b>
         </div>

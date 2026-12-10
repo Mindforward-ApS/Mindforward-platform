@@ -17,7 +17,7 @@ import { signOut, updateName } from "@/app/(learner)/konto/actions";
 import { setTrainingReminders } from "@/app/(learner)/konto/paamindelser/actions";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 text-[14px] outline-none transition focus:border-[#FF7A2F]";
 const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#f7f7f8]";
 
@@ -116,7 +116,7 @@ function ForetrukkenLaering({ l }: { l: Learning }) {
                 {g}<button type="button" aria-label={`Fjern ${g}`} onClick={() => l.setGoals(l.goals.filter((x) => x !== g))} className="grid size-4 place-items-center rounded-full hover:bg-pf-white/70"><XIcon size={11} weight="bold" /></button>
               </span>
             ))}
-            {next && <button type="button" onClick={() => l.setGoals([...l.goals, next])} className="inline-flex h-7 items-center gap-1 rounded-full border border-dashed border-heading/25 px-2.5 text-[12.5px] font-medium hover:bg-[#f7f7f8]"><PlusIcon size={11} weight="bold" />Tilføj</button>}
+            {next && <button type="button" onClick={() => l.setGoals([...l.goals, next])} className="inline-flex h-7 items-center gap-1 rounded-[8px] border border-dashed border-heading/25 px-2.5 text-[12.5px] font-medium hover:bg-[#f7f7f8]"><PlusIcon size={11} weight="bold" />Tilføj</button>}
           </div>
         </div>
       </div>
@@ -249,7 +249,7 @@ function Udseende() {
     <section className={`${CARD} p-5`}>
       <CardHead Icon={MoonIcon} title="Udseende" />
       <p className="mt-1 text-[13px] text-heading/60">Vælg, hvordan platformen ser ud for dig.</p>
-      <div className="mt-4 flex items-center justify-between gap-4 rounded-[14px] bg-[#f7f7f8] px-4 py-3.5">
+      <div className="mt-4 flex items-center justify-between gap-4 rounded-[10px] bg-[#f7f7f8] px-4 py-3.5">
         <span className="leading-tight"><b className="block text-[14px]">Vis Sofia og Miwa</b><span className="text-[12.5px] text-heading/60">Slå figurerne fra for et mere professionelt look. Miwa kan du stadig chatte med.</span></span>
         <Toggle on={figs} onClick={toggle} label="Vis Sofia og Miwa" />
       </div>
@@ -273,7 +273,7 @@ function AbonnementKort({ a }: { a: Abonnement | null }) {
       {a ? (
         <dl className="mt-4 grid grid-cols-3 gap-3">
           {[["Plan", a.planName], ["Status", a.statusName], ["Adgang til", a.endDate ?? "–"]].map(([k, val]) => (
-            <div key={k} className="rounded-[14px] bg-[#f7f7f8] px-4 py-3"><dt className="text-[12.5px] text-heading/60">{k}</dt><dd className="mt-0.5 text-[15px] font-bold">{val}</dd></div>
+            <div key={k} className="rounded-[10px] bg-[#f7f7f8] px-4 py-3"><dt className="text-[12.5px] text-heading/60">{k}</dt><dd className="mt-0.5 text-[15px] font-bold">{val}</dd></div>
           ))}
         </dl>
       ) : (
@@ -346,7 +346,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
             const line = i > 0 && !on && MENU[i - 1].k !== tab;
             return (
               <button key={k} type="button" onClick={() => setTab(k)} aria-current={on ? "page" : undefined}
-                className={`relative flex min-h-[60px] flex-1 items-center gap-3.5 rounded-[14px] px-3.5 text-left transition ${on ? "bg-[#ffe9da]" : "hover:bg-[#f7f7f8]"}`}>
+                className={`relative flex min-h-[60px] flex-1 items-center gap-3.5 rounded-[10px] px-3.5 text-left transition ${on ? "bg-[#ffe9da]" : "hover:bg-[#f7f7f8]"}`}>
                 {line && <span aria-hidden className="absolute inset-x-3.5 top-0 border-t border-[#f0f0f2]" />}
                 <Icon size={24} className={on ? "text-[#d9541e]" : ""} />
                 <span className="min-w-0 leading-tight"><b className={`block text-[14.5px] font-bold ${on ? "text-[#d9541e]" : ""}`}>{t}</b><span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{s}</span></span>
@@ -360,7 +360,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
                 ["/virksomhed", "Virksomhed", "Overblik, medarbejdere og rapport"],
                 ["/hold", "Mit hold", "Holdets fremgang"],
               ].map(([href, t, s2]) => (
-                <Link key={href} href={href} className="flex min-h-[52px] items-center rounded-[14px] px-3.5 leading-tight hover:bg-[#f7f7f8]">
+                <Link key={href} href={href} className="flex min-h-[52px] items-center rounded-[10px] px-3.5 leading-tight hover:bg-[#f7f7f8]">
                   <span className="min-w-0"><b className="block text-[14.5px] font-bold">{t}</b><span className="mt-0.5 block truncate text-[12.5px] text-heading/55">{s2}</span></span>
                 </Link>
               ))}

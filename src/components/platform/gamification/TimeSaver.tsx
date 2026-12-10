@@ -44,7 +44,7 @@ export function TimeSaver({ minutes, from, compact = false }: { minutes: number;
   const n = useCountUp(minutes, calm, from);
   return (
     <div className="flex items-center gap-3" data-testid="timesparer">
-      <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-[#ffe9da]" aria-hidden><HourglassIcon size={20} weight="fill" style={{ color: ACCENT_TEXT }} /></span>
+      <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-[#ffe9da]" aria-hidden><HourglassIcon size={20} weight="fill" style={{ color: ACCENT_TEXT }} /></span>
       <div className="min-w-0 leading-tight">
         <p className={compact ? "text-[13.5px]" : "text-[14.5px]"}>
           Du har sparet <b className="text-[18px] font-extrabold tabular-nums" aria-hidden>{formatMinutes(n)}</b>

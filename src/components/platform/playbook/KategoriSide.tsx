@@ -18,7 +18,7 @@ function ItemBox({ x }: { x: Item }) {
   const copy = async () => { if (!x.prompt) return; try { await navigator.clipboard.writeText(x.prompt); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* not allowed */ } };
   const openLabel = x.kind === "GitHub" ? "Åbn på GitHub" : x.kind === "YouTube" ? "Se på YouTube" : "Læs kilden";
   return (
-    <article id={x.id} className="flex scroll-mt-4 flex-col rounded-[14px] border border-[#ececef] bg-pf-white p-5 target:border-[#FF7A2F]">
+    <article id={x.id} className="flex scroll-mt-4 flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 target:border-[#FF7A2F]">
       <div className="flex items-start gap-3.5">
         <Mark x={x} size={44} />
         <div className="min-w-0">
@@ -32,13 +32,13 @@ function ItemBox({ x }: { x: Item }) {
           {x.steps.map((s, i) => <li key={s} className="flex gap-3 text-[13.5px]"><b className="grid size-5 shrink-0 place-items-center rounded-full text-[11px] text-pf-white" style={{ background: ORANGE }}>{i + 1}</b><span>{s}</span></li>)}
         </ol>
       )}
-      {x.prompt && <pre className="mt-4 whitespace-pre-wrap rounded-[12px] bg-[#f4f4f6] p-3.5 font-sans text-[13.5px] leading-relaxed text-heading/85">{x.prompt}</pre>}
+      {x.prompt && <pre className="mt-4 whitespace-pre-wrap rounded-[10px] bg-[#f4f4f6] p-3.5 font-sans text-[13.5px] leading-relaxed text-heading/85">{x.prompt}</pre>}
       {x.tip && <p className="mt-3 text-[13px] text-heading/65"><b className="text-heading">Tip:</b> {x.tip}</p>}
       <div className="mt-auto flex flex-wrap gap-2.5 pt-4">
-        {x.prompt && <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#141416]/20 px-4 text-[13.5px] font-semibold hover:bg-[#f7f7f8]">{copied ? <CheckIcon size={15} weight="bold" className="text-[#FF7A2F]" /> : <CopyIcon size={15} />}{copied ? "Kopieret" : "Kopiér prompt"}</button>}
+        {x.prompt && <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-4 text-[13.5px] font-semibold hover:bg-[#f7f7f8]">{copied ? <CheckIcon size={15} weight="bold" className="text-[#FF7A2F]" /> : <CopyIcon size={15} />}{copied ? "Kopieret" : "Kopiér prompt"}</button>}
         {x.url
-          ? <a href={x.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>{openLabel}<ArrowSquareOutIcon size={14} weight="bold" /></a>
-          : <Link href="/sandkasse" className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>Prøv i øvemiljøet<ArrowRightIcon size={14} weight="bold" /></Link>}
+          ? <a href={x.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>{openLabel}<ArrowSquareOutIcon size={14} weight="bold" /></a>
+          : <Link href="/sandkasse" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>Prøv i øvemiljøet<ArrowRightIcon size={14} weight="bold" /></Link>}
       </div>
     </article>
   );

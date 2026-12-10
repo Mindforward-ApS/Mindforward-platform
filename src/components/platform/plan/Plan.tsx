@@ -19,7 +19,7 @@ export interface PlanData {
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
-const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 // Headings on brown use inline white: `.app :where(h1, h2, h3)` (tokens.css) is unlayered and beats Tailwind classes.
 const STATUS: Record<PlanStatus, string> = { ASSIGNED: "Ikke startet", IN_PROGRESS: "I gang", PASSED: "Bestået", REMOVED: "Fjernet" };
 
@@ -62,7 +62,7 @@ function Row({ row }: { row: PlanRow }) {
       <span className="shrink-0 text-[11.5px] tabular-nums text-heading/50">{row.minutes} min</span>
     </>
   );
-  const cls = `flex items-center gap-3 rounded-[12px] px-2.5 py-1.5 ${row.current ? "bg-[#fff3eb]" : ""}`;
+  const cls = `flex items-center gap-3 rounded-[10px] px-2.5 py-1.5 ${row.current ? "bg-[#fff3eb]" : ""}`;
   return (
     <li aria-current={row.current ? "step" : undefined}>
       {row.status ? <Link href={`/modul/${row.id}`} className={`${cls} transition hover:bg-[#f8f4f1]`}>{inner}</Link> : <div className={cls}>{inner}</div>}
@@ -82,13 +82,13 @@ export function Plan({ data }: { data: PlanData }) {
         </div>
         <div className="flex items-center gap-2">
           {data.demo && <Demo />}
-          <Link href="/niveautest" className="inline-flex h-10 items-center rounded-full border border-[#141416]/20 px-4 text-[13px] font-semibold text-heading/80 hover:border-[#141416]/40 hover:text-heading">Tag niveautesten igen</Link>
+          <Link href="/niveautest" className="inline-flex h-10 items-center rounded-[8px] border border-[#141416]/20 px-4 text-[13px] font-semibold text-heading/80 hover:border-[#141416]/40 hover:text-heading">Tag niveautesten igen</Link>
         </div>
       </header>
 
       <div className="grid shrink-0 grid-cols-12 gap-3.5">
         {/* Next module */}
-        <section aria-labelledby="plan-next" className="relative col-span-12 flex min-h-[188px] items-end justify-between gap-8 overflow-hidden rounded-[22px] px-8 py-7 text-pf-white lg:col-span-8" style={{ background: BROWN }}>
+        <section aria-labelledby="plan-next" className="relative col-span-12 flex min-h-[188px] items-end justify-between gap-8 overflow-hidden rounded-[10px] px-8 py-7 text-pf-white lg:col-span-8" style={{ background: BROWN }}>
           <svg aria-hidden viewBox="0 0 600 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-y-0 right-0 h-full w-[60%]">
             <defs><linearGradient id="plan-wave" x1="0" x2="1"><stop offset="0" stopColor="#FF7A2F" stopOpacity="0" /><stop offset="0.6" stopColor="#FF7A2F" stopOpacity="0.55" /><stop offset="1" stopColor="#EC333B" stopOpacity="0.35" /></linearGradient></defs>
             <path d="M0 120 C 180 120, 300 70, 420 30 S 560 -10, 600 0 L 600 120 Z" fill="url(#plan-wave)" opacity="0.35" />
@@ -104,7 +104,7 @@ export function Plan({ data }: { data: PlanData }) {
                   <span>{data.next.group}</span>
                 </p>
               </div>
-              <Link href={`/modul/${data.next.id}`} className="relative inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>
+              <Link href={`/modul/${data.next.id}`} className="relative inline-flex h-11 shrink-0 items-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>
                 {data.next.resume ? "Fortsæt modulet" : "Start modulet"}<ArrowRightIcon size={14} weight="bold" />
               </Link>
             </>
@@ -158,10 +158,10 @@ export function PlanEmpty() {
         <h1 className="text-[24px] font-bold leading-none tracking-[-0.02em]">Din plan</h1>
         <p className="mt-1.5 text-[13px] text-heading/55">Din personlige rute fra niveautesten.</p>
       </header>
-      <section className="flex flex-col items-start gap-4 rounded-[22px] px-8 py-8 text-pf-white" style={{ background: BROWN }}>
+      <section className="flex flex-col items-start gap-4 rounded-[10px] px-8 py-8 text-pf-white" style={{ background: BROWN }}>
         <h2 style={{ color: "#fff" }} className="text-[28px] font-extrabold leading-[1.1] tracking-[-0.02em]">Du har ikke taget niveautesten endnu.</h2>
         <p className="max-w-[520px] text-[14px] text-pf-white/70">Testen tager få minutter og giver dig en plan, der passer til dit niveau og din rolle.</p>
-        <Link href="/niveautest" className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>Tag niveautesten<ArrowRightIcon size={14} weight="bold" /></Link>
+        <Link href="/niveautest" className="inline-flex h-11 items-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>Tag niveautesten<ArrowRightIcon size={14} weight="bold" /></Link>
       </section>
     </div>
   );

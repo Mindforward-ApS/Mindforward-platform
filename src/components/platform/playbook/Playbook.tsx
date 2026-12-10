@@ -28,7 +28,7 @@ export function Playbook() {
           const items = mine(c.kind);
           return (
             <li key={c.slug} className="min-h-0">
-              <Link href={`/playbook/${c.slug}${scope === "Alle" ? "?vis=alle" : ""}`} className="group flex h-full min-h-[190px] flex-col rounded-[14px] border border-[#ececef] bg-pf-white p-5 transition hover:-translate-y-0.5 hover:border-[#FF7A2F]/50">
+              <Link href={`/playbook/${c.slug}${scope === "Alle" ? "?vis=alle" : ""}`} className="group flex h-full min-h-[190px] flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 transition hover:-translate-y-0.5 hover:border-[#FF7A2F]/50">
                 <span className="flex items-center justify-between gap-3">
                   <KindMark kind={c.kind} size={48} />
                   <span className="rounded-full bg-[#141416]/[0.05] px-2.5 py-1 text-[12.5px] font-semibold tabular-nums">{items.length}</span>

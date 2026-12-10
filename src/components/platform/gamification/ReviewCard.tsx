@@ -48,7 +48,7 @@ export function ReviewCard({ r }: { r: DueReview }) {
         <ul className="mt-3 flex flex-col gap-1.5">
           {r.options.map((o, i) => (
             <li key={o}>
-              <button type="button" onClick={() => void pick(i)} aria-disabled={wrong.includes(i) || undefined} className={`flex w-full items-center gap-2.5 rounded-[12px] border px-3 py-2 text-left text-[14px] ${wrong.includes(i) ? "border-[#B42318] bg-[#fdeeed]" : "border-[var(--pf-ebe4e0)] hover:border-[#141416]/35"}`}>
+              <button type="button" onClick={() => void pick(i)} aria-disabled={wrong.includes(i) || undefined} className={`flex w-full items-center gap-2.5 rounded-[10px] border px-3 py-2 text-left text-[14px] ${wrong.includes(i) ? "border-[#B42318] bg-[#fdeeed]" : "border-[var(--pf-ebe4e0)] hover:border-[#141416]/35"}`}>
                 <b className="text-[13px]" aria-hidden>{"ABCD"[i]}</b><span className="min-w-0 flex-1">{o}</span>{wrong.includes(i) && <span className="text-[12.5px] font-bold text-[#B42318]">Forkert</span>}
               </button>
             </li>
