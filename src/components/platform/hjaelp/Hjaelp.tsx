@@ -126,12 +126,13 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)_340px] gap-4 [&>*]:min-h-0 [&>*]:overflow-y-auto [&>*]:[scrollbar-width:none]">
         <section className="flex min-h-0 flex-col">
           <Head t="Populære guides" />
-          <div className={`${CARD} mt-2 min-h-0 flex-1 overflow-y-auto px-2 py-1 [scrollbar-width:none]`}>
+          <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col overflow-y-auto px-2 py-1 [scrollbar-width:none]`}>
             {guides.length === 0 && <p className="px-3 py-6 text-[13.5px] text-heading/60">Ingen guides matcher “{q}”.</p>}
-            <ul>
+            {/* The guides share the card's height equally (Marco 2026-12-10). */}
+            <ul className="flex flex-1 flex-col">
               {guides.map((g) => (
-                <li key={g.t} className="border-t border-[#f0f0f2] first:border-0">
-                  <Link href={g.href} className="group flex h-[86px] items-center gap-4 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
+                <li key={g.t} className="flex min-h-[64px] flex-1 border-t border-[#f0f0f2] first:border-0">
+                  <Link href={g.href} className="group flex flex-1 items-center gap-4 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
                     <span className="relative h-[64px] w-[112px] shrink-0 overflow-hidden rounded-[10px]" style={g.img === "miwa" ? { background: BROWN } : undefined}>
                       {g.img === "miwa"
                         ? <Image src="/img/miwa-star.webp" alt="" width={74} height={80} className="absolute -bottom-2 left-1/2 h-[66px] w-auto -translate-x-1/2" />
@@ -151,14 +152,15 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
 
         <section className="flex min-h-0 flex-col">
           <Head t={all ? "Alle hjælpeartikler" : "Ofte stillede spørgsmål"} more={all ? "Vis færre" : undefined} onMore={() => setAll(false)} />
-          <div className={`${CARD} mt-2 min-h-0 flex-1 overflow-y-auto px-4 py-1 [scrollbar-width:none]`}>
+          <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-1 [scrollbar-width:none]`}>
             <p className="sr-only" aria-live="polite">{q ? `${faq.length + extra.length} svar på ${q}` : ""}</p>
-            <ul>
+            {/* The questions share the card's height equally (Marco 2026-12-10). */}
+            <ul className="flex flex-1 flex-col">
               {!all && faq.map((f) => {
                 const isOpen = open === f.i;
                 return (
-                  <li key={f.q} className="border-t border-[#f0f0f2] first:border-0">
-                    <button type="button" onClick={() => setOpen(isOpen ? null : f.i)} aria-expanded={isOpen} aria-controls={`hj-a${f.i}`} className="flex h-[58px] w-full items-center gap-3 px-1 text-left text-[14.5px] font-medium">
+                  <li key={f.q} className="flex min-h-[42px] flex-1 flex-col justify-center border-t border-[#f0f0f2] first:border-0">
+                    <button type="button" onClick={() => setOpen(isOpen ? null : f.i)} aria-expanded={isOpen} aria-controls={`hj-a${f.i}`} className="flex min-h-[42px] w-full items-center gap-3 px-1 text-left text-[14.5px] font-medium">
                       <span className="flex-1">{f.q}</span>
                       <CaretDownIcon size={16} weight="bold" className={`shrink-0 transition ${isOpen ? "rotate-180 text-[#FF7A2F]" : ""}`} />
                     </button>
