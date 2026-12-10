@@ -11,8 +11,14 @@ export const metadata: Metadata = { title: "Badges" };
 // The badge collection (gamification v1, spec 5.4), reached from Præstationer and the badge counter.
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/praestationer/badges");
-  const [badges, xp] = await Promise.all([getBadgeCollection(db(), ctx.user.id), getXpSummary(db(), ctx.user.id)]);
-  return <BadgeCollection badges={badges.map((b) => ({ ...b, unlockedAt: b.unlockedAt?.toISOString() ?? null }))} xp={xp} />;
+  const [badges, xp, org] = await Promise.all([
+    getBadgeCollection(db(), ctx.user.id),
+    getXpSummary(db(), ctx.user.id),
+    db().organization.findUnique({ where: { id: ctx.membership.organizationId }, select: { type: true } }),
+  ]);
+  // No XP in companies (00 § 10k).
+  const business = org?.type === "BUSINESS";
+  return <BadgeCollection badges={badges.map((b) => ({ ...b, unlockedAt: b.unlockedAt?.toISOString() ?? null }))} xp={business ? null : xp} />;
 }
 
 export default function Page() {

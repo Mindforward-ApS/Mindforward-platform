@@ -20,7 +20,7 @@ export interface BadgeCard {
 
 const date = (iso: string) => new Date(iso).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" });
 
-export function BadgeCollection({ badges, xp }: { badges: BadgeCard[]; xp: { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number } }) {
+export function BadgeCollection({ badges, xp }: { badges: BadgeCard[]; xp: { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number } | null }) {
   const earned = badges.filter((b) => b.unlocked).length;
   return (
     <div data-lf-root className="flex flex-col gap-4 pt-2 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
@@ -30,6 +30,7 @@ export function BadgeCollection({ badges, xp }: { badges: BadgeCard[]; xp: { xp:
           <h1 className="mt-1 text-[28px] font-extrabold tracking-[-0.025em]">Badges</h1>
           <p className="text-[15px]"><b className="tabular-nums">{earned} af {badges.length}</b> låst op</p>
         </div>
+        {xp && (
         <div className="w-full max-w-[340px]">
           <div className="flex items-baseline justify-between text-[13.5px]">
             <b>{xp.level}</b>
@@ -39,6 +40,7 @@ export function BadgeCollection({ badges, xp }: { badges: BadgeCard[]; xp: { xp:
             <span className="block h-full rounded-full" style={{ width: `${xp.pct}%`, background: BAR }} />
           </span>
         </div>
+        )}
       </div>
       <ul tabIndex={0} aria-label="Alle badges" className="relative grid min-h-0 flex-1 auto-rows-max grid-cols-2 content-start gap-3 overflow-y-auto pb-4 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {badges.map((b) => (

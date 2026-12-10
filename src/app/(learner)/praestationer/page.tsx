@@ -18,6 +18,8 @@ async function Content() {
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
   const [streak, courses, badges, xp] = await Promise.all([activityStreak(db(), owner), listCourseViews(db(), owner), getBadgeCollection(db(), ctx.user.id), getXpSummary(db(), ctx.user.id)]);
   const tool = await chosenTool(db(), owner);
+  // No XP in companies (00 § 10k).
+  const business = (await db().organization.findUnique({ where: { id: owner.organizationId }, select: { type: true } }))?.type === "BUSINESS";
   const kurser = visibleKurser(tool);
   // Det godkendte certifikat (V7) for hvert kursus, med brugerens navn; dato, score og ID kommer, når det er udstedt.
   const certs = Object.fromEntries(
@@ -43,7 +45,7 @@ async function Content() {
       </CertFit>,
     ]),
   );
-  return <Praestationer kurser={kurser.map(summary)} certs={certs} data={{ streak: streak.streak, week: streak.week, lessonsDone: courses.reduce((s, c) => s + c.done, 0), badges, xp }} />;
+  return <Praestationer kurser={kurser.map(summary)} certs={certs} data={{ streak: streak.streak, week: streak.week, lessonsDone: courses.reduce((s, c) => s + c.done, 0), badges, xp: business ? null : xp }} />;
 }
 
 export default function Page() {

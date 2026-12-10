@@ -21,7 +21,8 @@ export interface PraestationerData {
   lessonsDone: number;
   /** Gamification v1 (2026-12-06): the real badges (shared hex look) and XP level. */
   badges: { id: string; name: string; icon: string; tier: "COMMON" | "RARE"; unlocked: boolean }[];
-  xp: { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number };
+  /** null in companies: no XP in B2B (00 § 10k). */
+  xp: { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number } | null;
 }
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -107,7 +108,7 @@ export function Praestationer({ data, kurser, certs }: { data: PraestationerData
   // Real streak when there is one, otherwise the same example as the Dashboard.
   const { streak } = data.streak ? data : demoStreak;
   const earned = data.badges.filter((b) => b.unlocked).length;
-  const nextPct = data.xp.pct;
+  const nextPct = data.xp?.pct ?? 0;
   const bars = [
     { t: "Forløb startet", v: started, of: LAB_KURSER.length },
     { t: "Moduler gennemført", v: modulesDone, of: modulesTotal },
@@ -151,20 +152,23 @@ export function Praestationer({ data, kurser, certs }: { data: PraestationerData
 
       {/* Left, second row: next goal (compact), then the latest achievements fill the rest. */}
       <div className="flex min-h-0 min-w-0 flex-col gap-5">
+        {/* Dit næste mål is the XP level, so companies don't get it (00 § 10k). */}
+        {data.xp && (
         <section className="flex shrink-0 flex-col">
           <Head t="Dit næste mål" />
           <div className={`${BOX} mt-[clamp(8px,1.4vh,14px)] px-5 py-[clamp(10px,1.8vh,16px)]`}>
             <div className="flex items-center gap-4">
               <HexBadge Icon={RocketLaunchIcon} tone="ember" size={48} />
               <span className="min-w-0 flex-1 leading-snug">
-                <b className="block text-[16px] font-semibold">{data.xp.next?.title ?? data.xp.level}</b>
+                <b className="block text-[16px] font-semibold">{data.xp!.next?.title ?? data.xp!.level}</b>
                 <span className="mt-0.5 block truncate text-[13px] text-heading/70">Lås op for nye badges, forløb og fordele.</span>
               </span>
-              <span className="shrink-0 text-[13px] font-semibold tabular-nums">{nf.format(data.xp.xp)} / {nf.format(data.xp.next?.minXp ?? data.xp.xp)} XP</span>
+              <span className="shrink-0 text-[13px] font-semibold tabular-nums">{nf.format(data.xp!.xp)} / {nf.format(data.xp!.next?.minXp ?? data.xp!.xp)} XP</span>
             </div>
             <span className="mt-3 block"><Bar pct={nextPct} /></span>
           </div>
         </section>
+        )}
 
         <section className="flex min-h-0 flex-1 flex-col">
           <Head t="Seneste præstationer" />

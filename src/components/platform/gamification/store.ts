@@ -53,6 +53,8 @@ interface State {
 
 /** The level ladder comes from the server config (src/server/gamification/config.ts) via init(). */
 let LEVEL_STEPS: number[] = [0];
+/** Companies get no XP at all (00 § 10k): no "+X XP" and no level-up scene. Set by init(). */
+let NO_XP = false;
 let TITLES: string[] = ["Nysgerrig"];
 
 const INITIAL: State = {
@@ -88,8 +90,9 @@ export const gamification = {
     listeners.add(l);
     return () => listeners.delete(l);
   },
-  init(hud: Hud, prefs: Prefs, unseen: UnlockBadge[], levels: { title: string; minXp: number }[]) {
+  init(hud: Hud, prefs: Prefs, unseen: UnlockBadge[], levels: { title: string; minXp: number }[], noXp = false) {
     if (state.ready) return;
+    NO_XP = noXp;
     LEVEL_STEPS = levels.map((l) => l.minXp);
     TITLES = levels.map((l) => l.title);
     // A setting changed before the server's numbers arrived wins over them.
@@ -108,13 +111,13 @@ export const gamification = {
   announce(r: GamificationResult | null | undefined) {
     if (!r) return;
     const items: QueueItem[] = [];
-    if (r.newLevel) items.push({ key: `l${seq++}`, kind: "level", level: r.newLevel });
+    if (r.newLevel && !NO_XP) items.push({ key: `l${seq++}`, kind: "level", level: r.newLevel });
     for (const b of r.unlockedBadges) items.push({ key: `b${seq++}`, kind: "badge", badge: b });
     set({ hud: hudFor(r.totalXp, state.hud), queue: [...state.queue, ...items] });
     const parts = [
       ...r.unlockedBadges.map((b) => `Badge låst op: ${b.name}.`),
-      ...(r.newLevel ? [`Nyt niveau: ${r.newLevel.title}.`] : []),
-      ...(r.xpGained > 0 ? [`+${r.xpGained} XP.`] : []),
+      ...(r.newLevel && !NO_XP ? [`Nyt niveau: ${r.newLevel.title}.`] : []),
+      ...(r.xpGained > 0 && !NO_XP ? [`+${r.xpGained} XP.`] : []),
     ];
     if (parts.length) gamification.say(parts.join(" "));
   },

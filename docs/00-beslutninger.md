@@ -178,10 +178,15 @@ Marco ≤ 2 timer/uge efter launch: 1-klik-godkendelse af indhold, læse daglig 
 
 ## 10k. Ingen XP i B2B (besluttet af Marco 10. dec. 2026)
 - **XP og XP-niveauerne (Nysgerrig, Prøver, Bruger, Automatør, Superbruger) er kun til B2C** (`Organization.type = PERSONAL`). I virksomheder (`BUSINESS`) vises de slet ikke, og admin kan heller ikke slå dem til.
-- Hvad der står i stedet for niveaukortet i sidebaren for B2B, er ikke besluttet endnu.
+- I stedet for niveaukortet står AI-adoptionskortet (§ 10l). XP-beskeder ("+X XP"), "Nyt niveau"-scener og XP på Præstationer og Badges vises heller ikke i virksomheder (10. dec. 2026).
 
 ## 10l. Dashboardet: Din læringsplan, Til dig og AI-adoption (besluttet af Marco 10. dec. 2026)
 - "Mine kurser" på dashboardet hedder **Din læringsplan**. Kursuskortene er de samme. Senere blandes opgaver fra øvemiljøet og Playbook ind.
 - "I dag" hedder **Til dig** og er ét kort med en liste: skub fra lederen, ugens mål og en øvelse, man ikke nåede. Det afløser Dagens øvelse, Fra din leder og timesparer-kortet. Indholdet er eksempler, indtil skub og ugemål kører på rigtige data. Klokken i topbaren bliver.
 - **AI-adoptionskortet** står i sidebaren for virksomheder, hvor niveaukortet står for privatkunder. Det er en lille quiz én gang om ugen: 1) "Har du brugt AI i dit arbejde denne uge?" (Ja, flere gange / Ja, én gang / Ikke endnu), 2) "Har du brugt noget af det, du har lært her?" (Ja / Lidt / Nej, ikke endnu; springes over efter "Ikke endnu"). Derefter "X af 4 uger" og tid sparet. Ét svar pr. person pr. uge (`AiAdoptionCheckIn`). Ledere ser kun samlede tal; lederens oversigt er ikke bygget endnu.
 - **Fire spørgsmål (Marco 10. dec. 2026):** 3) "Har du lært en ny skill eller funktion, du ikke kendte?" (Ja, flere / Ja, én / Nej, ikke denne uge), 4) fritekst "Hvordan har du implementeret det i dit arbejde?" med en lille send-knap (højst 1.000 tegn). Fritekst er medarbejderens egne ord og vises aldrig til admins. Åbent: skal den slettes efter 30 dage ligesom prompt-tekster?
+
+## 10m. Indhold godkendt og vejen til live for B2B (besluttet af Marco 10. dec. 2026)
+- **Nicholas har godkendt indholdet** i de nye kurser (TJEK-punkter, quizzer og modulerne).
+- **Certifikater** laver Marco selv færdige; platformen rører dem ikke imens.
+- **Før B2B går live:** skub skal virke, lederens AI-adoptions-dashboard skal bygges (fremgang, opgaver gennemført, procent rigtige, øvelse, svar i adoptionskortet), og fremdrift skal i databasen. Eksempeldata forsvinder ikke af sig selv; hvert sted skal have rigtige data eller en tom tilstand.
