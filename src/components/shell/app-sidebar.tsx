@@ -11,6 +11,8 @@ import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { getXpSummary } from "@/server/gamification/collection";
 import { getAdoption } from "@/server/adoption/service";
+import { FremdriftSync } from "@/components/platform/kurser/kursus-fremdrift";
+import { listFremdrift } from "@/server/kurser/fremdrift";
 
 // Signed-in app frame (Marco 2026-12-06): on desktop a sidebar with the logo and menu (SideNav), and a top bar with search,
 // Miwa, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
@@ -56,8 +58,13 @@ async function Top() {
   const first = user?.name.split(/\s+/)[0] ?? "";
   // Rundvisningen slutter i første lektion i Forstå AI (de nye kurser, Marco 2026-12-09).
   const next = { href: "/forloeb/forstaa-ai/1-1" };
+  // Course progress from the database to the browser's copy (Marco 2026-12-11).
+  const ctx = await getAuthContext().catch(() => null);
+  const orgId = ctx?.session.activeOrganizationId;
+  const fremdrift = ctx && orgId ? await listFremdrift(db(), { userId: ctx.user.id, organizationId: orgId }).catch(() => null) : null;
   return (
     <>
+    {ctx && fremdrift && <FremdriftSync userId={`${ctx.user.id}:${orgId}`} ids={fremdrift} />}
     <Tour name={first} nextHref={next.href} />
     <TopNav
       user={user && { name: user.name, photo: user.photo, initials: user.initials, role: user.role, isCompanyAdmin: user.isCompanyAdmin, isPersonal: user.isPersonal }}

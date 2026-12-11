@@ -486,6 +486,7 @@ model User {
   reviewPrompts           ReviewPrompt[]
   onboardingProfiles      OnboardingProfile[]
   calendarEvents          CalendarEvent[]
+  kursusFremdrift         KursusFremdrift[]
 
   @@map("user")
 }
@@ -622,6 +623,7 @@ model Organization {
   connectorDemoRuns       ConnectorDemoRun[]
   onboardingProfiles      OnboardingProfile[]
   calendarEvents          CalendarEvent[]
+  kursusFremdrift         KursusFremdrift[]
 
   @@index([type])
   @@map("organization")
@@ -781,16 +783,16 @@ model Track {
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
-  modules          ModuleTrack[]
-  invitations      Invitation[]
-  defaultForOrgs   Organization[]    @relation("OrgDefaultTrack")
-  certificates     Certificate[]
-  monthlyCycles    MonthlyCycle[]
-  placementResults PlacementResult[]
-  contentSources   ContentSource[]
-  sandboxSessions  SandboxSession[]
-  enrollments      TrackEnrollment[]
-  courses          Course[]
+  modules            ModuleTrack[]
+  invitations        Invitation[]
+  defaultForOrgs     Organization[]      @relation("OrgDefaultTrack")
+  certificates       Certificate[]
+  monthlyCycles      MonthlyCycle[]
+  placementResults   PlacementResult[]
+  contentSources     ContentSource[]
+  sandboxSessions    SandboxSession[]
+  enrollments        TrackEnrollment[]
+  courses            Course[]
   onboardingProfiles OnboardingProfile[]
 
   @@map("track")
@@ -1943,6 +1945,22 @@ model CourseTest {
   @@map("course_test")
 }
 
+/// Progress in the new courses (content/kurser): a finished lesson ("claude-1-1") or a skipped module
+/// ("skip:claude-1"). Per user, per org, so the company sees its team's progress (Marco 2026-12-11).
+model KursusFremdrift {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemId         String
+  completedAt    DateTime     @default(now())
+
+  @@unique([organizationId, userId, itemId])
+  @@index([organizationId, userId])
+  @@map("kursus_fremdrift")
+}
+
 /// A lesson is completed when its check question was answered correctly. Per user, per org (like Assignment), per course.
 model CourseLessonCompletion {
   id             String       @id @default(cuid())
@@ -2157,9 +2175,9 @@ enum AiAdoptionLearned {
 
 /// AI-adoption measure: one answer per person per week (Monday, Copenhagen time). Leaders only ever see totals.
 model AiAdoptionCheckIn {
-  id             String          @id @default(cuid())
+  id             String             @id @default(cuid())
   userId         String
-  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   organizationId String
   departmentId   String?
   weekStart      String // YYYY-MM-DD, the Monday of the week in Copenhagen time
@@ -2167,8 +2185,8 @@ model AiAdoptionCheckIn {
   applied        AiAdoptionApplied? // second question: "Har du brugt noget af det, du har lært her?"
   learnedNew     AiAdoptionLearned? // third: "Har du lært en ny skill eller funktion, du ikke kendte?"
   note           String?            @db.VarChar(1000) // fourth, free text: "Hvordan har du implementeret det i dit arbejde?" Never shown to admins.
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
 
   @@unique([userId, organizationId, weekStart])
   @@index([organizationId, weekStart])
