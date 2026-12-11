@@ -21,7 +21,7 @@ type Item = { href: string; label: string; Icon: Icon; also?: string[] };
 
 const MAIN: Item[] = [
   { href: "/hjem", label: "Dashboard", Icon: HouseIcon },
-  { href: "/forloeb", label: "Kurser", Icon: BookOpenIcon, also: ["/plan", "/lektion", "/modul", "/moduler"] },
+  { href: "/forloeb", label: "Kurser", Icon: BookOpenIcon, also: ["/lektion", "/modul", "/moduler"] },
   { href: "/playbook", label: "Playbook", Icon: StackIcon },
   { href: "/sandkasse", label: "Øvemiljø", Icon: FlaskIcon },
   { href: "/praestationer", label: "Præstationer", Icon: TrophyIcon, also: ["/certifikater"] },

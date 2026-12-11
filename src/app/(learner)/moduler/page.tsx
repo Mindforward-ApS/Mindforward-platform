@@ -20,7 +20,7 @@ async function Content() {
         icon="grid"
         title={t.empty}
         action={
-          <ButtonLink href="/plan" variant="secondary">
+          <ButtonLink href="/forloeb" variant="secondary">
             {getMessages().shell.learner.plan}
           </ButtonLink>
         }

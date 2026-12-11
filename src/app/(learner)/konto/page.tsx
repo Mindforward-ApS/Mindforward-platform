@@ -141,7 +141,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
           traening: (
           <Card title={t.training.title} description={t.training.description} padded={false}>
             <SettingsList label={t.training.title}>
-              <SettingsRow id="row-modules" href="/plan" label={m.player.list.toModules} hint={t.training.modulesHint} />
+              <SettingsRow id="row-modules" href="/forloeb" label="Se kurser" hint="Dine kurser og lektioner" />
               <SettingsRow id="row-a11y" href="/konto/tilgaengelighed" label="Tilgængelighed" hint="Større tekst, høj kontrast, ordblindevenlig og rolig tilstand" />
             </SettingsList>
             {active && <Retning tracks={tracks} current={currentTrack} />}

@@ -162,7 +162,7 @@ function SaveCard({ saved, className }: { saved: boolean; className: string }) {
             <h2 className="text-title-3 text-ink">{t.savedTitle}</h2>
             <p className="text-body-sm text-ink-muted">{t.savedBody}</p>
           </div>
-          <ButtonLink href="/plan" trailingIcon="arrowRight" className="w-full">
+          <ButtonLink href="/hjem" trailingIcon="arrowRight" className="w-full">
             {t.toPlan}
           </ButtonLink>
         </>

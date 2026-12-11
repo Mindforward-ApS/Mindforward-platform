@@ -17,7 +17,7 @@ export function learnerNav(): NavItem[] {
   const t = getMessages().shell.learner;
   return [
     { href: "/moduler", label: t.modules },
-    { href: "/plan", label: t.plan },
+    { href: "/hjem", label: t.plan },
     { href: "/sandkasse/chatgpt", label: t.sandbox },
     { href: "/certifikater", label: t.certificates },
   ];
