@@ -36,7 +36,7 @@ export function StepBar({ at }: { at: number }) {
 export function TutorBubble({ line, full = false, figure }: { line: string; full?: boolean; figure?: ReactNode }) {
   const bubble = (
     <p aria-live="polite" className={`relative w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[13.5px] leading-snug shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)] ${full ? "" : "min-w-0 flex-1"}`}>
-      <b className="block text-[12px] font-bold text-heading">Sofia</b>
+      <span className="sr-only">Sofia: </span>
       {line}
       {full && <span aria-hidden className="absolute -bottom-[7px] left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-b border-r border-[var(--pf-ebe4e0)] bg-pf-white" />}
     </p>
