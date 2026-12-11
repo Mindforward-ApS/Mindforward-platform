@@ -54,10 +54,16 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
   );
   const current = cards.find((c) => c.done > 0 && c.next) ?? cards.find((c) => c.next);
   const filters = ["Alle", ...kurser.map((k) => k.title)];
-  // On Alle: every Forstå AI module first, then the tool's modules (Marco 2026-12-11).
+  // On Alle (Marco 2026-12-11): the tool's "Kom godt i gang" first until it is finished, then every Forstå AI module, then
+  // the tool's other modules in order; a finished "Kom godt i gang" moves to the very bottom.
+  const rank = (c: (typeof cards)[number]) => {
+    const intro = c.kursus.tool !== null && c.m.nr === 1;
+    if (intro) return c.total > 0 && !c.soon && !c.next ? 3 : 0;
+    return c.kursus.tool === null ? 1 : 2;
+  };
   const shown = cards
     .filter((c) => filter === "Alle" || c.kursus.title === filter)
-    .sort((a, b) => (filter === "Alle" ? Number(a.kursus.tool !== null) - Number(b.kursus.tool !== null) || a.m.nr - b.m.nr : 0));
+    .sort((a, b) => (filter === "Alle" ? rank(a) - rank(b) || a.m.nr - b.m.nr : 0));
 
   const pick = (t: Tool) => {
     setPicked(t);
