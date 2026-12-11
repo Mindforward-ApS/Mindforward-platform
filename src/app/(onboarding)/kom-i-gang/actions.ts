@@ -65,7 +65,7 @@ export async function saveCompanyStep(_prev: FormState | null, formData: FormDat
   const ctx = await requireUser();
   const parsed = companyInput.safeParse({ name: formData.get("name"), band: formData.get("band") });
   if (!parsed.success) return { error: getMessages().onboarding.company.errors.invalid };
-  // TODO(billing): SIZE_10_PLUS (55 kr) and ENTERPRISE have no Stripe price/flow yet — recorded only.
+  // TODO(billing): SIZE_10_PLUS (volume tiers) and ENTERPRISE (over 25, kontakt os) have no Stripe price/flow yet — recorded only.
   await saveCompany(db(), { userId: ctx.user.id, sessionId: ctx.session.id, activeOrganizationId: ctx.session.activeOrganizationId, name: parsed.data.name, band: parsed.data.band });
   redirect("/kom-i-gang?trin=inviter");
 }

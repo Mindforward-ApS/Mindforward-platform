@@ -26,7 +26,8 @@ export type CheckoutError =
   | "MIN_SEATS"
   | "BELOW_USED"
   | "INVALID_CVR"
-  | "TRIAL_USED";
+  | "TRIAL_USED"
+  | "CONTACT_SALES";
 
 export type CheckoutResult = { ok: true; url: string } | { ok: false; error: CheckoutError };
 
@@ -165,7 +166,9 @@ export async function startB2BCheckout(
   if (org.type !== "BUSINESS") return { ok: false, error: "NOT_BUSINESS" };
   const plan = getPlan(args.planKey);
   // Server-side minimum regardless of the UI (docs/07 § 4.2).
-  if (!Number.isInteger(args.seats) || args.seats < Math.max(plan.minSeats, billingRules.b2bMinSeats) || args.seats > 500) return { ok: false, error: "MIN_SEATS" };
+  if (!Number.isInteger(args.seats) || args.seats < Math.max(plan.minSeats, billingRules.b2bMinSeats)) return { ok: false, error: "MIN_SEATS" };
+  // Over 25 licences: a solution we agree on together, not an online purchase (Marco 2026-12-11).
+  if (args.seats > billingRules.b2bMaxSeats) return { ok: false, error: "CONTACT_SALES" };
   if (args.seats < (await seatUsage(deps.db, org.id, nowOf(deps)))) return { ok: false, error: "BELOW_USED" };
   const limited = await consumeRateLimit(deps.db, `checkout:${org.id}`, CHECKOUT_RATE_LIMIT);
   if (!limited.allowed) return { ok: false, error: "RATE_LIMITED" };

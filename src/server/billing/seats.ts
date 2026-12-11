@@ -55,7 +55,7 @@ export async function assertSeatAvailable(db: PrismaClient, organizationId: stri
   throw new SeatLimitError(decision.reason, decision.reason === "READ_ONLY" ? t.readOnly : format(t.limitReached, { limit: decision.limit }));
 }
 
-export type SeatChangeError = "NO_ACTIVE_SUBSCRIPTION" | "MIN_SEATS" | "BELOW_USED" | "UNCHANGED";
+export type SeatChangeError = "NO_ACTIVE_SUBSCRIPTION" | "MIN_SEATS" | "BELOW_USED" | "UNCHANGED" | "CONTACT_SALES";
 
 /**
  * OWNER changes seats on an active B2B subscription (docs/07 § 4.3). Up: prorated invoice now.
@@ -67,7 +67,8 @@ export async function changeSeats(
 ): Promise<{ ok: true } | { ok: false; error: SeatChangeError }> {
   const sub = await currentSubscription(deps.db, args.organizationId);
   if (!sub || sub.status !== "ACTIVE") return { ok: false, error: "NO_ACTIVE_SUBSCRIPTION" };
-  if (!Number.isInteger(args.seats) || args.seats < billingRules.b2bMinSeats || args.seats > 500) return { ok: false, error: "MIN_SEATS" };
+  if (!Number.isInteger(args.seats) || args.seats < billingRules.b2bMinSeats) return { ok: false, error: "MIN_SEATS" };
+  if (args.seats > billingRules.b2bMaxSeats) return { ok: false, error: "CONTACT_SALES" };
   if (args.seats < (await seatUsage(deps.db, args.organizationId, nowOf(deps)))) return { ok: false, error: "BELOW_USED" };
   if (args.seats === sub.quantity) return { ok: false, error: "UNCHANGED" };
   const remote = stripeSubscriptionSchema.parse(await deps.stripe.subscriptions.retrieve(sub.stripeSubscriptionId));

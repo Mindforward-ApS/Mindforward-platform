@@ -25,6 +25,7 @@ const ERRORS = {
   MIN_SEATS: "minSeats",
   BELOW_USED: "belowUsed",
   ALREADY_SUBSCRIBED: "hasSubscription",
+  CONTACT_SALES: "contactSales",
 } as const;
 
 async function Content({ searchParams }: { searchParams: Promise<Search> }) {
@@ -64,7 +65,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
           </select>
         </label>
         <label><span className={label}>{format(b.seatsLabel, { min: minSeats })}</span>
-          <input name="seats" type="number" min={Math.max(minSeats, used)} max={500} defaultValue={Math.max(minSeats, used)} required className={`${input} tabular-nums`} />
+          <input name="seats" type="number" min={Math.max(minSeats, used)} max={billingRules.b2bMaxSeats} defaultValue={Math.max(minSeats, used)} required className={`${input} tabular-nums`} />
         </label>
       </div>
       <div className="rounded-[8px] bg-[#f4f4f6] px-4 py-2.5">
@@ -119,7 +120,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
               <h2 className="text-[16px] font-bold">{b.seatsTitle}</h2>
               <form action={updateSeats} className="mt-3 flex items-end gap-2.5">
                 <label className="w-48"><span className={label}>{format(b.seatsLabel, { min: minSeats })}</span>
-                  <input name="seats" type="number" min={Math.max(minSeats, used)} max={500} defaultValue={v.sub?.quantity ?? minSeats} required className={`${input} tabular-nums`} />
+                  <input name="seats" type="number" min={Math.max(minSeats, used)} max={billingRules.b2bMaxSeats} defaultValue={v.sub?.quantity ?? minSeats} required className={`${input} tabular-nums`} />
                 </label>
                 <PfSubmit tone="ink">{b.changeSeats}</PfSubmit>
               </form>

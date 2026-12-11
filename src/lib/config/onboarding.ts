@@ -23,12 +23,14 @@ export type StartPathKey = (typeof START_PATHS)[number];
 export const onboardingPrices = {
   personal: {
     SINGLE: { totalOre: planOre("B2C_MONTHLY"), perPersonOre: planOre("B2C_MONTHLY"), billingPlanKey: "B2C_MONTHLY" as const },
-    FRIEND: { totalOre: 10900, perPersonOre: 5450, billingPlanKey: null },
-    STUDENT: { totalOre: 3450, perPersonOre: 3450, billingPlanKey: null },
+    FRIEND: { totalOre: 13800, perPersonOre: 6900, billingPlanKey: null },
+    // Studerende: half price (Marco 2026-12-11).
+    STUDENT: { totalOre: Math.round(planOre("B2C_MONTHLY") / 2), perPersonOre: Math.round(planOre("B2C_MONTHLY") / 2), billingPlanKey: null },
   },
   team: {
     SIZE_1_9: { perUserOre: planOre("B2B_MONTHLY"), support: "chat" as const, billingPlanKey: "B2B_MONTHLY" as const },
-    SIZE_10_PLUS: { perUserOre: 5500, support: "phone" as const, billingPlanKey: null },
+    // 10–25 licences: from 10 % off (volume tiers in plans.ts); over 25 is ENTERPRISE (kontakt os).
+    SIZE_10_PLUS: { perUserOre: Math.round(planOre("B2B_MONTHLY") * 0.9), support: "phone" as const, billingPlanKey: null },
     ENTERPRISE: { perUserOre: null, support: "phone" as const, billingPlanKey: null },
   },
 } as const;
