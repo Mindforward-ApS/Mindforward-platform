@@ -225,7 +225,7 @@ export function LektionNy({ v }: { v: LektionView }) {
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
         <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className={`relative min-h-0 overflow-y-auto outline-none ${step.kind === "learn" ? "py-1 lg:pr-4" : "rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]"}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
           {/* Lær has no card (Marco 2026-12-11): the text sits straight on the grey page. */}
-          <div className={`max-w-[920px] ${step.kind === "learn" ? "" : "mx-auto"}`}>
+          <div className={`max-w-[920px] ${step.kind === "learn" ? "flex min-h-full flex-col" : "mx-auto"}`}>
             {at === 0 && (
               <div className="mb-[clamp(10px,2vh,20px)]">
                 <h1 className="text-[clamp(22px,3vh,28px)] leading-tight font-semibold tracking-[-0.02em]">{v.lesson.title}</h1>
@@ -233,13 +233,13 @@ export function LektionNy({ v }: { v: LektionView }) {
               </div>
             )}
             {step.kind === "learn" && (
-              <div className="flex flex-col gap-[clamp(14px,2.4vh,24px)]">
+              <div className="flex flex-1 flex-col gap-[clamp(14px,2.4vh,24px)]">
                 {step.is.map((i) => {
                   const b = v.blocks[i]!;
                   return b.kind === "se" ? <Se key={i} b={b} /> : null;
                 })}
-                {/* The lesson goal comes after the reading (Marco 2026-12-11). */}
-                {v.lesson.goal && <p className="text-[14.5px] text-heading/70">{v.lesson.goal}</p>}
+                {/* The lesson goal sits at the bottom of Lær, under the reading (Marco 2026-12-11). */}
+                {v.lesson.goal && <p className="mt-auto pt-[clamp(8px,2vh,20px)] text-[14.5px] text-heading/70">{v.lesson.goal}</p>}
               </div>
             )}
             {step.kind === "try" && (() => {
