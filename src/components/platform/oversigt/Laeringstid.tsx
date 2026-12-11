@@ -2,7 +2,8 @@
 
 // Weekly learning time beside the Miwa card, above I dag (Marco 2026-12-06, from his reference): title with an info
 // tip, a month picker, "4/4 uger" with ‹ › arrows, and one bar per day (Man–Søn). Today (or the week's best day) is
-// the orange bar with its time above it; hovering any bar shows that day's time. Example minutes until real
+// the orange bar with its time above it; hovering any bar shows that day's time (it only falls back to today when the
+// pointer leaves the whole chart, so moving between bars does not flicker, Marco 2026-12-12). Example minutes until real
 // learning time is tracked.
 import { useState } from "react";
 import { CaretDownIcon, CaretLeftIcon, CaretRightIcon, InfoIcon } from "@phosphor-icons/react";
@@ -74,11 +75,11 @@ export function Laeringstid() {
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="relative min-h-0 flex-1">
             {TICKS.map((t) => <span key={t} aria-hidden className={`absolute inset-x-0 border-t border-dashed border-[#141416]/[0.08] ${t % 30 ? "[@media(max-height:800px)]:hidden" : ""}`} style={{ bottom: `${(t / MAX) * 100}%` }} />)}
-            <ul className="absolute inset-0 flex items-end justify-between gap-[6%]" aria-label="Minutter pr. dag">
+            <ul className="absolute inset-0 flex items-end justify-between gap-[6%]" aria-label="Minutter pr. dag" onMouseLeave={() => setHover(null)}>
               {week.map((m, d) => {
                 const on = d === shown;
                 return (
-                  <li key={d} className="relative flex h-full flex-1 items-end justify-center" onMouseEnter={() => setHover(d)} onMouseLeave={() => setHover(null)}>
+                  <li key={d} className="relative flex h-full flex-1 items-end justify-center" onMouseEnter={() => setHover(d)}>
                     <span className="sr-only">{DAYS[d]}: {fmt(m)}</span>
                     {on && <span className="absolute z-10 whitespace-nowrap rounded-[6px] bg-[#141416] px-1.5 py-0.5 text-[11px] font-semibold text-white" style={{ bottom: `calc(${Math.min(m, MAX) / MAX * 100}% + 6px)` }}>{fmt(m)}</span>}
                     <span className="block w-full max-w-[22px] rounded-t-[4px] transition-[height] duration-300" style={{ height: m ? `${Math.max((Math.min(m, MAX) / MAX) * 100, 3)}%` : "2px", background: on ? ORANGE : "var(--lt-bar, #e9e7ec)" }} />
