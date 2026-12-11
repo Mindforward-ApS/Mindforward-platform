@@ -80,14 +80,39 @@ export type SignupInput = z.infer<typeof signupInput>;
 /** Who is onboarding: a private person, a company admin creating the company, or an invited employee. */
 export type OnboardingRole = "privat" | "virksomhed" | "medarbejder";
 
-export type StepId = "type" | "tilmeld" | "kode" | "velkommen" | "medlemskab" | "firma" | "inviter" | "start" | "vaerktoej" | "test" | "plan";
+export type StepId = "type" | "tilmeld" | "kode" | "velkommen" | "tilgaengelighed" | "medlemskab" | "firma" | "inviter" | "start" | "vaerktoej" | "test" | "laering" | "plan";
 
-/** The steps of each flow, in the preview's order (the progress bar counts these). */
+/** The steps of each flow (Marco 2026-12-11, the approved onboarding): no separate Velkommen (Du er klar! ends it),
+ *  Tilgængelighed after the e-mail, Sådan lærer du bedst before the plan. The progress bar counts these. */
 export function onboardingSteps(role: OnboardingRole, path: StartPathKey | null): StepId[] {
-  const tail: StepId[] = ["start", "vaerktoej", ...(path === "PLACEMENT_TEST" ? (["test"] as StepId[]) : []), "plan"];
-  if (role === "virksomhed") return ["tilmeld", "kode", "velkommen", "firma", "inviter", ...tail];
-  if (role === "medarbejder") return ["velkommen", ...tail];
-  return ["tilmeld", "kode", "velkommen", "medlemskab", ...tail];
+  const tail: StepId[] = ["start", "vaerktoej", ...(path === "FROM_SCRATCH" ? [] : (["test"] as StepId[])), "laering", "plan"];
+  if (role === "virksomhed") return ["tilmeld", "kode", "tilgaengelighed", "firma", "inviter", ...tail];
+  if (role === "medarbejder") return ["tilgaengelighed", ...tail];
+  return ["tilmeld", "kode", "tilgaengelighed", "medlemskab", ...tail];
+}
+
+/** Names in the brown panel's step list: [name, while there, when done]. */
+export const STEP_LABELS: Record<Exclude<StepId, "type" | "velkommen">, [string, string, string]> = {
+  tilmeld: ["Tilmelding", "Opret din konto", "Konto oprettet"],
+  kode: ["Bekræft e-mail", "Tast koden fra mailen", "E-mail bekræftet"],
+  tilgaengelighed: ["Tilgængelighed", "Hvad skal vi tage hensyn til?", "Indstillinger gemt"],
+  medlemskab: ["Medlemskab", "Vælg dit medlemskab", "Medlemskab valgt"],
+  firma: ["Om jeres virksomhed", "Firma og antal licenser", "Virksomhed oprettet"],
+  inviter: ["Invitér kolleger", "Med mail eller link", "Kolleger inviteret"],
+  start: ["Dit udgangspunkt", "Vælg niveau eller start fra bunden", "Udgangspunkt valgt"],
+  vaerktoej: ["Dine værktøjer", "ChatGPT, Copilot eller Claude", "Værktøj valgt"],
+  test: ["Niveautest", "12 spørgsmål · ca. 4 min.", "Niveau fundet"],
+  laering: ["Sådan lærer du bedst", "Læs eller lyd", "Læringsstil valgt"],
+  plan: ["Du er klar!", "Din plan", "Din plan"],
+};
+
+export type SideStep = { label: string; sub?: string; state: "done" | "current" | "next" };
+
+/** The step list for the brown panel, with the current step marked. */
+export function sideSteps(role: OnboardingRole, path: StartPathKey | null, current: StepId): SideStep[] {
+  const steps = onboardingSteps(role, path).filter((s): s is keyof typeof STEP_LABELS => s in STEP_LABELS);
+  const at = steps.indexOf(current as keyof typeof STEP_LABELS);
+  return steps.map((s, i) => ({ label: STEP_LABELS[s][0], sub: i < at ? STEP_LABELS[s][2] : STEP_LABELS[s][1], state: i < at ? "done" : i === at ? "current" : "next" }));
 }
 
 /** Progress in percent for a step, like the preview: (index + 1) / count. "type" is 0. */
@@ -118,6 +143,6 @@ export function nextOpenStep(s: OnboardingSnapshot): StepId {
 }
 
 /** Steps reachable via ?trin= once signed in (pre-auth steps and "test" are their own pages). */
-export const POST_AUTH_STEPS = ["velkommen", "medlemskab", "firma", "inviter", "start", "vaerktoej", "plan"] as const;
+export const POST_AUTH_STEPS = ["velkommen", "tilgaengelighed", "medlemskab", "firma", "inviter", "start", "vaerktoej", "laering", "plan"] as const;
 export type PostAuthStep = (typeof POST_AUTH_STEPS)[number];
 export const isPostAuthStep = (s: unknown): s is PostAuthStep => typeof s === "string" && (POST_AUTH_STEPS as readonly string[]).includes(s);

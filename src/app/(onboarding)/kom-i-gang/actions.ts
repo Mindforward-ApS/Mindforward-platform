@@ -18,7 +18,6 @@ import {
   isTrackSlug,
   loadOnboarding,
   OnboardingError,
-  planPreview,
   saveCompany,
   savePersonalPlan,
   saveStartPath,
@@ -26,6 +25,7 @@ import {
   TRACK_SLUGS,
 } from "@/server/onboarding/service";
 import { createJoinLink, inviteByEmail } from "@/server/orgs/invitations";
+import { savePreferences } from "@/server/lessonflow/service";
 
 // Onboarding steps after sign-in (approved preview, Marco 11 Nov 2026). Every action authenticates first and
 // writes only to the caller's own membership (organization from the session, never from the form).
@@ -111,6 +111,28 @@ export async function makeInviteLink(_prev: FormState | null): Promise<FormState
   }
 }
 
+const on = (formData: FormData, k: string) => formData.get(k) === "on";
+
+/** Tilgængelighed: the platform's accessibility settings (the same as the panel), then membership or company. */
+export async function saveAccessibility(_prev: FormState | null, formData: FormData): Promise<FormState> {
+  const ctx = await requireUser();
+  await savePreferences(db(), ctx.user.id, { largeText: on(formData, "largeText"), highContrast: on(formData, "highContrast"), dyslexia: on(formData, "dyslexia"), calm: on(formData, "calm") });
+  if (!ctx.session.activeOrganizationId) redirect("/kom-i-gang?trin=firma&type=virksomhed");
+  const o = await loadOnboarding(db(), { userId: ctx.user.id, organizationId: ctx.session.activeOrganizationId });
+  redirect(o.role === "privat" ? "/kom-i-gang?trin=medlemskab" : o.role === "virksomhed" ? "/kom-i-gang?trin=firma" : "/kom-i-gang?trin=start");
+}
+
+const learnInput = z.object({ format: z.enum(["read", "listen"]), depth: z.enum(["bullets", "short", "long"]) });
+
+/** Sådan lærer du bedst: learn format and reading depth, then the plan. */
+export async function saveLearning(_prev: FormState | null, formData: FormData): Promise<FormState> {
+  const ctx = await requireUser();
+  const parsed = learnInput.safeParse({ format: formData.get("format"), depth: formData.get("depth") });
+  if (!parsed.success) return { error: "Vælg, hvordan du vil lære, og hvor meget du vil læse ad gangen." };
+  await savePreferences(db(), ctx.user.id, { learnFormat: parsed.data.format, readDepth: parsed.data.depth });
+  redirect("/kom-i-gang?trin=plan");
+}
+
 export async function saveStart(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const { owner } = await member();
   const path = z.enum(START_PATHS).safeParse(formData.get("path"));
@@ -132,13 +154,12 @@ export async function saveTool(_prev: FormState | null, formData: FormData): Pro
   }
   const o = await loadOnboarding(db(), owner);
   if (o.profile?.startPath === "PLACEMENT_TEST") redirect(`/niveautest/${slug}?fra=kom-i-gang`);
-  redirect("/kom-i-gang?trin=plan");
+  redirect("/kom-i-gang?trin=laering");
 }
 
-/** "Start første lektion": marks the onboarding done and opens the first lesson of the plan. */
+/** "Gå til dashboardet" (Marco 2026-12-11): marks the onboarding done and opens the dashboard. */
 export async function finishOnboarding() {
   const { owner } = await member();
   await completeOnboarding(db(), owner);
-  const plan = await planPreview(db(), await loadOnboarding(db(), owner));
-  redirect(plan?.firstLessonHref ?? "/hjem");
+  redirect("/hjem");
 }

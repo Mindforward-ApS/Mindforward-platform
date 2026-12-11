@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { resendCode, verifyCode } from "@/app/(auth)/tjek-mail/actions";
 import { CodeForm } from "@/components/onboarding/forms";
 import { OnboardingFrame } from "@/components/onboarding/frame";
-import { progressPct } from "@/lib/config/onboarding";
+import { progressPct, sideSteps } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
 import { format, getMessages } from "@/lib/i18n";
 import { openPendingLogin, PENDING_LOGIN_COOKIE } from "@/server/auth/login-code";
@@ -22,6 +22,7 @@ async function Content() {
       kind={kind}
       pct={progressPct(kind ?? "privat", "kode", null)}
       backHref={back}
+      steps={sideSteps(kind ?? "virksomhed", null, "kode")}
       title={t.code.title}
       lead={
         <p>
@@ -33,7 +34,7 @@ async function Content() {
     >
       <CodeForm t={t.code} action={verifyCode} resend={resendCode} />
       <p className="mt-4 text-center text-[0.8125rem]">
-        <Link href={back} className="text-web-muted underline">
+        <Link href={back} className="font-semibold text-web-ink hover:underline">
           {t.code.otherEmail}
         </Link>
       </p>

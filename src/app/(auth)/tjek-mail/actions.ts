@@ -51,7 +51,7 @@ export async function verifyCode(_prev: FormState | null, formData: FormData): P
   jar.delete(PENDING_LOGIN_COOKIE);
   if (signup) await applySignupProfile(db(), result.userId, signup);
   // Erhverv sign-up: the company is created on "Om jeres virksomhed", so no PERSONAL org now.
-  if (signup && p.kind === "virksomhed" && !p.next) redirect("/kom-i-gang?type=virksomhed&trin=velkommen");
+  if (signup && p.kind === "virksomhed" && !p.next) redirect("/kom-i-gang?type=virksomhed&trin=tilgaengelighed");
 
   // Everyone else: pick or create the organization now, like /start does after SSO. The new session cookie is not
   // readable in this request, so the session is looked up by its token. A server-action redirect must land on a page
@@ -70,7 +70,7 @@ export async function verifyCode(_prev: FormState | null, formData: FormData): P
   });
   if (placementConsumed) jar.delete(PLACEMENT_COOKIE);
   // A new private sign-up continues in the onboarding unless an invitation or a saved result is waiting.
-  redirect(signup && !p.next && target === "/hjem" ? "/kom-i-gang?trin=velkommen" : target);
+  redirect(signup && !p.next && target === "/hjem" ? "/kom-i-gang?trin=tilgaengelighed" : target);
 }
 
 /** "Send igen": a fresh code to the pending address. */

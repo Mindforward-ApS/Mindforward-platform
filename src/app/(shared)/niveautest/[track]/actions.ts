@@ -61,6 +61,6 @@ export async function submitPlacementTest(formData: FormData) {
     });
   }
   // Onboarding (signed in): back to "Din plan er klar" instead of the public result page.
-  if (user && fields.fra === "kom-i-gang") redirect("/kom-i-gang?trin=plan");
+  if (user && fields.fra === "kom-i-gang") redirect("/kom-i-gang?trin=laering");
   redirect("/niveautest/resultat");
 }

@@ -5,7 +5,8 @@ import { useActionState, useRef, useState, type ReactNode } from "react";
 import type { FormState } from "@/components/admin/action-form";
 import { BrandIcon, type BrandKey } from "@/components/ui/brand-icon";
 import type { Messages } from "@/lib/i18n/da";
-import { Choice, ErrorNote, Field, fieldClass, Primary, SoftNote } from "./parts";
+import { b2bSeatTiers, billingRules } from "@/lib/config/plans";
+import { Choice, Divider, ErrorNote, Field, fieldClass, Primary, PRIMARY_CLASS, SoftNote } from "./parts";
 
 // The interactive onboarding steps (approved preview, Marco 11 Nov 2026). Each form posts to a server action that
 // validates with Zod, saves and redirects to the next step; errors come back as i18n text.
@@ -24,29 +25,50 @@ export interface SignupState {
 
 export function SignupForm({
   t,
-  kind,
+  kind: initialKind,
   next,
   action,
+  sso,
 }: {
   t: T["signup"];
   kind: "privat" | "virksomhed" | null;
   next: string | null;
   action: (state: SignupState | null, formData: FormData) => Promise<SignupState>;
+  /** Google / Microsoft (posts to the log-in action, which also creates the account). */
+  sso?: ReactNode;
 }) {
   const [state, formAction] = useActionState(action, null);
   const [form, setForm] = useState(state?.values ?? { firstName: "", lastName: "", phone: "", email: "" });
+  // Virksomhed is chosen from the start (Marco 2026-12-11); a link with ?type=privat chooses Privat.
+  const [kind, setKind] = useState<"privat" | "virksomhed">(initialKind ?? "virksomhed");
   const ok = form.firstName.trim() && form.lastName.trim() && form.phone.trim() && /\S+@\S+\.\S+/.test(form.email);
   const business = kind === "virksomhed";
   const loginHref = next ? `/log-ind?next=${encodeURIComponent(next)}` : "/log-ind";
   return (
-    <form action={formAction} className="grid gap-4" noValidate>
-      {kind && <input type="hidden" name="kind" value={kind} />}
+    <div className="grid gap-[clamp(10px,1.8vh,16px)]">
+    <form action={formAction} className="grid gap-[clamp(10px,1.8vh,16px)]" noValidate>
       {next && <input type="hidden" name="next" value={next} />}
       {state?.error && <ErrorNote>{state.error}</ErrorNote>}
+      {/* Same switch as the Værktøjer bar on the dashboard (grey rail, white tile). */}
+      <fieldset className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <legend className="float-left text-[0.875rem] font-medium text-web-ink">Hvem skal bruge Mindforward?</legend>
+        <div className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
+          {([
+            ["virksomhed", "Virksomhed"],
+            ["privat", "Privat"],
+          ] as const).map(([v, label]) => (
+            <label key={v} className={`grid h-6 cursor-pointer place-items-center rounded-[6px] px-2 text-[12px] font-semibold transition has-focus-visible:ring-2 has-focus-visible:ring-web-ink/20 ${kind === v ? "bg-web-white text-web-ink shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-web-ink/60 hover:text-web-ink"}`}>
+              <input type="radio" name="kind" value={v} checked={kind === v} onChange={() => setKind(v)} className="sr-only" />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div className="grid grid-cols-2 gap-3">
-        <Field label={t.firstName} name="firstName" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} autoComplete="given-name" required maxLength={60} />
-        <Field label={t.lastName} name="lastName" value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} autoComplete="family-name" required maxLength={60} />
+        <Field label={t.firstName} name="firstName" placeholder="Anne" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} autoComplete="given-name" required maxLength={60} />
+        <Field label={t.lastName} name="lastName" placeholder="Jensen" value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} autoComplete="family-name" required maxLength={60} />
       </div>
+      <div className="grid gap-3 sm:grid-cols-2">
       <Field label={t.phone} name="phone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" placeholder={t.phonePlaceholder} required maxLength={40} />
       <Field
         label={business ? t.emailVirksomhed : t.emailPrivat}
@@ -56,18 +78,26 @@ export function SignupForm({
         onChange={(e) => setForm({ ...form, email: e.target.value })}
         autoComplete="email"
         inputMode="email"
-        placeholder={business ? t.emailPlaceholderVirksomhed : t.emailPlaceholderPrivat}
+        placeholder={business ? "anne@firma.dk" : "anne.jensen@mail.dk"}
         required
         maxLength={254}
       />
-      <Primary disabled={!ok}>{t.submit}</Primary>
-      <p className="text-center text-[0.8125rem] text-web-muted">
+      </div>
+      <Primary disabled={!ok} arrow={false}>Opret konto</Primary>
+    </form>
+      {sso && (
+        <>
+          <Divider>Eller</Divider>
+          {sso}
+        </>
+      )}
+      <p className="text-center text-[0.9375rem] text-web-body">
         {t.haveAccount}{" "}
-        <Link href={loginHref} className="font-semibold text-web-ink underline">
+        <Link href={loginHref} className="font-semibold text-web-ink hover:underline">
           {t.login}
         </Link>
       </p>
-    </form>
+    </div>
   );
 }
 
@@ -122,7 +152,7 @@ export function CodeForm({ t, action, resend }: { t: T["code"]; action: Action; 
               onKeyDown={(e) => {
                 if (e.key === "Backspace" && !d && k) refs.current[k - 1]?.focus();
               }}
-              className="h-14 w-full min-w-0 rounded-[10px] border border-web-line-strong bg-web-surface text-center text-[1.5rem] font-semibold text-web-ink outline-none focus:border-web-coral focus:ring-2 focus:ring-web-coral/20"
+              className="h-[clamp(48px,6.4vh,56px)] w-full min-w-0 rounded-[8px] border border-web-line-strong bg-web-white text-center text-[1.5rem] font-semibold text-web-ink outline-none focus:border-web-ink focus:ring-2 focus:ring-web-ink/10"
             />
           ))}
         </div>
@@ -135,7 +165,7 @@ export function CodeForm({ t, action, resend }: { t: T["code"]; action: Action; 
           </span>
         )}
         {resendState?.error && (
-          <span role="alert" className="mb-2 block text-web-coral-ink">
+          <span role="alert" className="mb-2 block text-[#b42318]">
             {resendState.error}
           </span>
         )}
@@ -181,7 +211,7 @@ export function MembershipForm({
       {plan === "FRIEND" && <Field label={t.friendEmail} name="friendEmail" type="email" defaultValue={initial.friendEmail} placeholder={t.friendPlaceholder} required maxLength={254} />}
       <Choice name="plan" value="STUDENT" checked={plan === "STUDENT"} onSelect={setPlan} title={t.student} sub={fill(t.perMonth, { amount: prices.student })} badge={t.studentBadge} />
       {plan === "STUDENT" && (
-        <div className="grid gap-2 rounded-[14px] bg-web-surface p-4 ring-1 ring-web-line">
+        <div className="grid gap-2 rounded-[10px] bg-web-white p-4 ring-1 ring-web-line">
           <Field label={t.studentEmail} name="studentEmail" type="email" defaultValue={initial.studentEmail} placeholder={t.studentPlaceholder} required maxLength={254} />
           {/* TODO(onboarding): upload of a student card / proof of job seeking needs file storage (not built). */}
           <p className="text-[0.8125rem] text-web-muted">
@@ -211,16 +241,38 @@ export function CompanyForm({
 }) {
   const [state, formAction] = useActionState(action, null);
   const [name, setName] = useState(initial.name);
-  const [band, setBand] = useState(initial.band);
+  // Licences (Marco 2026-12-11): 5, 10, 15, 20, 25 with volume discount, or over 25 (kontakt os). Saved as the
+  // existing size band: 5 → SIZE_1_9, 10–25 → SIZE_10_PLUS, over 25 → ENTERPRISE.
+  const initialSeats = initial.band === "ENTERPRISE" ? "25+" : initial.band === "SIZE_10_PLUS" ? "10" : initial.band ? "5" : "";
+  const [seats, setSeats] = useState(initialSeats);
+  const band = seats === "25+" ? "ENTERPRISE" : seats === "5" ? "SIZE_1_9" : seats ? "SIZE_10_PLUS" : "";
+  const unit = Number(prices.small.replace(",", "."));
+  const tier = b2bSeatTiers.find((x) => String(x.minSeats) === seats);
+  const kr = (n: number) => new Intl.NumberFormat("da-DK", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
+  const each = tier ? Math.round(unit * (100 - tier.discountPct)) / 100 : unit;
   return (
-    <form action={formAction} className="grid gap-4">
+    <form action={formAction} className="grid gap-[clamp(12px,2.2vh,20px)]">
       {state?.error && <ErrorNote>{state.error}</ErrorNote>}
+      <input type="hidden" name="band" value={band} />
       <Field label={t.name} name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePlaceholder} autoComplete="organization" required maxLength={120} />
-      <fieldset className="grid gap-3">
-        <legend className="mb-3 text-[0.875rem] font-medium text-web-ink">{t.sizeQuestion}</legend>
-        <Choice name="band" value="SIZE_1_9" checked={band === "SIZE_1_9"} onSelect={setBand} title={t.small} sub={fill(t.smallSub, { amount: prices.small })} />
-        <Choice name="band" value="SIZE_10_PLUS" checked={band === "SIZE_10_PLUS"} onSelect={setBand} title={t.large} sub={fill(t.largeSub, { amount: prices.large })} badge={t.largeBadge} />
-        <Choice name="band" value="ENTERPRISE" checked={band === "ENTERPRISE"} onSelect={setBand} title={t.enterprise} sub={t.enterpriseSub} />
+      <fieldset className="grid gap-2">
+        <legend className="mb-3 text-[0.875rem] font-medium text-web-ink">Antal licenser</legend>
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+          {[...b2bSeatTiers.map((x) => ({ v: String(x.minSeats), label: String(x.minSeats), sub: x.discountPct ? `−${x.discountPct} %` : "Fuld pris" })), { v: "25+", label: `Over ${billingRules.b2bMaxSeats}`, sub: "Kontakt os" }].map((x) => (
+            <label key={x.v} className={`grid h-[clamp(54px,7.4vh,66px)] cursor-pointer content-center justify-items-center gap-0.5 rounded-[8px] border-[1.5px] transition has-focus-visible:ring-2 has-focus-visible:ring-web-ink/20 ${seats === x.v ? "border-web-stage-muted bg-[#f4f2f1]" : "border-web-line-strong bg-web-white hover:border-web-stage-muted/50"}`}>
+              <input type="radio" name="seats" value={x.v} checked={seats === x.v} onChange={() => setSeats(x.v)} className="sr-only" />
+              <span className="text-[0.9375rem] font-semibold text-web-ink">{x.label}</span>
+              <span className="text-[0.75rem] text-web-muted">{x.sub}</span>
+            </label>
+          ))}
+        </div>
+        <p aria-live="polite" className="mt-2 text-[0.875rem] text-web-muted">
+          {seats === "25+"
+            ? `Over ${billingRules.b2bMaxSeats} licenser laver vi en løsning sammen med jer. Vi kontakter jer.`
+            : tier
+              ? `${kr(each)} kr. pr. licens · ${kr(each * tier.minSeats)} kr. om måneden ekskl. moms`
+              : `${kr(unit)} kr. pr. licens om måneden ekskl. moms. Rabat fra 10 licenser.`}
+        </p>
       </fieldset>
       <Primary disabled={name.trim().length < 2 || !band}>{continueLabel}</Primary>
     </form>
@@ -273,7 +325,7 @@ export function InviteForm({
           />
         </label>
       </form>
-      <form action={linkFormAction} className="flex items-center justify-between gap-3 rounded-[12px] bg-web-surface p-3 pl-4 text-[0.875rem] text-web-muted ring-1 ring-web-line">
+      <form action={linkFormAction} className="flex items-center justify-between gap-3 rounded-[10px] bg-web-white p-3 pl-4 text-[0.875rem] text-web-muted ring-1 ring-web-line">
         <span className="min-w-0 truncate" data-testid="invite-link">
           {link ?? linkState?.error ?? linkPlaceholder}
         </span>
@@ -283,12 +335,12 @@ export function InviteForm({
             onClick={() => {
               void navigator.clipboard?.writeText(link).then(() => setCopied(true));
             }}
-            className="shrink-0 rounded-[8px] bg-web-bg px-3 py-1.5 font-semibold text-web-ink ring-1 ring-web-line"
+            className="shrink-0 rounded-[8px] border border-[#e6e6e9] bg-web-white px-3 py-1.5 font-semibold text-web-ink"
           >
             {copied ? t.copied : t.copyLink}
           </button>
         ) : (
-          <button type="submit" disabled={!canInvite} className="shrink-0 rounded-[8px] bg-web-bg px-3 py-1.5 font-semibold text-web-ink ring-1 ring-web-line disabled:opacity-50">
+          <button type="submit" disabled={!canInvite} className="shrink-0 rounded-[8px] border border-[#e6e6e9] bg-web-white px-3 py-1.5 font-semibold text-web-ink disabled:opacity-50">
             {t.makeLink}
           </button>
         )}
@@ -297,12 +349,12 @@ export function InviteForm({
         <button
           type="submit"
           form="invite-form"
-          className="h-12 w-full rounded-[10px] bg-web-stage text-[0.9375rem] font-semibold text-web-white transition hover:bg-web-stage-raised"
+          className={PRIMARY_CLASS}
         >
           {count === 1 ? t.sendOne : fill(t.send, { count })}
         </button>
       ) : (
-        <Link href={skipHref} className="grid h-12 w-full place-items-center rounded-[10px] bg-web-stage text-[0.9375rem] font-semibold text-web-white transition hover:bg-web-stage-raised">
+        <Link href={skipHref} className={PRIMARY_CLASS}>
           {t.skip}
         </Link>
       )}
@@ -355,9 +407,112 @@ export function ToolForm({
           title={x.name}
           sub={fill(t.sub, { tool: x.name })}
           icon={<BrandIcon brand={x.slug} size={36} className="rounded-[9px]" />}
+          bareIcon
         />
       ))}
       <Primary disabled={!tool}>{continueLabel}</Primary>
+    </form>
+  );
+}
+
+// ── Tilgængelighed ───────────────────────────────────────────────────────
+// Needs turn on the matching settings (they can be turned off again below); saved on the learner's preferences, the
+// same ones as the accessibility panel in the platform.
+
+const NEEDS: { key: "needDyslexia" | "needVision" | "needDeaf"; label: string; help: string; turnsOn: ("largeText" | "highContrast" | "dyslexia")[] }[] = [
+  { key: "needDyslexia", label: "Ordblindhed", help: "Ordblindevenlig skrift, og alt kan læses højt.", turnsOn: ["dyslexia"] },
+  { key: "needVision", label: "Synshandicap", help: "Større tekst, høj kontrast og virker med skærmlæser.", turnsOn: ["largeText", "highContrast"] },
+  { key: "needDeaf", label: "Døv eller hørehæmmet", help: "Tekst i stedet for lyd.", turnsOn: [] },
+];
+const SETTINGS: { key: "largeText" | "highContrast" | "dyslexia" | "calm"; label: string; help: string }[] = [
+  { key: "largeText", label: "Større tekst", help: "Gør tekst og knapper større." },
+  { key: "highContrast", label: "Høj kontrast", help: "Tydeligere kanter og stærkere farver." },
+  { key: "dyslexia", label: "Ordblindevenlig", help: "Læsevenlig skrift og mere luft." },
+  { key: "calm", label: "Rolig tilstand", help: "Ingen konfetti eller bevægelse." },
+];
+type A11yKey = (typeof NEEDS)[number]["key"] | (typeof SETTINGS)[number]["key"];
+
+function CheckRow({ name, checked, onChange, label, help }: { name: string; checked: boolean; onChange: (v: boolean) => void; label: string; help: string }) {
+  return (
+    <label className={`flex cursor-pointer items-center gap-3 rounded-[10px] border-[1.5px] px-3.5 py-[clamp(7px,1.2vh,12px)] transition has-focus-visible:ring-2 has-focus-visible:ring-web-ink/20 ${checked ? "border-web-stage-muted bg-[#f4f2f1]" : "border-web-line-strong bg-web-white hover:border-web-stage-muted/50"}`}>
+      <input type="checkbox" name={name} checked={checked} onChange={(e) => onChange(e.target.checked)} className="sr-only" />
+      <span aria-hidden="true" className={`grid size-5 shrink-0 place-items-center rounded-[6px] border-2 ${checked ? "border-web-muted bg-web-muted text-web-white" : "border-web-line-strong"}`}>
+        {checked && (
+          <svg viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <path d="M2.5 6.5l2.2 2.2 4.8-5" />
+          </svg>
+        )}
+      </span>
+      <span className="min-w-0 leading-tight">
+        <span className="block text-[0.9375rem] font-semibold text-web-ink">{label}</span>
+        <span className="block text-[0.8125rem] text-web-muted">{help}</span>
+      </span>
+    </label>
+  );
+}
+
+export function A11yForm({ initial, action }: { initial: Partial<Record<A11yKey, boolean>>; action: Action }) {
+  const [state, formAction] = useActionState(action, null);
+  const [v, setV] = useState<Partial<Record<A11yKey, boolean>>>(initial);
+  const set = (patch: Partial<Record<A11yKey, boolean>>) => setV((x) => ({ ...x, ...patch }));
+  const any = Object.values(v).some(Boolean);
+  return (
+    <form action={formAction} className="grid gap-[clamp(12px,2vh,20px)]">
+      {state?.error && <ErrorNote>{state.error}</ErrorNote>}
+      <fieldset className="grid gap-[clamp(6px,1vh,8px)]">
+        <legend className="mb-2 text-[0.875rem] font-medium text-web-ink">Har du noget, vi skal tage hensyn til? (valgfrit)</legend>
+        {NEEDS.map((n) => (
+          <CheckRow key={n.key} name={n.key} label={n.label} help={n.help} checked={Boolean(v[n.key])} onChange={(on) => set({ [n.key]: on, ...(on ? Object.fromEntries(n.turnsOn.map((k) => [k, true])) : {}) })} />
+        ))}
+      </fieldset>
+      <fieldset className="grid gap-[clamp(6px,1vh,8px)]">
+        <legend className="mb-2 text-[0.875rem] font-medium text-web-ink">Indstillinger</legend>
+        <div className="grid gap-[clamp(6px,1vh,8px)] sm:grid-cols-2">
+          {SETTINGS.map((x) => (
+            <CheckRow key={x.key} name={x.key} label={x.label} help={x.help} checked={Boolean(v[x.key])} onChange={(on) => set({ [x.key]: on })} />
+          ))}
+        </div>
+      </fieldset>
+      <Primary>{any ? "Fortsæt" : "Fortsæt uden"}</Primary>
+    </form>
+  );
+}
+
+// ── Sådan lærer du bedst ─────────────────────────────────────────────────
+
+function Tile({ name, value, checked, onSelect, title, sub }: { name: string; value: string; checked: boolean; onSelect: (v: string) => void; title: string; sub: string }) {
+  return (
+    <label className={`relative grid cursor-pointer content-start gap-1 rounded-[10px] border-[1.5px] p-[clamp(10px,1.8vh,16px)] transition has-focus-visible:ring-2 has-focus-visible:ring-web-ink/20 ${checked ? "border-web-stage-muted bg-[#f4f2f1]" : "border-web-line-strong bg-web-white hover:border-web-stage-muted/50"}`}>
+      <input type="radio" name={name} value={value} checked={checked} onChange={() => onSelect(value)} className="sr-only" />
+      <span className="text-[1rem] font-semibold text-web-ink">{title}</span>
+      <span className="text-[0.8125rem] leading-snug text-web-muted">{sub}</span>
+    </label>
+  );
+}
+
+export function LearnForm({ initial, action }: { initial: { format: string; depth: string }; action: Action }) {
+  const [state, formAction] = useActionState(action, null);
+  const [format, setFormat] = useState(initial.format);
+  const [depth, setDepth] = useState(initial.depth);
+  return (
+    <form action={formAction} className="grid gap-[clamp(14px,2.4vh,24px)]">
+      {state?.error && <ErrorNote>{state.error}</ErrorNote>}
+      <fieldset className="grid gap-2">
+        <legend className="mb-2 text-[0.875rem] font-medium text-web-ink">Hvordan vil du helst have det forklaret?</legend>
+        <div className="grid grid-cols-2 gap-[clamp(6px,1vh,10px)]">
+          <Tile name="format" value="read" checked={format === "read"} onSelect={setFormat} title="Læs" sub="Tekst og billeder" />
+          <Tile name="format" value="listen" checked={format === "listen"} onSelect={setFormat} title="Lyd" sub="Lyt, mens du arbejder" />
+        </div>
+      </fieldset>
+      <fieldset className="grid gap-2">
+        <legend className="mb-2 text-[0.875rem] font-medium text-web-ink">Hvor meget vil du læse ad gangen?</legend>
+        <div className="grid grid-cols-3 gap-[clamp(6px,1vh,10px)]">
+          <Tile name="depth" value="bullets" checked={depth === "bullets"} onSelect={setDepth} title="Punktform" sub="Kun det vigtigste" />
+          <Tile name="depth" value="short" checked={depth === "short"} onSelect={setDepth} title="Kort læsning" sub="Få minutter pr. emne" />
+          <Tile name="depth" value="long" checked={depth === "long"} onSelect={setDepth} title="Grundig læsning" sub="Med baggrund og eksempler" />
+        </div>
+      </fieldset>
+      <Primary disabled={!format || !depth}>Fortsæt</Primary>
     </form>
   );
 }

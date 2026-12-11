@@ -62,7 +62,8 @@ export async function signInWithProvider(formData: FormData) {
   if (previewAccessAllowed(serverEnv())) {
     const c = await createPreviewSession(db());
     (await cookies()).set(c.name, c.value, { httpOnly: true, sameSite: "lax", path: c.attributes.path ?? "/", expires: c.expiresAt });
-    redirect(parsed.data.next ?? "/hjem");
+    // From Opret konto the preview walks through the onboarding; from Log ind straight to the dashboard.
+    redirect(formData.get("fra") === "opret" ? "/kom-i-gang?trin=tilgaengelighed" : (parsed.data.next ?? "/hjem"));
   }
   let url: string | undefined;
   try {
