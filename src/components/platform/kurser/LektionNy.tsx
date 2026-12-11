@@ -151,7 +151,7 @@ export function LektionNy({ v }: { v: LektionView }) {
   );
   const nextBtn = (
         <>{step.kind === "done" ? (
-          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white hover:brightness-105" style={{ background: ORANGE }}>
+          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white hover:brightness-105" style={{ background: ORANGE }}>
             {v.next ? "Næste lektion" : "Til kurset"}
             <ArrowRightIcon size={15} weight="bold" aria-hidden />
           </Link>
