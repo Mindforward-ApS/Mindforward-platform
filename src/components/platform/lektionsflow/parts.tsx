@@ -4,7 +4,7 @@
 // segmented controls (tablist / radiogroup with arrow keys).
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { CheckIcon } from "@phosphor-icons/react";
-import { ACCENT_TEXT, BAR } from "@/components/platform/gamification/tokens";
+import { BAR } from "@/components/platform/gamification/tokens";
 
 export const STEPS = ["Lær", "Prøv", "Quiz", "Gennemført"] as const;
 
@@ -19,7 +19,7 @@ export function StepBar({ at }: { at: number }) {
             <span aria-hidden className="block h-2 overflow-hidden rounded-full bg-[#ececef]">
               <span className="block h-full rounded-full" style={{ width: done || now ? "100%" : "0%", background: now ? BAR : done ? "#141416" : undefined, opacity: done ? 0.75 : 1 }} />
             </span>
-            <span className={`mt-1.5 flex items-center gap-1 text-[12.5px] ${now ? "font-bold" : done ? "font-medium text-heading/75" : "text-heading/60"}`} style={now ? { color: ACCENT_TEXT } : undefined}>
+            <span className={`mt-1.5 flex items-center gap-1 text-[12.5px] ${now ? "font-bold text-heading" : done ? "font-medium text-heading/75" : "text-heading/60"}`}>
               {done && <CheckIcon size={12} weight="bold" aria-hidden />}
               {i + 1}. {t}
               <span className="sr-only">{done ? " (færdig)" : now ? " (nu)" : ""}</span>
@@ -36,7 +36,7 @@ export function StepBar({ at }: { at: number }) {
 export function TutorBubble({ line, full = false, figure }: { line: string; full?: boolean; figure?: ReactNode }) {
   const bubble = (
     <p aria-live="polite" className={`relative w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[13.5px] leading-snug shadow-[0_10px_30px_-18px_rgba(26,15,12,.45)] ${full ? "" : "min-w-0 flex-1"}`}>
-      <b className="block text-[12px] font-bold" style={{ color: ACCENT_TEXT }}>Sofia</b>
+      <b className="block text-[12px] font-bold text-heading">Sofia</b>
       {line}
       {full && <span aria-hidden className="absolute -bottom-[7px] left-1/2 size-3.5 -translate-x-1/2 rotate-45 border-b border-r border-[var(--pf-ebe4e0)] bg-pf-white" />}
     </p>

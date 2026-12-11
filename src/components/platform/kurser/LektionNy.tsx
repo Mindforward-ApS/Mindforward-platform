@@ -10,7 +10,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretRightIcon, CheckIcon, LightbulbIcon, XIcon } from "@phosphor-icons/react";
 import { useCalm } from "@/components/platform/gamification/store";
-import { ACCENT_TEXT } from "@/components/platform/gamification/tokens";
 import { SofiaFigur, type SofiaMoment } from "@/components/platform/lektionsflow/SofiaFigur";
 import { TutorBubble } from "@/components/platform/lektionsflow/parts";
 import type { LektionView, ViewProev } from "@/server/kurser/lektion";
@@ -58,7 +57,7 @@ function Rich({ text }: { text: string }) {
 }
 
 function Kicker({ children }: { children: ReactNode }) {
-  return <span className="block text-[12px] font-bold tracking-[0.06em] uppercase" style={{ color: ACCENT_TEXT }}>{children}</span>;
+  return <span className="block text-[12px] font-bold tracking-[0.06em] text-heading/55 uppercase">{children}</span>;
 }
 
 /** Kan øvelsen godkendes ud fra de krydsede kriterier? Skal-kriterier altid; ved fire må ét af de øvrige mangle. */
@@ -213,7 +212,7 @@ export function LektionNy({ v }: { v: LektionView }) {
               <span aria-hidden className="block h-2 overflow-hidden rounded-full bg-[#ececef]">
                 <span className="block h-full rounded-full" style={{ width: done || now ? "100%" : "0%", background: now ? BAR : done ? "#141416" : undefined, opacity: done ? 0.75 : 1 }} />
               </span>
-              <span className={`mt-1.5 flex items-center gap-1 truncate text-[12.5px] ${now ? "font-bold" : done ? "font-medium text-heading/75" : "text-heading/60"}`} style={now ? { color: ACCENT_TEXT } : undefined}>
+              <span className={`mt-1.5 flex items-center gap-1 truncate text-[12.5px] ${now ? "font-bold text-heading" : done ? "font-medium text-heading/75" : "text-heading/60"}`}>
                 {done && <CheckIcon size={12} weight="bold" aria-hidden />}
                 {i + 1}. {s.label}
                 <span className="sr-only">{done ? " (færdig)" : now ? " (nu)" : ""}</span>
@@ -224,8 +223,9 @@ export function LektionNy({ v }: { v: LektionView }) {
       </ol>
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
-        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className="relative min-h-0 overflow-y-auto rounded-[10px] border bg-pf-white p-5 outline-none lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]" style={{ borderColor: LINE }}>
-          <div className="mx-auto max-w-[920px]">
+        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className={`relative min-h-0 overflow-y-auto outline-none ${step.kind === "learn" ? "py-1 lg:pr-4" : "rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]"}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
+          {/* Lær has no card (Marco 2026-12-11): the text sits straight on the grey page. */}
+          <div className={`max-w-[920px] ${step.kind === "learn" ? "" : "mx-auto"}`}>
             {at === 0 && (
               <div className="mb-[clamp(10px,2vh,20px)]">
                 <Kicker>
@@ -339,9 +339,9 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
             const on = s.pick === o.letter;
             const right = s.outcome && o.letter === b.answer;
             return (
-              <label key={o.letter} className={`flex cursor-pointer items-start gap-3 rounded-[10px] border-[1.5px] px-4 py-3 transition has-focus-visible:ring-2 has-focus-visible:ring-[#FF7A2F]/30 ${right ? "border-[#2f9b67] bg-[#eef8f2]" : on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[#e6e6e9] hover:border-[#141416]/25"}`}>
+              <label key={o.letter} className={`flex cursor-pointer items-start gap-3 rounded-[10px] border-[1.5px] px-4 py-3 transition has-focus-visible:ring-2 has-focus-visible:ring-[#141416]/20 ${right ? "border-[#2f9b67] bg-[#eef8f2]" : on ? "border-[#141416]/35 bg-[#f4f4f6]" : "border-[#e6e6e9] hover:border-[#141416]/25"}`}>
                 <input type="radio" name="vaelg" className="sr-only" checked={on} onChange={() => set({ pick: o.letter, wrong: false })} />
-                <span className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-bold ${on || right ? "text-white" : "bg-[#f4f4f6] text-heading/70"}`} style={right ? { background: "#2f9b67" } : on ? { background: BAR } : undefined}>{o.letter}</span>
+                <span className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-bold ${on || right ? "text-white" : "bg-[#f4f4f6] text-heading/70"}`} style={right ? { background: "#2f9b67" } : on ? { background: "#6b6b73" } : undefined}>{o.letter}</span>
                 <span className="pt-0.5 text-[15px] leading-snug">{o.text}</span>
               </label>
             );
@@ -394,7 +394,7 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
                     <span aria-hidden className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-[6px] border-2 ${on ? "border-transparent text-white" : "border-[#d4d4d8]"}`} style={on ? { background: BAR } : undefined}>{on && <CheckIcon size={12} weight="bold" />}</span>
                     <span>
                       {c.text}
-                      {c.must && <span className="ml-1.5 rounded-full bg-[#fff1e6] px-1.5 py-0.5 text-[11px] font-semibold text-[#A93A0C]">Skal være opfyldt</span>}
+                      {c.must && <span className="ml-1.5 rounded-[4px] bg-[#f4f4f6] px-1.5 py-0.5 text-[11px] font-semibold text-heading/70">Skal være opfyldt</span>}
                     </span>
                   </label>
                 </li>
@@ -426,7 +426,7 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
         <ol className="flex flex-col gap-2">
           {b.hints.slice(0, s.outcome === "loesning" ? 3 : Math.min(2, s.hints)).map((h, i) => h && (
             <li key={i} className="rounded-[10px] bg-[#fff7f0] px-4 py-3 text-[14.5px] leading-relaxed">
-              <b className="mr-1.5 text-[12.5px]" style={{ color: ACCENT_TEXT }}>{i === 2 ? "Eksempel på en god løsning" : `Hint ${i + 1}`}</b>
+              <b className="mr-1.5 text-[12.5px] text-heading">{i === 2 ? "Eksempel på en god løsning" : `Hint ${i + 1}`}</b>
               {h}
             </li>
           ))}
@@ -458,11 +458,11 @@ function Quiz({ v, state, setState }: { v: LektionView; state: { pick: (number |
             </legend>
             {q.options.map((o, oi) => {
               const on = pick === oi;
-              const tone = checked && on ? (right ? "border-[#2f9b67] bg-[#eef8f2]" : "border-[#d9541e] bg-[#fdf0ea]") : on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[#e6e6e9] hover:border-[#141416]/25";
+              const tone = checked && on ? (right ? "border-[#2f9b67] bg-[#eef8f2]" : "border-[#d9541e] bg-[#fdf0ea]") : on ? "border-[#141416]/35 bg-[#f4f4f6]" : "border-[#e6e6e9] hover:border-[#141416]/25";
               return (
-                <label key={oi} className={`flex cursor-pointer items-center gap-3 rounded-[10px] border-[1.5px] px-4 py-2.5 text-[15px] transition has-focus-visible:ring-2 has-focus-visible:ring-[#FF7A2F]/30 ${tone} ${right ? "pointer-events-none" : ""}`}>
+                <label key={oi} className={`flex cursor-pointer items-center gap-3 rounded-[10px] border-[1.5px] px-4 py-2.5 text-[15px] transition has-focus-visible:ring-2 has-focus-visible:ring-[#141416]/20 ${tone} ${right ? "pointer-events-none" : ""}`}>
                   <input type="radio" name={`q${qi}`} className="sr-only" checked={on} onChange={() => setState({ pick: state.pick.map((p, i) => (i === qi ? oi : p)), checked: state.checked.map((c, i) => (i === qi ? true : c)) })} />
-                  <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${on ? "border-[#FF7A2F]" : "border-[#d4d4d8]"}`}>{on && <span className="size-2.5 rounded-full bg-[#FF7A2F]" />}</span>
+                  <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${on ? "border-[#6b6b73]" : "border-[#d4d4d8]"}`}>{on && <span className="size-2.5 rounded-full bg-[#6b6b73]" />}</span>
                   {o}
                   {checked && on && (right ? <CheckIcon size={16} weight="bold" className="ml-auto text-[#2f9b67]" /> : <XIcon size={16} weight="bold" className="ml-auto text-[#d9541e]" />)}
                 </label>
