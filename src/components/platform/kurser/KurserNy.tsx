@@ -90,10 +90,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
               />
             </Link>
             <span className="min-w-0 flex-1">
-              <span className="block text-[12px] font-semibold tracking-[0.06em] text-[#ffb27a] uppercase">
-                {current.done ? "Fortsæt hvor du slap" : "Start her"}
-              </span>
-              <b className="mt-1 block text-[22px] leading-tight font-semibold">
+              <b className="block text-[22px] leading-tight font-semibold">
                 {current.next.nr} {current.next.title}
               </b>
               <span className="mt-1 block text-[13px] text-pf-white/70">
