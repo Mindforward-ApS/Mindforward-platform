@@ -70,3 +70,34 @@ export async function saveFollowUp(
   const r = await db.aiAdoptionCheckIn.updateMany({ where: { ...owner, weekStart, usage: { not: "NOT_YET" } }, data });
   return r.count === 1;
 }
+
+export interface OrgAdoptionWeek {
+  weekStart: string;
+  answered: number;
+  usedAi: number;
+}
+export interface OrgAdoption {
+  members: number;
+  thisWeek: { answered: number; usedAi: number; applied: number; learnedNew: number };
+  weeks: OrgAdoptionWeek[];
+}
+
+/** Totals for the admin dashboard (Marco 2026-12-11). Only counts, never one person's answers or text. */
+export async function getOrgAdoption(db: PrismaClient, organizationId: string, members: number, now = new Date(), n = 8): Promise<OrgAdoption> {
+  const weeks = lastWeeks(now, n);
+  const rows = await db.aiAdoptionCheckIn.findMany({ where: { organizationId, weekStart: { in: weeks } }, select: { weekStart: true, usage: true, applied: true, learnedNew: true } });
+  const cur = rows.filter((r) => r.weekStart === weeks[0]);
+  return {
+    members,
+    thisWeek: {
+      answered: cur.length,
+      usedAi: cur.filter((r) => r.usage !== "NOT_YET").length,
+      applied: cur.filter((r) => r.applied === "YES" || r.applied === "SOME").length,
+      learnedNew: cur.filter((r) => r.learnedNew === "MANY" || r.learnedNew === "ONE").length,
+    },
+    weeks: [...weeks].reverse().map((w) => {
+      const ws = rows.filter((r) => r.weekStart === w);
+      return { weekStart: w, answered: ws.length, usedAi: ws.filter((r) => r.usage !== "NOT_YET").length };
+    }),
+  };
+}

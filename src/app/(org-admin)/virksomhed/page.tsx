@@ -1,22 +1,33 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChecklistStep } from "@/components/admin/admin-ui";
-import { AdminShell } from "@/components/admin/admin-shell";
-import { Avatar, HeroCard, HeroMeta, HeroTitle, KpiRow, Panel, RoleTag } from "@/components/ui/cards";
-import { Icon } from "@/components/ui/icons";
-import { ButtonLink, ProgressBar, TextLink } from "@/components/ui/primitives";
-import { WeekChart, type WeekBar } from "@/components/ui/week-chart";
-import { format, getMessages } from "@/lib/i18n";
+import { AdminTabs } from "@/components/platform/shell/AdminTabs";
+import { InviteButton } from "@/components/platform/shell/InviteButton";
+import { getMessages } from "@/lib/i18n";
 import { assertBusinessOrg } from "@/server/admin/context";
-import { orgOverview, orgPassedPerWeek, orgResponsibles } from "@/server/admin/queries";
+import { orgOverview } from "@/server/admin/queries";
+import { getOrgAdoption } from "@/server/adoption/service";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { guardPage } from "@/server/auth/page-guard";
-import { currentSubscription, getEntitlements } from "@/server/billing/entitlements";
+import { getEntitlements } from "@/server/billing/entitlements";
 import { db } from "@/server/db";
 
-// Overblik, design v3: company hero with seats, key figures, onboarding checklist, passed modules per week (real
-// aggregates) and the responsible owners/admins. No per-person ranking or scores (docs/01 § 7).
+// Admin-dashboard (Marco 2026-12-11, replaces the old Overblik): the platform look, with the AI-adoption totals from the
+// employees' weekly check-in, the start checklist and the team in numbers. Only totals: nobody's own answers.
+
+const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+const INK = "var(--pf-201613)";
+
+const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : null);
+
+/** ISO week number of a "YYYY-MM-DD" day. */
+function isoWeek(day: string) {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = Date.UTC(d.getUTCFullYear(), 0, 1);
+  return Math.ceil(((d.getTime() - yearStart) / 86_400_000 + 1) / 7);
+}
 
 async function Content() {
   const ctx = await guardPage(async () => {
@@ -24,149 +35,125 @@ async function Content() {
     await assertBusinessOrg(c.membership.organizationId);
     return c;
   }, "/virksomhed");
-  const m = getMessages().orgAdmin;
-  const t = m.overview;
+  const t = getMessages().orgAdmin.overview;
   const orgId = ctx.membership.organizationId;
   const now = new Date();
-  const [o, ent, sub, weekly, people] = await Promise.all([
-    orgOverview(db(), orgId, ctx.user.id, now),
-    getEntitlements(db(), orgId, now),
-    currentSubscription(db(), orgId),
-    orgPassedPerWeek(db(), orgId, now, 12),
-    orgResponsibles(db(), orgId),
-  ]);
-  const trialDays = sub?.status === "TRIALING" && sub.trialEnd ? Math.max(0, Math.ceil((sub.trialEnd.getTime() - now.getTime()) / 86_400_000)) : null;
+  const [o, ent] = await Promise.all([orgOverview(db(), orgId, ctx.user.id, now), getEntitlements(db(), orgId, now)]);
+  const a = await getOrgAdoption(db(), orgId, o.active, now);
+  const seatsUsed = o.active + o.invited;
   const checklist: [string, boolean, string][] = [
     [t.checklist.dpa, o.organization.dpaAcceptedAt !== null, "/virksomhed/databehandleraftale"],
-    [t.checklist.track, o.anyTrackChosen, "/hold"],
     [t.checklist.invite, o.anyInvitationSent, "/hold"],
     [t.checklist.tryModule, o.actorTriedModule, "/forloeb"],
     [t.checklist.policy, o.organization.aiPolicyUrl !== null, "/virksomhed/rapport"],
   ];
-  const doneCount = checklist.filter(([, done]) => done).length;
-  const stats: [string, number, string][] = [
-    [t.stats.invited, o.invited, "invited"],
-    [t.stats.active, o.active, "active"],
-    [t.stats.passed, o.withPassed, "passed"],
-    [t.stats.certificates, o.certificates, "certificates"],
+  const doneCount = checklist.filter(([, d]) => d).length;
+  const w = a.thisWeek;
+  const kpis: [string, string, string][] = [
+    ["Bruger AI hver uge", pct(w.usedAi, w.answered) === null ? "—" : `${pct(w.usedAi, w.answered)} %`, "af dem, der har svaret i denne uge"],
+    ["Bruger det, de har lært", pct(w.applied, w.answered) === null ? "—" : `${pct(w.applied, w.answered)} %`, "har brugt noget fra Mindforward"],
+    ["Har lært noget nyt", pct(w.learnedNew, w.answered) === null ? "—" : `${pct(w.learnedNew, w.answered)} %`, "en ny skill eller funktion"],
+    ["Svaret i denne uge", `${w.answered} af ${a.members}`, "aktive medarbejdere"],
   ];
-  const seatsUsed = o.active + o.invited;
-  const ch = t.chart;
-  const bars: WeekBar[] = weekly.weeks.map((w) => ({
-    key: `${w.year}-${w.week}`,
-    label: format(ch.week, { week: w.week }),
-    longLabel: format(ch.weekLong, { week: w.week, year: w.year }),
-    value: w.passed,
-    details: w.avgScorePct === null ? [] : [[ch.avgScore, `${w.avgScorePct} %`]],
-  }));
-  const weekCount = weekly.weeks.length;
+
   return (
-    <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-      <div className="flex min-w-0 flex-col gap-7">
-        <HeroCard
-          aside={
-            <div className="flex flex-col justify-end gap-2.5 md:w-[17rem]">
-              <p className="flex items-baseline justify-between gap-4 text-body-sm text-on-hero">
-                <span>{format(m.seats.usage, { used: seatsUsed, limit: ent.seatLimit })}</span>
-                <Link href="/virksomhed/abonnement" className="font-medium text-on-hero underline decoration-hero-chip-line underline-offset-[3px] hover:decoration-on-hero">
-                  {m.seats.addSeats}
-                </Link>
-              </p>
-              <span role="progressbar" aria-label={t.seatsTitle} aria-valuemin={0} aria-valuemax={ent.seatLimit} aria-valuenow={seatsUsed} className="h-2 overflow-hidden rounded-full bg-hero-pill ring-1 ring-hero-pill-line">
-                <span className="block h-full rounded-full bg-on-hero" style={{ width: `${Math.min(100, (seatsUsed / Math.max(1, ent.seatLimit)) * 100)}%` }} />
-              </span>
-            </div>
-          }
-        >
-          <HeroTitle as="h2">{o.organization.name}</HeroTitle>
-          <p className="max-w-md text-body-sm text-on-hero">{trialDays !== null ? format(t.trialDaysLeft, { days: trialDays }) : t.trial}</p>
-          <HeroMeta
-            items={[{ icon: "check", text: format(t.checklistProgress, { done: doneCount, total: checklist.length }) }]}
-          />
-        </HeroCard>
-
-        <section aria-label={t.figuresTitle} className="flex flex-col gap-3">
-          <Panel>
-            <KpiRow
-              divided={false}
-              data-testid="overview-stats"
-              items={stats.map(([label, value, key]) => ({ label, value: String(value), testId: `stat-${key}` }))}
-            />
-          </Panel>
-          <p className="flex items-start gap-2 text-body-sm text-ink-muted">
-            <Icon name="info" className="mt-0.5" />
-            {t.learningNote}
-          </p>
-        </section>
-
-        <Panel title={t.checklistTitle} data-testid="onboarding-checklist">
-          <p className="-mt-2 text-body-sm text-ink-muted">{format(t.checklistProgress, { done: doneCount, total: checklist.length })}</p>
-          <ProgressBar value={doneCount} max={checklist.length} tone="success" label={t.checklistTitle} />
-          <ol className="-mx-6 -mb-6 flex flex-col divide-y divide-line border-t border-line sm:-mx-7 sm:-mb-6.5 [&_a]:sm:px-7">
-            {checklist.map(([label, done, href], i) => (
-              <ChecklistStep key={label} index={i + 1} label={label} done={done} href={href} doneText={t.done} todoText={t.todo} />
-            ))}
-          </ol>
-        </Panel>
+    <div className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
+      <AdminTabs />
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">Admin-dashboard</h1>
+          <p className="mt-1 text-[14px] text-heading/65">{o.organization.name} · {seatsUsed} af {ent.seatLimit} pladser i brug · <Link href="/virksomhed/abonnement" className="font-semibold text-heading underline decoration-heading/30 underline-offset-2 hover:decoration-heading">Tilføj pladser</Link></p>
+        </div>
+        <InviteButton isCompanyAdmin trigger={{ label: "Inviter", className: "inline-flex h-10 items-center gap-1.5 rounded-[8px] px-4 text-[13.5px] font-semibold text-pf-white", style: { background: INK } }} />
       </div>
 
-      <aside className="flex flex-col gap-6">
-        <Panel title={ch.title} data-testid="overview-chart">
-          {weekly.passedInWindow === 0 && <p className="text-body-sm text-ink-muted">{format(ch.empty, { weeks: weekCount })}</p>}
-          <WeekChart bars={bars} summary={format(ch.summary, { weeks: weekCount, total: weekly.passedInWindow })} valueLabel={ch.passed} weekLabel={ch.weekCol} />
-          <KpiRow
-            bleed
-            items={[
-              { value: weekly.avgBestScorePct === null ? m.members.none : `${weekly.avgBestScorePct} %`, label: ch.kpiAvgScore },
-              { value: `${seatsUsed} / ${ent.seatLimit}`, label: ch.kpiSeats },
-              { value: String(weekly.passedInWindow), label: format(ch.kpiPassed, { weeks: weekCount }) },
-            ]}
-          />
-        </Panel>
+      <ul className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4" data-testid="overview-stats">
+        {kpis.map(([label, value, sub]) => (
+          <li key={label} className={`${CARD} px-5 py-[clamp(10px,1.8vh,16px)]`}>
+            <span className="block text-[13px] font-semibold text-heading/65">{label}</span>
+            <b className="mt-1 block text-[30px] font-extrabold leading-none tracking-[-0.02em] tabular-nums">{value}</b>
+            <span className="mt-1.5 block text-[12.5px] text-heading/55">{sub}</span>
+          </li>
+        ))}
+      </ul>
 
-        <Panel
-          title={t.responsiblesTitle}
-          actions={
-            <TextLink href="/hold" className="text-body-sm">
-              {t.allMembers}
-            </TextLink>
-          }
-        >
-          <ul className="flex flex-col gap-4">
-            {people.map((p) => (
-              <li key={p.memberId} className="flex items-center gap-3.5">
-                <Avatar name={p.name} email={p.email} size="lg" />
-                <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className="flex flex-wrap items-center gap-2 text-body font-medium text-ink">
-                    <span className="truncate">{p.name || p.email}</span>
-                    <RoleTag role={p.role}>{m.roles[p.role]}</RoleTag>
-                  </span>
-                  <span className="truncate text-body-sm text-ink-muted">{p.jobRole ? m.jobRoles[p.jobRole] : p.email}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      </aside>
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        {/* AI use per week: share of those who answered that used AI; this week in orange. */}
+        <section className={`${CARD} flex min-h-[140px] flex-col p-5`} data-testid="overview-chart">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-[16px] font-bold">AI-brug pr. uge</h2>
+            <span className="text-[12.5px] text-heading/55">Andel, der har brugt AI, af dem der har svaret</span>
+          </div>
+          <div className="mt-4 grid min-h-0 flex-1 grid-cols-[auto_1fr] gap-3">
+            <div className="flex flex-col justify-between pb-6 text-right text-[11.5px] tabular-nums text-heading/45"><span>100 %</span><span>50 %</span><span>0 %</span></div>
+            <div className="relative flex min-h-0 items-stretch gap-3">
+              <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 bottom-6 flex flex-col justify-between">
+                {[0, 1, 2].map((i) => <span key={i} className="border-t border-dashed border-[#141416]/10" />)}
+              </div>
+              {a.weeks.map((wk, i) => {
+                const p = pct(wk.usedAi, wk.answered);
+                const last = i === a.weeks.length - 1;
+                return (
+                  <div key={wk.weekStart} className="relative flex flex-1 flex-col items-center gap-1.5">
+                    <div className="flex w-full flex-1 items-end justify-center">
+                      <span title={p === null ? "Ingen svar" : `${p} % (${wk.usedAi} af ${wk.answered})`} className="block w-[min(44px,70%)] rounded-t-[4px]" style={{ height: `${Math.max(p ?? 0, p === null ? 0 : 3)}%`, background: last ? ORANGE : "var(--lt-bar, #e9e7ec)" }} />
+                    </div>
+                    <span className={`text-[11.5px] tabular-nums ${last ? "font-bold text-heading" : "text-heading/50"}`}>Uge {isoWeek(wk.weekStart)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <p className="mt-3 text-[12px] text-heading/50">Tallene er samlede. Ingen kan se den enkeltes svar eller tekst.</p>
+        </section>
+
+        <div className="flex min-h-0 flex-col gap-4">
+          <section className={`${CARD} flex flex-col px-5 py-[clamp(12px,2vh,20px)]`} data-testid="onboarding-checklist">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="text-[16px] font-bold">Kom godt i gang</h2>
+              <span className="text-[12.5px] tabular-nums text-heading/55">{doneCount} af {checklist.length} færdige</span>
+            </div>
+            <ol className="mt-2 flex flex-col">
+              {checklist.map(([label, done, href]) => (
+                <li key={label} className="border-t border-[#141416]/[0.06] first:border-0">
+                  <Link href={href} className="-mx-2 flex items-center gap-3 rounded-[6px] px-2 py-[clamp(6px,1.2vh,10px)] text-[13.5px] transition hover:bg-[#f7f7f8]">
+                    <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold ${done ? "text-pf-white" : "border border-[#141416]/20 text-heading/40"}`} style={done ? { background: ORANGE } : undefined}>{done ? "✓" : ""}</span>
+                    <span className={`min-w-0 flex-1 ${done ? "text-heading/55 line-through decoration-heading/25" : "font-semibold"}`}>{label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-[clamp(12px,2vh,20px)]`}>
+            <h2 className="text-[16px] font-bold">Holdet</h2>
+            <dl className="mt-2 grid grid-cols-3 gap-3">
+              {[["Aktive", o.active], ["Inviterede", o.invited], ["Certifikater", o.certificates]].map(([l, v]) => (
+                <div key={String(l)}>
+                  <dd className="text-[24px] font-extrabold leading-none tabular-nums">{v}</dd>
+                  <dt className="mt-1 text-[12.5px] text-heading/55">{l}</dt>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-[#141416]/[0.06] pt-2.5 text-[12.5px] font-semibold">
+              <Link href="/hold" className="hover:underline">Se holdet</Link>
+              <Link href="/virksomhed/abonnement" className="hover:underline">Abonnement</Link>
+              <Link href="/virksomhed/data" className="hover:underline">Data og GDPR</Link>
+              <Link href="/virksomhed/databehandleraftale" className="hover:underline">Aftale</Link>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function OverviewPage() {
-  const t = getMessages().orgAdmin.overview;
   return (
-    <AdminShell
-      title={t.title}
-      lead={t.lead}
-      actions={
-        <ButtonLink href="/hold" icon="plus">
-          {t.inviteCta}
-        </ButtonLink>
-      }
-    >
+    <div data-pf-cream>
       <Suspense>
         <Content />
       </Suspense>
-    </AdminShell>
+    </div>
   );
 }
