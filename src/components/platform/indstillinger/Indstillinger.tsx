@@ -7,7 +7,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Demo } from "@/components/platform/ui";
-import { useRef, useState, useTransition, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
 import {
   BellIcon, CaretDownIcon, CaretRightIcon, CheckIcon, CreditCardIcon, EnvelopeSimpleIcon, GlobeIcon,
   GraduationCapIcon, ImageIcon, LinkIcon, MoonIcon, PencilSimpleIcon, PlusIcon, ShieldCheckIcon, SignOutIcon, TrashIcon,
@@ -257,15 +257,6 @@ function Udseende() {
   );
 }
 
-function LinkRow({ href, t, s }: { href: string; t: string; s: string }) {
-  return (
-    <Link href={href} className="group flex items-center gap-3 py-3">
-      <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{t}</b><span className="text-[12.5px] text-heading/60">{s}</span></span>
-      <CaretRightIcon size={16} className="transition-transform group-hover:translate-x-0.5" />
-    </Link>
-  );
-}
-
 function AbonnementKort({ a }: { a: Abonnement | null }) {
   return (
     <section className={`${CARD} p-5`}>
@@ -284,15 +275,88 @@ function AbonnementKort({ a }: { a: Abonnement | null }) {
   );
 }
 
+// Integrationer (Marco 2026-12-12): tools the learner can connect, so Mindforward works where they already work —
+// learning time in the calendar, reminders and skub in chat, files for the exercises. The connections themselves are
+// not built yet: "Forbind" puts you on the list (saved in this browser) and the card says so honestly.
+const INTEGRATIONER: { id: string; n: string; d: string; logo: string; group: string }[] = [
+  { id: "google-kalender", n: "Google Kalender", d: "Læg læringstid og påmindelser i din kalender", logo: "/img/integrationer/google-kalender.svg", group: "Kalender" },
+  { id: "outlook", n: "Outlook-kalender", d: "Læg læringstid og påmindelser i din kalender", logo: "/img/integrationer/outlook.svg", group: "Kalender" },
+  { id: "slack", n: "Slack", d: "Få påmindelser og skub fra din leder i Slack", logo: "/img/integrationer/slack.svg", group: "Beskeder" },
+  { id: "teams", n: "Microsoft Teams", d: "Få påmindelser og skub fra din leder i Teams", logo: "/img/integrationer/teams.svg", group: "Beskeder" },
+  { id: "google-drive", n: "Google Drive", d: "Brug dine egne filer i øvelserne", logo: "/img/integrationer/google-drive.svg", group: "Filer" },
+  { id: "onedrive", n: "OneDrive", d: "Brug dine egne filer i øvelserne", logo: "/img/integrationer/onedrive.svg", group: "Filer" },
+  { id: "zoom", n: "Zoom", d: "Øv mødereferater på dine egne møder", logo: "/img/integrationer/zoom.svg", group: "Møder" },
+  { id: "notion", n: "Notion", d: "Gem prompts og noter fra kurserne", logo: "/img/integrationer/notion.svg", group: "Noter" },
+];
+const INTEG_KEY = "mf-integrationer-v1";
+const integRead = () => {
+  try {
+    return localStorage.getItem(INTEG_KEY) ?? "[]";
+  } catch {
+    return "[]";
+  }
+};
+const integSubscribe = (cb: () => void) => {
+  window.addEventListener(INTEG_KEY, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(INTEG_KEY, cb);
+    window.removeEventListener("storage", cb);
+  };
+};
+
 function Integrationer() {
+  const raw = useSyncExternalStore(integSubscribe, integRead, () => "[]");
+  const valgt: string[] = (() => {
+    try {
+      const v: unknown = JSON.parse(raw);
+      return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+    } catch {
+      return [];
+    }
+  })();
+  const toggle = (id: string) => {
+    const next = valgt.includes(id) ? valgt.filter((x) => x !== id) : [...valgt, id];
+    try {
+      localStorage.setItem(INTEG_KEY, JSON.stringify(next));
+    } catch {
+      /* privat tilstand */
+    }
+    window.dispatchEvent(new Event(INTEG_KEY));
+  };
   return (
     <section className={`${CARD} p-5`}>
       <CardHead Icon={LinkIcon} title="Integrationer" />
-      <p className="mt-1 text-[13px] text-heading/60">Fortæl hvilke systemer I bruger, så viser vi de forbindelser, der passer til jer.</p>
-      <div className="mt-2 divide-y divide-[#f0f0f2]">
-        <LinkRow href="/playbook/connectors?vis=alle" t="Jeres systemer" s="Se alle forbindelser i Playbook" />
-        <LinkRow href="/playbook/connectors" t="Anbefalede forbindelser" s="Forbindelser til jeres AI-værktøjer" />
-      </div>
+      <p className="mt-1 text-[13px] text-heading/60">Forbind de værktøjer, du allerede bruger. Forbindelserne åbner løbende; vælg dem, du vil have, så giver vi dig besked, når de er klar.</p>
+      <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+        {INTEGRATIONER.map((x) => {
+          const on = valgt.includes(x.id);
+          return (
+            <li key={x.id} className={`flex items-center gap-3.5 rounded-[10px] border px-3.5 py-3 ${on ? "border-[#141416]/25 bg-[#f4f4f6]" : "border-[#e6e6e9] bg-pf-white"}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG logo */}
+              <img src={x.logo} alt="" className="size-9 shrink-0 object-contain" />
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="flex items-center gap-2 text-[14px] font-semibold">
+                  {x.n}
+                  <span className="rounded-[4px] bg-[#141416]/[0.06] px-1.5 py-0.5 text-[10.5px] font-semibold text-heading/60">{x.group}</span>
+                </span>
+                <span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{on ? "Du får besked, når forbindelsen er klar" : x.d}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => toggle(x.id)}
+                aria-pressed={on}
+                className={`inline-flex h-8 shrink-0 items-center rounded-[8px] px-3 text-[12.5px] font-semibold transition ${on ? "border border-[#e6e6e9] bg-pf-white text-heading hover:border-[#141416]/30" : "bg-[var(--pf-201613)] text-pf-white hover:bg-[#141416]"}`}
+              >
+                {on ? "Fortryd" : "Forbind"}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <Link href="/playbook/connectors" className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-heading hover:underline">
+        Forbindelser i dine AI-værktøjer findes i Playbook
+      </Link>
     </section>
   );
 }
