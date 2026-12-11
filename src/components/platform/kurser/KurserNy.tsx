@@ -11,7 +11,7 @@ import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { modulerIRaekkefoelge } from "@/lib/kurser-raekkefoelge";
 import { ModulFelt } from "./ModulFelt";
-import { useGennemfoert } from "./kursus-fremdrift";
+import { springOver, useGennemfoert } from "./kursus-fremdrift";
 
 type Tool = "chatgpt" | "claude" | "copilot";
 const TOOLS: { id: Tool; name: string }[] = [
@@ -52,18 +52,19 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
       }),
     [kurser, done],
   );
-  const current = cards.find((c) => c.done > 0 && c.next) ?? cards.find((c) => c.next);
+  // "Kom godt i gang" (the tool's module 1) lives only in the big card until it is finished or skipped (Marco 2026-12-11);
+  // after that it sits last in Dine kurser, so it can be taken again.
+  const isIntro = (c: (typeof cards)[number]) => c.kursus.tool !== null && c.m.nr === 1;
+  const introOver = (c: (typeof cards)[number]) => done.includes(`skip:${c.key}`) || (c.total > 0 && !c.soon && !c.next);
+  const open = cards.filter((c) => !(isIntro(c) && introOver(c)));
+  const current = open.find((c) => c.done > 0 && c.next) ?? open.find((c) => c.next);
   const filters = ["Alle", ...kurser.map((k) => k.title)];
   // On Alle (Marco 2026-12-11): the tool's "Kom godt i gang" first until it is finished, then every Forstå AI module, then
   // the tool's other modules in order; a finished "Kom godt i gang" moves to the very bottom.
-  const rank = (c: (typeof cards)[number]) => {
-    const intro = c.kursus.tool !== null && c.m.nr === 1;
-    if (intro) return c.total > 0 && !c.soon && !c.next ? 3 : 0;
-    return c.kursus.tool === null ? 1 : 2;
-  };
+  const rank = (c: (typeof cards)[number]) => (isIntro(c) ? 3 : c.kursus.tool === null ? 1 : 2);
   const shown = cards
-    .filter((c) => filter === "Alle" || c.kursus.title === filter)
-    .sort((a, b) => (filter === "Alle" ? rank(a) - rank(b) || a.m.nr - b.m.nr : 0));
+    .filter((c) => (filter === "Alle" || c.kursus.title === filter) && !(isIntro(c) && !introOver(c)))
+    .sort((a, b) => (filter === "Alle" ? rank(a) - rank(b) || a.m.nr - b.m.nr : Number(isIntro(a)) - Number(isIntro(b))));
 
   const pick = (t: Tool) => {
     setPicked(t);
@@ -79,10 +80,16 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
 
       <section className="grid h-[260px] shrink-0 gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         {current?.next ? (
+          <div className="relative flex min-w-0">
+          {isIntro(current) && (
+            <button type="button" onClick={() => springOver(current.key)} className="absolute top-3 right-4 z-10 rounded-[4px] px-2 py-1 text-[12.5px] font-semibold text-pf-white/70 transition hover:bg-pf-white/10 hover:text-pf-white">
+              Spring over
+            </button>
+          )}
           <Link
             href={current.href}
             data-tour="ku-fortsaet"
-            className="group relative flex items-center gap-6 overflow-hidden rounded-[10px] p-2 pr-6 text-pf-white"
+            className="group relative flex w-full items-center gap-6 overflow-hidden rounded-[10px] p-2 pr-6 text-pf-white"
             style={{ background: STAGE }}
           >
             <ModulFelt
@@ -116,6 +123,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
               </span>
             </span>
           </Link>
+          </div>
         ) : (
           <div className="rounded-[10px]" style={{ background: STAGE }} />
         )}

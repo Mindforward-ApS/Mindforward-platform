@@ -52,3 +52,8 @@ export function markerGennemfoert(id: string) {
   }
   window.dispatchEvent(new Event(EVENT));
 }
+
+/** "Spring over" on a module (Marco 2026-12-11: Kom godt i gang): saved next to the finished lessons as skip:<key>. */
+export function springOver(key: string) {
+  markerGennemfoert(`skip:${key}`);
+}
