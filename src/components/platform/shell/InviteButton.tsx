@@ -3,7 +3,6 @@
 // "Inviter en kollega eller ven" in the sidebar (Marco 2026-12-01): opens a small dialog instead of the admin-only
 // employees page. Company admins invite colleagues by email with the existing invite action; everyone can copy a
 // link to Mindforward for a friend.
-import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { CheckIcon, CopyIcon, PaperPlaneTiltIcon, UserPlusIcon, XIcon } from "@phosphor-icons/react";
 import { inviteMembers } from "@/app/(org-admin)/virksomhed/medarbejdere/actions";
@@ -65,7 +64,6 @@ export function InviteButton({ isCompanyAdmin, trigger }: { isCompanyAdmin: bool
                   {state?.error && <p className="mt-1.5 text-[12.5px] font-semibold text-[#EC333B]">{state.error}</p>}
                   {state?.ok && <p className="mt-1.5 text-[12.5px] font-semibold text-[#2f9b67]">{state.ok}</p>}
                   <div className="mt-3 flex items-center justify-between gap-3">
-                    <Link href="/virksomhed/medarbejdere" onClick={() => setOpen(false)} className="text-[12.5px] font-semibold text-[#d9541e] hover:underline">Flere muligheder</Link>
                     <button type="submit" disabled={pending} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white disabled:opacity-60" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={16} weight="fill" />{pending ? "Sender …" : "Send invitation"}</button>
                   </div>
                 </form>
