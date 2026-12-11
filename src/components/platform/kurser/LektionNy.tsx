@@ -21,7 +21,7 @@ const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const LINE = "var(--pf-ebe4e0)";
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
-type Step = { kind: "block"; i: number; label: string } | { kind: "quiz"; label: string } | { kind: "done"; label: string };
+type Step = { kind: "learn" | "try"; is: number[]; label: string } | { kind: "quiz"; label: string } | { kind: "done"; label: string };
 type Outcome = "selv" | "hint" | "loesning";
 type Grade = { feedback: string; criteria: { id: string; met: boolean; note: string }[] };
 type ProevState = { variant: "own" | "example"; text: string; pick: string | null; checked: boolean; attempts: number; hints: number; ticks: string[]; outcome: Outcome | null; wrong: boolean; grade: Grade | null; grading: boolean; notice: string };
@@ -71,7 +71,11 @@ function passes(criteria: ViewProev["criteria"], ticks: string[]) {
 export function LektionNy({ v }: { v: LektionView }) {
   const calm = useCalm();
   const steps = useMemo<Step[]>(() => {
-    const list: Step[] = v.blocks.map((b, i) => ({ kind: "block", i, label: b.kind === "se" ? "Lær" : "Prøv" }));
+    // Every lesson has the same four steps (Marco 2026-12-11): Lær (all reading), Prøv (the tasks, one after the other), Quiz, Gennemført.
+    const of = (k: "se" | "proev") => v.blocks.flatMap((b, i) => (b.kind === k ? [i] : []));
+    const list: Step[] = [];
+    if (of("se").length) list.push({ kind: "learn", is: of("se"), label: "Lær" });
+    if (of("proev").length) list.push({ kind: "try", is: of("proev"), label: "Prøv" });
     if (v.quiz.length) list.push({ kind: "quiz", label: "Quiz" });
     list.push({ kind: "done", label: "Gennemført" });
     return list;
@@ -81,13 +85,17 @@ export function LektionNy({ v }: { v: LektionView }) {
   const [quiz, setQuiz] = useState<{ pick: (number | null)[]; checked: boolean[] }>(() => ({ pick: v.quiz.map(() => null), checked: v.quiz.map(() => false) }));
   const [nudge, setNudge] = useState(0);
   const card = useRef<HTMLElement>(null);
+  const [sub, setSub] = useState(0);
   const step = steps[at]!;
+  // The block on screen: the current task in Prøv, the first text in Lær.
+  const bi = step.kind === "try" ? step.is[sub]! : step.kind === "learn" ? step.is[0]! : -1;
+  const moreTasks = step.kind === "try" && sub < step.is.length - 1;
 
   useEffect(() => {
     card.current?.scrollTo({ top: 0 });
     card.current?.focus({ preventScroll: true });
     if (step.kind === "done") markerGennemfoert(v.id);
-  }, [at, step.kind, v.id]);
+  }, [at, sub, step.kind, v.id]);
 
   const ps = (i: number) => proev[i] ?? freshProev();
   const setPs = (i: number, patch: Partial<ProevState>) => setProev((p) => ({ ...p, [i]: { ...(p[i] ?? freshProev()), ...patch } }));
@@ -96,12 +104,13 @@ export function LektionNy({ v }: { v: LektionView }) {
   const line = (() => {
     if (step.kind === "done") return v.outro || "Godt klaret.";
     if (step.kind === "quiz") return "Tre hurtige spørgsmål, så du er sikker på det vigtigste.";
-    const b = v.blocks[step.i]!;
-    const s = ps(step.i);
-    if (b.kind === "proev" && s.grading) return "Jeg læser dit svar …";
-    if (b.kind === "proev" && s.grade) return s.grade.feedback;
-    if (step.i === 0) return v.intro;
-    if (b.kind === "se") return "Læs det her. Det tager et par minutter.";
+    if (step.kind === "learn") return at === 0 ? v.intro : "Læs det her. Det tager et par minutter.";
+    const b = v.blocks[bi]!;
+    if (b.kind === "se") return "";
+    const s = ps(bi);
+    if (s.grading) return "Jeg læser dit svar …";
+    if (s.grade) return s.grade.feedback;
+    if (at === 0 && sub === 0) return v.intro;
     if (s.outcome) return s.outcome === "selv" ? "Flot. Det klarede du selv." : "Godt. Nu ved du, hvordan det skal se ud.";
     if (s.wrong) return b.hints[Math.min(s.hints, 1)] ? `Ikke helt. ${b.hints[Math.min(s.hints, 1)]}` : "Ikke helt. Prøv igen.";
     return "Nu er det din tur.";
@@ -110,15 +119,22 @@ export function LektionNy({ v }: { v: LektionView }) {
 
   // Kan man gå videre, og hvorfor ikke?
   const blocked = (() => {
-    if (step.kind === "block") {
-      const b = v.blocks[step.i]!;
-      if (b.kind === "proev" && !ps(step.i).outcome) return b.options.length ? "Vælg et svar, og tjek det" : "Skriv dit svar, og tjek det mod kriterierne";
+    if (step.kind === "try") {
+      const b = v.blocks[bi]!;
+      if (b.kind === "proev" && !ps(bi).outcome) return b.options.length ? "Vælg et svar, og tjek det" : "Skriv dit svar, og tjek det mod kriterierne";
     }
     if (step.kind === "quiz" && v.quiz.some((q, i) => !quiz.checked[i] || quiz.pick[i] !== q.correctIndex)) return "Svar rigtigt på alle spørgsmål";
     return "";
   })();
   const left = Math.max(1, Math.round(v.lesson.minutes * (1 - at / Math.max(1, steps.length - 1))));
-  const go = (d: number) => setAt((a) => Math.min(steps.length - 1, Math.max(0, a + d)));
+  const go = (d: number) => {
+    // Inside Prøv, Fortsæt and Tilbage move between its tasks before leaving the step.
+    if (step.kind === "try" && sub + d >= 0 && sub + d < step.is.length) return setSub(sub + d);
+    const to = Math.min(steps.length - 1, Math.max(0, at + d));
+    const target = steps[to]!;
+    setSub(d < 0 && target.kind === "try" ? target.is.length - 1 : 0);
+    setAt(to);
+  };
 
   // Tilbage, time left and Fortsæt (Marco 2026-12-11): stacked under Sofia on desktop, one row at the bottom on phones.
   const backBtn = (
@@ -146,10 +162,10 @@ export function LektionNy({ v }: { v: LektionView }) {
             onClick={() => (blocked ? setNudge((n) => n + 1) : go(1))}
             aria-disabled={blocked ? true : undefined}
             aria-describedby={blocked ? "ln-reason" : undefined}
-            className={`inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-105"}`}
+            className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-105"}`}
             style={{ background: ORANGE }}
           >
-            {steps[at + 1]?.kind === "done" ? "Afslut lektionen" : "Fortsæt"}
+            {moreTasks ? "Næste opgave" : steps[at + 1]?.kind === "done" ? "Afslut lektionen" : "Fortsæt"}
             <ArrowRightIcon size={15} weight="bold" aria-hidden />
           </button>
         )}</>
@@ -220,9 +236,17 @@ export function LektionNy({ v }: { v: LektionView }) {
                 {v.lesson.plan && <p className="mt-2 inline-flex rounded-full bg-[#f4f4f6] px-2.5 py-1 text-[12.5px] font-medium text-heading/70">Kræver: {v.lesson.plan}</p>}
               </div>
             )}
-            {step.kind === "block" && (() => {
-              const b = v.blocks[step.i]!;
-              return b.kind === "se" ? <Se b={b} /> : <Proev b={b} s={ps(step.i)} set={(p) => setPs(step.i, p)} sandboxHref={v.sandboxHref} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: step.i, variant, answer })} />;
+            {step.kind === "learn" && (
+              <div className="flex flex-col gap-[clamp(14px,2.4vh,24px)]">
+                {step.is.map((i) => {
+                  const b = v.blocks[i]!;
+                  return b.kind === "se" ? <Se key={i} b={b} /> : null;
+                })}
+              </div>
+            )}
+            {step.kind === "try" && (() => {
+              const b = v.blocks[bi]!;
+              return b.kind === "se" ? null : <Proev key={bi} b={b} nr={step.is.length > 1 ? `Opgave ${sub + 1} af ${step.is.length}` : ""} s={ps(bi)} set={(p) => setPs(bi, p)} sandboxHref={v.sandboxHref} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, variant, answer })} />;
             })()}
             {step.kind === "quiz" && <Quiz v={v} state={quiz} setState={setQuiz} />}
             {step.kind === "done" && <Done v={v} proev={proev} />}
@@ -254,7 +278,7 @@ function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }
 }
 
 // ── Prøv (PRØV) ─────────────────────────────────────────────────────────────────────────────────────────────
-function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState; set: (p: Partial<ProevState>) => void; sandboxHref: string; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
+function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string; s: ProevState; set: (p: Partial<ProevState>) => void; sandboxHref: string; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
   const choose = b.options.length > 0 && b.answer !== null;
   const task = s.variant === "own" ? b.tasks.own : b.tasks.example;
   const criteria = b.criteria.filter((c) => !(c.onlyOwn && s.variant === "example"));
@@ -289,7 +313,7 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Kicker>Prøv · {b.type}</Kicker>
+        <Kicker>Prøv · {b.type}{nr ? ` · ${nr}` : ""}</Kicker>
         {b.tasks.example && (
           <div role="group" aria-label="Opgave" className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
             {(["own", "example"] as const).map((x) => (
