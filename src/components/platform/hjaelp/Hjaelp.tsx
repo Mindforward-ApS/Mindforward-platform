@@ -181,7 +181,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
             <p className="text-[14px] text-heading/75">Vores supportteam er klar til at hjælpe. Vi svarer typisk inden for 1 hverdag.</p>
             <div className="mt-auto flex flex-col gap-2.5 pt-4">
               {/* Live indicator right above the button (Marco 2026-12-11): green on weekdays 9–16 Copenhagen time. */}
-              <p className="flex items-center justify-center gap-2 text-[13px] font-semibold">
+              <p className="mb-3 flex items-center justify-center gap-2 text-[13px] font-semibold">
                 <span aria-hidden className={`size-2 rounded-full ${live ? "animate-[pulse_3s_ease-in-out_infinite] bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18)]" : "bg-[#141416]/25"}`} />
                 {live ? "Vi er live nu" : "Vi er offline. Skriv, så svarer vi næste hverdag."}
               </p>
