@@ -7,11 +7,22 @@ const ORANGE_TEXT = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 10
 
 // Modules with a cover picture (Marco 2026-12-10/11, the rest made with Higgsfield in the approved style):
 // public/img/moduler/<tool or forstaa-ai>-<nr>.webp. A module without one keeps the brown field.
-const COVER_VERSION = "2026-12-11d";
-const COVERS = new Set(["chatgpt-1", "chatgpt-2", "chatgpt-3", "chatgpt-4", "chatgpt-5", "chatgpt-6", "chatgpt-7", "claude-1", "claude-2", "claude-3", "claude-4", "claude-5", "claude-6", "claude-7", "claude-8", "copilot-1", "copilot-2", "copilot-3", "copilot-4", "copilot-5", "copilot-6", "copilot-7", "copilot-8", "forstaa-ai-1", "forstaa-ai-2", "forstaa-ai-3", "forstaa-ai-4", "forstaa-ai-5", "forstaa-ai-6"]);
+const COVER_VERSION = "2026-12-11e";
+const COVERS = new Set(["chatgpt-1", "chatgpt-2", "chatgpt-3", "chatgpt-4", "chatgpt-5", "chatgpt-6", "chatgpt-7", "claude-1", "claude-2", "claude-3", "claude-4", "claude-5", "claude-6", "claude-7", "claude-8", "copilot-1", "copilot-2", "copilot-3", "copilot-4", "copilot-5", "copilot-6", "copilot-7", "copilot-8", "forstaa-ai-1", "forstaa-ai-2", "forstaa-ai-3", "forstaa-ai-4", "forstaa-ai-5", "forstaa-ai-6", ...[1, 2, 3, 4, 5, 6].flatMap((n) => [`forstaa-ai-chatgpt-${n}`, `forstaa-ai-copilot-${n}`])]);
 
-export function ModulFelt({ kursus, tool, nr, muted = false, className = "" }: { kursus: string; tool: "chatgpt" | "claude" | "copilot" | null; nr: number; muted?: boolean; className?: string }) {
-  const key = `${tool ?? (kursus === "Forstå AI" ? "forstaa-ai" : "")}-${nr}`;
+type Tool = "chatgpt" | "claude" | "copilot";
+
+/** The cover file for a module. Forstå AI follows the colours of the tool you work in (Marco 2026-12-11): ChatGPT and
+ *  Copilot have their own versions, Claude (and no tool yet) uses the orange ones. */
+function coverKey(kursus: string, tool: Tool | null, nr: number, colorTool: Tool | null | undefined) {
+  if (tool) return `${tool}-${nr}`;
+  if (kursus !== "Forstå AI") return `-${nr}`;
+  const own = colorTool && colorTool !== "claude" ? `forstaa-ai-${colorTool}-${nr}` : "";
+  return own && COVERS.has(own) ? own : `forstaa-ai-${nr}`;
+}
+
+export function ModulFelt({ kursus, tool, nr, colorTool, muted = false, className = "" }: { kursus: string; tool: Tool | null; nr: number; colorTool?: Tool | null; muted?: boolean; className?: string }) {
+  const key = coverKey(kursus, tool, nr, colorTool);
   // ?v= changes when the covers are replaced, so browsers fetch the new files instead of their cached copy.
   const cover = COVERS.has(key) ? `/img/moduler/${key}.webp?v=${COVER_VERSION}` : null;
   if (cover) {

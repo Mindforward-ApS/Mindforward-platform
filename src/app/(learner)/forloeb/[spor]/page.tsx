@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { KursusSide } from "@/components/platform/kurser/KursusSide";
 import { KursusNy } from "@/components/platform/kurser/KursusNy";
-import { kursus, summary } from "@/server/kurser/catalog";
+import { chosenTool, kursus, summary } from "@/server/kurser/catalog";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { getCourseOverview, isCourseSlug } from "@/server/courses/service";
@@ -17,10 +17,12 @@ async function Overview({ params }: { params: Promise<{ spor: string }> }) {
   // De nye kurser (Marco 2026-12-09) går forud for de gamle forløb med samme adresse.
   const ny = kursus(spor);
   if (ny) {
-    await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}`);
+    const c = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}`);
+    // Forstå AI's pictures follow the colours of the tool you work in.
+    const colorTool = ny.tool ?? (await chosenTool(db(), { userId: c.user.id, organizationId: c.membership.organizationId }));
     return (
       <div data-pf-cream>
-        <KursusNy k={summary(ny)} />
+        <KursusNy k={summary(ny)} colorTool={colorTool} />
       </div>
     );
   }

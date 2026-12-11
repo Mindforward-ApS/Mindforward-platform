@@ -54,7 +54,10 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
   );
   const current = cards.find((c) => c.done > 0 && c.next) ?? cards.find((c) => c.next);
   const filters = ["Alle", ...kurser.map((k) => k.title)];
-  const shown = cards.filter((c) => filter === "Alle" || c.kursus.title === filter);
+  // On Alle: every Forstå AI module first, then the tool's modules (Marco 2026-12-11).
+  const shown = cards
+    .filter((c) => filter === "Alle" || c.kursus.title === filter)
+    .sort((a, b) => (filter === "Alle" ? Number(a.kursus.tool !== null) - Number(b.kursus.tool !== null) || a.m.nr - b.m.nr : 0));
 
   const pick = (t: Tool) => {
     setPicked(t);
@@ -80,6 +83,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
               kursus={current.kursus.title}
               tool={current.kursus.tool}
               nr={current.m.nr}
+              colorTool={picked}
               className="aspect-[16/9] h-full shrink-0 rounded-[10px] ring-1 ring-white/10"
             />
             <span className="min-w-0 flex-1">
@@ -169,6 +173,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
                   kursus={c.kursus.title}
                   tool={c.kursus.tool}
                   nr={c.m.nr}
+                  colorTool={picked}
                   muted={c.soon}
                   className="aspect-[16/9] h-full max-h-[150px] min-h-[64px] shrink-0 rounded-[10px]"
                 />

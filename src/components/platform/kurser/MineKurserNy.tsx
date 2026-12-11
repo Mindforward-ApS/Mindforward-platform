@@ -24,6 +24,7 @@ export function MineKurserNy({
   slim?: boolean;
 }) {
   const done = useGennemfoert();
+  const colorTool = kurser.find((k) => k.tool)?.tool ?? null;
   const cards = modulerIRaekkefoelge(kurser).map(({ kursus: k, m }) => {
     const ready = m.lessons.filter((l) => l.ready);
     const n = ready.filter((l) => done.includes(l.id)).length;
@@ -38,7 +39,7 @@ export function MineKurserNy({
       stars: 0,
       locked: false,
       href: next ? `/forloeb/${k.slug}/${next.key}` : `/forloeb/${k.slug}#modul-${m.nr}`,
-      felt: <ModulFelt kursus={k.title} tool={k.tool} nr={m.nr} muted={ready.length === 0} className="absolute inset-0" />,
+      felt: <ModulFelt kursus={k.title} tool={k.tool} colorTool={colorTool} nr={m.nr} muted={ready.length === 0} className="absolute inset-0" />,
     };
   });
   return <MineKurserBoks courses={cards} title={title} tour={tour} perView={perView} fit={fit} slim={slim} />;

@@ -10,7 +10,7 @@ import { useGennemfoert } from "./kursus-fremdrift";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
-export function KursusNy({ k }: { k: KursusSummary }) {
+export function KursusNy({ k, colorTool = null }: { k: KursusSummary; colorTool?: KursusSummary["tool"] }) {
   const done = useGennemfoert();
   const lessons = k.modules.flatMap((m) => m.lessons);
   const ready = lessons.filter((l) => l.ready);
@@ -52,7 +52,7 @@ export function KursusNy({ k }: { k: KursusSummary }) {
         {k.modules.map((m) => (
           <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white p-3">
             <div className="flex items-center gap-4">
-              <ModulFelt kursus={k.title} tool={k.tool} nr={m.nr} muted={!m.lessons.some((l) => l.ready)} className="aspect-[16/9] w-[132px] shrink-0 rounded-[10px]" />
+              <ModulFelt kursus={k.title} tool={k.tool} colorTool={colorTool} nr={m.nr} muted={!m.lessons.some((l) => l.ready)} className="aspect-[16/9] w-[132px] shrink-0 rounded-[10px]" />
               <div className="min-w-0">
                 <span className="block text-[12px] font-semibold text-heading/55">
                   Modul {m.nr} · Niveau {m.level}
