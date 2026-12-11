@@ -7,7 +7,7 @@ const ORANGE_TEXT = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 10
 
 // Modules with a cover picture (Marco 2026-12-10/11, the rest made with Higgsfield in the approved style):
 // public/img/moduler/<tool or forstaa-ai>-<nr>.webp. A module without one keeps the brown field.
-const COVER_VERSION = "2026-12-11f";
+const COVER_VERSION = "2026-12-11g";
 const COVERS = new Set(["chatgpt-1", "chatgpt-2", "chatgpt-3", "chatgpt-4", "chatgpt-5", "chatgpt-6", "chatgpt-7", "claude-1", "claude-2", "claude-3", "claude-4", "claude-5", "claude-6", "claude-7", "claude-8", "copilot-1", "copilot-2", "copilot-3", "copilot-4", "copilot-5", "copilot-6", "copilot-7", "copilot-8", "forstaa-ai-1", "forstaa-ai-2", "forstaa-ai-3", "forstaa-ai-4", "forstaa-ai-5", "forstaa-ai-6", ...[1, 2, 3, 4, 5, 6].flatMap((n) => [`forstaa-ai-chatgpt-${n}`, `forstaa-ai-copilot-${n}`])]);
 
 type Tool = "chatgpt" | "claude" | "copilot";
