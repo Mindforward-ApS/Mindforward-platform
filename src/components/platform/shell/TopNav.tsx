@@ -13,7 +13,7 @@ import { TopSearch } from "./TopSearch";
 import { Velkomst } from "@/components/platform/oversigt/Velkomst";
 import {
   ArrowUpIcon, BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
-  QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, LockSimpleIcon, ChartLineUpIcon, UsersIcon, type Icon,
+  QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, LockSimpleIcon, ChartLineUpIcon, type Icon,
 } from "@phosphor-icons/react";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -31,9 +31,9 @@ const MORE: Item[] = [
   ...(LEADERBOARD_ENABLED ? [{ href: "/leaderboard", label: "Leaderboard", Icon: RankingIcon }] : []),
 ];
 // Company admins only (Marco 2026-12-11): the admin dashboard and Mit hold in the sidebar, not under Indstillinger.
+// One item: Mit hold and Rapport are tabs inside the admin dashboard (Marco 2026-12-11).
 const ADMIN: Item[] = [
-  { href: "/virksomhed", label: "Admin-dashboard", Icon: ChartLineUpIcon },
-  { href: "/hold", label: "Mit hold", Icon: UsersIcon },
+  { href: "/virksomhed", label: "Admin-dashboard", Icon: ChartLineUpIcon, also: ["/hold"] },
 ];
 const ACCOUNT: Item[] = [
   { href: "/konto", label: "Indstillinger", Icon: GearSixIcon, also: ["/profil"] },

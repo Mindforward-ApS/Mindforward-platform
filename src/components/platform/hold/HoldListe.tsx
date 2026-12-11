@@ -6,6 +6,7 @@
 // example behaviour (marked "Eksempeldata"); nothing is sent.
 import Link from "next/link";
 import { InviteButton } from "@/components/platform/shell/InviteButton";
+import { AdminTabs } from "@/components/platform/shell/AdminTabs";
 import { useMemo, useState } from "react";
 import { BellRingingIcon, CaretDownIcon, CaretUpIcon, CheckIcon, DownloadSimpleIcon, EnvelopeSimpleIcon, LockSimpleIcon, MagnifyingGlassIcon, SparkleIcon, XIcon } from "@phosphor-icons/react";
 import { Demo } from "@/components/platform/ui";
@@ -105,7 +106,7 @@ function BulkBtn({ b, label, list, dark, small }: { b: Bulk; label: string; list
 function Header({ sub }: { sub: string }) {
   return (
     <header className="flex flex-wrap items-end justify-between gap-3 px-1 pt-1">
-      <div><h1 className="text-[28px] font-semibold leading-none tracking-[-0.025em] text-heading">Mit hold</h1><p className="mt-1.5 text-[12.5px] text-pf-muted">{sub}</p></div>
+      <div><AdminTabs /><h1 className="mt-4 text-[28px] font-semibold leading-none tracking-[-0.025em] text-heading">Mit hold</h1><p className="mt-1.5 text-[12.5px] text-pf-muted">{sub}</p></div>
       <div className="flex items-center gap-2"><Link href="/virksomhed/rapport" className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-pf-white px-3.5 text-[12.5px] font-medium text-heading hover:bg-[var(--pf-f3eeeb)]"><DownloadSimpleIcon size={14} />Eksportér</Link><InviteButton isCompanyAdmin trigger={{ label: "Inviter", className: "inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3.5 text-[12.5px] font-semibold text-pf-white", style: { background: INK } }} /></div>
     </header>
   );
