@@ -5,10 +5,14 @@ const DAYS = ["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"];
 export function StreakKort({ streak, week }: { streak: number; week: boolean[] }) {
   return (
     <section data-gami data-tour="streak" aria-label="Dage i træk" className="flex items-center gap-4 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3 [@media(max-height:800px)]:py-2">
-      <div className="flex shrink-0 items-center gap-2.5">
-        <img src="/img/flamme.webp" alt="" className="h-8 w-auto" />
-        {/* Number and words on one line, centred on the flame (Marco 2026-12-12: "står helt skævt"). */}
-        <span className="flex items-baseline gap-1.5 whitespace-nowrap"><b className="text-[24px] leading-none font-bold tabular-nums">{streak}</b><span className="text-[13px] font-medium text-heading/65">{streak === 1 ? "dag" : "dage"} i træk</span></span>
+      {/* Built like a day column (Marco 2026-12-12): flame and number on the flames' line, "dage i træk" on the
+          days' line, centred in its own space. */}
+      <div className="flex shrink-0 flex-col items-center gap-1 px-1">
+        <span className="flex h-5 items-center gap-1.5">
+          <img src="/img/flamme.webp" alt="" className="h-5 w-auto" />
+          <b className="text-[20px] leading-none font-bold tabular-nums">{streak}</b>
+        </span>
+        <span className="text-[10.5px] font-semibold whitespace-nowrap text-heading/70">{streak === 1 ? "dag" : "dage"} i træk</span>
       </div>
       <ul className="flex min-w-0 flex-1 justify-between border-l border-[#141416]/10 pl-4" aria-label="Denne uge">
         {DAYS.map((d, i) => (
