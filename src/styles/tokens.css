@@ -757,7 +757,7 @@ html[data-gami="off"] [data-gami] { display: none !important; }
 
 /* Folded sidebar (Marco 2026-11-30): icons only. */
 [data-slim="1"] .app-side { width: 4.5rem; }
-[data-slim="1"] .app-side nav a > span, [data-slim="1"] .app-side nav a > span + span, [data-slim="1"] .app-side > div:first-child > div, [data-slim="1"] .app-side .mt-auto { display: none; }
+[data-slim="1"] .app-side nav a > span, [data-slim="1"] .app-side nav a > span + span, [data-slim="1"] .app-side > div:first-child > div { display: none; }
 [data-slim="1"] .app-side nav a { justify-content: center; padding-inline: 0; }
 [data-slim="1"] .app-side { overflow-x: hidden; }
 /* Top bar icons are hidden on the dashboard, where the profile panel has them (Marco 2026-11-30). */
