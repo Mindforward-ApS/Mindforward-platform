@@ -6,7 +6,8 @@ import { Hjaelp } from "@/components/platform/hjaelp/Hjaelp";
 import { Button } from "@/components/ui/primitives";
 import { format, getMessages } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
-import { excerpt, helpArticleUrl, helpIndex } from "@/server/support/help";
+import { db } from "@/server/db";
+import { helpArticleUrl, helpIndex } from "@/server/support/help";
 
 // Help center (docs/08 § 5). Signed out: the public article list + full-text search (?q=), no personal data.
 // Signed in: the platform Hjælpecenter (Marco 2026-11-30) inside the app frame, fed by the same articles; the top
@@ -66,21 +67,18 @@ async function Search({ searchParams }: { searchParams: Promise<{ q?: string | s
   return <SearchForm defaultValue={(Array.isArray(raw) ? raw[0] : raw)?.slice(0, 200)} />;
 }
 
-// No certificates in the platform yet, so that article stays out of the signed-in lists.
-const HIDDEN_IN_APP = new Set(["certifikat"]);
-
 async function Gate({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
   const ctx = await getAuthContext();
   if (!ctx) return <PublicHelp sp={sp} />;
   const raw = (await sp).q;
   const q = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 200) ?? "";
-  const articles = helpIndex()
-    .all()
-    .filter((a) => !HIDDEN_IN_APP.has(a.slug))
-    .map((a) => ({ slug: a.slug, title: a.title, excerpt: excerpt(a.body), keywords: a.keywords }));
+  // Employees in a company get no subscription help (Marco 2026-12-10).
+  const orgId = ctx.session.activeOrganizationId;
+  const m = orgId ? await db().membership.findFirst({ where: { userId: ctx.user.id, organizationId: orgId, deactivatedAt: null }, select: { role: true, organization: { select: { type: true } } } }) : null;
+  const employee = m?.organization.type === "BUSINESS" && m.role === "LEARNER";
   return (
     <div data-pf-cream>
-      <Hjaelp articles={articles} initialQuery={q} />
+      <Hjaelp initialQuery={q} employee={employee} />
     </div>
   );
 }

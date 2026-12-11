@@ -1,15 +1,13 @@
 "use client";
 
-// Hjælpecenter (Marco 2026-11-30, his own design): a brown banner with search, quick chips and Miwa; six topic tiles;
-// then popular guides, frequent questions and a right column with support and status. The search filters guides,
-// questions and the real help articles (content/help) on the page. Only the question list scrolls, inside its card.
+// Hjælpecenter (Marco 2026-11-30, his own design): a brown banner with search, quick chips and Miwa; then popular guides,
+// frequent questions and a right column with support and status. No topic tiles and no links to the old help articles
+// (Marco 2026-12-11): every link goes to the real page in the platform. The search filters guides and questions.
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  ArrowRightIcon, CaretDownIcon, CaretRightIcon, CreditCardIcon, GearIcon, GraduationCapIcon,
-  MagicWandIcon, MagnifyingGlassIcon, MegaphoneIcon, PaperPlaneTiltIcon, StackIcon,
-  UsersThreeIcon, XIcon,
+  ArrowRightIcon, CaretDownIcon, CaretRightIcon, MagnifyingGlassIcon, MegaphoneIcon, PaperPlaneTiltIcon, XIcon,
 } from "@phosphor-icons/react";
 
 export interface HelpArticleLite { slug: string; title: string; excerpt: string; keywords: string[] }
@@ -18,28 +16,20 @@ const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 
-const CHIPS = ["Kom i gang", "Forløb", "Øvemiljø", "Teams", "Abonnement"];
-const TOPICS = [
-  { Icon: GraduationCapIcon, t: "Kom i gang", d: "Få en hurtig introduktion til Mindforward.", href: "/hjaelp/kom-i-gang" },
-  { Icon: StackIcon, t: "Forløb & læring", d: "Alt om forløb, moduler, øvelser og point.", href: "/hjaelp/point-og-bestaaet" },
-  { Icon: UsersThreeIcon, t: "Teams & organisationer", d: "Invitér kolleger og administrér adgang.", href: "/hjaelp/invitationer" },
-  { Icon: MagicWandIcon, t: "AI-funktioner", d: "Lær at bruge Spørg Miwa og Øvemiljø.", href: "/hjaelp/sandkassen" },
-  { Icon: CreditCardIcon, t: "Abonnement & betaling", d: "Planer, fakturaer og betaling.", href: "/hjaelp/betaling-fejlede" },
-  { Icon: GearIcon, t: "Teknik & fejl", d: "Løs almindelige problemer og få teknisk hjælp.", href: "/hjaelp/log-ind" },
-];
+const CHIPS = ["Kom i gang", "Kurser", "Øvemiljø", "Teams", "Abonnement"];
 const GUIDES = [
-  { t: "Kom i gang med Mindforward", s: "En hurtig gennemgang af platformen.", img: "/img/guides/kom-i-gang.webp", dur: "3:24", href: "/hjaelp/kom-i-gang", k: "kom i gang start platform niveautest plan" },
-  { t: "Sådan gennemfører du et forløb", s: "Fra første modul til bestået.", img: "/img/guides/gennemfoer-forloeb.webp", dur: "5:10", href: "/hjaelp/point-og-bestaaet", k: "forløb modul moduler point bestået øvelser" },
-  { t: "Opret og brug dit team", s: "Invitér kolleger og følg jeres udvikling.", img: "/img/guides/team.webp", dur: "4:32", href: "/hjaelp/invitationer", k: "team teams kolleger invitation medarbejdere organisation" },
-  { t: "Sådan bruger du Spørg Miwa", s: "Få bedre svar og lær hurtigere.", img: "miwa", dur: "6:08", href: "/miwa", k: "miwa spørg miwa ai hjælp" },
+  { t: "Kom i gang med Mindforward", s: "En hurtig gennemgang af platformen.", img: "/img/guides/kom-i-gang.webp", dur: "3:24", href: "/hjem?tur=1", k: "kom i gang start platform rundvisning" },
+  { t: "Sådan gennemfører du et forløb", s: "Fra første modul til bestået.", img: "/img/guides/gennemfoer-forloeb.webp", dur: "5:10", href: "/forloeb", k: "forløb kurser kursus modul moduler lektion quiz øvelser" },
+  { t: "Opret og brug dit team", s: "Invitér kolleger og følg jeres udvikling.", img: "/img/guides/team.webp", dur: "4:32", href: "/konto?fane=teams", k: "team teams kolleger invitation medarbejdere organisation" },
+  { t: "Sådan bruger du Spørg Miwa", s: "Få bedre svar og lær hurtigere.", img: "miwa", dur: "6:08", href: "", miwa: true, k: "miwa spørg miwa ai hjælp chat" },
 ];
-const FAQ = [
-  { q: "Hvordan opretter jeg en konto?", a: "Du får en konto, når du køber adgang, eller når din virksomhed inviterer dig. Du logger ind med et login-link på mail eller med Microsoft eller Google. Der er ingen adgangskode.", href: "/hjaelp/log-ind", k: "konto login log ind adgangskode kom i gang" },
-  { q: "Hvordan får jeg adgang til forløb?", a: "Tag niveautesten, så får du en personlig læringsplan med de moduler, der passer til dit niveau. Dine forløb finder du under Forløb i menuen.", href: "/hjaelp/kom-i-gang", k: "forløb adgang niveautest plan kom i gang" },
-  { q: "Kan jeg bruge Mindforward på mobil?", a: "Ja. Læsning, quizzer, niveautest og din plan virker på mobilen. Opgaver i øvemiljøet kræver en computer.", href: "/hjaelp/kom-i-gang", k: "mobil telefon app tablet" },
-  { q: "Hvordan fungerer øvemiljøet?", a: "Øvemiljøet er en fiktiv virksomhed, Nordlys Logistik ApS, hvor du øver dig med AI-værktøjer uden at røre rigtige data. Intet sendes til rigtige tjenester.", href: "/hjaelp/sandkassen", k: "øvemiljø sandkasse øvemodel øvelser ai" },
-  { q: "Hvordan opsiger jeg mit abonnement?", a: "Gå til Konto → Abonnement og klik på Opsig abonnement. Der er ingen binding, og du beholder adgangen resten af den periode, du har betalt for.", href: "/hjaelp/opsig-abonnement", k: "abonnement opsige betaling" },
-  { q: "Hvordan inviterer jeg mit team?", a: "Ejeren og administratorer inviterer under Virksomhed → Medarbejdere. Den inviterede får en mail med et link, og hver aktiv medarbejder bruger én plads.", href: "/hjaelp/invitationer", k: "team teams invitere kolleger medarbejdere pladser organisation" },
+const FAQ: { q: string; a: string; href?: string; k: string; billing?: boolean }[] = [
+  { q: "Hvordan opretter jeg en konto?", a: "Du får en konto, når din virksomhed inviterer dig, eller når du køber adgang. Du logger ind med en 6-cifret kode, vi sender på mail. Der er ingen adgangskode.", href: "/konto", k: "konto oprette login log ind kode mail adgangskode" },
+  { q: "Hvordan får jeg adgang til kurser?", a: "Dine kurser ligger under Kurser i menuen. Du ser Forstå AI og kurset til det AI-værktøj, du bruger.", href: "/forloeb", k: "forløb kurser kursus adgang moduler" },
+  { q: "Kan jeg bruge Mindforward på mobil?", a: "Ja. Lektioner, quizzer og dit dashboard virker på mobilen. Opgaver i øvemiljøet kræver en computer.", k: "mobil telefon app tablet" },
+  { q: "Hvordan fungerer øvemiljøet?", a: "Øvemiljøet er en fiktiv virksomhed, Nordlys Logistik ApS, hvor du øver dig med AI uden at røre rigtige data. Intet sendes til rigtige tjenester.", href: "/sandkasse", k: "øvemiljø sandkasse øvemodel nordlys øve" },
+  { q: "Hvordan opsiger jeg mit abonnement?", a: "Gå til Indstillinger → Abonnement og vælg Opsig abonnement. Der er ingen binding, og du beholder adgangen resten af den periode, du har betalt for.", href: "/konto?fane=abonnement", k: "abonnement opsige betaling", billing: true },
+  { q: "Hvordan inviterer jeg mit team?", a: "Ejeren og administratorer inviterer fra Mit hold med knappen Inviter. Den inviterede får en mail, og hver aktiv medarbejder bruger én plads.", href: "/hold", k: "team teams invitere kolleger medarbejdere hold" },
 ];
 
 const norm = (s: string) => s.toLowerCase().normalize("NFC");
@@ -59,25 +49,19 @@ function Head({ t, more, onMore }: { t: string; more?: string; onMore?: () => vo
   );
 }
 
-export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]; initialQuery: string }) {
+export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArticleLite[]; initialQuery: string; employee?: boolean }) {
   const [query, setQuery] = useState(initialQuery);
   const [open, setOpen] = useState<number | null>(null);
-  const [all, setAll] = useState(false);
 
   const q = query.trim();
   const guides = q ? GUIDES.filter((g) => hit(q, g.t, g.s, g.k)) : GUIDES;
-  const faq = FAQ.map((f, i) => ({ ...f, i })).filter((f) => !q || hit(q, f.q, f.a, f.k));
-  const extra = all ? articles : q ? articles.filter((a) => hit(q, a.title, a.excerpt, a.keywords.join(" "))) : [];
+  // Employees in a company never see subscription help (Marco 2026-12-10).
+  const faq = FAQ.map((f, i) => ({ ...f, i })).filter((f) => !(employee && f.billing) && (!q || hit(q, f.q, f.a, f.k)));
+  const chips = employee ? CHIPS.filter((c) => c !== "Abonnement") : CHIPS;
 
   function search(v: string) {
     setQuery(v);
-    setAll(false);
     setOpen(null);
-  }
-  function showAll() {
-    setQuery("");
-    setOpen(null);
-    setAll(true);
   }
 
   return (
@@ -97,27 +81,13 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
           </form>
           <div className="mt-3.5 flex items-center gap-2">
             <span className="mr-1 text-[13.5px] font-medium text-pf-white/80">Populære:</span>
-            {CHIPS.map((c) => {
+            {chips.map((c) => {
               const on = norm(q) === norm(c);
               return <button key={c} type="button" onClick={() => search(on ? "" : c)} aria-pressed={on} className={`inline-flex h-9 shrink-0 items-center rounded-[8px] border px-3.5 text-[13px] font-semibold transition ${on ? "border-transparent bg-[#ffe9da] text-[#d9541e]" : "border-pf-white/25 hover:bg-pf-white/10"}`}>{c}</button>;
             })}
           </div>
         </div>
         <Image src="/img/chat-robot.webp" alt="Miwa" width={256} height={256} priority className="absolute top-1/2 right-[5%] h-[150px] w-auto -translate-y-1/2 drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
-      </section>
-
-      {/* Topics */}
-      <section className="shrink-0">
-        <Head t="Udforsk hjælp efter emne" more="Se alle emner" onMore={showAll} />
-        <div className="mt-2 grid grid-cols-6 gap-3">
-          {TOPICS.map(({ t, d, href }) => (
-            // No icons (Marco 2026-12-10): title and line only, so the cards are lower and the page ends with a gap.
-            <Link key={t} href={href} className="group relative rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-4 pr-3.5 transition hover:-translate-y-px hover:border-[#141416]/30">
-              <b className="block whitespace-nowrap text-[14px] font-bold tracking-[-0.01em]">{t}</b>
-              <span className="mt-0.5 block text-[12px] leading-snug text-heading/65">{d}</span>
-            </Link>
-          ))}
-        </div>
       </section>
 
       {/* Guides, questions, support */}
@@ -130,7 +100,7 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
             <ul className="flex flex-1 flex-col">
               {guides.map((g) => (
                 <li key={g.t} className="flex min-h-[64px] flex-1 border-t border-[#f0f0f2] first:border-0">
-                  <Link href={g.href} className="group flex flex-1 items-center gap-4 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
+                  <Link href={g.miwa ? "/hjaelp" : g.href} onClick={g.miwa ? (e) => { e.preventDefault(); window.dispatchEvent(new Event("mf-miwa")); } : undefined} className="group flex flex-1 items-center gap-4 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
                     <span className="relative h-[64px] w-[112px] shrink-0 overflow-hidden rounded-[10px]" style={g.img === "miwa" ? { background: BROWN } : undefined}>
                       {g.img === "miwa"
                         ? <Image src="/img/chat-robot.webp" alt="" width={128} height={128} className="absolute top-1/2 left-1/2 h-[52px] w-auto -translate-x-1/2 -translate-y-1/2" />
@@ -149,12 +119,12 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
         </section>
 
         <section className="flex min-h-0 flex-col">
-          <Head t={all ? "Alle hjælpeartikler" : "Ofte stillede spørgsmål"} more={all ? "Vis færre" : undefined} onMore={() => setAll(false)} />
+          <Head t="Ofte stillede spørgsmål" />
           <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-1 [scrollbar-width:none]`}>
-            <p className="sr-only" aria-live="polite">{q ? `${faq.length + extra.length} svar på ${q}` : ""}</p>
+            <p className="sr-only" aria-live="polite">{q ? `${faq.length} svar på ${q}` : ""}</p>
             {/* The questions share the card's height equally (Marco 2026-12-10). */}
             <ul className="flex flex-1 flex-col">
-              {!all && faq.map((f) => {
+              {faq.map((f) => {
                 const isOpen = open === f.i;
                 return (
                   <li key={f.q} className="flex min-h-[42px] flex-1 flex-col justify-center border-t border-[#f0f0f2] first:border-0">
@@ -165,23 +135,15 @@ export function Hjaelp({ articles, initialQuery }: { articles: HelpArticleLite[]
                     {isOpen && (
                       <div id={`hj-a${f.i}`} className="-mt-1 px-1 pb-4 text-[13.5px] leading-relaxed text-heading/75">
                         <p>{f.a}</p>
-                        <Link href={f.href} className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#d9541e] hover:underline">Læs mere<ArrowRightIcon size={12} weight="bold" /></Link>
+                        {f.href && <Link href={f.href} className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-heading hover:underline">Gå til siden<ArrowRightIcon size={12} weight="bold" /></Link>}
                       </div>
                     )}
                   </li>
                 );
               })}
-              {extra.map((a) => (
-                <li key={a.slug} className="border-t border-[#f0f0f2] first:border-0">
-                  <Link href={`/hjaelp/${a.slug}`} className="flex min-h-[58px] items-center gap-3 px-1 py-2 text-left text-[14.5px] font-medium hover:text-[#d9541e]">
-                    <span className="flex-1">{a.title}</span>
-                    <CaretRightIcon size={16} weight="bold" className="shrink-0" />
-                  </Link>
-                </li>
-              ))}
             </ul>
-            {q && faq.length + extra.length === 0 && (
-              <p className="px-1 py-6 text-[13.5px] text-heading/60">Ingen svar på “{q}”. <Link href="/miwa" className="font-semibold text-[#d9541e] hover:underline">Spørg Miwa</Link> eller kontakt support.</p>
+            {q && faq.length === 0 && (
+              <p className="px-1 py-6 text-[13.5px] text-heading/60">Ingen svar på “{q}”. <button type="button" onClick={() => window.dispatchEvent(new Event("mf-miwa"))} className="font-semibold text-heading underline underline-offset-2">Spørg Miwa</button> eller kontakt support.</p>
             )}
           </div>
         </section>
