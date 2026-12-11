@@ -71,7 +71,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
           : { planName: "Pro", statusName: "Aktiv", endDate: "Alle funktioner", business: sub.org.type === "BUSINESS", demo: true })}
         start={sp.fane}
         sektioner={{
-          betaling: canSeePayments ? <Betaling data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} /> : null,
+          betaling: canSeePayments ? <Betaling data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} manageHref={active?.organization.type === "BUSINESS" ? "/virksomhed/abonnement" : "/konto/abonnement"} /> : null,
           organisation: (
           <Card
             title={t.organization.title}
@@ -80,7 +80,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
             footer={
               <>
                 {isBusinessAdmin && (
-                  <ButtonLink href="/virksomhed/medarbejdere" variant="ghost" icon="users">
+                  <ButtonLink href="/hold" variant="ghost" icon="users">
                     {t.members}
                   </ButtonLink>
                 )}

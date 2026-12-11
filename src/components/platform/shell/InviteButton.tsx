@@ -11,7 +11,8 @@ import { inviteMembers } from "@/app/(org-admin)/virksomhed/medarbejdere/actions
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const SHARE_URL = "https://mindforward.dk";
 
-export function InviteButton({ isCompanyAdmin }: { isCompanyAdmin: boolean }) {
+/** `trigger`: a page's own button look (e.g. Inviter on Mit hold) instead of the sidebar button. */
+export function InviteButton({ isCompanyAdmin, trigger }: { isCompanyAdmin: boolean; trigger?: { className: string; style?: React.CSSProperties; label: string } }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [state, action, pending] = useActionState(inviteMembers, null);
@@ -35,9 +36,13 @@ export function InviteButton({ isCompanyAdmin }: { isCompanyAdmin: boolean }) {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-pf-white/15 text-[0.8125rem] font-bold text-pf-white/85 transition hover:border-pf-white/35 hover:text-pf-white">
-        <UserPlusIcon size={16} weight="bold" />Inviter en kollega eller ven
-      </button>
+      {trigger ? (
+        <button type="button" onClick={() => setOpen(true)} className={trigger.className} style={trigger.style}><UserPlusIcon size={14} />{trigger.label}</button>
+      ) : (
+        <button type="button" onClick={() => setOpen(true)} className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-pf-white/15 text-[0.8125rem] font-bold text-pf-white/85 transition hover:border-pf-white/35 hover:text-pf-white">
+          <UserPlusIcon size={16} weight="bold" />Inviter en kollega eller ven
+        </button>
+      )}
       {open && (
         <div className="fixed inset-0 z-[60] grid place-items-center bg-[rgba(26,15,12,.45)] p-4 backdrop-blur-[2px]" onClick={() => setOpen(false)}>
           <div role="dialog" aria-modal="true" aria-labelledby="invite-title" onClick={(e) => e.stopPropagation()} className="w-full max-w-[460px] rounded-[10px] bg-pf-white p-6 text-heading shadow-[0_30px_80px_-30px_rgba(26,15,12,.6)]">

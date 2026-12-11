@@ -28,7 +28,7 @@ function BrandMark({ brand, dark }: { brand: string; dark: boolean }) {
 const STATUS = { betalt: "bg-[#d8f1e3] text-[#2f9b67]", afventer: "bg-[#fff1c2] text-[#a77d00]", fejlet: "bg-[#fbe1d6] text-[var(--coral)]" } as const;
 const LABEL = { betalt: "Betalt", afventer: "Afventer", fejlet: "Fejlet" } as const;
 
-export function Betaling({ data, photo }: { data: PaymentOverview | null; photo?: string | null }) {
+export function Betaling({ data, photo, manageHref = "/konto/abonnement" }: { data: PaymentOverview | null; photo?: string | null; manageHref?: string }) {
   const demo = !data || data.cards.length === 0;
   const d = demo ? EXAMPLE : data;
   const kr = (n: number, c: string) => new Intl.NumberFormat("da-DK", { style: "currency", currency: c }).format(n);
@@ -36,7 +36,7 @@ export function Betaling({ data, photo }: { data: PaymentOverview | null; photo?
     <section className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-4">
       <div className="flex h-7 items-center justify-between">
         <h2 className="flex items-center gap-2.5 text-[17px] font-bold"><CreditCardIcon size={22} />Betalingsmetoder {demo && <Demo />}</h2>
-        <Link href="/konto/abonnement" aria-label="Administrér betaling" className="grid size-8 place-items-center rounded-full text-heading hover:bg-[var(--pf-f3eeeb)]"><DotsThreeVerticalIcon size={18} weight="bold" /></Link>
+        <Link href={manageHref} aria-label="Administrér betaling" className="grid size-8 place-items-center rounded-full text-heading hover:bg-[var(--pf-f3eeeb)]"><DotsThreeVerticalIcon size={18} weight="bold" /></Link>
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {d.cards.map((c, i) => {
@@ -60,7 +60,7 @@ export function Betaling({ data, photo }: { data: PaymentOverview | null; photo?
 
       <div className="mt-6 flex items-center justify-between">
         <h3 className="text-[16px] font-bold">Betalinger</h3>
-        <Link href="/konto/abonnement" className="inline-flex items-center gap-0.5 text-[13px] font-semibold hover:underline">Se alle <CaretRightIcon size={13} weight="bold" /></Link>
+        <Link href={manageHref} className="inline-flex items-center gap-0.5 text-[13px] font-semibold hover:underline">Se alle <CaretRightIcon size={13} weight="bold" /></Link>
       </div>
       <ul className="mt-2 divide-y divide-[var(--pf-f3eeeb)] border-t border-[var(--pf-f3eeeb)]">
         {d.payments.map((p) => (
@@ -72,7 +72,7 @@ export function Betaling({ data, photo }: { data: PaymentOverview | null; photo?
           </li>
         ))}
       </ul>
-      <Link href="/konto/abonnement" className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#d9541e] hover:underline">Skift kort eller abonnement <ArrowRightIcon size={13} weight="bold" /></Link>
+      <Link href={manageHref} className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#d9541e] hover:underline">Skift kort eller abonnement <ArrowRightIcon size={13} weight="bold" /></Link>
     </section>
   );
 }

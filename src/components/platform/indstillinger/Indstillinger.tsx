@@ -290,8 +290,8 @@ function Integrationer() {
       <CardHead Icon={LinkIcon} title="Integrationer" />
       <p className="mt-1 text-[13px] text-heading/60">Fortæl hvilke systemer I bruger, så viser vi de forbindelser, der passer til jer.</p>
       <div className="mt-2 divide-y divide-[#f0f0f2]">
-        <LinkRow href="/profil/systemer" t="Jeres systemer" s="Vælg de systemer, I arbejder i" />
-        <LinkRow href="/profil/anbefalinger" t="Anbefalede forbindelser" s="Forbindelser til jeres AI-værktøjer" />
+        <LinkRow href="/playbook/connectors?vis=alle" t="Jeres systemer" s="Se alle forbindelser i Playbook" />
+        <LinkRow href="/playbook/connectors" t="Anbefalede forbindelser" s="Forbindelser til jeres AI-værktøjer" />
       </div>
     </section>
   );

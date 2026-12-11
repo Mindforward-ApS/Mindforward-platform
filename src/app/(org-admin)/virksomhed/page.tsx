@@ -38,9 +38,9 @@ async function Content() {
   const trialDays = sub?.status === "TRIALING" && sub.trialEnd ? Math.max(0, Math.ceil((sub.trialEnd.getTime() - now.getTime()) / 86_400_000)) : null;
   const checklist: [string, boolean, string][] = [
     [t.checklist.dpa, o.organization.dpaAcceptedAt !== null, "/virksomhed/databehandleraftale"],
-    [t.checklist.track, o.anyTrackChosen, "/virksomhed/medarbejdere"],
-    [t.checklist.invite, o.anyInvitationSent, "/virksomhed/medarbejdere"],
-    [t.checklist.tryModule, o.actorTriedModule, "/moduler"],
+    [t.checklist.track, o.anyTrackChosen, "/hold"],
+    [t.checklist.invite, o.anyInvitationSent, "/hold"],
+    [t.checklist.tryModule, o.actorTriedModule, "/forloeb"],
     [t.checklist.policy, o.organization.aiPolicyUrl !== null, "/virksomhed/rapport"],
   ];
   const doneCount = checklist.filter(([, done]) => done).length;
@@ -127,7 +127,7 @@ async function Content() {
         <Panel
           title={t.responsiblesTitle}
           actions={
-            <TextLink href="/virksomhed/medarbejdere" className="text-body-sm">
+            <TextLink href="/hold" className="text-body-sm">
               {t.allMembers}
             </TextLink>
           }
@@ -159,7 +159,7 @@ export default function OverviewPage() {
       title={t.title}
       lead={t.lead}
       actions={
-        <ButtonLink href="/virksomhed/medarbejdere#inviter" icon="plus" className="rounded-full">
+        <ButtonLink href="/hold" icon="plus">
           {t.inviteCta}
         </ButtonLink>
       }
