@@ -146,7 +146,7 @@ export function Praestationer({ data, kurser, certs }: { data: PraestationerData
       </section>
 
       {/* Certifikater (Marco 2026-12-09, was "Dine forløb"): one card per certificate, the same cards as Mine kurser. */}
-      <div className="flex min-h-0 min-w-0 flex-col">
+      <div id="certifikater" className="flex min-h-0 min-w-0 scroll-mt-4 flex-col">
         <CertifikatBoks kurser={kurser} certs={certs} />
       </div>
 
