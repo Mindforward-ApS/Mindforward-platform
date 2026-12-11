@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  ArrowRightIcon, CaretDownIcon, ChatCircleDotsIcon, EnvelopeSimpleIcon, MagnifyingGlassIcon, XIcon,
+  ArrowRightIcon, CaretDownIcon, HeadsetIcon, EnvelopeSimpleIcon, MagnifyingGlassIcon, XIcon,
 } from "@phosphor-icons/react";
 
 export interface HelpArticleLite { slug: string; title: string; excerpt: string; keywords: string[] }
@@ -163,7 +163,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
           <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col p-5`}>
             <p className="text-[14px] text-heading/75">Vores supportteam er klar til at hjælpe. Vi svarer typisk inden for 1 hverdag.</p>
             <div className="mt-4 flex flex-col gap-2.5">
-              <Link href="/konto/support" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] text-[14.5px] font-semibold text-pf-white" style={{ background: ORANGE }}><ChatCircleDotsIcon size={17} weight="fill" />Kontakt support</Link>
+              <Link href="/konto/support" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] text-[14.5px] font-semibold text-pf-white" style={{ background: ORANGE }}><HeadsetIcon size={18} weight="fill" />Kontakt support</Link>
               <button type="button" onClick={() => setMail((m) => !m)} aria-expanded={mail} className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] border border-[var(--pf-ebe4e0)] bg-pf-white text-[14px] font-semibold transition hover:border-[#141416]/30"><EnvelopeSimpleIcon size={17} />Send mail</button>
             </div>
             {mail && (
