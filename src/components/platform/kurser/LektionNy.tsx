@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretRightIcon, CheckIcon, LightbulbIcon, PlayIcon, XIcon } from "@phosphor-icons/react";
 import { useCalm } from "@/components/platform/gamification/store";
-import { ACCENT_TEXT, ORANGE_AA } from "@/components/platform/gamification/tokens";
+import { ACCENT_TEXT } from "@/components/platform/gamification/tokens";
 import { SofiaFigur, type SofiaMoment } from "@/components/platform/lektionsflow/SofiaFigur";
 import { TutorBubble } from "@/components/platform/lektionsflow/parts";
 import type { LektionView, ViewProev } from "@/server/kurser/lektion";
@@ -19,6 +19,7 @@ import { markerGennemfoert } from "./kursus-fremdrift";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const LINE = "var(--pf-ebe4e0)";
+const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
 type Step = { kind: "block"; i: number; label: string } | { kind: "quiz"; label: string } | { kind: "done"; label: string };
 type Outcome = "selv" | "hint" | "loesning";
@@ -120,7 +121,7 @@ export function LektionNy({ v }: { v: LektionView }) {
   const go = (d: number) => setAt((a) => Math.min(steps.length - 1, Math.max(0, a + d)));
 
   return (
-    <div className="flex flex-col gap-3 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
+    <div className="flex flex-col gap-3 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
       <div className="flex shrink-0 flex-wrap items-center gap-3">
         <nav aria-label="Brødkrummer" className="min-w-0 flex-1">
           <ol className="flex min-w-0 items-center gap-2 text-[14px] font-medium">
@@ -184,14 +185,15 @@ export function LektionNy({ v }: { v: LektionView }) {
         <TutorBubble line={line} />
       </div>
 
-      <div className="flex shrink-0 items-center gap-3 rounded-[10px] border bg-pf-white px-3 py-2.5" style={{ borderColor: LINE }}>
+      {/* Bottom bar in the platform look (Marco 2026-12-11): no box, buttons in the button family. */}
+      <div className="flex shrink-0 items-center gap-3">
         {at > 0 && step.kind !== "done" ? (
-          <button type="button" onClick={() => go(-1)} className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+          <button type="button" onClick={() => go(-1)} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
             <ArrowLeftIcon size={15} weight="bold" aria-hidden />
             Tilbage
           </button>
         ) : (
-          <Link href={v.course.href} className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+          <Link href={v.course.href} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
             <ArrowLeftIcon size={15} weight="bold" aria-hidden />
             {v.course.title}
           </Link>
@@ -202,7 +204,7 @@ export function LektionNy({ v }: { v: LektionView }) {
           </p>
         </div>
         {step.kind === "done" ? (
-          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-11 items-center gap-2 rounded-[10px] px-6 text-[14px] font-semibold text-pf-white hover:brightness-110" style={{ background: ORANGE_AA }}>
+          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white hover:brightness-105" style={{ background: ORANGE }}>
             {v.next ? "Næste lektion" : "Til kurset"}
             <ArrowRightIcon size={15} weight="bold" aria-hidden />
           </Link>
@@ -212,8 +214,8 @@ export function LektionNy({ v }: { v: LektionView }) {
             onClick={() => (blocked ? setNudge((n) => n + 1) : go(1))}
             aria-disabled={blocked ? true : undefined}
             aria-describedby={blocked ? "ln-reason" : undefined}
-            className={`inline-flex h-11 items-center gap-2 rounded-[10px] px-6 text-[14px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-110"}`}
-            style={{ background: ORANGE_AA }}
+            className={`inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-105"}`}
+            style={{ background: ORANGE }}
           >
             {steps[at + 1]?.kind === "done" ? "Afslut lektionen" : "Fortsæt"}
             <ArrowRightIcon size={15} weight="bold" aria-hidden />
@@ -380,16 +382,16 @@ function Proev({ b, s, set, sandboxHref, grade }: { b: ViewProev; s: ProevState;
 
       {!s.outcome && (
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#141416] px-5 text-[14px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
+          <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#141416] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
             {choose ? "Tjek mit svar" : s.checked ? "Det er med" : s.grading ? "Sofia læser dit svar …" : s.grade ? "Få ny feedback" : "Få feedback fra Sofia"}
           </button>
           {s.hints < 2 && (
-            <button type="button" onClick={() => set({ hints: s.hints + 1 })} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[#141416]/20 px-4 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+            <button type="button" onClick={() => set({ hints: s.hints + 1 })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
               <LightbulbIcon size={15} /> Få et hint
             </button>
           )}
           {canSolution && (
-            <button type="button" onClick={() => set({ outcome: "loesning", hints: 3, pick: b.answer ?? s.pick })} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[#141416]/20 px-4 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+            <button type="button" onClick={() => set({ outcome: "loesning", hints: 3, pick: b.answer ?? s.pick })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
               Vis et eksempel på en god løsning
             </button>
           )}
