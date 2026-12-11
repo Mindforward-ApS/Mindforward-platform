@@ -21,7 +21,7 @@ import { switchOrganization } from "./actions";
 import { Retning } from "@/components/platform/indstillinger/Retning";
 import { currentTrackKey } from "@/server/platform/tracks";
 
-async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; fane?: string }> }) {
+async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; fane?: string; kort?: string }> }) {
   const m = getMessages();
   const t = m.account;
   const ctx = await guardPage(() => requireUser(), "/konto");
@@ -72,7 +72,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
           : { planName: "Pro", statusName: "Aktiv", endDate: "Alle funktioner", business: sub.org.type === "BUSINESS", demo: true })}
         start={sp.fane}
         sektioner={{
-          betaling: canSeePayments ? <Betaling data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} manageHref={active?.organization.type === "BUSINESS" ? "/virksomhed/abonnement" : "/konto/abonnement"} /> : null,
+          betaling: canSeePayments ? <Betaling notice={sp.kort === "tilfoejet" ? "tilfoejet" : sp.fejl === "kort" ? "fejl" : null} data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} manageHref={active?.organization.type === "BUSINESS" ? "/virksomhed/abonnement" : "/konto/abonnement"} /> : null,
           organisation: (
           // Platform look (Marco 2026-12-11): one white card, grey labels, buttons in the button family.
           <section className="flex flex-col rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white text-heading">
@@ -135,7 +135,7 @@ export default function AccountPage(props: PageProps<"/konto">) {
   return (
     <div data-pf-cream>
       <Suspense>
-        <Content searchParams={props.searchParams as Promise<{ fejl?: string; fane?: string }>} />
+        <Content searchParams={props.searchParams as Promise<{ fejl?: string; fane?: string; kort?: string }>} />
       </Suspense>
     </div>
   );

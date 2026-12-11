@@ -1,7 +1,8 @@
 // Betalingsmetoder (Marco 2026-11-30, after his "Payment Methods" reference): the saved card(s) as real-looking cards
 // with the card brand, last 4 digits and expiry from Stripe, and the latest payments under them. The full card number
 // is never available (Stripe only gives the last 4). Without Stripe data: an example, marked "Eksempeldata".
-import { ArrowRightIcon, CaretRightIcon, CreditCardIcon, DotsThreeVerticalIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon, CaretRightIcon, CreditCardIcon, DotsThreeVerticalIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
+import { addCard } from "@/app/(learner)/konto/abonnement/actions";
 import Image from "next/image";
 import Link from "next/link";
 import { Demo } from "@/components/platform/ui";
@@ -28,7 +29,7 @@ function BrandMark({ brand, dark }: { brand: string; dark: boolean }) {
 const STATUS = { betalt: "bg-[#d8f1e3] text-[#2f9b67]", afventer: "bg-[#fff1c2] text-[#a77d00]", fejlet: "bg-[#fbe1d6] text-[var(--coral)]" } as const;
 const LABEL = { betalt: "Betalt", afventer: "Afventer", fejlet: "Fejlet" } as const;
 
-export function Betaling({ data, photo, manageHref = "/konto/abonnement" }: { data: PaymentOverview | null; photo?: string | null; manageHref?: string }) {
+export function Betaling({ data, photo, manageHref = "/konto/abonnement", notice }: { data: PaymentOverview | null; photo?: string | null; manageHref?: string; notice?: "tilfoejet" | "fejl" | null }) {
   const demo = !data || data.cards.length === 0;
   const d = demo ? EXAMPLE : data;
   const kr = (n: number, c: string) => new Intl.NumberFormat("da-DK", { style: "currency", currency: c }).format(n);
@@ -36,8 +37,21 @@ export function Betaling({ data, photo, manageHref = "/konto/abonnement" }: { da
     <section className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-4">
       <div className="flex h-7 items-center justify-between">
         <h2 className="flex items-center gap-2.5 text-[17px] font-bold"><CreditCardIcon size={22} />Betalingsmetoder {demo && <Demo />}</h2>
-        <Link href={manageHref} aria-label="Administrér betaling" className="grid size-8 place-items-center rounded-full text-heading hover:bg-[var(--pf-f3eeeb)]"><DotsThreeVerticalIcon size={18} weight="bold" /></Link>
+        <span className="flex items-center gap-1.5">
+          {/* Tilføj kort (Marco 2026-12-11): Stripe's own card page saves it; we never see the card number. */}
+          <form action={addCard}>
+            <button type="submit" className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[13px] font-semibold text-heading transition hover:border-[#141416]/30">
+              <PlusIcon size={13} weight="bold" />Tilføj kort
+            </button>
+          </form>
+          <Link href={manageHref} aria-label="Administrér betaling" className="grid size-8 place-items-center rounded-[4px] text-heading hover:bg-[var(--pf-f3eeeb)]"><DotsThreeVerticalIcon size={18} weight="bold" /></Link>
+        </span>
       </div>
+      {notice && (
+        <p role="status" className="mt-3 rounded-[8px] bg-[#f4f4f6] px-3 py-2 text-[13px] text-heading/80">
+          {notice === "tilfoejet" ? "Dit nye kort er gemt og bruges til de næste betalinger." : "Kortet kunne ikke tilføjes lige nu. Prøv igen om lidt."}
+        </p>
+      )}
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {d.cards.map((c, i) => {
           const dark = i === 0;

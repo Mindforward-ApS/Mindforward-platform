@@ -10,6 +10,7 @@ import { getMessages } from "@/lib/i18n";
 import { checkoutConsent } from "./consent-text";
 import { describePrice, getPlan, isPaidPlanKey, priceIdForPlan } from "./plans";
 import { webhookSecret } from "./stripe";
+import { currentSubscription } from "./entitlements";
 import { stripeSubscriptionSchema, syncSubscription } from "./sync";
 import { formatDate, formatTime } from "./time";
 
@@ -147,6 +148,7 @@ export async function processStripeEvent(deps: BillingDeps, webhookEventId: stri
 type Session = z.infer<typeof sessionSummary>;
 
 async function onCheckoutCompleted(deps: BillingDeps, session: Session, meta: { id: string; createdAt: Date }) {
+  if (session.mode === "setup" && session.metadata.purpose === "add_card") return saveNewCard(deps, session);
   if (session.mode === "setup") return convertTrial(deps, session, meta);
   if (session.mode !== "subscription" || !session.subscription) return;
   const result = await syncSubscription(deps, session.subscription, meta);
@@ -203,6 +205,19 @@ async function sendOrderConfirmation(
     organizationId: sub.organizationId,
   });
   await deps.db.subscription.update({ where: { id: subscriptionId }, data: { orderConfirmationEmailMessageId: message.id } });
+}
+
+/** "Tilføj kort": the new card becomes the customer's default, and the running subscription's, for future payments. */
+async function saveNewCard(deps: BillingDeps, session: Session) {
+  if (!session.setup_intent || !session.customer) throw new Error(`Setup session ${session.id} has no setup intent or customer`);
+  const intent = z.object({ payment_method: idOf.nullable() }).parse(await deps.stripe.setupIntents.retrieve(session.setup_intent));
+  if (!intent.payment_method) throw new Error(`Setup intent ${session.setup_intent} has no payment method`);
+  await deps.stripe.customers.update(session.customer, { invoice_settings: { default_payment_method: intent.payment_method } }, { idempotencyKey: `add-card:${session.id}:customer` });
+  const orgId = session.metadata.organizationId;
+  const sub = orgId ? await currentSubscription(deps.db, orgId) : null;
+  if (sub?.stripeSubscriptionId) {
+    await deps.stripe.subscriptions.update(sub.stripeSubscriptionId, { default_payment_method: intent.payment_method }, { idempotencyKey: `add-card:${session.id}:subscription` });
+  }
 }
 
 /** B2B trial → paid (docs/07 § 6.4): card saved via Checkout mode=setup, then the trial subscription is converted. */

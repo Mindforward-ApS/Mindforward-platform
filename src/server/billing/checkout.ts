@@ -213,6 +213,35 @@ export async function startB2BCheckout(
   return { ok: true, url: session.url };
 }
 
+/** "Tilføj kort" (Marco 2026-12-11): Stripe Checkout in setup mode saves a new card on the customer; the webhook makes it
+ *  the default card for future payments. Stripe handles the card number, so it never touches our servers. */
+export async function startAddCard(
+  deps: BillingDeps,
+  args: { organizationId: string; user: { id: string; email: string }; returnPath: string },
+): Promise<CheckoutResult> {
+  const org = await deps.db.organization.findUniqueOrThrow({ where: { id: args.organizationId } });
+  const limited = await consumeRateLimit(deps.db, `checkout:${org.id}`, CHECKOUT_RATE_LIMIT);
+  if (!limited.allowed) return { ok: false, error: "RATE_LIMITED" };
+  const customer = await ensureCustomer(deps, org, org.billingEmail ?? args.user.email);
+  const app = deps.env.APP_URL;
+  const session = await deps.stripe.checkout.sessions.create(
+    {
+      mode: "setup",
+      ui_mode: "hosted_page",
+      currency: "dkk",
+      customer,
+      locale: "da",
+      metadata: { organizationId: org.id, purpose: "add_card" },
+      success_url: `${app}${args.returnPath}${args.returnPath.includes("?") ? "&" : "?"}kort=tilfoejet`,
+      cancel_url: `${app}${args.returnPath}`,
+    },
+    { idempotencyKey: `add-card:${org.id}:${randomUUID()}` },
+  );
+  if (!session.url) throw new Error("Stripe returned a checkout session without url");
+  await writeAudit(deps.db, { action: "CHECKOUT_STARTED", actorUserId: args.user.id, organizationId: org.id, targetType: "checkout_session", targetId: session.id, metadata: { purpose: "add_card" } });
+  return { ok: true, url: session.url };
+}
+
 /** Customer Portal link, created per click and never stored (docs/07 § 4.4). */
 export async function portalUrl(deps: BillingDeps, organizationId: string, returnPath: string): Promise<string | null> {
   const org = await deps.db.organization.findUniqueOrThrow({ where: { id: organizationId }, select: { stripeCustomerId: true } });
