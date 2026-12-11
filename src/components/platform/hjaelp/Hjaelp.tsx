@@ -5,7 +5,7 @@
 // (Marco 2026-12-11): every link goes to the real page in the platform. The search filters guides and questions.
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRightIcon, CaretDownIcon, HeadsetIcon, EnvelopeSimpleIcon, MagnifyingGlassIcon, XIcon,
 } from "@phosphor-icons/react";
@@ -34,6 +34,22 @@ const FAQ: { q: string; a: string; href?: string; k: string; billing?: boolean }
   { q: "Hvordan inviterer jeg mit team?", a: "Ejeren og administratorer inviterer fra Mit hold med knappen Inviter. Den inviterede får en mail, og hver aktiv medarbejder bruger én plads.", href: "/hold", k: "team teams invitere kolleger medarbejdere hold" },
 ];
 
+/** Support is live on weekdays 9–16, Copenhagen time. Checked in the browser after mount, and again every minute. */
+function useLive() {
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Copenhagen", weekday: "short", hour: "2-digit", hour12: false }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+      const h = Number(parts.hour);
+      setLive(!["Sat", "Sun"].includes(parts.weekday ?? "") && h >= 9 && h < 16);
+    };
+    check();
+    const t = setInterval(check, 60_000);
+    return () => clearInterval(t);
+  }, []);
+  return live;
+}
+
 const norm = (s: string) => s.toLowerCase().normalize("NFC");
 const tokens = (q: string) => norm(q).split(/[^\p{L}\p{N}]+/u).filter((t) => t.length > 1);
 // Every word must appear; longer words also match their stem ("teams" finds "team").
@@ -55,6 +71,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
   const [query, setQuery] = useState(initialQuery);
   const [open, setOpen] = useState<number | null>(null);
   const [mail, setMail] = useState(false);
+  const live = useLive();
   const [copied, setCopied] = useState(false);
   const copyMail = () => {
     navigator.clipboard?.writeText(SUPPORT_MAIL).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }).catch(() => {});
@@ -163,6 +180,11 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
           <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col p-5`}>
             <p className="text-[14px] text-heading/75">Vores supportteam er klar til at hjælpe. Vi svarer typisk inden for 1 hverdag.</p>
             <div className="mt-auto flex flex-col gap-2.5 pt-4">
+              {/* Live indicator right above the button (Marco 2026-12-11): green on weekdays 9–16 Copenhagen time. */}
+              <p className="flex items-center justify-center gap-2 text-[13px] font-semibold">
+                <span aria-hidden className={`size-2 rounded-full ${live ? "animate-[pulse_3s_ease-in-out_infinite] bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18)]" : "bg-[#141416]/25"}`} />
+                {live ? "Vi er live nu" : "Vi er offline. Skriv, så svarer vi næste hverdag."}
+              </p>
               <Link href="/konto/support" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] text-[14.5px] font-semibold text-pf-white" style={{ background: ORANGE }}><HeadsetIcon size={18} weight="fill" />Kontakt support</Link>
               <button type="button" onClick={() => setMail((m) => !m)} aria-expanded={mail} className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] border border-[var(--pf-ebe4e0)] bg-pf-white text-[14px] font-semibold transition hover:border-[#141416]/30"><EnvelopeSimpleIcon size={17} />Send mail</button>
             </div>
