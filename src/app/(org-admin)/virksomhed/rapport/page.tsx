@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { ActionForm } from "@/components/admin/action-form";
 import { AdminTabs } from "@/components/platform/shell/AdminTabs";
+import { ReportPreviewCard } from "@/components/admin/ReportPreviewCard";
 import { DownloadSimpleIcon, FileTextIcon } from "@phosphor-icons/react/dist/ssr";
 import { splitLine } from "@/components/admin/admin-ui";
 import { Badge } from "@/components/ui/primitives";
@@ -185,16 +186,10 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
           </section>
         </div>
 
-        {/* The preview scrolls inside its own card, so the page itself never does. */}
-        <section className={`${CARD} flex min-h-0 flex-col overflow-hidden`} data-testid="report-preview">
-          <div className="border-b border-[var(--pf-ebe4e0)] px-5 py-3.5 print:hidden">
-            <h2 className="text-[16px] font-bold">{t.preview}</h2>
-            <p className="mt-0.5 text-[12.5px] text-heading/55">{t.previewNote}</p>
-          </div>
-          <div className="min-h-0 flex-1 overflow-y-auto p-4 [scrollbar-width:thin]">
-            <ReportPreview doc={preview} />
-          </div>
-        </section>
+        {/* Preview as a small card: open it large or download it as a PDF (Marco 2026-12-11). */}
+        <ReportPreviewCard title={t.preview} note={t.previewNote} from={isoDay(org.createdAt)} to={isoDay(now)}>
+          <ReportPreview doc={preview} />
+        </ReportPreviewCard>
       </div>
     </div>
   );
