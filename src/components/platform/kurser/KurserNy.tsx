@@ -19,7 +19,6 @@ const TOOLS: { id: Tool; name: string }[] = [
   { id: "claude", name: "Claude" },
   { id: "copilot", name: "Copilot" },
 ];
-const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const STAGE =
   "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
@@ -80,25 +79,16 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
 
       <section className="grid h-[260px] shrink-0 gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         {current?.next ? (
-          <div className="relative flex min-w-0">
-          {isIntro(current) && (
-            <button type="button" onClick={() => springOver(current.key)} className="absolute top-3 right-4 z-10 rounded-[4px] px-2 py-1 text-[12.5px] font-semibold text-pf-white/70 transition hover:bg-pf-white/10 hover:text-pf-white">
-              Spring over
-            </button>
-          )}
-          <Link
-            href={current.href}
-            data-tour="ku-fortsaet"
-            className="group relative flex w-full items-center gap-6 overflow-hidden rounded-[10px] p-2 pr-6 text-pf-white"
-            style={{ background: STAGE }}
-          >
-            <ModulFelt
-              kursus={current.kursus.title}
-              tool={current.kursus.tool}
-              nr={current.m.nr}
-              colorTool={picked}
-              className="aspect-[16/9] h-full shrink-0 rounded-[10px] ring-1 ring-white/10"
-            />
+          <div data-tour="ku-fortsaet" className="relative flex min-w-0 items-center gap-6 overflow-hidden rounded-[10px] p-2 pr-6 text-pf-white" style={{ background: STAGE }}>
+            <Link href={current.href} tabIndex={-1} aria-hidden className="aspect-[16/9] h-full shrink-0">
+              <ModulFelt
+                kursus={current.kursus.title}
+                tool={current.kursus.tool}
+                nr={current.m.nr}
+                colorTool={picked}
+                className="size-full rounded-[10px] ring-1 ring-white/10"
+              />
+            </Link>
             <span className="min-w-0 flex-1">
               <span className="block text-[12px] font-semibold tracking-[0.06em] text-[#ffb27a] uppercase">
                 {current.done ? "Fortsæt hvor du slap" : "Start her"}
@@ -109,20 +99,29 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
               <span className="mt-1 block text-[13px] text-pf-white/70">
                 {current.kursus.title} · {current.m.title} · {current.next.minutes} min
               </span>
-              <span className="mt-4 flex items-center gap-4">
+              <span className="mt-4 flex items-center gap-3">
                 <span className="block h-2 flex-1 overflow-hidden rounded-full bg-pf-white/15">
                   <span className="block h-full rounded-full" style={{ background: BAR, width: `${Math.max(current.p, 3)}%` }} />
                 </span>
-                <span
-                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[10px] px-5 text-[14px] font-semibold text-white transition group-hover:-translate-y-px"
-                  style={{ background: ORANGE }}
+                <span className="shrink-0 text-[13px] font-semibold tabular-nums text-pf-white/80">{current.p} %</span>
+              </span>
+              {/* Start (the family's black button) and, on Kom godt i gang, a white Spring over (Marco 2026-12-11). */}
+              <span className="mt-4 flex items-center gap-2.5">
+                <Link
+                  href={current.href}
+                  className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-pf-white ring-1 ring-white/15 transition hover:brightness-125"
+                  style={{ background: "var(--pf-201613)" }}
                 >
                   <PlayIcon size={14} weight="fill" />
                   {current.done ? "Fortsæt" : "Start"}
-                </span>
+                </Link>
+                {isIntro(current) && (
+                  <button type="button" onClick={() => springOver(current.key)} className="inline-flex h-10 items-center rounded-[8px] bg-pf-white px-5 text-[14px] font-semibold text-heading transition hover:bg-[#f4f4f6]">
+                    Spring over
+                  </button>
+                )}
               </span>
             </span>
-          </Link>
           </div>
         ) : (
           <div className="rounded-[10px]" style={{ background: STAGE }} />
