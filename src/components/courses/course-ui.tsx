@@ -24,7 +24,7 @@ export function CourseMain({ children, narrow = false }: { children: ReactNode; 
 /** The website's dark stage: chocolate with a soft coral light from the top right. */
 export function Stage({ children, className = "", ...rest }: { children: ReactNode; className?: string; "data-testid"?: string }) {
   return (
-    <section {...rest} className={cx("relative isolate overflow-hidden rounded-[28px] bg-web-stage px-6 py-8 text-web-stage-text shadow-[0_24px_60px_-30px_var(--color-web-shadow)] sm:px-10 sm:py-10", className)}>
+    <section {...rest} className={cx("relative isolate overflow-hidden rounded-[10px] bg-web-stage px-6 py-8 text-web-stage-text sm:px-10 sm:py-10", className)}>
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_90%_at_85%_0%,var(--color-web-glow),transparent_70%)]" />
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_0%_100%,var(--color-web-stage-deep),transparent_70%)]" />
       {children}
