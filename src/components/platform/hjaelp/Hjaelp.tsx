@@ -176,10 +176,10 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
           </div>
 
           {/* Only the operating status (Marco 2026-12-11): small, no news, no tour link. */}
-          <div className={`${CARD} mt-3.5 flex shrink-0 flex-col px-5 py-4`}>
+          <div className={`${CARD} mt-3.5 flex h-[clamp(120px,17vh,150px)] shrink-0 flex-col px-5 py-4`}>
             <h2 className="text-[16px] font-bold">Driftstatus</h2>
             {/* No green box, just a green lamp that blinks slowly (Marco 2026-12-01). */}
-            <p className="mt-2 flex items-center gap-2.5 text-[14px] font-semibold"><span aria-hidden className="size-2.5 rounded-full bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18),0_0_10px_rgba(47,155,103,.55)] animate-[pulse_3s_ease-in-out_infinite] motion-reduce:animate-none" />Ingen driftsforstyrrelser</p>
+            <p className="flex flex-1 items-center justify-center gap-2.5 text-[14px] font-semibold"><span aria-hidden className="size-2.5 rounded-full bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18),0_0_10px_rgba(47,155,103,.55)] animate-[pulse_3s_ease-in-out_infinite] motion-reduce:animate-none" />Ingen driftsforstyrrelser</p>
           </div>
         </aside>
       </div>
