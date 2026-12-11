@@ -238,8 +238,8 @@ export function LektionNy({ v }: { v: LektionView }) {
                   const b = v.blocks[i]!;
                   return b.kind === "se" ? <Se key={i} b={b} /> : null;
                 })}
-                {/* The lesson goal sits at the bottom of Lær on one line (Marco 2026-12-11); a long goal ends in "…" and shows whole on hover. */}
-                {v.lesson.goal && <p title={v.lesson.goal} className="mt-auto truncate pt-[clamp(8px,2vh,20px)] text-[13.5px] text-heading/70">{v.lesson.goal}</p>}
+                {/* The lesson goal sits at the bottom of Lær on one line (Marco 2026-12-11). */}
+                {v.lesson.goal && <GoalLine text={v.lesson.goal} />}
               </div>
             )}
             {step.kind === "try" && (() => {
@@ -262,6 +262,36 @@ export function LektionNy({ v }: { v: LektionView }) {
       {/* Phones: the controls at the bottom; on desktop they sit under Sofia. */}
       <div className="lg:hidden">{controls(false)}</div>
     </div>
+  );
+}
+
+/** One line that is always whole: the font shrinks until the text fits the width (13.5px at most, 9px at least). */
+function GoalLine({ text }: { text: string }) {
+  const el = useRef<HTMLParagraphElement>(null);
+  const [size, setSize] = useState(13.5);
+  useEffect(() => {
+    const p = el.current;
+    if (!p) return;
+    const fit = () => {
+      // The width the text needs at 13.5px, measured on a hidden copy.
+      const probe = document.createElement("span");
+      probe.textContent = text;
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:13.5px";
+      p.appendChild(probe);
+      const need = probe.offsetWidth;
+      probe.remove();
+      const ratio = p.clientWidth / Math.max(1, need);
+      setSize(ratio < 1 ? Math.max(9, Math.floor(13.5 * ratio * 0.98 * 10) / 10) : 13.5);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(p);
+    return () => ro.disconnect();
+  }, [text]);
+  return (
+    <p ref={el} title={text} className="mt-auto truncate pt-[clamp(8px,2vh,20px)] text-heading/70" style={{ fontSize: size }}>
+      {text}
+    </p>
   );
 }
 
