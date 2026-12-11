@@ -8,9 +8,9 @@ export function proxy(request: NextRequest) {
   if (process.env.PREVIEW_AUTO_LOGIN !== "1" || process.env.VERCEL_ENV === "production") return NextResponse.next();
   // "?vis=1" shows the real page anyway, so the sign-in and sign-up design can be reviewed locally.
   if (request.nextUrl.searchParams.get("vis") === "1") return NextResponse.next();
-  // Locally you start on the sign-in page (Marco 2026-12-11); its Microsoft and Google buttons sign you in.
-  if (request.nextUrl.pathname === "/") return NextResponse.redirect(new URL("/log-ind", request.url), 307);
-  if (request.nextUrl.pathname === "/log-ind") return NextResponse.next();
+  // Locally you start on the new sign-in page in the onboarding prototype (Marco 2026-12-11, localhost:4420): sign in,
+  // go through the onboarding, and its last button brings you back here to the dashboard.
+  if (request.nextUrl.pathname === "/" || request.nextUrl.pathname === "/log-ind") return NextResponse.redirect("http://localhost:4420/log-ind", 307);
   const next = request.nextUrl.searchParams.get("next");
   const til = next && /^\/(?![\/\\])/.test(next) ? next : "/hjem";
   const url = new URL("/api/dev/adgang", request.url);
