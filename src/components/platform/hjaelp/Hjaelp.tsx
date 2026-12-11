@@ -151,13 +151,15 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
               {faq.map((f) => {
                 const isOpen = open === f.i;
                 return (
-                  <li key={f.q} className="flex min-h-[42px] flex-1 flex-col justify-center border-t border-[#f0f0f2] first:border-0">
+                  // Closed: the questions share the card's height. One open: every row keeps its natural height, so
+                  // nothing is squeezed and the answer sits right under its question (Marco 2026-12-12).
+                  <li key={f.q} className={`flex min-h-[42px] flex-col justify-center border-t border-[#f0f0f2] first:border-0 ${open === null ? "flex-1" : "py-1"}`}>
                     <button type="button" onClick={() => setOpen(isOpen ? null : f.i)} aria-expanded={isOpen} aria-controls={`hj-a${f.i}`} className="flex min-h-[42px] w-full items-center gap-3 px-1 text-left text-[14.5px] font-medium">
                       <span className="flex-1">{f.q}</span>
                       <CaretDownIcon size={16} weight="bold" className={`shrink-0 transition ${isOpen ? "rotate-180 text-heading" : ""}`} />
                     </button>
                     {isOpen && (
-                      <div id={`hj-a${f.i}`} className="-mt-1 px-1 pb-4 text-[13.5px] leading-relaxed text-heading/75">
+                      <div id={`hj-a${f.i}`} className="px-1 pb-3 text-[13.5px] leading-relaxed text-heading/75">
                         <p>{f.a}</p>
                         {f.href && <Link href={f.href} className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-heading hover:underline">Gå til siden<ArrowRightIcon size={12} weight="bold" /></Link>}
                       </div>
@@ -188,7 +190,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
               </p>
             </div>
             <div className="flex flex-col gap-2.5">
-              <Link href="/konto/support" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] text-[14.5px] font-semibold text-pf-white" style={{ background: ORANGE }}><HeadsetIcon size={18} weight="fill" />Kontakt support</Link>
+              <Link href="/konto/support" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] bg-[var(--pf-201613)] text-[14.5px] font-semibold text-pf-white transition hover:bg-[#141416]"><HeadsetIcon size={18} weight="fill" />Kontakt support</Link>
               <button type="button" onClick={() => setMail((m) => !m)} aria-expanded={mail} className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] border border-[var(--pf-ebe4e0)] bg-pf-white text-[14px] font-semibold transition hover:border-[#141416]/30"><EnvelopeSimpleIcon size={17} />Send mail</button>
             </div>
             {mail && (
