@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
-import { SupportLauncher } from "@/components/support/support-widget";
 import { Badge, ButtonLink, Card, DescriptionList, Notice, Page, type Tone } from "@/components/ui/primitives";
 import type { IconName } from "@/components/ui/icons";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -162,7 +161,6 @@ export default function SubscriptionPage(props: PageProps<"/konto/abonnement">) 
       <Suspense>
         <Content searchParams={props.searchParams as Promise<Search>} />
       </Suspense>
-      <SupportLauncher t={m.support.widget} />
     </Page>
   );
 }

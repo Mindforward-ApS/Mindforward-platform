@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { AppIcon, Icon } from "@/components/ui/icons";
-import { Badge, Button, ButtonLink } from "@/components/ui/primitives";
+import { ArrowSquareOutIcon, CheckIcon, LockSimpleIcon, SparkleIcon } from "@phosphor-icons/react";
 import { streamProfileDemo } from "./demo-api";
 import { DemoPanel, type DemoPanelData, type DemoPanelText } from "./demo-panel";
+
+// Ranked connectors in the platform look (Marco 2026-12-11): white rows with a number, small square chips, "Prøv den" as
+// the orange button. No icon tiles.
 
 export interface RecommendationCard {
   id: string;
@@ -28,53 +31,53 @@ export interface RecommendationText {
   demo: DemoPanelText;
 }
 
+const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+const CHIP = "inline-flex items-center gap-1 rounded-[6px] border border-[#e6e6e9] bg-pf-white px-2 py-0.5 text-[12.5px] font-medium";
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 
 export function RecommendationList({ items, platform, platformName, canDemo, t }: { items: RecommendationCard[]; platform: string; platformName: string; canDemo: boolean; t: RecommendationText }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <ol className="flex flex-col gap-4" data-testid="recommendations">
+    <ol className="flex flex-col gap-3" data-testid="recommendations">
       {items.map((c, i) => (
-        <li key={c.id} className="flex flex-col gap-4">
-          <article data-spot className="flex flex-col gap-4 overflow-hidden rounded-card border border-line bg-surface p-5 sm:flex-row sm:items-start sm:p-6">
-            <div className="flex items-center gap-3 sm:flex-col sm:items-center">
-              <span className="font-mono text-mono text-ink-subtle">{String(i + 1).padStart(2, "0")}</span>
-              <AppIcon name="link" tone={i === 0 ? "blue" : i === 1 ? "mint" : "sky"} size="md" />
-            </div>
-            <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <li key={c.id} className="flex flex-col gap-3">
+          <article className="flex gap-4 rounded-[8px] border border-[#ececef] bg-pf-white p-4">
+            <span className="w-6 shrink-0 pt-0.5 font-mono text-[13px] tabular-nums text-heading/40">{String(i + 1).padStart(2, "0")}</span>
+            <div className="flex min-w-0 flex-1 flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-title-3 text-ink">{c.name}</h3>
-                <Badge tone={c.status === "OFFICIAL" ? "success" : "neutral"} icon={c.status === "OFFICIAL" ? "check" : undefined}>
+                <h3 className="text-[16px] font-bold">{c.name}</h3>
+                <span className={CHIP}>
+                  {c.status === "OFFICIAL" && <CheckIcon size={12} weight="bold" className="text-[#2f9b67]" />}
                   {fill(c.status === "OFFICIAL" ? t.official : t.thirdParty, { platform: platformName })}
-                </Badge>
+                </span>
               </div>
-              {c.useCase && <p className="text-body text-ink-muted">{c.useCase}</p>}
-              <div className="flex flex-wrap items-center gap-2 text-body-sm">
-                <span className="text-ink-subtle">{t.covers}:</span>
+              {c.useCase && <p className="text-[14px] text-heading/70">{c.useCase}</p>}
+              <div className="flex flex-wrap items-center gap-1.5 text-[12.5px]">
+                <span className="text-heading/55">{t.covers}:</span>
                 {c.coveredTasks.map((task) => (
-                  <Badge key={task}>{task}</Badge>
+                  <span key={task} className={CHIP}>{task}</span>
                 ))}
                 {c.matchedSystems.map((s) => (
-                  <Badge key={s} tone="accent">
-                    {fill(t.usesYourSystem, { system: s })}
-                  </Badge>
+                  <span key={s} className={`${CHIP} bg-[#f7f7f8]`}>{fill(t.usesYourSystem, { system: s })}</span>
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 {c.demo &&
                   (canDemo ? (
-                    <Button type="button" size="sm" icon="sparkle" onClick={() => setOpen(open === c.id ? null : c.id)} aria-expanded={open === c.id}>
+                    <button type="button" onClick={() => setOpen(open === c.id ? null : c.id)} aria-expanded={open === c.id} className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3.5 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}>
+                      <SparkleIcon size={14} weight="fill" />
                       {t.tryIt}
-                    </Button>
+                    </button>
                   ) : (
-                    <ButtonLink href="/priser" size="sm" variant="secondary" icon="lock">
+                    <Link href="/konto?fane=abonnement" className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3.5 text-[13px] font-semibold transition hover:border-[#141416]/30">
+                      <LockSimpleIcon size={14} />
                       {t.tryLocked}
-                    </ButtonLink>
+                    </Link>
                   ))}
                 {c.sourceUrl && (
-                  <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-body-sm font-medium text-accent underline decoration-accent/30 underline-offset-[3px] hover:text-accent-hover">
+                  <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[13px] font-semibold underline decoration-heading/25 underline-offset-2 hover:decoration-heading">
                     {fill(t.source, { platform: platformName })}
-                    <Icon name="external" size={14} />
+                    <ArrowSquareOutIcon size={13} />
                   </a>
                 )}
               </div>

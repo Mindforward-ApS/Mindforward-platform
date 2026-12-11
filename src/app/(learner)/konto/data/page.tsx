@@ -1,9 +1,7 @@
+import Link from "next/link";
 import { Suspense } from "react";
-import { DangerSubmitButton } from "@/components/account/danger-submit-button";
+import { ClockIcon, DownloadSimpleIcon, LockSimpleIcon, ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { ActionForm } from "@/components/admin/action-form";
-import { SupportLauncher } from "@/components/support/support-widget";
-import { Icon } from "@/components/ui/icons";
-import { Card, DescriptionList, Page, buttonClass } from "@/components/ui/primitives";
 import { formatDateDa } from "@/lib/format-date";
 import { format, getMessages } from "@/lib/i18n";
 import { employeeDetail } from "@/server/admin/queries";
@@ -11,8 +9,12 @@ import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { requestDeletion } from "./actions";
+import { DeleteSubmit } from "./knapper";
 
 // L10 Mine data: exactly what the admin sees (same query module as the admin screens), export, delete account.
+// Platform look (Marco 2026-12-11): two columns that fit the window; a long list scrolls inside its own card.
+
+const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 
 async function Content() {
   const ctx = await guardPage(() => requireUser(), "/konto/data");
@@ -22,132 +24,121 @@ async function Content() {
   const orgId = ctx.session.activeOrganizationId;
   const org = orgId ? await db().organization.findUnique({ where: { id: orgId }, select: { name: true, type: true } }) : null;
   const detail = org?.type === "BUSINESS" && orgId ? await employeeDetail(db(), orgId, { userId: ctx.user.id }) : null;
-  const none = <span className="text-ink-subtle">{t.members.none}</span>;
+  const none = <span className="text-heading/40">{t.members.none}</span>;
+  const rows: [string, React.ReactNode][] = detail
+    ? [
+        [t.members.columns.name, <span key="n" className="break-words">{detail.row.name} · {detail.row.email}</span>],
+        [t.members.columns.role, t.roles[detail.row.role]],
+        [t.members.columns.jobRole, detail.row.jobRole ? t.jobRoles[detail.row.jobRole] : none],
+        [t.members.columns.track, detail.row.tracks.map((x) => x.name).join(", ") || none],
+        [t.members.columns.status, t.members.status[detail.row.status]],
+        [t.members.columns.score, detail.row.avgBestScorePct === null ? none : <span key="s" className="tabular-nums">{`${detail.row.avgBestScorePct} %`}</span>],
+        [t.members.columns.lastActivity, formatDateDa(detail.row.lastActivityAt) || none],
+      ]
+    : [];
+
   return (
-    <>
-      <section data-testid="admin-sees" className="flex flex-col gap-6">
+    <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      {/* Left: what the admin sees (or that nobody does). */}
+      <section data-testid="admin-sees" className={`${CARD} flex min-h-0 flex-col overflow-hidden`}>
         {detail && org ? (
           <>
-            <Card title={format(t.myData.adminSeesTitle, { organization: org.name })}>
-              <DescriptionList
-                items={[
-                  [
-                    t.members.columns.name,
-                    <span key="name" className="break-words">
-                      {detail.row.name} · {detail.row.email}
-                    </span>,
-                  ],
-                  [t.members.columns.role, t.roles[detail.row.role]],
-                  [t.members.columns.jobRole, detail.row.jobRole ? t.jobRoles[detail.row.jobRole] : none],
-                  [t.members.columns.track, detail.row.tracks.map((x) => x.name).join(", ") || none],
-                  [t.members.columns.status, t.members.status[detail.row.status]],
-                  [
-                    t.members.columns.score,
-                    detail.row.avgBestScorePct === null ? none : <span key="score" className="tabular-nums">{`${detail.row.avgBestScorePct} %`}</span>,
-                  ],
-                  [t.members.columns.lastActivity, formatDateDa(detail.row.lastActivityAt) || none],
-                ]}
-              />
-            </Card>
-
-            {(detail.modules.length > 0 || detail.row.certificates.length > 0) && (
-              <Card padded={false}>
-                {detail.modules.length > 0 && (
-                  <div>
-                    <h3 className="border-b border-line bg-sunken px-6 py-2.5 text-caption font-semibold text-ink-muted">{a.modulesTitle}</h3>
-                    <ul className="divide-y divide-line">
-                      {detail.modules.map((mod) => (
-                        <li key={mod.slug} className="flex flex-col gap-1 px-6 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                          <span className="text-body text-ink">{mod.title}</span>
-                          <span className="flex flex-wrap items-center gap-x-3 text-body-sm text-ink-muted">
-                            <span>{t.detail.assignmentStatus[mod.status as keyof typeof t.detail.assignmentStatus] ?? mod.status}</span>
-                            {mod.bestScorePct !== null && <span>{`${mod.bestScorePct} %`}</span>}
-                            {mod.passedAt && <span>{formatDateDa(mod.passedAt)}</span>}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+            <h2 className="border-b border-[var(--pf-ebe4e0)] px-5 py-3.5 text-[16px] font-bold">{format(t.myData.adminSeesTitle, { organization: org.name })}</h2>
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 [scrollbar-width:thin]">
+              <dl>
+                {rows.map(([k, v]) => (
+                  <div key={k} className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-4 border-t border-[#141416]/[0.06] py-2.5 text-[13.5px] first:border-0">
+                    <dt className="text-heading/55">{k}</dt>
+                    <dd className="font-semibold">{v}</dd>
                   </div>
-                )}
-                {detail.row.certificates.length > 0 && (
-                  <div className={detail.modules.length > 0 ? "border-t border-line" : undefined}>
-                    <h3 className="border-b border-line bg-sunken px-6 py-2.5 text-caption font-semibold text-ink-muted">{a.certificatesTitle}</h3>
-                    <ul className="divide-y divide-line">
-                      {detail.row.certificates.map((c) => (
-                        <li key={`${c.trackName}-${c.level}`} className="flex flex-col gap-1 px-6 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                          <span className="text-body text-ink">
-                            {t.members.columns.certificates}: {c.trackName} · {c.levelLabel}
-                          </span>
-                          <span className="text-body-sm text-ink-muted">{formatDateDa(c.issuedAt)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </Card>
-            )}
-
-            <Card title={t.firstLogin.cannotSeeTitle}>
-              <ul className="flex flex-col gap-2.5">
+                ))}
+              </dl>
+              {detail.modules.length > 0 && (
+                <>
+                  <h3 className="mt-3 border-t border-[#141416]/[0.06] pt-3 text-[12px] font-semibold tracking-[0.04em] text-heading/50 uppercase">{a.modulesTitle}</h3>
+                  <ul>
+                    {detail.modules.map((mod) => (
+                      <li key={mod.slug} className="flex items-center justify-between gap-4 border-t border-[#141416]/[0.06] py-2 text-[13.5px] first:border-0">
+                        <span>{mod.title}</span>
+                        <span className="flex shrink-0 gap-3 text-[12.5px] text-heading/55">
+                          <span>{t.detail.assignmentStatus[mod.status as keyof typeof t.detail.assignmentStatus] ?? mod.status}</span>
+                          {mod.bestScorePct !== null && <span>{`${mod.bestScorePct} %`}</span>}
+                          {mod.passedAt && <span>{formatDateDa(mod.passedAt)}</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {detail.row.certificates.length > 0 && (
+                <>
+                  <h3 className="mt-3 border-t border-[#141416]/[0.06] pt-3 text-[12px] font-semibold tracking-[0.04em] text-heading/50 uppercase">{a.certificatesTitle}</h3>
+                  <ul>
+                    {detail.row.certificates.map((c) => (
+                      <li key={`${c.trackName}-${c.level}`} className="flex items-center justify-between gap-4 border-t border-[#141416]/[0.06] py-2 text-[13.5px] first:border-0">
+                        <span>{t.members.columns.certificates}: {c.trackName} · {c.levelLabel}</span>
+                        <span className="shrink-0 text-[12.5px] text-heading/55">{formatDateDa(c.issuedAt)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <h3 className="mt-3 border-t border-[#141416]/[0.06] pt-3 text-[12px] font-semibold tracking-[0.04em] text-heading/50 uppercase">{t.firstLogin.cannotSeeTitle}</h3>
+              <ul className="mt-2 flex flex-col gap-1.5">
                 {t.firstLogin.cannotSee.map((line) => (
-                  <li key={line} className="flex items-start gap-3 text-body text-ink">
-                    <Icon name="lock" className="mt-1 shrink-0 text-ink-muted" />
-                    {line}
-                  </li>
+                  <li key={line} className="flex items-start gap-2.5 text-[13.5px]"><LockSimpleIcon size={15} className="mt-0.5 shrink-0 text-heading/45" />{line}</li>
                 ))}
               </ul>
-              <p className="flex items-start gap-3 border-t border-line pt-4 text-body-sm text-ink-muted">
-                <Icon name="clock" className="mt-0.5 shrink-0" />
-                {t.myData.promptRetention}
-              </p>
-            </Card>
+              <div className="h-3" />
+            </div>
           </>
         ) : (
-          <Card title={a.visibilityTitle}>
-            <p className="flex items-start gap-3 text-body text-ink">
-              <Icon name="shield" className="mt-1 shrink-0 text-success" />
-              {t.myData.noAdmin}
-            </p>
-            <p className="flex items-start gap-3 border-t border-line pt-4 text-body-sm text-ink-muted">
-              <Icon name="clock" className="mt-0.5 shrink-0" />
-              {t.myData.promptRetention}
-            </p>
-          </Card>
+          <div className="flex flex-col gap-3 p-5">
+            <h2 className="text-[16px] font-bold">{a.visibilityTitle}</h2>
+            <p className="flex items-start gap-2.5 text-[14px]"><ShieldCheckIcon size={18} className="mt-0.5 shrink-0 text-[#2f9b67]" />{t.myData.noAdmin}</p>
+          </div>
         )}
       </section>
 
-      <Card
-        title={t.myData.exportTitle}
-        description={t.myData.exportBody}
-        footer={
-          <a className={buttonClass("secondary")} href="/api/me/export" download>
-            <Icon name="download" />
+      {/* Right: retention, export and delete. */}
+      <div className="flex min-h-0 flex-col gap-4">
+        <p className="flex items-start gap-2 px-1 text-[12.5px] text-heading/55"><ClockIcon size={14} className="mt-0.5 shrink-0" />{t.myData.promptRetention}</p>
+
+        <section className={`${CARD} px-5 py-[clamp(12px,2vh,20px)]`}>
+          <h2 className="text-[16px] font-bold">{t.myData.exportTitle}</h2>
+          <p className="mt-0.5 text-[13px] text-heading/60">{t.myData.exportBody}</p>
+          <a href="/api/me/export" download className="mt-3 inline-flex h-10 items-center gap-1.5 rounded-[8px] px-4 text-[13.5px] font-semibold text-pf-white" style={{ background: "var(--pf-201613)" }}>
+            <DownloadSimpleIcon size={15} weight="bold" />
             {t.myData.exportButton}
           </a>
-        }
-      />
+        </section>
 
-      <Card
-        title={t.myData.deleteTitle}
-        description={t.myData.deleteBody}
-        footer={
-          <ActionForm action={requestDeletion} className="flex w-full flex-col items-end gap-3">
-            <DangerSubmitButton icon="trash">{t.myData.deleteButton}</DangerSubmitButton>
+        <section className={`${CARD} px-5 py-[clamp(12px,2vh,20px)]`}>
+          <h2 className="text-[16px] font-bold">{t.myData.deleteTitle}</h2>
+          <p className="mt-0.5 text-[13px] text-heading/60">{t.myData.deleteBody}</p>
+          <ActionForm action={requestDeletion} className="mt-3 flex flex-col items-start gap-3">
+            <DeleteSubmit>{t.myData.deleteButton}</DeleteSubmit>
           </ActionForm>
-        }
-      />
-    </>
+        </section>
+      </div>
+    </div>
   );
 }
 
 export default function MyDataPage() {
   const m = getMessages();
   return (
-    <Page title={m.orgAdmin.myData.title} lead={m.account.data.lead}>
-      <Suspense>
-        <Content />
-      </Suspense>
-      <SupportLauncher t={m.support.widget} />
-    </Page>
+    <div data-pf-cream>
+      <div className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
+        <div>
+          <Link href="/konto?fane=privatliv" className="text-[13.5px] font-semibold hover:underline">← Indstillinger</Link>
+          <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-[-0.025em]">{m.orgAdmin.myData.title}</h1>
+          <p className="mt-1 text-[14px] text-heading/65">{m.account.data.lead}</p>
+        </div>
+        <Suspense>
+          <Content />
+        </Suspense>
+      </div>
+    </div>
   );
 }
