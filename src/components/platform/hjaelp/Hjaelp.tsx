@@ -162,7 +162,6 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
           {/* Support (Marco 2026-12-11): chat and mail as two equal buttons, stacked; the card takes the free height. */}
           <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col p-5`}>
             <p className="text-[14px] text-heading/75">Vores supportteam er klar til at hjælpe. Vi svarer typisk inden for 1 hverdag.</p>
-            <p className="mt-2 text-[12.5px] text-heading/55">Chat hverdage 9–16. AI-assistenten svarer med det samme og sender dig videre til en af os.</p>
             <div className="mt-auto flex flex-col gap-2.5 pt-4">
               <Link href="/konto/support" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] text-[14.5px] font-semibold text-pf-white" style={{ background: ORANGE }}><HeadsetIcon size={18} weight="fill" />Kontakt support</Link>
               <button type="button" onClick={() => setMail((m) => !m)} aria-expanded={mail} className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] border border-[var(--pf-ebe4e0)] bg-pf-white text-[14px] font-semibold transition hover:border-[#141416]/30"><EnvelopeSimpleIcon size={17} />Send mail</button>
@@ -173,6 +172,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
                 <button type="button" onClick={copyMail} className="shrink-0 rounded-[6px] px-2 py-1 text-[12.5px] font-semibold hover:bg-[#141416]/[0.06]">{copied ? "Kopieret" : "Kopiér"}</button>
               </div>
             )}
+            <p className="mt-2.5 text-[12.5px] text-heading/55">Chat hverdage 9–16. AI-assistenten svarer med det samme og sender dig videre til en af os.</p>
           </div>
 
           {/* Only the operating status (Marco 2026-12-11): small, no news, no tour link. */}
