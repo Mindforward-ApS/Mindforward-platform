@@ -5,9 +5,9 @@ import { BrandIcon } from "@/components/ui/brand-icon";
 const STAGE = "radial-gradient(120% 70% at 85% 0%, oklch(0.42 0.08 32 / 0.55), transparent 70%), linear-gradient(160deg, #2e1f1c 0%, #201613 55%, #1a0f0c 100%)";
 const ORANGE_TEXT = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
-// Modules with a cover picture (Marco 2026-12-10): public/img/moduler/<tool or forstaa-ai>-<nr>.webp. The rest keep
-// the brown field.
-const COVERS = new Set(["chatgpt-1", "claude-1", "copilot-1", "forstaa-ai-1", "forstaa-ai-2"]);
+// Modules with a cover picture (Marco 2026-12-10/11, the rest made with Higgsfield in the approved style):
+// public/img/moduler/<tool or forstaa-ai>-<nr>.webp. A module without one keeps the brown field.
+const COVERS = new Set(["chatgpt-1", "chatgpt-2", "chatgpt-3", "chatgpt-4", "chatgpt-5", "chatgpt-6", "chatgpt-7", "claude-1", "claude-2", "claude-3", "claude-4", "claude-5", "claude-6", "claude-7", "claude-8", "copilot-1", "copilot-2", "copilot-3", "copilot-4", "copilot-5", "copilot-6", "copilot-7", "copilot-8", "forstaa-ai-1", "forstaa-ai-2", "forstaa-ai-3", "forstaa-ai-4", "forstaa-ai-5", "forstaa-ai-6"]);
 
 export function ModulFelt({ kursus, tool, nr, muted = false, className = "" }: { kursus: string; tool: "chatgpt" | "claude" | "copilot" | null; nr: number; muted?: boolean; className?: string }) {
   const key = `${tool ?? (kursus === "Forstå AI" ? "forstaa-ai" : "")}-${nr}`;
