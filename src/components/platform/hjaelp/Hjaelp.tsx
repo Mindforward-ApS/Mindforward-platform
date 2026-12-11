@@ -179,12 +179,15 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
           {/* Support (Marco 2026-12-11): chat and mail as two equal buttons, stacked; the card takes the free height. */}
           <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col p-5`}>
             <p className="text-[14px] text-heading/75">Vores supportteam er klar til at hjælpe. Vi svarer typisk inden for 1 hverdag.</p>
-            <div className="mt-auto flex flex-col gap-2.5 pt-4">
-              {/* Live indicator right above the button (Marco 2026-12-11): green on weekdays 9–16 Copenhagen time. */}
-              <p className="mb-3 flex items-center justify-center gap-2 text-[13px] font-semibold">
+            {/* Live indicator centred between the text and the buttons (Marco 2026-12-11): green on weekdays 9–16
+                Copenhagen time. */}
+            <div className="flex min-h-[44px] flex-1 items-center justify-center">
+              <p className="flex items-center justify-center gap-2 text-[13px] font-semibold">
                 <span aria-hidden className={`size-2 rounded-full ${live ? "animate-[pulse_3s_ease-in-out_infinite] bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18)]" : "bg-[#141416]/25"}`} />
                 {live ? "Vi er live nu" : "Vi er offline. Skriv, så svarer vi næste hverdag."}
               </p>
+            </div>
+            <div className="flex flex-col gap-2.5">
               <Link href="/konto/support" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] text-[14.5px] font-semibold text-pf-white" style={{ background: ORANGE }}><HeadsetIcon size={18} weight="fill" />Kontakt support</Link>
               <button type="button" onClick={() => setMail((m) => !m)} aria-expanded={mail} className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] border border-[var(--pf-ebe4e0)] bg-pf-white text-[14px] font-semibold transition hover:border-[#141416]/30"><EnvelopeSimpleIcon size={17} />Send mail</button>
             </div>
