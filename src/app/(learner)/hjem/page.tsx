@@ -42,7 +42,7 @@ async function Content() {
           the streak and I dag, where Dagens øvelse takes the free height. Both columns end at the same line. */}
       <div className="grid gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[1.75fr_1fr] lg:pb-[clamp(8px,1.6vh,16px)]">
         <div className="flex min-w-0 flex-col gap-[clamp(10px,2.2vh,20px)] lg:min-h-0">
-          <div data-tour="miwa-kort" className="min-h-[170px] lg:min-h-[170px] lg:flex-1"><SofiaKort k={{ course: first.course, done: 0, total: first.total, nextTitle: first.title, nextHref: first.href, weekMinutes: 145 }} /></div>
+          <div data-tour="miwa-kort" className="min-h-[170px] lg:min-h-[170px] lg:flex-1"><SofiaKort name={(ctx.user.name || "").split(/\s+/)[0] ?? ""} k={{ course: first.course, done: 0, total: first.total, nextTitle: first.title, nextHref: first.href, weekMinutes: 145 }} /></div>
           {/* Mine kurser: low cards with the picture on the left (Marco 2026-12-10). */}
           {/* Mine kurser: whole 16:9 pictures (nothing cut off); Mød Sofia takes the spare height, so there are no gaps. */}
           <div className="flex min-w-0 shrink-0">

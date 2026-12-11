@@ -10,7 +10,6 @@ import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { MiwaButton } from "./MiwaPanel";
 import { AdoptionCard, type SideAdoption } from "./AdoptionCard";
 import { TopSearch } from "./TopSearch";
-import { Velkomst } from "@/components/platform/oversigt/Velkomst";
 import {
   ArrowUpIcon, BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
   QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, LockSimpleIcon, ChartLineUpIcon, type Icon,
@@ -149,7 +148,7 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
 
       {/* Dashboard only: a welcome message on the left, above the Miwa card (Marco 2026-12-06). */}
       <FoldButton initialSlim={initialSlim} />
-      {path === "/hjem" && <div className="hidden min-w-0 lg:ml-3 lg:block"><Velkomst name={user?.name.split(/\s+/)[0] ?? ""} /></div>}
+      {/* The welcome line now sits in the Sofia card on the dashboard (Marco 2026-12-12). */}
       <div className="flex min-w-0 flex-1 justify-end pl-4 pr-1"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
 
       {/* Right side: small icons only */}

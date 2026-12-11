@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon, ArrowUpIcon, PlusIcon } from "@phosphor-icons/react";
+import { useVelkomst } from "./Velkomst";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const SUGGEST = ["Hvad skal jeg lave nu?", "Hvor langt er jeg?", "Åbn Playbook"];
@@ -46,7 +47,9 @@ function reply(q: string, k: SofiaKontekst): Reply {
   return { text: "Det kan jeg ikke endnu.", go: { label: "Kurser", href: "/forloeb" } };
 }
 
-export function SofiaKort({ k }: { k: SofiaKontekst }) {
+export function SofiaKort({ k, name = "" }: { k: SofiaKontekst; name?: string }) {
+  // Welcome + Mød Sofia in one card (Marco 2026-12-12): the session's welcome line as the headline, Sofia under it.
+  const welcome = useVelkomst(name);
   const [draft, setDraft] = useState("");
   const [ideas, setIdeas] = useState(false);
   const [msg, setMsg] = useState<Msg | null>(null);
@@ -67,15 +70,15 @@ export function SofiaKort({ k }: { k: SofiaKontekst }) {
   };
 
   return (
-    <section aria-label="Mød Sofia" className="relative flex h-full min-h-[150px] gap-[clamp(12px,2vw,28px)] overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(18px,2.6vh,28px)] text-heading">
+    <section aria-label="Velkommen og Mød Sofia" className="relative flex h-full min-h-[150px] gap-[clamp(12px,2vw,28px)] overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(18px,2.6vh,28px)] text-heading">
       {/* Left: headline, Sofia's answer and the input bar. Right: Sofia as in the lessons (Marco 2026-12-10), larger
           (about 1.75× the card, Marco: "gør Sofia større"), from the top edge down, cut off at the card's bottom. */}
       <div className="relative flex min-w-0 flex-1 flex-col">
       {/* Top row: the headline is always there (Marco 2026-12-10); Sofia's answer sits beside it, up by her. */}
       <div className="relative flex items-start gap-4">
         <div>
-        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] text-[clamp(22px,3.4vh,32px)]`}>Mød Sofia, din læringsmakker</h2>
-        <p className="mt-1.5 text-[clamp(13px,1.8vh,15.5px)] leading-snug text-heading/65">Spørg om alt i dine kurser, prompts eller AI i dit arbejde.</p>
+        <h2 className={`font-extrabold leading-[1.08] tracking-[-0.025em] text-[clamp(22px,3.4vh,32px)] transition-opacity duration-300 ${welcome ? "opacity-100" : "opacity-0"}`}>{welcome ?? "\u00a0"}</h2>
+        <p className="mt-1.5 text-[clamp(13px,1.8vh,15.5px)] leading-snug text-heading/65">Jeg er Sofia, din læringsmakker. Spørg mig om alt i dine kurser, prompts eller AI i dit arbejde.</p>
         </div>
       </div>
 
