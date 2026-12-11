@@ -228,10 +228,7 @@ export function LektionNy({ v }: { v: LektionView }) {
           <div className={`max-w-[920px] ${step.kind === "learn" ? "" : "mx-auto"}`}>
             {at === 0 && (
               <div className="mb-[clamp(10px,2vh,20px)]">
-                <Kicker>
-                  Lektion {v.lesson.nr} · {v.lesson.minutes} min{v.lesson.optional ? " · Tilvalg" : ""}
-                </Kicker>
-                <h1 className="mt-1 text-[clamp(22px,3vh,28px)] leading-tight font-semibold tracking-[-0.02em]">{v.lesson.title}</h1>
+                <h1 className="text-[clamp(22px,3vh,28px)] leading-tight font-semibold tracking-[-0.02em]">{v.lesson.title}</h1>
                 {v.lesson.plan && <p className="mt-2 inline-flex rounded-full bg-[#f4f4f6] px-2.5 py-1 text-[12.5px] font-medium text-heading/70">Kræver: {v.lesson.plan}</p>}
               </div>
             )}
