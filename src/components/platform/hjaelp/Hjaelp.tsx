@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  ArrowRightIcon, CaretDownIcon, MagnifyingGlassIcon, PaperPlaneTiltIcon, XIcon,
+  ArrowRightIcon, CaretDownIcon, ChatCircleDotsIcon, EnvelopeSimpleIcon, MagnifyingGlassIcon, XIcon,
 } from "@phosphor-icons/react";
 
 export interface HelpArticleLite { slug: string; title: string; excerpt: string; keywords: string[] }
@@ -16,6 +16,8 @@ const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BROWN = "radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%)";
 const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 
+// Support mail (Marco 2026-12-11). The only Mindforward address in the project so far; change it here.
+const SUPPORT_MAIL = "hej@mindforward.dk";
 const CHIPS = ["Kom i gang", "Kurser", "Øvemiljø", "Teams", "Abonnement"];
 const GUIDES = [
   { t: "Kom i gang med Mindforward", s: "En hurtig gennemgang af platformen.", img: "/img/guides/kom-i-gang.webp", dur: "3:24", href: "/hjem?tur=1", k: "kom i gang start platform rundvisning" },
@@ -52,6 +54,11 @@ function Head({ t, more, onMore }: { t: string; more?: string; onMore?: () => vo
 export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArticleLite[]; initialQuery: string; employee?: boolean }) {
   const [query, setQuery] = useState(initialQuery);
   const [open, setOpen] = useState<number | null>(null);
+  const [mail, setMail] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copyMail = () => {
+    navigator.clipboard?.writeText(SUPPORT_MAIL).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }).catch(() => {});
+  };
 
   const q = query.trim();
   const guides = q ? GUIDES.filter((g) => hit(q, g.t, g.s, g.k)) : GUIDES;
@@ -152,16 +159,27 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
           {/* Heading above the card like the other columns, so the card lines up with the FAQ card; no feedback button
               (Marco 2026-12-10). */}
           <Head t="Har du stadig brug for hjælp?" />
-          <div className={`${CARD} mt-2 flex shrink-0 flex-col p-5`}>
-            <p className="text-[13.5px] text-heading/65">Vores supportteam er klar til at hjælpe.</p>
-            <Link href="/konto/support" className="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-[8px] text-[14px] font-semibold text-pf-white" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" />Kontakt support</Link>
+          {/* Support (Marco 2026-12-11): chat and mail as two equal buttons, stacked; the card takes the free height. */}
+          <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col p-5`}>
+            <p className="text-[14px] text-heading/75">Vores supportteam er klar til at hjælpe. Vi svarer typisk inden for 1 hverdag.</p>
+            <div className="mt-4 flex flex-col gap-2.5">
+              <Link href="/konto/support" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] text-[14.5px] font-semibold text-pf-white" style={{ background: ORANGE }}><ChatCircleDotsIcon size={17} weight="fill" />Chat med support</Link>
+              <button type="button" onClick={() => setMail((m) => !m)} aria-expanded={mail} className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] border border-[var(--pf-ebe4e0)] bg-pf-white text-[14px] font-semibold transition hover:border-[#141416]/30"><EnvelopeSimpleIcon size={17} />Send mail</button>
+            </div>
+            {mail && (
+              <div className="mt-2.5 flex items-center gap-2 rounded-[8px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-3 py-2">
+                <a href={`mailto:${SUPPORT_MAIL}`} className="min-w-0 flex-1 select-all truncate text-[14px] font-semibold hover:underline">{SUPPORT_MAIL}</a>
+                <button type="button" onClick={copyMail} className="shrink-0 rounded-[6px] px-2 py-1 text-[12.5px] font-semibold hover:bg-[#141416]/[0.06]">{copied ? "Kopieret" : "Kopiér"}</button>
+              </div>
+            )}
+            <p className="mt-auto pt-3 text-[12.5px] text-heading/55">Chat hverdage 9–16. AI-assistenten svarer med det samme og sender dig videre til en af os.</p>
           </div>
 
-          <div className={`${CARD} mt-3.5 flex min-h-0 flex-1 flex-col p-5`}>
-            {/* Only the operating status (Marco 2026-12-11): no news, no tour link. */}
+          {/* Only the operating status (Marco 2026-12-11): small, no news, no tour link. */}
+          <div className={`${CARD} mt-3.5 flex shrink-0 flex-col px-5 py-4`}>
             <h2 className="text-[16px] font-bold">Driftstatus</h2>
             {/* No green box, just a green lamp that blinks slowly (Marco 2026-12-01). */}
-            <p className="flex flex-1 items-center justify-center gap-2.5 py-4 text-[14px] font-semibold"><span aria-hidden className="size-2.5 rounded-full bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18),0_0_10px_rgba(47,155,103,.55)] animate-[pulse_3s_ease-in-out_infinite] motion-reduce:animate-none" />Ingen driftsforstyrrelser</p>
+            <p className="mt-2 flex items-center gap-2.5 text-[14px] font-semibold"><span aria-hidden className="size-2.5 rounded-full bg-[#2f9b67] shadow-[0_0_0_3px_rgba(47,155,103,.18),0_0_10px_rgba(47,155,103,.55)] animate-[pulse_3s_ease-in-out_infinite] motion-reduce:animate-none" />Ingen driftsforstyrrelser</p>
           </div>
         </aside>
       </div>
