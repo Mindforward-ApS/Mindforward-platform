@@ -6,6 +6,8 @@ import { NextResponse, type NextRequest } from "next/server";
 // The root "/" too (Marco 2026-12-07: "localhost:4410 linker til min hjemmeside"): locally you land on the dashboard.
 export function proxy(request: NextRequest) {
   if (process.env.PREVIEW_AUTO_LOGIN !== "1" || process.env.VERCEL_ENV === "production") return NextResponse.next();
+  // "?vis=1" shows the real page anyway, so the sign-in and sign-up design can be reviewed locally.
+  if (request.nextUrl.searchParams.get("vis") === "1") return NextResponse.next();
   const next = request.nextUrl.searchParams.get("next");
   const til = next && /^\/(?![\/\\])/.test(next) ? next : "/hjem";
   const url = new URL("/api/dev/adgang", request.url);
