@@ -312,7 +312,7 @@ function Sprog() {
   );
 }
 
-export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, twoFactor, reminders, abonnement, sektioner, start, admin, subscription }: {
+export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, twoFactor, reminders, abonnement, sektioner, start, subscription }: {
   name: string; email: string; photo: string | null; initials: string; memberSince: string; twoFactor: boolean; reminders: boolean;
   abonnement: Abonnement | null; sektioner: IndstillingerSektioner; start?: string;
   /** Admin pages shown as links at the bottom of the menu (Marco 2026-12-01: under Indstillinger, not in the sidebar). */
@@ -356,19 +356,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
               </button>
             );
           })}
-          {admin?.company && (
-            <div className="mt-1 border-t border-[#f0f0f2] pt-2">
-              <p className="px-3.5 pb-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-heading/45">Administration</p>
-              {[
-                ["/virksomhed", "Virksomhed", "Overblik, medarbejdere og rapport"],
-                ["/hold", "Mit hold", "Holdets fremgang"],
-              ].map(([href, t, s2]) => (
-                <Link key={href} href={href} className="flex min-h-[52px] items-center rounded-[10px] px-3.5 leading-tight hover:bg-[#f7f7f8]">
-                  <span className="min-w-0"><b className="block text-[14.5px] font-bold">{t}</b><span className="mt-0.5 block truncate text-[12.5px] text-heading/55">{s2}</span></span>
-                </Link>
-              ))}
-            </div>
-          )}
+          {/* The admin pages moved to the sidebar (Marco 2026-12-11). */}
         </nav>
         {/* The section fills the rest of the page; a tall section scrolls inside. */}
         <div data-ind-cards className="min-h-0 min-w-0 overflow-y-auto [scrollbar-width:none]">{body[tab]}</div>

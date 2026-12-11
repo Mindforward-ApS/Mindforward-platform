@@ -56,6 +56,7 @@ const nextConfig: NextConfig = {
       { source: "/kalender", destination: "/hjem", permanent: false },
       { source: "/virksomhed/medarbejdere/:path*", destination: "/hold", permanent: false },
       { source: "/virksomhed/medarbejdere", destination: "/hold", permanent: false },
+      { source: "/virksomhed/maanedspakke", destination: "/virksomhed", permanent: false },
     ];
   },
   partialPrefetching: true,

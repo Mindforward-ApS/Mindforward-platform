@@ -13,7 +13,7 @@ import { TopSearch } from "./TopSearch";
 import { Velkomst } from "@/components/platform/oversigt/Velkomst";
 import {
   ArrowUpIcon, BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
-  QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, LockSimpleIcon, type Icon,
+  QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, LockSimpleIcon, ChartLineUpIcon, UsersIcon, type Icon,
 } from "@phosphor-icons/react";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -30,8 +30,13 @@ const MAIN: Item[] = [
 const MORE: Item[] = [
   ...(LEADERBOARD_ENABLED ? [{ href: "/leaderboard", label: "Leaderboard", Icon: RankingIcon }] : []),
 ];
+// Company admins only (Marco 2026-12-11): the admin dashboard and Mit hold in the sidebar, not under Indstillinger.
+const ADMIN: Item[] = [
+  { href: "/virksomhed", label: "Admin-dashboard", Icon: ChartLineUpIcon },
+  { href: "/hold", label: "Mit hold", Icon: UsersIcon },
+];
 const ACCOUNT: Item[] = [
-  { href: "/konto", label: "Indstillinger", Icon: GearSixIcon, also: ["/profil", "/hold", "/virksomhed"] },
+  { href: "/konto", label: "Indstillinger", Icon: GearSixIcon, also: ["/profil"] },
   { href: "/hjaelp", label: "Hjælp", Icon: QuestionIcon },
 ];
 
@@ -205,7 +210,7 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
         <div className="fixed inset-0 z-50 flex flex-col bg-pf-white p-4 lg:hidden">
           <div className="flex items-center justify-between">{logo}<button type="button" onClick={() => setMobile(false)} aria-label="Luk menu" className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06]"><XIcon size={22} /></button></div>
           <nav aria-label="Hovedmenu" className="mt-4 flex flex-col gap-1">
-            {[...MAIN, ...MORE, ...ACCOUNT].map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} onClick={() => setMobile(false)} className={`flex h-12 items-center gap-3 rounded-[10px] px-4 text-[15px] font-semibold ${on ? "text-pf-white" : "text-[#141416]/85"}`} style={on ? { background: ORANGE } : undefined}><i.Icon size={20} />{i.label}</Link>; })}
+            {[...MAIN, ...MORE, ...(user?.isCompanyAdmin ? ADMIN : []), ...ACCOUNT].map((i) => { const on = hit(path, i); return <Link key={i.href} href={i.href} onClick={() => setMobile(false)} className={`flex h-12 items-center gap-3 rounded-[10px] px-4 text-[15px] font-semibold ${on ? "text-pf-white" : "text-[#141416]/85"}`} style={on ? { background: ORANGE } : undefined}><i.Icon size={20} />{i.label}</Link>; })}
           </nav>
         </div>
       )}
@@ -225,12 +230,13 @@ export interface SideLevel { xp: number; level: string; next: { title: string; m
 // flag in src/lib/config/features.ts, which also puts the real link in their place.
 const SOON_COMMUNITY: Item = { href: "/community", label: "Community", Icon: UsersThreeIcon };
 const SOON_LEADERBOARD: Item = { href: "/leaderboard", label: "Leaderboard", Icon: RankingIcon };
-const SIDE_SECTIONS = (): { title?: string; items: Item[]; soon?: Item[] }[] => {
+const SIDE_SECTIONS = (admin = false): { title?: string; items: Item[]; soon?: Item[] }[] => {
   const by = (href: string) => [...MAIN, ...MORE, ...ACCOUNT].find((i) => i.href === href)!;
   return [
     { items: [by("/hjem")] },
     { title: "Træning", items: [by("/forloeb"), by("/sandkasse"), by("/playbook")], soon: COMMUNITY_ENABLED ? [] : [SOON_COMMUNITY] },
     { title: "Fremgang", items: [by("/praestationer"), ...MORE], soon: LEADERBOARD_ENABLED ? [] : [SOON_LEADERBOARD] },
+    ...(admin ? [{ title: "Administration", items: ADMIN }] : []),
   ];
 };
 // Folded sidebar (Marco 2026-12-09: "hardlock" the layout): the choice lives in a cookie, so the server draws the right
@@ -255,7 +261,7 @@ function FoldButton({ initialSlim }: { initialSlim: boolean }) {
   );
 }
 
-export function SideNav({ logo, level, adoption, initialSlim = false }: { logo: ReactNode; level?: SideLevel; adoption?: SideAdoption; initialSlim?: boolean }) {
+export function SideNav({ logo, level, adoption, admin = false, initialSlim = false }: { logo: ReactNode; level?: SideLevel; adoption?: SideAdoption; admin?: boolean; initialSlim?: boolean }) {
   const path = usePathname();
   const slim = useSyncExternalStore(onSlim, readSlim, () => initialSlim);
   return (
@@ -273,7 +279,7 @@ export function SideNav({ logo, level, adoption, initialSlim = false }: { logo: 
       {/* The active item has no box; its icon gets our orange gradient, folded or not (Marco 2026-12-09). */}
       <svg width="0" height="0" className="absolute" aria-hidden><defs><linearGradient id="sideFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFC542" /><stop offset=".5" stopColor="#FF7A2F" /><stop offset="1" stopColor="#EC333B" /></linearGradient></defs></svg>
       <nav aria-label="Hovedmenu" className="mt-2 flex flex-col">
-        {SIDE_SECTIONS().map((sec, n) => (
+        {SIDE_SECTIONS(admin).map((sec, n) => (
           <div key={sec.title ?? "top"} className={`flex flex-col gap-1 ${n > 0 ? "mt-5" : ""}`}>
             {sec.title && (slim
               ? <span aria-hidden className="mx-auto mb-1 h-px w-6 bg-pf-white/15" />

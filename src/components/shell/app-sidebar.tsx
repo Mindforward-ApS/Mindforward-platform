@@ -82,11 +82,13 @@ async function Side() {
   const ctx = await getAuthContext().catch(() => null);
   const orgId = ctx?.session.activeOrganizationId;
   const org = orgId ? await db().organization.findUnique({ where: { id: orgId }, select: { type: true } }).catch(() => null) : null;
+  const role = ctx && orgId ? (await db().membership.findFirst({ where: { userId: ctx.user.id, organizationId: orgId, deactivatedAt: null }, select: { role: true } }).catch(() => null))?.role : null;
+  const admin = org?.type === "BUSINESS" && (role === "OWNER" || role === "ADMIN");
   const business = org?.type === "BUSINESS";
   const xp = ctx && !business ? await getXpSummary(db(), ctx.user.id).catch(() => null) : null;
   // Companies get the AI-adoption card in the same place (Marco 2026-12-10).
   const adoption = ctx && orgId && business ? await getAdoption(db(), ctx.user.id, orgId).catch(() => null) : null;
-  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} adoption={adoption ?? undefined} initialSlim={await slimFromCookie()} />;
+  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} adoption={adoption ?? undefined} admin={admin} initialSlim={await slimFromCookie()} />;
 }
 
 /** The whole signed-in frame (Marco 2026-12-06: sidebar + top bar). `data-pf-main` is the page area. */
