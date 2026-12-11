@@ -8,7 +8,7 @@
 // bedømmelse er bygget: alle skal-kriterier, og ved fire kriterier må ét af de øvrige mangle.
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretRightIcon, CheckIcon, LightbulbIcon, PlayIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretRightIcon, CheckIcon, LightbulbIcon, XIcon } from "@phosphor-icons/react";
 import { useCalm } from "@/components/platform/gamification/store";
 import { ACCENT_TEXT } from "@/components/platform/gamification/tokens";
 import { SofiaFigur, type SofiaMoment } from "@/components/platform/lektionsflow/SofiaFigur";
@@ -34,10 +34,10 @@ function Inline({ s }: { s: string }) {
 function Rich({ text }: { text: string }) {
   const blocks = text.split(/\n\s*\n/).map((b) => b.split("\n").filter((l) => l.trim()));
   return (
-    <div className="flex flex-col gap-3 text-[15.5px] leading-relaxed text-heading/90">
+    <div className="flex flex-col gap-[clamp(6px,1.2vh,12px)] text-[clamp(14px,1.85vh,15.5px)] leading-[1.55] text-heading/90">
       {blocks.map((lines, i) =>
         lines.every((l) => /^\s*[-*] /.test(l)) ? (
-          <ul key={i} className="flex flex-col gap-1.5 pl-1">
+          <ul key={i} className="flex flex-col gap-[clamp(2px,0.6vh,6px)] pl-1">
             {lines.map((l, j) => (
               <li key={j} className="flex gap-2.5">
                 <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full" style={{ background: BAR }} />
@@ -120,6 +120,57 @@ export function LektionNy({ v }: { v: LektionView }) {
   const left = Math.max(1, Math.round(v.lesson.minutes * (1 - at / Math.max(1, steps.length - 1))));
   const go = (d: number) => setAt((a) => Math.min(steps.length - 1, Math.max(0, a + d)));
 
+  // Tilbage, time left and Fortsæt (Marco 2026-12-11): stacked under Sofia on desktop, one row at the bottom on phones.
+  const backBtn = (
+        <>{at > 0 && step.kind !== "done" ? (
+          <button type="button" onClick={() => go(-1)} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+            <ArrowLeftIcon size={15} weight="bold" aria-hidden />
+            Tilbage
+          </button>
+        ) : (
+          <Link href={v.course.href} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+            <ArrowLeftIcon size={15} weight="bold" aria-hidden />
+            {v.course.title}
+          </Link>
+        )}</>
+  );
+  const nextBtn = (
+        <>{step.kind === "done" ? (
+          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white hover:brightness-105" style={{ background: ORANGE }}>
+            {v.next ? "Næste lektion" : "Til kurset"}
+            <ArrowRightIcon size={15} weight="bold" aria-hidden />
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() => (blocked ? setNudge((n) => n + 1) : go(1))}
+            aria-disabled={blocked ? true : undefined}
+            aria-describedby={blocked ? "ln-reason" : undefined}
+            className={`inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-105"}`}
+            style={{ background: ORANGE }}
+          >
+            {steps[at + 1]?.kind === "done" ? "Afslut lektionen" : "Fortsæt"}
+            <ArrowRightIcon size={15} weight="bold" aria-hidden />
+          </button>
+        )}</>
+  );
+  const statusLine = (stacked: boolean) => (
+        <div className={stacked ? "text-center text-[13.5px]" : "min-w-0 flex-1 text-center text-[13.5px]"}>
+          <p id={stacked ? "ln-reason" : undefined} role="status" key={nudge} className={`font-semibold ${blocked && nudge ? "text-[#A93A0C]" : "text-heading/70"} ${nudge && !calm ? "gm-hop" : ""}`}>
+            {step.kind === "done" ? "Godt gået!" : blocked && nudge ? blocked : `Ca. ${left} min tilbage`}
+          </p>
+        </div>
+  );
+  const controls = (stacked: boolean) =>
+    stacked ? (
+      <div className="flex shrink-0 flex-col gap-2.5">
+        {statusLine(true)}
+        <div className="grid grid-cols-2 gap-2 [&>*]:justify-center">{backBtn}{nextBtn}</div>
+      </div>
+    ) : (
+      <div className="flex shrink-0 items-center gap-3">{backBtn}{statusLine(false)}{nextBtn}</div>
+    );
+
   return (
     <div className="flex flex-col gap-3 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
       <div className="flex shrink-0 flex-wrap items-center gap-3">
@@ -156,11 +207,11 @@ export function LektionNy({ v }: { v: LektionView }) {
         })}
       </ol>
 
-      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_250px]">
-        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className="relative min-h-0 overflow-y-auto rounded-[10px] border bg-pf-white p-5 outline-none lg:p-7" style={{ borderColor: LINE }}>
-          <div className="mx-auto max-w-[720px]">
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
+        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className="relative min-h-0 overflow-y-auto rounded-[10px] border bg-pf-white p-5 outline-none lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]" style={{ borderColor: LINE }}>
+          <div className="mx-auto max-w-[920px]">
             {at === 0 && (
-              <div className="mb-5">
+              <div className="mb-[clamp(10px,2vh,20px)]">
                 <Kicker>
                   Lektion {v.lesson.nr} · {v.lesson.minutes} min{v.lesson.optional ? " · Tilvalg" : ""}
                 </Kicker>
@@ -177,78 +228,27 @@ export function LektionNy({ v }: { v: LektionView }) {
             {step.kind === "done" && <Done v={v} proev={proev} />}
           </div>
         </section>
-        <aside className="hidden min-h-0 flex-col lg:flex" aria-label="Sofia">
-          <TutorBubble line={line} full figure={<SofiaFigur moment={moment} calm={calm} />} />
+        <aside className="hidden min-h-0 flex-col gap-4 lg:flex" aria-label="Sofia">
+          <div className="min-h-0 flex-1"><TutorBubble line={line} full figure={<SofiaFigur moment={moment} calm={calm} />} /></div>
+          {controls(true)}
         </aside>
       </div>
       <div className="lg:hidden">
         <TutorBubble line={line} />
       </div>
 
-      {/* Bottom bar in the platform look (Marco 2026-12-11): no box, buttons in the button family. */}
-      <div className="flex shrink-0 items-center gap-3">
-        {at > 0 && step.kind !== "done" ? (
-          <button type="button" onClick={() => go(-1)} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
-            <ArrowLeftIcon size={15} weight="bold" aria-hidden />
-            Tilbage
-          </button>
-        ) : (
-          <Link href={v.course.href} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
-            <ArrowLeftIcon size={15} weight="bold" aria-hidden />
-            {v.course.title}
-          </Link>
-        )}
-        <div className="min-w-0 flex-1 text-center text-[13.5px]">
-          <p id="ln-reason" role="status" key={nudge} className={`font-semibold ${blocked && nudge ? "text-[#A93A0C]" : "text-heading/70"} ${nudge && !calm ? "gm-hop" : ""}`}>
-            {step.kind === "done" ? "Godt gået!" : blocked && nudge ? blocked : `Ca. ${left} min tilbage`}
-          </p>
-        </div>
-        {step.kind === "done" ? (
-          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white hover:brightness-105" style={{ background: ORANGE }}>
-            {v.next ? "Næste lektion" : "Til kurset"}
-            <ArrowRightIcon size={15} weight="bold" aria-hidden />
-          </Link>
-        ) : (
-          <button
-            type="button"
-            onClick={() => (blocked ? setNudge((n) => n + 1) : go(1))}
-            aria-disabled={blocked ? true : undefined}
-            aria-describedby={blocked ? "ln-reason" : undefined}
-            className={`inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-105"}`}
-            style={{ background: ORANGE }}
-          >
-            {steps[at + 1]?.kind === "done" ? "Afslut lektionen" : "Fortsæt"}
-            <ArrowRightIcon size={15} weight="bold" aria-hidden />
-          </button>
-        )}
-      </div>
+      {/* Phones: the controls at the bottom; on desktop they sit under Sofia. */}
+      <div className="lg:hidden">{controls(false)}</div>
     </div>
   );
 }
 
 // ── Lær (SE) ────────────────────────────────────────────────────────────────────────────────────────────────
 function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }) {
-  const [script, setScript] = useState(false);
   return (
     <div className="flex flex-col gap-5">
-      {b.video && (
-        <div className="overflow-hidden rounded-[10px] border border-[#e6e6e9]">
-          <div className="flex aspect-[16/7] flex-col items-center justify-center gap-2 bg-[#201613] text-center text-white">
-            <span className="grid size-12 place-items-center rounded-full bg-white/10"><PlayIcon size={20} weight="fill" /></span>
-            <b className="px-6 text-[15px] font-semibold">{b.video.title}</b>
-            <span className="text-[12.5px] text-white/60">{b.video.length ? `${b.video.length} · ` : ""}Videoen er ikke optaget endnu</span>
-          </div>
-          {b.video.script && (
-            <div className="border-t border-[#e6e6e9] bg-[#fafafa] px-4 py-2.5">
-              <button type="button" aria-expanded={script} onClick={() => setScript((x) => !x)} className="text-[13px] font-semibold text-heading/75 hover:text-heading">
-                {script ? "Skjul manuskriptet" : "Læs manuskriptet"}
-              </button>
-              {script && <div className="mt-2 pb-1"><Rich text={b.video.script} /></div>}
-            </div>
-          )}
-        </div>
-      )}
-      {b.text && <Rich text={b.text} />}
+      {/* No videos in the courses (Marco 2026-12-11): a block with only a video script shows the script as text. */}
+      {b.text ? <Rich text={b.text} /> : b.video?.script ? <Rich text={b.video.script} /> : null}
     </div>
   );
 }
