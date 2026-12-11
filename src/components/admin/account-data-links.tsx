@@ -31,7 +31,7 @@ export async function AccountDataLinks({ user, isBusinessAdmin, subscription }: 
           {isBusinessAdmin && <SettingsRow id="row-company" href="/virksomhed" label={t.overview.title} hint={a.companyHint} />}
           {/* Employees in a company never see the subscription (Marco 2026-12-10): only admins and personal accounts. */}
           {subscription && <SettingsRow id="row-subscription" href="/konto?fane=abonnement" label={m.billing.account.accountLink} hint={a.subscriptionHint} />}
-          <SettingsRow id="row-certificates" href="/praestationer#certifikater" label={t.certificates.title} hint={a.certificatesHint} />
+          <SettingsRow id="row-certificates" href="/certifikater" label={t.certificates.title} hint={a.certificatesHint} />
           <SettingsRow id="row-data" href="/konto/data" label={t.myData.title} hint={a.myDataHint} />
           <SettingsRow id="row-support" href="/konto/support" label={m.support.widget.title} hint={a.supportHint} />
         </SettingsList>

@@ -2,7 +2,7 @@
 
 // Certifikater på Præstationer med det godkendte certifikat (V7 "Bevis") (Marco 2026-12-09, i stedet for "Dine forløb"): ét kort pr. certifikat, man kan tage,
 // altså Forstå AI og kurset til det valgte værktøj. Kortet viser fremdriften mod certifikatet; et gennemført kursus
-// fører til Mine certifikater. Samme kort som Mine kurser.
+// fører til Certifikater. Samme kort som Mine kurser.
 import type { ReactNode } from "react";
 import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import type { KursusSummary } from "@/server/kurser/catalog";
