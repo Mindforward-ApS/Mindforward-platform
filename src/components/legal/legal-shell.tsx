@@ -16,7 +16,7 @@ export function LegalShell({ title, lead, updated, draft, children }: { title: s
           {draft && <p data-testid="legal-draft" className="mt-3 inline-flex rounded-[4px] bg-[#e9e9ec] px-2.5 py-1 text-[12.5px] font-semibold text-heading/70">{draft}</p>}
         </div>
       </header>
-      <div className={`mt-6 flex flex-col overflow-hidden rounded-[18px] border border-[#e6e6e9] bg-white shadow-[0_18px_40px_-28px_rgba(32,22,19,.35)] [[data-legal-fill]_&]:lg:min-h-0 [[data-legal-fill]_&]:lg:flex-1`}>
+      <div className={`mt-6 flex flex-col overflow-hidden rounded-[10px] border border-[#e6e6e9] bg-white [[data-legal-fill]_&]:lg:min-h-0 [[data-legal-fill]_&]:lg:flex-1`}>
         <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">{children}</div>
         {updated && <p className="shrink-0 border-t border-[#f0f0f2] px-5 py-3 text-[13px] text-[#141416]/60">{format(t.updatedLine, { date: updated })}</p>}
       </div>

@@ -2,7 +2,8 @@ import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { AuthCard, AuthMain } from "@/components/auth/auth-shell";
 import { CodeForm } from "@/components/onboarding/forms";
-import { TextLink } from "@/components/ui/primitives";
+import Link from "next/link";
+import { inkLink } from "@/components/ui/family";
 import { serverEnv } from "@/lib/env";
 import { format, getMessages } from "@/lib/i18n";
 import { openPendingLogin, PENDING_LOGIN_COOKIE } from "@/server/auth/login-code";
@@ -18,19 +19,18 @@ async function Content() {
   const [before, after = ""] = format(t.checkMailBody, { minutes: serverEnv().MAGIC_LINK_EXPIRES_MIN }).split("{email}");
   return (
     <AuthCard
-      icon="mail"
       title={t.checkMailTitle}
       lead={
         <p role="status">
           {before}
-          <strong className="font-semibold text-ink [overflow-wrap:anywhere]">{pending?.email ?? t.fallbackEmail}</strong>
+          <strong className="font-semibold text-web-ink [overflow-wrap:anywhere]">{pending?.email ?? t.fallbackEmail}</strong>
           {after}
         </p>
       }
-      footer={<TextLink href={back}>{t.otherEmail}</TextLink>}
+      footer={<Link href={back} className={inkLink}>{t.otherEmail}</Link>}
     >
       <CodeForm t={m.onboarding.code} action={verifyCode} resend={resendCode} />
-      <p className="text-body-sm text-ink-muted">{t.checkMailSpam}</p>
+      <p className="text-[0.875rem] text-web-muted">{t.checkMailSpam}</p>
     </AuthCard>
   );
 }

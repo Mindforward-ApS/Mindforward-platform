@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AuthCard, AuthMain } from "@/components/auth/auth-shell";
 import { Badge } from "@/components/ui/primitives";
-import { SubmitButton } from "@/components/ui/submit-button";
+import { DarkSubmit } from "@/components/ui/family-buttons";
 import { serverEnv } from "@/lib/env";
 import { getMessages } from "@/lib/i18n";
 import { requireUser } from "@/server/auth/authz";
@@ -28,7 +28,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ session?: str
     >
       <form action={payMockCheckout}>
         <input type="hidden" name="session" value={session} />
-        <SubmitButton className="w-full">{t.pay}</SubmitButton>
+        <DarkSubmit className="w-full">{t.pay}</DarkSubmit>
       </form>
     </AuthCard>
   );

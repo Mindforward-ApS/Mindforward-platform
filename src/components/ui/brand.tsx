@@ -69,11 +69,12 @@ export function BrainMark({ className = "" }: { className?: string }) {
   );
 }
 
+/** Public logo (Marco 2026-12-12: no old design left): the plain "Mindforward" word mark, like the brown panel's.
+ *  `light` = white, for dark backgrounds. */
 export function SiteLogo({ tone = "default", className = "" }: { tone?: "default" | "light"; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1 ${className}`}>
-      <BrainMark className={`size-9 shrink-0 ${tone === "light" ? "fill-on-sidebar" : "fill-site-brain"}`} />
-      <span className={`font-site text-[23px] font-extrabold tracking-tighter ${tone === "light" ? "text-on-sidebar" : "text-site-ink"}`}>Forward</span>
+    <span className={`inline-flex items-center font-site text-[22px] leading-none font-extrabold tracking-[-0.03em] ${tone === "light" ? "text-on-sidebar" : "text-web-ink"} ${className}`}>
+      Mindforward
     </span>
   );
 }

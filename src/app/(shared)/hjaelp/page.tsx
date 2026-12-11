@@ -3,7 +3,7 @@ import { Stage } from "@/components/courses/course-ui";
 import { ArticleCard, SupportCard, teaser } from "@/components/marketing/help";
 import { Icon } from "@/components/ui/icons";
 import { Hjaelp } from "@/components/platform/hjaelp/Hjaelp";
-import { Button } from "@/components/ui/primitives";
+import { lightButton } from "@/components/ui/family";
 import { format, getMessages } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
@@ -23,7 +23,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string | 
     <section className="flex max-w-read flex-col gap-4" data-testid="help-results">
       <h2 className="text-title-3 text-ink">{format(t.results, { q })}</h2>
       {hits.length === 0 && (
-        <p className="rounded-lg border border-dashed border-line bg-surface px-6 py-8 text-center text-body-sm text-ink-muted">{t.noResults}</p>
+        <p className="rounded-[10px] border border-dashed border-[#e6e6e9] bg-white px-6 py-8 text-center text-body-sm text-[#141416]/60">{t.noResults}</p>
       )}
       <ul className="flex flex-col gap-3">
         {hits.map((h) => (
@@ -51,12 +51,12 @@ function SearchForm({ defaultValue }: { defaultValue?: string }) {
             maxLength={200}
             defaultValue={defaultValue}
             placeholder={t.searchPlaceholder}
-            className="h-12 w-full rounded-sm border border-line-strong bg-surface pr-3 pl-11 text-body text-ink shadow-xs transition-[border-color,box-shadow] duration-[120ms] placeholder:text-ink-subtle focus:border-accent focus:shadow-ring focus:outline-none"
+            className="h-12 w-full rounded-[8px] border border-[#e6e6e9] bg-white pr-3 pl-11 text-body text-[#141416] transition-[border-color,box-shadow] duration-[120ms] placeholder:text-[#141416]/45 focus:border-[#141416]/40 focus:outline-none"
           />
         </span>
-        <Button type="submit" size="lg">
+        <button type="submit" className={lightButton("lg")}>
           {t.searchButton}
-        </Button>
+        </button>
       </div>
     </form>
   );
@@ -103,7 +103,7 @@ function PublicHelp({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
         <Stage>
           <div className="flex max-w-read flex-col gap-6">
             <div className="flex flex-col gap-3">
-              <p className="text-overline text-web-coral uppercase">{m.eyebrow}</p>
+              <p className="text-overline text-web-stage-text uppercase">{m.eyebrow}</p>
               <h1 className="text-title-1 text-web-white sm:text-display">{t.title}</h1>
               <p className="text-body-lg text-web-stage-text">{t.intro}</p>
             </div>

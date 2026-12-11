@@ -91,7 +91,7 @@ function NavLinkView({ href, variant = "bar", tone = "default", children, active
         "relative flex h-16 shrink-0 items-center gap-2 px-1 text-label transition-colors duration-[120ms]",
         night ? "text-on-night-muted hover:text-on-night" : "text-ink-muted hover:text-ink",
         active && (night ? "text-on-night" : "text-ink"),
-        active && "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent",
+        active && "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-[#201613]",
       )}
     >
       {children}

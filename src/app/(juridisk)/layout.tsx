@@ -1,17 +1,24 @@
 import { Suspense, type ReactNode } from "react";
 import { SiteFooter } from "@/components/legal/site-footer";
 import { AppFrame } from "@/components/shell/app-sidebar";
-import { MarketingHeader } from "@/components/shell/marketing-header";
+import { SiteLogo } from "@/components/ui/brand";
+import { SITE_URL } from "@/lib/config/site";
+import { getMessages } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
 
 // Legal pages (Marco 2026-12-01: "hvor er sidebaren og topbaren?"): signed in, they open inside the platform with the
-// sidebar and top bar like every other page; not signed in, they keep the public header and legal footer.
+// sidebar and top bar like every other page; not signed in, a clean cream page with the plain "Mindforward" word
+// mark at the top and the legal footer (Marco 2026-12-12: no old header or brain logo). Long documents may scroll.
 function Public({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-1 flex-col bg-site-bg font-site text-site-ink">
-      <MarketingHeader />
-      <div id="indhold" className="mx-auto flex w-full max-w-[920px] flex-1 flex-col px-4 pt-8 pb-20 sm:px-6">{children}</div>
-      <SiteFooter />
+    <div className="flex flex-1 flex-col bg-web-bg font-site text-web-ink">
+      <header className="mx-auto w-full max-w-[920px] px-4 pt-6 sm:px-6 sm:pt-8">
+        <a href={SITE_URL} className="inline-flex rounded-[8px]" aria-label={getMessages().logoLabel}>
+          <SiteLogo />
+        </a>
+      </header>
+      <div id="indhold" className="mx-auto flex w-full max-w-[920px] flex-1 flex-col px-4 pt-6 pb-16 sm:px-6">{children}</div>
+      <SiteFooter variant="compact" width="max-w-[920px]" />
     </div>
   );
 }
