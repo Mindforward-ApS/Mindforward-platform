@@ -1,6 +1,5 @@
 import { QuestionIcon } from "@phosphor-icons/react/dist/ssr";
 import { OnboardingFrame } from "@/components/onboarding/frame";
-import { FullScreen } from "@/components/placement/full-screen";
 import { TrackPicker } from "@/components/placement/track-picker";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { PLACEMENT_TRACKS } from "@/lib/config/placement";
@@ -18,11 +17,11 @@ export default function PlacementPickPage() {
     { slug: "ved-ikke", href: "/niveautest/chatgpt", title: t.pick.unsure, sub: t.pick.unsureHelp, icon: <QuestionIcon size={30} /> },
   ];
   return (
-    <FullScreen>
+    <>
       <OnboardingFrame pct={0} title="Find dit niveau" lead="Vælg dit AI-værktøj. 12 korte spørgsmål, ca. 5 minutter, ingen bruger.">
         <TrackPicker tracks={tracks} label={t.pick.chooseTrack} start="Start testen" />
         <p className="mt-[clamp(4px,1vh,16px)] text-[0.75rem] leading-snug text-web-muted">{t.pick.disclaimer}</p>
       </OnboardingFrame>
-    </FullScreen>
+    </>
   );
 }

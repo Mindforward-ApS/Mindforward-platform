@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { FullScreen } from "@/components/placement/full-screen";
 import { PlacementForm, type ClientTest } from "@/components/placement/placement-form";
 import { sideSteps, type SideStep } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
@@ -63,10 +62,10 @@ async function Content({ params, searchParams }: { params: Promise<{ track: stri
 
 export default function PlacementTestPage(props: PageProps<"/niveautest/[track]">) {
   return (
-    <FullScreen>
+    <>
       <Suspense>
         <Content params={props.params} searchParams={props.searchParams as Promise<{ fejl?: string; fra?: string }>} />
       </Suspense>
-    </FullScreen>
+    </>
   );
 }

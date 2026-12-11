@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 import { Suspense, type ReactNode } from "react";
 import { OnboardingFrame } from "@/components/onboarding/frame";
 import { ErrorNote, Field, PRIMARY_CLASS, SoftNote } from "@/components/onboarding/parts";
-import { FullScreen } from "@/components/placement/full-screen";
 import { placementConfig } from "@/lib/config/placement";
 import { MARKETING_CONSENT } from "@/lib/legal/marketing-consent";
 import { format, getMessages } from "@/lib/i18n";
@@ -186,10 +185,10 @@ async function Content({ searchParams }: { searchParams: Promise<{ samtykke?: st
 
 export default function PlacementResultPage(props: PageProps<"/niveautest/resultat">) {
   return (
-    <FullScreen>
+    <>
       <Suspense>
         <Content searchParams={props.searchParams as Promise<{ samtykke?: string }>} />
       </Suspense>
-    </FullScreen>
+    </>
   );
 }
