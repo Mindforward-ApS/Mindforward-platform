@@ -115,7 +115,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
       </section>
 
       {/* Guides, questions, support */}
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)_340px] gap-4 [&>*]:min-h-0 [&>*]:overflow-y-auto [&>*]:[scrollbar-width:none]">
+      <div className="mt-3 grid min-h-0 flex-1 grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)_340px] gap-4 [&>*]:min-h-0 [&>*]:overflow-y-auto [&>*]:[scrollbar-width:none]">
         <section className="flex min-h-0 flex-col">
           <Head t="Populære guides" />
           <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col overflow-y-auto px-2 py-1 [scrollbar-width:none]`}>
