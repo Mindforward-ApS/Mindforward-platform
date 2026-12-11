@@ -16,13 +16,13 @@ export const GHOST = "inline-flex h-11 items-center justify-center gap-2 rounded
 export type Phase = "se" | "proev" | "videre";
 export const OUTCOME: Record<Outcome, { label: string; tone: string }> = {
   loest: { label: "Løst", tone: "bg-[#fff1c2] text-[#7a5600]" },
-  naesten: { label: "Næsten", tone: "bg-[#ffe9da] text-[#b4461f]" },
+  naesten: { label: "Næsten", tone: "bg-[#ececef] text-heading" },
   proev_igen: { label: "Prøv igen", tone: "bg-[#f0f0f2] text-[#141416]/75" },
 };
 export const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 export function Sofia({ size = 40 }: { size?: number }) {
-  return <Image src="/img/sofia-avatar.webp" alt="Sofia" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-[#FF7A2F]/60" style={{ width: size, height: size }} />;
+  return <Image src="/img/sofia-avatar.webp" alt="Sofia" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-[#141416]/15" style={{ width: size, height: size }} />;
 }
 
 /** Sofia speaks in brown cards, never as a chat bubble, so it is always clear who is talking. */
@@ -45,7 +45,7 @@ export function Steps({ phase, assessed }: { phase: Phase; assessed: boolean }) 
     <ol aria-label="Lektionens trin" className="flex items-center gap-1.5">
       {steps.map(([t, done], i) => (
         <li key={t} className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold ${i === at ? "text-pf-white" : done ? "bg-pf-white text-heading" : "bg-pf-white/60 text-heading/45"}`} style={i === at ? { background: ORANGE } : undefined}>
-          {done && i !== at && <CheckIcon size={12} weight="bold" className="text-[#FF7A2F]" />}{t}
+          {done && i !== at && <CheckIcon size={12} weight="bold" className="text-heading" />}{t}
         </li>
       ))}
     </ol>

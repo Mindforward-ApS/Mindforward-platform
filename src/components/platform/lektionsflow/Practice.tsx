@@ -13,8 +13,8 @@ import { evaluatePractice } from "@/lib/lesson-flow";
 import type { FlowView, LessonRef } from "@/server/lessonflow/service";
 import { Typed } from "./parts";
 
-// Part tints from the platform palette (peach, sand, grey); each part also carries its label.
-const TINTS = ["#ffe9da", "#fff1c2", "#ececef", "#ffe9da", "#fff1c2"];
+// Part tints from the platform palette (grey, sand, light grey); each part also carries its label.
+const TINTS = ["#e4e4e7", "#fff1c2", "#f4f4f6", "#e4e4e7", "#fff1c2"];
 
 type Msg = { from: "me"; parts: Record<string, string> } | { from: "ai"; text: string; typed: boolean };
 
@@ -115,7 +115,7 @@ export function Practice({ v, lesson, calm, state, onState, onMiwa }: {
                       onChange={(e) => setParts((x) => ({ ...x, [p.id]: e.target.value }))}
                       placeholder={p.help}
                       aria-describedby="lf-strength"
-                      className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#fbfbfc] px-3 text-[14px] outline-none placeholder:text-heading/55 focus:border-[#A93A0C]"
+                      className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#fbfbfc] px-3 text-[14px] outline-none placeholder:text-heading/55 focus:border-[#141416]/35"
                     />
                     {!filled && (
                       <button type="button" onClick={() => setParts((x) => ({ ...x, [p.id]: p.example }))} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-[8px] border border-[#141416]/15 px-3 text-[12.5px] font-semibold hover:bg-[#f7f7f8]">

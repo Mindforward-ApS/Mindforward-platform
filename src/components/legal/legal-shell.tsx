@@ -13,7 +13,7 @@ export function LegalShell({ title, lead, updated, draft, children }: { title: s
         <div className="min-w-0">
           <h1 className="text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[48px]">{title}</h1>
           <p className="mt-3 max-w-[480px] text-[16px] leading-relaxed text-[#141416]/70">{lead}</p>
-          {draft && <p data-testid="legal-draft" className="mt-3 inline-flex rounded-full bg-[#fff1e6] px-3 py-1 text-[12.5px] font-semibold text-[#b4461f]">{draft}</p>}
+          {draft && <p data-testid="legal-draft" className="mt-3 inline-flex rounded-[4px] bg-[#e9e9ec] px-2.5 py-1 text-[12.5px] font-semibold text-heading/70">{draft}</p>}
         </div>
       </header>
       <div className={`mt-6 flex flex-col overflow-hidden rounded-[18px] border border-[#e6e6e9] bg-white shadow-[0_18px_40px_-28px_rgba(32,22,19,.35)] [[data-legal-fill]_&]:lg:min-h-0 [[data-legal-fill]_&]:lg:flex-1`}>

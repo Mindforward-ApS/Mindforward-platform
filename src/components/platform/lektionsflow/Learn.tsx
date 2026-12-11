@@ -120,13 +120,13 @@ function Listen({ sentences }: { sentences: string[] }) {
         {state !== "idle" && <button type="button" onClick={() => { tts.stop(); setState("idle"); setAt(-1); }} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-4 text-[14px] font-semibold"><StopIcon size={15} weight="fill" aria-hidden />Stop</button>}
         <label className="flex items-center gap-2 text-[13.5px] font-semibold">
           Tempo
-          <input type="range" min={0.7} max={1.4} step={0.1} value={rate} onChange={(e) => setRate(Number(e.target.value))} aria-valuetext={`${rate.toFixed(1)} gange`} className="w-32 accent-[#A93A0C]" />
+          <input type="range" min={0.7} max={1.4} step={0.1} value={rate} onChange={(e) => setRate(Number(e.target.value))} aria-valuetext={`${rate.toFixed(1)} gange`} className="w-32 accent-[#141416]" />
           <span className="w-9 tabular-nums">{rate.toFixed(1)}x</span>
         </label>
       </div>
       <ol ref={list} className="flex max-w-[68ch] flex-col gap-1.5" aria-label="Teksten, der læses op">
         {sentences.map((s, i) => (
-          <li key={i} data-i={i} aria-current={i === at ? "true" : undefined} className={`rounded-[8px] px-2 py-1 text-[15.5px] leading-relaxed transition-colors ${i === at ? "bg-[#ffe9da] font-medium" : ""}`}>{s}</li>
+          <li key={i} data-i={i} aria-current={i === at ? "true" : undefined} className={`rounded-[8px] px-2 py-1 text-[15.5px] leading-relaxed transition-colors ${i === at ? "bg-[#ececef] font-medium" : ""}`}>{s}</li>
         ))}
       </ol>
     </div>

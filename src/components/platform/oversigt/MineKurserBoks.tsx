@@ -46,7 +46,7 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
           // low card with the picture on the left.
           if (slim && fit) return (
             <li key={k.slug} className="min-h-0 min-w-0 snap-start">
-              <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full flex-col gap-2.5 rounded-[10px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#FF7A2F]/50">
+              <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full flex-col gap-2.5 rounded-[10px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#141416]/25">
                 <span className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[6px]">{k.felt ?? <Image src={k.img} alt="" fill sizes="420px" className="object-cover" />}</span>
                 <span className="flex shrink-0 flex-col gap-1.5 px-0.5">
                   <b className="truncate text-[15.5px] font-semibold">{k.t}</b>
@@ -58,7 +58,7 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
           );
           if (slim) return (
             <li key={k.slug} className="min-w-0 snap-start">
-              <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full items-center gap-[clamp(12px,1.6vw,20px)] rounded-[10px] border border-[#ececef] bg-pf-white p-3 transition hover:border-[#FF7A2F]/50">
+              <Link href={k.locked ? "/forloeb" : k.href} className="group flex h-full items-center gap-[clamp(12px,1.6vw,20px)] rounded-[10px] border border-[#ececef] bg-pf-white p-3 transition hover:border-[#141416]/25">
                 <span className="relative aspect-[16/9] w-[clamp(150px,min(20vh,13.5vw),240px)] shrink-0 overflow-hidden rounded-[6px]">{k.felt ?? <Image src={k.img} alt="" fill sizes="200px" className="object-cover" />}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-2 pr-1">
                   <b className="line-clamp-2 text-[clamp(15px,2vh,17px)] leading-snug font-semibold">{k.t}</b>
@@ -70,21 +70,21 @@ export function MineKurserBoks({ courses, title = "Mine kurser", tour = "mine-ku
           );
           return (
             <li key={k.slug} className={`relative min-w-0 snap-start ${fit ? "min-h-0" : ""}`}>
-              <Link href={k.locked ? "/forloeb" : k.href} className={`group flex h-full flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#FF7A2F]/50`}>
+              <Link href={k.locked ? "/forloeb" : k.href} className={`group flex h-full flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-2.5 transition hover:border-[#141416]/25`}>
                 <span className={`relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[6px] ${fit ? "" : "[@media(max-height:760px)]:aspect-[2/1]"}`}>{k.felt ?? <Image src={k.img} alt="" fill sizes="320px" className={`object-cover ${k.locked ? "opacity-60 grayscale" : ""}`} />}</span>
-                <span className="mt-2.5 flex shrink-0 items-center gap-2 px-0.5"><b className={`min-w-0 flex-1 truncate font-semibold ${compact ? "text-[14px]" : "text-[15px]"}`}>{k.t}</b>{k.stars > 0 && <span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold tabular-nums" aria-label={`${k.stars.toLocaleString("da-DK")} ud af 5 stjerner`}>{k.stars.toLocaleString("da-DK", { minimumFractionDigits: 1 })}<StarIcon size={15} weight="fill" className="text-[#FF7A2F]" /></span>}</span>
+                <span className="mt-2.5 flex shrink-0 items-center gap-2 px-0.5"><b className={`min-w-0 flex-1 truncate font-semibold ${compact ? "text-[14px]" : "text-[15px]"}`}>{k.t}</b>{k.stars > 0 && <span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold tabular-nums" aria-label={`${k.stars.toLocaleString("da-DK")} ud af 5 stjerner`}>{k.stars.toLocaleString("da-DK", { minimumFractionDigits: 1 })}<StarIcon size={15} weight="fill" className="text-heading" /></span>}</span>
                 <span className="mx-0.5 mt-2 block h-1.5 shrink-0 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
                 <span className={`mt-1.5 flex shrink-0 items-center whitespace-nowrap px-0.5 text-heading/70 ${compact ? "gap-2 text-[12px]" : "gap-3 text-[12.5px]"}`}>
                   {compact
                     ? <span className="min-w-0 truncate">{k.total} lektioner · {k.min} min</span>
                     : <><span className="inline-flex items-center gap-1"><ListChecksIcon size={15} className="shrink-0" />{k.total} lektioner</span>
                       <span className="inline-flex items-center gap-1"><ClockIcon size={15} className="shrink-0" />{k.min} min</span></>}
-                  <span className="ml-auto inline-flex items-center gap-1"><b className="text-[13.5px] tabular-nums text-heading">{p}%</b>{done && <CheckIcon size={14} weight="bold" className="text-[#FF7A2F]" />}</span>
+                  <span className="ml-auto inline-flex items-center gap-1"><b className="text-[13.5px] tabular-nums text-heading">{p}%</b>{done && <CheckIcon size={14} weight="bold" className="text-heading" />}</span>
                 </span>
               </Link>
               {/* Heart: save the course (this page only until there is a backend). Outside the link so it doesn't open it. */}
               <button type="button" onClick={() => setSaved((s) => (on ? s.filter((x) => x !== k.slug) : [...s, k.slug]))} aria-pressed={on} aria-label={on ? `Fjern ${k.t} fra gemte` : `Gem ${k.t}`} className={`absolute right-5 top-5 grid place-items-center rounded-full ${compact ? "size-7" : "size-8"} bg-[#141416]/35 text-white backdrop-blur-sm transition hover:bg-[#141416]/55`}>
-                <HeartIcon size={16} weight={on ? "fill" : "bold"} className={on ? "text-[#FF7A2F]" : ""} />
+                <HeartIcon size={16} weight={on ? "fill" : "bold"} className={on ? "text-heading" : ""} />
               </button>
             </li>
           );

@@ -38,8 +38,8 @@ const AUTO_MS = 3800; // each step plays by itself; hover the bubble or press pa
 
 function Face({ who, size }: { who: Who; size: number }) {
   return who === "sofia"
-    ? <Image src="/img/sofia-avatar.webp" alt="Sofia" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-[#FF7A2F]/60" style={{ width: size, height: size }} />
-    : <span className="grid shrink-0 place-items-center rounded-full bg-[#fff1e6] ring-2 ring-[#FF7A2F]/60" style={{ width: size, height: size }}><Image src="/img/chat-robot.webp" alt="Miwa" width={size} height={size} className="h-[86%] w-auto" /></span>;
+    ? <Image src="/img/sofia-avatar.webp" alt="Sofia" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-[#141416]/15" style={{ width: size, height: size }} />
+    : <span className="grid shrink-0 place-items-center rounded-full bg-[#f4f4f6] ring-2 ring-[#141416]/15" style={{ width: size, height: size }}><Image src="/img/chat-robot.webp" alt="Miwa" width={size} height={size} className="h-[86%] w-auto" /></span>;
 }
 
 const find = (target?: string) => (target ? document.querySelector(target.startsWith("css:") ? target.slice(4) : `[data-tour="${target}"]`) : null);
@@ -137,7 +137,7 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   return (
     <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label="Rundvisning">
       {rect ? (
-        <div className="pointer-events-none fixed rounded-[10px] transition-all duration-200" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #FF7A2F, 0 0 28px 6px rgba(255,122,47,.55), 0 0 0 9999px rgba(26,15,12,.62)" }} />
+        <div className="pointer-events-none fixed rounded-[10px] transition-all duration-200" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #141416, 0 0 28px 6px rgba(20,20,22,.18), 0 0 0 9999px rgba(26,15,12,.62)" }} />
       ) : (
         <div className="fixed inset-0 bg-[#1a0f0c]/62" />
       )}
@@ -148,7 +148,7 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
           <div className="flex items-start gap-3">
             <Face who={s.who} size={48} />
             <div className="min-w-0 flex-1">
-              <p className="text-[12.5px] font-semibold text-[#d9541e]">{s.who === "sofia" ? "Sofia" : "Miwa"}</p>
+              <p className="text-[12.5px] font-semibold text-heading/60">{s.who === "sofia" ? "Sofia" : "Miwa"}</p>
               <h2 className="text-[18px] font-extrabold leading-tight tracking-[-0.01em]">{s.title}</h2>
             </div>
             <button type="button" onClick={close} aria-label="Spring turen over" className="grid size-8 shrink-0 place-items-center rounded-full text-[#141416]/60 hover:bg-[#f0f0f2]"><XIcon size={16} weight="bold" /></button>
@@ -164,7 +164,7 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
                 : <button type="button" onClick={() => go(i + 1)} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>{i === 0 ? "Vis mig rundt" : "Næste"}<ArrowRightIcon size={14} weight="bold" /></button>}
             </span>
           </div>
-          {i > 0 && !last && !paused && !hover && <span key={i} aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#FF7A2F] [animation:tourbar_linear_forwards]" style={{ animationDuration: `${AUTO_MS}ms` }} />}
+          {i > 0 && !last && !paused && !hover && <span key={i} aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#141416]/40 [animation:tourbar_linear_forwards]" style={{ animationDuration: `${AUTO_MS}ms` }} />}
           {i === 0 && <button type="button" onClick={close} className="mt-3 text-[12.5px] font-semibold text-[#141416]/55 hover:underline">Spring over</button>}
         </div>
       )}

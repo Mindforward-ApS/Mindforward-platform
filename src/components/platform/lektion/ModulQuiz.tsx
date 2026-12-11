@@ -131,7 +131,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
         <div className="flex min-h-0 flex-col gap-4">
           <header className="flex shrink-0 items-center gap-4">
             <div>
-              <p className="text-[14px] font-bold text-[#d9541e]">Quiz</p>
+              <p className="text-[14px] font-bold text-heading/60">Quiz</p>
               <h1 className="text-[30px] font-extrabold leading-tight tracking-[-0.025em]">Modul {d.module.nr}: {d.module.title}</h1>
               <p className="mt-0.5 text-[14.5px] text-heading/70">Test din viden og se, hvor godt du har forstået lektionerne i modulet.</p>
             </div>
@@ -148,7 +148,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
                 const on = picked[i] === n;
                 return (
                   <li key={o}>
-                    <button type="button" onClick={() => pick(n)} disabled={solved(i) || pending} aria-pressed={on} className={`flex w-full items-center gap-4 rounded-[10px] border px-5 py-3.5 text-left text-[15px] transition ${on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"} disabled:cursor-default`}>
+                    <button type="button" onClick={() => pick(n)} disabled={solved(i) || pending} aria-pressed={on} className={`flex w-full items-center gap-4 rounded-[10px] border px-5 py-3.5 text-left text-[15px] transition ${on ? "border-[#141416]/35 bg-[#f4f4f6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"} disabled:cursor-default`}>
                       <span className={`grid size-5 shrink-0 place-items-center rounded-full ${on ? "" : "border-[1.5px] border-[#141416]/25"}`} style={on ? { background: ORANGE } : undefined}>{on && <span className="size-2 rounded-full bg-pf-white" />}</span>
                       {o}
                     </button>

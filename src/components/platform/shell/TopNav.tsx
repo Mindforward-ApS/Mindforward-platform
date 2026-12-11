@@ -167,7 +167,7 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
               {NOTES.map((n) => (
                 <li key={n.t}>
                   <Link href={n.href} onClick={() => setBell(false)} className="flex gap-3 rounded-[10px] px-3 py-2.5 hover:bg-[#141416]/[0.05]">
-                    <span className={`mt-1.5 size-2 shrink-0 rounded-full ${n.nyt ? "" : "bg-transparent"}`} style={n.nyt ? { background: ORANGE } : undefined} />
+                    <span className={`mt-1.5 size-2 shrink-0 rounded-full ${n.nyt ? "bg-[#141416]/70" : "bg-transparent"}`} />
                     <span className="min-w-0 flex-1 leading-snug"><span className="block text-[13.5px] text-[#141416]">{n.t}</span><span className="mt-0.5 block text-[12px] text-[#141416]/50">{n.when}</span></span>
                   </Link>
                 </li>

@@ -8,7 +8,7 @@ import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { ONBOARDING, store, useStore, type Kontekst } from "./store";
 import { BTN, CARD, GHOST, ORANGE } from "./ui";
 
-const FIELD = "w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-2.5 text-[14px] outline-none focus:border-[#FF7A2F]";
+const FIELD = "w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-2.5 text-[14px] outline-none focus:border-[#141416]/35";
 
 function KontekstKort() {
   const k = useStore(() => store.kontekst(), null);
@@ -31,7 +31,7 @@ function KontekstKort() {
             <div className="grid grid-cols-[140px_1fr] gap-4 py-2.5"><dt className="text-heading/55">Skriveeksempel</dt><dd>{edit ? <textarea rows={3} className={FIELD} value={edit.eksempel} onChange={(e) => setEdit({ ...edit, eksempel: e.target.value })} /> : <span className="whitespace-pre-line text-heading/80">{v.eksempel || "Ikke udfyldt"}</span>}</dd></div>
           </>
         ) : (
-          <div className="py-4 text-[14px] text-heading/65">Sofia kender endnu ikke dine opgaver. <Link href="/lektion/start" className="font-semibold text-[#d9541e] hover:underline">Tag lektion 1</Link></div>
+          <div className="py-4 text-[14px] text-heading/65">Sofia kender endnu ikke dine opgaver. <Link href="/lektion/start" className="font-semibold text-heading underline underline-offset-2 hover:no-underline">Tag lektion 1</Link></div>
         )}
       </dl>
       {edit && (
@@ -52,7 +52,7 @@ function ProjektKort() {
       <h2 className="text-[17px] font-bold">Mit projekt</h2>
       <p className="mt-0.5 text-[12.5px] text-heading/55">Det, du har lavet i øvelserne. Sofia kan hente det ind i senere øvelser.</p>
       {items.length === 0 ? (
-        <p className="mt-4 text-[14px] text-heading/65">Her kommer dit arbejde, når du har lavet din første øvelse. <Link href="/lektion/kontekst" className="font-semibold text-[#d9541e] hover:underline">Gå til lektion 2</Link></p>
+        <p className="mt-4 text-[14px] text-heading/65">Her kommer dit arbejde, når du har lavet din første øvelse. <Link href="/lektion/kontekst" className="font-semibold text-heading underline underline-offset-2 hover:no-underline">Gå til lektion 2</Link></p>
       ) : (
         <ul className="mt-3 divide-y divide-[#f0f0f2]">
           {items.map((a) => (

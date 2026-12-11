@@ -39,7 +39,7 @@ function Rich({ text }: { text: string }) {
           <ul key={i} className="flex flex-col gap-[clamp(2px,0.6vh,6px)] pl-1">
             {lines.map((l, j) => (
               <li key={j} className="flex gap-2.5">
-                <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full" style={{ background: BAR }} />
+                <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full" style={{ background: "#141416", opacity: 0.55 }} />
                 <span>
                   <Inline s={l.replace(/^\s*[-*] /, "")} />
                 </span>
@@ -171,7 +171,7 @@ export function LektionNy({ v }: { v: LektionView }) {
   );
   const statusLine = (stacked: boolean) => (
         <div className={stacked ? "text-center text-[13.5px]" : "min-w-0 flex-1 text-center text-[13.5px]"}>
-          <p id={stacked ? "ln-reason" : undefined} role="status" key={nudge} className={`font-semibold ${blocked && nudge ? "text-[#A93A0C]" : "text-heading/70"} ${nudge && !calm ? "gm-hop" : ""}`}>
+          <p id={stacked ? "ln-reason" : undefined} role="status" key={nudge} className={`font-semibold ${blocked && nudge ? "text-heading" : "text-heading/70"} ${nudge && !calm ? "gm-hop" : ""}`}>
             {step.kind === "done" ? "Godt gået!" : blocked && nudge ? blocked : `Ca. ${left} min tilbage`}
           </p>
         </div>
@@ -379,7 +379,7 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
 
       <label className="flex flex-col gap-1.5">
         <span className="text-[13px] font-semibold text-heading/75">{choose ? "Din begrundelse (én sætning)" : "Dit svar"}</span>
-        <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? "Jeg vælger …, fordi …" : "Skriv her, eller prøv det i øvemiljøet og indsæt resultatet."} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#FF7A2F] focus:ring-2 focus:ring-[#FF7A2F]/20" />
+        <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? "Jeg vælger …, fordi …" : "Skriv her, eller prøv det i øvemiljøet og indsæt resultatet."} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#141416]/35 focus:ring-2 focus:ring-[#141416]/10" />
       </label>
       {freeForm && !s.outcome && (
         <a href={`${sandboxHref}?tekst=${encodeURIComponent(s.text.trim() || task).slice(0, 900)}`} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
@@ -387,7 +387,7 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
         </a>
       )}
 
-      {s.notice && <p role="status" className="rounded-[10px] bg-[#fdf0ea] px-4 py-3 text-[14px] leading-relaxed text-[#A93A0C]">{s.notice}</p>}
+      {s.notice && <p role="status" className="rounded-[10px] bg-[#f4f4f6] px-4 py-3 text-[14px] leading-relaxed text-heading">{s.notice}</p>}
       {!choose && s.grade && (
         <div role="status" className="rounded-[10px] border border-[#e6e6e9] p-4">
           {/* Sofia's sentence is in her speech bubble only (Marco 2026-12-09); here the criteria. */}
@@ -496,7 +496,7 @@ function Quiz({ v, state, setState }: { v: LektionView; state: { pick: (number |
                 </label>
               );
             })}
-            {checked && !right && <p role="status" className="rounded-[10px] bg-[#fdf0ea] px-3.5 py-2.5 text-[14px] leading-relaxed">{q.explanation} Prøv igen.</p>}
+            {checked && !right && <p role="status" className="rounded-[10px] bg-[#f4f4f6] px-3.5 py-2.5 text-[14px] leading-relaxed">{q.explanation} Prøv igen.</p>}
           </fieldset>
         );
       })}

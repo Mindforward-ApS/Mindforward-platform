@@ -97,7 +97,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
         <div aria-hidden className="absolute -bottom-24 right-[4%] size-[260px] rounded-full opacity-40 blur-3xl" style={{ background: ORANGE }} />
         <p className="relative w-[300px] shrink-0 text-[36px] font-semibold leading-[1.1] tracking-[-0.03em]">Hvordan kan vi<br /><span className="bg-clip-text text-transparent" style={{ backgroundImage: ORANGE }}>hjælpe dig</span> i dag?</p>
         <div className="relative w-full max-w-[600px]">
-          <form role="search" onSubmit={(e) => e.preventDefault()} className="flex h-14 items-center gap-3 rounded-[10px] bg-pf-white px-5 text-heading shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] focus-within:ring-2 focus-within:ring-[#FF7A2F]">
+          <form role="search" onSubmit={(e) => e.preventDefault()} className="flex h-14 items-center gap-3 rounded-[10px] bg-pf-white px-5 text-heading shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] focus-within:ring-2 focus-within:ring-pf-white/60">
             <MagnifyingGlassIcon size={22} className="shrink-0" />
             <label htmlFor="hj-q" className="sr-only">Søg i hjælpecentret</label>
             <input id="hj-q" type="search" value={query} maxLength={200} onChange={(e) => search(e.target.value)} placeholder="Søg efter hjælp, guides eller funktioner …" className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-heading/45 [&::-webkit-search-cancel-button]:hidden" />
@@ -107,7 +107,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
             <span className="mr-1 text-[13.5px] font-medium text-pf-white/80">Populære:</span>
             {chips.map((c) => {
               const on = norm(q) === norm(c);
-              return <button key={c} type="button" onClick={() => search(on ? "" : c)} aria-pressed={on} className={`inline-flex h-9 shrink-0 items-center rounded-[8px] border px-3.5 text-[13px] font-semibold transition ${on ? "border-transparent bg-[#ffe9da] text-[#d9541e]" : "border-pf-white/25 hover:bg-pf-white/10"}`}>{c}</button>;
+              return <button key={c} type="button" onClick={() => search(on ? "" : c)} aria-pressed={on} className={`inline-flex h-9 shrink-0 items-center rounded-[8px] border px-3.5 text-[13px] font-semibold transition ${on ? "border-transparent bg-pf-white text-heading" : "border-pf-white/25 hover:bg-pf-white/10"}`}>{c}</button>;
             })}
           </div>
         </div>
@@ -154,7 +154,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
                   <li key={f.q} className="flex min-h-[42px] flex-1 flex-col justify-center border-t border-[#f0f0f2] first:border-0">
                     <button type="button" onClick={() => setOpen(isOpen ? null : f.i)} aria-expanded={isOpen} aria-controls={`hj-a${f.i}`} className="flex min-h-[42px] w-full items-center gap-3 px-1 text-left text-[14.5px] font-medium">
                       <span className="flex-1">{f.q}</span>
-                      <CaretDownIcon size={16} weight="bold" className={`shrink-0 transition ${isOpen ? "rotate-180 text-[#FF7A2F]" : ""}`} />
+                      <CaretDownIcon size={16} weight="bold" className={`shrink-0 transition ${isOpen ? "rotate-180 text-heading" : ""}`} />
                     </button>
                     {isOpen && (
                       <div id={`hj-a${f.i}`} className="-mt-1 px-1 pb-4 text-[13.5px] leading-relaxed text-heading/75">

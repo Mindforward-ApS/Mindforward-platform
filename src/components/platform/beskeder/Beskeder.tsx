@@ -78,21 +78,21 @@ export function Beskeder() {
           <label className="relative mt-3 block">
             <span className="sr-only">Søg i beskeder</span>
             <MagnifyingGlassIcon size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-heading/50" />
-            <input id="bk-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søg i beskeder …" className="h-10 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+            <input id="bk-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søg i beskeder …" className="h-10 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#141416]/35" />
           </label>
           <div className="mt-3 flex gap-1.5">
             {FILTERS.map((f) => (
-              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`inline-flex h-8 items-center rounded-[8px] border px-3.5 text-[12.5px] font-semibold transition ${filter === f ? "border-transparent bg-[#ffe9da] text-[#d9541e]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>{f}</button>
+              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`inline-flex h-8 items-center rounded-[8px] border px-3.5 text-[12.5px] font-semibold transition ${filter === f ? "border-transparent bg-[#ececef] text-heading" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>{f}</button>
             ))}
           </div>
           <ul className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
             {list.map((x) => (
               <li key={x.id}>
-                <button type="button" onClick={() => open(x.id)} className={`flex w-full items-center gap-3 rounded-[10px] p-2.5 text-left transition ${x.id === t.id ? "bg-[#fff1e6]" : "hover:bg-[#f7f7f8]"}`}>
+                <button type="button" onClick={() => open(x.id)} className={`flex w-full items-center gap-3 rounded-[10px] p-2.5 text-left transition ${x.id === t.id ? "bg-[#ececef]" : "hover:bg-[#f7f7f8]"}`}>
                   <Face t={x} size={42} />
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="flex items-baseline justify-between gap-2"><b className="truncate text-[14px] font-bold">{x.name}</b><small className="shrink-0 text-[11.5px] text-heading/50">{x.time}</small></span>
-                    <span className="mt-1 flex items-center gap-2"><span className={`truncate text-[12.5px] ${x.unread ? "font-semibold text-heading" : "text-heading/55"}`}>{x.msgs.at(-1)?.me ? "Dig: " : ""}{x.msgs.at(-1)?.text}</span>{x.unread && <i className="size-2 shrink-0 rounded-full" style={{ background: ORANGE }} />}</span>
+                    <span className="mt-1 flex items-center gap-2"><span className={`truncate text-[12.5px] ${x.unread ? "font-semibold text-heading" : "text-heading/55"}`}>{x.msgs.at(-1)?.me ? "Dig: " : ""}{x.msgs.at(-1)?.text}</span>{x.unread && <i className="size-2 shrink-0 rounded-full bg-[#141416]/70" />}</span>
                   </span>
                 </button>
               </li>
@@ -134,7 +134,7 @@ export function Beskeder() {
 
         {/* Who you are talking to */}
         <aside className={`${CARD} flex min-h-0 flex-col items-center overflow-y-auto p-5 text-center [scrollbar-width:none]`}>
-          {t.kind === "person" ? <Avatar name={t.name} size={88} ring="#FF7A2F" /> : <Face t={t} size={88} />}
+          {t.kind === "person" ? <Avatar name={t.name} size={88} ring="#d4d4d8" /> : <Face t={t} size={88} />}
           <b className="mt-4 text-[18px] font-semibold tracking-[-0.01em]">{t.name}</b>
           <span className="text-[13px] text-heading/55">{t.sub}</span>
           {person && (
@@ -151,7 +151,7 @@ export function Beskeder() {
             <h3 className="text-[14px] font-bold">Fælles netværk</h3>
             <div className="mt-2 flex items-center gap-2.5"><span className="grid size-8 place-items-center rounded-full bg-[var(--ink)] text-pf-white"><UsersThreeIcon size={16} /></span><span className="leading-tight"><b className="block text-[13px] font-bold">Study Group – AI</b><span className="text-[11.5px] text-heading/55">12 medlemmer</span></span></div>
             <h3 className="mt-4 text-[14px] font-bold">Delte links</h3>
-            <a href="#" onClick={(e) => e.preventDefault()} className="mt-2 flex items-center gap-2.5 rounded-[10px] border border-[var(--pf-ebe4e0)] p-2.5 hover:bg-[#f7f7f8]"><LinkIcon size={17} className="text-[#FF7A2F]" /><span className="min-w-0 leading-tight"><b className="block truncate text-[13px] font-bold">3 AI-workflows til hverdagen</b><span className="text-[11.5px] text-heading/55">Skabelon · Guide</span></span></a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="mt-2 flex items-center gap-2.5 rounded-[10px] border border-[var(--pf-ebe4e0)] p-2.5 hover:bg-[#f7f7f8]"><LinkIcon size={17} className="text-heading" /><span className="min-w-0 leading-tight"><b className="block truncate text-[13px] font-bold">3 AI-workflows til hverdagen</b><span className="text-[11.5px] text-heading/55">Skabelon · Guide</span></span></a>
           </div>
         </aside>
       </div>

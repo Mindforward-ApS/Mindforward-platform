@@ -70,7 +70,7 @@ export function KursusSide({ course, disclaimer }: { course: CourseView; disclai
               const row = (
                 <>
                   {l.done ? (
-                    <CheckCircleIcon size={20} weight="fill" className="shrink-0 text-[var(--coral)]" />
+                    <CheckCircleIcon size={20} weight="fill" className="shrink-0 text-heading" />
                   ) : l.ready ? (
                     <CircleIcon size={20} className="shrink-0 text-[var(--border-strong)]" />
                   ) : (

@@ -34,11 +34,11 @@ async function Content() {
                 <div className="flex flex-col gap-1.5">
                   {c.systems.map((s) => (
                     <label key={s.id} className="flex cursor-pointer items-center gap-3 rounded-[8px] border border-[#e6e6e9] px-3 py-2 transition hover:border-[#141416]/30 has-[:checked]:border-[#141416]/40 has-[:checked]:bg-[#f7f7f8]">
-                      <input type="checkbox" name="systemId" value={s.id} defaultChecked={data.selected.has(s.id)} className="size-[17px] shrink-0 cursor-pointer accent-[#FF7A2F]" />
+                      <input type="checkbox" name="systemId" value={s.id} defaultChecked={data.selected.has(s.id)} className="size-[17px] shrink-0 cursor-pointer accent-[#141416]" />
                       <span className="flex-1 text-[13.5px]">{s.name}</span>
                       {data.suggestedIds.has(s.id) && (
                         <span title={t.systems.suggested}>
-                          <SparkleIcon size={13} weight="fill" className="text-[#FF7A2F]" aria-hidden />
+                          <SparkleIcon size={13} weight="fill" className="text-heading" aria-hidden />
                           <span className="sr-only">{t.systems.suggested}</span>
                         </span>
                       )}
@@ -52,7 +52,7 @@ async function Content() {
         <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--pf-ebe4e0)] px-4 py-3">
           <SubmitButton className="h-10">{t.systems.save}</SubmitButton>
           <Link href="/profil/branche" className={PF_BTN_WHITE}>{t.back}</Link>
-          <span className="ml-auto flex items-center gap-1.5 text-[12.5px] text-heading/55"><SparkleIcon size={12} weight="fill" className="text-[#FF7A2F]" aria-hidden />{t.systems.suggested}</span>
+          <span className="ml-auto flex items-center gap-1.5 text-[12.5px] text-heading/55"><SparkleIcon size={12} weight="fill" className="text-heading" aria-hidden />{t.systems.suggested}</span>
         </div>
       </form>
     </ProfileShell>

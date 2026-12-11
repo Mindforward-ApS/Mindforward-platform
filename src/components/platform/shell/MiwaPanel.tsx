@@ -114,7 +114,7 @@ export function MiwaButton() {
             {busy && <p className="w-fit rounded-[10px] rounded-bl-[6px] bg-[#f4f4f5] px-4 py-2.5 text-[14px] text-[#141416]/55">Miwa skriver …</p>}
           </div>
           <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="shrink-0 border-t border-[#f0f0f2] p-4">
-            <div className="flex items-end gap-2 rounded-[10px] border border-[#e6e6e9] p-1.5 pl-3 focus-within:border-[#FF7A2F]">
+            <div className="flex items-end gap-2 rounded-[10px] border border-[#e6e6e9] p-1.5 pl-3 focus-within:border-[#141416]/35">
               <label htmlFor="miwa-draft-panel" className="sr-only">Skriv til Miwa</label>
               <textarea ref={input} id="miwa-draft-panel" rows={1} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(draft); } }} placeholder="Spørg Miwa om alt …" className="max-h-28 min-h-10 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-[#141416]/45" />
               <button type="submit" aria-label="Send" disabled={!draft.trim() || busy} className="grid size-10 shrink-0 place-items-center rounded-full text-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>

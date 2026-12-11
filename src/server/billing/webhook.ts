@@ -192,7 +192,7 @@ async function sendOrderConfirmation(
     vars: {
       url: `${app}/konto/abonnement`,
       withdrawUrl: `${app}/fortryd-aftale`,
-      termsUrl: `${app}/vilkaar/forbruger`,
+      termsUrl: `${app}/handelsbetingelser`,
       planName: getMessages().billing.planNames[plan.key],
       price: describePrice(plan).headline,
       startDate: formatDate(sub.currentPeriodStart ?? sub.createdAt),

@@ -28,10 +28,10 @@ export function Composer({ draft, setDraft, onSend, listening, onMic, dark }: { 
     <form onSubmit={(e) => { e.preventDefault(); onSend(draft); }} className={`flex h-11 shrink-0 items-center gap-1 rounded-full pl-4 pr-1 ${dark ? "bg-pf-white/10 focus-within:bg-pf-white/15" : "bg-pf-white"}`}>
       <label htmlFor={id} className="sr-only">Skriv til Miwa</label>
       <input id={id} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={listening ? "Miwa lytter …" : "Skriv eller tal med Miwa"} className="min-w-0 flex-1 bg-transparent text-[13px] text-pf-white outline-none placeholder:text-pf-white/45" />
-      <button type="button" onClick={onMic} aria-pressed={listening} aria-label={listening ? "Stop" : "Tal med Miwa"} className={`grid size-9 shrink-0 place-items-center rounded-full transition ${listening ? "bg-pf-white text-[var(--coral)]" : "text-pf-white/75 hover:bg-pf-white/10 hover:text-pf-white"}`}>
+      <button type="button" onClick={onMic} aria-pressed={listening} aria-label={listening ? "Stop" : "Tal med Miwa"} className={`grid size-9 shrink-0 place-items-center rounded-full transition ${listening ? "bg-pf-white text-heading" : "text-pf-white/75 hover:bg-pf-white/10 hover:text-pf-white"}`}>
         {listening ? <StopIcon size={14} weight="fill" /> : <MicrophoneIcon size={17} weight="fill" />}
       </button>
-      <button type="submit" aria-label="Send" disabled={!draft.trim()} className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--coral)] text-pf-white transition hover:brightness-110 disabled:opacity-40"><ArrowUpIcon size={15} weight="bold" /></button>
+      <button type="submit" aria-label="Send" disabled={!draft.trim()} className="grid size-9 shrink-0 place-items-center rounded-full bg-pf-white text-heading transition hover:bg-pf-white/90 disabled:opacity-40"><ArrowUpIcon size={15} weight="bold" /></button>
     </form>
   );
 }
@@ -85,7 +85,7 @@ export function MiniMiwa() {
           </div>
           <div ref={list} className="mt-4 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-0.5" aria-live="polite">
             {msgs.map((m, i) => (
-              <p key={i} className={`max-w-[88%] rounded-[10px] px-3 py-2 text-[13px] leading-snug ${m.from === "me" ? "self-end bg-[var(--coral)] text-pf-white" : "self-start bg-pf-white/10 text-pf-white"}`}>{m.text}</p>
+              <p key={i} className={`max-w-[88%] rounded-[10px] px-3 py-2 text-[13px] leading-snug ${m.from === "me" ? "self-end bg-pf-white text-heading" : "self-start bg-pf-white/10 text-pf-white"}`}>{m.text}</p>
             ))}
           </div>
           <div className="mt-3"><Composer draft={draft} setDraft={setDraft} onSend={send} listening={listening} onMic={mic} dark /></div>

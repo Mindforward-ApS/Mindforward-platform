@@ -41,7 +41,7 @@ export function Retning({ tracks, current }: { tracks: Track[]; current: string 
               <li key={t.key} className="flex items-center gap-4 px-5 py-2.5">
                 <span className="min-w-0 flex-1 text-[14px] font-bold text-ink">{t.displayName}</span>
                 {on ? (
-                  <span className="text-[13px] font-semibold text-[#d9541e]">Nuværende</span>
+                  <span className="text-[13px] font-semibold text-heading/60">Nuværende</span>
                 ) : (
                   <button type="button" disabled={pending} onClick={() => pick(t.key)} className="inline-flex h-9 items-center rounded-[10px] px-3.5 text-[13px] font-semibold text-pf-white transition hover:brightness-105 disabled:opacity-60" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>
                     Vælg

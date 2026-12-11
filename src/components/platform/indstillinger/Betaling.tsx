@@ -66,7 +66,7 @@ export function Betaling({ data, photo, manageHref = "/konto/abonnement", notice
                 <span className="leading-tight"><span className={`block text-[11px] ${dark ? "text-pf-white/55" : "text-heading/55"}`}>Kortholder</span><b className="text-[15px] font-semibold">{c.holder ?? "–"}</b></span>
                 <span className="text-right leading-tight"><span className={`block text-[11px] ${dark ? "text-pf-white/55" : "text-heading/55"}`}>Udløber</span><b className="text-[15px] font-semibold">{c.exp}</b></span>
               </div>
-              {i === 0 && <span className="absolute left-5 top-12 rounded-full bg-pf-white/10 px-2 py-0.5 text-[10px] font-semibold">Standardkort</span>}
+              {i === 0 && <span className="absolute left-5 top-12 rounded-[4px] bg-pf-white/10 px-2 py-0.5 text-[10px] font-semibold">Standardkort</span>}
             </div>
           );
         })}
@@ -79,14 +79,14 @@ export function Betaling({ data, photo, manageHref = "/konto/abonnement", notice
       <ul className="mt-2 divide-y divide-[var(--pf-f3eeeb)] border-t border-[var(--pf-f3eeeb)]">
         {d.payments.map((p) => (
           <li key={p.id} className="flex items-center gap-3 py-3">
-            {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized={!photo.startsWith("/")} className="size-10 shrink-0 rounded-full object-cover" /> : <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--pf-f3eeeb)] text-[15px] font-black text-[var(--coral)]">M</span>}
+            {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized={!photo.startsWith("/")} className="size-10 shrink-0 rounded-full object-cover" /> : <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--pf-f3eeeb)] text-[15px] font-black text-heading">M</span>}
             <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-semibold">{p.title}</b><span className="text-[12px] text-pf-muted">{p.date.toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" })}</span></span>
-            <span className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ${STATUS[p.status]}`}>{LABEL[p.status]}</span>
+            <span className={`rounded-[4px] px-2.5 py-0.5 text-[11.5px] font-semibold ${STATUS[p.status]}`}>{LABEL[p.status]}</span>
             <b className="w-24 text-right text-[14px] font-semibold">{kr(p.amount, p.currency)}</b>
           </li>
         ))}
       </ul>
-      <Link href={manageHref} className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#d9541e] hover:underline">Skift kort eller abonnement <ArrowRightIcon size={13} weight="bold" /></Link>
+      <Link href={manageHref} className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-heading hover:underline">Skift kort eller abonnement <ArrowRightIcon size={13} weight="bold" /></Link>
     </section>
   );
 }

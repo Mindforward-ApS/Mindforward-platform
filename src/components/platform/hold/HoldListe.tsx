@@ -13,7 +13,7 @@ import { Demo } from "@/components/platform/ui";
 
 // The platform orange (Marco 2026-12-10): the same gradient as the dashboard buttons, not the old flat coral.
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const O = "#FF7A2F", GREEN = "var(--pf-5cbf8f)", AMBER = "var(--pf-f0b03c)", INK = "var(--pf-201613)", LINE = "var(--pf-f1e9e4)";
+const O = "#8a8a92", GREEN = "var(--pf-5cbf8f)", AMBER = "var(--pf-f0b03c)", INK = "var(--pf-201613)", LINE = "var(--pf-f1e9e4)";
 const card = "relative min-w-0 rounded-[10px] bg-pf-white";
 
 export type State = "new" | "idle" | "active" | "done";
@@ -28,13 +28,13 @@ const lastLabel = (p: P) => (p.lastDays >= 99 ? "Aldrig" : p.lastDays === 0 ? "I
 const STATE = {
   new: { t: "Ikke startet", c: "var(--pf-7d6e68)", bg: "var(--pf-f3eeeb)", bar: "var(--pf-d9ccc5)" },
   idle: { t: "Står stille", c: "var(--pf-8a5a00)", bg: "var(--pf-fdf3dc)", bar: AMBER },
-  active: { t: "Øver", c: "var(--pf-c4502f)", bg: "var(--pf-fdf0ea)", bar: O },
+  active: { t: "Øver", c: "#52525b", bg: "#f1f1f3", bar: O },
   done: { t: "Færdig", c: "var(--pf-2f8a5c)", bg: "var(--pf-e8f6ee)", bar: GREEN },
 } as const;
 
 function Pill({ s }: { s: State }) {
   const x = STATE[s];
-  return <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-semibold" style={{ color: x.c, background: x.bg }}><i className="size-1.5 rounded-full" style={{ background: x.c }} />{x.t}</span>;
+  return <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-[4px] px-2 py-0.5 text-[10.5px] font-semibold" style={{ color: x.c, background: x.bg }}><i className="size-1.5 rounded-full" style={{ background: x.c }} />{x.t}</span>;
 }
 function Initials({ p, size = 30 }: { p: P; size?: number }) {
   return <span className="grid shrink-0 place-items-center rounded-full font-semibold" style={{ width: size, height: size, fontSize: size * 0.36, background: STATE[p.state].bg, color: p.state === "new" ? INK : STATE[p.state].c }}>{p.initials}</span>;

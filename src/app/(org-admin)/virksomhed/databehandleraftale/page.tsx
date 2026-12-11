@@ -79,7 +79,7 @@ async function Content() {
                 <input name="cvr" required pattern="\d{8}" inputMode="numeric" defaultValue={org.cvr ?? ""} className={`${INPUT} tabular-nums`} />
               </label>
               <label className="flex items-start gap-2.5 rounded-[8px] border border-[#e6e6e9] bg-[#f7f7f8] p-3 text-[13.5px]">
-                <input type="checkbox" name="accept" required className="mt-0.5 size-4 shrink-0 accent-[#FF7A2F]" />
+                <input type="checkbox" name="accept" required className="mt-0.5 size-4 shrink-0 accent-[#141416]" />
                 <span>{t.accept}</span>
               </label>
               <div>

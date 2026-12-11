@@ -53,7 +53,7 @@ function Notes({ slug }: { slug: string }) {
   const [text, setText] = useState("");
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after hydration
   useEffect(() => { try { setText(localStorage.getItem(key) ?? ""); } catch { /* private mode */ } }, [key]);
-  return <textarea value={text} onChange={(e) => { setText(e.target.value); try { localStorage.setItem(key, e.target.value); } catch { /* private mode */ } }} placeholder="Skriv dine egne noter til lektionen. De gemmes kun på denne computer." className="h-full min-h-[120px] w-full resize-none rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] p-4 text-[14px] leading-relaxed outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />;
+  return <textarea value={text} onChange={(e) => { setText(e.target.value); try { localStorage.setItem(key, e.target.value); } catch { /* private mode */ } }} placeholder="Skriv dine egne noter til lektionen. De gemmes kun på denne computer." className="h-full min-h-[120px] w-full resize-none rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] p-4 text-[14px] leading-relaxed outline-none placeholder:text-heading/45 focus:border-[#141416]/35" />;
 }
 
 function Feedback({ a, onNext, onRetry, criteria }: { a: Assessment; onNext: () => void; onRetry?: () => void; criteria: boolean }) {
@@ -181,7 +181,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
         <p className="mt-0.5 text-[12.5px] text-heading/60">{done} af {d.module.total} lektioner gennemført</p>
         <ol className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto border-t border-[#f0f0f2] pt-1 [scrollbar-width:none]">
           {lessons.map((l) => {
-            const row = `flex items-center gap-3 rounded-[10px] px-2 py-2 text-[13.5px] ${l.current ? "bg-[#fff1e6] font-semibold text-[#d9541e]" : ""}`;
+            const row = `flex items-center gap-3 rounded-[10px] px-2 py-2 text-[13.5px] ${l.current ? "bg-[#f4f4f6] font-semibold text-heading" : ""}`;
             const inner = <><Mark done={l.completed} current={l.current} /><span className="min-w-0 flex-1 truncate">{l.nr}. {l.title}</span><span className={`shrink-0 tabular-nums ${l.current ? "" : "text-heading/55"}`}>{l.ready ? `${l.minutes} min` : "Snart"}</span></>;
             return <li key={l.href}>{l.ready && !l.current ? <Link href={l.href} className={`${row} hover:bg-[#f7f7f8]`}>{inner}</Link> : <div aria-current={l.current ? "step" : undefined} className={`${row} ${l.ready ? "" : "text-heading/45"}`}>{inner}</div>}</li>;
           })}
@@ -212,7 +212,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
         </header>
         <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 [scrollbar-width:none]" aria-live="polite">
           {ex.kind === "fri" ? msgs.map((m, i) => {
-            if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[85%] whitespace-pre-line rounded-[10px] rounded-br-[6px] bg-[#ffe9da] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
+            if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[85%] whitespace-pre-line rounded-[10px] rounded-br-[6px] bg-[#f4f4f6] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
             if (m.from === "ai") return <div key={i} className="max-w-[92%] rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3"><p className="text-[12px] font-semibold text-heading/55">Øvemodel</p><p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed">{m.text}</p></div>;
             return <SofiaCard key={i} title={m.kind === "task" ? "Din opgave" : m.kind === "hint" ? "Hjælp" : m.kind === "warn" ? "Pas på dine data" : undefined}>{m.text}</SofiaCard>;
           }) : (
@@ -220,10 +220,10 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
               <SofiaCard title="Din opgave">{ex.question} Vælg ét svar, og skriv én sætning om hvorfor.</SofiaCard>
               <ul className="flex flex-col gap-2">
                 {ex.options.map((o, i) => (
-                  <li key={o}><button type="button" onClick={() => { setPick(i); setResult(null); }} aria-pressed={pick === i} className={`flex w-full items-start gap-3 rounded-[10px] border px-4 py-3 text-left text-[14px] transition ${pick === i ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}><b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${pick === i ? "text-pf-white" : "border border-[#141416]/20"}`} style={pick === i ? { background: ORANGE } : undefined}>{"ABCD"[i]}</b><span className="pt-0.5">{o}</span></button></li>
+                  <li key={o}><button type="button" onClick={() => { setPick(i); setResult(null); }} aria-pressed={pick === i} className={`flex w-full items-start gap-3 rounded-[10px] border px-4 py-3 text-left text-[14px] transition ${pick === i ? "border-[#141416]/35 bg-[#f4f4f6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}><b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${pick === i ? "text-pf-white" : "border border-[#141416]/20"}`} style={pick === i ? { background: ORANGE } : undefined}>{"ABCD"[i]}</b><span className="pt-0.5">{o}</span></button></li>
                 ))}
               </ul>
-              <label className="block"><span className="text-[13px] font-semibold">Hvorfor? (én sætning)</span><input value={why} onChange={(e) => { setWhy(e.target.value); setResult(null); }} placeholder="Skriv kort, hvorfor du valgte det" className="mt-1.5 h-11 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#FF7A2F]" /></label>
+              <label className="block"><span className="text-[13px] font-semibold">Hvorfor? (én sætning)</span><input value={why} onChange={(e) => { setWhy(e.target.value); setResult(null); }} placeholder="Skriv kort, hvorfor du valgte det" className="mt-1.5 h-11 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#141416]/35" /></label>
               {HINTS.slice(0, hints).map((h, i) => <SofiaCard key={h} title={`Hjælp ${i + 1} af 3`}>{h}</SofiaCard>)}
             </>
           )}
@@ -234,7 +234,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
         <div className="shrink-0 border-t border-[#f0f0f2] p-3">
           {ex.kind === "fri" && (
             <>
-              <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#FF7A2F]">
+              <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#141416]/35">
                 <label htmlFor="lk-draft" className="sr-only">Skriv din prompt</label>
                 <textarea id="lk-draft" rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} disabled={sent >= MAX_MESSAGES} placeholder="Skriv din prompt …" className="max-h-28 min-h-11 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-heading/45" />
                 <button type="submit" aria-label="Send" disabled={!draft.trim() || sent >= MAX_MESSAGES || busy !== ""} className="grid size-10 shrink-0 place-items-center rounded-full text-pf-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>
@@ -291,7 +291,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
         {right}
         <div className="flex min-h-0 flex-col [grid-area:tabs]">
           <div role="tablist" aria-label="Lektion" className="flex shrink-0 gap-1 border-b border-[var(--pf-ebe4e0)]">
-            {TABS.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`-mb-px h-10 rounded-t-[10px] border-b-2 px-4 text-[14px] font-semibold transition ${tab === t ? "border-[#FF7A2F] bg-[#fff1e6] text-[#d9541e]" : "border-transparent text-heading/70 hover:text-heading"}`}>{t}</button>)}
+            {TABS.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`-mb-px h-10 rounded-t-[10px] border-b-2 px-4 text-[14px] font-semibold transition ${tab === t ? "border-[#141416] bg-[#f4f4f6] text-heading" : "border-transparent text-heading/70 hover:text-heading"}`}>{t}</button>)}
           </div>
           <div role="tabpanel" className="min-h-0 flex-1 overflow-y-auto pt-4 [scrollbar-width:none]">
             {tab === "Lektionsinfo" && (
@@ -299,7 +299,7 @@ export function Lektion({ d, check }: { d: LektionData; check?: (chosenIndex: nu
                 {phase === "se" && <SofiaCard title="Introduktion">Hej {d.learner}. I denne lektion lærer du {d.title.replace(/^Lektion \d+: /, "").toLowerCase()}. Bagefter prøver du det selv, og jeg giver dig feedback. Det tager cirka {d.minutes} minutter.</SofiaCard>}
                 <div>
                   <div className="flex items-baseline justify-between gap-3"><h3 className="text-[17px] font-bold">Det lærer du i denne lektion</h3><span className="text-[12px] text-heading/50">Opdateret 1. december 2026</span></div>
-                  <ul className="mt-2 flex flex-col gap-1.5">{d.know.map((k) => <li key={k} className="flex gap-2.5 text-[14px] leading-snug"><CheckIcon size={15} weight="bold" className="mt-0.5 shrink-0 text-[#FF7A2F]" />{k}</li>)}</ul>
+                  <ul className="mt-2 flex flex-col gap-1.5">{d.know.map((k) => <li key={k} className="flex gap-2.5 text-[14px] leading-snug"><CheckIcon size={15} weight="bold" className="mt-0.5 shrink-0 text-heading" />{k}</li>)}</ul>
                 </div>
               </div>
             )}

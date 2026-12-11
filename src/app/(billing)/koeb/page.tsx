@@ -87,7 +87,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
                 ))}
               </ul>
               <p className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 text-body-sm">
-                <TextLink href="/vilkaar/forbruger">{t.termsLink}</TextLink>
+                <TextLink href="/handelsbetingelser">{t.termsLink}</TextLink>
                 <TextLink href="/privatliv">{t.privacyLink}</TextLink>
               </p>
             </div>

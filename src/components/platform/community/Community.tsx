@@ -100,7 +100,7 @@ export function Community() {
           <div className={`${CARD} shrink-0 p-4`}>
             <div className="flex items-center gap-3">
               <Avatar name={ME} size={40} />
-              <input id="cm-draft" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder="Del en tanke, et spørgsmål, en idé eller en ressource …" className="h-11 flex-1 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+              <input id="cm-draft" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder="Del en tanke, et spørgsmål, en idé eller en ressource …" className="h-11 flex-1 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#141416]/35" />
             </div>
             <div className="mt-3 flex items-center gap-1 pl-[52px] text-[13.5px] font-medium">
               {[[ImageIcon, "Billede"], [PaperclipIcon, "Fil"], [LinkIcon, "Link"], [ChartBarIcon, "Afstemning"]].map(([I, t]) => { const Icon = I as typeof ImageIcon; return <button key={t as string} type="button" className="inline-flex h-9 items-center gap-2 rounded-[10px] px-3 hover:bg-[#f4f4f5]"><Icon size={18} />{t as string}</button>; })}
@@ -110,7 +110,7 @@ export function Community() {
 
           <div className="flex shrink-0 gap-1.5">
             {FILTERS.map(({ t, Icon }) => (
-              <button key={t} type="button" onClick={() => setFilter(t)} aria-pressed={filter === t} className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[8px] border px-3.5 text-[13px] font-semibold transition ${filter === t ? "border-transparent bg-[#ffe9da] text-[#d9541e]" : "border-[var(--pf-ebe4e0)] bg-pf-white hover:bg-[#f7f7f8]"}`}>{Icon && <Icon size={15} />}{t}</button>
+              <button key={t} type="button" onClick={() => setFilter(t)} aria-pressed={filter === t} className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[8px] border px-3.5 text-[13px] font-semibold transition ${filter === t ? "border-transparent bg-[#ececef] text-heading" : "border-[var(--pf-ebe4e0)] bg-pf-white hover:bg-[#f7f7f8]"}`}>{Icon && <Icon size={15} />}{t}</button>
             ))}
           </div>
 
@@ -122,7 +122,7 @@ export function Community() {
                 <header className="flex items-center gap-3">
                   {mf ? <MfLogo size={40} /> : <Avatar name={p.name} size={40} />}
                   <span className="min-w-0 flex-1 leading-tight">
-                    <span className="flex items-center gap-1.5 text-[14px] font-bold">{p.name}{mf && <SealCheckIcon size={15} weight="fill" className="text-[#FF7A2F]" />}{p.tag && <span className="inline-flex items-center gap-1 rounded-full bg-[#fff1e6] px-2 py-0.5 text-[11px] font-semibold text-[#d9541e]"><CrownSimpleIcon size={11} weight="fill" />{p.tag}</span>}</span>
+                    <span className="flex items-center gap-1.5 text-[14px] font-bold">{p.name}{mf && <SealCheckIcon size={15} weight="fill" className="text-heading" />}{p.tag && <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#f4f4f6] px-2 py-0.5 text-[11px] font-semibold text-heading/70"><CrownSimpleIcon size={11} weight="fill" />{p.tag}</span>}</span>
                     <span className="text-[12px] text-heading/55">{p.time} · {p.where}</span>
                   </span>
                   <button type="button" aria-label="Flere handlinger" className="grid size-8 place-items-center rounded-full hover:bg-[#f4f4f5]"><DotsThreeIcon size={20} weight="bold" /></button>
@@ -145,7 +145,7 @@ export function Community() {
                   <button type="button" onClick={() => setLiked((l) => (like ? l.filter((x) => x !== p.id) : [...l, p.id]))} className={`inline-flex items-center gap-1.5 ${like ? "text-[#EC333B]" : ""}`}><HeartIcon size={17} weight={like ? "fill" : "regular"} />{p.likes + (like ? 1 : 0)}</button>
                   <span className="inline-flex items-center gap-1.5"><ChatCircleIcon size={17} />{p.comments} kommentarer</span>
                   <span>{p.shares} delinger</span>
-                  <button type="button" aria-label="Gem" onClick={() => setSaved((s) => (keep ? s.filter((x) => x !== p.id) : [...s, p.id]))} className="ml-auto"><BookmarkSimpleIcon size={18} weight={keep ? "fill" : "regular"} className={keep ? "text-[#FF7A2F]" : ""} /></button>
+                  <button type="button" aria-label="Gem" onClick={() => setSaved((s) => (keep ? s.filter((x) => x !== p.id) : [...s, p.id]))} className="ml-auto"><BookmarkSimpleIcon size={18} weight={keep ? "fill" : "regular"} className={keep ? "text-heading" : ""} /></button>
                 </footer>
               </article>
             );
@@ -171,10 +171,10 @@ export function Community() {
                   {n.img ? (
                     <span className="relative size-12 shrink-0 overflow-hidden rounded-[10px]"><Image src={n.img} alt="" fill sizes="48px" className="object-cover" /></span>
                   ) : (
-                    <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-[#fff1e6] text-[#d9541e]">{n.Icon && <n.Icon size={22} />}</span>
+                    <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-[#f4f4f6] text-heading">{n.Icon && <n.Icon size={22} />}</span>
                   )}
                   <span className="min-w-0 flex-1 leading-tight">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#d9541e]">{n.kind}</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-heading/55">{n.kind}</span>
                     <b className="mt-0.5 block text-[13.5px] font-bold leading-snug">{n.t}</b>
                     <span className="mt-0.5 block text-[11.5px] text-heading/50">{n.when}</span>
                   </span>

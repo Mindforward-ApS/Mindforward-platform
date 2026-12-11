@@ -58,7 +58,7 @@ export function BadgeCollection({ badges, xp }: { badges: BadgeCard[]; xp: { xp:
                   <p className="mt-1 text-[12.5px] font-semibold tabular-nums">{b.progress.current} / {b.progress.target}{b.progress.unit ? ` ${b.progress.unit}` : ""}</p>
                 </div>
               )}
-              {b.unlockedAt && <p className="mt-1.5 text-[12.5px] font-semibold" style={{ color: ACCENT_TEXT }}>Låst op {date(b.unlockedAt)}</p>}
+              {b.unlockedAt && <p className="mt-1.5 text-[12.5px] font-semibold text-heading/60">Låst op {date(b.unlockedAt)}</p>}
             </div>
           </li>
         ))}

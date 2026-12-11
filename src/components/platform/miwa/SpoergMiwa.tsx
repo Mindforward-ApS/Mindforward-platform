@@ -162,7 +162,7 @@ export function SpoergMiwa() {
           <div className="flex flex-col gap-3.5 px-6 py-6">
             {chat.msgs.map((m, i) => m.from === "me" ? (
               <div key={i} className="flex items-start justify-end gap-3">
-                <p className="max-w-[70%] rounded-[10px] bg-[#ffe9da] px-5 py-3 text-[14.5px] leading-relaxed">{m.text}</p>
+                <p className="max-w-[70%] rounded-[10px] bg-[#f4f4f6] px-5 py-3 text-[14.5px] leading-relaxed">{m.text}</p>
                 <Avatar name={ME} size={42} />
               </div>
             ) : (
@@ -182,7 +182,7 @@ export function SpoergMiwa() {
         </div>
 
         {/* Composer */}
-        <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="m-4 mt-0 flex h-[64px] shrink-0 items-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 shadow-[0_10px_24px_-18px_rgba(32,22,19,.4)] focus-within:border-[#FF7A2F]">
+        <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="m-4 mt-0 flex h-[64px] shrink-0 items-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 shadow-[0_10px_24px_-18px_rgba(32,22,19,.4)] focus-within:border-[#141416]/35">
           <button type="button" aria-label="Vedhæft" className="grid size-10 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"><PlusIcon size={18} /></button>
           <label htmlFor="miwa-draft" className="sr-only">Skriv til Miwa</label>
           <input id="miwa-draft" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={listening ? "Miwa lytter …" : "Skriv dit spørgsmål her …"} className="h-full min-w-0 flex-1 bg-transparent px-2 text-[15px] outline-none placeholder:text-heading/45" />
@@ -196,7 +196,7 @@ export function SpoergMiwa() {
         <div className={`${CARD} shrink-0 p-4`}>
           <h2 className="flex items-center gap-3 text-[17px] font-bold tracking-[-0.01em]"><MiwaFace size={40} />Din AI-læringspartner</h2>
           <ul className="mt-3 space-y-2">
-            {PROMISES.map((t) => <li key={t} className="flex items-center gap-2.5 text-[13.5px]"><CheckIcon size={16} weight="bold" className="shrink-0 text-[#FF7A2F]" />{t}</li>)}
+            {PROMISES.map((t) => <li key={t} className="flex items-center gap-2.5 text-[13.5px]"><CheckIcon size={16} weight="bold" className="shrink-0 text-heading" />{t}</li>)}
           </ul>
         </div>
 

@@ -18,7 +18,7 @@ import { setTrainingReminders } from "@/app/(learner)/konto/paamindelser/actions
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
-const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 text-[14px] outline-none transition focus:border-[#FF7A2F]";
+const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 text-[14px] outline-none transition focus:border-[#141416]/35";
 const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#f7f7f8]";
 
 export interface IndstillingerSektioner { betaling: ReactNode; organisation: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
@@ -279,7 +279,7 @@ function AbonnementKort({ a }: { a: Abonnement | null }) {
       ) : (
         <p className="mt-2 text-[13px] text-heading/60">Du er ikke tilknyttet en konto med abonnement.</p>
       )}
-      <Link href={a?.business ? "/virksomhed/abonnement" : "/konto/abonnement"} className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[10px] px-4 text-[13.5px] font-semibold text-pf-white" style={{ background: ORANGE }}>Se plan, betaling og fakturaer<CaretRightIcon size={14} weight="bold" /></Link>
+      <Link href={a?.business ? "/virksomhed/abonnement" : "/konto/abonnement"} className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[var(--pf-201613)] px-4 text-[13.5px] font-semibold text-pf-white transition hover:bg-[#141416]">Se plan, betaling og fakturaer<CaretRightIcon size={14} weight="bold" /></Link>
     </section>
   );
 }

@@ -55,7 +55,7 @@ export function TilDig({ rows: all, max = 4, children }: { rows: TilDigRow[]; ma
                 <span className="flex items-baseline gap-2">
                   <b className="min-w-0 flex-1 truncate text-[13.5px] font-semibold">{r.title}</b>
                   <span className="shrink-0 text-[12px] text-heading/50">{r.when}</span>
-                  {r.isNew && <span aria-label="Ny" className="size-1.5 shrink-0 self-center rounded-full bg-[#FF7A2F]" />}
+                  {r.isNew && <span aria-label="Ny" className="size-1.5 shrink-0 self-center rounded-full bg-[#141416]/70" />}
                 </span>
                 {r.detail && <span className="mt-0.5 line-clamp-2 block text-[13px] text-heading/65">{r.detail}</span>}
               </span>

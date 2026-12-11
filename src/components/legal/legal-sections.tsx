@@ -25,7 +25,7 @@ export function LegalSections({ sections }: { sections: readonly LegalSection[] 
               <div className="flex flex-col gap-3 px-5 pb-5 text-[14.5px] leading-relaxed text-[#141416]/85">
                 {s.body?.map((b) => <p key={b}>{b}</p>)}
                 {s.list && (
-                  <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-[#FF7A2F]">
+                  <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-heading/40">
                     {s.list.map((l) => <li key={l}>{l}</li>)}
                   </ul>
                 )}

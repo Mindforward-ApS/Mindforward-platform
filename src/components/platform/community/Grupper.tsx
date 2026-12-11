@@ -101,12 +101,12 @@ export function Grupper({ kind }: { kind: Kind }) {
           <label className="relative mt-3 block">
             <span className="sr-only">Søg</span>
             <MagnifyingGlassIcon size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-heading/50" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={net ? "Søg i netværk …" : "Søg i organisationer …"} className="h-10 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={net ? "Søg i netværk …" : "Søg i organisationer …"} className="h-10 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#141416]/35" />
           </label>
           <ul className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
             {list.map((x) => (
               <li key={x.id}>
-                <button type="button" onClick={() => setSel(x.id)} aria-pressed={x.id === g.id} className={`flex w-full items-center gap-3 rounded-[10px] p-2.5 text-left transition ${x.id === g.id ? "bg-[#fff1e6]" : "hover:bg-[#f7f7f8]"}`}>
+                <button type="button" onClick={() => setSel(x.id)} aria-pressed={x.id === g.id} className={`flex w-full items-center gap-3 rounded-[10px] p-2.5 text-left transition ${x.id === g.id ? "bg-[#ececef]" : "hover:bg-[#f7f7f8]"}`}>
                   <Face g={x} size={42} />
                   <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-bold">{x.name}</b><span className="mt-0.5 block text-[12.5px] text-heading/55">{x.n} medlemmer · {x.sub}</span></span>
                 </button>
@@ -149,7 +149,7 @@ export function Grupper({ kind }: { kind: Kind }) {
             </div>
             <div className="mt-4 flex items-center gap-3 border-t border-[#f0f0f2] pt-4">
               <Avatar name={ME} size={40} />
-              <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder={`Skriv et opslag til ${g.name} …`} className="h-11 flex-1 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#FF7A2F]" />
+              <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && share()} placeholder={`Skriv et opslag til ${g.name} …`} className="h-11 flex-1 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none placeholder:text-heading/45 focus:border-[#141416]/35" />
               <button type="button" onClick={share} disabled={!draft.trim()} className="inline-flex h-11 items-center rounded-[8px] border border-[var(--pf-ebe4e0)] px-5 text-[14px] font-semibold transition hover:bg-[#f7f7f8] disabled:opacity-50">Del</button>
             </div>
           </section>
@@ -167,7 +167,7 @@ export function Grupper({ kind }: { kind: Kind }) {
                 <footer className="mt-3 flex items-center gap-4 border-t border-[#f0f0f2] pt-2.5 text-[13px] text-heading/65">
                   <button type="button" onClick={() => setLiked((l) => (like ? l.filter((x) => x !== p.id) : [...l, p.id]))} className={`inline-flex items-center gap-1.5 ${like ? "text-[#EC333B]" : ""}`}><HeartIcon size={17} weight={like ? "fill" : "regular"} />{p.likes + (like ? 1 : 0)}</button>
                   <span className="inline-flex items-center gap-1.5"><ChatCircleIcon size={17} />{p.comments} kommentarer</span>
-                  <button type="button" aria-label="Gem" onClick={() => setSaved((s) => (keep ? s.filter((x) => x !== p.id) : [...s, p.id]))} className="ml-auto"><BookmarkSimpleIcon size={18} weight={keep ? "fill" : "regular"} className={keep ? "text-[#FF7A2F]" : ""} /></button>
+                  <button type="button" aria-label="Gem" onClick={() => setSaved((s) => (keep ? s.filter((x) => x !== p.id) : [...s, p.id]))} className="ml-auto"><BookmarkSimpleIcon size={18} weight={keep ? "fill" : "regular"} className={keep ? "text-heading" : ""} /></button>
                 </footer>
               </article>
             );

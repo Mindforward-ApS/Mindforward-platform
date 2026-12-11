@@ -73,13 +73,13 @@ function Toast({ item, calm, onDone }: { item: Extract<QueueItem, { kind: "badge
     >
       <span className={calm ? "" : "gm-pop"}><HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={60} /></span>
       <div className="min-w-0 flex-1 leading-tight">
-        <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-[#A93A0C]">Badge låst op</p>
+        <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-heading">Badge låst op</p>
         <p className="mt-0.5 text-[17px] font-extrabold">{item.badge.name}</p>
         {item.badge.description && <p className="mt-1 text-[13px] leading-snug text-heading/70">{item.badge.description}</p>}
       </div>
       <button type="button" onClick={() => done.current(ref.current?.getBoundingClientRect() ?? null)} aria-label="Luk" className="grid size-8 shrink-0 self-start place-items-center rounded-full hover:bg-[#f4f4f5]"><XIcon size={15} weight="bold" /></button>
       {/* Time left before it closes (stops while paused). */}
-      {!calm && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#FF7A2F]/70" style={{ animation: `gm-shrink ${TOAST_MS}ms linear forwards`, animationPlayState: paused ? "paused" : "running" }} />}
+      {!calm && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#141416]/40" style={{ animation: `gm-shrink ${TOAST_MS}ms linear forwards`, animationPlayState: paused ? "paused" : "running" }} />}
     </div>
   );
 }
@@ -120,7 +120,7 @@ function Scene({ item, calm, onDone }: { item: QueueItem; calm: boolean; onDone:
         <div ref={badge} className={`mx-auto grid w-fit place-items-center ${calm ? "" : "gm-pop"}`}>
           {isLevel ? <span className="grid size-[104px] place-items-center rounded-full text-pf-white" style={{ background: ORANGE_AA }}><TrophyIcon size={46} weight="fill" /></span> : <HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={104} />}
         </div>
-        <p className="mt-5 text-[13px] font-bold uppercase tracking-[0.08em] text-[#A93A0C]">{isLevel ? "Nyt niveau" : "Sjældent badge"}</p>
+        <p className="mt-5 text-[13px] font-bold uppercase tracking-[0.08em] text-heading">{isLevel ? "Nyt niveau" : "Sjældent badge"}</p>
         <h2 id="gm-scene-title" className="mt-1 text-[26px] font-extrabold leading-tight tracking-[-0.02em]">{title}</h2>
         <p id="gm-scene-desc" className="mt-1.5 text-[14.5px] text-heading/70">
           {isLevel ? `Du er nu på niveau ${item.level.nr}.` : `Kun ${item.badge.sharePct ?? 1} % har denne.`}

@@ -67,13 +67,13 @@ export function StartLektion() {
         {QUESTIONS.map((q, i) => i <= step && i <= 2 && (
           <div key={q.key} className="flex flex-col gap-2.5">
             <SofiaCard title={`Spørgsmål ${i + 1} af 3`}>{q.q}</SofiaCard>
-            {i < step && <div className="flex justify-end"><p className="max-w-[80%] whitespace-pre-line rounded-[10px] rounded-br-[6px] bg-[#ffe9da] px-4 py-2.5 text-[14px]">{shown(i)}</p></div>}
+            {i < step && <div className="flex justify-end"><p className="max-w-[80%] whitespace-pre-line rounded-[10px] rounded-br-[6px] bg-[#f4f4f6] px-4 py-2.5 text-[14px]">{shown(i)}</p></div>}
           </div>
         ))}
 
         {step >= 0 && step <= 2 && (
           <div>
-            <form onSubmit={(e) => { e.preventDefault(); answer(); }} className="flex items-end gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#FF7A2F]">
+            <form onSubmit={(e) => { e.preventDefault(); answer(); }} className="flex items-end gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#141416]/35">
               <label htmlFor="ctx-draft" className="sr-only">Dit svar</label>
               <textarea id="ctx-draft" rows={step === 0 ? 3 : 2} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={QUESTIONS[step].ph} className="min-h-11 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-heading/40" />
               <button type="submit" aria-label="Send svar" disabled={!draft.trim()} className="grid size-10 shrink-0 place-items-center rounded-full text-pf-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>

@@ -54,7 +54,7 @@ export function MissionCheckIn({ d }: { d: MissionData }) {
       <Link href={d.courseHref} className="inline-flex w-fit items-center gap-2 text-[14px] font-semibold hover:underline"><ArrowLeftIcon size={15} weight="bold" aria-hidden />{d.toolName} · Modul {d.module.nr}: {d.module.title}</Link>
       <section className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-6">
         <div className="flex items-start gap-4">
-          <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-[#ffe9da]" aria-hidden><FlagIcon size={22} weight="fill" style={{ color: ACCENT_TEXT }} /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-[#f4f4f6]" aria-hidden><FlagIcon size={22} weight="fill" style={{ color: ACCENT_TEXT }} /></span>
           <div className="min-w-0">
             <p className="text-[13px] font-semibold text-heading/70">Mission i rigtigt arbejde · +{d.mission.xp} XP</p>
             <h1 className="mt-0.5 text-[24px] font-extrabold leading-tight tracking-[-0.02em]">{d.mission.title}</h1>
@@ -85,7 +85,7 @@ export function MissionCheckIn({ d }: { d: MissionData }) {
             </div>
             <label className="block">
               <span className="text-[15px] font-bold">3. Vil du fortælle mere? <span className="font-normal text-heading/70">(valgfrit)</span></span>
-              <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={1000} className="mt-2 w-full resize-none rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#fbfbfc] p-3 text-[14.5px] outline-none focus:border-[#A93A0C]" placeholder="Fx hvad du brugte det til" />
+              <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={1000} className="mt-2 w-full resize-none rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#fbfbfc] p-3 text-[14.5px] outline-none focus:border-[#141416]/35" placeholder="Fx hvad du brugte det til" />
             </label>
             <div className="flex items-center gap-3">
               <button type="submit" disabled={busy} className="inline-flex h-11 items-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white disabled:opacity-60" style={{ background: ORANGE_AA }}>{busy ? "Gemmer …" : "Gem tjek-ind"}</button>

@@ -91,7 +91,7 @@ export function VaelgLektion() {
                   const on = pick === i;
                   return (
                     <li key={o}>
-                      <button type="button" onClick={() => setPick(i)} aria-pressed={on} className={`flex w-full items-start gap-3 rounded-[10px] border px-4 py-3 text-left text-[14px] leading-relaxed transition ${on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>
+                      <button type="button" onClick={() => setPick(i)} aria-pressed={on} className={`flex w-full items-start gap-3 rounded-[10px] border px-4 py-3 text-left text-[14px] leading-relaxed transition ${on ? "border-[#141416]/35 bg-[#f4f4f6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>
                         <b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${on ? "text-pf-white" : "border border-[#141416]/20"}`} style={on ? { background: ORANGE } : undefined}>{"ABC"[i]}</b>
                         <span className="pt-0.5">{o}</span>
                       </button>
@@ -100,7 +100,7 @@ export function VaelgLektion() {
                 })}
               </ul>
               <label className="block"><span className="text-[13px] font-semibold">Hvorfor? (én sætning)</span>
-                <input value={why} onChange={(e) => setWhy(e.target.value)} placeholder="Fx: Den fortæller, hvem jeg skriver til, og hvad jeg vil opnå." className="mt-1.5 h-11 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#FF7A2F]" />
+                <input value={why} onChange={(e) => setWhy(e.target.value)} placeholder="Fx: Den fortæller, hvem jeg skriver til, og hvad jeg vil opnå." className="mt-1.5 h-11 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#141416]/35" />
               </label>
               {/* Hint ladder: one step per click (screen 5) */}
               {HINTS.slice(0, hints).map((h, i) => <SofiaCard key={h} title={`Hjælp ${i + 1} af 3`}>{h}</SofiaCard>)}

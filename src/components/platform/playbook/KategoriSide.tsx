@@ -34,7 +34,7 @@ function ItemBox({ x }: { x: Item }) {
       {x.prompt && <pre className="mt-4 whitespace-pre-wrap rounded-[10px] bg-[#f4f4f6] p-3.5 font-sans text-[13.5px] leading-relaxed text-heading/85">{x.prompt}</pre>}
       {x.tip && <p className="mt-3 text-[13px] text-heading/65"><b className="text-heading">Tip:</b> {x.tip}</p>}
       <div className="mt-auto flex flex-wrap gap-2.5 pt-4">
-        {x.prompt && <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-4 text-[13.5px] font-semibold hover:bg-[#f7f7f8]">{copied ? <CheckIcon size={15} weight="bold" className="text-[#FF7A2F]" /> : <CopyIcon size={15} />}{copied ? "Kopieret" : "Kopiér prompt"}</button>}
+        {x.prompt && <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-4 text-[13.5px] font-semibold hover:bg-[#f7f7f8]">{copied ? <CheckIcon size={15} weight="bold" className="text-heading" /> : <CopyIcon size={15} />}{copied ? "Kopieret" : "Kopiér prompt"}</button>}
         {x.url
           ? <a href={x.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>{openLabel}<ArrowSquareOutIcon size={14} weight="bold" /></a>
           : <Link href="/sandkasse" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>Prøv i øvemiljøet<ArrowRightIcon size={14} weight="bold" /></Link>}

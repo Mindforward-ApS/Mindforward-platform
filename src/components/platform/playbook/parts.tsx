@@ -9,7 +9,7 @@ const ICON: Record<Kind, Icon> = { Prompt: ChatTextIcon, Skill: LightningIcon, C
 /** The icon for a kind on a soft orange tile. */
 export function KindMark({ kind, size = 40 }: { kind: Kind; size?: number }) {
   const I = ICON[kind];
-  return <span className="grid shrink-0 place-items-center rounded-[10px] bg-[#fff1e6] text-[#d9541e]" style={{ width: size, height: size }}><I size={size / 2} weight="duotone" /></span>;
+  return <span className="grid shrink-0 place-items-center rounded-[10px] bg-[#f4f4f6] text-heading" style={{ width: size, height: size }}><I size={size / 2} weight="duotone" /></span>;
 }
 
 /** The item's logo (connectors) or the icon for its kind. */

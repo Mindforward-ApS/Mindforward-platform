@@ -151,7 +151,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
       </header>
       <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 [scrollbar-width:none]" aria-live="polite">
         {msgs.map((m, i) => {
-          if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[80%] whitespace-pre-line rounded-[10px] rounded-br-[6px] bg-[#ffe9da] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
+          if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[80%] whitespace-pre-line rounded-[10px] rounded-br-[6px] bg-[#f4f4f6] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
           if (m.from === "ai") return (
             <div key={i} className="max-w-[92%] rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3">
               <p className="text-[12px] font-semibold text-heading/55">Øvemodel</p>
@@ -185,7 +185,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
       </div>
       {phase === "proev" && (
         <div className="shrink-0 border-t border-[#f0f0f2] p-3">
-          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#FF7A2F]">
+          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#141416]/35">
             <label htmlFor="lk-draft" className="sr-only">Skriv din prompt</label>
             <textarea id="lk-draft" rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} disabled={sent >= MAX_MESSAGES} placeholder={sent >= MAX_MESSAGES ? "Grænsen for beskeder er nået" : "Skriv din prompt …"} className="max-h-28 min-h-11 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-heading/45" />
             <button type="submit" aria-label="Send" disabled={!draft.trim() || sent >= MAX_MESSAGES} className="grid size-10 shrink-0 place-items-center rounded-full text-pf-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>

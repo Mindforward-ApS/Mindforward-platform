@@ -143,7 +143,7 @@ export function LessonFlow({ v }: { v: FlowView }) {
           <Link href={base} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" aria-hidden />{v.course.toolName}</Link>
         )}
         <div className="min-w-0 flex-1 text-center text-[13.5px]">
-          <p id="lf-reason" role="status" key={nudge} className={`font-semibold ${blocked ? "text-[#A93A0C]" : "text-heading/70"} ${nudge && !calm ? "gm-hop" : ""}`}>
+          <p id="lf-reason" role="status" key={nudge} className={`font-semibold ${blocked ? "text-heading" : "text-heading/70"} ${nudge && !calm ? "gm-hop" : ""}`}>
             {error || blocked || (step < 3 ? `Ca. ${left} min tilbage` : "Godt gået!")}
           </p>
         </div>

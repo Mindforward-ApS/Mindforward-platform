@@ -73,7 +73,7 @@ export function Done({ d, calm }: { d: DoneData; calm: boolean }) {
         </section>
       )}
       <Link href={d.next.href} className="mt-5 flex w-full items-center gap-4 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3.5 text-left hover:border-[#141416]/35">
-        <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-[#ffe9da]" aria-hidden>{d.next.kind === "mission" ? <FlagIcon size={20} weight="fill" style={{ color: ACCENT_TEXT }} /> : <ArrowRightIcon size={20} weight="bold" style={{ color: ACCENT_TEXT }} />}</span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-[#f4f4f6]" aria-hidden>{d.next.kind === "mission" ? <FlagIcon size={20} weight="fill" style={{ color: ACCENT_TEXT }} /> : <ArrowRightIcon size={20} weight="bold" style={{ color: ACCENT_TEXT }} />}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-[12.5px] font-semibold text-heading/65">{d.next.kind === "mission" ? "Modulets mission" : d.next.kind === "lesson" ? "Næste lektion" : "Forløbet"}</span>
           <b className="block truncate text-[15.5px]">{d.next.title}</b>

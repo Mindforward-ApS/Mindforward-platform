@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleCard, SupportCard } from "@/components/marketing/help";
@@ -25,10 +26,18 @@ function formatDay(iso: string): string {
   return new Intl.DateTimeFormat("da-DK", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Copenhagen" }).format(new Date(`${iso}T12:00:00Z`));
 }
 
-export default async function HelpArticlePage(props: PageProps<"/hjaelp/[slug]">) {
+export default function HelpArticlePage(props: PageProps<"/hjaelp/[slug]">) {
+  return (
+    <Suspense>
+      <Content params={props.params} />
+    </Suspense>
+  );
+}
+
+async function Content({ params }: { params: PageProps<"/hjaelp/[slug]">["params"] }) {
   const t = getMessages().support.help;
   const m = getMessages().marketing.help;
-  const { slug } = await props.params;
+  const { slug } = await params;
   const index = helpIndex();
   const article = index.get(slug);
   if (!article) notFound();
@@ -42,7 +51,7 @@ export default async function HelpArticlePage(props: PageProps<"/hjaelp/[slug]">
         </Link>
       </nav>
       <header className="flex flex-col gap-3 border-b border-line pb-8">
-        <p className="text-overline text-accent uppercase">{m.breadcrumb}</p>
+        <p className="text-overline text-ink-subtle uppercase">{m.breadcrumb}</p>
         <h1 className="text-title-1 text-ink">{article.title}</h1>
         <p className="text-body-sm text-ink-subtle">{format(t.updated, { date: formatDay(article.updatedAt) })}</p>
       </header>
