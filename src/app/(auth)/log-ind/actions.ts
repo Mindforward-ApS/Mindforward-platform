@@ -6,6 +6,7 @@ import { z } from "zod";
 import { serverEnv } from "@/lib/env";
 import { safeNextPath } from "@/lib/safe-next";
 import { getAuth } from "@/server/auth/better-auth";
+import { createPreviewSession, previewAccessAllowed } from "@/server/auth/preview-access";
 import { PENDING_LOGIN_COOKIE, PENDING_LOGIN_MAX_AGE, sealPendingLogin, sendLoginCode } from "@/server/auth/login-code";
 import { db } from "@/server/db";
 import { logger } from "@/server/observability/logger";
@@ -56,6 +57,13 @@ const providerInput = z.object({ provider: z.enum(["microsoft", "google"]), next
 export async function signInWithProvider(formData: FormData) {
   const parsed = providerInput.safeParse({ provider: formData.get("provider"), next: formData.get("next") ?? undefined });
   if (!parsed.success) redirect("/log-ind?fejl=generel");
+  // Preview only (Marco 2026-12-11): Microsoft and Google go straight in as the demo user, so the whole way from the
+  // sign-in page to the dashboard can be clicked through locally. Same two locks as /api/dev/adgang.
+  if (previewAccessAllowed(serverEnv())) {
+    const c = await createPreviewSession(db());
+    (await cookies()).set(c.name, c.value, { httpOnly: true, sameSite: "lax", path: c.attributes.path ?? "/", expires: c.expiresAt });
+    redirect(parsed.data.next ?? "/hjem");
+  }
   let url: string | undefined;
   try {
     const res = await getAuth().api.signInSocial({ body: { provider: parsed.data.provider, callbackURL: callbackFor(parsed.data.next) }, headers: await headers() });
