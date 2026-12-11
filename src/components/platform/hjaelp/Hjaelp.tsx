@@ -115,7 +115,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
       </section>
 
       {/* Guides, questions, support */}
-      <div className="mt-5 grid min-h-0 flex-1 grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)_340px] gap-4 [&>*]:min-h-0 [&>*]:overflow-y-auto [&>*]:[scrollbar-width:none]">
+      <div className="mt-5 grid min-h-0 flex-1 grid-cols-[minmax(0,0.85fr)_minmax(0,1.21fr)_340px] gap-4 [&>*]:min-h-0 [&>*]:overflow-y-auto [&>*]:[scrollbar-width:none]">
         <section className="flex min-h-0 flex-col">
           <Head t="Populære guides" />
           <div className={`${CARD} mt-2 flex min-h-0 flex-1 flex-col overflow-y-auto px-2 py-1 [scrollbar-width:none]`}>
@@ -124,16 +124,16 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
             <ul className="flex flex-1 flex-col">
               {guides.map((g) => (
                 <li key={g.t} className="flex min-h-[64px] flex-1 border-t border-[#f0f0f2] first:border-0">
-                  <Link href={g.miwa ? "/hjaelp" : g.href} onClick={g.miwa ? (e) => { e.preventDefault(); window.dispatchEvent(new Event("mf-miwa")); } : undefined} className="group flex flex-1 items-center gap-4 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
-                    <span className="relative h-[64px] w-[112px] shrink-0 overflow-hidden rounded-[10px]" style={g.img === "miwa" ? { background: BROWN } : undefined}>
+                  <Link href={g.miwa ? "/hjaelp" : g.href} onClick={g.miwa ? (e) => { e.preventDefault(); window.dispatchEvent(new Event("mf-miwa")); } : undefined} className="group flex min-w-0 flex-1 items-center gap-3 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
+                    <span className="relative h-[56px] w-[96px] shrink-0 overflow-hidden rounded-[10px]" style={g.img === "miwa" ? { background: BROWN } : undefined}>
                       {g.img === "miwa"
                         ? <Image src="/img/chat-robot.webp" alt="" width={128} height={128} className="absolute top-1/2 left-1/2 h-[52px] w-auto -translate-x-1/2 -translate-y-1/2" />
-                        : <Image src={g.img} alt="" fill sizes="112px" className="object-cover" />}
+                        : <Image src={g.img} alt="" fill sizes="96px" className="object-cover" />}
                       <span className="absolute bottom-1.5 right-1.5 rounded-[6px] bg-[rgba(32,22,19,.72)] px-1.5 py-px text-[11px] font-semibold tabular-nums text-pf-white">{g.dur}</span>
                     </span>
                     <span className="min-w-0 flex-1 leading-tight">
-                      <b className="block truncate text-[14.5px] font-bold">{g.t}</b>
-                      <span className="mt-1 block truncate text-[12.5px] text-heading/65">{g.s}</span>
+                      <b className="block text-[14px] font-bold">{g.t}</b>
+                      <span className="mt-1 line-clamp-2 block text-[12.5px] text-heading/65">{g.s}</span>
                     </span>
                   </Link>
                 </li>
