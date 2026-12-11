@@ -223,7 +223,7 @@ export function LektionNy({ v }: { v: LektionView }) {
       </ol>
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
-        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className={`relative min-h-0 overflow-y-auto outline-none ${step.kind === "learn" ? "py-1 lg:pr-4" : "rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]"}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
+        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className={`relative min-h-0 overflow-y-auto outline-none ${step.kind === "learn" ? "pt-3 pb-1 lg:pr-4" : "rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]"}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
           {/* Lær has no card (Marco 2026-12-11): the text sits straight on the grey page. */}
           <div className={`max-w-[920px] ${step.kind === "learn" ? "flex min-h-full flex-col" : "mx-auto"}`}>
             {at === 0 && (
@@ -238,8 +238,8 @@ export function LektionNy({ v }: { v: LektionView }) {
                   const b = v.blocks[i]!;
                   return b.kind === "se" ? <Se key={i} b={b} /> : null;
                 })}
-                {/* The lesson goal sits at the bottom of Lær, under the reading (Marco 2026-12-11). */}
-                {v.lesson.goal && <p className="mt-auto pt-[clamp(8px,2vh,20px)] text-[14.5px] text-heading/70">{v.lesson.goal}</p>}
+                {/* The lesson goal sits at the bottom of Lær on one line (Marco 2026-12-11); a long goal ends in "…" and shows whole on hover. */}
+                {v.lesson.goal && <p title={v.lesson.goal} className="mt-auto truncate pt-[clamp(8px,2vh,20px)] text-[13.5px] text-heading/70">{v.lesson.goal}</p>}
               </div>
             )}
             {step.kind === "try" && (() => {
