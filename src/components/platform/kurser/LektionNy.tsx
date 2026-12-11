@@ -232,7 +232,6 @@ export function LektionNy({ v }: { v: LektionView }) {
                   Lektion {v.lesson.nr} · {v.lesson.minutes} min{v.lesson.optional ? " · Tilvalg" : ""}
                 </Kicker>
                 <h1 className="mt-1 text-[clamp(22px,3vh,28px)] leading-tight font-semibold tracking-[-0.02em]">{v.lesson.title}</h1>
-                <p className="mt-1.5 text-[14.5px] text-heading/70">{v.lesson.goal}</p>
                 {v.lesson.plan && <p className="mt-2 inline-flex rounded-full bg-[#f4f4f6] px-2.5 py-1 text-[12.5px] font-medium text-heading/70">Kræver: {v.lesson.plan}</p>}
               </div>
             )}
@@ -242,6 +241,8 @@ export function LektionNy({ v }: { v: LektionView }) {
                   const b = v.blocks[i]!;
                   return b.kind === "se" ? <Se key={i} b={b} /> : null;
                 })}
+                {/* The lesson goal comes after the reading (Marco 2026-12-11). */}
+                {v.lesson.goal && <p className="text-[14.5px] text-heading/70">{v.lesson.goal}</p>}
               </div>
             )}
             {step.kind === "try" && (() => {
