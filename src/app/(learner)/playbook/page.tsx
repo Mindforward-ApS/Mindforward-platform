@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Playbook" };
 function summary(items: IndholdItem[]) {
   return Object.fromEntries(CATEGORIES.map((c) => {
     const of = items.filter((x) => x.kind === c.kind);
-    return [c.kind, { n: of.length, top: of.slice(0, 3).map((x) => x.t) }];
+    return [c.kind, { n: of.length, top: of.slice(0, 3).map((x) => x.t), logos: of.slice(0, 3).map((x) => x.logo ?? "") }];
   }));
 }
 

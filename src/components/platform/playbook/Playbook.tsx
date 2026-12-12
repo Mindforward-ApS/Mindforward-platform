@@ -5,12 +5,20 @@
 // "Alle" counts everything instead of only your stilling. Same system as the dashboard: grey page, white boxes.
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRightIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, ChatTextIcon, LightningIcon, NewspaperIcon, PlugsConnectedIcon } from "@phosphor-icons/react";
 import { CATEGORIES } from "./data";
 import { Tabs } from "./parts";
 import type { PbJob } from "./types";
 
-type Summary = Record<string, { n: number; top: string[] }>;
+type Summary = Record<string, { n: number; top: string[]; logos?: string[] }>;
+
+// A small mark before each title (Marco 2026-12-12): GitHub's and YouTube's own logos, plain black icons for the rest.
+function Mark({ kind }: { kind: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  if (kind === "GitHub" || kind === "YouTube") return <img src={`/img/logos/${kind.toLowerCase()}.svg`} alt="" width={24} height={24} className="size-6 shrink-0" />;
+  const I = kind === "Prompt" ? ChatTextIcon : kind === "Skill" ? LightningIcon : kind === "Nyhed" ? NewspaperIcon : kind === "Connector" ? PlugsConnectedIcon : null;
+  return I ? <I size={24} weight="regular" aria-hidden="true" className="shrink-0" /> : null;
+}
 
 export function Playbook({ mine: mineSum, alle: alleSum, job }: { mine: Summary; alle: Summary; job: PbJob }) {
   const [scope, setScope] = useState<"Min stilling" | "Alle">(job.stilling ? "Min stilling" : "Alle");
@@ -36,14 +44,18 @@ export function Playbook({ mine: mineSum, alle: alleSum, job }: { mine: Summary;
           return (
             <li key={c.slug} className="min-h-0">
               <Link href={`/playbook/${c.slug}${scope === "Alle" ? "?vis=alle" : ""}`} className="group flex h-full min-h-[190px] flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 transition hover:-translate-y-0.5 hover:border-[#141416]/30">
-                {/* No icon tiles (Marco 2026-12-10): title and count on one line. */}
+                {/* No icon tiles (Marco 2026-12-10): a small mark, title and count on one line. */}
                 <span className="flex items-center justify-between gap-3">
-                  <b className="block text-[20px] font-semibold tracking-[-0.02em]">{c.t}</b>
+                  <span className="flex items-center gap-2.5"><Mark kind={c.kind} /><b className="block text-[20px] font-semibold tracking-[-0.02em]">{c.t}</b></span>
                   <span className="rounded-[4px] bg-[#141416]/[0.05] px-2.5 py-1 text-[12.5px] font-semibold tabular-nums">{items.n}</span>
                 </span>
                 <span className="mt-1 text-[13.5px] leading-snug text-heading/60">{c.d}</span>
                 <ul className="mt-3 flex min-h-0 flex-col gap-1 overflow-hidden text-[13px] text-heading/75">
-                  {items.top.map((t) => <li key={t} className="truncate">· {t}</li>)}
+                  {items.top.map((t, i) => {
+                    const logo = items.logos?.[i];
+                    // eslint-disable-next-line @next/next/no-img-element
+                    return logo ? <li key={t} className="flex items-center gap-2 truncate"><img src={logo} alt="" width={18} height={18} className="size-[18px] shrink-0 rounded-[4px] object-contain" />{t}</li> : <li key={t} className="truncate">· {t}</li>;
+                  })}
                 </ul>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[13.5px] font-semibold text-heading">Åbn {["Prompts", "Skills", "Connectors"].includes(c.t) ? c.t.toLowerCase() : c.t}<ArrowRightIcon size={14} weight="bold" className="transition group-hover:translate-x-0.5" /></span>
               </Link>
