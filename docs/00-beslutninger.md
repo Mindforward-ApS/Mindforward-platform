@@ -190,3 +190,5 @@ Marco ≤ 2 timer/uge efter launch: 1-klik-godkendelse af indhold, læse daglig 
 - **Nicholas har godkendt indholdet** i de nye kurser (TJEK-punkter, quizzer og modulerne).
 - **Certifikater** laver Marco selv færdige; platformen rører dem ikke imens.
 - **Før B2B går live:** skub skal virke, lederens AI-adoptions-dashboard skal bygges (fremgang, opgaver gennemført, procent rigtige, øvelse, svar i adoptionskortet), og fremdrift skal i databasen. Eksempeldata forsvinder ikke af sig selv; hvert sted skal have rigtige data eller en tom tilstand.
+
+- **12. dec. 2026 — Rigtige logoer på connectors i Playbook (Marco: "Vi må gerne bruge dem").** Connector-kortene i Playbook viser tjenestens eget logo, uændret (filer i `public/img/connectors/`, hentet fra tjenesternes egne sider/ikoner). Gælder kun Playbook; øvemiljøets forbindelser er stadig kun tekst. Advokat bør se på det før lancering (OPEN-QUESTIONS).

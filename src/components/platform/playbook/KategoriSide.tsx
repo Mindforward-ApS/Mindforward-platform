@@ -20,6 +20,9 @@ function ItemBox({ x, tool }: { x: PbItem; tool: string | null }) {
   return (
     <article id={x.id} className="flex scroll-mt-4 flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 target:border-[#141416]/30">
       <div className="flex items-start gap-3.5">
+        {/* The service's own logo (connectors), unchanged (Marco 2026-12-12). */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {x.logo && <img src={x.logo} alt="" width={44} height={44} className="size-11 shrink-0 rounded-[8px] border border-[#ececef] bg-pf-white object-contain p-1.5" />}
         <div className="min-w-0">
           <h3 className="text-[17px] font-semibold leading-snug">{x.t}</h3>
           <p className="mt-0.5 text-[13.5px] text-heading/65">{x.d}</p>

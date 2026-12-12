@@ -252,3 +252,5 @@ Bygget efter Marcos godkendte klik-preview (`mindforward-platform/src/app/onboar
 - [ ] **Hjemmesidens knapper:** "Tilmeld dig" → `https://<app>/opret?type=privat`, "Tilmeld jer" → `/opret?type=virksomhed`. Selve hjemmesiden ligger ikke i dette repo og er ikke ændret. Grebs egen prisside linker stadig B2B til `/virksomhed/opret`.
 - [ ] **Rate limits for koder:** 5 koder / 15 min pr. e-mail, 50 / time pr. IP (magic link havde 20 / time, men det gjaldt kun direkte kald til /api/auth), 10 kodeforsøg / 15 min pr. e-mail, 100 / 15 min pr. IP, og hver kode dør efter 5 forkerte. Better Auth sluger fejl fra mail-callbacket, så hvis Resend fejler, ser brugeren "kode sendt" uden at få en mail (logges som fejl). · Blokerer: intet.
 - [ ] **Niveautesten i onboarding** er den eksisterende test (12 spørgsmål, ca. 5 min.), ikke previewens 3 spørgsmål. Teksten siger "Korte spørgsmål · ca. 5 minutter".
+
+- **Leverandørlogoer på connectors i Playbook (12. dec. 2026):** Marco har besluttet at vise ca. 55 tjenesters logoer på connector-kortene (00 § 12/12). Advokat skal se på brugen (henvisende brug, ingen ændring af logoerne, ingen antydning af partnerskab) før lancering.
