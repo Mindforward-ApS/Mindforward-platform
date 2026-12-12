@@ -1,4 +1,6 @@
 import "server-only";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { ProevBlock, QuizQuestion, SeBlock } from "@/lib/schemas/kurser";
 import { chosenTool, findLesson, personal, ROLE_VARIANT, TOOL_NAME, type Tool } from "./catalog";
 
@@ -22,6 +24,8 @@ export interface LektionView {
   quiz: QuizQuestion[];
   next: { href: string; title: string; minutes: number } | null;
   sandboxHref: string;
+  /** Explainer video for Lær, when one has been made (public/video/kurser/<kursus>-<lektion>.mp4). */
+  video: string | null;
 }
 
 export async function lektionView(
@@ -62,5 +66,12 @@ export async function lektionView(
     quiz: l.quiz,
     next: found.next ? { href: `/forloeb/${k.slug}/${found.next.key}`, title: found.next.title, minutes: found.next.minutes } : null,
     sandboxHref: `/sandkasse/${tool}`,
+    video: lessonVideo(k.slug, key),
   };
+}
+
+/** The explainer video's public path, or null when there is none for the lesson. */
+function lessonVideo(slug: string, key: string): string | null {
+  const file = `${slug}-${key}.mp4`;
+  return existsSync(path.join(process.cwd(), "public", "video", "kurser", file)) ? `/video/kurser/${file}` : null;
 }

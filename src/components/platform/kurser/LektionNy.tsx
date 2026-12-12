@@ -234,10 +234,12 @@ export function LektionNy({ v }: { v: LektionView }) {
             )}
             {step.kind === "learn" && (
               <div className="flex flex-1 flex-col gap-[clamp(14px,2.4vh,24px)]">
-                {step.is.map((i) => {
-                  const b = v.blocks[i]!;
-                  return b.kind === "se" ? <Se key={i} b={b} /> : null;
-                })}
+                <Laer video={v.video} title={v.lesson.title}>
+                  {step.is.map((i) => {
+                    const b = v.blocks[i]!;
+                    return b.kind === "se" ? <Se key={i} b={b} /> : null;
+                  })}
+                </Laer>
                 {/* The lesson goal sits at the bottom of Lær on one line (Marco 2026-12-11). */}
                 {v.lesson.goal && <GoalLine text={v.lesson.goal} />}
               </div>
@@ -296,6 +298,28 @@ function GoalLine({ text }: { text: string }) {
 }
 
 // ── Lær (SE) ────────────────────────────────────────────────────────────────────────────────────────────────
+// Lessons with an explainer video let the user choose "Se video" or "Læs"; the video is the default (Marco 2026-12-12).
+function Laer({ video, title, children }: { video: string | null; title: string; children: ReactNode }) {
+  const [mode, setMode] = useState<"video" | "text">("video");
+  if (!video) return <>{children}</>;
+  return (
+    <div className="flex flex-col gap-[clamp(10px,2vh,18px)]">
+      <div role="tablist" aria-label="Vælg hvordan du vil lære" className="inline-flex w-fit gap-1 rounded-[8px] bg-[#141416]/[0.06] p-1">
+        {(["video", "text"] as const).map((m) => (
+          <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`h-8 rounded-[6px] px-3.5 text-[13.5px] font-semibold transition ${mode === m ? "bg-pf-white text-heading shadow-sm" : "text-heading/60 hover:text-heading"}`}>
+            {m === "video" ? "Se video" : "Læs"}
+          </button>
+        ))}
+      </div>
+      {mode === "video" ? (
+        <video key={video} src={video} controls playsInline preload="metadata" aria-label={`Video: ${title}`} className="aspect-video max-h-[calc(100svh-330px)] w-full max-w-[900px] rounded-[10px] bg-black object-contain" />
+      ) : (
+        children
+      )}
+    </div>
+  );
+}
+
 function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }) {
   return (
     <div className="flex flex-col gap-5">
