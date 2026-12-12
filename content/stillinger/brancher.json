@@ -1,0 +1,1119 @@
+{
+ "updated": "2026-12-12",
+ "grundroller": [
+  {
+   "slug": "leder",
+   "name": "Leder/ejer"
+  },
+  {
+   "slug": "saelger",
+   "name": "Salg"
+  },
+  {
+   "slug": "kundeservice",
+   "name": "Kundeservice"
+  },
+  {
+   "slug": "oekonomi",
+   "name": "Økonomi og bogføring"
+  },
+  {
+   "slug": "administration",
+   "name": "Administration"
+  },
+  {
+   "slug": "projektleder",
+   "name": "Projektledelse"
+  },
+  {
+   "slug": "hr",
+   "name": "HR og rekruttering"
+  },
+  {
+   "slug": "marketing",
+   "name": "Marketing"
+  },
+  {
+   "slug": "kommunikation",
+   "name": "Kommunikation"
+  },
+  {
+   "slug": "it",
+   "name": "IT og udvikling"
+  },
+  {
+   "slug": "jura",
+   "name": "Jura og compliance"
+  },
+  {
+   "slug": "analyse",
+   "name": "Analyse og rådgivning"
+  },
+  {
+   "slug": "indkoeb",
+   "name": "Indkøb"
+  },
+  {
+   "slug": "logistik",
+   "name": "Logistik og planlægning"
+  },
+  {
+   "slug": "teknik",
+   "name": "Teknik og ingeniør"
+  },
+  {
+   "slug": "design",
+   "name": "Design og indhold"
+  },
+  {
+   "slug": "sundhed",
+   "name": "Sundhed og behandling"
+  },
+  {
+   "slug": "undervisning",
+   "name": "Undervisning"
+  }
+ ],
+ "brancher": [
+  {
+   "slug": "engroshandel",
+   "name": "Engroshandel",
+   "kontor": "A",
+   "db07": [
+    "46"
+   ],
+   "stillinger": [
+    {
+     "slug": "engroshandel--direktoer-ejer",
+     "name": "Direktør/ejer",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "engroshandel--indkoeber",
+     "name": "Indkøber",
+     "grundrolle": "indkoeb"
+    },
+    {
+     "slug": "engroshandel--saelger-b2b",
+     "name": "Sælger (B2B)",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "engroshandel--key-account-manager",
+     "name": "Key account manager",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "engroshandel--kundeservice-ordrebehandler",
+     "name": "Kundeservice/ordrebehandler",
+     "grundrolle": "kundeservice"
+    },
+    {
+     "slug": "engroshandel--logistik-og-lagerplanlaegger",
+     "name": "Logistik- og lagerplanlægger",
+     "grundrolle": "logistik"
+    },
+    {
+     "slug": "engroshandel--bogholder",
+     "name": "Bogholder",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "engroshandel--marketingkoordinator",
+     "name": "Marketingkoordinator",
+     "grundrolle": "marketing"
+    }
+   ]
+  },
+  {
+   "slug": "it-software",
+   "name": "IT & software",
+   "kontor": "A",
+   "db07": [
+    "61",
+    "62",
+    "63"
+   ],
+   "stillinger": [
+    {
+     "slug": "it-software--direktoer-cto",
+     "name": "Direktør/CTO",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "it-software--udvikler",
+     "name": "Udvikler",
+     "grundrolle": "it"
+    },
+    {
+     "slug": "it-software--projektleder",
+     "name": "Projektleder",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "it-software--produktejer",
+     "name": "Produktejer",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "it-software--it-supporter",
+     "name": "IT-supporter",
+     "grundrolle": "it"
+    },
+    {
+     "slug": "it-software--konsulent-loesningsarkitekt",
+     "name": "Konsulent/løsningsarkitekt",
+     "grundrolle": "analyse"
+    },
+    {
+     "slug": "it-software--saelger",
+     "name": "Sælger",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "it-software--marketing-content",
+     "name": "Marketing/content",
+     "grundrolle": "marketing"
+    }
+   ]
+  },
+  {
+   "slug": "organisationer",
+   "name": "Organisationer & fagforeninger",
+   "kontor": "A",
+   "db07": [
+    "94"
+   ],
+   "stillinger": [
+    {
+     "slug": "organisationer--direktoer-sekretariatschef",
+     "name": "Direktør/sekretariatschef",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "organisationer--konsulent-raadgiver",
+     "name": "Konsulent/rådgiver",
+     "grundrolle": "analyse"
+    },
+    {
+     "slug": "organisationer--jurist",
+     "name": "Jurist",
+     "grundrolle": "jura"
+    },
+    {
+     "slug": "organisationer--kommunikationsmedarbejder",
+     "name": "Kommunikationsmedarbejder",
+     "grundrolle": "kommunikation"
+    },
+    {
+     "slug": "organisationer--medlemsservice",
+     "name": "Medlemsservice",
+     "grundrolle": "kundeservice"
+    },
+    {
+     "slug": "organisationer--politisk-konsulent-analytiker",
+     "name": "Politisk konsulent/analytiker",
+     "grundrolle": "analyse"
+    },
+    {
+     "slug": "organisationer--projektleder",
+     "name": "Projektleder",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "organisationer--administrativ-medarbejder",
+     "name": "Administrativ medarbejder",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "ejendom",
+   "name": "Ejendom & boligadministration",
+   "kontor": "A",
+   "db07": [
+    "68"
+   ],
+   "stillinger": [
+    {
+     "slug": "ejendom--direktoer-ejer",
+     "name": "Direktør/ejer",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "ejendom--ejendomsadministrator",
+     "name": "Ejendomsadministrator",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "ejendom--udlejningskonsulent",
+     "name": "Udlejningskonsulent",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "ejendom--bogholder",
+     "name": "Bogholder",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "ejendom--driftsleder",
+     "name": "Driftsleder",
+     "grundrolle": "logistik"
+    },
+    {
+     "slug": "ejendom--ejendomsmaegler",
+     "name": "Ejendomsmægler",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "ejendom--kundeservice-lejere",
+     "name": "Kundeservice (lejere)",
+     "grundrolle": "kundeservice"
+    },
+    {
+     "slug": "ejendom--projektleder-renovering",
+     "name": "Projektleder (renovering)",
+     "grundrolle": "projektleder"
+    }
+   ]
+  },
+  {
+   "slug": "finans",
+   "name": "Bank, finans & forsikring",
+   "kontor": "A",
+   "db07": [
+    "64",
+    "65",
+    "66"
+   ],
+   "stillinger": [
+    {
+     "slug": "finans--direktoer-filialdirektoer",
+     "name": "Direktør/filialdirektør",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "finans--raadgiver-privat",
+     "name": "Rådgiver (privat)",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "finans--erhvervsraadgiver",
+     "name": "Erhvervsrådgiver",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "finans--skadebehandler",
+     "name": "Skadebehandler",
+     "grundrolle": "kundeservice"
+    },
+    {
+     "slug": "finans--compliance-medarbejder",
+     "name": "Compliance-medarbejder",
+     "grundrolle": "jura"
+    },
+    {
+     "slug": "finans--risikoanalytiker",
+     "name": "Risikoanalytiker",
+     "grundrolle": "analyse"
+    },
+    {
+     "slug": "finans--kundeservice",
+     "name": "Kundeservice",
+     "grundrolle": "kundeservice"
+    },
+    {
+     "slug": "finans--controller",
+     "name": "Controller",
+     "grundrolle": "oekonomi"
+    }
+   ]
+  },
+  {
+   "slug": "arkitekt-ingenioer",
+   "name": "Arkitekt & rådgivende ingeniør",
+   "kontor": "A",
+   "db07": [
+    "71"
+   ],
+   "stillinger": [
+    {
+     "slug": "arkitekt-ingenioer--direktoer-partner",
+     "name": "Direktør/partner",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "arkitekt-ingenioer--arkitekt",
+     "name": "Arkitekt",
+     "grundrolle": "design"
+    },
+    {
+     "slug": "arkitekt-ingenioer--ingenioer",
+     "name": "Ingeniør",
+     "grundrolle": "teknik"
+    },
+    {
+     "slug": "arkitekt-ingenioer--projektleder",
+     "name": "Projektleder",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "arkitekt-ingenioer--byggeleder",
+     "name": "Byggeleder",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "arkitekt-ingenioer--tegner-bim-koordinator",
+     "name": "Tegner/BIM-koordinator",
+     "grundrolle": "teknik"
+    },
+    {
+     "slug": "arkitekt-ingenioer--tilbudsansvarlig",
+     "name": "Tilbudsansvarlig",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "arkitekt-ingenioer--administrativ-medarbejder",
+     "name": "Administrativ medarbejder",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "raadgivning",
+   "name": "Rådgivning & konsulent",
+   "kontor": "A",
+   "db07": [
+    "70"
+   ],
+   "stillinger": [
+    {
+     "slug": "raadgivning--partner-direktoer",
+     "name": "Partner/direktør",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "raadgivning--konsulent",
+     "name": "Konsulent",
+     "grundrolle": "analyse"
+    },
+    {
+     "slug": "raadgivning--analytiker",
+     "name": "Analytiker",
+     "grundrolle": "analyse"
+    },
+    {
+     "slug": "raadgivning--projektleder",
+     "name": "Projektleder",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "raadgivning--business-developer-saelger",
+     "name": "Business developer/sælger",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "raadgivning--forandringskonsulent",
+     "name": "Forandringskonsulent",
+     "grundrolle": "hr"
+    },
+    {
+     "slug": "raadgivning--kommunikationskonsulent",
+     "name": "Kommunikationskonsulent",
+     "grundrolle": "kommunikation"
+    },
+    {
+     "slug": "raadgivning--administrativ-koordinator",
+     "name": "Administrativ koordinator",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "medier",
+   "name": "Medier & udgivelse",
+   "kontor": "A",
+   "db07": [
+    "58",
+    "59",
+    "60"
+   ],
+   "stillinger": [
+    {
+     "slug": "medier--chefredaktoer-direktoer",
+     "name": "Chefredaktør/direktør",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "medier--journalist",
+     "name": "Journalist",
+     "grundrolle": "kommunikation"
+    },
+    {
+     "slug": "medier--redaktoer",
+     "name": "Redaktør",
+     "grundrolle": "kommunikation"
+    },
+    {
+     "slug": "medier--indholdsproducent-video-podcast",
+     "name": "Indholdsproducent (video/podcast)",
+     "grundrolle": "design"
+    },
+    {
+     "slug": "medier--some-redaktoer",
+     "name": "SoMe-redaktør",
+     "grundrolle": "marketing"
+    },
+    {
+     "slug": "medier--annoncesaelger",
+     "name": "Annoncesælger",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "medier--grafiker",
+     "name": "Grafiker",
+     "grundrolle": "design"
+    },
+    {
+     "slug": "medier--redaktionssekretaer",
+     "name": "Redaktionssekretær",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "rekruttering",
+   "name": "Rekruttering & vikar",
+   "kontor": "A",
+   "db07": [
+    "78"
+   ],
+   "stillinger": [
+    {
+     "slug": "rekruttering--direktoer-ejer",
+     "name": "Direktør/ejer",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "rekruttering--rekrutteringskonsulent",
+     "name": "Rekrutteringskonsulent",
+     "grundrolle": "hr"
+    },
+    {
+     "slug": "rekruttering--researcher-sourcer",
+     "name": "Researcher/sourcer",
+     "grundrolle": "hr"
+    },
+    {
+     "slug": "rekruttering--vikarkoordinator",
+     "name": "Vikarkoordinator",
+     "grundrolle": "logistik"
+    },
+    {
+     "slug": "rekruttering--saelger-b2b",
+     "name": "Sælger (B2B)",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "rekruttering--loenadministrator",
+     "name": "Lønadministrator",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "rekruttering--marketing-employer-branding",
+     "name": "Marketing/employer branding",
+     "grundrolle": "marketing"
+    },
+    {
+     "slug": "rekruttering--administrativ-medarbejder",
+     "name": "Administrativ medarbejder",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "marketing",
+   "name": "Marketing, reklame & design",
+   "kontor": "A",
+   "db07": [
+    "73",
+    "74"
+   ],
+   "stillinger": [
+    {
+     "slug": "marketing--direktoer-partner",
+     "name": "Direktør/partner",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "marketing--projektleder-account-manager",
+     "name": "Projektleder/account manager",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "marketing--tekstforfatter",
+     "name": "Tekstforfatter",
+     "grundrolle": "design"
+    },
+    {
+     "slug": "marketing--grafisk-designer",
+     "name": "Grafisk designer",
+     "grundrolle": "design"
+    },
+    {
+     "slug": "marketing--some-specialist",
+     "name": "SoMe-specialist",
+     "grundrolle": "marketing"
+    },
+    {
+     "slug": "marketing--performance-annonce-specialist",
+     "name": "Performance/annonce-specialist",
+     "grundrolle": "marketing"
+    },
+    {
+     "slug": "marketing--strateg",
+     "name": "Strateg",
+     "grundrolle": "analyse"
+    },
+    {
+     "slug": "marketing--webudvikler",
+     "name": "Webudvikler",
+     "grundrolle": "it"
+    }
+   ]
+  },
+  {
+   "slug": "administration",
+   "name": "Administration & kontorservice",
+   "kontor": "A",
+   "db07": [
+    "82"
+   ],
+   "stillinger": [
+    {
+     "slug": "administration--direktoer-ejer",
+     "name": "Direktør/ejer",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "administration--kontorchef",
+     "name": "Kontorchef",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "administration--administrativ-medarbejder",
+     "name": "Administrativ medarbejder",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "administration--bogholder",
+     "name": "Bogholder",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "administration--loenmedarbejder",
+     "name": "Lønmedarbejder",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "administration--receptionist",
+     "name": "Receptionist",
+     "grundrolle": "kundeservice"
+    },
+    {
+     "slug": "administration--sekretaer-assistent",
+     "name": "Sekretær/assistent",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "administration--kundeservice",
+     "name": "Kundeservice",
+     "grundrolle": "kundeservice"
+    }
+   ]
+  },
+  {
+   "slug": "energi",
+   "name": "Energi & forsyning",
+   "kontor": "A",
+   "db07": [
+    "35",
+    "36",
+    "37",
+    "38",
+    "39"
+   ],
+   "stillinger": [
+    {
+     "slug": "energi--direktoer",
+     "name": "Direktør",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "energi--projektleder",
+     "name": "Projektleder",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "energi--ingenioer",
+     "name": "Ingeniør",
+     "grundrolle": "teknik"
+    },
+    {
+     "slug": "energi--driftsplanlaegger",
+     "name": "Driftsplanlægger",
+     "grundrolle": "logistik"
+    },
+    {
+     "slug": "energi--kundeservice",
+     "name": "Kundeservice",
+     "grundrolle": "kundeservice"
+    },
+    {
+     "slug": "energi--afregning-billing",
+     "name": "Afregning/billing",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "energi--compliance-miljoe",
+     "name": "Compliance/miljø",
+     "grundrolle": "jura"
+    },
+    {
+     "slug": "energi--kommunikationsmedarbejder",
+     "name": "Kommunikationsmedarbejder",
+     "grundrolle": "kommunikation"
+    }
+   ]
+  },
+  {
+   "slug": "revision",
+   "name": "Revision & bogføring",
+   "kontor": "A",
+   "db07": [
+    "692"
+   ],
+   "stillinger": [
+    {
+     "slug": "revision--partner-revisor",
+     "name": "Partner/revisor",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "revision--revisor",
+     "name": "Revisor",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "revision--bogholder",
+     "name": "Bogholder",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "revision--loenbogholder",
+     "name": "Lønbogholder",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "revision--skatteraadgiver",
+     "name": "Skatterådgiver",
+     "grundrolle": "analyse"
+    },
+    {
+     "slug": "revision--revisorassistent",
+     "name": "Revisorassistent",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "revision--kundeansvarlig",
+     "name": "Kundeansvarlig",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "revision--administrativ-medarbejder",
+     "name": "Administrativ medarbejder",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "advokat",
+   "name": "Advokat & jura",
+   "kontor": "A",
+   "db07": [
+    "691"
+   ],
+   "stillinger": [
+    {
+     "slug": "advokat--partner",
+     "name": "Partner",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "advokat--advokat",
+     "name": "Advokat",
+     "grundrolle": "jura"
+    },
+    {
+     "slug": "advokat--advokatfuldmaegtig",
+     "name": "Advokatfuldmægtig",
+     "grundrolle": "jura"
+    },
+    {
+     "slug": "advokat--juridisk-sekretaer",
+     "name": "Juridisk sekretær",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "advokat--paralegal",
+     "name": "Paralegal",
+     "grundrolle": "jura"
+    },
+    {
+     "slug": "advokat--inkasso-medarbejder",
+     "name": "Inkasso-medarbejder",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "advokat--kundeansvarlig-bd",
+     "name": "Kundeansvarlig/BD",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "advokat--administrativ-medarbejder",
+     "name": "Administrativ medarbejder",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "offentlig",
+   "name": "Offentlig administration",
+   "kontor": "A",
+   "db07": [
+    "84"
+   ],
+   "stillinger": [
+    {
+     "slug": "offentlig--chef-leder",
+     "name": "Chef/leder",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "offentlig--sagsbehandler",
+     "name": "Sagsbehandler",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "offentlig--fuldmaegtig",
+     "name": "Fuldmægtig",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "offentlig--konsulent-specialist",
+     "name": "Konsulent/specialist",
+     "grundrolle": "analyse"
+    },
+    {
+     "slug": "offentlig--jurist",
+     "name": "Jurist",
+     "grundrolle": "jura"
+    },
+    {
+     "slug": "offentlig--kommunikationsmedarbejder",
+     "name": "Kommunikationsmedarbejder",
+     "grundrolle": "kommunikation"
+    },
+    {
+     "slug": "offentlig--oekonomimedarbejder",
+     "name": "Økonomimedarbejder",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "offentlig--administrativ-medarbejder",
+     "name": "Administrativ medarbejder",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "industri",
+   "name": "Industri & produktion",
+   "kontor": "B",
+   "db07": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33"
+   ],
+   "stillinger": [
+    {
+     "slug": "industri--direktoer",
+     "name": "Direktør",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "industri--indkoeber",
+     "name": "Indkøber",
+     "grundrolle": "indkoeb"
+    },
+    {
+     "slug": "industri--saelger",
+     "name": "Sælger",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "industri--produktionsplanlaegger",
+     "name": "Produktionsplanlægger",
+     "grundrolle": "logistik"
+    },
+    {
+     "slug": "industri--kvalitetsmedarbejder",
+     "name": "Kvalitetsmedarbejder",
+     "grundrolle": "teknik"
+    },
+    {
+     "slug": "industri--ingenioer-produktudvikler",
+     "name": "Ingeniør/produktudvikler",
+     "grundrolle": "teknik"
+    },
+    {
+     "slug": "industri--lager-og-logistikkoordinator",
+     "name": "Lager- og logistikkoordinator",
+     "grundrolle": "logistik"
+    },
+    {
+     "slug": "industri--oekonomi-controller",
+     "name": "Økonomi/controller",
+     "grundrolle": "oekonomi"
+    }
+   ]
+  },
+  {
+   "slug": "haandvaerk",
+   "name": "Håndværk & byggeri",
+   "kontor": "B",
+   "db07": [
+    "41",
+    "42",
+    "43"
+   ],
+   "stillinger": [
+    {
+     "slug": "haandvaerk--mester-ejer",
+     "name": "Mester/ejer",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "haandvaerk--projektleder",
+     "name": "Projektleder",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "haandvaerk--kalkulatoer-tilbudsgiver",
+     "name": "Kalkulatør/tilbudsgiver",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "haandvaerk--formand",
+     "name": "Formand",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "haandvaerk--byggeleder",
+     "name": "Byggeleder",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "haandvaerk--indkoeber",
+     "name": "Indkøber",
+     "grundrolle": "indkoeb"
+    },
+    {
+     "slug": "haandvaerk--bogholder",
+     "name": "Bogholder",
+     "grundrolle": "oekonomi"
+    },
+    {
+     "slug": "haandvaerk--kontorassistent",
+     "name": "Kontorassistent",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "transport",
+   "name": "Transport, spedition & logistik",
+   "kontor": "B",
+   "db07": [
+    "49",
+    "50",
+    "51",
+    "52",
+    "53"
+   ],
+   "stillinger": [
+    {
+     "slug": "transport--direktoer",
+     "name": "Direktør",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "transport--disponent-trafikplanlaegger",
+     "name": "Disponent/trafikplanlægger",
+     "grundrolle": "logistik"
+    },
+    {
+     "slug": "transport--speditoer",
+     "name": "Speditør",
+     "grundrolle": "logistik"
+    },
+    {
+     "slug": "transport--kundeservice",
+     "name": "Kundeservice",
+     "grundrolle": "kundeservice"
+    },
+    {
+     "slug": "transport--saelger",
+     "name": "Sælger",
+     "grundrolle": "saelger"
+    },
+    {
+     "slug": "transport--toldmedarbejder",
+     "name": "Toldmedarbejder",
+     "grundrolle": "jura"
+    },
+    {
+     "slug": "transport--lagerchef",
+     "name": "Lagerchef",
+     "grundrolle": "logistik"
+    },
+    {
+     "slug": "transport--bogholder",
+     "name": "Bogholder",
+     "grundrolle": "oekonomi"
+    }
+   ]
+  },
+  {
+   "slug": "sundhed",
+   "name": "Klinik & sundhed",
+   "kontor": "B",
+   "db07": [
+    "86"
+   ],
+   "stillinger": [
+    {
+     "slug": "sundhed--praksisejer",
+     "name": "Praksisejer",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "sundhed--laege",
+     "name": "Læge",
+     "grundrolle": "sundhed"
+    },
+    {
+     "slug": "sundhed--tandlaege",
+     "name": "Tandlæge",
+     "grundrolle": "sundhed"
+    },
+    {
+     "slug": "sundhed--fysioterapeut",
+     "name": "Fysioterapeut",
+     "grundrolle": "sundhed"
+    },
+    {
+     "slug": "sundhed--sygeplejerske",
+     "name": "Sygeplejerske",
+     "grundrolle": "sundhed"
+    },
+    {
+     "slug": "sundhed--laegesekretaer-klinikassistent",
+     "name": "Lægesekretær/klinikassistent",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "sundhed--receptionist",
+     "name": "Receptionist",
+     "grundrolle": "kundeservice"
+    },
+    {
+     "slug": "sundhed--praksiskoordinator",
+     "name": "Praksiskoordinator",
+     "grundrolle": "administration"
+    }
+   ]
+  },
+  {
+   "slug": "undervisning",
+   "name": "Undervisning & uddannelse",
+   "kontor": "B",
+   "db07": [
+    "85"
+   ],
+   "stillinger": [
+    {
+     "slug": "undervisning--leder-rektor",
+     "name": "Leder/rektor",
+     "grundrolle": "leder"
+    },
+    {
+     "slug": "undervisning--laerer-underviser",
+     "name": "Lærer/underviser",
+     "grundrolle": "undervisning"
+    },
+    {
+     "slug": "undervisning--uddannelseskoordinator",
+     "name": "Uddannelseskoordinator",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "undervisning--studievejleder",
+     "name": "Studievejleder",
+     "grundrolle": "undervisning"
+    },
+    {
+     "slug": "undervisning--administrativ-medarbejder",
+     "name": "Administrativ medarbejder",
+     "grundrolle": "administration"
+    },
+    {
+     "slug": "undervisning--kursusplanlaegger",
+     "name": "Kursusplanlægger",
+     "grundrolle": "projektleder"
+    },
+    {
+     "slug": "undervisning--kommunikationsmedarbejder",
+     "name": "Kommunikationsmedarbejder",
+     "grundrolle": "kommunikation"
+    },
+    {
+     "slug": "undervisning--it-koordinator",
+     "name": "IT-koordinator",
+     "grundrolle": "it"
+    }
+   ]
+  }
+ ]
+}

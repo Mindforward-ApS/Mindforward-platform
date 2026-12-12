@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
-import { categoryOf, PLAYS } from "@/components/platform/playbook/data";
+import { CATEGORIES, PLAYS } from "@/components/platform/playbook/data";
 
 type Hit = { t: string; sub: string; href: string };
 const PAGES: Hit[] = [
@@ -22,7 +22,11 @@ const PAGES: Hit[] = [
 const ALL: Hit[] = [
   ...PAGES,
   ...LAB_KURSER.map((k) => ({ t: k.t, sub: k.locked ? "Kursus · låst" : "Kursus", href: k.locked ? "/forloeb" : k.href })),
-  ...PLAYS.map((p) => ({ t: p.t, sub: `Playbook · ${p.kind}`, href: `/playbook/${categoryOf(p.kind).slug}#${p.id}` })),
+  // Only kinds that still have a Playbook category (Kilder became AI-nyheder, Marco 2026-12-12).
+  ...PLAYS.flatMap((p) => {
+    const c = CATEGORIES.find((x) => x.kind === p.kind);
+    return c ? [{ t: p.t, sub: `Playbook · ${c.t}`, href: `/playbook/${c.slug}?vis=alle#${p.id}` }] : [];
+  }),
 ];
 const norm = (s: string) => s.toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa");
 

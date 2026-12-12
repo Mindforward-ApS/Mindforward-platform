@@ -80,12 +80,12 @@ export type SignupInput = z.infer<typeof signupInput>;
 /** Who is onboarding: a private person, a company admin creating the company, or an invited employee. */
 export type OnboardingRole = "privat" | "virksomhed" | "medarbejder";
 
-export type StepId = "type" | "tilmeld" | "kode" | "velkommen" | "tilgaengelighed" | "medlemskab" | "firma" | "inviter" | "start" | "vaerktoej" | "test" | "laering" | "plan";
+export type StepId = "type" | "tilmeld" | "kode" | "velkommen" | "tilgaengelighed" | "job" | "medlemskab" | "firma" | "inviter" | "start" | "vaerktoej" | "test" | "laering" | "plan";
 
 /** The steps of each flow (Marco 2026-12-11, the approved onboarding): no separate Velkommen (Du er klar! ends it),
  *  Tilgængelighed after the e-mail, Sådan lærer du bedst before the plan. The progress bar counts these. */
 export function onboardingSteps(role: OnboardingRole, path: StartPathKey | null): StepId[] {
-  const tail: StepId[] = ["start", "vaerktoej", ...(path === "FROM_SCRATCH" ? [] : (["test"] as StepId[])), "laering", "plan"];
+  const tail: StepId[] = ["job", "start", "vaerktoej", ...(path === "FROM_SCRATCH" ? [] : (["test"] as StepId[])), "laering", "plan"];
   if (role === "virksomhed") return ["tilmeld", "kode", "tilgaengelighed", "firma", "inviter", ...tail];
   if (role === "medarbejder") return ["tilgaengelighed", ...tail];
   return ["tilmeld", "kode", "tilgaengelighed", "medlemskab", ...tail];
@@ -96,6 +96,7 @@ export const STEP_LABELS: Record<Exclude<StepId, "type" | "velkommen">, [string,
   tilmeld: ["Tilmelding", "Opret din konto", "Konto oprettet"],
   kode: ["Bekræft e-mail", "Tast koden fra mailen", "E-mail bekræftet"],
   tilgaengelighed: ["Tilgængelighed", "Hvad skal vi tage hensyn til?", "Indstillinger gemt"],
+  job: ["Dit job", "Branche og stilling", "Job valgt"],
   medlemskab: ["Medlemskab", "Vælg dit medlemskab", "Medlemskab valgt"],
   firma: ["Om jeres virksomhed", "Firma og antal licenser", "Virksomhed oprettet"],
   inviter: ["Invitér kolleger", "Med mail eller link", "Kolleger inviteret"],
@@ -143,6 +144,6 @@ export function nextOpenStep(s: OnboardingSnapshot): StepId {
 }
 
 /** Steps reachable via ?trin= once signed in (pre-auth steps and "test" are their own pages). */
-export const POST_AUTH_STEPS = ["velkommen", "tilgaengelighed", "medlemskab", "firma", "inviter", "start", "vaerktoej", "laering", "plan"] as const;
+export const POST_AUTH_STEPS = ["velkommen", "tilgaengelighed", "job", "medlemskab", "firma", "inviter", "start", "vaerktoej", "laering", "plan"] as const;
 export type PostAuthStep = (typeof POST_AUTH_STEPS)[number];
 export const isPostAuthStep = (s: unknown): s is PostAuthStep => typeof s === "string" && (POST_AUTH_STEPS as readonly string[]).includes(s);

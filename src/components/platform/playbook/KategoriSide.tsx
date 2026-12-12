@@ -7,16 +7,16 @@ import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowSquareOutIcon, CheckIcon, CopyIcon } from "@phosphor-icons/react";
-import { minStilling } from "@/lib/profil/stilling";
-import { CATEGORIES, PLAYS, type Item } from "./data";
+import { CATEGORIES } from "./data";
 import { Tabs } from "./parts";
+import type { PbItem, PbJob } from "./types";
 
-const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+const INK = "var(--pf-201613)";
 
-function ItemBox({ x }: { x: Item }) {
+function ItemBox({ x }: { x: PbItem }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => { if (!x.prompt) return; try { await navigator.clipboard.writeText(x.prompt); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* not allowed */ } };
-  const openLabel = x.kind === "GitHub" ? "Åbn på GitHub" : x.kind === "YouTube" ? "Se på YouTube" : "Læs kilden";
+  const openLabel = x.kind === "GitHub" ? "Åbn på GitHub" : x.kind === "YouTube" ? "Se på YouTube" : x.kind === "Nyhed" ? "Læs nyheden" : x.kind === "Connector" ? "Læs om forbindelsen" : "Læs kilden";
   return (
     <article id={x.id} className="flex scroll-mt-4 flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 target:border-[#141416]/30">
       <div className="flex items-start gap-3.5">
@@ -28,7 +28,7 @@ function ItemBox({ x }: { x: Item }) {
       </div>
       {x.steps && (
         <ol className="mt-4 flex flex-col gap-2">
-          {x.steps.map((s, i) => <li key={s} className="flex gap-3 text-[13.5px]"><b className="grid size-5 shrink-0 place-items-center rounded-full text-[11px] text-pf-white" style={{ background: ORANGE }}>{i + 1}</b><span>{s}</span></li>)}
+          {x.steps.map((s, i) => <li key={s} className="flex gap-3 text-[13.5px]"><b className="grid size-5 shrink-0 place-items-center rounded-full bg-[#141416]/[0.07] text-[11px] text-heading">{i + 1}</b><span>{s}</span></li>)}
         </ol>
       )}
       {x.prompt && <pre className="mt-4 whitespace-pre-wrap rounded-[10px] bg-[#f4f4f6] p-3.5 font-sans text-[13.5px] leading-relaxed text-heading/85">{x.prompt}</pre>}
@@ -36,18 +36,17 @@ function ItemBox({ x }: { x: Item }) {
       <div className="mt-auto flex flex-wrap gap-2.5 pt-4">
         {x.prompt && <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-4 text-[13.5px] font-semibold hover:bg-[#f7f7f8]">{copied ? <CheckIcon size={15} weight="bold" className="text-heading" /> : <CopyIcon size={15} />}{copied ? "Kopieret" : "Kopiér prompt"}</button>}
         {x.url
-          ? <a href={x.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>{openLabel}<ArrowSquareOutIcon size={14} weight="bold" /></a>
-          : <Link href="/sandkasse" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: ORANGE }}>Prøv i øvemiljøet<ArrowRightIcon size={14} weight="bold" /></Link>}
+          ? <a href={x.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: INK }}>{openLabel}<ArrowSquareOutIcon size={14} weight="bold" /></a>
+          : <Link href="/sandkasse" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: INK }}>Prøv i øvemiljøet<ArrowRightIcon size={14} weight="bold" /></Link>}
       </div>
     </article>
   );
 }
 
-export function KategoriSide({ slug }: { slug: string }) {
+export function KategoriSide({ slug, mine, alle, job }: { slug: string; mine: PbItem[]; alle: PbItem[]; job: PbJob }) {
   const c = CATEGORIES.find((x) => x.slug === slug) ?? CATEGORIES[0];
-  const stilling = minStilling();
-  const [scope, setScope] = useState<"Min stilling" | "Alle">(useSearchParams().get("vis") === "alle" ? "Alle" : "Min stilling");
-  const items = PLAYS.filter((x) => x.kind === c.kind && (scope === "Alle" || x.roles.includes(stilling)));
+  const [scope, setScope] = useState<"Min stilling" | "Alle">(useSearchParams().get("vis") === "alle" || !job.stilling ? "Alle" : "Min stilling");
+  const items = scope === "Alle" ? alle : mine;
 
   return (
     <div data-pf-cream data-pf-dash className="flex flex-col pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)] lg:pb-5">
@@ -56,7 +55,7 @@ export function KategoriSide({ slug }: { slug: string }) {
         <div className="flex items-center gap-3.5">
           <div>
             <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.02em]">{c.t} <span className="text-[15px] font-medium text-heading/45">({items.length})</span></h1>
-            <p className="text-[13.5px] text-heading/60">{c.d} {scope === "Alle" ? "Alle stillinger." : `Udvalgt til dig som ${stilling.toLowerCase()}.`}</p>
+            <p className="text-[13.5px] text-heading/60">{c.d} {scope === "Alle" || !job.stilling ? "Alle stillinger." : `Udvalgt til dig som ${job.stilling.toLowerCase()}.`}</p>
           </div>
         </div>
         <Tabs label="Vis" items={["Min stilling", "Alle"] as const} value={scope} onChange={setScope} />

@@ -4,7 +4,7 @@
 // until there is a content backend.
 import type { Stilling } from "@/lib/profil/stilling";
 
-export type Kind = "Prompt" | "Skill" | "Connector" | "Kilde" | "GitHub" | "YouTube";
+export type Kind = "Prompt" | "Skill" | "Connector" | "Kilde" | "GitHub" | "YouTube" | "Nyhed";
 export interface Item {
   id: string; t: string; d: string; kind: Kind; area: string; roles: Stilling[];
   min?: number; prompt?: string; steps?: string[]; tip?: string; url?: string; meta?: string; logo?: string;
@@ -86,9 +86,9 @@ export const CATEGORIES: { slug: string; kind: Kind; t: string; d: string }[] = 
   { slug: "prompts", kind: "Prompt", t: "Prompts", d: "Færdige prompts, du kopierer og bruger med det samme." },
   { slug: "skills", kind: "Skill", t: "Skills", d: "Faste arbejdsgange, AI'en kan gøre for dig igen og igen." },
   { slug: "connectors", kind: "Connector", t: "Connectors", d: "Forbind AI til de værktøjer, du allerede bruger." },
-  { slug: "kilder", kind: "Kilde", t: "Kilder", d: "Gode guides og artikler at blive klogere af." },
+  { slug: "nyheder", kind: "Nyhed", t: "AI-nyheder", d: "Det nye i ChatGPT, Claude og Copilot, der betyder noget for dit arbejde." },
   { slug: "github", kind: "GitHub", t: "GitHub", d: "Repos med skills, eksempler og gratis forløb." },
   { slug: "youtube", kind: "YouTube", t: "YouTube", d: "Kanaler og videoer, der viser det i praksis." },
 ];
-export const categoryOf = (k: Kind) => CATEGORIES.find((c) => c.kind === k)!;
+export const categoryOf = (k: Kind) => CATEGORIES.find((c) => c.kind === k);
 export const findCategory = (slug: string) => CATEGORIES.find((c) => c.slug === slug);

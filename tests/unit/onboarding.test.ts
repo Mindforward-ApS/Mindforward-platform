@@ -50,22 +50,22 @@ describe("loginCodeSchema", () => {
 });
 
 describe("steps (preview order)", () => {
-  it("privat: tilmeld → kode → tilgængelighed → medlemskab → start → værktøj → (test) → læring → plan", () => {
-    expect(onboardingSteps("privat", "FROM_SCRATCH")).toEqual(["tilmeld", "kode", "tilgaengelighed", "medlemskab", "start", "vaerktoej", "laering", "plan"]);
-    expect(onboardingSteps("privat", "PLACEMENT_TEST")).toEqual(["tilmeld", "kode", "tilgaengelighed", "medlemskab", "start", "vaerktoej", "test", "laering", "plan"]);
+  it("privat: tilmeld → kode → tilgængelighed → medlemskab → job → start → værktøj → (test) → læring → plan", () => {
+    expect(onboardingSteps("privat", "FROM_SCRATCH")).toEqual(["tilmeld", "kode", "tilgaengelighed", "medlemskab", "job", "start", "vaerktoej", "laering", "plan"]);
+    expect(onboardingSteps("privat", "PLACEMENT_TEST")).toEqual(["tilmeld", "kode", "tilgaengelighed", "medlemskab", "job", "start", "vaerktoej", "test", "laering", "plan"]);
   });
 
   it("erhverv: company and invite instead of membership", () => {
-    expect(onboardingSteps("virksomhed", null)).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "inviter", "start", "vaerktoej", "test", "laering", "plan"]);
+    expect(onboardingSteps("virksomhed", null)).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "inviter", "job", "start", "vaerktoej", "test", "laering", "plan"]);
   });
 
   it("invited employee: no company or membership steps", () => {
-    expect(onboardingSteps("medarbejder", "FROM_SCRATCH")).toEqual(["tilgaengelighed", "start", "vaerktoej", "laering", "plan"]);
+    expect(onboardingSteps("medarbejder", "FROM_SCRATCH")).toEqual(["tilgaengelighed", "job", "start", "vaerktoej", "laering", "plan"]);
   });
 
   it("progress counts the flow's steps", () => {
     expect(progressPct(null, "type", null)).toBe(0);
-    expect(progressPct("privat", "tilmeld", null)).toBe(Math.round((1 / 9) * 100));
+    expect(progressPct("privat", "tilmeld", null)).toBe(Math.round((1 / 10) * 100));
     expect(progressPct("privat", "plan", "FROM_SCRATCH")).toBe(100);
     expect(progressPct("virksomhed", "plan", "PLACEMENT_TEST")).toBe(100);
   });

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { A11yForm, CompanyForm, InviteForm, LearnForm, MembershipForm, StartForm, ToolForm } from "@/components/onboarding/forms";
+import { A11yForm, CompanyForm, InviteForm, JobForm, LearnForm, MembershipForm, StartForm, ToolForm } from "@/components/onboarding/forms";
 import { OnboardingFrame } from "@/components/onboarding/frame";
 import { PRIMARY_CLASS, SoftNote } from "@/components/onboarding/parts";
 import { BrandIcon } from "@/components/ui/brand-icon";
@@ -22,7 +22,7 @@ import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { loadOnboarding, nextStepFor, OnboardingError, slugOfTrack, type OnboardingContext } from "@/server/onboarding/service";
-import { finishOnboarding, inviteTeam, makeInviteLink, saveAccessibility, saveCompanyStep, saveLearning, saveMembership, saveStart, saveTool } from "./actions";
+import { finishOnboarding, inviteTeam, makeInviteLink, saveAccessibility, saveCompanyStep, saveJob, saveLearning, saveMembership, saveStart, saveTool } from "./actions";
 import { getPreferences } from "@/server/lessonflow/service";
 import { kursus, TOOL_NAME, type Tool } from "@/server/kurser/catalog";
 
@@ -89,6 +89,15 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         </OnboardingFrame>
       );
     }
+    case "job": {
+      const orgId = ctx.session.activeOrganizationId;
+      const p = orgId ? await db().onboardingProfile.findUnique({ where: { organizationId_userId: { userId: ctx.user.id, organizationId: orgId } }, select: { brancheSlug: true, stillingSlug: true } }) : null;
+      return (
+        <OnboardingFrame {...frame} title="Hvad er dit job?" lead="Så viser vi prompts, eksempler og værktøjer, der passer til netop dit arbejde.">
+          <JobForm initial={{ branche: p?.brancheSlug ?? "", stilling: p?.stillingSlug ?? "" }} action={saveJob} />
+        </OnboardingFrame>
+      );
+    }
     case "laering": {
       const p = await getPreferences(db(), ctx.user.id);
       return (
@@ -147,7 +156,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             }
             action={inviteTeam}
             linkAction={makeInviteLink}
-            skipHref={hrefFor("start", false)}
+            skipHref={hrefFor("job", false)}
             linkPlaceholder={`${new URL(serverEnv().APP_URL).host}/deltag/…`}
           />
         </OnboardingFrame>

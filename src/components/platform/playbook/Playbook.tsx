@@ -1,25 +1,32 @@
 "use client";
 
-// Playbook (Marco 2026-12-06): six boxes, one per kind: Prompts, Skills, Connectors, Kilder, GitHub and YouTube. Each box
+// Playbook (Marco 2026-12-06/12): six boxes, one per kind: Prompts, Skills, Connectors, AI-nyheder, GitHub and YouTube. Each box
 // shows how many there are for your job title and the first few names, and opens /playbook/<slug> with all the content.
 // "Alle" counts everything instead of only your stilling. Same system as the dashboard: grey page, white boxes.
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
-import { minStilling } from "@/lib/profil/stilling";
-import { CATEGORIES, PLAYS } from "./data";
+import { CATEGORIES } from "./data";
 import { Tabs } from "./parts";
+import type { PbJob } from "./types";
 
-export function Playbook() {
-  const stilling = minStilling();
-  const [scope, setScope] = useState<"Min stilling" | "Alle">("Min stilling");
-  const mine = (k: string) => PLAYS.filter((x) => x.kind === k && (scope === "Alle" || x.roles.includes(stilling)));
+type Summary = Record<string, { n: number; top: string[] }>;
+
+export function Playbook({ mine: mineSum, alle: alleSum, job }: { mine: Summary; alle: Summary; job: PbJob }) {
+  const [scope, setScope] = useState<"Min stilling" | "Alle">(job.stilling ? "Min stilling" : "Alle");
+  const mine = (k: string) => (scope === "Alle" ? alleSum : mineSum)[k] ?? { n: 0, top: [] };
 
   return (
     <div data-pf-cream data-pf-dash className="flex flex-col pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)] lg:pb-5">
       <h1 className="sr-only">Playbook</h1>
       <div className="flex min-h-9 shrink-0 flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">{scope === "Alle" ? "Hele Playbook" : "Din skræddersyede playbook"}</h2>
+        <div>
+          <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">{scope === "Alle" ? "Hele Playbook" : "Din skræddersyede playbook"}</h2>
+          <p className="mt-0.5 text-[13.5px] text-heading/60">
+            {job.stilling ? `Tilpasset dig som ${job.stilling.toLowerCase()} · ${job.branche}. ` : "Vælg dit job, så tilpasser vi Playbook til dit arbejde. "}
+            <Link href="/konto/job" className="font-semibold text-heading hover:underline">{job.stilling ? "Skift job" : "Vælg job"}</Link>
+          </p>
+        </div>
         <Tabs label="Vis" items={["Min stilling", "Alle"] as const} value={scope} onChange={setScope} />
       </div>
 
@@ -32,13 +39,13 @@ export function Playbook() {
                 {/* No icon tiles (Marco 2026-12-10): title and count on one line. */}
                 <span className="flex items-center justify-between gap-3">
                   <b className="block text-[20px] font-semibold tracking-[-0.02em]">{c.t}</b>
-                  <span className="rounded-full bg-[#141416]/[0.05] px-2.5 py-1 text-[12.5px] font-semibold tabular-nums">{items.length}</span>
+                  <span className="rounded-[4px] bg-[#141416]/[0.05] px-2.5 py-1 text-[12.5px] font-semibold tabular-nums">{items.n}</span>
                 </span>
                 <span className="mt-1 text-[13.5px] leading-snug text-heading/60">{c.d}</span>
                 <ul className="mt-3 flex min-h-0 flex-col gap-1 overflow-hidden text-[13px] text-heading/75">
-                  {items.slice(0, 3).map((x) => <li key={x.id} className="truncate">· {x.t}</li>)}
+                  {items.top.map((t) => <li key={t} className="truncate">· {t}</li>)}
                 </ul>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[13.5px] font-semibold text-heading">Åbn {c.t.toLowerCase()}<ArrowRightIcon size={14} weight="bold" className="transition group-hover:translate-x-0.5" /></span>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[13.5px] font-semibold text-heading">Åbn {["Prompts", "Skills", "Connectors"].includes(c.t) ? c.t.toLowerCase() : c.t}<ArrowRightIcon size={14} weight="bold" className="transition group-hover:translate-x-0.5" /></span>
               </Link>
             </li>
           );

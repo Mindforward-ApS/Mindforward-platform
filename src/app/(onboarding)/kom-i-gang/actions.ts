@@ -26,6 +26,7 @@ import {
 } from "@/server/onboarding/service";
 import { createJoinLink, inviteByEmail } from "@/server/orgs/invitations";
 import { savePreferences } from "@/server/lessonflow/service";
+import { findStilling } from "@/lib/stillinger";
 
 // Onboarding steps after sign-in (approved preview, Marco 11 Nov 2026). Every action authenticates first and
 // writes only to the caller's own membership (organization from the session, never from the form).
@@ -55,7 +56,7 @@ export async function saveMembership(_prev: FormState | null, formData: FormData
     if (err instanceof OnboardingError) return { error: getMessages().onboarding.signup.errors.generic };
     throw err;
   }
-  redirect("/kom-i-gang?trin=start");
+  redirect("/kom-i-gang?trin=job");
 }
 
 const companyInput = z.object({ name: z.string().trim().min(2).max(120), band: z.enum(TEAM_SIZE_BANDS) });
@@ -97,7 +98,7 @@ export async function inviteTeam(_prev: FormState | null, formData: FormData): P
     logger.warn("onboarding.invite_failed", { err });
     return { error: getMessages().orgAdmin.errors.generic };
   }
-  redirect("/kom-i-gang?trin=start");
+  redirect("/kom-i-gang?trin=job");
 }
 
 /** "Lav et link": the org's join link (shown once; only its hash is stored). */
@@ -119,7 +120,20 @@ export async function saveAccessibility(_prev: FormState | null, formData: FormD
   await savePreferences(db(), ctx.user.id, { largeText: on(formData, "largeText"), highContrast: on(formData, "highContrast"), dyslexia: on(formData, "dyslexia"), calm: on(formData, "calm") });
   if (!ctx.session.activeOrganizationId) redirect("/kom-i-gang?trin=firma&type=virksomhed");
   const o = await loadOnboarding(db(), { userId: ctx.user.id, organizationId: ctx.session.activeOrganizationId });
-  redirect(o.role === "privat" ? "/kom-i-gang?trin=medlemskab" : o.role === "virksomhed" ? "/kom-i-gang?trin=firma" : "/kom-i-gang?trin=start");
+  redirect(o.role === "privat" ? "/kom-i-gang?trin=medlemskab" : o.role === "virksomhed" ? "/kom-i-gang?trin=firma" : "/kom-i-gang?trin=job");
+}
+
+/** Dit job (Marco 2026-12-12): branche and stilling, which tailor the Playbook and the examples. */
+export async function saveJob(_prev: FormState | null, formData: FormData): Promise<FormState> {
+  const { owner } = await member();
+  const stilling = findStilling(z.string().max(120).catch("").parse(formData.get("stilling") ?? ""));
+  if (!stilling) return { error: "Vælg din branche og din stilling." };
+  await db().onboardingProfile.upsert({
+    where: { organizationId_userId: owner },
+    create: { ...owner, brancheSlug: stilling.branche.slug, stillingSlug: stilling.slug },
+    update: { brancheSlug: stilling.branche.slug, stillingSlug: stilling.slug },
+  });
+  redirect(formData.get("fra") === "indstillinger" ? "/konto?fane=laering" : "/kom-i-gang?trin=start");
 }
 
 const learnInput = z.object({ format: z.enum(["read", "listen"]), depth: z.enum(["bullets", "short", "long"]) });

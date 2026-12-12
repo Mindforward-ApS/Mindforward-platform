@@ -1,10 +1,10 @@
 "use client";
 
 // Small pieces shared by the Playbook grid and each item's own page.
-import { BookOpenTextIcon, ChatTextIcon, GithubLogoIcon, LightningIcon, PlugsConnectedIcon, YoutubeLogoIcon, type Icon } from "@phosphor-icons/react";
+import { BookOpenTextIcon, ChatTextIcon, GithubLogoIcon, LightningIcon, NewspaperIcon, PlugsConnectedIcon, YoutubeLogoIcon, type Icon } from "@phosphor-icons/react";
 import type { Item, Kind } from "./data";
 
-const ICON: Record<Kind, Icon> = { Prompt: ChatTextIcon, Skill: LightningIcon, Connector: PlugsConnectedIcon, Kilde: BookOpenTextIcon, GitHub: GithubLogoIcon, YouTube: YoutubeLogoIcon };
+const ICON: Record<Kind, Icon> = { Prompt: ChatTextIcon, Skill: LightningIcon, Connector: PlugsConnectedIcon, Kilde: BookOpenTextIcon, GitHub: GithubLogoIcon, YouTube: YoutubeLogoIcon, Nyhed: NewspaperIcon };
 
 /** The icon for a kind on a soft orange tile. */
 export function KindMark({ kind, size = 40 }: { kind: Kind; size?: number }) {

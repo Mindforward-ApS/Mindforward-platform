@@ -6,6 +6,7 @@ import type { FormState } from "@/components/admin/action-form";
 import { BrandIcon, type BrandKey } from "@/components/ui/brand-icon";
 import type { Messages } from "@/lib/i18n/da";
 import { b2bSeatTiers, billingRules } from "@/lib/config/plans";
+import { BRANCHER, GRUNDROLLER } from "@/lib/stillinger";
 import { Choice, Divider, ErrorNote, Field, fieldClass, Primary, PRIMARY_CLASS, SoftNote } from "./parts";
 
 // The interactive onboarding steps (approved preview, Marco 11 Nov 2026). Each form posts to a server action that
@@ -513,6 +514,62 @@ export function LearnForm({ initial, action }: { initial: { format: string; dept
         </div>
       </fieldset>
       <Primary disabled={!format || !depth}>Fortsæt</Primary>
+    </form>
+  );
+}
+
+// ── Dit job ──────────────────────────────────────────────────────────────
+// Branche first, then the 8 stillinger of that branche (or, for "Anden branche", the kind of job). It tailors the
+// Playbook (prompts, skills, connectors, GitHub, YouTube, AI news) and the examples (Marco 2026-12-12).
+
+export function JobForm({ initial, action, fra, submitLabel = "Fortsæt" }: { initial: { branche: string; stilling: string }; action: Action; fra?: string; submitLabel?: string }) {
+  const [state, formAction] = useActionState(action, null);
+  const [branche, setBranche] = useState(initial.branche);
+  const [stilling, setStilling] = useState(initial.stilling);
+  const options =
+    branche === "andet"
+      ? GRUNDROLLER.map((g) => ({ slug: `andet--${g.slug}`, name: g.name }))
+      : (BRANCHER.find((b) => b.slug === branche)?.stillinger ?? []);
+  return (
+    <form action={formAction} className="grid gap-[clamp(10px,2vh,18px)]">
+      {state?.error && <ErrorNote>{state.error}</ErrorNote>}
+      {fra && <input type="hidden" name="fra" value={fra} />}
+      <input type="hidden" name="stilling" value={stilling} />
+      <label className="grid gap-[clamp(3px,0.6vh,6px)] text-[0.875rem] font-medium text-web-ink">
+        Branche
+        <select
+          value={branche}
+          onChange={(e) => {
+            setBranche(e.target.value);
+            setStilling("");
+          }}
+          className={`${fieldClass} cursor-pointer`}
+        >
+          <option value="" disabled>
+            Vælg din branche
+          </option>
+          {BRANCHER.map((b) => (
+            <option key={b.slug} value={b.slug}>
+              {b.name}
+            </option>
+          ))}
+          <option value="andet">Anden branche</option>
+        </select>
+      </label>
+      {branche && (
+        <fieldset className="grid gap-2">
+          <legend className="mb-2 text-[0.875rem] font-medium text-web-ink">{branche === "andet" ? "Hvad arbejder du mest med?" : "Din stilling"}</legend>
+          <div className={`grid gap-[clamp(6px,1vh,8px)] ${options.length > 8 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2"}`}>
+            {options.map((o) => (
+              <label key={o.slug} className={`flex cursor-pointer items-center rounded-[8px] border-[1.5px] px-3.5 font-semibold ${options.length > 8 ? "min-h-[clamp(32px,4.6vh,40px)] py-1 text-[0.8125rem]" : "min-h-[clamp(38px,5.4vh,46px)] py-2 text-[0.875rem]"} text-web-ink transition has-focus-visible:ring-2 has-focus-visible:ring-web-ink/20 ${stilling === o.slug ? "border-web-stage-muted bg-[#f4f2f1]" : "border-web-line-strong bg-web-white hover:border-web-stage-muted/50"}`}>
+                <input type="radio" name="stilling-valg" value={o.slug} checked={stilling === o.slug} onChange={() => setStilling(o.slug)} className="sr-only" />
+                {o.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      <Primary disabled={!stilling}>{submitLabel}</Primary>
     </form>
   );
 }

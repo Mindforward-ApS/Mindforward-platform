@@ -361,6 +361,22 @@ function Integrationer() {
   );
 }
 
+function DitJob({ job }: { job?: { stilling: string | null; branche: string | null } }) {
+  return (
+    <section className={`${CARD} flex items-center justify-between gap-4 p-5`}>
+      <div className="min-w-0">
+        <CardHead Icon={UserIcon} title="Dit job" />
+        <p className="mt-1 text-[13px] text-heading/60">
+          {job?.stilling ? `${job.stilling} · ${job.branche}. Playbook og eksempler er tilpasset dit job.` : "Vælg din branche og stilling, så tilpasser vi Playbook og eksempler til dit arbejde."}
+        </p>
+      </div>
+      <Link href="/konto/job" className="inline-flex h-9 shrink-0 items-center rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3.5 text-[13px] font-semibold transition hover:border-[#141416]/30">
+        {job?.stilling ? "Skift" : "Vælg"}
+      </Link>
+    </section>
+  );
+}
+
 function Sprog() {
   const [s, setS] = useState({ sprog: "Dansk", zone: "Europa/København", dato: "30.11.2026", uge: "Mandag" });
   return (
@@ -376,13 +392,15 @@ function Sprog() {
   );
 }
 
-export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, twoFactor, reminders, abonnement, sektioner, start, subscription }: {
+export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, twoFactor, reminders, abonnement, sektioner, start, subscription, job }: {
   name: string; email: string; photo: string | null; initials: string; memberSince: string; twoFactor: boolean; reminders: boolean;
   abonnement: Abonnement | null; sektioner: IndstillingerSektioner; start?: string;
   /** Admin pages shown as links at the bottom of the menu (Marco 2026-12-01: under Indstillinger, not in the sidebar). */
   admin?: { company: boolean };
   /** false for employees in a company: no Abonnement tab at all (Marco 2026-12-10). */
   subscription: boolean;
+  /** Branche and stilling (Marco 2026-12-12): what the Playbook and the examples are tailored to. */
+  job?: { stilling: string | null; branche: string | null };
 }) {
   const menu = MENU.filter((x) => subscription || x.k !== "abonnement");
   const pick = (f?: string): Sektion => (menu.some((x) => x.k === f) ? (f as Sektion) : (f && OLD[f]) || "konto");
@@ -395,7 +413,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
   const stack = "flex flex-col gap-3";
   const body: Record<Sektion, ReactNode> = {
     konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} twoFactor={twoFactor} reminders={reminders} l={l} />,
-    laering: <div className={stack}><div className="grid min-h-[236px]"><ForetrukkenLaering l={l} /></div>{sektioner.traening}</div>,
+    laering: <div className={stack}><DitJob job={job} /><div className="grid min-h-[236px]"><ForetrukkenLaering l={l} /></div>{sektioner.traening}</div>,
     udseende: <div className={stack}><Sprog /><Udseende /></div>,
     privatliv: <div className={stack}>{sektioner.data}{sektioner.juridisk}</div>,
     abonnement: subscription ? <div className={stack}><AbonnementKort a={abonnement} />{sektioner.betaling}</div> : null,

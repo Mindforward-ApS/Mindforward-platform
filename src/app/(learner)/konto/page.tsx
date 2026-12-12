@@ -18,6 +18,7 @@ import { paymentOverview } from "@/server/billing/payment-overview";
 import { Betaling } from "@/components/platform/indstillinger/Betaling";
 import { trainingRemindersEnabled } from "@/server/modules/monthly-queries";
 import { switchOrganization } from "./actions";
+import { minMaalgruppe } from "@/server/playbook/indhold";
 import { Retning } from "@/components/platform/indstillinger/Retning";
 import { currentTrackKey } from "@/server/platform/tracks";
 
@@ -32,6 +33,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
     select: { role: true, organization: { select: { id: true, name: true, type: true } } },
   });
   const active = memberships.find((x) => x.organization.id === ctx.session.activeOrganizationId);
+  const job = active ? await minMaalgruppe(db(), { userId: ctx.user.id, organizationId: active.organization.id }) : null;
   // M7: B2B employees see once what their admin can and cannot see (docs/10 § 1.6).
   if (active && (await needsFirstLoginInfo(db(), ctx.user.id, active.organization.id))) redirect("/konto/data-info");
   const tracks = await db().track.findMany({
@@ -57,6 +59,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
       {sp.fejl === "adgang" && <Notice tone="error">{m.business.errors.notAllowed}</Notice>}
       {/* Platform look (Marco 2026-11-30): a menu of sections on the left; "Konto" is the default. */}
       <Indstillinger
+        job={job ? { stilling: job.stillingNavn, branche: job.brancheNavn } : undefined}
         admin={{ company: isBusinessAdmin }}
         subscription={canSeePayments}
         name={demo && ctx.user.name === "Marco Demo" ? "Marco Nielsen" : ctx.user.name || ctx.user.email}
