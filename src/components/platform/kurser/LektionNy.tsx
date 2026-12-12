@@ -73,19 +73,21 @@ export function LektionNy({ v }: { v: LektionView }) {
     // Every lesson has the same four steps (Marco 2026-12-11): Lær (all reading), Prøv (the tasks, one after the other), Quiz, Gennemført.
     const of = (k: "se" | "proev") => v.blocks.flatMap((b, i) => (b.kind === k ? [i] : []));
     const list: Step[] = [];
-    if (of("se").length) list.push({ kind: "learn", is: of("se"), label: "Lær" });
+    if (of("se").length || v.video) list.push({ kind: "learn", is: of("se"), label: "Lær" });
     if (of("proev").length) list.push({ kind: "try", is: of("proev"), label: "Prøv" });
     if (v.quiz.length) list.push({ kind: "quiz", label: "Quiz" });
     list.push({ kind: "done", label: "Gennemført" });
     return list;
   }, [v]);
   const [at, setAt] = useState(0);
+  const [learnMode, setLearnMode] = useState<"video" | "text">("video");
   const [proev, setProev] = useState<Record<number, ProevState>>({});
   const [quiz, setQuiz] = useState<{ pick: (number | null)[]; checked: boolean[] }>(() => ({ pick: v.quiz.map(() => null), checked: v.quiz.map(() => false) }));
   const [nudge, setNudge] = useState(0);
   const card = useRef<HTMLElement>(null);
   const [sub, setSub] = useState(0);
   const step = steps[at]!;
+  const watching = step.kind === "learn" && !!v.video && learnMode === "video";
   // The block on screen: the current task in Prøv, the first text in Lær.
   const bi = step.kind === "try" ? step.is[sub]! : step.kind === "learn" ? step.is[0]! : -1;
   const moreTasks = step.kind === "try" && sub < step.is.length - 1;
@@ -103,7 +105,7 @@ export function LektionNy({ v }: { v: LektionView }) {
   const line = (() => {
     if (step.kind === "done") return v.outro || "Godt klaret.";
     if (step.kind === "quiz") return "Tre hurtige spørgsmål, så du er sikker på det vigtigste.";
-    if (step.kind === "learn") return at === 0 ? v.intro : "Læs det her. Det tager et par minutter.";
+    if (step.kind === "learn") return at === 0 && v.intro ? v.intro : watching ? "Se videoen. Den viser dig vejen, trin for trin." : "Læs det her. Det tager et par minutter.";
     const b = v.blocks[bi]!;
     if (b.kind === "se") return "";
     const s = ps(bi);
@@ -223,18 +225,22 @@ export function LektionNy({ v }: { v: LektionView }) {
       </ol>
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
-        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className={`relative min-h-0 overflow-y-auto outline-none ${step.kind === "learn" ? "pt-9 pb-1 lg:pr-4" : "rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]"}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
+        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className={`relative min-h-0 outline-none ${watching ? "overflow-hidden" : "overflow-y-auto"} ${step.kind === "learn" ? "pt-9 pb-1 lg:pr-4" : "rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]"}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
           {/* Lær has no card (Marco 2026-12-11): the text sits straight on the grey page. */}
-          <div className={`max-w-[920px] ${step.kind === "learn" ? "flex min-h-full flex-col" : "mx-auto"}`}>
+          <div className={`max-w-[920px] ${watching ? "flex h-full flex-col" : step.kind === "learn" ? "flex min-h-full flex-col" : "mx-auto"}`}>
             {at === 0 && (
               <div className="mb-[clamp(10px,2vh,20px)]">
-                <h1 className="text-[clamp(22px,3vh,28px)] leading-tight font-semibold tracking-[-0.02em]">{v.lesson.title}</h1>
-                {v.lesson.plan && <p className="mt-2 inline-flex rounded-full bg-[#f4f4f6] px-2.5 py-1 text-[12.5px] font-medium text-heading/70">Kræver: {v.lesson.plan}</p>}
+                <div className="flex items-start justify-between gap-4">
+                  <h1 className="text-[clamp(22px,3vh,28px)] leading-tight font-semibold tracking-[-0.02em]">{v.lesson.title}</h1>
+                  {/* Se video / Læs sits top right so the video starts high and nothing scrolls (Marco 2026-12-12). */}
+                  {v.video && step.kind === "learn" && step.is.length > 0 && <LearnToggle mode={learnMode} set={setLearnMode} />}
+                </div>
+                {v.lesson.plan && <p className="mt-1.5 text-[14px] leading-snug text-heading/65">{v.lesson.plan}</p>}
               </div>
             )}
             {step.kind === "learn" && (
-              <div className="flex flex-1 flex-col gap-[clamp(14px,2.4vh,24px)]">
-                <Laer video={v.video} title={v.lesson.title}>
+              <div className="flex min-h-0 flex-1 flex-col gap-[clamp(14px,2.4vh,24px)]">
+                <Laer video={v.video} title={v.lesson.title} mode={learnMode}>
                   {step.is.map((i) => {
                     const b = v.blocks[i]!;
                     return b.kind === "se" ? <Se key={i} b={b} /> : null;
@@ -299,23 +305,24 @@ function GoalLine({ text }: { text: string }) {
 
 // ── Lær (SE) ────────────────────────────────────────────────────────────────────────────────────────────────
 // Lessons with an explainer video let the user choose "Se video" or "Læs"; the video is the default (Marco 2026-12-12).
-function Laer({ video, title, children }: { video: string | null; title: string; children: ReactNode }) {
-  const [mode, setMode] = useState<"video" | "text">("video");
-  if (!video) return <>{children}</>;
+function LearnToggle({ mode, set }: { mode: "video" | "text"; set: (m: "video" | "text") => void }) {
   return (
-    <div className="flex flex-col gap-[clamp(10px,2vh,18px)]">
-      <div role="tablist" aria-label="Vælg hvordan du vil lære" className="inline-flex w-fit gap-1 rounded-[8px] bg-[#141416]/[0.06] p-1">
-        {(["video", "text"] as const).map((m) => (
-          <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`h-8 rounded-[6px] px-3.5 text-[13.5px] font-semibold transition ${mode === m ? "bg-pf-white text-heading shadow-sm" : "text-heading/60 hover:text-heading"}`}>
-            {m === "video" ? "Se video" : "Læs"}
-          </button>
-        ))}
-      </div>
-      {mode === "video" ? (
-        <video key={video} src={video} controls playsInline preload="metadata" aria-label={`Video: ${title}`} className="aspect-video max-h-[calc(100svh-330px)] w-full max-w-[900px] rounded-[10px] bg-black object-contain" />
-      ) : (
-        children
-      )}
+    <div role="tablist" aria-label="Vælg hvordan du vil lære" className="inline-flex shrink-0 gap-1 rounded-[8px] bg-[#141416]/[0.06] p-1">
+      {(["video", "text"] as const).map((m) => (
+        <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => set(m)} className={`h-8 rounded-[6px] px-3.5 text-[13.5px] font-semibold transition ${mode === m ? "bg-pf-white text-heading shadow-sm" : "text-heading/60 hover:text-heading"}`}>
+          {m === "video" ? "Se video" : "Læs"}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Laer({ video, title, mode, children }: { video: string | null; title: string; mode: "video" | "text"; children: ReactNode }) {
+  if (!video || mode === "text") return <>{children}</>;
+  // The video takes exactly the height that is left, so the Lær step never scrolls (Marco 2026-12-12).
+  return (
+    <div className="min-h-0 flex-1">
+      <video key={video} src={video} controls playsInline preload="metadata" aria-label={`Video: ${title}`} className="aspect-video h-full max-h-[506px] w-auto max-w-full rounded-[10px] bg-black" />
     </div>
   );
 }

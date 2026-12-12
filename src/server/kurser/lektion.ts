@@ -1,8 +1,7 @@
 import "server-only";
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { ProevBlock, QuizQuestion, SeBlock } from "@/lib/schemas/kurser";
-import { chosenTool, findLesson, personal, ROLE_VARIANT, TOOL_NAME, type Tool } from "./catalog";
+import { planLine } from "./plan-line";
+import { chosenTool, findLesson, lessonVideo, personal, ROLE_VARIANT, TOOL_NAME, type Tool } from "./catalog";
 
 // Én lektion klar til visning: Sofias tekster og opgaverne er udfyldt for brugeren ({fornavn}, {rolle}), og
 // eksemplet er rollevarianten, når brugeren har en af rollerne (salg, økonomi). Pladsholdere fra kontekstindsamlingen
@@ -36,7 +35,9 @@ export async function lektionView(
   key: string,
 ): Promise<LektionView | null> {
   const found = findLesson(slug, key);
-  if (!found || found.lesson.blocks.length === 0) return null;
+  if (!found) return null;
+  const video = lessonVideo(found.kursus.slug, key);
+  if (found.lesson.blocks.length === 0 && !video) return null;
   const { kursus: k, module: m, lesson: l } = found;
   const tool: Tool = k.tool ?? (await chosenTool(dbClient, owner)) ?? "chatgpt";
   const variant = who.jobRole ? ROLE_VARIANT[who.jobRole] : undefined;
@@ -44,7 +45,7 @@ export async function lektionView(
     id: l.id,
     course: { slug: k.slug, title: k.tool ? TOOL_NAME[k.tool] : k.title, href: `/forloeb/${k.slug}` },
     module: { nr: m.nr, title: m.title },
-    lesson: { nr: l.nr, title: l.title, goal: l.goal.replace(/^Brugeren kan /, "Når du er færdig, kan du "), minutes: l.minutes, plan: /^Ingen\b/.test(l.plan) ? "" : l.plan, optional: l.optional, tjek: l.tjek },
+    lesson: { nr: l.nr, title: l.title, goal: l.goal.replace(/^Brugeren kan /, "Når du er færdig, kan du "), minutes: l.minutes, plan: planLine(found.kursus.slug, l.plan), optional: l.optional, tjek: l.tjek },
     position: found.index + 1,
     total: found.count,
     intro: personal(l.intro.withContext, l.intro.fallback, who),
@@ -66,12 +67,6 @@ export async function lektionView(
     quiz: l.quiz,
     next: found.next ? { href: `/forloeb/${k.slug}/${found.next.key}`, title: found.next.title, minutes: found.next.minutes } : null,
     sandboxHref: `/sandkasse/${tool}`,
-    video: lessonVideo(k.slug, key),
+    video,
   };
-}
-
-/** The explainer video's public path, or null when there is none for the lesson. */
-function lessonVideo(slug: string, key: string): string | null {
-  const file = `${slug}-${key}.mp4`;
-  return existsSync(path.join(process.cwd(), "public", "video", "kurser", file)) ? `/video/kurser/${file}` : null;
 }

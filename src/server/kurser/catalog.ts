@@ -1,4 +1,6 @@
 import "server-only";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { cache } from "react";
 import type { PrismaClient } from "@/generated/prisma/client";
 import raw from "../../../content/kurser/kurser.json";
@@ -22,6 +24,15 @@ export function visibleKurser(tool: Tool | null): KursusJson[] {
   return KURSER.filter((k) => k.tool === null || k.tool === tool);
 }
 
+/** The lesson's explainer video (public/video/kurser/<kursus>-<lektion>.mp4), or null. */
+export function lessonVideo(slug: string, key: string): string | null {
+  const file = `${slug}-${key}.mp4`;
+  return existsSync(path.join(process.cwd(), "public", "video", "kurser", file)) ? `/video/kurser/${file}` : null;
+}
+
+/** A lesson can be opened when it has content or an explainer video. */
+export const lessonReady = (slug: string, l: LessonJson) => l.blocks.length > 0 || lessonVideo(slug, lessonKey(l)) !== null;
+
 /** Lektionen ud fra adressen /forloeb/<slug>/<1-2>. */
 export function findLesson(slug: string, key: string) {
   const k = kursus(slug);
@@ -30,7 +41,7 @@ export function findLesson(slug: string, key: string) {
   const i = all.findIndex(({ l }) => l.nr.replace(".", "-") === key);
   if (i < 0) return null;
   const { l, m } = all[i]!;
-  const next = all.slice(i + 1).find(({ l: n }) => n.blocks.length > 0);
+  const next = all.slice(i + 1).find(({ l: n }) => lessonReady(k.slug, n));
   return { kursus: k, module: m, lesson: l, index: i, count: all.length, next: next ? { key: next.l.nr.replace(".", "-"), title: next.l.title, minutes: next.l.minutes } : null };
 }
 
@@ -49,7 +60,7 @@ export function summary(k: KursusJson) {
       title: m.title,
       subtitle: m.subtitle,
       level: m.level,
-      lessons: m.lessons.map((l) => ({ id: l.id, key: lessonKey(l), nr: l.nr, title: l.title, minutes: l.minutes, ready: l.blocks.length > 0, optional: l.optional, plan: l.plan, goal: l.goal, exercise: l.exercise ?? null })),
+      lessons: m.lessons.map((l) => ({ id: l.id, key: lessonKey(l), nr: l.nr, title: l.title, minutes: l.minutes, ready: lessonReady(k.slug, l), optional: l.optional, plan: l.plan, goal: l.goal, exercise: l.exercise ?? null })),
     })),
   };
 }
