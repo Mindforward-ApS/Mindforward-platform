@@ -1,0 +1,1391 @@
+[
+ {
+  "id": "c-m365",
+  "kind": "Connector",
+  "t": "Microsoft 365 (Outlook, Teams, SharePoint, OneDrive)",
+  "d": "Lad AI'en søge i din mail, kalender, Teams-chats og filer, så du får svar uden at lede selv.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: I Claude under Indstillinger > Connectors vælger du Microsoft 365 og logger ind med din arbejdskonto. I Copilot er det slået til fra start.",
+   "Spørg fx: \"Hvad blev der aftalt med [kunde] i mails og Teams den seneste måned, og hvad mangler vi at svare på?\"",
+   "Brug svaret som huskeliste eller bed AI'en skrive et udkast til opfølgningsmailen."
+  ],
+  "tip": "AI'en ser kun det, din egen konto har adgang til, så ryd op i delte mapper, før du slår det til.",
+  "url": "https://claude.com/marketplace/connectors/microsoft-365",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ],
+  "logo": "/img/integrationer/outlook.svg"
+ },
+ {
+  "id": "c-outlook",
+  "kind": "Connector",
+  "t": "Outlook mail og kalender",
+  "d": "Få overblik over indbakken og kalenderen og få udkast til svar skrevet på få sekunder.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: I ChatGPT under Indstillinger > Apps vælger du Outlook Email og Outlook Calendar og logger ind.",
+   "Spørg fx: \"Hvilke mails fra i går kræver svar fra mig i dag, og hvornår har jeg 30 minutter fri til at svare?\"",
+   "Gennemlæs udkastene, ret tonen og send selv fra Outlook."
+  ],
+  "tip": "Lad AI'en skrive udkast, men tryk selv på send, især over for kunder.",
+  "url": "https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-apps-in-chatgpt",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ],
+  "logo": "/img/integrationer/outlook.svg"
+ },
+ {
+  "id": "c-teams",
+  "kind": "Connector",
+  "t": "Microsoft Teams",
+  "d": "Find beslutninger og opgaver i Teams-chats og kanaler uden at scrolle tilbage gennem ugevis af beskeder.",
+  "area": "Møder",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: I ChatGPT under Indstillinger > Apps vælger du Microsoft Teams. I Claude følger Teams med i Microsoft 365-connectoren.",
+   "Spørg fx: \"Opsummér hvad der er besluttet i kanalen [projektnavn] siden mandag, og hvem der har fået hvilke opgaver.\"",
+   "Del opsummeringen i kanalen eller brug den som dagsorden til næste møde."
+  ],
+  "tip": "Private chats kan indeholde personlige oplysninger, så spørg hellere ind til en bestemt kanal end til alt.",
+  "url": "https://help.openai.com/en/articles/12552368-microsoft-teams-app-and-setup-in-chatgpt",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ],
+  "logo": "/img/integrationer/teams.svg"
+ },
+ {
+  "id": "c-sharepoint",
+  "kind": "Connector",
+  "t": "SharePoint",
+  "d": "Søg på tværs af firmaets dokumenter, politikker og skabeloner og få svar med henvisning til kilden.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: I ChatGPT under Indstillinger > Apps vælger du SharePoint og logger ind med arbejdskontoen.",
+   "Spørg fx: \"Hvad står der i vores personalehåndbog om hjemmearbejde, og hvor er den nyeste version?\"",
+   "Klik på kilden AI'en henviser til, og tjek at det er den gældende udgave, før du bruger svaret."
+  ],
+  "tip": "Bed om link til kildedokumentet hver gang, så du kan se, om svaret bygger på en gammel fil.",
+  "url": "https://help.openai.com/en/articles/12143177-sharepoint-app-and-setup-in-chatgpt",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-onedrive",
+  "kind": "Connector",
+  "t": "OneDrive",
+  "d": "Lad AI'en finde og læse dine egne filer, så du kan få dem opsummeret eller sammenlignet.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: I Claude slår du Microsoft 365-connectoren til; OneDrive følger med. I Copilot er den allerede koblet på.",
+   "Spørg fx: \"Find de tre seneste versioner af [dokumentnavn] og fortæl hvad der er ændret.\"",
+   "Brug ændringslisten i din status eller send den til kollegaen, der skal godkende."
+  ],
+  "tip": "Læg fortrolige filer i en mappe, du ikke deler, hvis du ikke vil have dem med i søgningerne.",
+  "url": "https://claude.com/marketplace/connectors/microsoft-365",
+  "tools": [
+   "claude",
+   "copilot"
+  ],
+  "logo": "/img/integrationer/onedrive.svg"
+ },
+ {
+  "id": "c-onenote",
+  "kind": "Connector",
+  "t": "OneNote",
+  "d": "Gør dine noter søgbare med AI, så du hurtigt finder det, du skrev ned på et møde for måneder siden.",
+  "area": "Møder",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: I ChatGPT under Indstillinger > Apps vælger du OneNote og logger ind.",
+   "Spørg fx: \"Hvad har jeg noteret om [projekt] i år, og hvilke åbne punkter står der stadig?\"",
+   "Saml de åbne punkter i en ny side eller en opgaveliste."
+  ],
+  "tip": "Skriv tydelige sidetitler med dato, så AI'en lettere finder den rigtige note.",
+  "url": "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt",
+  "tools": [
+   "chatgpt",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-business-central",
+  "kind": "Connector",
+  "t": "Dynamics 365 Business Central",
+  "d": "Spørg til kunder, varer og salgsordrer i Business Central på almindeligt dansk via firmaets egen Copilot-agent.",
+  "area": "Data",
+  "grundroller": [
+   "oekonomi",
+   "leder",
+   "indkoeb",
+   "saelger",
+   "logistik"
+  ],
+  "brancher": [
+   "engroshandel",
+   "industri",
+   "transport",
+   "haandvaerk"
+  ],
+  "stillinger": [
+   "engroshandel--bogholder",
+   "industri--oekonomi-controller",
+   "engroshandel--indkoeber"
+  ],
+  "steps": [
+   "Forbind: IT eller jeres Business Central-partner slår MCP-serveren til og bygger en agent i Copilot Studio.",
+   "Spørg fx: \"Hvilke kunder har ordrer over 50.000 kr., der ikke er leveret endnu?\"",
+   "Eksportér listen og brug den til opfølgning; AI'en har kun læseadgang, medmindre I bevidst åbner for mere."
+  ],
+  "tip": "Lad agenten starte med kun læseadgang og åbn først for oprettelse og rettelser, når I stoler på den.",
+  "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/mcp-overview",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-gmail",
+  "kind": "Connector",
+  "t": "Gmail",
+  "d": "Få indbakken sorteret og svar skrevet, så du bruger minutter i stedet for timer på mail.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: I ChatGPT under Indstillinger > Apps eller i Claude under Connectors vælger du Gmail og logger ind.",
+   "Spørg fx: \"Hvilke mails fra kunder har jeg ikke svaret på i denne uge? Skriv korte svarudkast.\"",
+   "Gennemlæs udkastene og send dem selv fra Gmail."
+  ],
+  "tip": "Giv kun adgang til arbejdskontoen, ikke din private Gmail.",
+  "url": "https://claude.com/marketplace/connectors/gmail",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-google-kalender",
+  "kind": "Connector",
+  "t": "Google Kalender",
+  "d": "Lad AI'en finde ledige tider, forberede dig på dagens møder og opdage dobbeltbookinger.",
+  "area": "Møder",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Google Calendar under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvad skal jeg forberede til mine møder i morgen, og hvor har jeg en time til fokusarbejde?\"",
+   "Læg fokustiden ind i kalenderen og brug forberedelseslisten før hvert møde."
+  ],
+  "tip": "Tjek altid tidszonen, hvis du booker møder med folk i udlandet.",
+  "url": "https://claude.com/marketplace/connectors/google-calendar",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ],
+  "logo": "/img/integrationer/google-kalender.svg"
+ },
+ {
+  "id": "c-google-drev",
+  "kind": "Connector",
+  "t": "Google Drev",
+  "d": "Søg i dokumenter, regneark og præsentationer og få dem opsummeret eller sammenlignet.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Google Drive under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Find tilbuddene til [kunde] fra i år og lav en tabel med pris, leveringstid og status.\"",
+   "Kopiér tabellen ind i dit eget dokument og tjek tallene mod kilden."
+  ],
+  "tip": "Giv kun adgang til de mapper, AI'en skal bruge.",
+  "url": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ],
+  "logo": "/img/integrationer/google-drive.svg"
+ },
+ {
+  "id": "c-slack",
+  "kind": "Connector",
+  "t": "Slack",
+  "d": "Få opsummeret travle kanaler og find det, der blev besluttet, uden at læse alt.",
+  "area": "Møder",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Slack under Apps i ChatGPT eller Connectors i Claude, og godkend adgangen.",
+   "Spørg fx: \"Hvad er der sket i #[kanal] siden fredag, og er der spørgsmål til mig?\"",
+   "Svar på de spørgsmål, der er til dig, og del evt. opsummeringen i kanalen."
+  ],
+  "tip": "Start med offentlige kanaler; private beskeder bør ikke være første sted, AI'en kigger.",
+  "url": "https://help.openai.com/en/articles/12525822-using-slack-in-chatgpt",
+  "tools": [
+   "chatgpt",
+   "claude"
+  ],
+  "logo": "/img/integrationer/slack.svg"
+ },
+ {
+  "id": "c-zoom",
+  "kind": "Connector",
+  "t": "Zoom",
+  "d": "Få referat, beslutninger og opgaver fra dine Zoom-møder direkte i chatten.",
+  "area": "Møder",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: I Claude under Connectors vælger du Zoom for Claude og logger ind. I Copilot skal IT slå Zoom-connectoren til.",
+   "Spørg fx: \"Hvad blev aftalt på mødet med [kunde] i går, og hvem gør hvad inden fredag?\"",
+   "Send opgavelisten til deltagerne som opfølgning."
+  ],
+  "tip": "Sig til deltagerne, at mødet optages og bruges af AI, før I går i gang.",
+  "url": "https://claude.com/marketplace/connectors/zoom-for-claude",
+  "tools": [
+   "claude",
+   "copilot"
+  ],
+  "logo": "/img/integrationer/zoom.svg"
+ },
+ {
+  "id": "c-notion",
+  "kind": "Connector",
+  "t": "Notion",
+  "d": "Brug AI på jeres noter, wikier og projektsider, så viden ikke forsvinder i mapper.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Notion under Apps i ChatGPT eller Connectors i Claude, og vælg hvilke sider der må deles.",
+   "Spørg fx: \"Hvad står der i vores Notion om onboarding af nye kunder, og hvad mangler at blive opdateret?\"",
+   "Ret de forældede sider eller bed AI'en lave et udkast til en ny version."
+  ],
+  "tip": "Del kun de sider og databaser, AI'en skal bruge, ikke hele arbejdsområdet.",
+  "url": "https://claude.com/marketplace/connectors/notion",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ],
+  "logo": "/img/logos/notion.png"
+ },
+ {
+  "id": "c-dropbox",
+  "kind": "Connector",
+  "t": "Dropbox",
+  "d": "Find og opsummer filer i Dropbox uden at åbne dem én for én.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Dropbox under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Find kontrakten med [leverandør] og fortæl hvornår den udløber og hvad opsigelsesvarslet er.\"",
+   "Læg datoen i kalenderen og tjek selv kontraktteksten, før du handler på det."
+  ],
+  "tip": "Giv kun adgang til de mapper, AI'en skal bruge.",
+  "url": "https://claude.com/marketplace/connectors/dropbox",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-box",
+  "kind": "Connector",
+  "t": "Box",
+  "d": "Søg og stil spørgsmål til dokumenter i Box med firmaets adgangsregler intakte.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [
+   "advokat",
+   "finans",
+   "revision",
+   "arkitekt-ingenioer"
+  ],
+  "steps": [
+   "Forbind: Vælg Box under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Sammenlign de to seneste versioner af [dokument] og list ændringerne.\"",
+   "Brug ændringslisten i din godkendelse eller til kollegaen, der skal underskrive."
+  ],
+  "tip": "AI'en ser det samme som din bruger, så hold styr på hvem der har adgang til hvad i Box.",
+  "url": "https://help.openai.com/en/articles/12368225-box-app-and-setup-in-chatgpt",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-egnyte",
+  "kind": "Connector",
+  "t": "Egnyte",
+  "d": "Spørg til projekt- og sagsmapper i Egnyte i stedet for at lede manuelt.",
+  "area": "Dokumenter",
+  "grundroller": [
+   "projektleder",
+   "teknik",
+   "administration"
+  ],
+  "brancher": [
+   "arkitekt-ingenioer",
+   "haandvaerk",
+   "advokat"
+  ],
+  "steps": [
+   "Forbind: Vælg Egnyte under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke tegninger i projektmappen [projekt] er ændret i denne måned?\"",
+   "Send listen til byggeleder eller kunde som status."
+  ],
+  "tip": "Afgræns spørgsmålet til én projektmappe, så svaret bliver præcist.",
+  "url": "https://claude.com/marketplace/connectors/egnyte",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-atlassian",
+  "kind": "Connector",
+  "t": "Jira og Confluence",
+  "d": "Få status på sager og find svar i Confluence-sider uden at klikke rundt.",
+  "area": "Projekter",
+  "grundroller": [
+   "it",
+   "projektleder"
+  ],
+  "brancher": [
+   "it-software"
+  ],
+  "stillinger": [
+   "it-software--udvikler",
+   "it-software--produktejer"
+  ],
+  "steps": [
+   "Forbind: Vælg Atlassian (Rovo) under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke Jira-sager i [projekt] er forsinkede, og hvad står der i Confluence om kravene?\"",
+   "Brug svaret i standup eller som status til kunden."
+  ],
+  "tip": "Start med læseadgang; lad først AI'en oprette sager, når I har aftalt hvordan.",
+  "url": "https://claude.com/marketplace/connectors/atlassian",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-asana",
+  "kind": "Connector",
+  "t": "Asana",
+  "d": "Få status på projekter og lav opgaver ud fra mødenoter på sekunder.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder",
+   "leder",
+   "marketing"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Asana under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke opgaver i [projekt] er forfaldne, og hvem ejer dem?\"",
+   "Send en kort påmindelse til de ansvarlige eller brug listen i statusmødet."
+  ],
+  "tip": "Tjek opgaverne, AI'en opretter, før du tildeler dem til kolleger.",
+  "url": "https://claude.com/marketplace/connectors/asana",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-monday",
+  "kind": "Connector",
+  "t": "monday.com",
+  "d": "Spørg til boards og opgaver i monday.com og få status på tværs af projekter.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder",
+   "leder",
+   "marketing"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg monday.com under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke projekter på vores board er i rød status, og hvad er den seneste opdatering?\"",
+   "Brug svaret som ugestatus til ledelsen."
+  ],
+  "tip": "Giv kun adgang til de boards, du arbejder i.",
+  "url": "https://claude.com/marketplace/connectors/monday",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-clickup",
+  "kind": "Connector",
+  "t": "ClickUp",
+  "d": "Få overblik over opgaver og deadlines i ClickUp direkte i chatten.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder",
+   "marketing",
+   "it"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg ClickUp under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvad har jeg af opgaver med deadline denne uge, sorteret efter vigtighed?\"",
+   "Planlæg ugen ud fra listen og flyt det, der ikke kan nås."
+  ],
+  "tip": "Bed AI'en spørge, før den ændrer datoer eller ansvarlige.",
+  "url": "https://claude.com/marketplace/connectors/clickup",
+  "tools": [
+   "chatgpt",
+   "claude"
+  ]
+ },
+ {
+  "id": "c-trello",
+  "kind": "Connector",
+  "t": "Trello",
+  "d": "Lad AI'en læse dine Trello-boards og fortælle, hvad der hænger.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder",
+   "administration",
+   "marketing"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Trello under Connectors i Claude, og log ind. I Copilot skal IT slå Trello-connectoren til.",
+   "Spørg fx: \"Hvilke kort har ligget i 'I gang' i mere end to uger?\"",
+   "Tag de hængende kort op på næste møde."
+  ],
+  "tip": "Giv kun adgang til de boards, AI'en skal bruge.",
+  "url": "https://claude.com/marketplace/connectors/trello",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-smartsheet",
+  "kind": "Connector",
+  "t": "Smartsheet",
+  "d": "Spørg til planer, ressourcer og rapporter i Smartsheet på almindeligt dansk.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder",
+   "logistik"
+  ],
+  "brancher": [
+   "arkitekt-ingenioer",
+   "energi",
+   "haandvaerk"
+  ],
+  "steps": [
+   "Forbind: Vælg Smartsheet under Connectors i Claude. I Copilot slår IT Smartsheet-connectoren til.",
+   "Spørg fx: \"Hvilke milepæle i [plan] er i fare for at skride, og hvorfor?\"",
+   "Brug svaret til at justere planen og informere kunden."
+  ],
+  "tip": "Tjek tal og datoer i selve arket, før du sender noget videre.",
+  "url": "https://claude.com/marketplace/connectors/smartsheet",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-airtable",
+  "kind": "Connector",
+  "t": "Airtable",
+  "d": "Stil spørgsmål til dine Airtable-baser og lav nye tabeller ud fra en samtale.",
+  "area": "Data",
+  "grundroller": [
+   "analyse",
+   "marketing",
+   "administration"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Airtable under Apps i ChatGPT eller Connectors i Claude, og vælg hvilke baser der må bruges.",
+   "Spørg fx: \"Hvor mange leads i basen [navn] har ikke fået svar endnu, fordelt på sælger?\"",
+   "Brug opgørelsen i salgsmødet eller som opfølgningsliste."
+  ],
+  "tip": "Giv kun adgang til de baser, AI'en skal bruge.",
+  "url": "https://claude.com/marketplace/connectors/airtable",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-miro",
+  "kind": "Connector",
+  "t": "Miro",
+  "d": "Lad AI'en læse og opsummere jeres Miro-boards efter en workshop.",
+  "area": "Møder",
+  "grundroller": [
+   "projektleder",
+   "design",
+   "analyse"
+  ],
+  "brancher": [
+   "raadgivning",
+   "marketing",
+   "it-software"
+  ],
+  "steps": [
+   "Forbind: Vælg Miro under Connectors i Claude, og log ind. I Copilot slår IT Miro-connectoren til.",
+   "Spørg fx: \"Saml de gule sedler fra boardet [workshop] i temaer og lav tre konkrete næste skridt.\"",
+   "Send opsummeringen til deltagerne efter workshoppen."
+  ],
+  "tip": "Workshop-boards kan indeholde navne; fjern dem, hvis opsummeringen skal ud af huset.",
+  "url": "https://claude.com/marketplace/connectors/miro",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-hubspot",
+  "kind": "Connector",
+  "t": "HubSpot",
+  "d": "Spørg til kunder, aftaler og pipeline i HubSpot og få forslag til opfølgning.",
+  "area": "Salg",
+  "grundroller": [
+   "saelger",
+   "marketing",
+   "kundeservice",
+   "leder"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg HubSpot under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke aftaler over 50.000 kr. har ikke haft aktivitet i 14 dage? Foreslå næste skridt.\"",
+   "Ring eller skriv til de kunder, der står øverst, og log aktiviteten i HubSpot."
+  ],
+  "tip": "AI'en ser de samme kunder som din bruger; del aldrig CRM-udtræk uden for virksomheden.",
+  "url": "https://claude.com/marketplace/connectors/hubspot",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-salesforce",
+  "kind": "Connector",
+  "t": "Salesforce",
+  "d": "Få overblik over kunder, muligheder og tilbud i Salesforce uden at bygge rapporter.",
+  "area": "Salg",
+  "grundroller": [
+   "saelger",
+   "leder",
+   "kundeservice"
+  ],
+  "brancher": [
+   "finans",
+   "it-software",
+   "engroshandel"
+  ],
+  "steps": [
+   "Forbind: Vælg Salesforce under Apps i ChatGPT eller Connectors i Claude (beta). I Copilot slår IT Salesforce-connectoren til.",
+   "Spørg fx: \"Hvilke muligheder lukker dette kvartal, og hvilke mangler næste aftale?\"",
+   "Brug listen til at planlægge ugens opkald."
+  ],
+  "tip": "Lad AI'en læse først; ændringer i CRM bør du godkende selv.",
+  "url": "https://help.openai.com/en/articles/20001727-salesforce-plugin-in-chatgpt",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-pipedrive",
+  "kind": "Connector",
+  "t": "Pipedrive",
+  "d": "Find aftaler, opdater kunder og planlæg aktiviteter i Pipedrive direkte fra chatten.",
+  "area": "Salg",
+  "grundroller": [
+   "saelger",
+   "leder"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Pipedrive under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke af mine aftaler står stille, og hvad skrev jeg sidst til hver kunde?\"",
+   "Lad AI'en skrive opfølgningsmails, og log de nye aktiviteter i Pipedrive."
+  ],
+  "tip": "Bed AI'en vise ændringen, før den opdaterer en aftale.",
+  "url": "https://www.pipedrive.com/en/newsroom/new-pipedrive-app-in-chatgpt-now-available-for-pipedrive-customers",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-intercom",
+  "kind": "Connector",
+  "t": "Intercom",
+  "d": "Find mønstre i kundehenvendelser og få svarudkast baseret på tidligere sager.",
+  "area": "Kundeservice",
+  "grundroller": [
+   "kundeservice",
+   "saelger"
+  ],
+  "brancher": [
+   "it-software"
+  ],
+  "steps": [
+   "Forbind: Vælg Intercom under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvad er de fem hyppigste klager i denne måned, og hvordan svarede vi sidst?\"",
+   "Opdater jeres standardsvar eller FAQ ud fra mønstrene."
+  ],
+  "tip": "Fjern navne og kontaktoplysninger, hvis du kopierer kundesager videre.",
+  "url": "https://claude.com/marketplace/connectors/intercom",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-zendesk",
+  "kind": "Connector",
+  "t": "Zendesk",
+  "d": "Triager, opsummer og find svar i Zendesk-sager uden at læse hver tråd.",
+  "area": "Kundeservice",
+  "grundroller": [
+   "kundeservice"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Zendesk under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke åbne sager har ventet mere end 48 timer, og hvad handler de om?\"",
+   "Prioritér køen og brug AI'ens svarudkast som udgangspunkt."
+  ],
+  "tip": "Send aldrig et AI-svar til en kunde uden at have læst det selv.",
+  "url": "https://help.openai.com/en/articles/20001512-using-zendesk-in-chatgpt-and-codex",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-fireflies",
+  "kind": "Connector",
+  "t": "Fireflies",
+  "d": "Søg i alle dine mødeoptagelser og få referater og opgaver frem på sekunder.",
+  "area": "Møder",
+  "grundroller": [
+   "saelger",
+   "leder",
+   "projektleder",
+   "kundeservice"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Fireflies under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvad har [kunde] sagt om pris på vores sidste tre møder?\"",
+   "Brug citaterne i dit næste tilbud eller i overleveringen til en kollega."
+  ],
+  "tip": "Fortæl altid mødedeltagerne, at mødet optages.",
+  "url": "https://claude.com/marketplace/connectors/fireflies",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ],
+  "logo": "/img/logos/fireflies.png"
+ },
+ {
+  "id": "c-granola",
+  "kind": "Connector",
+  "t": "Granola",
+  "d": "Spørg på tværs af dine mødenoter og transskriptioner fra Granola.",
+  "area": "Møder",
+  "grundroller": [
+   "leder",
+   "saelger",
+   "analyse",
+   "projektleder"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Granola under Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvad besluttede vi om [emne] på møderne i sidste uge, og hvem skulle følge op?\"",
+   "Lad Claude skrive opfølgningsmailen ud fra noterne."
+  ],
+  "tip": "Gennemgå noter fra følsomme møder, før de gemmes, så der ikke ligger personoplysninger unødigt.",
+  "url": "https://claude.com/marketplace/connectors/granola",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-calendly",
+  "kind": "Connector",
+  "t": "Calendly",
+  "d": "Lad AI'en finde tider og hente mødeoversigter fra Calendly.",
+  "area": "Møder",
+  "grundroller": [
+   "saelger",
+   "hr",
+   "kundeservice"
+  ],
+  "brancher": [
+   "raadgivning",
+   "rekruttering"
+  ],
+  "steps": [
+   "Forbind: Vælg Calendly under Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke kundemøder er booket næste uge, og hvad skrev de i bookingformularen?\"",
+   "Forbered dig ud fra svarene og send evt. materiale på forhånd."
+  ],
+  "tip": "Hold bookingformularen kort, så du ikke indsamler flere oplysninger end nødvendigt.",
+  "url": "https://claude.com/marketplace/connectors/calendly",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-docusign",
+  "kind": "Connector",
+  "t": "Docusign",
+  "d": "Få styr på kontrakter: hvem mangler at skrive under, og hvad står der i aftalerne.",
+  "area": "Dokumenter",
+  "grundroller": [
+   "jura",
+   "saelger",
+   "hr",
+   "administration"
+  ],
+  "brancher": [
+   "advokat",
+   "ejendom",
+   "rekruttering"
+  ],
+  "steps": [
+   "Forbind: Vælg Docusign under Connectors i Claude, og log ind. I Copilot slår IT Docusign-connectoren til.",
+   "Spørg fx: \"Hvilke aftaler venter på underskrift, og hvilke udløber inden for 90 dage?\"",
+   "Send påmindelser og læg udløbsdatoer i kalenderen."
+  ],
+  "tip": "AI'en kan overse forbehold; lad altid en fagperson læse de juridiske vilkår.",
+  "url": "https://claude.com/marketplace/connectors/docusign",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-pandadoc",
+  "kind": "Connector",
+  "t": "PandaDoc",
+  "d": "Lav tilbud og aftaler i PandaDoc ud fra en kort beskrivelse.",
+  "area": "Salg",
+  "grundroller": [
+   "saelger"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg PandaDoc under Connectors i Claude. I Copilot slår IT PandaDoc-connectoren til.",
+   "Spørg fx: \"Lav et tilbud til [kunde] ud fra vores standardskabelon med [ydelse] og [pris].\"",
+   "Gennemlæs priser og vilkår, før du sender tilbuddet."
+  ],
+  "tip": "Brug firmaets godkendte skabeloner, så AI'en ikke opfinder egne vilkår.",
+  "url": "https://claude.com/marketplace/connectors/pandadoc",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-canva",
+  "kind": "Connector",
+  "t": "Canva",
+  "d": "Lav og tilpas designs, præsentationer og opslag i Canva direkte fra chatten.",
+  "area": "Marketing",
+  "grundroller": [
+   "marketing",
+   "kommunikation",
+   "design"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Canva under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Lav tre forslag til et LinkedIn-opslag om [nyhed] i vores brandskabelon.\"",
+   "Vælg det bedste forslag og finpuds det i Canva."
+  ],
+  "tip": "Brug jeres brand kit i Canva, så farver og logo altid er rigtige.",
+  "url": "https://claude.com/marketplace/connectors/canva",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-figma",
+  "kind": "Connector",
+  "t": "Figma",
+  "d": "Få forklaret designs, lav udkast og hent indhold fra Figma-filer.",
+  "area": "Marketing",
+  "grundroller": [
+   "design",
+   "it",
+   "marketing"
+  ],
+  "brancher": [
+   "marketing",
+   "it-software"
+  ],
+  "steps": [
+   "Forbind: Vælg Figma under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke tekster i designet [fil] mangler oversættelse til engelsk?\"",
+   "Ret teksterne i Figma eller send listen til designeren."
+  ],
+  "tip": "Del kun de filer, opgaven handler om.",
+  "url": "https://claude.com/marketplace/connectors/figma",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-lucid",
+  "kind": "Connector",
+  "t": "Lucid (Lucidchart)",
+  "d": "Find, lav og del diagrammer og proceskort med AI.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder",
+   "analyse",
+   "it",
+   "teknik"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Lucid under Connectors i Claude. I Copilot slår IT Lucid-connectoren til.",
+   "Spørg fx: \"Tegn vores proces for [ordrebehandling] som et flowdiagram ud fra denne beskrivelse.\"",
+   "Juster diagrammet i Lucid og brug det i procesbeskrivelsen."
+  ],
+  "tip": "Tjek at diagrammet passer med virkeligheden, før det bliver den officielle procedure.",
+  "url": "https://claude.com/marketplace/connectors/lucid",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-gamma",
+  "kind": "Connector",
+  "t": "Gamma",
+  "d": "Lav præsentationer og dokumenter i Gamma på få minutter ud fra dine noter.",
+  "area": "Møder",
+  "grundroller": [
+   "leder",
+   "saelger",
+   "marketing",
+   "undervisning",
+   "analyse"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Gamma under Connectors i Claude, og log ind.",
+   "Spørg fx: \"Lav en præsentation på 8 slides om [emne] til ledelsesmødet ud fra disse noter.\"",
+   "Gennemgå slides, ret tal og tilføj jeres egne billeder."
+  ],
+  "tip": "Tjek alle tal i præsentationen; AI'en kan finde på eksempler, der ser rigtige ud.",
+  "url": "https://claude.com/marketplace/connectors/gamma",
+  "tools": [
+   "claude"
+  ],
+  "logo": "/img/logos/gamma.png"
+ },
+ {
+  "id": "c-deepl",
+  "kind": "Connector",
+  "t": "DeepL",
+  "d": "Oversæt tekster og dokumenter i høj kvalitet uden at forlade chatten.",
+  "area": "Kommunikation",
+  "grundroller": [
+   "kommunikation",
+   "saelger",
+   "kundeservice",
+   "jura"
+  ],
+  "brancher": [
+   "transport",
+   "engroshandel",
+   "industri"
+  ],
+  "steps": [
+   "Forbind: Vælg DeepL under Connectors i Claude. I Copilot slår IT DeepL-connectoren til.",
+   "Spørg fx: \"Oversæt dette tilbud til tysk i en formel tone og behold vores fagudtryk.\"",
+   "Lad en kollega, der kan sproget, læse vigtige tekster igennem."
+  ],
+  "tip": "Fjern personnavne og CPR-oplysninger, før du oversætter.",
+  "url": "https://claude.com/marketplace/connectors/deepl",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-dinero",
+  "kind": "Connector",
+  "t": "Dinero",
+  "d": "Opret fakturaer, bogfør bilag og hent tal fra Dinero ved at skrive til AI'en.",
+  "area": "Økonomi",
+  "grundroller": [
+   "oekonomi",
+   "leder"
+  ],
+  "brancher": [
+   "revision",
+   "haandvaerk",
+   "administration"
+  ],
+  "stillinger": [
+   "revision--bogholder",
+   "haandvaerk--bogholder",
+   "administration--bogholder"
+  ],
+  "steps": [
+   "Forbind: Tilføj Dineros MCP-server (mcp.dinero.dk) som connector i Claude eller ChatGPT, og log ind med din Dinero-konto. Funktionen er i beta.",
+   "Spørg fx: \"Hvilke kunder skylder penge over 30 dage, og hvad er det samlede beløb?\"",
+   "Send rykkere, og tjek bogføringer i Dinero, før perioden lukkes."
+  ],
+  "tip": "Start med at bede AI'en læse og opsummere; godkend selv alt, der bogføres.",
+  "url": "https://dinero.dk/funktioner/mcp/",
+  "tools": [
+   "chatgpt",
+   "claude"
+  ]
+ },
+ {
+  "id": "c-uniconta",
+  "kind": "Connector",
+  "t": "Uniconta",
+  "d": "Spørg til regnskab, debitorer og fakturaer i Uniconta direkte fra din AI-assistent.",
+  "area": "Økonomi",
+  "grundroller": [
+   "oekonomi",
+   "leder"
+  ],
+  "brancher": [
+   "revision",
+   "engroshandel",
+   "industri",
+   "haandvaerk"
+  ],
+  "stillinger": [
+   "engroshandel--bogholder",
+   "industri--oekonomi-controller",
+   "revision--bogholder"
+  ],
+  "steps": [
+   "Forbind: Tilføj Unicontas MCP-server som connector i Claude, ChatGPT eller Copilot (guide på mcp.uniconta.com), og log ind.",
+   "Spørg fx: \"Hvordan ser omsætningen ud denne måned sammenlignet med samme måned sidste år?\"",
+   "Brug tallene i din månedsrapport og tjek dem mod Uniconta, før de sendes videre."
+  ],
+  "tip": "Forbruget afregnes efter brug; aftal med jeres forhandler, hvem der må slå det til.",
+  "url": "https://www.uniconta.com/da/nyheder/uniconta-mcp-server/",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-pleo",
+  "kind": "Connector",
+  "t": "Pleo",
+  "d": "Find manglende kvitteringer og få overblik over firmaets udgifter i Pleo.",
+  "area": "Økonomi",
+  "grundroller": [
+   "oekonomi",
+   "administration",
+   "leder"
+  ],
+  "brancher": [],
+  "stillinger": [
+   "revision--bogholder",
+   "administration--bogholder"
+  ],
+  "steps": [
+   "Forbind: En administrator slår Pleo MCP til; derefter tilføjer du den som connector i Claude, ChatGPT eller Copilot.",
+   "Spørg fx: \"Hvilke udgifter mangler kvittering, og hvem skal have en påmindelse?\"",
+   "Send påmindelserne og afstem resten i Pleo inden månedsafslutning."
+  ],
+  "tip": "Giv kun økonomifolk adgang til hele firmaets udgifter; andre bør kun se deres egne.",
+  "url": "https://developers.pleo.io/docs/current/pleo-mcp/how-tos/installation/overview",
+  "tools": [
+   "chatgpt",
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-stripe",
+  "kind": "Connector",
+  "t": "Stripe",
+  "d": "Spørg til betalinger, abonnementer og fejlede træk i Stripe.",
+  "area": "Økonomi",
+  "grundroller": [
+   "oekonomi",
+   "kundeservice"
+  ],
+  "brancher": [
+   "it-software"
+  ],
+  "steps": [
+   "Forbind: Vælg Stripe under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke kortbetalinger fejlede i sidste uge, og hvilke kunder skal kontaktes?\"",
+   "Kontakt kunderne og opdater betalingsoplysninger."
+  ],
+  "tip": "Brug en begrænset adgang (kun læse), hvis du blot skal se tal.",
+  "url": "https://claude.com/marketplace/connectors/stripe",
+  "tools": [
+   "chatgpt",
+   "claude"
+  ]
+ },
+ {
+  "id": "c-shopify",
+  "kind": "Connector",
+  "t": "Shopify",
+  "d": "Analyser ordrer, produkter og salg i webshoppen med almindelige spørgsmål.",
+  "area": "Salg",
+  "grundroller": [
+   "marketing",
+   "saelger",
+   "indkoeb"
+  ],
+  "brancher": [
+   "engroshandel"
+  ],
+  "steps": [
+   "Forbind: Vælg Shopify under Connectors i Claude. I Copilot slår IT Shopify-connectoren til.",
+   "Spørg fx: \"Hvilke produkter solgte bedst sidste måned, og hvilke er ved at løbe tør?\"",
+   "Brug svaret til genbestilling og næste kampagne."
+  ],
+  "tip": "Tjek tallene i Shopify-rapporten, før du bestiller ind ud fra dem.",
+  "url": "https://claude.com/marketplace/connectors/shopify",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-planday",
+  "kind": "Connector",
+  "t": "Planday",
+  "d": "Se vagtplaner, fravær og ferie i Planday og lav vagter ved at skrive til AI'en.",
+  "area": "Planlægning",
+  "grundroller": [
+   "logistik",
+   "administration",
+   "leder",
+   "hr"
+  ],
+  "brancher": [
+   "transport",
+   "sundhed",
+   "administration",
+   "energi"
+  ],
+  "stillinger": [
+   "transport--disponent-trafikplanlaegger",
+   "sundhed--praksiskoordinator",
+   "rekruttering--vikarkoordinator"
+  ],
+  "steps": [
+   "Forbind: Vælg Planday under Connectors i Claude, og log ind (early access).",
+   "Spørg fx: \"Hvem er på vagt næste lørdag, og har nogen for få timer til at overholde hviletiden?\"",
+   "Udgiv vagterne i Planday, når du har tjekket dem."
+  ],
+  "tip": "AI'en arbejder med dine Planday-rettigheder; tjek altid overenskomst og hviletid selv.",
+  "url": "https://claude.com/marketplace/connectors/planday",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-teamtailor",
+  "kind": "Connector",
+  "t": "Teamtailor",
+  "d": "Få overblik over stillinger og kandidater i Teamtailor og flyt ansøgninger videre.",
+  "area": "HR",
+  "grundroller": [
+   "hr",
+   "leder"
+  ],
+  "brancher": [
+   "rekruttering"
+  ],
+  "stillinger": [
+   "rekruttering--rekrutteringskonsulent",
+   "rekruttering--researcher-sourcer"
+  ],
+  "steps": [
+   "Forbind: Vælg Teamtailor under Connectors i Claude. I Copilot slår IT Teamtailor-connectoren til.",
+   "Spørg fx: \"Hvilke stillinger har kandidater, der har ventet mere end en uge på svar?\"",
+   "Svar kandidaterne og opdater pipelinen i Teamtailor."
+  ],
+  "tip": "Lad aldrig AI'en alene vælge kandidater fra; beslutningen skal være et menneskes.",
+  "url": "https://claude.com/marketplace/connectors/teamtailor",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "c-workable",
+  "kind": "Connector",
+  "t": "Workable",
+  "d": "Spørg til rekrutteringsforløb og kandidater i Workable.",
+  "area": "HR",
+  "grundroller": [
+   "hr"
+  ],
+  "brancher": [
+   "rekruttering"
+  ],
+  "steps": [
+   "Forbind: Vælg Workable under Connectors i Claude, og log ind.",
+   "Spørg fx: \"Opsummér status på alle åbne stillinger og hvor mange kandidater der er i hver fase.\"",
+   "Brug status i ugemødet med de ansættende ledere."
+  ],
+  "tip": "Kandidatdata er persondata; del aldrig udtræk uden for rekrutteringsteamet.",
+  "url": "https://claude.com/marketplace/connectors/workable",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-linkedin-hiring",
+  "kind": "Connector",
+  "t": "LinkedIn Hiring Pro",
+  "d": "Skriv jobopslag og find kandidater på LinkedIn med hjælp fra AI.",
+  "area": "HR",
+  "grundroller": [
+   "hr"
+  ],
+  "brancher": [
+   "rekruttering"
+  ],
+  "steps": [
+   "Forbind: Vælg LinkedIn Hiring Pro under Connectors i Claude, og log ind.",
+   "Spørg fx: \"Skriv et jobopslag til [stilling] og foreslå søgekriterier for egnede kandidater.\"",
+   "Ret opslaget til jeres tone og slå det op."
+  ],
+  "tip": "Undgå krav i opslaget, der kan virke diskriminerende, fx alder eller køn.",
+  "url": "https://claude.com/marketplace/connectors/linkedin-hiring-pro",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-semrush",
+  "kind": "Connector",
+  "t": "Semrush",
+  "d": "Få søgeord, konkurrentdata og SEO-idéer fra Semrush direkte i chatten.",
+  "area": "Marketing",
+  "grundroller": [
+   "marketing"
+  ],
+  "brancher": [
+   "marketing"
+  ],
+  "stillinger": [
+   "marketing--performance-annonce-specialist"
+  ],
+  "steps": [
+   "Forbind: Vælg Semrush under Apps i ChatGPT eller Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke søgeord rangerer [konkurrent] på, som vi ikke gør?\"",
+   "Brug listen til næste måneds indholdsplan."
+  ],
+  "tip": "Tjek søgevolumen for Danmark specifikt; tal for USA giver et forkert billede.",
+  "url": "https://claude.com/marketplace/connectors/semrush",
+  "tools": [
+   "chatgpt",
+   "claude"
+  ]
+ },
+ {
+  "id": "c-mailchimp",
+  "kind": "Connector",
+  "t": "Mailchimp",
+  "d": "Lav nyhedsbreve og se resultater af dine kampagner i Mailchimp.",
+  "area": "Marketing",
+  "grundroller": [
+   "marketing",
+   "kommunikation"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Intuit Mailchimp under Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke af vores sidste fem nyhedsbreve havde flest klik, og hvorfor tror du det?\"",
+   "Brug læringen i næste kampagne."
+  ],
+  "tip": "Send aldrig til en liste uden samtykke; AI'en kontrollerer ikke markedsføringsloven for dig.",
+  "url": "https://claude.com/marketplace/connectors/intuit-mailchimp",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-klaviyo",
+  "kind": "Connector",
+  "t": "Klaviyo",
+  "d": "Analyser e-mail- og SMS-kampagner til webshop-kunder i Klaviyo.",
+  "area": "Marketing",
+  "grundroller": [
+   "marketing"
+  ],
+  "brancher": [
+   "engroshandel",
+   "marketing"
+  ],
+  "steps": [
+   "Forbind: Vælg Klaviyo under Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke flows giver mest omsætning, og hvor falder kunderne fra?\"",
+   "Justér det svageste flow og mål igen om en måned."
+  ],
+  "tip": "Tjek samtykke og afmeldinger, før du sender til nye segmenter.",
+  "url": "https://claude.com/marketplace/connectors/klaviyo",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-sendcloud",
+  "kind": "Connector",
+  "t": "Sendcloud",
+  "d": "Se forsendelser, returneringer og fragtstatus i Sendcloud ved at spørge AI'en.",
+  "area": "Logistik",
+  "grundroller": [
+   "logistik",
+   "kundeservice"
+  ],
+  "brancher": [
+   "engroshandel",
+   "transport"
+  ],
+  "stillinger": [
+   "engroshandel--logistik-og-lagerplanlaegger"
+  ],
+  "steps": [
+   "Forbind: Vælg Sendcloud under Connectors i Claude, og log ind.",
+   "Spørg fx: \"Hvilke pakker er forsinket i denne uge, og hvilke kunder skal have besked?\"",
+   "Giv kunderne besked og følg op med fragtfirmaet."
+  ],
+  "tip": "Del ikke kunders adresser uden for virksomheden.",
+  "url": "https://claude.com/marketplace/connectors/sendcloud-mcp",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-zapier",
+  "kind": "Connector",
+  "t": "Zapier",
+  "d": "Lad AI'en bruge tusindvis af andre apps via Zapier, også systemer uden egen connector.",
+  "area": "Automatisering",
+  "grundroller": [
+   "it",
+   "administration",
+   "marketing"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Zapier under Connectors i Claude, og vælg hvilke handlinger AI'en må bruge.",
+   "Spørg fx: \"Når der kommer en ny ordre i webshoppen, så opret en opgave i vores projektværktøj.\"",
+   "Test automatiseringen med en enkelt ordre, før den kører fast."
+  ],
+  "tip": "Giv kun adgang til de handlinger, du har brug for, ikke alle dine forbundne apps.",
+  "url": "https://claude.com/marketplace/connectors/zapier",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-make",
+  "kind": "Connector",
+  "t": "Make",
+  "d": "Byg og kør automatiseringer i Make ved at beskrive dem for AI'en.",
+  "area": "Automatisering",
+  "grundroller": [
+   "it",
+   "administration"
+  ],
+  "brancher": [],
+  "steps": [
+   "Forbind: Vælg Make under Connectors i Claude, og log ind.",
+   "Spørg fx: \"Lav et scenarie, der gemmer vedhæftede fakturaer fra mail i en bestemt mappe.\"",
+   "Kør scenariet på testdata, før du slår det til."
+  ],
+  "tip": "Hold øje med forbruget af operationer, så regningen ikke stiger uventet.",
+  "url": "https://claude.com/marketplace/connectors/make",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "c-n8n",
+  "kind": "Connector",
+  "t": "n8n",
+  "d": "Kør jeres n8n-workflows fra chatten og få status på dem.",
+  "area": "Automatisering",
+  "grundroller": [
+   "it"
+  ],
+  "brancher": [
+   "it-software"
+  ],
+  "steps": [
+   "Forbind: Vælg n8n under Connectors i Claude, og forbind til jeres n8n-instans.",
+   "Spørg fx: \"Hvilke workflows fejlede i nat, og hvad var fejlen?\"",
+   "Ret fejlen i n8n og kør workflowet igen."
+  ],
+  "tip": "Giv kun adgang til de workflows, AI'en må starte.",
+  "url": "https://claude.com/marketplace/connectors/n8n",
+  "tools": [
+   "claude"
+  ]
+ }
+]
