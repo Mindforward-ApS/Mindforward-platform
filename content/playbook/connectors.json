@@ -19,7 +19,32 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/integrationer/outlook.svg"
+    "logo": "/img/integrationer/outlook.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins og forbinder Outlook, Teams og SharePoint hver for sig med arbejdskontoen. Din admin skal have slået dem til.",
+          "Spørg fx: \"Hvad blev der aftalt med [kunde] i mails og Teams den seneste måned, og hvad mangler vi at svare på?\"",
+          "Brug svaret som huskeliste eller bed ChatGPT skrive et udkast til opfølgningsmailen."
+        ],
+        "tip": "Hver Microsoft-app forbindes for sig; start med den, du bruger mest, fx Outlook."
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors og vælger Microsoft 365. Først skal en ejer tilføje den, og jeres Microsoft-administrator godkende den.",
+          "Spørg fx: \"Hvad blev der aftalt med [kunde] i mails og Teams den seneste måned, og hvad mangler vi at svare på?\"",
+          "Brug svaret som huskeliste eller bed Claude skrive et udkast til opfølgningsmailen."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Copilot bruger allerede din mail, kalender, Teams og filer, når du er logget ind med arbejdskontoen og har en Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvad blev der aftalt med [kunde] i mails og Teams den seneste måned, og hvad mangler vi at svare på?\"",
+          "Brug svaret som huskeliste eller bed Copilot skrive et udkast til opfølgningsmailen direkte i Outlook."
+        ],
+        "tip": "Copilot ser kun det, din egen konto har adgang til, så ryd op i delte mapper og SharePoint-rettigheder."
+      }
+    }
   },
   {
     "id": "c-outlook",
@@ -41,7 +66,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/integrationer/outlook.svg"
+    "logo": "/img/integrationer/outlook.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Outlook Email og Outlook Calendar og logger ind med arbejdskontoen.",
+          "Spørg fx: \"Hvilke mails fra i går kræver svar fra mig i dag, og hvornår har jeg 30 minutter fri til at svare?\"",
+          "Gennemlæs udkastene, ret tonen og send selv fra Outlook."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors og vælger Microsoft 365, som dækker Outlook. En ejer og jeres Microsoft-administrator skal godkende den først.",
+          "Spørg fx: \"Hvilke mails fra i går kræver svar fra mig i dag, og hvornår har jeg 30 minutter fri til at svare?\"",
+          "Gennemlæs udkastene, ret tonen og send selv fra Outlook."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Copilot er bygget ind i Outlook og kan læse din mail og kalender, når du har en Microsoft 365 Copilot-licens.",
+          "Spørg fx i Outlook: \"Hvilke mails fra i går kræver svar fra mig i dag, og hvornår har jeg 30 minutter fri?\"",
+          "Brug Copilots svarudkast i Outlook, ret tonen og tryk selv send."
+        ]
+      }
+    }
   },
   {
     "id": "c-teams",
@@ -63,7 +111,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/integrationer/teams.svg"
+    "logo": "/img/integrationer/teams.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Microsoft Teams og logger ind. Kræver ofte at admin og Microsoft-administrator har godkendt den.",
+          "Spørg fx: \"Opsummér hvad der er besluttet i kanalen [projektnavn] siden mandag, og hvem der har fået hvilke opgaver.\"",
+          "Del opsummeringen i kanalen eller brug den som dagsorden til næste møde."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors og vælger Microsoft 365, hvor Teams er med. En ejer og jeres Microsoft-administrator skal godkende først.",
+          "Spørg fx: \"Opsummér hvad der er besluttet i kanalen [projektnavn] siden mandag, og hvem der har fået hvilke opgaver.\"",
+          "Del opsummeringen i kanalen eller brug den som dagsorden til næste møde."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Copilot er bygget ind i Teams og kan læse dine chats og kanaler, når du har en Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Opsummér hvad der er besluttet i kanalen [projektnavn] siden mandag, og hvem der har fået hvilke opgaver.\"",
+          "Del opsummeringen i kanalen eller brug Copilot i næste møde til at holde styr på dagsordenen."
+        ]
+      }
+    }
   },
   {
     "id": "c-sharepoint",
@@ -85,7 +156,31 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/sharepoint.svg"
+    "logo": "/img/connectors/sharepoint.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger SharePoint og logger ind med arbejdskontoen. En workspace-admin skal have slået den til.",
+          "Spørg fx: \"Hvad står der i vores personalehåndbog om hjemmearbejde, og hvor er den nyeste version?\"",
+          "Klik på kilden ChatGPT henviser til, og tjek at det er den gældende udgave, før du bruger svaret."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors og vælger Microsoft 365, som dækker SharePoint. En ejer og Microsoft-administrator skal godkende først.",
+          "Spørg fx: \"Hvad står der i vores personalehåndbog om hjemmearbejde, og hvor er den nyeste version?\"",
+          "Klik på kilden Claude henviser til, og tjek at det er den gældende udgave, før du bruger svaret."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Copilot søger allerede i de SharePoint-sider, du har adgang til, når du har en Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvad står der i vores personalehåndbog om hjemmearbejde, og hvor er den nyeste version?\"",
+          "Klik på kilden Copilot henviser til, og tjek at det er den gældende udgave, før du bruger svaret."
+        ],
+        "tip": "Bed Copilot om link til kildedokumentet hver gang, så du kan se, om svaret bygger på en gammel fil."
+      }
+    }
   },
   {
     "id": "c-onedrive",
@@ -106,7 +201,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/integrationer/onedrive.svg"
+    "logo": "/img/integrationer/onedrive.svg",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors og vælger Microsoft 365; OneDrive følger med. En ejer og Microsoft-administrator skal godkende først.",
+          "Spørg fx: \"Find de tre seneste versioner af [dokumentnavn] og fortæl hvad der er ændret.\"",
+          "Brug ændringslisten i din status eller send den til kollegaen, der skal godkende."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Copilot kan allerede læse dine OneDrive-filer, når du er logget ind med arbejdskontoen og har en Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Find de tre seneste versioner af [dokumentnavn] og fortæl hvad der er ændret.\"",
+          "Brug ændringslisten i din status eller send den til kollegaen, der skal godkende."
+        ]
+      }
+    }
   },
   {
     "id": "c-onenote",
@@ -127,7 +238,23 @@
       "chatgpt",
       "copilot"
     ],
-    "logo": "/img/connectors/onenote.svg"
+    "logo": "/img/connectors/onenote.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger OneNote og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvad har jeg noteret om [projekt] i år, og hvilke åbne punkter står der stadig?\"",
+          "Saml de åbne punkter i en ny side eller en opgaveliste."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Copilot er bygget ind i OneNote og kan søge i dine notesbøger, når du har en Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvad har jeg noteret om [projekt] i år, og hvilke åbne punkter står der stadig?\"",
+          "Saml de åbne punkter i en ny side eller en opgaveliste."
+        ]
+      }
+    }
   },
   {
     "id": "c-business-central",
@@ -163,7 +290,17 @@
     "tools": [
       "copilot"
     ],
-    "logo": "/img/connectors/business-central.png"
+    "logo": "/img/connectors/business-central.png",
+    "perTool": {
+      "copilot": {
+        "steps": [
+          "Forbind: IT eller jeres Business Central-partner slår MCP-serveren til og bygger en agent i Copilot Studio, som du bruger i Copilot.",
+          "Spørg fx: \"Hvilke kunder har ordrer over 50.000 kr., der ikke er leveret endnu?\"",
+          "Eksportér listen og brug den til opfølgning; Copilot har kun læseadgang, medmindre I bevidst åbner for mere."
+        ],
+        "tip": "Lad agenten starte med kun læseadgang og åbn først for oprettelse og rettelser, når I stoler på den."
+      }
+    }
   },
   {
     "id": "c-gmail",
@@ -185,7 +322,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/gmail.png"
+    "logo": "/img/connectors/gmail.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Gmail og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke mails fra kunder har jeg ikke svaret på i denne uge? Skriv korte svarudkast.\"",
+          "Gennemlæs udkastene og send dem selv fra Gmail."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Gmail og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke mails fra kunder har jeg ikke svaret på i denne uge? Skriv korte svarudkast.\"",
+          "Gennemlæs udkastene og send dem selv fra Gmail."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Gmail-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke mails fra kunder har jeg ikke svaret på i denne uge? Skriv korte svarudkast.\"",
+          "Gennemlæs udkastene og send dem selv fra Gmail."
+        ]
+      }
+    }
   },
   {
     "id": "c-google-kalender",
@@ -207,7 +367,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/integrationer/google-kalender.svg"
+    "logo": "/img/integrationer/google-kalender.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Google Calendar og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvad skal jeg forberede til mine møder i morgen, og hvor har jeg en time til fokusarbejde?\"",
+          "Læg fokustiden ind i kalenderen og brug forberedelseslisten før hvert møde."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Google Calendar og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvad skal jeg forberede til mine møder i morgen, og hvor har jeg en time til fokusarbejde?\"",
+          "Læg fokustiden ind i kalenderen og brug forberedelseslisten før hvert møde."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Google Calendar-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvad skal jeg forberede til mine møder i morgen, og hvor har jeg en time til fokusarbejde?\"",
+          "Læg fokustiden ind i kalenderen og brug forberedelseslisten før hvert møde."
+        ]
+      }
+    }
   },
   {
     "id": "c-google-drev",
@@ -229,7 +412,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/integrationer/google-drive.svg"
+    "logo": "/img/integrationer/google-drive.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Google Drive og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Find tilbuddene til [kunde] fra i år og lav en tabel med pris, leveringstid og status.\"",
+          "Kopiér tabellen ind i dit eget dokument og tjek tallene mod kilden."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Google Drive og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Find tilbuddene til [kunde] fra i år og lav en tabel med pris, leveringstid og status.\"",
+          "Kopiér tabellen ind i dit eget dokument og tjek tallene mod kilden."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Google Drive-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Find tilbuddene til [kunde] fra i år og lav en tabel med pris, leveringstid og status.\"",
+          "Kopiér tabellen ind i dit eget dokument og tjek tallene mod kilden."
+        ]
+      }
+    }
   },
   {
     "id": "c-slack",
@@ -250,7 +456,23 @@
       "chatgpt",
       "claude"
     ],
-    "logo": "/img/integrationer/slack.svg"
+    "logo": "/img/integrationer/slack.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Slack og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvad er der sket i #[kanal] siden fredag, og er der spørgsmål til mig?\"",
+          "Svar på de spørgsmål, der er til dig, og del evt. opsummeringen i kanalen."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Slack og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvad er der sket i #[kanal] siden fredag, og er der spørgsmål til mig?\"",
+          "Svar på de spørgsmål, der er til dig, og del evt. opsummeringen i kanalen."
+        ]
+      }
+    }
   },
   {
     "id": "c-zoom",
@@ -271,7 +493,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/integrationer/zoom.svg"
+    "logo": "/img/integrationer/zoom.svg",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Zoom for Claude og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvad blev aftalt på mødet med [kunde] i går, og hvem gør hvad inden fredag?\"",
+          "Send opgavelisten til deltagerne som opfølgning."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Zoom-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvad blev aftalt på mødet med [kunde] i går, og hvem gør hvad inden fredag?\"",
+          "Send opgavelisten til deltagerne som opfølgning."
+        ]
+      }
+    }
   },
   {
     "id": "c-notion",
@@ -293,7 +531,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/logos/notion.png"
+    "logo": "/img/logos/notion.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Notion og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvad står der i vores Notion om onboarding af nye kunder, og hvad mangler at blive opdateret?\"",
+          "Ret de forældede sider eller bed ChatGPT lave et udkast til en ny version."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Notion og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvad står der i vores Notion om onboarding af nye kunder, og hvad mangler at blive opdateret?\"",
+          "Ret de forældede sider eller bed Claude lave et udkast til en ny version."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Notion-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvad står der i vores Notion om onboarding af nye kunder, og hvad mangler at blive opdateret?\"",
+          "Ret de forældede sider eller bed Copilot lave et udkast til en ny version."
+        ]
+      }
+    }
   },
   {
     "id": "c-dropbox",
@@ -315,7 +576,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/dropbox.svg"
+    "logo": "/img/connectors/dropbox.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Dropbox og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Find kontrakten med [leverandør] og fortæl hvornår den udløber og hvad opsigelsesvarslet er.\"",
+          "Læg datoen i kalenderen og tjek selv kontraktteksten, før du handler på det."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Dropbox og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Find kontrakten med [leverandør] og fortæl hvornår den udløber og hvad opsigelsesvarslet er.\"",
+          "Læg datoen i kalenderen og tjek selv kontraktteksten, før du handler på det."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Dropbox-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Find kontrakten med [leverandør] og fortæl hvornår den udløber og hvad opsigelsesvarslet er.\"",
+          "Læg datoen i kalenderen og tjek selv kontraktteksten, før du handler på det."
+        ]
+      }
+    }
   },
   {
     "id": "c-box",
@@ -342,7 +626,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/box.png"
+    "logo": "/img/connectors/box.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Box og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Sammenlign de to seneste versioner af [dokument] og list ændringerne.\"",
+          "Brug ændringslisten i din godkendelse eller til kollegaen, der skal underskrive."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Box og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Sammenlign de to seneste versioner af [dokument] og list ændringerne.\"",
+          "Brug ændringslisten i din godkendelse eller til kollegaen, der skal underskrive."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Box-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Sammenlign de to seneste versioner af [dokument] og list ændringerne.\"",
+          "Brug ændringslisten i din godkendelse eller til kollegaen, der skal underskrive."
+        ]
+      }
+    }
   },
   {
     "id": "c-egnyte",
@@ -372,7 +679,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/egnyte.png"
+    "logo": "/img/connectors/egnyte.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Egnyte og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke tegninger i projektmappen [projekt] er ændret i denne måned?\"",
+          "Send listen til byggeleder eller kunde som status."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Egnyte og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke tegninger i projektmappen [projekt] er ændret i denne måned?\"",
+          "Send listen til byggeleder eller kunde som status."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Egnyte-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke tegninger i projektmappen [projekt] er ændret i denne måned?\"",
+          "Send listen til byggeleder eller kunde som status."
+        ]
+      }
+    }
   },
   {
     "id": "c-atlassian",
@@ -403,7 +733,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/atlassian.png"
+    "logo": "/img/connectors/atlassian.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Atlassian Rovo og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke Jira-sager i [projekt] er forsinkede, og hvad står der i Confluence om kravene?\"",
+          "Brug svaret i standup eller som status til kunden."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Atlassian og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke Jira-sager i [projekt] er forsinkede, og hvad står der i Confluence om kravene?\"",
+          "Brug svaret i standup eller som status til kunden."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Atlassian Rovo-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke Jira-sager i [projekt] er forsinkede, og hvad står der i Confluence om kravene?\"",
+          "Brug svaret i standup eller som status til kunden."
+        ]
+      }
+    }
   },
   {
     "id": "c-asana",
@@ -429,7 +782,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/asana.svg"
+    "logo": "/img/connectors/asana.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Asana og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke opgaver i [projekt] er forfaldne, og hvem ejer dem?\"",
+          "Send en kort påmindelse til de ansvarlige eller brug listen i statusmødet."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Asana og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke opgaver i [projekt] er forfaldne, og hvem ejer dem?\"",
+          "Send en kort påmindelse til de ansvarlige eller brug listen i statusmødet."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Asana-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke opgaver i [projekt] er forfaldne, og hvem ejer dem?\"",
+          "Send en kort påmindelse til de ansvarlige eller brug listen i statusmødet."
+        ]
+      }
+    }
   },
   {
     "id": "c-monday",
@@ -455,7 +831,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/monday.png"
+    "logo": "/img/connectors/monday.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger monday.com og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke projekter på vores board er i rød status, og hvad er den seneste opdatering?\"",
+          "Brug svaret som ugestatus til ledelsen."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger monday.com og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke projekter på vores board er i rød status, og hvad er den seneste opdatering?\"",
+          "Brug svaret som ugestatus til ledelsen."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået monday.com-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke projekter på vores board er i rød status, og hvad er den seneste opdatering?\"",
+          "Brug svaret som ugestatus til ledelsen."
+        ]
+      }
+    }
   },
   {
     "id": "c-clickup",
@@ -480,7 +879,23 @@
       "chatgpt",
       "claude"
     ],
-    "logo": "/img/connectors/clickup.png"
+    "logo": "/img/connectors/clickup.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger ClickUp og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvad har jeg af opgaver med deadline denne uge, sorteret efter vigtighed?\"",
+          "Planlæg ugen ud fra listen og flyt det, der ikke kan nås."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger ClickUp og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvad har jeg af opgaver med deadline denne uge, sorteret efter vigtighed?\"",
+          "Planlæg ugen ud fra listen og flyt det, der ikke kan nås."
+        ]
+      }
+    }
   },
   {
     "id": "c-trello",
@@ -505,7 +920,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/trello.png"
+    "logo": "/img/connectors/trello.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Trello og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke kort har ligget i 'I gang' i mere end to uger?\"",
+          "Tag de hængende kort op på næste møde."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Trello-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke kort har ligget i 'I gang' i mere end to uger?\"",
+          "Tag de hængende kort op på næste møde."
+        ]
+      }
+    }
   },
   {
     "id": "c-smartsheet",
@@ -533,7 +964,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/smartsheet.png"
+    "logo": "/img/connectors/smartsheet.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Smartsheet og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke milepæle i [plan] er i fare for at skride, og hvorfor?\"",
+          "Brug svaret til at justere planen og informere kunden."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Smartsheet-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke milepæle i [plan] er i fare for at skride, og hvorfor?\"",
+          "Brug svaret til at justere planen og informere kunden."
+        ]
+      }
+    }
   },
   {
     "id": "c-airtable",
@@ -559,7 +1006,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/airtable.svg"
+    "logo": "/img/connectors/airtable.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Airtable og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvor mange leads i basen [navn] har ikke fået svar endnu, fordelt på sælger?\"",
+          "Brug opgørelsen i salgsmødet eller som opfølgningsliste."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Airtable og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvor mange leads i basen [navn] har ikke fået svar endnu, fordelt på sælger?\"",
+          "Brug opgørelsen i salgsmødet eller som opfølgningsliste."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Airtable-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvor mange leads i basen [navn] har ikke fået svar endnu, fordelt på sælger?\"",
+          "Brug opgørelsen i salgsmødet eller som opfølgningsliste."
+        ]
+      }
+    }
   },
   {
     "id": "c-miro",
@@ -588,7 +1058,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/miro.png"
+    "logo": "/img/connectors/miro.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Miro og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Saml de gule sedler fra boardet [workshop] i temaer og lav tre konkrete næste skridt.\"",
+          "Send opsummeringen til deltagerne efter workshoppen."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Miro-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Saml de gule sedler fra boardet [workshop] i temaer og lav tre konkrete næste skridt.\"",
+          "Send opsummeringen til deltagerne efter workshoppen."
+        ]
+      }
+    }
   },
   {
     "id": "c-hubspot",
@@ -615,7 +1101,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/hubspot.png"
+    "logo": "/img/connectors/hubspot.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger HubSpot og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke aftaler over 50.000 kr. har ikke haft aktivitet i 14 dage? Foreslå næste skridt.\"",
+          "Ring eller skriv til de kunder, der står øverst, og log aktiviteten i HubSpot."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger HubSpot og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke aftaler over 50.000 kr. har ikke haft aktivitet i 14 dage? Foreslå næste skridt.\"",
+          "Ring eller skriv til de kunder, der står øverst, og log aktiviteten i HubSpot."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået HubSpot-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke aftaler over 50.000 kr. har ikke haft aktivitet i 14 dage? Foreslå næste skridt.\"",
+          "Ring eller skriv til de kunder, der står øverst, og log aktiviteten i HubSpot."
+        ]
+      }
+    }
   },
   {
     "id": "c-salesforce",
@@ -645,7 +1154,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/salesforce.svg"
+    "logo": "/img/connectors/salesforce.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Salesforce og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke muligheder lukker dette kvartal, og hvilke mangler næste aftale?\"",
+          "Brug listen til at planlægge ugens opkald."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Salesforce og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke muligheder lukker dette kvartal, og hvilke mangler næste aftale?\"",
+          "Brug listen til at planlægge ugens opkald."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Salesforce-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke muligheder lukker dette kvartal, og hvilke mangler næste aftale?\"",
+          "Brug listen til at planlægge ugens opkald."
+        ]
+      }
+    }
   },
   {
     "id": "c-pipedrive",
@@ -670,7 +1202,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/pipedrive.png"
+    "logo": "/img/connectors/pipedrive.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Pipedrive og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke af mine aftaler står stille, og hvad skrev jeg sidst til hver kunde?\"",
+          "Lad ChatGPT skrive opfølgningsmails, og log de nye aktiviteter i Pipedrive."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Pipedrive og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke af mine aftaler står stille, og hvad skrev jeg sidst til hver kunde?\"",
+          "Lad Claude skrive opfølgningsmails, og log de nye aktiviteter i Pipedrive."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Pipedrive-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke af mine aftaler står stille, og hvad skrev jeg sidst til hver kunde?\"",
+          "Lad Copilot skrive opfølgningsmails, og log de nye aktiviteter i Pipedrive."
+        ]
+      }
+    }
   },
   {
     "id": "c-intercom",
@@ -697,7 +1252,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/intercom.svg"
+    "logo": "/img/connectors/intercom.svg",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Intercom og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvad er de fem hyppigste klager i denne måned, og hvordan svarede vi sidst?\"",
+          "Opdater jeres standardsvar eller FAQ ud fra mønstrene."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Intercom og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvad er de fem hyppigste klager i denne måned, og hvordan svarede vi sidst?\"",
+          "Opdater jeres standardsvar eller FAQ ud fra mønstrene."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Intercom-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvad er de fem hyppigste klager i denne måned, og hvordan svarede vi sidst?\"",
+          "Opdater jeres standardsvar eller FAQ ud fra mønstrene."
+        ]
+      }
+    }
   },
   {
     "id": "c-zendesk",
@@ -721,7 +1299,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/zendesk.png"
+    "logo": "/img/connectors/zendesk.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Zendesk og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke åbne sager har ventet mere end 48 timer, og hvad handler de om?\"",
+          "Prioritér køen og brug ChatGPTs svarudkast som udgangspunkt."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Zendesk og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke åbne sager har ventet mere end 48 timer, og hvad handler de om?\"",
+          "Prioritér køen og brug Claudes svarudkast som udgangspunkt."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Zendesk-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke åbne sager har ventet mere end 48 timer, og hvad handler de om?\"",
+          "Prioritér køen og brug Copilots svarudkast som udgangspunkt."
+        ]
+      }
+    }
   },
   {
     "id": "c-fireflies",
@@ -748,7 +1349,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/logos/fireflies.png"
+    "logo": "/img/logos/fireflies.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Fireflies og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvad har [kunde] sagt om pris på vores sidste tre møder?\"",
+          "Brug citaterne i dit næste tilbud eller i overleveringen til en kollega."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Fireflies og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvad har [kunde] sagt om pris på vores sidste tre møder?\"",
+          "Brug citaterne i dit næste tilbud eller i overleveringen til en kollega."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Fireflies-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvad har [kunde] sagt om pris på vores sidste tre møder?\"",
+          "Brug citaterne i dit næste tilbud eller i overleveringen til en kollega."
+        ]
+      }
+    }
   },
   {
     "id": "c-granola",
@@ -773,7 +1397,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/granola.png"
+    "logo": "/img/connectors/granola.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Granola og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvad besluttede vi om [emne] på møderne i sidste uge, og hvem skulle følge op?\"",
+          "Lad Claude skrive opfølgningsmailen ud fra noterne."
+        ]
+      }
+    }
   },
   {
     "id": "c-calendly",
@@ -800,7 +1433,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/calendly.png"
+    "logo": "/img/connectors/calendly.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Calendly og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke kundemøder er booket næste uge, og hvad skrev de i bookingformularen?\"",
+          "Forbered dig ud fra svarene og send evt. materiale på forhånd."
+        ]
+      }
+    }
   },
   {
     "id": "c-docusign",
@@ -830,7 +1472,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/docusign.png"
+    "logo": "/img/connectors/docusign.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Docusign og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke aftaler venter på underskrift, og hvilke udløber inden for 90 dage?\"",
+          "Send påmindelser og læg udløbsdatoer i kalenderen."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået DocuSign-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke aftaler venter på underskrift, og hvilke udløber inden for 90 dage?\"",
+          "Send påmindelser og læg udløbsdatoer i kalenderen."
+        ]
+      }
+    }
   },
   {
     "id": "c-pandadoc",
@@ -853,7 +1511,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/pandadoc.png"
+    "logo": "/img/connectors/pandadoc.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger PandaDoc og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Lav et tilbud til [kunde] ud fra vores standardskabelon med [ydelse] og [pris].\"",
+          "Gennemlæs priser og vilkår, før du sender tilbuddet."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået PandaDoc-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Lav et tilbud til [kunde] ud fra vores standardskabelon med [ydelse] og [pris].\"",
+          "Gennemlæs priser og vilkår, før du sender tilbuddet."
+        ]
+      }
+    }
   },
   {
     "id": "c-canva",
@@ -879,7 +1553,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/canva.png"
+    "logo": "/img/connectors/canva.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Canva og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Lav tre forslag til et LinkedIn-opslag om [nyhed] i vores brandskabelon.\"",
+          "Vælg det bedste forslag og finpuds det i Canva."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Canva og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Lav tre forslag til et LinkedIn-opslag om [nyhed] i vores brandskabelon.\"",
+          "Vælg det bedste forslag og finpuds det i Canva."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Canva-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Lav tre forslag til et LinkedIn-opslag om [nyhed] i vores brandskabelon.\"",
+          "Vælg det bedste forslag og finpuds det i Canva."
+        ]
+      }
+    }
   },
   {
     "id": "c-figma",
@@ -908,7 +1605,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/figma.png"
+    "logo": "/img/connectors/figma.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Figma og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke tekster i designet [fil] mangler oversættelse til engelsk?\"",
+          "Ret teksterne i Figma eller send listen til designeren."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Figma og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke tekster i designet [fil] mangler oversættelse til engelsk?\"",
+          "Ret teksterne i Figma eller send listen til designeren."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Figma-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke tekster i designet [fil] mangler oversættelse til engelsk?\"",
+          "Ret teksterne i Figma eller send listen til designeren."
+        ]
+      }
+    }
   },
   {
     "id": "c-lucid",
@@ -934,7 +1654,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/lucid.png"
+    "logo": "/img/connectors/lucid.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Lucid og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Tegn vores proces for [ordrebehandling] som et flowdiagram ud fra denne beskrivelse.\"",
+          "Juster diagrammet i Lucid og brug det i procesbeskrivelsen."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Lucid-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Tegn vores proces for [ordrebehandling] som et flowdiagram ud fra denne beskrivelse.\"",
+          "Juster diagrammet i Lucid og brug det i procesbeskrivelsen."
+        ]
+      }
+    }
   },
   {
     "id": "c-gamma",
@@ -960,7 +1696,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/logos/gamma.png"
+    "logo": "/img/logos/gamma.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Gamma og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Lav en præsentation på 8 slides om [emne] til ledelsesmødet ud fra disse noter.\"",
+          "Gennemgå slides, ret tal og tilføj jeres egne billeder."
+        ]
+      }
+    }
   },
   {
     "id": "c-deepl",
@@ -990,7 +1735,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/deepl.png"
+    "logo": "/img/connectors/deepl.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger DeepL og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Oversæt dette tilbud til tysk i en formel tone og behold vores fagudtryk.\"",
+          "Lad en kollega, der kan sproget, læse vigtige tekster igennem."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået DeepL-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Oversæt dette tilbud til tysk i en formel tone og behold vores fagudtryk.\"",
+          "Lad en kollega, der kan sproget, læse vigtige tekster igennem."
+        ]
+      }
+    }
   },
   {
     "id": "c-dinero",
@@ -1023,7 +1784,23 @@
       "chatgpt",
       "claude"
     ],
-    "logo": "/img/connectors/dinero.png"
+    "logo": "/img/connectors/dinero.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT tilføjer du Dineros MCP-server (mcp.dinero.dk) som eget plugin via udviklertilstand. På Business-planer gør en admin det for alle. Funktionen er i beta.",
+          "Spørg fx: \"Hvilke kunder skylder penge over 30 dage, og hvad er det samlede beløb?\"",
+          "Send rykkere, og tjek bogføringer i Dinero, før perioden lukkes."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, tilføjer en custom connector med adressen mcp.dinero.dk og logger ind. På Team og Enterprise gør en ejer det.",
+          "Spørg fx: \"Hvilke kunder skylder penge over 30 dage, og hvad er det samlede beløb?\"",
+          "Send rykkere, og tjek bogføringer i Dinero, før perioden lukkes."
+        ]
+      }
+    }
   },
   {
     "id": "c-uniconta",
@@ -1058,7 +1835,30 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/uniconta.png"
+    "logo": "/img/connectors/uniconta.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT tilføjer du Unicontas MCP-server som eget plugin via udviklertilstand (guide på mcp.uniconta.com). På Business-planer gør en admin det.",
+          "Spørg fx: \"Hvordan ser omsætningen ud denne måned sammenlignet med samme måned sidste år?\"",
+          "Brug tallene i din månedsrapport og tjek dem mod Uniconta, før de sendes videre."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude tilføjer du Unicontas MCP-server som custom connector under Customize > Connectors (guide på mcp.uniconta.com) og logger ind.",
+          "Spørg fx: \"Hvordan ser omsætningen ud denne måned sammenlignet med samme måned sidste år?\"",
+          "Brug tallene i din månedsrapport og tjek dem mod Uniconta, før de sendes videre."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: IT tilføjer Unicontas MCP-server som værktøj i en Copilot Studio-agent (guide på mcp.uniconta.com), som du så bruger i Copilot.",
+          "Spørg fx: \"Hvordan ser omsætningen ud denne måned sammenlignet med samme måned sidste år?\"",
+          "Brug tallene i din månedsrapport og tjek dem mod Uniconta, før de sendes videre."
+        ]
+      }
+    }
   },
   {
     "id": "c-pleo",
@@ -1088,7 +1888,31 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/pleo.png"
+    "logo": "/img/connectors/pleo.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: En Pleo-admin slår Pleo MCP til. Derefter installerer en ChatGPT-admin den i workspacet, og du godkender adgangen med dit Pleo-login.",
+          "Spørg fx: \"Hvilke udgifter mangler kvittering, og hvem skal have en påmindelse?\"",
+          "Send påmindelserne og afstem resten i Pleo inden månedsafslutning."
+        ],
+        "tip": "Giv kun økonomifolk adgang til hele firmaets udgifter; andre bør kun se deres egne."
+      },
+      "claude": {
+        "steps": [
+          "Forbind: En Pleo-admin slår Pleo MCP til. Derefter tilføjer du Pleo som custom connector under Customize > Connectors og logger ind.",
+          "Spørg fx: \"Hvilke udgifter mangler kvittering, og hvem skal have en påmindelse?\"",
+          "Send påmindelserne og afstem resten i Pleo inden månedsafslutning."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: En Pleo-admin slår Pleo MCP til, og IT tilføjer den (mcp.pleo.io/mcp) som værktøj i en Copilot Studio-agent, som du bruger.",
+          "Spørg fx: \"Hvilke udgifter mangler kvittering, og hvem skal have en påmindelse?\"",
+          "Send påmindelserne og afstem resten i Pleo inden månedsafslutning."
+        ]
+      }
+    }
   },
   {
     "id": "c-stripe",
@@ -1114,7 +1938,23 @@
       "chatgpt",
       "claude"
     ],
-    "logo": "/img/connectors/stripe.png"
+    "logo": "/img/connectors/stripe.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Stripe og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke kortbetalinger fejlede i sidste uge, og hvilke kunder skal kontaktes?\"",
+          "Kontakt kunderne og opdater betalingsoplysninger."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Stripe og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke kortbetalinger fejlede i sidste uge, og hvilke kunder skal kontaktes?\"",
+          "Kontakt kunderne og opdater betalingsoplysninger."
+        ]
+      }
+    }
   },
   {
     "id": "c-shopify",
@@ -1141,7 +1981,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/shopify.png"
+    "logo": "/img/connectors/shopify.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Shopify og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke produkter solgte bedst sidste måned, og hvilke er ved at løbe tør?\"",
+          "Brug svaret til genbestilling og næste kampagne."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Shopify-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke produkter solgte bedst sidste måned, og hvilke er ved at løbe tør?\"",
+          "Brug svaret til genbestilling og næste kampagne."
+        ]
+      }
+    }
   },
   {
     "id": "c-planday",
@@ -1176,7 +2032,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/planday.png"
+    "logo": "/img/connectors/planday.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Planday og logger ind. Den er i early access, så den er ikke åben for alle endnu.",
+          "Spørg fx: \"Hvem er på vagt næste lørdag, og har nogen for få timer til at overholde hviletiden?\"",
+          "Udgiv vagterne i Planday, når du har tjekket dem."
+        ]
+      }
+    }
   },
   {
     "id": "c-teamtailor",
@@ -1206,7 +2071,23 @@
       "claude",
       "copilot"
     ],
-    "logo": "/img/connectors/teamtailor.png"
+    "logo": "/img/connectors/teamtailor.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Teamtailor og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke stillinger har kandidater, der har ventet mere end en uge på svar?\"",
+          "Svar kandidaterne og opdater pipelinen i Teamtailor."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Forbind: Når IT har slået Teamtailor-connectoren til, åbner du Copilot Chat > ... > Indstillinger > Kilder og trykker Forbind. Kræver Microsoft 365 Copilot-licens.",
+          "Spørg fx: \"Hvilke stillinger har kandidater, der har ventet mere end en uge på svar?\"",
+          "Svar kandidaterne og opdater pipelinen i Teamtailor."
+        ]
+      }
+    }
   },
   {
     "id": "c-workable",
@@ -1230,7 +2111,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/workable.png"
+    "logo": "/img/connectors/workable.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Workable og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Opsummér status på alle åbne stillinger og hvor mange kandidater der er i hver fase.\"",
+          "Brug status i ugemødet med de ansættende ledere."
+        ]
+      }
+    }
   },
   {
     "id": "c-linkedin-hiring",
@@ -1254,7 +2144,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/linkedin.svg"
+    "logo": "/img/connectors/linkedin.svg",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger LinkedIn Hiring Pro og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Skriv et jobopslag til [stilling] og foreslå søgekriterier for egnede kandidater.\"",
+          "Ret opslaget til jeres tone og slå det op."
+        ]
+      }
+    }
   },
   {
     "id": "c-semrush",
@@ -1282,7 +2181,23 @@
       "chatgpt",
       "claude"
     ],
-    "logo": "/img/connectors/semrush.png"
+    "logo": "/img/connectors/semrush.png",
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Forbind: I ChatGPT går du til Indstillinger > Plugins, vælger Semrush og logger ind. I Business- og Enterprise-workspaces skal en admin have slået den til.",
+          "Spørg fx: \"Hvilke søgeord rangerer [konkurrent] på, som vi ikke gør?\"",
+          "Brug listen til næste måneds indholdsplan."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Semrush og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke søgeord rangerer [konkurrent] på, som vi ikke gør?\"",
+          "Brug listen til næste måneds indholdsplan."
+        ]
+      }
+    }
   },
   {
     "id": "c-mailchimp",
@@ -1305,7 +2220,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/mailchimp.png"
+    "logo": "/img/connectors/mailchimp.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Intuit Mailchimp og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke af vores sidste fem nyhedsbreve havde flest klik, og hvorfor tror du det?\"",
+          "Brug læringen i næste kampagne."
+        ]
+      }
+    }
   },
   {
     "id": "c-klaviyo",
@@ -1330,7 +2254,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/klaviyo.png"
+    "logo": "/img/connectors/klaviyo.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Klaviyo og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke flows giver mest omsætning, og hvor falder kunderne fra?\"",
+          "Justér det svageste flow og mål igen om en måned."
+        ]
+      }
+    }
   },
   {
     "id": "c-sendcloud",
@@ -1359,7 +2292,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/sendcloud.png"
+    "logo": "/img/connectors/sendcloud.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Sendcloud og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Hvilke pakker er forsinket i denne uge, og hvilke kunder skal have besked?\"",
+          "Giv kunderne besked og følg op med fragtfirmaet."
+        ]
+      }
+    }
   },
   {
     "id": "c-zapier",
@@ -1383,7 +2325,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/zapier.png"
+    "logo": "/img/connectors/zapier.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Zapier og vælger i Zapier hvilke handlinger AI'en må bruge.",
+          "Spørg fx: \"Når der kommer en ny ordre i webshoppen, så opret en opgave i vores projektværktøj.\"",
+          "Test automatiseringen med en enkelt ordre, før den kører fast."
+        ]
+      }
+    }
   },
   {
     "id": "c-make",
@@ -1406,7 +2357,16 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/make.png"
+    "logo": "/img/connectors/make.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger Make og trykker Connect. På Team og Enterprise skal en ejer først tilføje den.",
+          "Spørg fx: \"Lav et scenarie, der gemmer vedhæftede fakturaer fra mail i en bestemt mappe.\"",
+          "Kør scenariet på testdata, før du slår det til."
+        ]
+      }
+    }
   },
   {
     "id": "c-n8n",
@@ -1430,6 +2390,15 @@
     "tools": [
       "claude"
     ],
-    "logo": "/img/connectors/n8n.png"
+    "logo": "/img/connectors/n8n.png",
+    "perTool": {
+      "claude": {
+        "steps": [
+          "Forbind: I Claude går du til Customize > Connectors, vælger n8n og forbinder til jeres egen n8n-instans. På Team og Enterprise tilføjer en ejer den.",
+          "Spørg fx: \"Hvilke workflows fejlede i nat, og hvad var fejlen?\"",
+          "Ret fejlen i n8n og kør workflowet igen."
+        ]
+      }
+    }
   }
 ]
