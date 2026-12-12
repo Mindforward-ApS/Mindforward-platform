@@ -13,7 +13,15 @@ export interface IndholdItem {
   id: string; kind: IndholdKind; t: string; d: string; area?: string;
   grundroller?: string[]; brancher?: string[]; stillinger?: string[];
   min?: number; prompt?: string; steps?: string[]; tip?: string; url?: string; meta?: string; date?: string; logo?: string; tools?: string[];
+  /** Skills: the steps (and optionally the tip) in each tool. */
+  perTool?: Partial<Record<Vaerktoej, { steps: string[]; tip?: string }>>;
+  /** Prompts: one line on where to use it in each tool. */
+  brug?: Partial<Record<Vaerktoej, string>>;
 }
+
+/** The tool the user picked in the onboarding; the Playbook adapts to it (Marco 2026-12-12). */
+export type Vaerktoej = "chatgpt" | "claude" | "copilot" | "gemini";
+const VAERKTOEJ_NAVN: Record<Vaerktoej, string> = { chatgpt: "ChatGPT", claude: "Claude", copilot: "Copilot", gemini: "Gemini" };
 
 const FILES = ["prompts", "skills", "connectors", "github", "youtube", "nyheder"] as const;
 
@@ -32,10 +40,22 @@ export const alleIndhold = cache((): IndholdItem[] => {
 });
 
 /** The user's target group from the onboarding profile. */
-export async function minMaalgruppe(db: PrismaClient, owner: { userId: string; organizationId: string }): Promise<Maalgruppe & { stillingNavn: string | null; brancheNavn: string | null }> {
-  const p = await db.onboardingProfile.findUnique({ where: { organizationId_userId: owner }, select: { brancheSlug: true, stillingSlug: true } });
+export async function minMaalgruppe(
+  db: PrismaClient,
+  owner: { userId: string; organizationId: string },
+): Promise<Maalgruppe & { stillingNavn: string | null; brancheNavn: string | null; vaerktoej: Vaerktoej | null; vaerktoejNavn: string | null }> {
+  const p = await db.onboardingProfile.findUnique({ where: { organizationId_userId: owner }, select: { brancheSlug: true, stillingSlug: true, track: { select: { key: true } } } });
   const s = findStilling(p?.stillingSlug);
-  return { branche: s?.branche.slug ?? p?.brancheSlug ?? null, stilling: s?.slug ?? null, grundrolle: s?.grundrolle ?? null, stillingNavn: s?.name ?? null, brancheNavn: s?.branche.name ?? null };
+  const v = p?.track ? (p.track.key.toLowerCase() as Vaerktoej) : null;
+  return {
+    branche: s?.branche.slug ?? p?.brancheSlug ?? null, stilling: s?.slug ?? null, grundrolle: s?.grundrolle ?? null, stillingNavn: s?.name ?? null, brancheNavn: s?.branche.name ?? null,
+    vaerktoej: v, vaerktoejNavn: v ? VAERKTOEJ_NAVN[v] : null,
+  };
+}
+
+/** Only what works in the user's tool (items without tools work in all). No tool chosen yet: everything. */
+export function iVaerktoej(items: IndholdItem[], v: Vaerktoej | null): IndholdItem[] {
+  return v ? items.filter((x) => !x.tools?.length || x.tools.includes(v)) : items;
 }
 
 /** Items that fit the user, best first (own stilling, then industry, then job type, then everyone). News newest first. */
@@ -57,5 +77,8 @@ export function medEksempler(items: IndholdItem[]): IndholdItem[] {
   return [...items, ...old];
 }
 
-/** Only the fields the pages show (no tags). */
-export const tilVisning = (x: IndholdItem) => ({ id: x.id, kind: x.kind, t: x.t, d: x.d, area: x.area, min: x.min, prompt: x.prompt, steps: x.steps, tip: x.tip, url: x.url, meta: x.meta, date: x.date, logo: x.logo });
+/** Only the fields the pages show (no tags), with the steps, tip and usage line for the user's tool. */
+export const tilVisning = (v: Vaerktoej | null) => (x: IndholdItem) => {
+  const pt = v ? x.perTool?.[v] : undefined;
+  return { id: x.id, kind: x.kind, t: x.t, d: x.d, area: x.area, min: x.min, prompt: x.prompt, steps: pt?.steps ?? x.steps, tip: pt?.tip ?? x.tip, brug: v ? x.brug?.[v] : undefined, url: x.url, meta: x.meta, date: x.date, logo: x.logo };
+};

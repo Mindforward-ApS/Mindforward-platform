@@ -23,7 +23,7 @@ export function Playbook({ mine: mineSum, alle: alleSum, job }: { mine: Summary;
         <div>
           <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">{scope === "Alle" ? "Hele Playbook" : "Din skræddersyede playbook"}</h2>
           <p className="mt-0.5 text-[13.5px] text-heading/60">
-            {job.stilling ? `Tilpasset dig som ${job.stilling.toLowerCase()} · ${job.branche}. ` : "Vælg dit job, så tilpasser vi Playbook til dit arbejde. "}
+            {job.stilling ? `Tilpasset dig som ${job.stilling.toLowerCase()} · ${job.branche}${job.vaerktoej ? ` · ${job.vaerktoej}` : ""}. ` : "Vælg dit job, så tilpasser vi Playbook til dit arbejde. "}
             <Link href="/konto/job" className="font-semibold text-heading hover:underline">{job.stilling ? "Skift job" : "Vælg job"}</Link>
           </p>
         </div>

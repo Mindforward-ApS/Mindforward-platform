@@ -22,9 +22,14 @@ Hver indholdsfil er et JSON-array af items i dette format (felter, der ikke pass
   "url": "https://...",                // GitHub/YouTube/Nyhed: rigtig, tjekket adresse
   "meta": "fx 'Officielt repo fra Anthropic · 12k stjerner' eller 'YouTube · 14 min · engelsk' eller 'OpenAI · 3. dec. 2026'",
   "date": "2026-12-03",                // Nyhed
-  "tools": ["chatgpt","claude","copilot"] // hvilke værktøjer det virker i (tom = alle)
+  "tools": ["chatgpt","claude","copilot"], // hvilke værktøjer det virker i (tom = alle)
+  "perTool": { "chatgpt": { "steps": ["..."], "tip": "..." }, "claude": {...}, "copilot": {...} }, // Skill: trin i hvert værktøj
+  "brug": { "chatgpt": "...", "claude": "...", "copilot": "..." } // Prompt: én linje om, hvor den bruges i værktøjet
 }
 ```
+
+Playbook tilpasser sig automatisk det værktøj, brugeren valgte i onboardingen: kun ting, der virker i værktøjet, vises,
+og skills/prompts vises med trin og brug-linje for netop det værktøj.
 
 Filer: prompts.json, skills.json, connectors.json, github.json, youtube.json, nyheder.json.
 

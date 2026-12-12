@@ -13,7 +13,7 @@ import type { PbItem, PbJob } from "./types";
 
 const INK = "var(--pf-201613)";
 
-function ItemBox({ x }: { x: PbItem }) {
+function ItemBox({ x, tool }: { x: PbItem; tool: string | null }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => { if (!x.prompt) return; try { await navigator.clipboard.writeText(x.prompt); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* not allowed */ } };
   const openLabel = x.kind === "GitHub" ? "Åbn på GitHub" : x.kind === "YouTube" ? "Se på YouTube" : x.kind === "Nyhed" ? "Læs nyheden" : x.kind === "Connector" ? "Læs om forbindelsen" : "Læs kilden";
@@ -32,6 +32,7 @@ function ItemBox({ x }: { x: PbItem }) {
         </ol>
       )}
       {x.prompt && <pre className="mt-4 whitespace-pre-wrap rounded-[10px] bg-[#f4f4f6] p-3.5 font-sans text-[13.5px] leading-relaxed text-heading/85">{x.prompt}</pre>}
+      {x.brug && tool && <p className="mt-3 text-[13px] text-heading/65"><b className="text-heading">I {tool}:</b> {x.brug}</p>}
       {x.tip && <p className="mt-3 text-[13px] text-heading/65"><b className="text-heading">Tip:</b> {x.tip}</p>}
       <div className="mt-auto flex flex-wrap gap-2.5 pt-4">
         {x.prompt && <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-4 text-[13.5px] font-semibold hover:bg-[#f7f7f8]">{copied ? <CheckIcon size={15} weight="bold" className="text-heading" /> : <CopyIcon size={15} />}{copied ? "Kopieret" : "Kopiér prompt"}</button>}
@@ -55,7 +56,7 @@ export function KategoriSide({ slug, mine, alle, job }: { slug: string; mine: Pb
         <div className="flex items-center gap-3.5">
           <div>
             <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.02em]">{c.t} <span className="text-[15px] font-medium text-heading/45">({items.length})</span></h1>
-            <p className="text-[13.5px] text-heading/60">{c.d} {scope === "Alle" || !job.stilling ? "Alle stillinger." : `Udvalgt til dig som ${job.stilling.toLowerCase()}.`}</p>
+            <p className="text-[13.5px] text-heading/60">{c.d} {scope === "Alle" || !job.stilling ? "Alle stillinger" : `Udvalgt til dig som ${job.stilling.toLowerCase()}`}{job.vaerktoej ? ` i ${job.vaerktoej}.` : "."}</p>
           </div>
         </div>
         <Tabs label="Vis" items={["Min stilling", "Alle"] as const} value={scope} onChange={setScope} />
@@ -63,7 +64,7 @@ export function KategoriSide({ slug, mine, alle, job }: { slug: string; mine: Pb
 
       {/* Every item in its own box with all its content; the boxes scroll inside, the page doesn't. */}
       <div className="mt-[clamp(10px,1.8vh,18px)] grid min-h-0 flex-1 auto-rows-max content-start gap-5 overflow-y-auto pb-1 [scrollbar-width:none] md:grid-cols-2">
-        {items.map((x) => <ItemBox key={x.id} x={x} />)}
+        {items.map((x) => <ItemBox key={x.id} x={x} tool={job.vaerktoej} />)}
         {items.length === 0 && <p className="col-span-full py-10 text-center text-[14px] text-heading/60">Intet her til din stilling endnu. Vælg Alle for at se resten.</p>}
       </div>
     </div>
