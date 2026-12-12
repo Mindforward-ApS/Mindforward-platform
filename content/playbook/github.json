@@ -1,0 +1,1864 @@
+[
+ {
+  "id": "g-anthropic-skills",
+  "kind": "GitHub",
+  "t": "Anthropics officielle skills-samling",
+  "d": "Færdige skills, der lærer Claude at lave Excel-ark, Word-dokumenter, præsentationer og PDF'er i god kvalitet.",
+  "area": "Skills",
+  "grundroller": [],
+  "brancher": [],
+  "tip": "Mange af disse skills er allerede slået til i Claude; åbn mappen 'skills' for at se, hvad hver enkelt kan, og bed Claude bruge den ved navn.",
+  "url": "https://github.com/anthropics/skills",
+  "meta": "Officielt repo fra Anthropic · 207k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-anthropic-skill-xlsx",
+  "kind": "GitHub",
+  "t": "Skill: Claude laver rigtige Excel-ark",
+  "d": "Lærer Claude at bygge Excel-filer med formler, formatering og flere faner, som du kan åbne direkte i Excel.",
+  "area": "Data",
+  "grundroller": [
+   "oekonomi",
+   "analyse",
+   "administration",
+   "indkoeb"
+  ],
+  "brancher": [],
+  "tip": "Skriv fx 'Lav et Excel-budget med en fane pr. måned og summer nederst' i Claude, så bruges skillen automatisk.",
+  "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+  "meta": "Officielt repo fra Anthropic · 207k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-anthropic-skill-pptx",
+  "kind": "GitHub",
+  "t": "Skill: Claude laver PowerPoint-præsentationer",
+  "d": "Lærer Claude at lave en færdig .pptx-præsentation ud fra dine noter, som du kan rette videre i PowerPoint.",
+  "area": "Præsentationer",
+  "grundroller": [
+   "leder",
+   "saelger",
+   "marketing",
+   "projektleder",
+   "undervisning"
+  ],
+  "brancher": [],
+  "tip": "Indsæt dine stikord og skriv 'Lav 8 slides til ledermødet'; hent filen og ret farver til jeres skabelon bagefter.",
+  "url": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+  "meta": "Officielt repo fra Anthropic · 207k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-anthropic-skill-docx",
+  "kind": "GitHub",
+  "t": "Skill: Claude skriver Word-dokumenter",
+  "d": "Lærer Claude at lave og redigere Word-filer med overskrifter, tabeller og sporede ændringer.",
+  "area": "Dokumenter",
+  "grundroller": [
+   "administration",
+   "jura",
+   "kommunikation",
+   "hr"
+  ],
+  "brancher": [],
+  "tip": "Upload et udkast og bed om rettelser 'med sporede ændringer', så du kan godkende dem én ad gangen i Word.",
+  "url": "https://github.com/anthropics/skills/tree/main/skills/docx",
+  "meta": "Officielt repo fra Anthropic · 207k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-anthropic-skill-brand",
+  "kind": "GitHub",
+  "t": "Skill: hold jeres brand i alt, Claude laver",
+  "d": "En skabelon til at beskrive jeres farver, skrifttyper og tone, så Claude bruger dem i alle dokumenter og slides.",
+  "area": "Brand",
+  "grundroller": [
+   "marketing",
+   "design",
+   "kommunikation"
+  ],
+  "brancher": [],
+  "tip": "Kopiér skabelonen, udfyld den med jeres egne farvekoder og tone, og læg den ind som skill i Claude.",
+  "url": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
+  "meta": "Officielt repo fra Anthropic · 207k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-anthropic-skill-internal-comms",
+  "kind": "GitHub",
+  "t": "Skill: interne nyhedsbreve og statusopdateringer",
+  "d": "Hjælper Claude med at skrive interne mails, statusrapporter og nyhedsbreve i et fast, letlæst format.",
+  "area": "Kommunikation",
+  "grundroller": [
+   "kommunikation",
+   "leder",
+   "hr",
+   "projektleder"
+  ],
+  "brancher": [],
+  "tip": "Giv Claude dine stikord fra ugen og bed om 'en intern statusopdatering'; ret navne og tal, før du sender.",
+  "url": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+  "meta": "Officielt repo fra Anthropic · 207k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp",
+  "kind": "GitHub",
+  "t": "Plugins til kontorarbejde fra Anthropic",
+  "d": "Færdige pakker med skills til salg, kundeservice, økonomi, jura, HR, marketing og drift, lavet til Claude Cowork.",
+  "area": "Skills",
+  "grundroller": [],
+  "brancher": [],
+  "tip": "Find mappen for din afdeling og læs listen over skills; i Claude Cowork kan pakken installeres med ét klik.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-sales",
+  "kind": "GitHub",
+  "t": "Salgs-plugin: mødeforberedelse, opfølgning og pipeline",
+  "d": "Skills der forbereder salgsmøder, opsummerer opkald, skriver opfølgningsmails og gennemgår din pipeline.",
+  "area": "Salg",
+  "grundroller": [
+   "saelger",
+   "leder"
+  ],
+  "brancher": [],
+  "tip": "Start med 'call-prep' før dit næste kundemøde: giv Claude firmanavnet og mødets formål, ikke fortrolige tal.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/sales",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-support",
+  "kind": "GitHub",
+  "t": "Kundeservice-plugin: svarudkast og sortering af henvendelser",
+  "d": "Skills der sorterer henvendelser, skriver svarudkast, laver vidensartikler og håndterer eskaleringer.",
+  "area": "Kundeservice",
+  "grundroller": [
+   "kundeservice"
+  ],
+  "brancher": [],
+  "tip": "Brug 'draft-response' på en henvendelse, hvor du har fjernet kundens navn og kontaktoplysninger.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/customer-support",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-finance",
+  "kind": "GitHub",
+  "t": "Økonomi-plugin: afstemning, månedsafslutning og afvigelser",
+  "d": "Skills til bankafstemning, posteringer, månedsafslutning og forklaring af budgetafvigelser.",
+  "area": "Økonomi",
+  "grundroller": [
+   "oekonomi",
+   "leder"
+  ],
+  "brancher": [
+   "revision",
+   "finans"
+  ],
+  "tip": "Prøv 'variance-analysis' på et anonymiseret regneark med budget og realiseret; tjek altid tallene selv bagefter.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/finance",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-legal",
+  "kind": "GitHub",
+  "t": "Jura-plugin: kontrakter, NDA'er og compliance",
+  "d": "Skills der gennemgår kontrakter, sorterer NDA'er, vurderer juridisk risiko og tjekker compliance.",
+  "area": "Jura",
+  "grundroller": [
+   "jura",
+   "leder",
+   "indkoeb"
+  ],
+  "brancher": [
+   "advokat"
+  ],
+  "tip": "Brug 'review-contract' som første gennemlæsning, men lad altid en jurist vurdere resultatet, og husk at det er bygget til amerikansk ret.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/legal",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-hr",
+  "kind": "GitHub",
+  "t": "HR-plugin: jobsamtaler, onboarding og medarbejdersamtaler",
+  "d": "Skills til samtaleforberedelse, onboardingplaner, tilbudsbreve, medarbejderudvikling og personalerapporter.",
+  "area": "HR",
+  "grundroller": [
+   "hr",
+   "leder"
+  ],
+  "brancher": [
+   "rekruttering"
+  ],
+  "tip": "Start med 'interview-prep': giv Claude jobopslaget, aldrig kandidatens CV med navn og personnummer.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/human-resources",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-marketing",
+  "kind": "GitHub",
+  "t": "Marketing-plugin: kampagner, indhold og SEO",
+  "d": "Skills der planlægger kampagner, skriver indhold og mailforløb, laver konkurrentanalyser og SEO-tjek.",
+  "area": "Marketing",
+  "grundroller": [
+   "marketing",
+   "kommunikation"
+  ],
+  "brancher": [
+   "marketing"
+  ],
+  "tip": "Brug 'campaign-plan' med jeres målgruppe og budget som udgangspunkt, og bed om en plan for de næste 4 uger.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/marketing",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-operations",
+  "kind": "GitHub",
+  "t": "Drifts-plugin: procesbeskrivelser, leverandørtjek og status",
+  "d": "Skills til procesbeskrivelser, kapacitetsplaner, risikovurderinger, leverandørvurderinger og statusrapporter.",
+  "area": "Drift",
+  "grundroller": [
+   "projektleder",
+   "logistik",
+   "indkoeb",
+   "administration"
+  ],
+  "brancher": [],
+  "tip": "Bed 'process-doc' om at gøre dine stikord om en arbejdsgang til en trin-for-trin vejledning, kolleger kan følge.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/operations",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-small-business",
+  "kind": "GitHub",
+  "t": "Plugin til små virksomheder: hele kontoret i én pakke",
+  "d": "Over 40 skills til ejere af små virksomheder: rykkere, løn, likviditet, tilbud, jobopslag, anmeldelser og indkøb.",
+  "area": "Ledelse",
+  "grundroller": [
+   "leder",
+   "administration",
+   "oekonomi"
+  ],
+  "brancher": [
+   "haandvaerk",
+   "engroshandel",
+   "administration"
+  ],
+  "tip": "Start med 'monday-brief' eller 'cash-flow-snapshot'; skillsene er amerikanske, så tjek moms- og skatteregler selv.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-data",
+  "kind": "GitHub",
+  "t": "Data-plugin: analyse, grafer og dashboards",
+  "d": "Skills der udforsker data, laver grafer, bygger dashboards og tjekker, om tallene hænger sammen.",
+  "area": "Data",
+  "grundroller": [
+   "analyse",
+   "oekonomi",
+   "leder"
+  ],
+  "brancher": [],
+  "tip": "Upload en CSV-fil og skriv 'explore-data': så får du et overblik over tallene, før du beder om grafer.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/data",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-kwp-product",
+  "kind": "GitHub",
+  "t": "Produkt-plugin: krav, roadmap og sprintplanlægning",
+  "d": "Skills der skriver kravspecifikationer, opdaterer roadmaps, planlægger sprints og opsummerer brugerinterview.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder",
+   "it"
+  ],
+  "brancher": [
+   "it-software"
+  ],
+  "stillinger": [
+   "it-software--produktejer",
+   "it-software--projektleder"
+  ],
+  "tip": "Giv 'write-spec' en kort beskrivelse af behovet, og få et udkast til en kravspecifikation, teamet kan kommentere på.",
+  "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management",
+  "meta": "Officielt repo fra Anthropic · 38k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-anthropic-financial-services",
+  "kind": "GitHub",
+  "t": "Claude til finans: analyse, fonde og regnskab",
+  "d": "Anthropics pakker til finansfolk med skills til regnskabsanalyse, aktieanalyse, fondsadministration og drift.",
+  "area": "Finans",
+  "grundroller": [
+   "oekonomi",
+   "analyse",
+   "leder"
+  ],
+  "brancher": [
+   "finans",
+   "revision"
+  ],
+  "stillinger": [
+   "finans--risikoanalytiker",
+   "finans--controller",
+   "revision--revisor"
+  ],
+  "tip": "Læs README'en for at se, hvilke pakker der passer til jer; brug offentlige regnskaber, aldrig kundedata.",
+  "url": "https://github.com/anthropics/financial-services",
+  "meta": "Officielt repo fra Anthropic · 42k stjerner · opdateret nov. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-anthropic-healthcare",
+  "kind": "GitHub",
+  "t": "Claude til sundhed: forskning og dokumenter",
+  "d": "Anthropics sundhedspakke med søgning i PubMed og hjælp til at udtrække tekst fra dokumenter.",
+  "area": "Sundhed",
+  "grundroller": [
+   "sundhed",
+   "leder"
+  ],
+  "brancher": [
+   "sundhed"
+  ],
+  "stillinger": [
+   "sundhed--laege",
+   "sundhed--praksisejer"
+  ],
+  "tip": "Pakken er lavet til USA; brug den især til PubMed-søgning og aldrig til patientoplysninger.",
+  "url": "https://github.com/anthropics/healthcare",
+  "meta": "Officielt repo fra Anthropic · 476 stjerner · opdateret nov. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-prompt-tutorial",
+  "kind": "GitHub",
+  "t": "Anthropics gratis kursus i at skrive gode prompts",
+  "d": "Et trin-for-trin kursus i at skrive bedre prompts, med øvelser fra den simple start til avancerede teknikker.",
+  "area": "Kurser",
+  "grundroller": [],
+  "brancher": [],
+  "tip": "Læs kapitlerne som almindelig tekst på GitHub og afprøv eksemplerne direkte i Claude; du behøver ikke kode.",
+  "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+  "meta": "Officielt kursus fra Anthropic · 40k stjerner · opdateret aug. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-claude-cookbooks",
+  "kind": "GitHub",
+  "t": "Claude-opskrifter: eksempler på rigtige opgaver",
+  "d": "Anthropics samling af eksempler på fx resuméer, udtræk fra PDF'er, klassificering og agenter.",
+  "area": "Eksempler",
+  "grundroller": [
+   "it",
+   "analyse"
+  ],
+  "brancher": [],
+  "tip": "Kig i mappen 'capabilities' for idéer til, hvad I kan automatisere, og giv eksemplet videre til jeres IT.",
+  "url": "https://github.com/anthropics/claude-cookbooks",
+  "meta": "Officielt repo fra Anthropic · 56k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-openai-cookbook",
+  "kind": "GitHub",
+  "t": "OpenAI Cookbook: eksempler og guides",
+  "d": "OpenAIs officielle eksempler på, hvordan man bruger ChatGPT-modellerne til tekst, data, billeder og agenter.",
+  "area": "Eksempler",
+  "grundroller": [
+   "it",
+   "analyse"
+  ],
+  "brancher": [],
+  "tip": "Brug oversigten på forsiden til at finde et eksempel, der ligner jeres opgave, og vis det til jeres IT.",
+  "url": "https://github.com/openai/openai-cookbook",
+  "meta": "Officielt repo fra OpenAI · 78k stjerner · opdateret dec. 2026",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "g-ms-genai-beginners",
+  "kind": "GitHub",
+  "t": "Microsofts gratis kursus: generativ AI for begyndere",
+  "d": "21 lektioner fra Microsoft om, hvad generativ AI er, hvordan man skriver prompts, og hvad man skal passe på.",
+  "area": "Kurser",
+  "grundroller": [],
+  "brancher": [],
+  "tip": "Spring kodedelene over; de første lektioner om prompts og ansvarlig AI giver mening for alle.",
+  "url": "https://github.com/microsoft/generative-ai-for-beginners",
+  "meta": "Officielt kursus fra Microsoft · 125k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-ms-ai-for-beginners",
+  "kind": "GitHub",
+  "t": "Microsofts kursus: AI for alle på 12 uger",
+  "d": "Et gratis kursus i, hvordan kunstig intelligens virker, med 24 lektioner og quizzer.",
+  "area": "Kurser",
+  "grundroller": [
+   "undervisning",
+   "it",
+   "analyse"
+  ],
+  "brancher": [
+   "undervisning"
+  ],
+  "stillinger": [
+   "undervisning--laerer-underviser",
+   "undervisning--it-koordinator"
+  ],
+  "tip": "God baggrund for undervisere, der skal forklare AI; brug quizzerne som inspiration til egne forløb.",
+  "url": "https://github.com/microsoft/AI-For-Beginners",
+  "meta": "Officielt kursus fra Microsoft · 72k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-ms-agents-beginners",
+  "kind": "GitHub",
+  "t": "Microsofts kursus: AI-agenter for begyndere",
+  "d": "18 lektioner om, hvad AI-agenter er, og hvordan de kan løse opgaver i flere trin på egen hånd.",
+  "area": "Kurser",
+  "grundroller": [
+   "it",
+   "projektleder",
+   "analyse",
+   "leder"
+  ],
+  "brancher": [],
+  "tip": "Læs de første lektioner for at forstå, hvad en agent kan og ikke kan, før I køber et agent-værktøj.",
+  "url": "https://github.com/microsoft/ai-agents-for-beginners",
+  "meta": "Officielt kursus fra Microsoft · 83k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-prompt-eng-guide",
+  "kind": "GitHub",
+  "t": "Prompt Engineering Guide",
+  "d": "En stor, gratis guide til prompt-teknikker med forklaringer og eksempler på hver teknik.",
+  "area": "Kurser",
+  "grundroller": [
+   "analyse",
+   "it",
+   "undervisning",
+   "kommunikation"
+  ],
+  "brancher": [],
+  "tip": "Læs afsnittet 'Techniques' og prøv én teknik ad gangen på en opgave, du kender godt.",
+  "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+  "meta": "Fællesskab · 81k stjerner · opdateret mar. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-prompts-chat",
+  "kind": "GitHub",
+  "t": "Prompts.chat: verdens største promptsamling",
+  "d": "Tusindvis af gratis prompts til alt fra mails og møder til rollespil og træning, delt af brugere.",
+  "area": "Prompts",
+  "grundroller": [],
+  "brancher": [],
+  "tip": "Find en prompt, oversæt den til dansk, og tilpas den til jeres situation, før du bruger den.",
+  "url": "https://github.com/f/prompts.chat",
+  "meta": "Fællesskab · 180k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-pnp-copilot-prompts",
+  "kind": "GitHub",
+  "t": "Prompts til Microsoft 365 Copilot",
+  "d": "Eksempler på prompts til Copilot i Outlook, Teams, Word, Excel og PowerPoint, samlet af Microsofts fællesskab.",
+  "area": "Prompts",
+  "grundroller": [],
+  "brancher": [],
+  "tip": "Åbn mappen 'samples' og find prompts til det program, du sidder i; kopier og ret dem til dansk.",
+  "url": "https://github.com/pnp/copilot-prompts",
+  "meta": "Microsoft-fællesskab (PnP) · 926 stjerner · opdateret dec. 2026",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "g-copilot-prompts-library",
+  "kind": "GitHub",
+  "t": "600 Copilot-prompts sorteret efter afdeling",
+  "d": "Et bibliotek med over 600 prompts til Microsoft 365 Copilot, sorteret efter program og afdeling.",
+  "area": "Prompts",
+  "grundroller": [
+   "administration",
+   "saelger",
+   "hr",
+   "oekonomi",
+   "projektleder",
+   "marketing"
+  ],
+  "brancher": [],
+  "tip": "Gå til mappen 'prompts' og vælg din afdeling; start med tre prompts, du kan bruge hver uge.",
+  "url": "https://github.com/kesslernity/awesome-microsoft-copilot-prompts",
+  "meta": "Fællesskab · 605 stjerner · opdateret dec. 2026",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "g-fabric",
+  "kind": "GitHub",
+  "t": "Fabric: over 200 færdige 'mønstre' til AI",
+  "d": "En stor samling af gennemarbejdede prompts til fx at opsummere, finde pointer, skrive bedre og analysere.",
+  "area": "Prompts",
+  "grundroller": [
+   "kommunikation",
+   "analyse",
+   "it"
+  ],
+  "brancher": [],
+  "tip": "Selve værktøjet kræver lidt teknik, men prompts i mappen 'patterns' kan kopieres direkte ind i enhver chat.",
+  "url": "https://github.com/danielmiessler/Fabric",
+  "meta": "Fællesskab · 45k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-awesome-claude-skills",
+  "kind": "GitHub",
+  "t": "Kurateret liste over Claude-skills",
+  "d": "En stor, sorteret liste over skills til Claude inden for dokumenter, data, marketing, salg og meget mere.",
+  "area": "Skills",
+  "grundroller": [
+   "it",
+   "marketing",
+   "analyse",
+   "saelger"
+  ],
+  "brancher": [],
+  "tip": "Brug listen til inspiration, men installér kun skills fra kilder, din IT har godkendt.",
+  "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+  "meta": "Fællesskab · 81k stjerner · opdateret sep. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-marketingskills",
+  "kind": "GitHub",
+  "t": "Marketing-skills: copywriting, SEO og konvertering",
+  "d": "Over 30 gennemarbejdede marketing-skills til fx landingssider, SEO, annoncer, e-mails og A/B-test.",
+  "area": "Marketing",
+  "grundroller": [
+   "marketing",
+   "kommunikation",
+   "design"
+  ],
+  "brancher": [
+   "marketing"
+  ],
+  "stillinger": [
+   "marketing--tekstforfatter",
+   "marketing--performance-annonce-specialist",
+   "marketing--some-specialist"
+  ],
+  "tip": "Start med 'copywriting' eller 'seo-audit' og giv Claude adressen på jeres egen side.",
+  "url": "https://github.com/coreyhaines31/marketingskills",
+  "meta": "Fællesskab · 66k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-awesome-copilot",
+  "kind": "GitHub",
+  "t": "Awesome Copilot: instruktioner og agenter til GitHub Copilot",
+  "d": "GitHubs egen samling af instruktioner, agenter og skills, der gør GitHub Copilot bedre til kodeopgaver.",
+  "area": "Udvikling",
+  "grundroller": [
+   "it"
+  ],
+  "brancher": [
+   "it-software"
+  ],
+  "stillinger": [
+   "it-software--udvikler",
+   "marketing--webudvikler"
+  ],
+  "tip": "Til udviklere: kopier en instruktionsfil ind i jeres projekt, så Copilot følger jeres regler.",
+  "url": "https://github.com/github/awesome-copilot",
+  "meta": "Officielt repo fra GitHub · 42k stjerner · opdateret dec. 2026",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "g-copilot-studio-samples",
+  "kind": "GitHub",
+  "t": "Eksempler på agenter i Copilot Studio",
+  "d": "Microsofts eksempler på agenter bygget i Copilot Studio, fx til spørgsmål om personalehåndbog og IT-hjælp.",
+  "area": "Agenter",
+  "grundroller": [
+   "it",
+   "administration",
+   "projektleder"
+  ],
+  "brancher": [],
+  "tip": "Find et eksempel, der ligner jeres behov, og tag det med, når I taler med jeres Microsoft-partner.",
+  "url": "https://github.com/microsoft/CopilotStudioSamples",
+  "meta": "Officielt repo fra Microsoft · 811 stjerner · opdateret dec. 2026",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "g-mcp-servers",
+  "kind": "GitHub",
+  "t": "Officielle MCP-forbindelser til AI",
+  "d": "Referencesamlingen af MCP-servere, der kobler AI til filer, databaser, web og andre systemer.",
+  "area": "Forbindelser",
+  "grundroller": [
+   "it"
+  ],
+  "brancher": [],
+  "tip": "Brug listen som tjekliste: findes der en officiel forbindelse til jeres system, så vælg den frem for en uofficiel.",
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "meta": "Officielt MCP-projekt · 93k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-awesome-mcp-servers",
+  "kind": "GitHub",
+  "t": "Kæmpe liste over MCP-forbindelser",
+  "d": "Tusindvis af forbindelser, der lader AI arbejde med fx CRM, regnskab, kalender og projektværktøjer.",
+  "area": "Forbindelser",
+  "grundroller": [
+   "it",
+   "analyse"
+  ],
+  "brancher": [],
+  "tip": "Søg på jeres systems navn (fx HubSpot eller Outlook), og lad IT vurdere sikkerheden, før noget kobles på.",
+  "url": "https://github.com/punkpeye/awesome-mcp-servers",
+  "meta": "Fællesskab · 99k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-microsoft-mcp",
+  "kind": "GitHub",
+  "t": "Microsofts officielle MCP-forbindelser",
+  "d": "Microsofts katalog over officielle forbindelser, der kobler AI til Microsoft-tjenester.",
+  "area": "Forbindelser",
+  "grundroller": [
+   "it",
+   "administration"
+  ],
+  "brancher": [],
+  "tip": "Brug Microsofts egne forbindelser frem for fællesskabets, når I vil koble AI til jeres Microsoft-miljø.",
+  "url": "https://github.com/microsoft/mcp",
+  "meta": "Officielt repo fra Microsoft · 3,9k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "g-ms365-mcp",
+  "kind": "GitHub",
+  "t": "Forbind Claude med Outlook, kalender og OneDrive",
+  "d": "Lader Claude læse og skrive i Microsoft 365: mail, kalender, filer, Excel og To Do.",
+  "area": "Forbindelser",
+  "grundroller": [
+   "administration",
+   "leder",
+   "projektleder",
+   "it"
+  ],
+  "brancher": [],
+  "tip": "Skal sættes op af IT med jeres egne Microsoft-tilladelser; start med kun at give læseadgang.",
+  "url": "https://github.com/Softeria/ms-365-mcp-server",
+  "meta": "Fællesskab · 1,2k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-google-workspace-mcp",
+  "kind": "GitHub",
+  "t": "Forbind AI med Gmail, Kalender, Docs og Drev",
+  "d": "Lader AI arbejde i Google Workspace: mails, kalender, Docs, Sheets, Slides og Drev.",
+  "area": "Forbindelser",
+  "grundroller": [
+   "administration",
+   "leder",
+   "saelger",
+   "it"
+  ],
+  "brancher": [],
+  "tip": "Bed IT sætte det op med de færrest mulige rettigheder, og prøv det af på en testkonto først.",
+  "url": "https://github.com/taylorwilsdon/google_workspace_mcp",
+  "meta": "Fællesskab · 3,7k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-slack-mcp",
+  "kind": "GitHub",
+  "t": "Forbind AI med Slack",
+  "d": "Lader AI læse og opsummere Slack-kanaler og tråde, så du hurtigt kan indhente det, du har misset.",
+  "area": "Forbindelser",
+  "grundroller": [
+   "kommunikation",
+   "projektleder",
+   "it"
+  ],
+  "brancher": [],
+  "tip": "Brug det til 'opsummér kanalen fra i går'; tjek med IT, hvilke kanaler AI må læse.",
+  "url": "https://github.com/korotovsky/slack-mcp-server",
+  "meta": "Fællesskab · 1,9k stjerner · opdateret jul. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-notion-mcp",
+  "kind": "GitHub",
+  "t": "Notions officielle forbindelse til AI",
+  "d": "Lader AI søge i, læse og opdatere jeres sider og databaser i Notion.",
+  "area": "Forbindelser",
+  "grundroller": [
+   "projektleder",
+   "administration",
+   "it"
+  ],
+  "brancher": [],
+  "tip": "Del kun de Notion-sider med forbindelsen, som AI faktisk skal bruge.",
+  "url": "https://github.com/makenotion/notion-mcp-server",
+  "meta": "Officielt repo fra Notion · 4,7k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-zapier-mcp",
+  "kind": "GitHub",
+  "t": "Zapier MCP: AI-adgang til tusindvis af apps",
+  "d": "Zapiers officielle forbindelse, der lader AI udføre handlinger i tusindvis af apps, fx CRM, regneark og mail.",
+  "area": "Forbindelser",
+  "grundroller": [
+   "administration",
+   "saelger",
+   "marketing",
+   "it"
+  ],
+  "brancher": [],
+  "tip": "Kræver en Zapier-konto; vælg kun de få handlinger, AI skal kunne, fx 'opret lead i CRM'.",
+  "url": "https://github.com/zapier/mcp",
+  "meta": "Officielt repo fra Zapier · 469 stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude",
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "g-github-mcp",
+  "kind": "GitHub",
+  "t": "GitHubs officielle forbindelse til AI",
+  "d": "Lader AI læse sager, pull requests og kode på GitHub, så udviklere og projektledere får hurtigere overblik.",
+  "area": "Forbindelser",
+  "grundroller": [
+   "it",
+   "projektleder"
+  ],
+  "brancher": [
+   "it-software"
+  ],
+  "stillinger": [
+   "it-software--udvikler",
+   "it-software--projektleder",
+   "it-software--produktejer"
+  ],
+  "tip": "Godt til projektledere: bed AI om 'en status over åbne sager i denne uge' i stedet for at klikke rundt.",
+  "url": "https://github.com/github/github-mcp-server",
+  "meta": "Officielt repo fra GitHub · 35k stjerner · opdateret dec. 2026",
+  "tools": [
+   "claude",
+   "copilot"
+  ]
+ },
+ {
+  "id": "g-n8n",
+  "kind": "GitHub",
+  "t": "n8n: byg automatiseringer med AI uden kode",
+  "d": "Et visuelt værktøj, hvor man trækker kasser sammen til automatiske arbejdsgange, fx mail til CRM med AI-resumé.",
+  "area": "Automatisering",
+  "grundroller": [
+   "it",
+   "administration",
+   "projektleder"
+  ],
+  "brancher": [],
+  "tip": "Brug n8n's cloud-version til at prøve; start med én lille, kedelig opgave, der tager tid hver uge.",
+  "url": "https://github.com/n8n-io/n8n",
+  "meta": "Open source-værktøj · 214k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-n8n-templates",
+  "kind": "GitHub",
+  "t": "280 færdige n8n-skabeloner",
+  "d": "Gratis skabeloner til fx Gmail, Slack, Google Sheets og AI-resuméer, klar til at importere i n8n.",
+  "area": "Automatisering",
+  "grundroller": [
+   "administration",
+   "marketing",
+   "saelger",
+   "kundeservice"
+  ],
+  "brancher": [],
+  "tip": "Find en skabelon, der ligner jeres opgave, og importér den i n8n i stedet for at starte fra bunden.",
+  "url": "https://github.com/enescingoz/awesome-n8n-templates",
+  "meta": "Fællesskab · 27k stjerner · opdateret sep. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-dify",
+  "kind": "GitHub",
+  "t": "Dify: byg egne AI-assistenter visuelt",
+  "d": "Et værktøj til at bygge chatbots og AI-arbejdsgange, der kan svare ud fra jeres egne dokumenter.",
+  "area": "Agenter",
+  "grundroller": [
+   "it",
+   "kundeservice"
+  ],
+  "brancher": [],
+  "tip": "Godt til en intern FAQ-bot; start med offentlige dokumenter som jeres hjemmeside og prislister.",
+  "url": "https://github.com/langgenius/dify",
+  "meta": "Open source-værktøj · 163k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-anything-llm",
+  "kind": "GitHub",
+  "t": "AnythingLLM: chat med jeres egne dokumenter",
+  "d": "Et skrivebordsprogram, hvor du kan stille spørgsmål til jeres egne PDF'er og dokumenter med AI.",
+  "area": "Dokumenter",
+  "grundroller": [
+   "it",
+   "analyse",
+   "administration"
+  ],
+  "brancher": [],
+  "tip": "Kan køre lokalt på din computer; spørg IT, før du lægger fortrolige dokumenter ind.",
+  "url": "https://github.com/Mintplex-Labs/anything-llm",
+  "meta": "Open source-værktøj · 69k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-markitdown",
+  "kind": "GitHub",
+  "t": "MarkItDown: gør Office-filer klar til AI",
+  "d": "Microsofts værktøj, der omdanner Word, Excel, PowerPoint og PDF til ren tekst, som AI læser bedst.",
+  "area": "Dokumenter",
+  "grundroller": [
+   "administration",
+   "analyse",
+   "it",
+   "oekonomi"
+  ],
+  "brancher": [],
+  "tip": "Bed IT installere det; nyttigt når en stor fil ikke vil læses ordentligt af AI.",
+  "url": "https://github.com/microsoft/markitdown",
+  "meta": "Officielt repo fra Microsoft · 201k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-buzz",
+  "kind": "GitHub",
+  "t": "Buzz: skriv lydoptagelser ud på din egen computer",
+  "d": "Et gratis program, der laver tekst ud fra lydfiler og møder uden at sende lyden på nettet; kan dansk.",
+  "area": "Møder",
+  "grundroller": [
+   "kommunikation",
+   "administration",
+   "hr",
+   "analyse"
+  ],
+  "brancher": [
+   "medier",
+   "organisationer"
+  ],
+  "stillinger": [
+   "medier--journalist",
+   "organisationer--politisk-konsulent-analytiker"
+  ],
+  "tip": "Spørg altid deltagerne, før du optager; vælg en større model i indstillingerne for bedre dansk.",
+  "url": "https://github.com/chidiwilliams/buzz",
+  "meta": "Open source-program · 23k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-stirling-pdf",
+  "kind": "GitHub",
+  "t": "Stirling PDF: alt hvad du skal gøre med PDF'er",
+  "d": "Flet, opdel, komprimér, underskriv og lav tekstgenkendelse på PDF'er, uden at sende dem til ukendte sider.",
+  "area": "Dokumenter",
+  "grundroller": [
+   "administration",
+   "jura",
+   "oekonomi"
+  ],
+  "brancher": [],
+  "tip": "Lad IT sætte en intern udgave op, så ingen skal uploade kontrakter til gratis PDF-sider på nettet.",
+  "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "meta": "Open source-værktøj · 99k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-paperless-ngx",
+  "kind": "GitHub",
+  "t": "Paperless-ngx: scan, sorter og find papirer",
+  "d": "Et dokumentarkiv, der scanner, læser og sorterer bilag og breve, så de kan søges frem på sekunder.",
+  "area": "Dokumenter",
+  "grundroller": [
+   "administration",
+   "oekonomi"
+  ],
+  "brancher": [
+   "revision",
+   "administration",
+   "advokat"
+  ],
+  "stillinger": [
+   "revision--bogholder",
+   "administration--bogholder",
+   "advokat--juridisk-sekretaer"
+  ],
+  "tip": "Godt til bilag og indgående post; start med én type dokument, fx leverandørfakturaer.",
+  "url": "https://github.com/paperless-ngx/paperless-ngx",
+  "meta": "Open source-værktøj · 49k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-presidio",
+  "kind": "GitHub",
+  "t": "Presidio: fjern personoplysninger før AI",
+  "d": "Finder og skjuler navne, telefonnumre, kontonumre og andre personoplysninger i tekst.",
+  "area": "Databeskyttelse",
+  "grundroller": [
+   "jura",
+   "sundhed",
+   "it",
+   "hr"
+  ],
+  "brancher": [
+   "sundhed",
+   "finans",
+   "offentlig",
+   "advokat"
+  ],
+  "stillinger": [
+   "finans--compliance-medarbejder",
+   "offentlig--sagsbehandler"
+  ],
+  "tip": "Lad IT bygge det ind som et filter; i sundhed må patientoplysninger stadig aldrig i AI, selv efter filtrering.",
+  "url": "https://github.com/data-privacy-stack/presidio",
+  "meta": "Open source (oprindeligt fra Microsoft) · 12k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-languagetool",
+  "kind": "GitHub",
+  "t": "LanguageTool: stave- og grammatiktjek",
+  "d": "Et gratis stave- og grammatiktjek til over 25 sprog, inkl. dansk, som kan bruges i browser og Word.",
+  "area": "Skrivning",
+  "grundroller": [
+   "kommunikation",
+   "administration",
+   "marketing",
+   "undervisning"
+  ],
+  "brancher": [],
+  "tip": "Brug browserudvidelsen som et sidste tjek af tekster, AI har skrevet; dansk understøttes, men mere enkelt end engelsk.",
+  "url": "https://github.com/languagetool-org/languagetool",
+  "meta": "Open source-værktøj · 15k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-metabase",
+  "kind": "GitHub",
+  "t": "Metabase: dashboards uden kode",
+  "d": "Et værktøj, hvor alle kan lave grafer og dashboards ud fra virksomhedens data ved at klikke og spørge.",
+  "area": "Data",
+  "grundroller": [
+   "analyse",
+   "leder",
+   "oekonomi"
+  ],
+  "brancher": [],
+  "tip": "Bed IT koble det på jeres data; derefter kan du selv lave et dashboard over fx salg pr. måned.",
+  "url": "https://github.com/metabase/metabase",
+  "meta": "Open source-værktøj · 51k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-data-formulator",
+  "kind": "GitHub",
+  "t": "Data Formulator: lav grafer ved at beskrive dem",
+  "d": "Microsofts AI-værktøj, hvor du uploader et regneark og beskriver den graf, du vil se.",
+  "area": "Data",
+  "grundroller": [
+   "analyse",
+   "oekonomi",
+   "marketing"
+  ],
+  "brancher": [],
+  "tip": "Upload et anonymiseret Excel-ark og skriv fx 'vis omsætning pr. kvartal fordelt på region'.",
+  "url": "https://github.com/microsoft/data-formulator",
+  "meta": "Officielt repo fra Microsoft · 18k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-gpt-researcher",
+  "kind": "GitHub",
+  "t": "GPT Researcher: AI der laver research-rapporter",
+  "d": "Et værktøj, der søger på nettet og skriver en rapport med kilder om et emne, du vælger.",
+  "area": "Research",
+  "grundroller": [
+   "analyse",
+   "leder"
+  ],
+  "brancher": [
+   "raadgivning"
+  ],
+  "stillinger": [
+   "raadgivning--konsulent",
+   "raadgivning--analytiker"
+  ],
+  "tip": "Brug det til første overblik over et marked; tjek altid kilderne, før du bruger tallene over for kunder.",
+  "url": "https://github.com/assafelovic/gpt-researcher",
+  "meta": "Fællesskab · 31k stjerner · opdateret nov. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-euroeval",
+  "kind": "GitHub",
+  "t": "EuroEval: hvilken AI er bedst til dansk?",
+  "d": "En målestok, der tester AI-modeller på europæiske sprog, så man kan se, hvilke der klarer dansk bedst.",
+  "area": "AI-valg",
+  "grundroller": [
+   "it",
+   "analyse",
+   "leder"
+  ],
+  "brancher": [
+   "it-software"
+  ],
+  "tip": "Se resultaterne på projektets hjemmeside (linket i README), før I vælger model til danske opgaver.",
+  "url": "https://github.com/EuroEval/EuroEval",
+  "meta": "Europæisk forskningsprojekt · 206 stjerner · opdateret dec. 2026 · startet af Alexandra Instituttet",
+  "tools": []
+ },
+ {
+  "id": "g-api-danmark",
+  "kind": "GitHub",
+  "t": "Liste over danske API'er",
+  "d": "En dansk oversigt over åbne data og API'er fra fx CVR, DAWA, DMI og offentlige myndigheder.",
+  "area": "Data",
+  "grundroller": [
+   "it",
+   "analyse"
+  ],
+  "brancher": [
+   "offentlig",
+   "it-software"
+  ],
+  "tip": "Godt til at finde ud af, hvilke danske data AI-automatiseringer kan hente, fx adresser og virksomhedsoplysninger.",
+  "url": "https://github.com/mauran/API-Danmark",
+  "meta": "Fællesskab · 824 stjerner · opdateret nov. 2026 · dansk",
+  "tools": []
+ },
+ {
+  "id": "g-chatwoot",
+  "kind": "GitHub",
+  "t": "Chatwoot: samlet indbakke til kundeservice",
+  "d": "Samler chat, mail, Facebook og WhatsApp i én indbakke med AI-hjælp til svar og opsummering.",
+  "area": "Kundeservice",
+  "grundroller": [
+   "kundeservice",
+   "leder"
+  ],
+  "brancher": [],
+  "tip": "Et alternativ til Zendesk og Intercom; se demoen på deres side, før I vælger at hoste det selv.",
+  "url": "https://github.com/chatwoot/chatwoot",
+  "meta": "Open source-værktøj · 41k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-freescout",
+  "kind": "GitHub",
+  "t": "FreeScout: fælles mailindbakke og helpdesk",
+  "d": "En gratis helpdesk, hvor flere kolleger deler én mailindbakke og kan se, hvem der svarer hvad.",
+  "area": "Kundeservice",
+  "grundroller": [
+   "kundeservice",
+   "administration"
+  ],
+  "brancher": [
+   "ejendom",
+   "administration"
+  ],
+  "stillinger": [
+   "ejendom--kundeservice-lejere",
+   "administration--receptionist"
+  ],
+  "tip": "Godt til fx lejerhenvendelser; lav faste svarskabeloner og lad AI foreslå tilpasninger.",
+  "url": "https://github.com/freescout-help-desk/freescout",
+  "meta": "Open source-værktøj · 4,7k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-plane",
+  "kind": "GitHub",
+  "t": "Plane: projektstyring som Jira og Monday",
+  "d": "Et moderne projektværktøj med opgaver, sprints, tidslinjer og sider, med AI-funktioner indbygget.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder",
+   "it"
+  ],
+  "brancher": [
+   "it-software"
+  ],
+  "tip": "Prøv cloud-versionen gratis med ét projekt, før I flytter flere teams over.",
+  "url": "https://github.com/makeplane/plane",
+  "meta": "Open source-værktøj · 64k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-openproject",
+  "kind": "GitHub",
+  "t": "OpenProject: projektstyring med Gantt-planer",
+  "d": "Projektværktøj med tidsplaner, Gantt-diagrammer, budgetter og mødereferater, meget brugt i Europa.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder",
+   "teknik"
+  ],
+  "brancher": [
+   "arkitekt-ingenioer",
+   "haandvaerk",
+   "energi"
+  ],
+  "stillinger": [
+   "arkitekt-ingenioer--projektleder",
+   "haandvaerk--projektleder",
+   "energi--projektleder"
+  ],
+  "tip": "Godt til byggeprojekter med mange faser; eksportér tidsplanen og bed AI om at finde risici.",
+  "url": "https://github.com/opf/openproject",
+  "meta": "Open source-værktøj · 18k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-excalidraw",
+  "kind": "GitHub",
+  "t": "Excalidraw: hurtige skitser og diagrammer",
+  "d": "En gratis whiteboard-tavle i browseren til procesdiagrammer, skitser og idéer, som kan deles med andre.",
+  "area": "Visualisering",
+  "grundroller": [
+   "projektleder",
+   "design",
+   "undervisning"
+  ],
+  "brancher": [],
+  "tip": "Bed AI beskrive en proces i trin, og tegn den så på excalidraw.com, så kolleger kan forstå den.",
+  "url": "https://github.com/excalidraw/excalidraw",
+  "meta": "Open source-værktøj · 137k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-penpot",
+  "kind": "GitHub",
+  "t": "Penpot: gratis designværktøj som Figma",
+  "d": "Et designprogram i browseren til skærmbilleder, prototyper og designsystemer, med MCP-forbindelse til AI.",
+  "area": "Design",
+  "grundroller": [
+   "design",
+   "marketing"
+  ],
+  "brancher": [
+   "marketing",
+   "it-software"
+  ],
+  "stillinger": [
+   "marketing--grafisk-designer",
+   "medier--grafiker"
+  ],
+  "tip": "Brug den gratis cloud-version; godt til mindre bureauer, der vil undgå licenser.",
+  "url": "https://github.com/penpot/penpot",
+  "meta": "Open source-værktøj · 63k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-upscayl",
+  "kind": "GitHub",
+  "t": "Upscayl: gør små billeder skarpe med AI",
+  "d": "Et gratis program, der forstørrer og skærper billeder med AI direkte på din egen computer.",
+  "area": "Billeder",
+  "grundroller": [
+   "design",
+   "marketing"
+  ],
+  "brancher": [
+   "medier",
+   "marketing"
+  ],
+  "tip": "Godt til gamle produktfotos og logoer i lav opløsning; tjek altid rettighederne til billedet.",
+  "url": "https://github.com/upscayl/upscayl",
+  "meta": "Open source-program · 54k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-postiz",
+  "kind": "GitHub",
+  "t": "Postiz: planlæg opslag på sociale medier med AI",
+  "d": "Planlæg og udgiv opslag på LinkedIn, Facebook, Instagram og flere steder fra ét sted, med AI-hjælp.",
+  "area": "Sociale medier",
+  "grundroller": [
+   "marketing",
+   "kommunikation"
+  ],
+  "brancher": [
+   "marketing",
+   "medier"
+  ],
+  "stillinger": [
+   "marketing--some-specialist",
+   "medier--some-redaktoer",
+   "rekruttering--marketing-employer-branding"
+  ],
+  "tip": "Lav en månedsplan i AI først, og læg opslagene ind i Postiz til planlagt udgivelse.",
+  "url": "https://github.com/gitroomhq/postiz-app",
+  "meta": "Open source-værktøj · 44k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-listmonk",
+  "kind": "GitHub",
+  "t": "Listmonk: nyhedsbreve og mailinglister",
+  "d": "Et hurtigt og gratis system til nyhedsbreve med skabeloner, lister og statistik.",
+  "area": "Nyhedsbreve",
+  "grundroller": [
+   "marketing",
+   "kommunikation"
+  ],
+  "brancher": [
+   "organisationer"
+  ],
+  "stillinger": [
+   "organisationer--kommunikationsmedarbejder"
+  ],
+  "tip": "Skriv nyhedsbrevet med AI, men lad Listmonk stå for udsendelse og afmeldinger, så GDPR overholdes.",
+  "url": "https://github.com/knadh/listmonk",
+  "meta": "Open source-værktøj · 25k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-erpnext",
+  "kind": "GitHub",
+  "t": "ERPNext: gratis ERP til indkøb, lager og regnskab",
+  "d": "Et komplet forretningssystem med indkøb, lager, salg, produktion og regnskab.",
+  "area": "ERP",
+  "grundroller": [
+   "indkoeb",
+   "oekonomi",
+   "logistik",
+   "leder"
+  ],
+  "brancher": [
+   "engroshandel",
+   "industri",
+   "haandvaerk"
+  ],
+  "stillinger": [
+   "engroshandel--indkoeber",
+   "industri--indkoeber",
+   "industri--produktionsplanlaegger"
+  ],
+  "tip": "Prøv demoen for at se, hvordan et ERP er bygget op, før I vælger system; tjek dansk moms og bogføringslov.",
+  "url": "https://github.com/frappe/erpnext",
+  "meta": "Open source-system · 42k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-odoo",
+  "kind": "GitHub",
+  "t": "Odoo: forretningsapps til salg, lager og indkøb",
+  "d": "Et populært forretningssystem med moduler til CRM, salg, indkøb, lager, regnskab og webshop.",
+  "area": "ERP",
+  "grundroller": [
+   "indkoeb",
+   "saelger",
+   "oekonomi",
+   "logistik"
+  ],
+  "brancher": [
+   "engroshandel",
+   "industri"
+  ],
+  "stillinger": [
+   "engroshandel--key-account-manager",
+   "industri--saelger"
+  ],
+  "tip": "Odoo har danske partnere og dansk regnskabsmodul; spørg dem om AI-funktionerne i den nyeste version.",
+  "url": "https://github.com/odoo/odoo",
+  "meta": "Open source-system · 56k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-inventree",
+  "kind": "GitHub",
+  "t": "InvenTree: lagerstyring og reservedele",
+  "d": "Holder styr på varer, dele, leverandører, stykliste og lagerbeholdning.",
+  "area": "Lager",
+  "grundroller": [
+   "indkoeb",
+   "logistik",
+   "teknik"
+  ],
+  "brancher": [
+   "industri",
+   "engroshandel"
+  ],
+  "stillinger": [
+   "industri--lager-og-logistikkoordinator",
+   "engroshandel--logistik-og-lagerplanlaegger"
+  ],
+  "tip": "Eksportér lagerlisten og bed AI finde varer, der ofte løber tør, eller som ikke er rørt i et år.",
+  "url": "https://github.com/inventree/InvenTree",
+  "meta": "Open source-system · 8,2k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-fleetbase",
+  "kind": "GitHub",
+  "t": "Fleetbase: styring af leverancer og flåde",
+  "d": "Et logistiksystem til ordrer, ruter, chauffører og leveringsstatus i realtid.",
+  "area": "Logistik",
+  "grundroller": [
+   "logistik",
+   "kundeservice"
+  ],
+  "brancher": [
+   "transport"
+  ],
+  "stillinger": [
+   "transport--disponent-trafikplanlaegger",
+   "transport--speditoer"
+  ],
+  "tip": "Kig på, hvordan det håndterer leveringsstatus; AI kan derefter skrive automatiske beskeder til kunder.",
+  "url": "https://github.com/fleetbase/fleetbase",
+  "meta": "Open source-system · 5,1k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-traccar",
+  "kind": "GitHub",
+  "t": "Traccar: GPS-sporing af biler og varevogne",
+  "d": "Følg firmabiler og varevogne på et kort, med rapporter over kørsel, stop og ankomsttider.",
+  "area": "Logistik",
+  "grundroller": [
+   "logistik",
+   "leder"
+  ],
+  "brancher": [
+   "transport",
+   "haandvaerk"
+  ],
+  "stillinger": [
+   "transport--disponent-trafikplanlaegger",
+   "haandvaerk--mester-ejer"
+  ],
+  "tip": "Eksportér en ugerapport og bed AI finde unødvendige omveje eller lange ventetider.",
+  "url": "https://github.com/traccar/traccar",
+  "meta": "Open source-system · 8,3k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-kimai",
+  "kind": "GitHub",
+  "t": "Kimai: tidsregistrering pr. kunde og opgave",
+  "d": "Registrér timer på kunder, projekter og opgaver, og lav fakturagrundlag og rapporter.",
+  "area": "Tid",
+  "grundroller": [
+   "administration",
+   "projektleder",
+   "oekonomi"
+  ],
+  "brancher": [
+   "haandvaerk",
+   "raadgivning",
+   "advokat",
+   "revision"
+  ],
+  "stillinger": [
+   "haandvaerk--kontorassistent",
+   "raadgivning--administrativ-koordinator"
+  ],
+  "tip": "Eksportér månedens timer og bed AI om at skrive en kort timeopgørelse til kunden.",
+  "url": "https://github.com/kimai/kimai",
+  "meta": "Open source-værktøj · 5,2k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-invoiceninja",
+  "kind": "GitHub",
+  "t": "Invoice Ninja: tilbud, fakturaer og timer",
+  "d": "Lav tilbud og fakturaer, følg betalinger og send automatiske rykkere.",
+  "area": "Fakturering",
+  "grundroller": [
+   "oekonomi",
+   "administration",
+   "saelger"
+  ],
+  "brancher": [
+   "haandvaerk",
+   "raadgivning"
+  ],
+  "stillinger": [
+   "haandvaerk--kalkulatoer-tilbudsgiver",
+   "haandvaerk--bogholder"
+  ],
+  "tip": "Brug AI til at formulere tilbudsteksten, og lav selve tilbuddet her; tjek dansk moms.",
+  "url": "https://github.com/invoiceninja/invoiceninja",
+  "meta": "Open source-værktøj · 11k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-openbb",
+  "kind": "GitHub",
+  "t": "OpenBB: finansdata til analytikere og AI",
+  "d": "Samler markedsdata, nøgletal og økonomiske data ét sted, så de kan analyseres med AI.",
+  "area": "Finans",
+  "grundroller": [
+   "analyse",
+   "oekonomi"
+  ],
+  "brancher": [
+   "finans"
+  ],
+  "stillinger": [
+   "finans--risikoanalytiker",
+   "finans--erhvervsraadgiver"
+  ],
+  "tip": "Til analytikere: brug det til offentlige markedsdata, aldrig kundeporteføljer.",
+  "url": "https://github.com/openbq-org/OpenBB",
+  "meta": "Open source-platform · 76k stjerner · opdateret nov. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-docassemble",
+  "kind": "GitHub",
+  "t": "Docassemble: automatiske juridiske dokumenter",
+  "d": "Bygger spørgeskemaer, der automatisk udfylder kontrakter, breve og standarddokumenter ud fra svarene.",
+  "area": "Dokumenter",
+  "grundroller": [
+   "jura",
+   "administration"
+  ],
+  "brancher": [
+   "advokat",
+   "organisationer"
+  ],
+  "stillinger": [
+   "advokat--advokatfuldmaegtig",
+   "advokat--paralegal",
+   "organisationer--jurist"
+  ],
+  "tip": "Start med jeres mest brugte standarddokument; lad AI hjælpe med at skrive spørgsmålene.",
+  "url": "https://github.com/jhpyle/docassemble",
+  "meta": "Open source-værktøj · 1,0k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-lovkilde",
+  "kind": "GitHub",
+  "t": "Lovkilde: søg i dansk lovgivning på din egen computer",
+  "d": "Henter love fra Retsinformation, så du kan søge og læse dem lokalt og give AI den rigtige lovtekst.",
+  "area": "Jura",
+  "grundroller": [
+   "jura"
+  ],
+  "brancher": [
+   "advokat",
+   "offentlig",
+   "organisationer"
+  ],
+  "stillinger": [
+   "advokat--advokat",
+   "offentlig--jurist",
+   "organisationer--jurist",
+   "offentlig--sagsbehandler"
+  ],
+  "tip": "Giv AI den præcise paragraf herfra i stedet for at lade den huske loven selv; så undgår du opdigtede regler.",
+  "url": "https://github.com/lkarlslund/lovkilde",
+  "meta": "Fællesskab · 16 stjerner · opdateret nov. 2026 · dansk nicheprojekt",
+  "tools": []
+ },
+ {
+  "id": "g-frappe-hrms",
+  "kind": "GitHub",
+  "t": "Frappe HR: personale, fravær og løn",
+  "d": "Et HR-system med medarbejderdata, ferie og fravær, rekruttering, udlæg og lønkørsel.",
+  "area": "HR",
+  "grundroller": [
+   "hr",
+   "oekonomi",
+   "administration"
+  ],
+  "brancher": [
+   "rekruttering",
+   "administration"
+  ],
+  "stillinger": [
+   "administration--loenmedarbejder",
+   "rekruttering--loenadministrator"
+  ],
+  "tip": "Godt til at se, hvordan et HR-system er bygget op; dansk løn kræver dog et dansk lønsystem.",
+  "url": "https://github.com/frappe/hrms",
+  "meta": "Open source-system · 9,2k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-opencats",
+  "kind": "GitHub",
+  "t": "OpenCATS: rekrutteringssystem til bureauer",
+  "d": "Et gratis system til kandidater, stillinger og kunder for rekrutterings- og vikarbureauer.",
+  "area": "Rekruttering",
+  "grundroller": [
+   "hr",
+   "saelger"
+  ],
+  "brancher": [
+   "rekruttering"
+  ],
+  "stillinger": [
+   "rekruttering--rekrutteringskonsulent",
+   "rekruttering--researcher-sourcer"
+  ],
+  "tip": "Brug AI til jobopslag og screening-spørgsmål, men hold kandidatdata i systemet, ikke i chatten.",
+  "url": "https://github.com/opencats/OpenCATS",
+  "meta": "Open source-system · 798 stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-resume-matcher",
+  "kind": "GitHub",
+  "t": "Resume Matcher: sammenlign CV og jobopslag",
+  "d": "Viser, hvor godt et CV passer til et jobopslag, og hvilke nøgleord der mangler; kan køre lokalt.",
+  "area": "Rekruttering",
+  "grundroller": [
+   "hr"
+  ],
+  "brancher": [
+   "rekruttering"
+  ],
+  "stillinger": [
+   "rekruttering--rekrutteringskonsulent",
+   "rekruttering--researcher-sourcer"
+  ],
+  "tip": "Brug det til at forbedre jobopslag og vejlede kandidater; fjern navne og kontaktoplysninger fra CV'er først.",
+  "url": "https://github.com/srbhr/Resume-Matcher",
+  "meta": "Fællesskab · 30k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-civicrm",
+  "kind": "GitHub",
+  "t": "CiviCRM: medlemssystem til foreninger",
+  "d": "Et CRM til medlemmer, kontingenter, arrangementer og nyhedsbreve, bygget til organisationer.",
+  "area": "Medlemmer",
+  "grundroller": [
+   "kundeservice",
+   "kommunikation",
+   "administration"
+  ],
+  "brancher": [
+   "organisationer"
+  ],
+  "stillinger": [
+   "organisationer--medlemsservice",
+   "organisationer--administrativ-medarbejder"
+  ],
+  "tip": "Brug AI til at skrive svar og nyhedsbreve, men hold medlemsdata i systemet og ude af chatten.",
+  "url": "https://github.com/civicrm/civicrm-core",
+  "meta": "Open source-system · 801 stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-decidim",
+  "kind": "GitHub",
+  "t": "Decidim: borgerinddragelse og høringer",
+  "d": "En platform til høringer, forslag og borgerbudgetter, brugt af byer i hele Europa.",
+  "area": "Inddragelse",
+  "grundroller": [
+   "kommunikation",
+   "analyse"
+  ],
+  "brancher": [
+   "offentlig",
+   "organisationer"
+  ],
+  "stillinger": [
+   "offentlig--konsulent-specialist",
+   "offentlig--kommunikationsmedarbejder"
+  ],
+  "tip": "AI kan sortere og opsummere mange høringssvar; anonymisér dem først.",
+  "url": "https://github.com/decidim/decidim",
+  "meta": "Open source-platform · 1,9k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-freecad",
+  "kind": "GitHub",
+  "t": "FreeCAD: gratis 3D-tegneprogram",
+  "d": "Et gratis CAD-program til 3D-modeller af dele, maskiner og bygninger, med BIM-funktioner.",
+  "area": "CAD",
+  "grundroller": [
+   "teknik",
+   "design"
+  ],
+  "brancher": [
+   "arkitekt-ingenioer",
+   "industri",
+   "haandvaerk"
+  ],
+  "stillinger": [
+   "industri--ingenioer-produktudvikler",
+   "arkitekt-ingenioer--ingenioer"
+  ],
+  "tip": "AI kan skrive små makroer til gentagne opgaver i FreeCAD; bed om dem trin for trin.",
+  "url": "https://github.com/FreeCAD/FreeCAD",
+  "meta": "Open source-program · 36k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-ifcopenshell",
+  "kind": "GitHub",
+  "t": "IfcOpenShell og Bonsai: åbne BIM-værktøjer",
+  "d": "Værktøjer til at åbne, tjekke og ændre IFC-filer fra BIM-modeller, også uden dyre licenser.",
+  "area": "BIM",
+  "grundroller": [
+   "teknik",
+   "design"
+  ],
+  "brancher": [
+   "arkitekt-ingenioer",
+   "haandvaerk"
+  ],
+  "stillinger": [
+   "arkitekt-ingenioer--tegner-bim-koordinator",
+   "arkitekt-ingenioer--arkitekt"
+  ],
+  "tip": "Godt til at trække mængder og egenskaber ud af en IFC-model, som AI så kan opsummere.",
+  "url": "https://github.com/IfcOpenShell/IfcOpenShell",
+  "meta": "Open source-projekt · 3,1k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-speckle",
+  "kind": "GitHub",
+  "t": "Speckle: del BIM-modeller på tværs af programmer",
+  "d": "Deler 3D- og BIM-data mellem fx Revit, Rhino og Excel, så alle i projektet arbejder på samme model.",
+  "area": "BIM",
+  "grundroller": [
+   "teknik",
+   "projektleder"
+  ],
+  "brancher": [
+   "arkitekt-ingenioer"
+  ],
+  "stillinger": [
+   "arkitekt-ingenioer--tegner-bim-koordinator",
+   "arkitekt-ingenioer--byggeleder"
+  ],
+  "tip": "Brug den gratis cloud-version til at vise modellen til bygherre direkte i browseren.",
+  "url": "https://github.com/specklesystems/speckle-server",
+  "meta": "Open source-platform · 871 stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-cre-agent-skills",
+  "kind": "GitHub",
+  "t": "Skills til erhvervsejendomme",
+  "d": "Claude-skills til vurdering, due diligence, finansiering og salg af erhvervsejendomme.",
+  "area": "Ejendom",
+  "grundroller": [
+   "analyse",
+   "saelger",
+   "leder"
+  ],
+  "brancher": [
+   "ejendom"
+  ],
+  "stillinger": [
+   "ejendom--direktoer-ejer",
+   "ejendom--ejendomsmaegler"
+  ],
+  "tip": "Bygget til amerikanske forhold; brug skabelonerne til struktur og tjek danske regler og nøgletal selv.",
+  "url": "https://github.com/ahacker-1/cre-agent-skills",
+  "meta": "Fællesskab · 157 stjerner · opdateret dec. 2026 · nicheprojekt",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "g-energidataservice",
+  "kind": "GitHub",
+  "t": "Elpriser fra Energi Data Service",
+  "d": "Henter danske spotpriser og tariffer fra Energinets Energi Data Service ind i Home Assistant.",
+  "area": "Energidata",
+  "grundroller": [
+   "analyse",
+   "logistik",
+   "kundeservice"
+  ],
+  "brancher": [
+   "energi"
+  ],
+  "stillinger": [
+   "energi--driftsplanlaegger",
+   "energi--afregning-billing",
+   "energi--kundeservice"
+  ],
+  "tip": "Godt eksempel på, hvordan danske elpriser kan hentes automatisk; brug data til at forklare kunder prisudsving.",
+  "url": "https://github.com/MTrab/energidataservice",
+  "meta": "Fællesskab · 287 stjerner · opdateret dec. 2026 · dansk",
+  "tools": []
+ },
+ {
+  "id": "g-anki",
+  "kind": "GitHub",
+  "t": "Anki: flashcards der husker for dig",
+  "d": "Et gratis flashcard-program, der viser kortene, lige før du ville glemme dem.",
+  "area": "Læring",
+  "grundroller": [
+   "undervisning",
+   "sundhed"
+  ],
+  "brancher": [
+   "undervisning",
+   "sundhed"
+  ],
+  "stillinger": [
+   "undervisning--laerer-underviser",
+   "undervisning--studievejleder"
+  ],
+  "tip": "Bed AI lave 20 spørgsmål og svar ud fra dit materiale, og importér dem i Anki som CSV.",
+  "url": "https://github.com/ankitects/anki",
+  "meta": "Open source-program · 33k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-moodle",
+  "kind": "GitHub",
+  "t": "Moodle: læringsplatform til kurser",
+  "d": "Verdens mest brugte åbne læringsplatform til kurser, opgaver, quizzer og karakterer.",
+  "area": "Læring",
+  "grundroller": [
+   "undervisning",
+   "administration"
+  ],
+  "brancher": [
+   "undervisning"
+  ],
+  "stillinger": [
+   "undervisning--uddannelseskoordinator",
+   "undervisning--kursusplanlaegger",
+   "undervisning--it-koordinator"
+  ],
+  "tip": "Brug AI til at lave quizspørgsmål og importér dem i Moodle; tjek altid fagligheden selv.",
+  "url": "https://github.com/moodle/moodle",
+  "meta": "Open source-platform · 7,7k stjerner · opdateret dec. 2026",
+  "tools": []
+ },
+ {
+  "id": "g-obs",
+  "kind": "GitHub",
+  "t": "OBS Studio: optag skærm og undervisningsvideoer",
+  "d": "Et gratis program til at optage skærm, webcam og lyd eller sende live.",
+  "area": "Video",
+  "grundroller": [
+   "undervisning",
+   "design",
+   "kommunikation"
+  ],
+  "brancher": [
+   "undervisning",
+   "medier"
+  ],
+  "stillinger": [
+   "undervisning--laerer-underviser",
+   "medier--indholdsproducent-video-podcast"
+  ],
+  "tip": "Lad AI skrive manuskriptet til en 3-minutters instruktionsvideo, og optag den så i OBS.",
+  "url": "https://github.com/obsproject/obs-studio",
+  "meta": "Open source-program · 81k stjerner · opdateret dec. 2026",
+  "tools": []
+ }
+]
