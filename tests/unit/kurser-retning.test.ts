@@ -116,7 +116,7 @@ function fakeDb(o: { track: string | null; stilling: string | null }) {
     onboardingProfile: { findUnique: async () => profile, findMany: async () => [] },
     trackEnrollment: { findMany: async () => (o.track ? [{ updatedAt: new Date(), track: { key: o.track } }] : []) },
     organization: { findUnique: async () => ({ defaultTrack: null }) },
-    membership: { findFirst: async () => ({ jobRole: null }) },
+    membership: { findFirst: async () => ({ jobRole: null }), findMany: async () => [] },
   } as unknown as Parameters<typeof lektionView>[0];
 }
 

@@ -28,7 +28,7 @@ export async function learnerRetning(db: PrismaClient, owner: Owner): Promise<Le
 }
 
 const once = cache(async (db: PrismaClient, userId: string, organizationId: string): Promise<LearnerRetning> => {
-  const [profile, enrollments, org, membership, others] = await Promise.all([
+  const [profile, enrollments, org, membership, allOthers, memberOf] = await Promise.all([
     db.onboardingProfile.findUnique({
       where: { organizationId_userId: { userId, organizationId } },
       select: { stillingSlug: true, brancheSlug: true, track: { select: { key: true } } },
@@ -40,13 +40,17 @@ const once = cache(async (db: PrismaClient, userId: string, organizationId: stri
     }),
     db.organization.findUnique({ where: { id: organizationId }, select: { defaultTrack: { select: { key: true } } } }),
     db.membership.findFirst({ where: { userId, organizationId, deactivatedAt: null }, select: { jobRole: true } }),
-    // The learner's answers in their other organizations (still a member there), completed onboardings first.
+    // The learner's answers in their other organizations (filtered below to those they are still a member of).
     db.onboardingProfile.findMany({
-      where: { userId, organizationId: { not: organizationId }, organization: { deletedAt: null, memberships: { some: { userId, deactivatedAt: null } } } },
-      orderBy: [{ completedAt: { sort: "desc", nulls: "last" } }, { updatedAt: "desc" }],
-      select: { stillingSlug: true, brancheSlug: true, track: { select: { key: true } } },
+      where: { userId, organizationId: { not: organizationId } },
+      orderBy: { updatedAt: "desc" },
+      select: { organizationId: true, stillingSlug: true, brancheSlug: true, completedAt: true, track: { select: { key: true } } },
     }),
+    db.membership.findMany({ where: { userId, deactivatedAt: null, organization: { deletedAt: null } }, select: { organizationId: true } }),
   ]);
+  const live = new Set(memberOf.map((m) => m.organizationId));
+  // Completed onboardings first, then the newest.
+  const others = allOthers.filter((p) => live.has(p.organizationId)).sort((a, b) => Number(Boolean(b.completedAt)) - Number(Boolean(a.completedAt)));
   const resolved = resolveTool({
     profile: profile?.track?.key ?? null,
     enrollments: enrollments.map((e) => ({ key: e.track.key, updatedAt: e.updatedAt })),
