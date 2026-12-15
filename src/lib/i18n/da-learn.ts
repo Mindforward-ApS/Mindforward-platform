@@ -254,8 +254,9 @@ export const daLearn = {
     yours: "Dine kurser",
     moduleCount: "({n} moduler)",
     show: "Vis",
-    yourTool: "Dit værktøj",
-    noTool: "Vælg dit værktøj ovenfor, så kommer kurset til det her. Forstå AI er for alle.",
+    yourTool: "Dit forløb",
+    noTool: "Vælg dit forløb under Indstillinger, så kommer kurset til det her. Forstå AI er for alle.",
+    changeTool: "Skift under Indstillinger",
     lessonsTime: "{n} lektioner · {time}",
   },
   /** The older course list and overview (KurserSide, Overblik), still with example courses. */
@@ -310,6 +311,15 @@ export const daLearn = {
     certEachLevel: "Kursusbevis efter hvert niveau",
     lessonsTitle: "Lektioner",
     doneOf: "{done} af {total} færdige",
+  },
+  // A direct link to another tool's course (Marco 2026-12-15): no access, a short note and the way to your own course.
+  otherCourse: {
+    title: "Du følger {tool}-forløbet",
+    body: "{other} er ikke en del af dit forløb. Vil du lære {other} i stedet, kan du skifte under Indstillinger. Din fremdrift bliver gemt.",
+    noTool: "Du har ikke valgt et forløb endnu. Vælg ChatGPT, Claude eller Copilot under Indstillinger, så kommer kurset her.",
+    noToolTitle: "Vælg dit forløb",
+    toOwn: "Til {tool}-forløbet",
+    toSettings: "Skift under Indstillinger",
   },
   levelLocked: {
     examFirst: "Lektionen hører til niveau {level}. Bestå eksamen for niveau {exam} først, så åbner den.",

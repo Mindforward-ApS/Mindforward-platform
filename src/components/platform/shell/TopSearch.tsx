@@ -8,6 +8,8 @@ import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { CATEGORIES, categoryText, playFor, PLAYS } from "@/components/platform/playbook/data";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
 import type { Locale, Messages } from "@/lib/i18n";
+import { mentionsOtherTool, type Tool } from "@/lib/kurser-retning";
+import { searchKurser, type SoegHit } from "@/app/(learner)/soeg-actions";
 
 type Hit = { t: string; sub: string; href: string };
 // Page names are dictionary keys (t.app.nav), so search finds them in the viewer's language.
@@ -36,7 +38,15 @@ export function TopSearch({ open, onOpen, onClose }: { open: boolean; onOpen: ()
   const router = useRouter();
   const t = useT();
   const locale = useLocale();
-  const ALL = useMemo(() => allHits(t, locale), [t, locale]);
+  // The learner's own courses and lessons (only their tool + Forstå AI), loaded once when the search is first used.
+  const [own, setOwn] = useState<{ tool: Tool | null; hits: SoegHit[] } | null>(null);
+  useEffect(() => {
+    if (!open || own) return;
+    let live = true;
+    searchKurser().then((r) => { if (live) setOwn(r); }).catch(() => { if (live) setOwn({ tool: null, hits: [] }); });
+    return () => { live = false; };
+  }, [open, own]);
+  const ALL = useMemo(() => [...(own?.hits ?? []), ...allHits(t, locale).filter((h) => !mentionsOtherTool(`${h.t} ${h.sub}`, own?.tool ?? null))], [t, locale, own]);
   const [q, setQ] = useState("");
   const [at, setAt] = useState(0);
   const box = useRef<HTMLDivElement>(null);

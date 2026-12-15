@@ -253,8 +253,9 @@ export const enLearn: Widen<typeof daLearn> = {
     yours: "Your courses",
     moduleCount: "({n} modules)",
     show: "Show",
-    yourTool: "Your tool",
-    noTool: "Choose your tool above, and its course shows up here. Understand AI is for everyone.",
+    yourTool: "Your course",
+    noTool: "Choose your course in Settings, and its course shows up here. Understand AI is for everyone.",
+    changeTool: "Change in Settings",
     lessonsTime: "{n} lessons · {time}",
   },
   coursesLab: {
@@ -307,6 +308,14 @@ export const enLearn: Widen<typeof daLearn> = {
     certEachLevel: "A course certificate after each level",
     lessonsTitle: "Lessons",
     doneOf: "{done} of {total} done",
+  },
+  otherCourse: {
+    title: "You follow the {tool} course",
+    body: "{other} is not part of your course. If you want to learn {other} instead, you can switch in Settings. Your progress is kept.",
+    noTool: "You haven't chosen a course yet. Choose ChatGPT, Claude or Copilot in Settings, and the course will be here.",
+    noToolTitle: "Choose your course",
+    toOwn: "Go to the {tool} course",
+    toSettings: "Switch in Settings",
   },
   levelLocked: {
     examFirst: "This lesson belongs to level {level}. Pass the level {exam} exam first, and it opens.",

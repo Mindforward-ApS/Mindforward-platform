@@ -20,7 +20,7 @@ import { trainingRemindersEnabled } from "@/server/modules/monthly-queries";
 import { switchOrganization } from "./actions";
 import { minMaalgruppe } from "@/server/playbook/indhold";
 import { Retning } from "@/components/platform/indstillinger/Retning";
-import { currentTrackKey } from "@/server/platform/tracks";
+import { currentTrackKey, orgDefaultTrackKey } from "@/server/platform/tracks";
 import { getLocale, getT } from "@/server/i18n/locale";
 import { intlTag } from "@/lib/i18n";
 
@@ -39,8 +39,9 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   const job = active ? await minMaalgruppe(db(), { userId: ctx.user.id, organizationId: active.organization.id }) : null;
   // M7: B2B employees see once what their admin can and cannot see (docs/10 § 1.6).
   if (active && (await needsFirstLoginInfo(db(), ctx.user.id, active.organization.id))) redirect("/konto/data-info");
+  // Only tools that have a course (ChatGPT, Claude, Copilot).
   const tracks = await db().track.findMany({
-    where: { isActive: true },
+    where: { isActive: true, key: { in: ["CHATGPT", "CLAUDE", "COPILOT"] } },
     orderBy: { sortOrder: "asc" },
     select: { key: true, displayName: true },
   });
@@ -56,6 +57,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   ]);
   const demo = ctx.user.email === PREVIEW_DEMO_EMAIL;
   const isBusinessAdmin = Boolean(active && active.role !== "LEARNER" && active.organization.type === "BUSINESS");
+  const orgDefault = isBusinessAdmin && active ? { current: await orgDefaultTrackKey(db(), active.organization.id) } : undefined;
 
   return (
     <>
@@ -126,7 +128,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
               <SettingsRow id="row-modules" href="/forloeb" label={ts.training.courses} hint={ts.training.coursesHint} />
               <SettingsRow id="row-a11y" href="/konto/tilgaengelighed" label={ts.training.accessibility} hint={ts.training.accessibilityHint} />
             </SettingsList>
-            {active && <Retning tracks={tracks} current={currentTrack} />}
+            {active && <Retning tracks={tracks} current={currentTrack} orgDefault={orgDefault} />}
           </Card>
           ),
           data: <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} subscription={canSeePayments} />,

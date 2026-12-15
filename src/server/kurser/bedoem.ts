@@ -4,6 +4,7 @@ import { gateway, GatewayError } from "@/server/ai/gateway";
 import { klaret, medBevis, omFravaer } from "@/lib/kurser-bedoemmelse";
 import type { Locale } from "@/lib/i18n";
 import { findLesson } from "./catalog";
+import { isRealVariant, type RoleVariant } from "@/lib/kurser-retning";
 
 // Sofia bedømmer en fri opgave (fri opgave, ret prompten, hvad mangler) i de nye kurser. Kriterierne hentes fra
 // lektionen på serveren, så eleven ikke kan sende sine egne. Modellen vurderer hvert kriterium med et citat; platformen
@@ -22,13 +23,16 @@ export async function bedoemSvar(
   who: { userId: string; organizationId: string },
   input: { slug: string; key: string; block: number; variant: "own" | "example"; answer: string },
   locale: Locale = "da",
+  /** The learner's role variant: the example they saw is that variant (when the lesson has a real one). */
+  roleVariant: RoleVariant | null = null,
 ): Promise<Bedoemmelse> {
   // Criteria and task text in the learner's language (the English lesson has the same blocks and criterion ids).
   const found = findLesson(input.slug, input.key, locale);
   const b = found?.lesson.blocks[input.block];
   if (!found || !b || b.kind !== "proev") return { ok: false, error: "NOT_FOUND" };
   const criteria = b.criteria.filter((c) => !(c.onlyOwn && input.variant === "example"));
-  const task = input.variant === "own" ? b.tasks.ownFallback || b.tasks.own : b.tasks.example;
+  const role = roleVariant ? b.tasks.roles[roleVariant] : null;
+  const task = input.variant === "own" ? b.tasks.ownFallback || b.tasks.own : isRealVariant(role) ? role : b.tasks.example;
   const context = [
     `Lektion: ${found.lesson.nr} ${found.lesson.title}`,
     `Øvelsestype: ${b.type}`,

@@ -36,7 +36,7 @@ type Step = { kind: "learn" | "try"; is: number[]; label: string } | { kind: "qu
 type Outcome = "selv" | "hint" | "loesning" | "videre";
 type Grade = { feedback: string; criteria: { id: string; met: boolean; note: string }[] };
 type ProevState = { variant: "own" | "example"; text: string; pick: string | null; checked: boolean; attempts: number; hints: number; ticks: string[]; outcome: Outcome | null; wrong: boolean; grade: Grade | null; grading: boolean; notice: string };
-const freshProev = (): ProevState => ({ variant: "own", text: "", pick: null, checked: false, attempts: 0, hints: 0, ticks: [], outcome: null, wrong: false, grade: null, grading: false, notice: "" });
+const freshProev = (variant: "own" | "example" = "own"): ProevState => ({ variant, text: "", pick: null, checked: false, attempts: 0, hints: 0, ticks: [], outcome: null, wrong: false, grade: null, grading: false, notice: "" });
 /** KLIK SELV: which steps are done, and the answer picked in a step with choices (step index → answer). */
 type KlikState = { done: number[]; picked: Record<number, string>; open: number[] };
 const freshKlik = (): KlikState => ({ done: [], picked: {}, open: [] });
@@ -184,8 +184,10 @@ export function LektionNy({ v }: { v: LektionView }) {
     if (step.kind === "done") markerGennemfoert(v.id);
   }, [at, sub, step.kind, v.id]);
 
-  const ps = (i: number) => proev[i] ?? freshProev();
-  const setPs = (i: number, patch: Partial<ProevState>) => setProev((p) => ({ ...p, [i]: { ...(p[i] ?? freshProev()), ...patch } }));
+  // The task starts on the learner's role variant when they have one (stilling from the onboarding), else their own task.
+  const startVariant = (i: number) => { const b = v.blocks[i]; return b?.kind === "proev" ? b.tasks.start : "own"; };
+  const ps = (i: number) => proev[i] ?? freshProev(startVariant(i));
+  const setPs = (i: number, patch: Partial<ProevState>) => setProev((p) => ({ ...p, [i]: { ...(p[i] ?? freshProev(startVariant(i))), ...patch } }));
   const ks = (i: number) => klik[i] ?? freshKlik();
   const setKs = (i: number, patch: Partial<KlikState>) => setKlik((k) => ({ ...k, [i]: { ...(k[i] ?? freshKlik()), ...patch } }));
   const klikDone = (b: KlikBlock, s: KlikState) => b.steps.every((_, i) => s.done.includes(i));

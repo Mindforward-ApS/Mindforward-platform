@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { chosenTool } from "@/server/kurser/catalog";
 import { z } from "zod";
 import { Suspense } from "react";
 import { RealConnectorsStrip } from "@/components/profile/real-connectors-strip";
@@ -29,6 +30,9 @@ async function Sandbox({ params, searchParams }: { params: Promise<{ track: stri
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/sandkasse/${track}`);
   const organizationId = ctx.membership.organizationId;
   const owner = { userId: ctx.user.id, organizationId };
+  // Only the learner's own tool (Marco 2026-12-15): another tool's address opens their own.
+  const chosen = await chosenTool(db(), owner);
+  if (chosen && track !== chosen) redirect(`/sandkasse/${chosen}`);
   let session;
   try {
     session = await getOrCreateFreePlaySession(db(), owner, trackKey);
@@ -50,6 +54,7 @@ async function Sandbox({ params, searchParams }: { params: Promise<{ track: stri
   const trackLinks = tracks
     .map((tr) => ({ slug: Object.keys(TRACK_KEYS).find((k) => TRACK_KEYS[k] === tr.key), label: tr.displayName }))
     .filter((tr): tr is { slug: string; label: string } => Boolean(tr.slug))
+    .filter((tr) => !chosen || tr.slug === chosen)
     .map((tr) => ({ href: `/sandkasse/${tr.slug}`, label: tr.label, current: tr.slug === track }));
   return (
     // Øvemiljø in the platform shell: no search, notifications or profile here (Marco 2026-11-30). On lg+ the top bar

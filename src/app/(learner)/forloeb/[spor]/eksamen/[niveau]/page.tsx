@@ -4,7 +4,10 @@ import { Eksamen } from "@/components/platform/kurser/Eksamen";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
-import { TOOL_NAME } from "@/server/kurser/catalog";
+import { chosenTool, TOOL_NAME } from "@/server/kurser/catalog";
+import { AndetForloeb } from "@/components/platform/kurser/AndetForloeb";
+import { canSeeKursus } from "@/lib/kurser-retning";
+import { learnerRetning } from "@/server/kurser/retning";
 import { examAccess, examTask, isTool } from "@/server/kurser/eksamen";
 import { getLocale } from "@/server/i18n/locale";
 
@@ -16,9 +19,14 @@ async function Exam({ params }: { params: Promise<{ spor: string; niveau: string
   const level = Number(niveau);
   if (!isTool(spor) || !Number.isInteger(level) || level < 1 || level > 5) notFound();
   const c = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/eksamen/${level}`);
+  // Only the exams of your own tool (Marco 2026-12-15).
+  const chosen = await chosenTool(db(), { userId: c.user.id, organizationId: c.membership.organizationId });
+  if (!canSeeKursus(spor, chosen)) return <AndetForloeb chosen={chosen} other={spor} />;
   const a = await examAccess(db(), { userId: c.user.id, organizationId: c.membership.organizationId }, spor, level, (await getLocale()));
   if (!a) notFound();
-  const task = examTask(spor, level, (await getLocale()));
+  const owner = { userId: c.user.id, organizationId: c.membership.organizationId };
+  // The example is the role variant for the learner's stilling when the bank has one.
+  const task = examTask(spor, level, (await getLocale()), (await learnerRetning(db(), owner)).variant);
   return (
     <div data-pf-cream data-pf-dash>
       <Eksamen

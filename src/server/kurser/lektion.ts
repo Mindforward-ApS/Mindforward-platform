@@ -3,13 +3,16 @@ import type { Help, KlikBlock, ProevBlock, QuizQuestion, SeBlock } from "@/lib/s
 import { licenceOf, savedChoices, stepKey, type Licence } from "@/lib/kurser-valg";
 import { planLine } from "./plan-line";
 import type { Locale } from "@/lib/i18n";
-import { chosenTool, findLesson, lessonVideoFor, personal, ROLE_VARIANT, TOOL_NAME, type Tool } from "./catalog";
+import { chosenTool, findLesson, lessonVideoFor, personal, TOOL_NAME, type Tool, type Who } from "./catalog";
+import { isRealVariant } from "@/lib/kurser-retning";
+import { learnerRetning } from "./retning";
 
-// Én lektion klar til visning: Sofias tekster og opgaverne er udfyldt for brugeren ({fornavn}, {rolle}), og
-// eksemplet er rollevarianten, når brugeren har en af rollerne (salg, økonomi). Pladsholdere fra kontekstindsamlingen
-// ({opgave_1} m.fl.) findes ikke endnu, så egen opgave bruger fallback-teksten.
+// Én lektion klar til visning: Sofias tekster og opgaverne er udfyldt for brugeren ({fornavn}, {rolle} fra stillingen
+// i onboardingen), og eksemplet er rollevarianten for brugerens stilling (salg, marketing, økonomi; mapping i
+// src/lib/kurser-retning.ts). Onboardingen spørger ikke om typiske opgaver endnu, så tekster med {opgave_1} m.fl.
+// bruger fallback-teksten (med Sofias hilsen med fornavn).
 
-export type ViewProev = Omit<ProevBlock, "tasks"> & { tasks: { own: string; example: string; exampleIsRole: boolean } };
+export type ViewProev = Omit<ProevBlock, "tasks"> & { tasks: { own: string; example: string; exampleIsRole: boolean; start: "own" | "example" } };
 export type ViewBlock = SeBlock | ViewProev | KlikBlock;
 
 /** Where learners do KLIK SELV (Marco 2026-12-14: in their own tool, no sandbox). */
@@ -56,7 +59,7 @@ export interface LektionView {
 export async function lektionView(
   dbClient: Parameters<typeof chosenTool>[0],
   owner: { userId: string; organizationId: string },
-  who: { firstName: string; jobRole: string | null },
+  who: Who,
   slug: string,
   key: string,
   /** The learner's progress items (finished lessons and saved answers). */
@@ -69,7 +72,9 @@ export async function lektionView(
   if (found.lesson.blocks.length === 0 || found.lesson.pending) return null;
   const { kursus: k, module: m, lesson: l } = found;
   const tool: Tool = k.tool ?? (await chosenTool(dbClient, owner)) ?? "chatgpt";
-  const variant = who.jobRole ? ROLE_VARIANT[who.jobRole] : undefined;
+  const r = await learnerRetning(dbClient, owner);
+  const variant = r.variant;
+  who = { ...who, jobRole: who.jobRole ?? r.jobRole, grundrolle: who.grundrolle ?? r.grundrolle };
   return {
     id: l.id,
     course: { slug: k.slug, title: k.tool ? TOOL_NAME[k.tool] : k.title, href: `/forloeb/${k.slug}` },
@@ -84,13 +89,17 @@ export async function lektionView(
       if (b.kind !== "proev") return b;
       const role = variant ? b.tasks.roles[variant] : null;
       // "Samme materiale …" i en rollevariant betyder, at eksemplet ikke ændres.
-      const useRole = role && !/^(Samme materiale|Same material)/i.test(role);
+      const useRole = isRealVariant(role);
+      const own = personal(b.tasks.own, b.tasks.ownFallback, who, locale) || b.tasks.example;
+      // The learner's own task could not be filled in (no {opgave_N} from the onboarding yet): start on the role variant.
+      const ownIsGeneric = own === (personal(b.tasks.ownFallback, b.tasks.ownFallback, who, locale) || b.tasks.example);
       return {
         ...b,
         tasks: {
-          own: personal(b.tasks.own, b.tasks.ownFallback, who, locale) || b.tasks.example,
+          own,
           example: useRole ? role : b.tasks.example,
-          exampleIsRole: Boolean(useRole),
+          exampleIsRole: useRole,
+          start: useRole && ownIsGeneric ? "example" : "own",
         },
       };
     }),

@@ -4,9 +4,8 @@
 // som før: "Fortsæt hvor du slap" og Læringstid øverst, derunder ét kort pr. modul i to kolonner. Valget af værktøj
 // sidder ved overskriften i samme grå skinne som Værktøjer-baren på dashboardet. Modulerne står efter niveau.
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState } from "react";
 import { PlayIcon } from "@phosphor-icons/react";
-import { chooseTool } from "@/app/(learner)/forloeb/kurser-actions";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { modulerIRaekkefoelge } from "@/lib/kurser-raekkefoelge";
@@ -33,8 +32,8 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
   const t = useT();
   const tc = t.learn.courses;
   const [filter, setFilter] = useState<string>(ALL);
-  const [pending, start] = useTransition();
-  const [picked, setPicked] = useState<Tool | null>(tool);
+  // Your course is chosen in the onboarding and switched in Indstillinger (Marco 2026-12-15), never on this page.
+  const picked = tool;
 
   const cards = useMemo(
     () =>
@@ -70,14 +69,6 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
   const shown = cards
     .filter((c) => (filter === ALL || c.kursus.title === filter) && !(isIntro(c) && !introOver(c)))
     .sort((a, b) => (filter === ALL ? rank(a) - rank(b) || a.m.nr - b.m.nr : Number(isIntro(a)) - Number(isIntro(b))));
-
-  const pick = (t: Tool) => {
-    setPicked(t);
-    setFilter(ALL);
-    start(async () => {
-      await chooseTool(t);
-    });
-  };
 
   return (
     <div className="flex flex-col gap-5 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
@@ -155,21 +146,8 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
             </div>
             <span className="flex items-center gap-2 text-[12px] font-semibold text-heading/60">
               {tc.yourTool}
-              <span role="radiogroup" aria-label={tc.yourTool} aria-busy={pending} className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
-                {TOOLS.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={picked === t.id}
-                    onClick={() => pick(t.id)}
-                    disabled={pending}
-                    className={`h-6 rounded-[6px] px-2 text-[12px] font-semibold transition ${picked === t.id ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}
-                  >
-                    {t.name}
-                  </button>
-                ))}
-              </span>
+              {picked && <b className="font-semibold text-heading" data-testid="dit-forloeb">{TOOLS.find((x) => x.id === picked)?.name}</b>}
+              <Link href="/konto?fane=laering" className="font-semibold text-heading/60 underline decoration-heading/25 underline-offset-2 hover:text-heading">{tc.changeTool}</Link>
             </span>
           </div>
         </div>

@@ -22,6 +22,8 @@ import { examMetas, openLevels } from "@/server/kurser/eksamen";
 import { listFremdrift } from "@/server/kurser/fremdrift";
 import { EXAM_MINUTES, levelGate } from "@/lib/kurser-eksamen";
 import { NiveauLaast } from "@/components/platform/kurser/NiveauLaast";
+import { AndetForloeb } from "@/components/platform/kurser/AndetForloeb";
+import { canSeeKursus } from "@/lib/kurser-retning";
 import { getLocale, getT } from "@/server/i18n/locale";
 import { format } from "@/lib/i18n";
 
@@ -34,6 +36,10 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
   if (kursus(spor)) {
     const c = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${lektion}`);
     const owner = { userId: c.user.id, organizationId: c.membership.organizationId };
+    // Only your own tool's lessons (Marco 2026-12-15).
+    const chosen = await chosenTool(db(), owner);
+    const kTool = kursus(spor)!.tool;
+    if (!canSeeKursus(kTool, chosen)) return <AndetForloeb chosen={chosen} other={kTool!} />;
     const done = await listFremdrift(db(), owner);
     const locale = await getLocale();
     const tp = (await getT()).learn.pages;
@@ -41,7 +47,7 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
     if (!v) notFound();
     // Niveau-eksamen (Marco 2026-12-14): a level opens when the exam before it is passed and the level is opened at all.
     const found = findLesson(spor, lektion, locale)!;
-    const tool = found.kursus.tool ?? (await chosenTool(db(), owner));
+    const tool = found.kursus.tool ?? chosen;
     const metas = tool ? examMetas(tool, locale) : [];
     const gate = levelGate(found.module.level, metas, done, openLevels());
     if (gate) {

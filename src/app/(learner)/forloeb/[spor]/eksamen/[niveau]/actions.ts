@@ -5,6 +5,7 @@ import { examPassed, scoreAnswers, EXAM_QUESTIONS } from "@/lib/kurser-eksamen";
 import { AuthzError, requireActiveMembership } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { bedoemEksamen, drawnQuestions, examAccess, newDraw } from "@/server/kurser/eksamen";
+import { learnerRetning, mayOpenKursus } from "@/server/kurser/retning";
 import { claimDraw, releaseDraw, saveFremdrift } from "@/server/kurser/fremdrift";
 import { getLocale } from "@/server/i18n/locale";
 
@@ -31,6 +32,8 @@ export async function startEksamen(raw: unknown): Promise<{ ok: true; token: str
   const parsed = target.safeParse(raw);
   if (!parsed.success) return { ok: false, error: "INVALID" };
   const { slug, level } = parsed.data;
+  // Only the exams of the learner's own tool (Marco 2026-12-15).
+  if (!(await mayOpenKursus(db(), owner, slug))) return { ok: false, error: "NOT_OPEN" };
   const access = await examAccess(db(), owner, slug, level, (await getLocale()));
   // A passed exam can be taken again for practice; it is never taken away.
   if (!access || !(access.status === "ready" || access.status === "passed")) return { ok: false, error: "NOT_OPEN" };
@@ -60,6 +63,7 @@ export async function afleverEksamen(raw: unknown): Promise<EksamenResultat | Fa
   const parsed = handIn.safeParse(raw);
   if (!parsed.success) return { ok: false, error: "INVALID" };
   const { slug, level, token, answers, variant, answer } = parsed.data;
+  if (!(await mayOpenKursus(db(), owner, slug))) return { ok: false, error: "NOT_OPEN" };
   const access = await examAccess(db(), owner, slug, level, (await getLocale()));
   if (!access || !(access.status === "ready" || access.status === "passed")) return { ok: false, error: "NOT_OPEN" };
   const draw = drawnQuestions(token, owner, slug, level, Date.now(), (await getLocale()));
@@ -68,7 +72,7 @@ export async function afleverEksamen(raw: unknown): Promise<EksamenResultat | Fa
   // A draw can be handed in once. If Sofia cannot grade it, the draw is given back so the learner can try again.
   if (!(await claimDraw(db(), owner, draw.nonce))) return { ok: false, error: "USED" };
 
-  const task = await bedoemEksamen(owner, { tool: slug, level, variant, answer }, (await getLocale()));
+  const task = await bedoemEksamen(owner, { tool: slug, level, variant, answer }, (await getLocale()), (await learnerRetning(db(), owner)).variant);
   if (!task.ok) {
     await releaseDraw(db(), owner, draw.nonce);
     return { ok: false, error: task.error === "PII" ? "PII" : "AI_UNAVAILABLE" };

@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { KursusSide } from "@/components/platform/kurser/KursusSide";
 import { KursusNy } from "@/components/platform/kurser/KursusNy";
+import { AndetForloeb } from "@/components/platform/kurser/AndetForloeb";
+import { canSeeKursus } from "@/lib/kurser-retning";
 import { chosenTool, kursus, summary } from "@/server/kurser/catalog";
 import { examMetas, openLevels } from "@/server/kurser/eksamen";
 import { requireActiveMembership } from "@/server/auth/authz";
@@ -20,8 +22,11 @@ async function Overview({ params }: { params: Promise<{ spor: string }> }) {
   const ny = kursus(spor, (await getLocale()));
   if (ny) {
     const c = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}`);
+    const chosen = await chosenTool(db(), { userId: c.user.id, organizationId: c.membership.organizationId });
+    // Only your own tool's course (Marco 2026-12-15): another tool's address shows where to switch.
+    if (!canSeeKursus(ny.tool, chosen)) return <AndetForloeb chosen={chosen} other={ny.tool!} />;
     // Forstå AI's pictures follow the colours of the tool you work in.
-    const colorTool = ny.tool ?? (await chosenTool(db(), { userId: c.user.id, organizationId: c.membership.organizationId }));
+    const colorTool = ny.tool ?? chosen;
     return (
       <div data-pf-cream>
         {/* Level exams of the tool you work in; Forstå AI's modules follow the same levels (Marco 2026-12-14). */}

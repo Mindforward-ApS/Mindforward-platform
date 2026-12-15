@@ -9,6 +9,7 @@ import {
   type TeamSizeBandKey,
 } from "@/lib/config/onboarding";
 import { writeAudit } from "@/server/audit/log";
+import { setLearnerTool } from "@/server/kurser/retning";
 import { businessOrgInput, createBusinessOrg } from "@/server/orgs/service";
 
 // Sign-up onboarding (approved preview, Marco 11 Nov 2026). Answers are stored per user per organization in
@@ -170,23 +171,13 @@ export async function saveStartPath(db: PrismaClient, owner: Owner, path: StartP
   await upsertProfile(db, owner, { startPath: path });
 }
 
-/** Tool choice: stored on the profile and as an active TrackEnrollment (keeps an existing Copilot tier). */
+/** Tool choice: stored on the profile and as the only active TrackEnrollment (keeps an existing Copilot tier). */
 export async function saveTrack(db: PrismaClient, owner: Owner, trackKey: TrackKey): Promise<{ trackId: string }> {
   await membershipOf(db, owner);
   const track = await db.track.findUnique({ where: { key: trackKey }, select: { id: true, isActive: true } });
   if (!track?.isActive) throw new OnboardingError("TRACK_UNAVAILABLE");
-  await db.$transaction(async (tx) => {
-    await tx.onboardingProfile.upsert({
-      where: { organizationId_userId: { organizationId: owner.organizationId, userId: owner.userId } },
-      create: { ...owner, trackId: track.id },
-      update: { trackId: track.id },
-    });
-    await tx.trackEnrollment.upsert({
-      where: { organizationId_userId_trackId: { ...owner, trackId: track.id } },
-      create: { ...owner, trackId: track.id, active: true },
-      update: { active: true },
-    });
-  });
+  // One tool: the other enrollments (e.g. an admin's default) are switched off, so only this course shows.
+  await setLearnerTool(db, owner, track.id);
   return { trackId: track.id };
 }
 
