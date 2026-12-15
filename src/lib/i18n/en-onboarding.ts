@@ -22,6 +22,22 @@ export const enOnboarding: Widen<typeof daOnboarding> = {
     virksomhed: "For my company",
     virksomhedSub: "For you and your colleagues",
   },
+  // Account type and the employee's short onboarding (Marco 2026-12-16: start with exactly what you chose).
+  account: {
+    nameTitle: "What's your name?",
+    nameLead: "So your colleagues and your manager can see who you are.",
+    typeNameNote: "Add your name too, so we know what to call you.",
+    toolTitleOwner: "Which tool do you use?",
+    toolLeadOwner: "Choose the tool your company uses. Everyone you invite gets the same course. You can change it later.",
+    toolLeadEmployee: "{company} hasn't chosen a tool yet. Choose the one you use at work. You can change it later.",
+    companyTool: "Your course is {tool}, chosen for you by {company}.",
+    toolFirst: "Choose your tool first. Then everyone you invite gets the same course.",
+    toolFirstLink: "Choose tool",
+    errors: {
+      chooseType: "Choose whether the account is for yourself or for your company.",
+      name: "Enter your first and last name.",
+    },
+  },
   signup: {
     titlePrivat: "Create your account",
     titleVirksomhed: "Create your company account",

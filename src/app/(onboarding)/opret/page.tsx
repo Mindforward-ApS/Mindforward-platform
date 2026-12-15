@@ -41,8 +41,9 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         kind={kind}
         next={next}
         action={requestSignupCode}
+        ssoFormId="opret-sso"
         sso={
-          <form action={signInWithProvider} className="grid gap-[clamp(8px,1.4vh,14px)]">
+          <form id="opret-sso" action={signInWithProvider} className="grid gap-[clamp(8px,1.4vh,14px)]">
             {next && <input type="hidden" name="next" value={next} />}
             <input type="hidden" name="fra" value="opret" />
             {(["google", "microsoft"] as const).map((b) => (

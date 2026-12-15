@@ -192,3 +192,9 @@ Marco ≤ 2 timer/uge efter launch: 1-klik-godkendelse af indhold, læse daglig 
 - **Før B2B går live:** skub skal virke, lederens AI-adoptions-dashboard skal bygges (fremgang, opgaver gennemført, procent rigtige, øvelse, svar i adoptionskortet), og fremdrift skal i databasen. Eksempeldata forsvinder ikke af sig selv; hvert sted skal have rigtige data eller en tom tilstand.
 
 - **12. dec. 2026 — Rigtige logoer på connectors i Playbook (Marco: "Vi må gerne bruge dem").** Connector-kortene i Playbook viser tjenestens eget logo, uændret (filer i `public/img/connectors/`, hentet fra tjenesternes egne sider/ikoner). Gælder kun Playbook; øvemiljøets forbindelser er stadig kun tekst. Advokat bør se på det før lancering (OPEN-QUESTIONS).
+
+## 10n. Man starter med præcis den konto, man valgte (besluttet af Marco 16. dec. 2026)
+- **"Når man opretter en profil, skal man starte præcis med det, man har valgt: virksomhedskonto eller privat konto."** Valget (Privat/Virksomhed) gemmes på brugeren (`User.signupAccountType`) fra første trin og gælder ved genindlæsning, når man går væk og når man logger ind igen. Google/Microsoft bærer valget med (`/start?kind=`).
+- **Ingen automatisk "Personlig konto".** Privat → én PERSONAL-org. Virksomhed → én BUSINESS-org, oprettet på "Om jeres virksomhed". Inviteret eller via fælles link → kun virksomhedens org. "Log ind" med en ny e-mail spørger først Privat/Virksomhed (og navn). Erstatter M1-forslaget i OPEN-QUESTIONS.
+- **Antal licenser sætter `Organization.seatLimit`** (mindst 5). **Ejeren vælger virksomhedens værktøj før invitationer** (`Organization.defaultTrackId`); medarbejdere får det automatisk og spørges kun om navn, tilgængelighed, job, udgangspunkt og læring. Har virksomheden intet værktøj (fx invitation fra admin-siden), vælger medarbejderen selv, og det står tydeligt.
+- Eksisterende tomme dobbeltkonti fjernes med `pnpm konto:ryd` (tørkørsel som standard; prod kun efter Marcos ja).

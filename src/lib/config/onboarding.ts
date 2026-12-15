@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { plans } from "./plans";
+import { b2bSeatTiers, billingRules, plans } from "./plans";
 
 // Sign-up + onboarding (approved preview, Marco 11 Nov 2026). Pure: shared by server actions, pages and tests.
 // Prices shown in onboarding live HERE (never in components). Only SINGLE (= B2C_MONTHLY) and SIZE_1_9
@@ -38,6 +38,19 @@ export const onboardingPrices = {
 /** "69" or "34,50" — kroner without the currency word (the copy adds "kr."). */
 export function formatKroner(ore: number): string {
   return new Intl.NumberFormat("da-DK", { minimumFractionDigits: ore % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(ore / 100);
+}
+
+/**
+ * "Antal licenser" on Om jeres virksomhed → Organization.seatLimit (min. 5, docs/07) and the size band. The buttons are
+ * the volume tiers (5, 10, 15, 20, 25) and "over 25" (kontakt os; seatLimit = the self-service maximum until a sales
+ * agreement sets more). Anything else is rejected, so the seat limit is never below the minimum.
+ */
+export function seatChoice(raw: unknown): { seats: number; band: TeamSizeBandKey } | null {
+  if (raw === "25+") return { seats: billingRules.b2bMaxSeats, band: "ENTERPRISE" };
+  if (typeof raw !== "string" || !/^\d{1,3}$/.test(raw)) return null;
+  const seats = Number(raw);
+  if (!b2bSeatTiers.some((t) => t.minSeats === seats) || seats < billingRules.b2bMinSeats) return null;
+  return { seats, band: seats < 10 ? "SIZE_1_9" : "SIZE_10_PLUS" };
 }
 
 // ── Sign-up form ──────────────────────────────────────────────────────────
@@ -80,19 +93,22 @@ export type SignupInput = z.infer<typeof signupInput>;
 /** Who is onboarding: a private person, a company admin creating the company, or an invited employee. */
 export type OnboardingRole = "privat" | "virksomhed" | "medarbejder";
 
-export type StepId = "type" | "tilmeld" | "kode" | "velkommen" | "tilgaengelighed" | "job" | "medlemskab" | "firma" | "inviter" | "start" | "vaerktoej" | "test" | "laering" | "plan";
+export type StepId = "type" | "navn" | "tilmeld" | "kode" | "velkommen" | "tilgaengelighed" | "job" | "medlemskab" | "firma" | "inviter" | "start" | "vaerktoej" | "test" | "laering" | "plan";
 
 /** The steps of each flow (Marco 2026-12-11, the approved onboarding): no separate Velkommen (Du er klar! ends it),
- *  Tilgængelighed after the e-mail, Sådan lærer du bedst before the plan. The progress bar counts these. */
-export function onboardingSteps(role: OnboardingRole, path: StartPathKey | null): StepId[] {
-  const tail: StepId[] = ["job", "start", "vaerktoej", ...(path === "FROM_SCRATCH" ? [] : (["test"] as StepId[])), "laering", "plan"];
-  if (role === "virksomhed") return ["tilmeld", "kode", "tilgaengelighed", "firma", "inviter", ...tail];
-  if (role === "medarbejder") return ["tilgaengelighed", ...tail];
-  return ["tilmeld", "kode", "tilgaengelighed", "medlemskab", ...tail];
+ *  Tilgængelighed after the e-mail, Sådan lærer du bedst before the plan. The progress bar counts these.
+ *  Marco 2026-12-16: a company picks its tool right after "Om jeres virksomhed", before inviting, so every colleague
+ *  gets it; an employee is asked their name first and skips the tool when the company has chosen one. */
+export function onboardingSteps(role: OnboardingRole, path: StartPathKey | null, opts: { companyTool?: boolean } = {}): StepId[] {
+  const test: StepId[] = path === "FROM_SCRATCH" ? [] : ["test"];
+  if (role === "virksomhed") return ["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "inviter", "job", "start", ...test, "laering", "plan"];
+  if (role === "medarbejder") return ["navn", "tilgaengelighed", "job", "start", ...(opts.companyTool ? [] : (["vaerktoej"] as StepId[])), ...test, "laering", "plan"];
+  return ["tilmeld", "kode", "tilgaengelighed", "medlemskab", "job", "start", "vaerktoej", ...test, "laering", "plan"];
 }
 
 /** Names in the brown panel's step list: [name, while there, when done]. */
 export const STEP_LABELS: Record<Exclude<StepId, "type" | "velkommen">, [string, string, string]> = {
+  navn: ["Dit navn", "Så kollegerne kan se, hvem du er", "Navn gemt"],
   tilmeld: ["Tilmelding", "Opret din konto", "Konto oprettet"],
   kode: ["Bekræft e-mail", "Tast koden fra mailen", "E-mail bekræftet"],
   tilgaengelighed: ["Tilgængelighed", "Hvad skal vi tage hensyn til?", "Indstillinger gemt"],
@@ -101,7 +117,7 @@ export const STEP_LABELS: Record<Exclude<StepId, "type" | "velkommen">, [string,
   firma: ["Om jeres virksomhed", "Firma og antal licenser", "Virksomhed oprettet"],
   inviter: ["Invitér kolleger", "Med mail eller link", "Kolleger inviteret"],
   start: ["Dit udgangspunkt", "Vælg niveau eller start fra bunden", "Udgangspunkt valgt"],
-  vaerktoej: ["Dine værktøjer", "ChatGPT, Copilot eller Claude", "Værktøj valgt"],
+  vaerktoej: ["Dit værktøj", "ChatGPT, Copilot eller Claude", "Værktøj valgt"],
   test: ["Niveautest", "12 spørgsmål · ca. 4 min.", "Niveau fundet"],
   laering: ["Sådan lærer du bedst", "Læs eller lyd", "Læringsstil valgt"],
   plan: ["Du er klar!", "Din plan", "Din plan"],
@@ -109,6 +125,7 @@ export const STEP_LABELS: Record<Exclude<StepId, "type" | "velkommen">, [string,
 
 /** English labels for the step list, same keys and shape as STEP_LABELS. */
 export const STEP_LABELS_EN: typeof STEP_LABELS = {
+  navn: ["Your name", "So your colleagues know who you are", "Name saved"],
   tilmeld: ["Sign up", "Create your account", "Account created"],
   kode: ["Confirm email", "Enter the code from the email", "Email confirmed"],
   tilgaengelighed: ["Accessibility", "What should we keep in mind?", "Settings saved"],
@@ -117,7 +134,7 @@ export const STEP_LABELS_EN: typeof STEP_LABELS = {
   firma: ["About your company", "Company and number of licenses", "Company created"],
   inviter: ["Invite colleagues", "By email or link", "Colleagues invited"],
   start: ["Your starting point", "Choose a level or start from scratch", "Starting point selected"],
-  vaerktoej: ["Your tools", "ChatGPT, Copilot or Claude", "Tool selected"],
+  vaerktoej: ["Your tool", "ChatGPT, Copilot or Claude", "Tool selected"],
   test: ["Level test", "12 questions · about 4 min.", "Level found"],
   laering: ["How you learn best", "Read or listen", "Learning style selected"],
   plan: ["You're all set", "Your plan", "Your plan"],
@@ -126,23 +143,25 @@ export const STEP_LABELS_EN: typeof STEP_LABELS = {
 export type SideStep = { label: string; sub?: string; state: "done" | "current" | "next" };
 
 /** The step list for the brown panel, with the current step marked. */
-export function sideSteps(role: OnboardingRole, path: StartPathKey | null, current: StepId, locale: "da" | "en" = "da"): SideStep[] {
+export function sideSteps(role: OnboardingRole, path: StartPathKey | null, current: StepId, locale: "da" | "en" = "da", opts: { companyTool?: boolean } = {}): SideStep[] {
   const L = locale === "en" ? STEP_LABELS_EN : STEP_LABELS;
-  const steps = onboardingSteps(role, path).filter((s): s is keyof typeof STEP_LABELS => s in STEP_LABELS);
+  const steps = onboardingSteps(role, path, opts).filter((s): s is keyof typeof STEP_LABELS => s in STEP_LABELS);
   const at = steps.indexOf(current as keyof typeof STEP_LABELS);
   return steps.map((s, i) => ({ label: L[s][0], sub: i < at ? L[s][2] : L[s][1], state: i < at ? "done" : i === at ? "current" : "next" }));
 }
 
 /** Progress in percent for a step, like the preview: (index + 1) / count. "type" is 0. */
-export function progressPct(role: OnboardingRole | null, step: StepId, path: StartPathKey | null): number {
+export function progressPct(role: OnboardingRole | null, step: StepId, path: StartPathKey | null, opts: { companyTool?: boolean } = {}): number {
   if (!role || step === "type") return 0;
-  const steps = onboardingSteps(role, path);
+  const steps = onboardingSteps(role, path, opts);
   const i = steps.indexOf(step);
   return i < 0 ? 0 : Math.round(((i + 1) / steps.length) * 100);
 }
 
 export interface OnboardingSnapshot {
   role: OnboardingRole;
+  /** The user has a first name (employees who signed in with only an email are asked first). */
+  hasName: boolean;
   hasPersonalPlan: boolean;
   hasTeamSize: boolean;
   startPath: StartPathKey | null;
@@ -152,8 +171,10 @@ export interface OnboardingSnapshot {
 
 /** The first step the signed-in user still has to answer (after "velkommen"). */
 export function nextOpenStep(s: OnboardingSnapshot): StepId {
+  if (s.role === "medarbejder" && !s.hasName) return "navn";
   if (s.role === "privat" && !s.hasPersonalPlan) return "medlemskab";
   if (s.role === "virksomhed" && !s.hasTeamSize) return "firma";
+  if (s.role === "virksomhed" && !s.hasTrack) return "vaerktoej";
   if (!s.startPath) return "start";
   if (!s.hasTrack) return "vaerktoej";
   if (s.startPath === "PLACEMENT_TEST" && !s.hasPlacementForTrack) return "test";
@@ -161,6 +182,6 @@ export function nextOpenStep(s: OnboardingSnapshot): StepId {
 }
 
 /** Steps reachable via ?trin= once signed in (pre-auth steps and "test" are their own pages). */
-export const POST_AUTH_STEPS = ["velkommen", "tilgaengelighed", "job", "medlemskab", "firma", "inviter", "start", "vaerktoej", "laering", "plan"] as const;
+export const POST_AUTH_STEPS = ["type", "navn", "velkommen", "tilgaengelighed", "job", "medlemskab", "firma", "inviter", "start", "vaerktoej", "laering", "plan"] as const;
 export type PostAuthStep = (typeof POST_AUTH_STEPS)[number];
 export const isPostAuthStep = (s: unknown): s is PostAuthStep => typeof s === "string" && (POST_AUTH_STEPS as readonly string[]).includes(s);

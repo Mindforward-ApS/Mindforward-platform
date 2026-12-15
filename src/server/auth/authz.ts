@@ -57,7 +57,7 @@ export async function requireOrgAdmin(organizationId: string) {
 export async function requireActiveMembership(roles: readonly MembershipRole[]) {
   const ctx = await requireUser();
   const orgId = ctx.session.activeOrganizationId;
-  if (!orgId) throw new AuthzError(403, "FORBIDDEN");
+  if (!orgId) throw new AuthzError(403, "FORBIDDEN", "NO_ACTIVE_ORG");
   const membership = await activeMembership(ctx.user.id, orgId, roles);
   return { ...ctx, membership };
 }

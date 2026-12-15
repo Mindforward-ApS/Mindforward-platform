@@ -19,6 +19,22 @@ export const daOnboarding = {
     virksomhed: "Til min virksomhed",
     virksomhedSub: "Til dig og dine kolleger",
   },
+  // Account type and the employee's short onboarding (Marco 2026-12-16: start with exactly what you chose).
+  account: {
+    nameTitle: "Hvad hedder du?",
+    nameLead: "Så dine kolleger og din leder kan se, hvem du er.",
+    typeNameNote: "Skriv også dit navn, så vi ved, hvad vi skal kalde dig.",
+    toolTitleOwner: "Hvilket værktøj bruger I?",
+    toolLeadOwner: "Vælg det værktøj, I bruger i virksomheden. Alle, I inviterer, får det samme forløb. I kan skifte senere.",
+    toolLeadEmployee: "{company} har ikke valgt et værktøj endnu. Vælg det, du bruger i dit arbejde. Du kan skifte senere.",
+    companyTool: "Dit forløb er {tool}, som {company} har valgt til jer.",
+    toolFirst: "Vælg jeres værktøj først. Så får alle, I inviterer, det samme forløb.",
+    toolFirstLink: "Vælg værktøj",
+    errors: {
+      chooseType: "Vælg, om kontoen er til dig selv eller til din virksomhed.",
+      name: "Skriv dit fornavn og efternavn.",
+    },
+  },
   signup: {
     titlePrivat: "Opret din konto",
     titleVirksomhed: "Opret jeres konto",

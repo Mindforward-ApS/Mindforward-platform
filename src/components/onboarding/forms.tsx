@@ -32,6 +32,7 @@ export function SignupForm({
   next,
   action,
   sso,
+  ssoFormId,
 }: {
   t: T["signup"];
   kind: "privat" | "virksomhed" | null;
@@ -39,6 +40,8 @@ export function SignupForm({
   action: (state: SignupState | null, formData: FormData) => Promise<SignupState>;
   /** Google / Microsoft (posts to the log-in action, which also creates the account). */
   sso?: ReactNode;
+  /** The id of the SSO <form>: the Privat/Virksomhed choice is sent with it too (Marco 2026-12-16). */
+  ssoFormId?: string;
 }) {
   const p = useT().practice.forms.signup;
   const [state, formAction] = useActionState(action, null);
@@ -91,6 +94,7 @@ export function SignupForm({
     </form>
       {sso && (
         <>
+          {ssoFormId && <input type="hidden" name="kind" value={kind} form={ssoFormId} />}
           <Divider>{p.or}</Divider>
           {sso}
         </>
@@ -239,7 +243,8 @@ export function CompanyForm({
 }: {
   t: T["company"];
   prices: { small: string; large: string };
-  initial: { name: string; band: string };
+  /** seats: the saved licence count ("5" … "25", "25+"), so going back shows what was chosen. */
+  initial: { name: string; band: string; seats?: string };
   action: Action;
   continueLabel: string;
 }) {
@@ -249,7 +254,7 @@ export function CompanyForm({
   const [name, setName] = useState(initial.name);
   // Licences (Marco 2026-12-11): 5, 10, 15, 20, 25 with volume discount, or over 25 (kontakt os). Saved as the
   // existing size band: 5 → SIZE_1_9, 10–25 → SIZE_10_PLUS, over 25 → ENTERPRISE.
-  const initialSeats = initial.band === "ENTERPRISE" ? "25+" : initial.band === "SIZE_10_PLUS" ? "10" : initial.band ? "5" : "";
+  const initialSeats = initial.seats ?? (initial.band === "ENTERPRISE" ? "25+" : initial.band === "SIZE_10_PLUS" ? "10" : initial.band ? "5" : "");
   const [seats, setSeats] = useState(initialSeats);
   const band = seats === "25+" ? "ENTERPRISE" : seats === "5" ? "SIZE_1_9" : seats ? "SIZE_10_PLUS" : "";
   const unit = Number(prices.small.replace(",", "."));

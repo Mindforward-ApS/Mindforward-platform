@@ -21,8 +21,9 @@ import { serverEnv } from "@/lib/env";
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
-import { loadOnboarding, nextStepFor, OnboardingError, slugOfTrack, type OnboardingContext } from "@/server/onboarding/service";
-import { finishOnboarding, inviteTeam, makeInviteLink, saveAccessibility, saveCompanyStep, saveJob, saveLearning, saveMembership, saveStart, saveTool } from "./actions";
+import { applyCompanyTool, loadOnboarding, nextStepFor, OnboardingError, slugOfTrack, type OnboardingContext } from "@/server/onboarding/service";
+import { AccountTypeForm, NameForm } from "@/components/onboarding/account-forms";
+import { finishOnboarding, inviteTeam, makeInviteLink, saveAccessibility, saveAccountType, saveCompanyStep, saveJob, saveLearning, saveMembership, saveName, saveStart, saveTool } from "./actions";
 import { getPreferences } from "@/server/lessonflow/service";
 import { kursus, TOOL_NAME, type Tool } from "@/server/kurser/catalog";
 import { getLocale, getT } from "@/server/i18n/locale";
@@ -37,16 +38,16 @@ function kindOf(role: OnboardingRole): OnboardingKind {
   return role === "privat" ? "privat" : "virksomhed";
 }
 
-function hrefFor(step: StepId, noOrg: boolean) {
-  return `/kom-i-gang?trin=${step}${noOrg ? "&type=virksomhed" : ""}`;
+function hrefFor(step: StepId) {
+  return `/kom-i-gang?trin=${step}`;
 }
 
 /** The previous screen inside the signed-in part (sign-up, code and the external test are not revisited). */
-function backFor(steps: StepId[], step: StepId, noOrg: boolean): string | null {
+function backFor(steps: StepId[], step: StepId): string | null {
   const visible: StepId[] = steps.filter((s) => s !== "tilmeld" && s !== "kode" && s !== "test" && s !== "velkommen");
   const i = visible.indexOf(step);
   const prev = i > 0 ? visible[i - 1] : undefined;
-  return prev ? hrefFor(prev, noOrg) : null;
+  return prev ? hrefFor(prev) : null;
 }
 
 async function Content({ searchParams }: { searchParams: Promise<Search> }) {
@@ -64,26 +65,54 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
       if (!(err instanceof OnboardingError)) throw err;
     }
   }
-  // No organization yet: only a new company admin (the company is created on "Om jeres virksomhed").
+  // An employee in a company that has chosen its tool gets it at once (Marco 2026-12-16); no tool step for them.
+  if (o?.role === "medarbejder" && !o.trackKey && o.companyTrackKey && ctx.session.activeOrganizationId) {
+    const owner = { userId: ctx.user.id, organizationId: ctx.session.activeOrganizationId };
+    if (await applyCompanyTool(db(), owner)) o = await loadOnboarding(db(), owner);
+  }
+
+  // No organization yet. The choice made at sign-up is stored on the user (not in a cookie or the URL), so a reload,
+  // leaving and logging in again later all continue the same way: Virksomhed → the company is created on "Om jeres
+  // virksomhed"; Privat → /start creates the private account; nothing chosen → ask first (never a private account).
   const noOrg = !o;
-  if (noOrg && sp.type !== "virksomhed") redirect("/start");
+  if (noOrg) {
+    const u = await db().user.findUnique({ where: { id: ctx.user.id }, select: { signupAccountType: true, firstName: true, name: true } });
+    if (u?.signupAccountType === "PERSONAL") redirect("/start");
+    if (!u?.signupAccountType) {
+      return (
+        <OnboardingFrame kind={null} pct={0} title={t.type.title} lead={t.type.lead}>
+          <AccountTypeForm t={t} askName={!(u?.firstName?.trim() || u?.name.trim())} action={saveAccountType} />
+        </OnboardingFrame>
+      );
+    }
+  }
 
   const role: OnboardingRole = o?.role ?? "virksomhed";
   const kind = kindOf(role);
   const path = o?.profile?.startPath ?? null;
-  const steps = onboardingSteps(role, path);
+  const opts = { companyTool: o?.role === "medarbejder" && Boolean(o.companyTrackKey) };
+  const steps = onboardingSteps(role, path, opts);
   const open: StepId = o ? nextStepFor(o) : "firma";
   const requested = isPostAuthStep(sp.trin) && steps.includes(sp.trin) ? sp.trin : open;
   // Never past the first open step ("velkommen" and "inviter" are always reachable before it).
   let step: StepId = steps.indexOf(requested) <= steps.indexOf(open) || requested === "inviter" ? requested : open;
-  if (step === "velkommen") step = "tilgaengelighed";
+  if (step === "velkommen") step = role === "medarbejder" ? "navn" : "tilgaengelighed";
   if (noOrg && step !== "tilgaengelighed") step = "firma";
   if (step === "inviter" && (noOrg || role !== "virksomhed")) step = open;
   if (step === "test" && o?.trackKey) redirect(`/niveautest/${slugOfTrack(o.trackKey) ?? ""}?fra=kom-i-gang`);
 
-  const frame = { kind, pct: progressPct(role, step, path), backHref: backFor(steps, step, noOrg), steps: sideSteps(role, path, step, await getLocale()) };
+  const frame = { kind, pct: progressPct(role, step, path, opts), backHref: backFor(steps, step), steps: sideSteps(role, path, step, await getLocale(), opts) };
 
   switch (step) {
+    case "navn": {
+      const u = await db().user.findUnique({ where: { id: ctx.user.id }, select: { firstName: true, lastName: true, name: true } });
+      const [first = "", ...rest] = (u?.name ?? "").trim().split(/\s+/);
+      return (
+        <OnboardingFrame {...frame} title={t.account.nameTitle} lead={t.account.nameLead}>
+          <NameForm t={t} initial={{ firstName: u?.firstName ?? first, lastName: u?.lastName ?? rest.join(" ") }} action={saveName} />
+        </OnboardingFrame>
+      );
+    }
     case "tilgaengelighed": {
       const p = await getPreferences(db(), ctx.user.id);
       return (
@@ -131,15 +160,21 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             t={t.company}
             continueLabel={t.continue}
             prices={{ small: formatKroner(p.SIZE_1_9.perUserOre), large: formatKroner(p.SIZE_10_PLUS.perUserOre) }}
-            initial={{ name: o?.orgType === "BUSINESS" ? o.organizationName : "", band: o?.profile?.teamSizeBand ?? "" }}
+            initial={{
+              name: o?.orgType === "BUSINESS" ? o.organizationName : "",
+              band: o?.profile?.teamSizeBand ?? "",
+              ...(o?.orgType === "BUSINESS" && o.profile?.teamSizeBand ? { seats: o.profile.teamSizeBand === "ENTERPRISE" ? "25+" : String(o.seatLimit) } : {}),
+            }}
             action={saveCompanyStep}
           />
         </OnboardingFrame>
       );
     }
     case "inviter": {
-      const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.session.activeOrganizationId ?? "" }, select: { dpaAcceptedAt: true } });
-      const canInvite = Boolean(org.dpaAcceptedAt);
+      const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.session.activeOrganizationId ?? "" }, select: { dpaAcceptedAt: true, defaultTrackId: true } });
+      // Colleagues get the company's tool, so it must be chosen before anyone is invited (Marco 2026-12-16).
+      const hasTool = Boolean(org.defaultTrackId);
+      const canInvite = Boolean(org.dpaAcceptedAt) && hasTool;
       const isOwner = o?.membershipRole === "OWNER";
       return (
         <OnboardingFrame {...frame} title={t.invite.title} lead={t.invite.lead}>
@@ -148,6 +183,14 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             canInvite={canInvite}
             // The data processing agreement must be accepted before the first invitation (docs/10 § 1.2).
             dpaNotice={
+              !hasTool ? (
+                <SoftNote>
+                  {t.account.toolFirst}{" "}
+                  <Link href={hrefFor("vaerktoej")} className="font-semibold text-web-ink underline">
+                    {t.account.toolFirstLink}
+                  </Link>
+                </SoftNote>
+              ) : (
               <SoftNote>
                 {(await getT()).orgAdmin.invite.dpaRequired}{" "}
                 {isOwner && (
@@ -156,10 +199,11 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
                   </Link>
                 )}
               </SoftNote>
+              )
             }
             action={inviteTeam}
             linkAction={makeInviteLink}
-            skipHref={hrefFor("job", false)}
+            skipHref={hrefFor("job")}
             linkPlaceholder={`${new URL(serverEnv().APP_URL).host}/deltag/…`}
           />
         </OnboardingFrame>
@@ -172,12 +216,13 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         </OnboardingFrame>
       );
     case "vaerktoej": {
-      const lead = role === "privat" ? t.tool.leadPrivat : t.tool.leadVirksomhed;
+      // The owner chooses for the whole company; an employee only when the company has not chosen (said so plainly).
+      const lead = role === "privat" ? t.tool.leadPrivat : role === "medarbejder" ? format(t.account.toolLeadEmployee, { company: o?.organizationName ?? "" }) : t.account.toolLeadOwner;
       const active = await db().track.findMany({ where: { isActive: true, key: { in: ["CHATGPT", "COPILOT", "CLAUDE"] } }, select: { key: true } });
       const order = ["chatgpt", "copilot", "claude"] as const;
       const tools = order.filter((s) => active.some((a) => slugOfTrack(a.key) === s)).map((slug) => ({ slug, name: t.tool.names[slug] }));
       return (
-        <OnboardingFrame {...frame} title={t.tool.title} lead={lead}>
+        <OnboardingFrame {...frame} title={role === "virksomhed" ? t.account.toolTitleOwner : t.tool.title} lead={lead}>
           <ToolForm t={t.tool} tools={tools} lead={lead} initial={o?.trackKey ? (slugOfTrack(o.trackKey) ?? "") : ""} action={saveTool} continueLabel={t.continue} />
         </OnboardingFrame>
       );
@@ -185,7 +230,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
     default: {
       // "plan" — Du er klar! (Marco 2026-12-11): the tool and the first modules in the order of Kurser, then the
       // dashboard.
-      if (!o) redirect(hrefFor("firma", true));
+      if (!o) redirect(hrefFor("firma"));
       const tool = o.trackKey ? slugOfTrack(o.trackKey) : null;
       const intro = tool ? kursus(tool) : null;
       const forstaa = kursus("forstaa-ai");
@@ -216,6 +261,9 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
               ))}
             </ol>
             {role === "virksomhed" && <SoftNote>{pg.colleagues}</SoftNote>}
+            {role === "medarbejder" && tool && o.companyTrackKey === o.trackKey && (
+              <SoftNote>{format(t.account.companyTool, { tool: TOOL_NAME[tool as Tool], company: o.organizationName })}</SoftNote>
+            )}
             <form action={finishOnboarding}>
               <button type="submit" className={PRIMARY_CLASS}>
                 {pg.toDashboard}

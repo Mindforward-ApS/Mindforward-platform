@@ -447,6 +447,10 @@ model User {
   firstName                String?
   lastName                 String?
   phone                    String? // E.164, e.g. +4512345678
+  // The account type chosen at sign-up (Marco 2026-12-16: "start præcis med det, man har valgt"). Decides which
+  // organization /start creates for a user without memberships: PERSONAL now, BUSINESS on "Om jeres virksomhed".
+  // null = not chosen yet (the onboarding asks first). Invited employees keep null: they join the company's org.
+  signupAccountType        OrganizationType?
 
   sessions                Session[]
   accounts                Account[]

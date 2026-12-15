@@ -2,6 +2,7 @@
 export const AUDIT_ACTIONS = [
   "ORG_CREATED",
   "ORG_RENAMED", // onboarding: OWNER corrects the company name
+  "ORG_DUPLICATE_PERSONAL_REMOVED", // scripts/ryd-dobbeltkonti.ts: empty auto-created private account removed (2026-12-16)
   "MEMBER_JOINED",
   "MEMBER_ROLE_CHANGED",
   "INVITATION_CREATED",

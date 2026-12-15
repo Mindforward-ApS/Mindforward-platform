@@ -10,7 +10,10 @@ import { StreakKort } from "@/components/platform/oversigt/StreakKort";
 import { db } from "@/server/db";
 import { activityStreak } from "@/server/platform/views";
 import { DashboardExtras } from "@/components/platform/gamification/DashboardExtras";
+import { redirect } from "next/navigation";
 import { requireActiveMembership } from "@/server/auth/authz";
+import { needsOnboarding } from "@/server/onboarding/service";
+import { PREVIEW_DEMO_EMAIL } from "@/lib/avatar";
 import { guardPage } from "@/server/auth/page-guard";
 import { getT } from "@/server/i18n/locale";
 import { format } from "@/lib/i18n";
@@ -32,6 +35,9 @@ async function Content() {
   const t = (await getT()).app;
   const ty = t.forYou;
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
+  // An unfinished onboarding continues where it stopped (audit 15 Dec: half-done sign-ups ended on the dashboard).
+  // (Not for the preview demo user, who goes straight in on preview deployments.)
+  if (ctx.user.email !== PREVIEW_DEMO_EMAIL && (await needsOnboarding(db(), owner))) redirect("/kom-i-gang?trin=tilgaengelighed");
   // Real streak (0 and no flames when there is no activity yet).
   const { streak, week } = (await activityStreak(db(), owner).catch(() => null)) ?? { streak: 0, week: Array<boolean>(7).fill(false) };
 

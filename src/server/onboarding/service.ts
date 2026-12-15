@@ -8,6 +8,7 @@ import {
   type StartPathKey,
   type TeamSizeBandKey,
 } from "@/lib/config/onboarding";
+import { billingRules } from "@/lib/config/plans";
 import { writeAudit } from "@/server/audit/log";
 import { setLearnerTool } from "@/server/kurser/retning";
 import { businessOrgInput, createBusinessOrg } from "@/server/orgs/service";
@@ -60,9 +61,14 @@ export async function applySignupProfile(db: PrismaClient, userId: string, input
 
 export interface OnboardingContext {
   role: OnboardingRole;
+  /** The user has a first name (or a full name) — employees who only typed an email are asked first. */
+  hasName: boolean;
+  /** The company's tool (Organization.defaultTrackId), chosen by the owner; employees get it automatically. */
+  companyTrackKey: TrackKey | null;
   orgType: OrganizationType;
   membershipRole: MembershipRole;
   organizationName: string;
+  seatLimit: number;
   profile: OnboardingProfile | null;
   trackKey: TrackKey | null;
   hasPlacementForTrack: boolean;
@@ -72,7 +78,7 @@ export interface OnboardingContext {
 async function membershipOf(db: PrismaClient, owner: Owner) {
   const m = await db.membership.findFirst({
     where: { userId: owner.userId, organizationId: owner.organizationId, deactivatedAt: null, organization: { deletedAt: null } },
-    select: { role: true, organization: { select: { type: true, name: true } } },
+    select: { role: true, organization: { select: { type: true, name: true, seatLimit: true, defaultTrack: { select: { key: true } } } }, user: { select: { firstName: true, name: true } } },
   });
   if (!m) throw new OnboardingError("NOT_MEMBER");
   return m;
@@ -87,6 +93,9 @@ export async function loadOnboarding(db: PrismaClient, owner: Owner): Promise<On
     : null;
   return {
     role: roleFor(m.organization.type, m.role),
+    hasName: Boolean(m.user.firstName?.trim() || m.user.name.trim()),
+    companyTrackKey: m.organization.type === "BUSINESS" ? (m.organization.defaultTrack?.key ?? null) : null,
+    seatLimit: m.organization.seatLimit,
     orgType: m.organization.type,
     membershipRole: m.role,
     organizationName: m.organization.name,
@@ -100,6 +109,7 @@ export async function loadOnboarding(db: PrismaClient, owner: Owner): Promise<On
 export function snapshotOf(ctx: OnboardingContext): OnboardingSnapshot {
   return {
     role: ctx.role,
+    hasName: ctx.hasName,
     hasPersonalPlan: Boolean(ctx.profile?.personalPlan),
     hasTeamSize: Boolean(ctx.profile?.teamSizeBand),
     startPath: ctx.profile?.startPath ?? null,
@@ -143,8 +153,10 @@ export async function savePersonalPlan(
  */
 export async function saveCompany(
   db: PrismaClient,
-  args: { userId: string; sessionId: string; activeOrganizationId: string | null; name: string; band: TeamSizeBandKey },
+  args: { userId: string; sessionId: string; activeOrganizationId: string | null; name: string; band: TeamSizeBandKey; seats: number },
 ): Promise<{ organizationId: string }> {
+  // Only someone who chose Virksomhed (or already runs a company) gets a company here — never a private account too.
+  const seatLimit = Math.max(billingRules.b2bMinSeats, Math.floor(args.seats));
   const { name } = businessOrgInput.parse({ name: args.name });
   if (args.activeOrganizationId) {
     const m = await db.membership.findFirst({
@@ -157,11 +169,16 @@ export async function saveCompany(
         await db.organization.update({ where: { id: owner.organizationId }, data: { name } });
         await writeAudit(db, { action: "ORG_RENAMED", actorUserId: args.userId, organizationId: owner.organizationId, targetType: "organization", targetId: owner.organizationId });
       }
+      // The licence count until billing takes over (a subscription's quantity wins: src/server/billing/sync.ts).
+      if (m.role === "OWNER" && (await db.subscription.count({ where: { organizationId: owner.organizationId } })) === 0) {
+        await db.organization.update({ where: { id: owner.organizationId }, data: { seatLimit } });
+      }
       await upsertProfile(db, owner, { teamSizeBand: args.band });
       return { organizationId: owner.organizationId };
     }
   }
-  const org = await createBusinessOrg(db, { userId: args.userId, sessionId: args.sessionId, name });
+  await db.user.updateMany({ where: { id: args.userId, signupAccountType: null }, data: { signupAccountType: "BUSINESS" } });
+  const org = await createBusinessOrg(db, { userId: args.userId, sessionId: args.sessionId, name, seats: seatLimit });
   await upsertProfile(db, { userId: args.userId, organizationId: org.id }, { teamSizeBand: args.band });
   return { organizationId: org.id };
 }
@@ -171,20 +188,75 @@ export async function saveStartPath(db: PrismaClient, owner: Owner, path: StartP
   await upsertProfile(db, owner, { startPath: path });
 }
 
-/** Tool choice: stored on the profile and as the only active TrackEnrollment (keeps an existing Copilot tier). */
+/**
+ * Tool choice: stored on the profile and as the only active TrackEnrollment (keeps an existing Copilot tier). The owner
+ * or an admin of a company chooses for the company too: it becomes Organization.defaultTrackId, which every invited
+ * or joining colleague gets (Marco 2026-12-16: employees get the company's course automatically).
+ */
 export async function saveTrack(db: PrismaClient, owner: Owner, trackKey: TrackKey): Promise<{ trackId: string }> {
-  await membershipOf(db, owner);
+  const m = await membershipOf(db, owner);
   const track = await db.track.findUnique({ where: { key: trackKey }, select: { id: true, isActive: true } });
   if (!track?.isActive) throw new OnboardingError("TRACK_UNAVAILABLE");
   // One tool: the other enrollments (e.g. an admin's default) are switched off, so only this course shows.
   await setLearnerTool(db, owner, track.id);
+  if (m.organization.type === "BUSINESS" && (m.role === "OWNER" || m.role === "ADMIN")) {
+    await setCompanyTool(db, { organizationId: owner.organizationId, actorUserId: owner.userId, trackId: track.id });
+  }
   return { trackId: track.id };
+}
+
+/** The company's tool for its members (Organization.defaultTrackId). Audit-logged: it changes what colleagues get. */
+export async function setCompanyTool(db: PrismaClient, args: { organizationId: string; actorUserId: string; trackId: string }): Promise<void> {
+  const org = await db.organization.findUnique({ where: { id: args.organizationId }, select: { type: true, defaultTrackId: true } });
+  if (org?.type !== "BUSINESS") throw new OnboardingError("WRONG_ORG_TYPE");
+  if (org.defaultTrackId === args.trackId) return;
+  await db.organization.update({ where: { id: args.organizationId }, data: { defaultTrackId: args.trackId } });
+  await writeAudit(db, {
+    action: "ORG_DEFAULT_TRACK_CHANGED",
+    actorUserId: args.actorUserId,
+    organizationId: args.organizationId,
+    targetType: "organization",
+    targetId: args.organizationId,
+    metadata: { trackId: args.trackId },
+  });
+}
+
+/**
+ * An employee in a company with a chosen tool: that tool becomes theirs (profile + the only active enrollment), unless
+ * they already have one. Idempotent; called when they accept an invitation or join by link, and on the onboarding.
+ */
+export async function applyCompanyTool(db: PrismaClient, owner: Owner): Promise<boolean> {
+  const m = await membershipOf(db, owner);
+  if (m.organization.type !== "BUSINESS" || m.role !== "LEARNER") return false;
+  const profile = await db.onboardingProfile.findUnique({ where: { organizationId_userId: owner }, select: { trackId: true } });
+  if (profile?.trackId) return false;
+  // A tool set on the invitation (an active enrollment from accepting it) wins over the company's default.
+  const [enrolled, org] = await Promise.all([
+    db.trackEnrollment.findFirst({ where: { ...owner, active: true }, orderBy: { createdAt: "desc" }, select: { trackId: true } }),
+    db.organization.findUnique({ where: { id: owner.organizationId }, select: { defaultTrackId: true } }),
+  ]);
+  const trackId = enrolled?.trackId ?? org?.defaultTrackId ?? null;
+  if (!trackId) return false;
+  await setLearnerTool(db, owner, trackId);
+  return true;
 }
 
 /** "Din plan er klar" → set once. */
 export async function completeOnboarding(db: PrismaClient, owner: Owner): Promise<void> {
   await membershipOf(db, owner);
   await db.onboardingProfile.updateMany({ where: { ...owner, completedAt: null }, data: { completedAt: new Date() } });
+}
+
+/** Where an employee goes right after joining a company: their short onboarding, or the dashboard when done. */
+export async function afterJoinPath(db: PrismaClient, owner: Owner): Promise<string> {
+  await applyCompanyTool(db, owner);
+  return (await needsOnboarding(db, owner)) ? "/kom-i-gang?trin=navn" : "/hjem";
+}
+
+/** True while the user has not finished the onboarding in this organization (any role). */
+export async function needsOnboarding(db: PrismaClient, owner: Owner): Promise<boolean> {
+  const profile = await db.onboardingProfile.findUnique({ where: { organizationId_userId: owner }, select: { completedAt: true } });
+  return !profile?.completedAt;
 }
 
 /** True when an invited employee has not been through the (short) onboarding in this organization yet. */

@@ -6,14 +6,14 @@ import { Tour } from "@/components/platform/tour/Tour";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { avatarUrl, MARCO_PHOTO } from "@/lib/avatar";
 
-import { minStilling } from "@/lib/profil/stilling";
+import { findStilling, stillingName } from "@/lib/stillinger";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { getXpSummary } from "@/server/gamification/collection";
 import { getAdoption } from "@/server/adoption/service";
 import { FremdriftSync } from "@/components/platform/kurser/kursus-fremdrift";
 import { listFremdrift } from "@/server/kurser/fremdrift";
-import { getT } from "@/server/i18n/locale";
+import { getLocale, getT } from "@/server/i18n/locale";
 
 // Signed-in app frame (Marco 2026-12-06): on desktop a sidebar with the logo and menu (SideNav), and a top bar with search,
 // Miwa, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
@@ -40,13 +40,21 @@ const frameUser = cache(async () => {
     : null;
   const isCompanyAdmin = membership?.organization.type === "BUSINESS" && (membership.role === "OWNER" || membership.role === "ADMIN");
   const t = (await getT());
+  // The job title the person chose in the onboarding (Dit job); none chosen → no title, never a made-up "Direktør".
+  const profile = orgId
+    ? await db().onboardingProfile.findUnique({ where: { organizationId_userId: { organizationId: orgId, userId: ctx.user.id } }, select: { stillingSlug: true } }).catch(() => null)
+    : null;
+  const stilling = findStilling(profile?.stillingSlug);
+  const access = !membership || membership.organization.type !== "BUSINESS" ? t.app.topNav.rolePrivate : membership.role === "LEARNER" ? t.app.topNav.roleEmployee : t.app.topNav.roleAdmin;
   return {
     // Marco's preview login shows his own name and photo (src/lib/avatar.ts).
     name: avatarUrl(ctx.user) === MARCO_PHOTO ? "Marco Nielsen" : ctx.user.name?.trim() || ctx.user.email,
     photo: avatarUrl(ctx.user),
     initials: initials(ctx.user.name, ctx.user.email),
     // Job title first, then the access level in the platform's three roles (owners have admin rights): Direktør · Admin.
-    role: `${t.app.jobTitles[minStilling()]} · ${membership ? (membership.role === "LEARNER" ? t.app.topNav.roleEmployee : t.app.topNav.roleAdmin) : t.app.topNav.rolePrivate}`,
+    role: stilling ? `${stillingName(stilling.name, await getLocale())} · ${access}` : access,
+    // For greetings: the person's first name, never the email address.
+    firstName: (ctx.user.name ?? "").trim().split(/\s+/)[0] ?? "",
     isCompanyAdmin,
     isPersonal: membership?.organization.type !== "BUSINESS",
   };
@@ -56,7 +64,7 @@ async function Top() {
   const user = await frameUser();
   const preview = process.env.PREVIEW_AUTO_LOGIN === "1" && process.env.VERCEL_ENV !== "production";
   // First-login tour by Sofia and Miwa; in the frame so it can walk across pages.
-  const first = user?.name.split(/\s+/)[0] ?? "";
+  const first = user?.firstName ?? "";
   // The tour ends in the first lesson of Forstå AI (the new courses, Marco 2026-12-09).
   const next = { href: "/forloeb/forstaa-ai/1-1" };
   // Course progress from the database to the browser's copy (Marco 2026-12-11).
