@@ -74,10 +74,10 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
     <div className="flex flex-col gap-5 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
       <h1 className="sr-only">{tc.title}</h1>
 
-      <section className="grid h-[260px] shrink-0 gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+      <section className="grid h-[260px] shrink-0 gap-4 max-lg:h-auto max-lg:grid-cols-1 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
         {current?.next ? (
-          <div data-tour="ku-fortsaet" className="relative flex min-w-0 items-center gap-6 overflow-hidden rounded-[10px] p-2 pr-6 text-pf-white" style={{ background: STAGE }}>
-            <Link href={current.href} tabIndex={-1} aria-hidden className="aspect-[16/9] h-full shrink-0">
+          <div data-tour="ku-fortsaet" className="relative flex min-w-0 items-center gap-6 overflow-hidden rounded-[10px] p-2 pr-6 text-pf-white max-lg:flex-col max-lg:items-stretch max-lg:gap-3 max-lg:pr-2 max-lg:pb-4" style={{ background: STAGE }}>
+            <Link href={current.href} tabIndex={-1} aria-hidden className="aspect-[16/9] h-full shrink-0 max-lg:h-auto max-lg:w-full">
               <ModulFelt
                 kursus={current.kursus.title}
                 tool={current.kursus.tool}
@@ -86,7 +86,7 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
                 className="size-full rounded-[10px] ring-1 ring-white/10"
               />
             </Link>
-            <span className="min-w-0 flex-1">
+            <span className="min-w-0 flex-1 max-lg:px-2">
               <b className="block text-[22px] leading-tight font-semibold">
                 {current.next.nr} {current.next.title}
               </b>
@@ -120,7 +120,7 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
         ) : (
           <div className="rounded-[10px]" style={{ background: STAGE }} />
         )}
-        <div data-tour="ku-tid" className="min-h-0 min-w-0">
+        <div data-tour="ku-tid" className="min-h-0 min-w-0 max-lg:h-[260px]">
           <Laeringstid days={learning.days} today={learning.today} />
         </div>
       </section>
@@ -138,7 +138,7 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
                   type="button"
                   onClick={() => setFilter(f)}
                   aria-pressed={filter === f}
-                  className={`h-6 rounded-[6px] px-2 text-[12px] font-semibold transition ${filter === f ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}
+                  className={`h-6 max-lg:h-10 rounded-[6px] px-2 max-lg:px-3 text-[12px] max-lg:text-[14px] font-semibold transition ${filter === f ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}
                 >
                   {f === ALL ? tc.all : f}
                 </button>
@@ -147,7 +147,7 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
             <span className="flex items-center gap-2 text-[12px] font-semibold text-heading/60">
               {tc.yourTool}
               {picked && <b className="font-semibold text-heading" data-testid="dit-forloeb">{TOOLS.find((x) => x.id === picked)?.name}</b>}
-              <Link href="/konto?fane=laering" className="font-semibold text-heading/60 underline decoration-heading/25 underline-offset-2 hover:text-heading">{tc.changeTool}</Link>
+              <Link href="/konto?fane=laering" className="font-semibold text-heading/60 underline decoration-heading/25 underline-offset-2 hover:text-heading max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:text-[14px]">{tc.changeTool}</Link>
             </span>
           </div>
         </div>
@@ -156,12 +156,12 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
             {tc.noTool}
           </p>
         )}
-        <ul className="mt-3 grid min-h-0 flex-1 auto-rows-[minmax(96px,1fr)] gap-3 overflow-y-auto pb-1 [scrollbar-width:none] lg:grid-cols-2">
+        <ul className="mt-3 grid min-h-0 flex-1 auto-rows-[minmax(96px,1fr)] gap-3 overflow-y-auto pb-1 [scrollbar-width:none] max-lg:grid-cols-1 lg:grid-cols-2">
           {shown.map((c) => (
             <li key={c.key}>
               <Link
                 href={c.href}
-                className="flex h-full items-center gap-5 rounded-[10px] border border-[#e6e6e9] bg-pf-white p-2 transition hover:border-[#141416]/25"
+                className="flex h-full items-center gap-5 rounded-[10px] border border-[#e6e6e9] bg-pf-white p-2 transition hover:border-[#141416]/25 max-lg:gap-3"
               >
                 <ModulFelt
                   kursus={c.kursus.title}
@@ -169,19 +169,19 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
                   nr={c.m.nr}
                   colorTool={picked}
                   muted={c.soon}
-                  className="aspect-[16/9] h-full max-h-[150px] min-h-[64px] shrink-0 rounded-[10px]"
+                  className="aspect-[16/9] h-full max-h-[150px] min-h-[64px] shrink-0 rounded-[10px] max-lg:h-auto max-lg:w-[104px]"
                 />
                 <span className="min-w-0 flex-1 leading-snug">
                   <span className="block truncate text-[12px] font-semibold text-heading/55">
                     {format(t.learn.course.moduleLevel, { nr: c.m.nr, level: c.m.level })}
                   </span>
                   <b className="block truncate text-[clamp(15px,2vh,18px)]">{c.m.title}</b>
-                  <span className="mt-0.5 block truncate text-[13px] text-heading/65">{c.m.subtitle}</span>
+                  <span className="mt-0.5 block truncate text-[13px] text-heading/65 max-lg:text-[14px] max-lg:whitespace-normal">{c.m.subtitle}</span>
                   <span className="mt-0.5 block truncate text-[13px] text-heading/50">
                     {format(tc.lessonsTime, { n: c.total, time: duration(t, c.minutes) })}
                   </span>
                 </span>
-                <span className="shrink-0 pr-4 text-right leading-tight">
+                <span className="shrink-0 pr-4 text-right leading-tight max-lg:pr-1">
                   {c.soon ? (
                     <span className="rounded-full bg-[#141416]/[0.06] px-2.5 py-1 text-[12px] font-semibold text-heading/70">
                       {t.learn.common.comingSoon}

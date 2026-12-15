@@ -150,3 +150,4 @@ html[data-theme="dark"] .app .hover\:border-\[\#141416\]\/40:hover { border-colo
 html[data-theme="dark"] .app .hover\:text-\[\#141416\]:hover { color: rgb(243 236 233 / 1); }
 html[data-theme="dark"] .app .hover\:text-\[\#141416\]\/80:hover { color: rgb(243 236 233 / 0.8); }
 html[data-theme="dark"] .app .hover\:text-\[\#d9541e\]:hover { color: #ff9a5c; }
+html[data-theme="dark"] .app .ln-dock { background-color: #17100e; border-color: rgb(255 255 255 / 0.09); }

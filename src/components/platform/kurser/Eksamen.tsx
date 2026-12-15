@@ -18,8 +18,8 @@ import { format } from "@/lib/i18n";
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const LINE = "var(--pf-ebe4e0)";
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const BTN = "inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white";
-const GHOST = "inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30";
+const BTN = "inline-flex h-10 max-lg:h-11 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white";
+const GHOST = "inline-flex h-10 max-lg:h-11 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30";
 
 export interface EksamenView {
   slug: "chatgpt" | "claude" | "copilot";
@@ -249,7 +249,7 @@ function Flow({ v, task }: { v: EksamenView; task: NonNullable<EksamenView["task
             <Kicker>{format(te.taskKicker, { title: task.title })}</Kicker>
             <div role="group" aria-label={te.taskGroup} className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
               {(["own", "example"] as const).map((x) => (
-                <button key={x} type="button" aria-pressed={variant === x} onClick={() => setVariant(x)} disabled={pending} className={`h-6 rounded-[6px] px-2 text-[12px] font-semibold transition ${variant === x ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>
+                <button key={x} type="button" aria-pressed={variant === x} onClick={() => setVariant(x)} disabled={pending} className={`h-6 max-lg:h-10 rounded-[6px] px-2 max-lg:px-3 text-[12px] max-lg:text-[14px] font-semibold transition ${variant === x ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>
                   {x === "own" ? te.own : te.example}
                 </button>
               ))}
@@ -466,7 +466,7 @@ function Frame({
       <div className="lg:hidden">
         <TutorBubble line={line} />
       </div>
-      <div className="lg:hidden">{controls(false)}</div>
+      <div className="ln-dock sticky bottom-0 z-20 -mx-4 border-t border-[#e6e6e9] bg-[#f4f4f6] px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] lg:hidden">{controls(false)}</div>
     </div>
   );
 }
