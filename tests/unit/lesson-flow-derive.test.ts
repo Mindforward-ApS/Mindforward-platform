@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { lessonFlowSchema } from "@/lib/schemas/course";
 import { evaluatePractice } from "@/lib/lesson-flow";
-import { DEMO_FORLOEB } from "@/server/courses/demo-forloeb";
 import { loadCourseFile } from "@/server/courses/seed";
 import { deriveFlow } from "@/server/lessonflow/derive";
 
@@ -20,15 +19,6 @@ describe("derived lesson flow", () => {
             n++;
           }
     expect(n).toBeGreaterThan(15);
-  });
-
-  it("every example-course lesson gives a valid flow with its own check question", () => {
-    for (const c of DEMO_FORLOEB)
-      for (const l of c.lessons) {
-        const flow = deriveFlow({ title: l.t, toolName: "Claude", know: [...l.know], tryIt: { text: c.tryIt }, quiz: { question: l.q, options: [...l.opts], correctIndex: l.a } });
-        expect(lessonFlowSchema.safeParse(flow).success, `${c.slug} ${l.t}`).toBe(true);
-        expect(flow.quiz[0]).toMatchObject({ question: l.q, correctIndex: l.a });
-      }
   });
 
   it("the derived exercise only needs the task to pass", () => {

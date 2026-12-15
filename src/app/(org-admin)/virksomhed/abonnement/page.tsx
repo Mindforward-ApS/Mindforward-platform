@@ -7,6 +7,7 @@ import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { guardPage } from "@/server/auth/page-guard";
+import { billingEnabled } from "@/server/billing/enabled";
 import { billingRules, describePrice, loadDisplayPlan } from "@/server/billing/plans";
 import { seatUsage } from "@/server/billing/seats";
 import { formatDate } from "@/server/billing/time";
@@ -34,6 +35,8 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const b = t.business;
   const s = (await getT()).orgAdmin.subscription;
   const ctx = await guardPage(() => requireActiveMembership(ADMIN_ROLES), "/virksomhed/abonnement");
+  // Billing is off while testers have free access (BILLING_ENABLED, Marco 2026-12-16).
+  if (!billingEnabled()) redirect("/virksomhed");
   const orgId = ctx.membership.organizationId;
   const sp = await searchParams;
   const v = await subscriptionView(db(), orgId);

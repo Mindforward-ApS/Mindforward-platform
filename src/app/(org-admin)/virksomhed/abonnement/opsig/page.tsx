@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
@@ -7,6 +8,7 @@ import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { guardPage } from "@/server/auth/page-guard";
+import { billingEnabled } from "@/server/billing/enabled";
 import { subscriptionView } from "@/server/billing/view";
 import { db } from "@/server/db";
 import { confirmCancellation } from "../../../../(learner)/konto/abonnement/actions";
@@ -16,6 +18,8 @@ import { getT } from "@/server/i18n/locale";
 async function Content() {
   const t = (await getT()).billing.cancel;
   const ctx = await guardPage(() => requireActiveMembership(ADMIN_ROLES), "/virksomhed/abonnement/opsig");
+  // Billing is off while testers have free access (BILLING_ENABLED, Marco 2026-12-16).
+  if (!billingEnabled()) redirect("/virksomhed");
   const v = await subscriptionView(db(), ctx.membership.organizationId);
   const back = (
     <Link href="/virksomhed/abonnement" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-heading/70 hover:text-heading"><ArrowLeftIcon size={14} weight="bold" />{t.back}</Link>

@@ -6,6 +6,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
+import { billingEnabled } from "@/server/billing/enabled";
 import { subscriptionView } from "@/server/billing/view";
 import { db } from "@/server/db";
 import { openPortal, resume } from "./actions";
@@ -18,6 +19,8 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const t = m.billing;
   const a = m.account.subscription;
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/konto/abonnement");
+  // Billing is off while testers have free access (BILLING_ENABLED, Marco 2026-12-16).
+  if (!billingEnabled()) redirect("/konto");
   const sp = await searchParams;
   const v = await subscriptionView(db(), ctx.membership.organizationId);
 

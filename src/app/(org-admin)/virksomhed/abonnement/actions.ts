@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { billingEnabled } from "@/server/billing/enabled";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { startB2BCheckout, startB2BTrial } from "@/server/billing/checkout";
@@ -13,6 +14,7 @@ const PAGE = "/virksomhed/abonnement";
 
 export async function startTrial(formData: FormData) {
   const ctx = await requireActiveMembership(ADMIN_ROLES);
+  if (!billingEnabled()) redirect("/hjem"); // billing is off while testers have free access
   const result = await startB2BTrial(billingDeps(), {
     organizationId: ctx.membership.organizationId,
     user: { id: ctx.user.id, email: ctx.user.email },
@@ -25,6 +27,7 @@ const buyInput = z.object({ planKey: z.enum(["B2B_MONTHLY", "B2B_ANNUAL"]), seat
 
 export async function buyB2B(formData: FormData) {
   const ctx = await requireActiveMembership(ADMIN_ROLES);
+  if (!billingEnabled()) redirect("/hjem"); // billing is off while testers have free access
   const parsed = buyInput.safeParse({ planKey: formData.get("planKey"), seats: formData.get("seats") });
   if (!parsed.success) redirect(`${PAGE}?fejl=MIN_SEATS`);
   const result = await startB2BCheckout(billingDeps(), { organizationId: ctx.membership.organizationId, user: { id: ctx.user.id, email: ctx.user.email }, ...parsed.data });
@@ -34,6 +37,7 @@ export async function buyB2B(formData: FormData) {
 
 export async function updateSeats(formData: FormData) {
   const ctx = await requireActiveMembership(ADMIN_ROLES);
+  if (!billingEnabled()) redirect("/hjem"); // billing is off while testers have free access
   const seats = z.coerce.number().int().safeParse(formData.get("seats"));
   if (!seats.success) redirect(`${PAGE}?fejl=MIN_SEATS`);
   const result = await changeSeats(billingDeps(), { organizationId: ctx.membership.organizationId, userId: ctx.user.id, seats: seats.data });

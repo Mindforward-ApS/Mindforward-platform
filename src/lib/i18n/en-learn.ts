@@ -84,7 +84,7 @@ export const enLearn: Widen<typeof daLearn> = {
       answer: "Your answer",
       reasonPlaceholder: "I'm choosing … because …",
       answerPlaceholder: "Write here, or try it in the practice environment and paste the result.",
-      tryPractice: "Try it in the practice environment",
+      tryInTool: "Try it in {tool}",
       checkLegend: "Check your answer: What's included?",
       must: "Must be met",
       checkMine: "Check my answer",

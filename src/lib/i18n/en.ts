@@ -340,7 +340,7 @@ export const en: Messages = {
       intro: "Your account is ready.",
       nextHeading: "How to get started",
       stepLesson: "Start with the first lesson. You can always pause and pick up later.",
-      stepTime: "Each lesson takes about 10 minutes, so you can fit one in when it suits you.",
+      stepTime: "Most lessons take 5–10 minutes, so you can fit one in when it suits you.",
       stepSofia: "If you get stuck, Sofia, your tutor, can help you along the way.",
       lessonLabel: "First lesson",
       lessonMeta: "{course} · about {minutes} min.",

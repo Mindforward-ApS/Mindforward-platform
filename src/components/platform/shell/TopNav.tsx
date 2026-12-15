@@ -1,7 +1,7 @@
 "use client";
 
 // Navigation (Marco 2026-12-06: "make the topbar a sidebar instead again"): on desktop the logo and the main items sit in
-// a white sidebar (SideNav); the top bar keeps one wide search field and the small icons on the right (Miwa, streak,
+// a white sidebar (SideNav); the top bar keeps one wide search field and the small icons on the right (Sofia, streak,
 // notifications, profile with its menu). Phones keep the top bar with the menu in a full-screen drawer.
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -15,7 +15,7 @@ import { MiwaButton } from "./MiwaPanel";
 import { AdoptionCard, type SideAdoption } from "./AdoptionCard";
 import { TopSearch } from "./TopSearch";
 import {
-  ArrowUpIcon, BellIcon, BookOpenIcon, FlaskIcon, GearSixIcon, HouseIcon, ListIcon,
+  ArrowUpIcon, BellIcon, BookOpenIcon, GearSixIcon, HouseIcon, ListIcon,
   QuestionIcon, SidebarSimpleIcon, StackIcon, RankingIcon, TrophyIcon, UsersThreeIcon, XIcon, LockSimpleIcon, ChartLineUpIcon, type Icon,
 } from "@phosphor-icons/react";
 
@@ -28,7 +28,6 @@ const MAIN: Item[] = [
   { href: "/hjem", label: "dashboard", Icon: HouseIcon },
   { href: "/forloeb", label: "courses", Icon: BookOpenIcon, also: ["/moduler"] },
   { href: "/playbook", label: "playbook", Icon: StackIcon },
-  { href: "/sandkasse", label: "sandbox", Icon: FlaskIcon },
   { href: "/praestationer", label: "achievements", Icon: TrophyIcon, also: ["/certifikater"] },
   ...(COMMUNITY_ENABLED ? [{ href: "/community", label: "community" as const, Icon: UsersThreeIcon, also: ["/beskeder"] }] : []),
 ];
@@ -120,7 +119,9 @@ function useLocaleSwitch() {
   return { locale, choose };
 }
 
-function MenuPrefs({ initialDark }: { initialDark: boolean }) {
+/** `gami`: show the gamification switch. Only in personal accounts: no XP or levels in a company, not even as a choice
+ *  (00 § 10k). */
+function MenuPrefs({ initialDark, gami }: { initialDark: boolean; gami: boolean }) {
   const off = useGamiSync();
   const lang = useLocaleSwitch();
   const dark = useSyncExternalStore(onTheme, readDark, () => initialDark);
@@ -130,10 +131,10 @@ function MenuPrefs({ initialDark }: { initialDark: boolean }) {
     <div className="flex flex-col">
       <Seg label={t.theme} options={[{ t: t.light, on: !dark, onClick: () => setDark(false) }, { t: t.dark, on: dark, onClick: () => setDark(true) }]} />
       <Seg label={t.language} options={[{ t: "DA", on: lang.locale === "da", onClick: () => lang.choose("da") }, { t: "EN", on: lang.locale === "en", onClick: () => lang.choose("en") }]} />
-      <button type="button" role="switch" aria-checked={!off} onClick={toggle} className="flex items-center justify-between gap-3 rounded-[10px] px-3 py-2 text-left hover:bg-[#141416]/[0.05]">
+      {gami && <button type="button" role="switch" aria-checked={!off} onClick={toggle} className="flex items-center justify-between gap-3 rounded-[10px] px-3 py-2 text-left hover:bg-[#141416]/[0.05]">
         <span className="leading-tight"><span className="block text-[13.5px] font-medium text-[#141416]/85">{t.gamification}</span><span className="block text-[11.5px] text-[#141416]/50">{t.gamificationHint}</span></span>
         <span className={`relative h-6 w-10 shrink-0 rounded-full transition ${off ? "bg-[#141416]/15" : ""}`} style={off ? undefined : { background: ORANGE }}><span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left] ${off ? "left-0.5" : "left-[18px]"}`} /></span>
-      </button>
+      </button>}
     </div>
   );
 }
@@ -163,7 +164,6 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
       <button type="button" onClick={() => setMobile(true)} aria-label={tn.openMenu} className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06] lg:hidden"><ListIcon size={22} /></button>
       <Link href="/hjem" aria-label={tn.homeLink} className="mr-4 shrink-0 lg:hidden">{logo}</Link>
 
-      {/* Dashboard only: a welcome message on the left, above the Miwa card (Marco 2026-12-06). */}
       <FoldButton initialSlim={initialSlim} />
       {/* The welcome line now sits in the Sofia card on the dashboard (Marco 2026-12-12). */}
       <div className="flex min-w-0 flex-1 justify-end pl-4 pr-1"><TopSearch open={search} onOpen={() => setSearch(true)} onClose={() => setSearch(false)} /></div>
@@ -194,7 +194,7 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
               {/* Indstillinger lives in the sidebar now (Marco 2026-12-07); Hjælp stays here too. */}
               <MenuLink i={ACCOUNT[1]!} onClick={() => setMe(false)} />
               <div className="my-1 h-px bg-[#141416]/[0.06]" />
-              <MenuPrefs initialDark={initialDark} />
+              <MenuPrefs initialDark={initialDark} gami={Boolean(user.isPersonal)} />
               <div className="my-1 h-px bg-[#141416]/[0.06]" />
               <div className="px-1.5 py-1">{invite}</div>
               {preview && (
@@ -242,7 +242,7 @@ const SIDE_SECTIONS = (admin = false): { title?: "training" | "progress" | "admi
   const by = (href: string) => [...MAIN, ...MORE, ...ACCOUNT].find((i) => i.href === href)!;
   return [
     { items: [by("/hjem")] },
-    { title: "training", items: [by("/forloeb"), by("/sandkasse"), by("/playbook")], soon: COMMUNITY_ENABLED ? [] : [SOON_COMMUNITY] },
+    { title: "training", items: [by("/forloeb"), by("/playbook")], soon: COMMUNITY_ENABLED ? [] : [SOON_COMMUNITY] },
     { title: "progress", items: [by("/praestationer"), ...MORE], soon: LEADERBOARD_ENABLED ? [] : [SOON_LEADERBOARD] },
     ...(admin ? [{ title: "administration" as const, items: ADMIN }] : []),
   ];

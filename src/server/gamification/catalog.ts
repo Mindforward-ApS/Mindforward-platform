@@ -21,8 +21,8 @@ export interface CatalogBadge {
 
 export const BADGE_CATALOG: readonly CatalogBadge[] = [
   // v1 list (spec 5.3) — existing names kept where they matched.
-  { id: "hej-miwa", name: "Hej Miwa", description: "Gør din profil færdig, og stil Miwa dit første spørgsmål.", icon: "HandWaving", tier: "COMMON", active: true, isNew: true },
-  { id: "spoergelysten", name: "Spørgelysten", description: "Stil Miwa 10 spørgsmål.", icon: "ChatsCircle", tier: "COMMON", active: true, isNew: true },
+  { id: "hej-miwa", name: "Hej Sofia", description: "Gør din profil færdig, og stil Sofia dit første spørgsmål.", icon: "HandWaving", tier: "COMMON", active: true, isNew: true },
+  { id: "spoergelysten", name: "Spørgelysten", description: "Stil Sofia 10 spørgsmål.", icon: "ChatsCircle", tier: "COMMON", active: true, isNew: true },
   { id: "ren-plade", name: "Ren plade", description: "Svar rigtigt på alle quizspørgsmål i en lektion i første forsøg.", icon: "CheckCircle", tier: "COMMON", active: true, isNew: true },
   { id: "ubrudt-kaede", name: "7 dage i træk", description: "Lær noget 7 arbejdsdage i træk. Weekender bryder ikke kæden.", icon: "Fire", tier: "COMMON", active: true },
   { id: "comeback", name: "Comeback", description: "Velkommen tilbage! Gennemfør et modul efter en pause på 14 dage eller mere.", icon: "ArrowCounterClockwise", tier: "COMMON", active: true, isNew: true },
@@ -55,5 +55,5 @@ export const BADGE_CATALOG: readonly CatalogBadge[] = [
   { id: "playbook-i-praksis", name: "Playbook i praksis", description: "Brug en skabelon fra Playbook i dit arbejde.", icon: "Stack", tier: "COMMON", active: false, isNew: true },
   { id: "heppekor", name: "Heppekor", description: "Hep på en kollega.", icon: "Confetti", tier: "COMMON", active: false, isNew: true },
   { id: "ambassadoer", name: "Ambassadør", description: "Inviter en kollega, der gennemfører sin første lektion.", icon: "Megaphone", tier: "RARE", active: false, isNew: true },
-  { id: "miwas-hemmelighed", name: "Miwas hemmelighed", description: "Det er en hemmelighed.", icon: "Sparkle", tier: "RARE", hidden: true, active: false, isNew: true },
+  { id: "miwas-hemmelighed", name: "Sofias hemmelighed", description: "Det er en hemmelighed.", icon: "Sparkle", tier: "RARE", hidden: true, active: false, isNew: true },
 ];

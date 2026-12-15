@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { billingEnabled } from "@/server/billing/enabled";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { startB2CCheckout } from "@/server/billing/checkout";
 import { billingDeps } from "@/server/billing/deps";
@@ -8,6 +9,7 @@ import { requestMeta } from "@/server/billing/request";
 
 export async function buyB2C(formData: FormData) {
   const ctx = await requireActiveMembership(["OWNER"]);
+  if (!billingEnabled()) redirect("/hjem"); // billing is off while testers have free access
   const result = await startB2CCheckout(billingDeps(), {
     organizationId: ctx.membership.organizationId,
     user: { id: ctx.user.id, email: ctx.user.email },

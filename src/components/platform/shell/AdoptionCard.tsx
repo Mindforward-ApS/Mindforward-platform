@@ -72,7 +72,8 @@ export function AdoptionCard({ a }: { a: SideAdoption }) {
         <>
           <span className="block text-[12.5px] font-semibold">{ta.title}</span>
           <b className="mt-0.5 block text-[17px] font-bold leading-tight">{format(ta.weeks, { used: a.used, of: a.of })}</b>
-          <span className="mt-1 block text-[12.5px] leading-snug">{format(ta.saved, { time: formatMinutes(a.minutesSaved, t) })}</span>
+          {/* Time saved comes from real check-ins only; nothing to show until there is some (no "0 min"). */}
+          {a.minutesSaved > 0 && <span className="mt-1 block text-[12.5px] leading-snug">{format(ta.saved, { time: formatMinutes(a.minutesSaved, t) })}</span>}
           <button type="button" onClick={() => setStep(0)} className="mt-2 text-[12.5px] font-semibold underline decoration-pf-white/40 underline-offset-2 hover:text-pf-white hover:decoration-pf-white">
             {ta.change}
           </button>

@@ -85,7 +85,7 @@ export const daLearn = {
       answer: "Dit svar",
       reasonPlaceholder: "Jeg vælger …, fordi …",
       answerPlaceholder: "Skriv her, eller prøv det i øvemiljøet og indsæt resultatet.",
-      tryPractice: "Prøv det i øvemiljøet",
+      tryInTool: "Prøv det i {tool}",
       checkLegend: "Tjek dit svar: Hvad er med?",
       must: "Skal være opfyldt",
       checkMine: "Tjek mit svar",

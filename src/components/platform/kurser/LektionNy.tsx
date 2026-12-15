@@ -399,7 +399,7 @@ export function LektionNy({ v }: { v: LektionView }) {
                     />
                   </div>
                 );
-              return b.kind === "se" ? null : <div key={bi} className="flex flex-col gap-5">{licence}<Proev key={bi} b={b} nr={step.is.length > 1 ? format(tl.taskOf, { n: sub + 1, total: step.is.length }) : ""} s={ps(bi)} set={(p) => setPs(bi, p)} sandboxHref={v.sandboxHref} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, variant, answer })} /></div>;
+              return b.kind === "se" ? null : <div key={bi} className="flex flex-col gap-5">{licence}<Proev key={bi} b={b} nr={step.is.length > 1 ? format(tl.taskOf, { n: sub + 1, total: step.is.length }) : ""} s={ps(bi)} set={(p) => setPs(bi, p)} tool={v.tool} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, variant, answer })} /></div>;
             })()}
             {step.kind === "quiz" && <Quiz v={v} state={quiz} setState={setQuiz} />}
             {step.kind === "done" && <Done v={v} proev={proev} />}
@@ -491,7 +491,7 @@ function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }
 }
 
 // ── Prøv (PRØV) ─────────────────────────────────────────────────────────────────────────────────────────────
-function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string; s: ProevState; set: (p: Partial<ProevState>) => void; sandboxHref: string; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
+function Proev({ b, nr, s, set, tool, grade }: { b: ViewProev; nr: string; s: ProevState; set: (p: Partial<ProevState>) => void; tool: { name: string; url: string }; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
   const choose = b.options.length > 0 && b.answer !== null;
   const task = s.variant === "own" ? b.tasks.own : b.tasks.example;
   const criteria = b.criteria.filter((c) => !(c.onlyOwn && s.variant === "example"));
@@ -570,8 +570,9 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
         <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? tp.reasonPlaceholder : tp.answerPlaceholder} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#141416]/35 focus:ring-2 focus:ring-[#141416]/10" />
       </label>
       {freeForm && !s.outcome && (
-        <a href={`${sandboxHref}?tekst=${encodeURIComponent(s.text.trim() || task).slice(0, 900)}`} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
-          {tp.tryPractice} <ArrowUpRightIcon size={13} weight="bold" />
+        // No Øvemiljø any more (Marco 14/12): learners try the task in their own AI tool, in a new tab.
+        <a href={tool.url} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
+          {format(tp.tryInTool, { tool: tool.name })} <ArrowUpRightIcon size={13} weight="bold" />
         </a>
       )}
 

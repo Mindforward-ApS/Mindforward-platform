@@ -1,5 +1,6 @@
 import "server-only";
-import { getMemberCourseProgress, type MemberCourseProgress } from "@/server/courses/service";
+import { memberKursusProgress, type MemberCourseProgress } from "@/server/kurser/oversigt";
+import { chosenTool } from "@/server/kurser/catalog";
 import type { JobRole, MembershipRole, PrismaClient } from "@/generated/prisma/client";
 import { assertAdminSafe } from "./allowed-fields";
 import { certificatesVisibleIn } from "@/server/certificates/transfer";
@@ -144,7 +145,7 @@ export async function listOpenInvitations(db: PrismaClient, organizationId: stri
 export interface EmployeeDetail {
   row: EmployeeRow;
   modules: { slug: string; title: string; status: string; bestScorePct: number | null; passedAt: Date | null }[];
-  /** Forløb: lessons completed per open module (today module 1), per course. Counts only. */
+  /** The new courses (content/kurser): lessons completed per module, per visible course. Counts only. */
   courses: MemberCourseProgress[];
 }
 
@@ -167,7 +168,8 @@ export async function employeeDetail(db: PrismaClient, organizationId: string, b
     },
   });
   if (!row) return null;
-  const courses = await getMemberCourseProgress(db, { organizationId, userId: member.userId });
+  const owner = { organizationId, userId: member.userId };
+  const courses = await memberKursusProgress(db, owner, await chosenTool(db, owner));
   return assertAdminSafe({
     row,
     courses,

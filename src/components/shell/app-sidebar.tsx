@@ -6,17 +6,20 @@ import { Tour } from "@/components/platform/tour/Tour";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { avatarUrl, MARCO_PHOTO } from "@/lib/avatar";
 
-import { minStilling } from "@/lib/profil/stilling";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { getXpSummary } from "@/server/gamification/collection";
 import { getAdoption } from "@/server/adoption/service";
 import { FremdriftSync } from "@/components/platform/kurser/kursus-fremdrift";
 import { listFremdrift } from "@/server/kurser/fremdrift";
+import { chosenTool, visibleKurser } from "@/server/kurser/catalog";
+import { dashboardKurser } from "@/server/kurser/oversigt";
+import { minMaalgruppe } from "@/server/playbook/indhold";
+import { getLocale } from "@/server/i18n/locale";
 import { getT } from "@/server/i18n/locale";
 
 // Signed-in app frame (Marco 2026-12-06): on desktop a sidebar with the logo and menu (SideNav), and a top bar with search,
-// Miwa, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
+// Sofia's chat, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
 // Phones: no sidebar; the top bar has the logo and the menu opens as a full-screen drawer.
 
 function initials(name: string | null | undefined, email: string) {
@@ -40,13 +43,16 @@ const frameUser = cache(async () => {
     : null;
   const isCompanyAdmin = membership?.organization.type === "BUSINESS" && (membership.role === "OWNER" || membership.role === "ADMIN");
   const t = (await getT());
+  // The job title the learner chose in onboarding (never a made-up default, FEJLLISTE 39); without one only the role.
+  const job = orgId ? await minMaalgruppe(db(), { userId: ctx.user.id, organizationId: orgId }).catch(() => null) : null;
+  const access = membership ? (membership.role === "LEARNER" ? t.app.topNav.roleEmployee : t.app.topNav.roleAdmin) : t.app.topNav.rolePrivate;
   return {
     // Marco's preview login shows his own name and photo (src/lib/avatar.ts).
     name: avatarUrl(ctx.user) === MARCO_PHOTO ? "Marco Nielsen" : ctx.user.name?.trim() || ctx.user.email,
     photo: avatarUrl(ctx.user),
     initials: initials(ctx.user.name, ctx.user.email),
-    // Job title first, then the access level in the platform's three roles (owners have admin rights): Direktør · Admin.
-    role: `${t.app.jobTitles[minStilling()]} · ${membership ? (membership.role === "LEARNER" ? t.app.topNav.roleEmployee : t.app.topNav.roleAdmin) : t.app.topNav.rolePrivate}`,
+    // Job title first (if chosen), then the access level in the platform's three roles (owners have admin rights).
+    role: job?.stillingNavn ? `${job.stillingNavn} · ${access}` : access,
     isCompanyAdmin,
     isPersonal: membership?.organization.type !== "BUSINESS",
   };
@@ -55,18 +61,23 @@ const frameUser = cache(async () => {
 async function Top() {
   const user = await frameUser();
   const preview = process.env.PREVIEW_AUTO_LOGIN === "1" && process.env.VERCEL_ENV !== "production";
-  // First-login tour by Sofia and Miwa; in the frame so it can walk across pages.
+  // First-login tour by Sofia; in the frame so it can walk across pages.
   const first = user?.name.split(/\s+/)[0] ?? "";
-  // The tour ends in the first lesson of Forstå AI (the new courses, Marco 2026-12-09).
-  const next = { href: "/forloeb/forstaa-ai/1-1" };
   // Course progress from the database to the browser's copy (Marco 2026-12-11).
   const ctx = await getAuthContext().catch(() => null);
   const orgId = ctx?.session.activeOrganizationId;
+  // One first lesson everywhere (FEJLLISTE 22): the tour shows and ends in the learner's next lesson, the same one as
+  // "Din næste lektion" on the dashboard and the welcome mail's link (the learning plan's order).
+  const locale = await getLocale();
+  const owner = ctx && orgId ? { userId: ctx.user.id, organizationId: orgId } : null;
+  const tool = owner ? await chosenTool(db(), owner).catch(() => null) : null;
+  const plan = owner ? await dashboardKurser(db(), owner, tool, locale).catch(() => null) : null;
+  const next = { href: plan?.next?.href ?? `/forloeb/${visibleKurser(tool, locale)[0]?.slug ?? ""}` };
   const fremdrift = ctx && orgId ? await listFremdrift(db(), { userId: ctx.user.id, organizationId: orgId }).catch(() => null) : null;
   return (
     <>
     {ctx && fremdrift && <FremdriftSync userId={`${ctx.user.id}:${orgId}`} ids={fremdrift} />}
-    <Tour name={first} nextHref={next.href} />
+    <Tour name={first} nextHref={next.href} personal={Boolean(user?.isPersonal)} />
     <TopNav
       user={user && { name: user.name, photo: user.photo, initials: user.initials, role: user.role, isCompanyAdmin: user.isCompanyAdmin, isPersonal: user.isPersonal }}
       preview={preview}

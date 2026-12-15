@@ -6,7 +6,6 @@
 // from the page and shown under the matching menu item. The page never scrolls; a tall section scrolls inside itself.
 import Image from "next/image";
 import Link from "next/link";
-import { Demo } from "@/components/platform/ui";
 import { useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
 import {
   BellIcon, CaretDownIcon, CaretRightIcon, CheckIcon, CreditCardIcon, EnvelopeSimpleIcon, GlobeIcon,
@@ -24,7 +23,8 @@ const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-
 const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#f7f7f8]";
 
 export interface IndstillingerSektioner { betaling: ReactNode; organisation: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
-export interface Abonnement { planName: string; statusName: string; endDate: string | null; business: boolean; demo?: boolean }
+/** Real subscription data, or `free` while billing is off (testers have free access, Marco 2026-12-16). */
+export type Abonnement = { free: true } | { free?: false; planName: string; statusName: string; endDate: string | null; business: boolean };
 
 // Titles and subtitles come from t.pages.settings.menu[k].
 const MENU = [
@@ -263,9 +263,18 @@ function Udseende() {
 
 function AbonnementKort({ a }: { a: Abonnement | null }) {
   const t = useT().pages.settings.subscription;
+  if (a?.free) {
+    return (
+      <section className={`${CARD} p-5`}>
+        <CardHead Icon={CreditCardIcon} title={t.title} />
+        <p className="mt-3 text-[15px] font-bold">{t.freeTitle}</p>
+        <p className="mt-1 text-[13px] text-heading/60">{t.freeBody}</p>
+      </section>
+    );
+  }
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={CreditCardIcon} title={t.title}>{a?.demo && <Demo />}</CardHead>
+      <CardHead Icon={CreditCardIcon} title={t.title} />
       {a ? (
         <dl className="mt-4 grid grid-cols-3 gap-3">
           {[[t.plan, a.planName], [t.status, a.statusName], [t.access, a.endDate ?? "–"]].map(([k, val]) => (
@@ -275,7 +284,7 @@ function AbonnementKort({ a }: { a: Abonnement | null }) {
       ) : (
         <p className="mt-2 text-[13px] text-heading/60">{t.none}</p>
       )}
-      <Link href={a?.business ? "/virksomhed/abonnement" : "/konto/abonnement"} className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[var(--pf-201613)] px-4 text-[13.5px] font-semibold text-pf-white transition hover:bg-[#141416]">{t.manage}<CaretRightIcon size={14} weight="bold" /></Link>
+      {a && <Link href={a.business ? "/virksomhed/abonnement" : "/konto/abonnement"} className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[var(--pf-201613)] px-4 text-[13.5px] font-semibold text-pf-white transition hover:bg-[#141416]">{t.manage}<CaretRightIcon size={14} weight="bold" /></Link>}
     </section>
   );
 }

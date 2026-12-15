@@ -342,7 +342,7 @@ export const da = {
       intro: "Din konto er klar.",
       nextHeading: "Sådan kommer du i gang",
       stepLesson: "Start med første lektion. Du kan altid holde pause og fortsætte senere.",
-      stepTime: "Hver lektion tager omkring 10 minutter, så du kan tage en, når det passer dig.",
+      stepTime: "De fleste lektioner tager 5–10 minutter, så du kan tage en, når det passer dig.",
       stepSofia: "Sidder du fast, kan Sofia, din tutor, hjælpe dig undervejs.",
       lessonLabel: "Første lektion",
       lessonMeta: "{course} · cirka {minutes} min.",

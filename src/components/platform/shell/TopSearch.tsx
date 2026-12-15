@@ -17,7 +17,6 @@ const PAGES: { key: keyof Messages["app"]["nav"]; href: string }[] = [
   { key: "dashboard", href: "/hjem" },
   { key: "courses", href: "/forloeb" },
   { key: "playbook", href: "/playbook" },
-  { key: "sandbox", href: "/sandkasse" },
   { key: "achievements", href: "/praestationer" },
   { key: "certificates", href: "/certifikater" },
   { key: "settings", href: "/konto" },
