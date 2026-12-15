@@ -4,7 +4,7 @@ Sådan bygger du Greb med Claude Code: én milestone ad gangen, med plan før ko
 
 ## 1. Før M0 — konti du skal oprette
 
-Opret med firma-mail under Esther Gruppen ApS. Brug 2FA overalt. Gem nøgler i en password manager — aldrig i chatten eller repoet. Navne på miljøvariabler står i `.env.example`. Prisplaner tjekker du selv på udbydernes sider ved oprettelse; start på gratis-/test-niveau hvor det findes.
+Opret med firma-mail under Mindforward ApS. Brug 2FA overalt. Gem nøgler i en password manager — aldrig i chatten eller repoet. Navne på miljøvariabler står i `.env.example`. Prisplaner tjekker du selv på udbydernes sider ved oprettelse; start på gratis-/test-niveau hvor det findes.
 
 | Konto | Bruges til | Bemærkning |
 |---|---|---|

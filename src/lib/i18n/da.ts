@@ -306,7 +306,7 @@ export const da = {
     step2: "Skriv koden fra appen",
   },
   email: {
-    footer: "Mindforward · Esther Gruppen ApS",
+    footer: "Mindforward ApS",
     ignoreNote: "Har du ikke bedt om denne mail, kan du se bort fra den.",
     layout: {
       helpLead: "Har du spørgsmål, finder du svar i",

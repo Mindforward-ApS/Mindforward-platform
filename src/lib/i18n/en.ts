@@ -304,7 +304,7 @@ export const en: Messages = {
     step2: "Enter the code from the app",
   },
   email: {
-    footer: "Mindforward · Esther Gruppen ApS",
+    footer: "Mindforward ApS",
     ignoreNote: "If you did not request this email, you can ignore it.",
     layout: {
       helpLead: "Questions? You'll find answers in",

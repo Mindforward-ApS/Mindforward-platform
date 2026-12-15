@@ -193,7 +193,7 @@ export const enPlacement: Widen<typeof daPlacement> = {
           {
             heading: "Who is the data controller",
             body: [
-              "Mindforward is operated by Esther Gruppen ApS, CVR [to be added], [address to be added]. Contact: [email to be added].",
+              "Mindforward ApS, CVR [to be added], [address to be added]. Contact: [email to be added].",
               "For business customers, we process employees' data on behalf of the company (we are the data processor under a data processing agreement). For private customers, contact persons, the placement test and marketing, we are the data controller ourselves.",
             ],
           },
@@ -284,7 +284,7 @@ export const enPlacement: Widen<typeof daPlacement> = {
         sections: [
           {
             heading: "Applies to",
-            body: ["These terms apply to purchases of Mindforward from Esther Gruppen ApS, CVR [to be added]. There are separate sections for private customers and companies."],
+            body: ["These terms apply to purchases of Mindforward from Mindforward ApS, CVR [to be added]. There are separate sections for private customers and companies."],
           },
           {
             heading: "Private customers: price and renewal",

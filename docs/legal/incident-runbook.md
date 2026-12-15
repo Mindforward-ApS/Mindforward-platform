@@ -18,7 +18,7 @@ Eksempler hos os:
 ## 2. Roller
 | Rolle | Hvem | Ansvar |
 |---|---|---|
-| Hændelsesansvarlig | Marco (Esther Gruppen ApS) | Leder forløbet, beslutter anmeldelse |
+| Hændelsesansvarlig | Marco (Mindforward ApS) | Leder forløbet, beslutter anmeldelse |
 | Teknisk | Udvikler på vagt | Stopper bruddet, sikrer logs, finder omfang |
 | Juridisk | Advokat `[JURA: navn/aftale]` | Vurderer risiko og anmeldelsespligt |
 
