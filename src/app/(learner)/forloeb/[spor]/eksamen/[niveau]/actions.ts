@@ -11,7 +11,7 @@ import { getLocale } from "@/server/i18n/locale";
 // Niveau-eksamen (Marco 2026-12-14): start an attempt (a new random draw) and hand it in. The answers are scored here;
 // the browser never sees the right answers before it has answered. A passed exam is saved as "eksamen:<slug>-<level>".
 
-const target = z.object({ slug: z.enum(["chatgpt", "claude", "copilot"]), level: z.number().int().min(1).max(4) });
+const target = z.object({ slug: z.enum(["chatgpt", "claude", "copilot"]), level: z.number().int().min(1).max(5) });
 
 type Fail = { ok: false; error: "INVALID" | "UNAUTHORIZED" | "NOT_OPEN" | "EXPIRED" | "USED" | "PII" | "AI_UNAVAILABLE" };
 

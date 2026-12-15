@@ -14,7 +14,7 @@ import { getLocale } from "@/server/i18n/locale";
 async function Exam({ params }: { params: Promise<{ spor: string; niveau: string }> }) {
   const { spor, niveau } = await params;
   const level = Number(niveau);
-  if (!isTool(spor) || !Number.isInteger(level) || level < 1 || level > 4) notFound();
+  if (!isTool(spor) || !Number.isInteger(level) || level < 1 || level > 5) notFound();
   const c = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/eksamen/${level}`);
   const a = await examAccess(db(), { userId: c.user.id, organizationId: c.membership.organizationId }, spor, level, (await getLocale()));
   if (!a) notFound();

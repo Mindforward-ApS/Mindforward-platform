@@ -30,7 +30,7 @@ export const serverEnvSchema = z
     // Preview only: /api/dev/adgang signs in a fixed demo user without email (Marco 26 Oct 2026). Forbidden in production.
     PREVIEW_AUTO_LOGIN: flag,
     // New courses: the highest level learners can open (Marco 2026-12-14: only level 1 for the first test users). 1–4.
-    KURSER_AABNE_NIVEAUER: z.preprocess((v) => (v === "" || v === undefined ? 1 : v), z.coerce.number().int().min(1).max(4)),
+    KURSER_AABNE_NIVEAUER: z.preprocess((v) => (v === "" || v === undefined ? 1 : v), z.coerce.number().int().min(1).max(5)),
     LOG_LEVEL: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["debug", "info", "warn", "error"]).default("info")),
 
     // M1 — auth (Better Auth)
