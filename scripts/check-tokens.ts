@@ -10,7 +10,8 @@ export interface DesignViolation {
   match: string;
 }
 
-const ALLOWED_FILES = new Set(["src/styles/tokens.css"]);
+// Email: mail clients cannot read CSS variables, so the email palette lives in one file of its own.
+const ALLOWED_FILES = new Set(["src/styles/tokens.css", "src/server/email/templates/email-tokens.ts"]);
 const SCANNED_EXT = /\.(tsx?|jsx?|css|mdx?)$/;
 
 const TAILWIND_PALETTE =

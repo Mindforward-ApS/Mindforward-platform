@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import type { FormState } from "@/components/admin/action-form";
 import { PERSONAL_PLAN_CHOICES, START_PATHS, TEAM_SIZE_BANDS } from "@/lib/config/onboarding";
@@ -27,7 +28,8 @@ import {
 import { createJoinLink, inviteByEmail } from "@/server/orgs/invitations";
 import { savePreferences } from "@/server/lessonflow/service";
 import { findStilling } from "@/lib/stillinger";
-import { getT } from "@/server/i18n/locale";
+import { getLocale, getT } from "@/server/i18n/locale";
+import { sendWelcomeEmail } from "@/server/onboarding/welcome";
 
 // Onboarding steps after sign-in (approved preview, Marco 11 Nov 2026). Every action authenticates first and
 // writes only to the caller's own membership (organization from the session, never from the form).
@@ -176,5 +178,15 @@ export async function saveTool(_prev: FormState | null, formData: FormData): Pro
 export async function finishOnboarding() {
   const { owner } = await member();
   await completeOnboarding(db(), owner);
+  // Welcome mail (SERVICE), once per person ever (idempotency key per user). Sent after the response so the
+  // dashboard opens at once; a failed send is logged and retried the next time the onboarding is finished.
+  const locale = await getLocale();
+  after(async () => {
+    try {
+      await sendWelcomeEmail(db(), owner, { appUrl: serverEnv().APP_URL, locale });
+    } catch (err) {
+      logger.error("onboarding.welcome_email_failed", { err });
+    }
+  });
   redirect("/hjem");
 }

@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { Prisma, type EmailMessage, type PrismaClient } from "@/generated/prisma/client";
 import { serverEnv } from "@/lib/env";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { logger } from "@/server/observability/logger";
 import { isAllowedRecipient } from "./allowlist";
 import { canSendMarketing, emailHash, unsubscribeSecret, signUnsubscribeToken } from "./consent";
@@ -29,6 +30,13 @@ export interface SendArgs<K extends TemplateKey> {
   organizationId?: string | null;
   /** Optional files (M7: company report CSV/PDF). Content is base64. */
   attachments?: { filename: string; contentBase64: string }[];
+  /** The recipient's language. Without it, a known recipient's User.locale is used, otherwise Danish. */
+  locale?: Locale;
+}
+
+async function recipientLocale(db: PrismaClient, email: string): Promise<Locale | undefined> {
+  const row = await db.user.findUnique({ where: { email }, select: { locale: true } }).catch(() => null);
+  return isLocale(row?.locale) ? row.locale : undefined;
 }
 
 export interface SendOptions {
@@ -58,7 +66,8 @@ export async function sendServiceEmail<K extends TemplateKey>(db: PrismaClient, 
 
   const env = serverEnv();
   const to = args.to.trim().toLowerCase();
-  const rendered = await renderTemplate(args.template, args.vars);
+  const locale = args.locale ?? (await recipientLocale(db, to));
+  const rendered = await renderTemplate(args.template, args.vars, { locale });
 
   let message: EmailMessage;
   try {
@@ -72,7 +81,7 @@ export async function sendServiceEmail<K extends TemplateKey>(db: PrismaClient, 
         userId: args.userId ?? null,
         organizationId: args.organizationId ?? null,
         idempotencyKey: args.idempotencyKey,
-        subject: rendered.subject,
+        subject: rendered.storedSubject,
       },
     });
   } catch (err) {

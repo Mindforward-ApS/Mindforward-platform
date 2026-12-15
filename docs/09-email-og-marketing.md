@@ -75,7 +75,7 @@ Unit tests (krav): ingen MARKETING uden `CONFIRMED`; `WITHDRAWN` efter `CONFIRME
 | key | Kategori | Trigger |
 |---|---|---|
 | `magic-link` | SERVICE | login |
-| `welcome-account` | SERVICE | konto oprettet (ingen tilbud) |
+| `welcome` | SERVICE | onboarding gennemført ("Gå til dashboardet"), én gang pr. bruger via idempotensnøgle `welcome:{userId}` (ingen tilbud) |
 | `invitation` | SERVICE | admin inviterer |
 | `marketing-confirm` | SERVICE (bekræftelse) | samtykke givet |
 | `placement-result` | SERVICE | bruger beder om resultat på mail (ingen tilbud) |
