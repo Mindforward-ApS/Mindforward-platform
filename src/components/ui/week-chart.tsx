@@ -40,7 +40,7 @@ export function WeekChart({ bars, summary, valueLabel, weekLabel }: { bars: Week
                 {isHot && (
                 <span
                   className={cx(
-                    "absolute bottom-full z-10 mb-1 grid min-w-max grid-cols-[auto_auto] gap-x-5 gap-y-1 rounded-xl bg-chart-tip px-3.5 py-2.5 text-caption text-on-chart-tip shadow-md",
+                    "absolute bottom-full z-10 mb-1 grid min-w-max grid-cols-[auto_auto] gap-x-5 gap-y-1 rounded-[10px] bg-chart-tip px-3.5 py-2.5 text-caption text-on-chart-tip shadow-md",
                     i >= bars.length - 3 ? "right-0" : i <= 1 ? "left-0" : "left-1/2 -translate-x-1/2",
                   )}
                 >

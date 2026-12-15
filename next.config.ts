@@ -43,6 +43,22 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Old pages removed (Marco 2026-12-11): old lesson and module pages, the old welcome board, the old Miwa page, the
+  // calendar and the old employee list now lead to their replacements.
+  async redirects() {
+    return [
+      { source: "/lektion/:path*", destination: "/forloeb", permanent: false },
+      { source: "/lektion", destination: "/forloeb", permanent: false },
+      { source: "/modul/:path*", destination: "/forloeb", permanent: false },
+      { source: "/forloeb/:spor/modul/:path*", destination: "/forloeb/:spor", permanent: false },
+      { source: "/kort/:path*", destination: "/hjem", permanent: false },
+      { source: "/miwa", destination: "/hjem", permanent: false },
+      { source: "/kalender", destination: "/hjem", permanent: false },
+      { source: "/virksomhed/medarbejdere/:path*", destination: "/hold", permanent: false },
+      { source: "/virksomhed/medarbejdere", destination: "/hold", permanent: false },
+      { source: "/virksomhed/maanedspakke", destination: "/virksomhed", permanent: false },
+    ];
+  },
   partialPrefetching: true,
   poweredByHeader: false,
   turbopack: {

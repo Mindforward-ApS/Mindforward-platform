@@ -1,60 +1,80 @@
 import { requestLoginCode, signInWithProvider } from "@/app/(auth)/log-ind/actions";
-import { Divider, Notice, TextLink } from "@/components/ui/primitives";
-import { BezelSubmit, PrimarySubmit } from "./auth-buttons";
-import { getMessages } from "@/lib/i18n";
+import Link from "next/link";
+import { Notice } from "@/components/ui/primitives";
+import { SubmitDark } from "./auth-buttons";
+
 import { AuthCard } from "./auth-shell";
+import { getT } from "@/server/i18n/locale";
+import { format } from "@/lib/i18n";
 
 const ERRORS = { email: "invalidEmail", rate: "rateLimited", generel: "generic", udbyder: "providerUnavailable", link: "linkExpired" } as const;
 
-// The email code is the primary path (navy, like "Kom i gang" on the website); Microsoft/Google are white bezel
-// buttons with their logos, same as the website hero. The email field uses the same bezel edge.
+// Log ind (Marco 2026-12-11), in the approved sign-up look: e-mail → a 6-digit code by mail (the family's black
+// button), ELLER, Google and Microsoft, and the way to Opret konto.
 const field =
-  "h-[52px] w-full rounded-[14px] border-[3px] border-site-bezel bg-surface bg-clip-padding px-4 text-[15.5px] text-site-ink shadow-[inset_0_0_0_1px_var(--color-site-hairline)] transition-[border-color,box-shadow] duration-200 outline-none placeholder:text-ink-subtle hover:border-site-bezel-hover focus:border-site-blue/25 focus:shadow-[inset_0_0_0_1.5px_var(--color-site-blue)] aria-[invalid=true]:border-danger/30";
+  "h-[clamp(40px,6vh,56px)] w-full rounded-[8px] border border-web-line-strong bg-web-white px-4 text-[0.9375rem] text-web-ink outline-none transition placeholder:text-web-muted/70 focus:border-web-ink focus:ring-2 focus:ring-web-ink/10 aria-[invalid=true]:border-[#b42318]";
+const sso =
+  "flex h-[clamp(40px,6vh,56px)] w-full items-center justify-center gap-3 rounded-[8px] border border-web-line-strong bg-web-white text-[0.9375rem] font-medium text-web-ink transition hover:border-web-stage-muted/60";
 
 // Vendor logos as static files (their brand colours stay out of the design tokens).
 function BrandIcon({ name }: { name: "google" | "microsoft" }) {
   // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG from /public
-  return <img src={`/brands/${name}.svg`} alt="" width={18} height={18} aria-hidden="true" className="size-[18px]" />;
+  return <img src={`/brands/${name}.svg`} alt="" width={20} height={20} aria-hidden="true" className="size-5" />;
 }
 
-// Sign-up is the onboarding at /opret (name, phone, email); this card is only "Log ind".
-export function LoginForm({ error, next }: { error?: string; next?: string }) {
-  const t = getMessages().auth;
+export async function LoginForm({ error, next }: { error?: string; next?: string }) {
+  const m = await getT();
+  const t = m.auth;
+  const p = m.practice.login;
   const errorKey = error && error in ERRORS ? ERRORS[error as keyof typeof ERRORS] : undefined;
   return (
     <AuthCard
-      title={t.loginTitle}
-      lead={t.loginLead}
-      footer={<TextLink href={next ? `/opret?next=${encodeURIComponent(next)}` : "/opret"}>{t.toSignup}</TextLink>}
+      title={p.title}
+      lead={p.lead}
+      footer={
+        <>
+          {p.noAccount}{" "}
+          <Link href={next ? `/opret?next=${encodeURIComponent(next)}` : "/opret"} className="font-semibold text-web-ink hover:underline">
+            {p.createAccount}
+          </Link>
+        </>
+      }
     >
       {errorKey && <Notice tone="error">{t.errors[errorKey]}</Notice>}
-      <form action={requestLoginCode} className="flex flex-col gap-4">
+      <form action={requestLoginCode} className="grid gap-[clamp(10px,2vh,22px)]">
         {next && <input type="hidden" name="next" value={next} />}
-        <label className="flex flex-col gap-2">
-          <span className="text-[14.5px] font-medium text-site-ink">{t.emailLabel}</span>
+        <label className="grid gap-[clamp(4px,1vh,8px)]">
+          <span className="text-[0.9375rem] font-medium text-web-ink">{p.email}</span>
           <input
             className={field}
             name="email"
             type="email"
             autoComplete="email"
             inputMode="email"
-            placeholder={t.emailPlaceholder}
+            placeholder={p.emailPlaceholder}
             required
             autoFocus={!errorKey}
             aria-invalid={errorKey === "invalidEmail" ? true : undefined}
           />
         </label>
-        <PrimarySubmit>{t.sendCode}</PrimarySubmit>
+        <SubmitDark>{p.sendCode}</SubmitDark>
+        <p className="-mt-1 text-[0.8125rem] text-web-muted">{p.codeNote}</p>
       </form>
-      <Divider label={t.or} />
-      <form action={signInWithProvider} className="flex flex-col gap-3">
+      <div className="flex items-center gap-4 text-[0.8125rem] font-medium tracking-[0.08em] text-web-muted uppercase">
+        <span className="h-px flex-1 bg-web-line-strong" />
+        {p.or}
+        <span className="h-px flex-1 bg-web-line-strong" />
+      </div>
+      <form action={signInWithProvider} className="grid gap-[clamp(8px,1.8vh,18px)]">
         {next && <input type="hidden" name="next" value={next} />}
-        <BezelSubmit name="provider" value="microsoft" icon={<BrandIcon name="microsoft" />}>
-          {t.microsoft}
-        </BezelSubmit>
-        <BezelSubmit name="provider" value="google" icon={<BrandIcon name="google" />}>
-          {t.google}
-        </BezelSubmit>
+        <button type="submit" name="provider" value="google" className={sso}>
+          <BrandIcon name="google" />
+          {format(p.continueWith, { provider: "Google" })}
+        </button>
+        <button type="submit" name="provider" value="microsoft" className={sso}>
+          <BrandIcon name="microsoft" />
+          {format(p.continueWith, { provider: "Microsoft" })}
+        </button>
       </form>
     </AuthCard>
   );

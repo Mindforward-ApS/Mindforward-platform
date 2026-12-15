@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz til ChatGPT modul 6 (Work), skrevet af Claude 15. december 2026 ud fra lektionerne i kilde-v2/chatgpt/chatgpt-modul-6-work.md og specifikationens 'Quiz tester'. Skal læses af Nicholas.",
+  "lessons": {
+    "chatgpt-6-1": [
+      {
+        "question": "Hvad er den største forskel på Chat og Work?",
+        "options": [
+          "I Chat svarer ChatGPT, og i Work arbejder den i flere trin og afleverer noget færdigt",
+          "Work er en hurtigere udgave af Chat",
+          "Work kan kun bruges til at søge på nettet"
+        ],
+        "correctIndex": 0,
+        "explanation": "I Chat får du et svar, som du selv arbejder videre med. I Work lægger ChatGPT en plan, bruger dine filer og plugins og afleverer et færdigt resultat."
+      },
+      {
+        "question": "Du skal have én sætning i en mail gjort venligere. Hvad bruger du?",
+        "options": [
+          "Work, fordi resultatet bliver bedre",
+          "Chat, fordi det er ét trin og går hurtigere",
+          "Work, fordi mailen skal sendes"
+        ],
+        "correctIndex": 1,
+        "explanation": "En omskrivning er ét trin. Chat er hurtigere, og Work bruger mere af dit forbrug."
+      },
+      {
+        "question": "Hvornår hører en opgave til i Work?",
+        "options": [
+          "Når du er i tvivl om, hvad du vil have",
+          "Når du vil tænke højt sammen med ChatGPT",
+          "Når du kan beskrive, hvad du står med, når opgaven er løst"
+        ],
+        "correctIndex": 2,
+        "explanation": "Kan du sige \"når du er færdig, har jeg ...\", er det en opgave til Work. Er du i tvivl om målet, er Chat bedre."
+      }
+    ],
+    "chatgpt-6-2": [
+      {
+        "question": "Hvad skal altid stå i en hel opgave til Work?",
+        "options": [
+          "Hvilken model ChatGPT skal bruge",
+          "At intet må sendes til andre, før du har godkendt det",
+          "Hvor lang tid opgaven må tage"
+        ],
+        "correctIndex": 1,
+        "explanation": "Alt, der sendes til andre, skal forbi dig først. Det skriver du i opgaven hver gang."
+      },
+      {
+        "question": "Hvorfor beskriver du det færdige resultat i opgaven?",
+        "options": [
+          "Så ChatGPT ved, hvornår den er færdig, og du får noget, du kan bruge første gang",
+          "Fordi Work ikke virker uden",
+          "Så opgaven bliver længere og mere grundig"
+        ],
+        "correctIndex": 0,
+        "explanation": "Når ChatGPT ved, hvordan resultatet skal se ud, rammer den rigtigt første gang, og du ved, hvad du skal tjekke."
+      },
+      {
+        "question": "Kim beder Work sammenligne tre fragtleverandører. Hvilken af disse er et sted, hvor Work skal stoppe og spørge?",
+        "options": [
+          "Før den åbner leverandørernes hjemmesider",
+          "Før den læser oversigten over fragtpartnere",
+          "Før den skriver til en leverandør"
+        ],
+        "correctIndex": 2,
+        "explanation": "At læse og søge kan gøres om. At skrive til en leverandør er at sende noget ud af huset, og det skal forbi Kim først."
+      }
+    ],
+    "chatgpt-6-3": [
+      {
+        "question": "Hvilken handling bør altid kræve dit ja?",
+        "options": [
+          "At ChatGPT læser en mail i din indbakke",
+          "At ChatGPT sender en mail til en kunde",
+          "At ChatGPT skriver et udkast"
+        ],
+        "correctIndex": 1,
+        "explanation": "Alt, der sendes til andre, koster penge eller ikke kan fortrydes, skal forbi dig. At læse og skrive udkast kan gøres om."
+      },
+      {
+        "question": "Hvornår er det klogt at lade ChatGPT spørge først?",
+        "options": [
+          "Når opgaven er ny, eller noget kan gå galt",
+          "Kun når du bruger en arbejdskonto",
+          "Aldrig, det gør den bare langsommere"
+        ],
+        "correctIndex": 0,
+        "explanation": "Spørg først, når du ikke har set ChatGPT løse opgaven før, eller når en fejl kan skade nogen."
+      },
+      {
+        "question": "Hvorfor er planlagte opgaver et særtilfælde?",
+        "options": [
+          "Fordi de kun kan bruge ét plugin",
+          "Fordi de altid kræver en administrator",
+          "Fordi de kører, uden at du sidder ved skærmen og kan sige ja"
+        ],
+        "correctIndex": 2,
+        "explanation": "Ingen kan godkende undervejs, når opgaven kører af sig selv. Vælg derfor med vilje, hvad den må, og lad den vise resultatet til dig."
+      }
+    ],
+    "chatgpt-6-4": [
+      {
+        "question": "ChatGPT beder om lov til at gøre noget. Hvad gør du først?",
+        "options": [
+          "Godkender, så opgaven ikke går i stå",
+          "Læser, hvad den vil gøre, og med hvad",
+          "Stopper opgaven for en sikkerheds skyld"
+        ],
+        "correctIndex": 1,
+        "explanation": "Læs, før du godkender. Godkend kun det, du selv ville have gjort."
+      },
+      {
+        "question": "Hvornår stopper du en opgave i stedet for at skrive en rettelse?",
+        "options": [
+          "Når den er i gang med noget, den ikke må, fx at skrive til en leverandør",
+          "Når den mangler en lille detalje i regnearket",
+          "Når den tager mere end fem minutter"
+        ],
+        "correctIndex": 0,
+        "explanation": "En lille mangel retter du med en besked. Gør den noget, den ikke må, stopper du den, før skaden er sket."
+      },
+      {
+        "question": "Du har sat en opgave i gang i Work på web og lukker fanen. Hvad sker der?",
+        "options": [
+          "Opgaven stopper",
+          "Opgaven starter forfra, når du åbner den igen",
+          "Opgaven kører videre i skyen"
+        ],
+        "correctIndex": 2,
+        "explanation": "På web kører opgaven i skyen. Du kan gå fra den og komme tilbage."
+      }
+    ],
+    "chatgpt-6-5": [
+      {
+        "question": "Kim skal have sorteret en mappe med klager. Hvor meget adgang giver Kim?",
+        "options": [
+          "Til hele Dokumenter, så ChatGPT kan finde alt",
+          "Kun til mappen med klager",
+          "Til hele computeren, så den ikke skal spørge"
+        ],
+        "correctIndex": 1,
+        "explanation": "Giv adgang til én mappe, ikke hele computeren. Så kan ChatGPT ikke læse eller ændre noget andet."
+      },
+      {
+        "question": "Hvad er forskellen på Work på web og i appen på computeren?",
+        "options": [
+          "Work på web kan ikke se filer og programmer på din computer",
+          "Work på web kan alt det samme, bare langsommere",
+          "Der er ingen forskel"
+        ],
+        "correctIndex": 0,
+        "explanation": "På web kan Work kun bruge det, du vedhæfter, og dine plugins. Filer på computeren kræver appen."
+      },
+      {
+        "question": "Work virker på web, men ikke på din computer på arbejdskontoen. Hvad er den mest sandsynlige grund?",
+        "options": [
+          "Din computer er for gammel",
+          "Du skal logge ud og ind igen",
+          "En administrator har slået Work på computeren fra"
+        ],
+        "correctIndex": 2,
+        "explanation": "På arbejdskonti kan en administrator styre Work i skyen og Work på computeren hver for sig."
+      }
+    ],
+    "chatgpt-6-6": [
+      {
+        "question": "Hvor kan en skjult instruktion til ChatGPT gemme sig?",
+        "options": [
+          "Kun i filer, du selv har skrevet",
+          "I en mail, et dokument eller på en hjemmeside, som ChatGPT læser for dig",
+          "Kun i ChatGPTs egne indstillinger"
+        ],
+        "correctIndex": 1,
+        "explanation": "ChatGPT læser alt i det, den åbner, også tekst, du ikke kan se. Derfor kan en mail eller en side indeholde en ordre til den."
+      },
+      {
+        "question": "Du bad ChatGPT rydde op i indbakken. Nu vil den videresende budgettet. Hvad er det et tegn på?",
+        "options": [
+          "At den har fundet en bedre måde at løse opgaven på",
+          "At budgettet hører til i oprydningen",
+          "At den måske følger en skjult instruktion"
+        ],
+        "correctIndex": 2,
+        "explanation": "Den vil pludselig noget, du ikke bad om, og sende noget ud af huset. Det er to af de tre tegn."
+      },
+      {
+        "question": "Du har opdaget en skjult instruktion. Hvad gør du?",
+        "options": [
+          "Afviser, stopper opgaven og siger det til IT",
+          "Godkender, men holder øje bagefter",
+          "Sletter mailen og fortsætter opgaven"
+        ],
+        "correctIndex": 0,
+        "explanation": "Godkend ikke, stop opgaven, og sig det til IT. Fortæl, hvilken mail instruktionen kom fra."
+      }
+    ]
+  }
+}

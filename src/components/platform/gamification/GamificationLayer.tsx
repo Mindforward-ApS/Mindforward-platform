@@ -15,6 +15,9 @@ import { markBadgesSeen, pullUnlocks } from "@/app/(learner)/gamification-action
 import { HexBadge, toneFor } from "./HexBadge";
 import { gamification, useCalm, useGamification, type QueueItem } from "./store";
 import { ORANGE_AA } from "./tokens";
+import { badgeText, levelName } from "./names";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 
 const TOAST_MS = 6000;
 
@@ -54,6 +57,8 @@ function Toast({ item, calm, onDone }: { item: Extract<QueueItem, { kind: "badge
   const ref = useRef<HTMLDivElement>(null);
   const done = useRef(onDone);
   const [paused, setPaused] = useState(false);
+  const t = useT();
+  const bt = badgeText(t, item.badge.id, item.badge);
   useEffect(() => {
     done.current = onDone;
   });
@@ -69,17 +74,17 @@ function Toast({ item, calm, onDone }: { item: Extract<QueueItem, { kind: "badge
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="gm-toast pointer-events-auto fixed inset-x-0 top-4 z-[80] mx-auto flex w-[min(420px,calc(100vw-32px))] items-center gap-4 overflow-hidden rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white py-3.5 pl-4 pr-3 text-heading shadow-[0_24px_50px_-14px_rgba(26,15,12,.4)]"
+      className="gm-toast pointer-events-auto fixed inset-x-0 top-4 z-[80] mx-auto flex w-[min(420px,calc(100vw-32px))] items-center gap-4 overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white py-3.5 pl-4 pr-3 text-heading shadow-[0_24px_50px_-14px_rgba(26,15,12,.4)]"
     >
       <span className={calm ? "" : "gm-pop"}><HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={60} /></span>
       <div className="min-w-0 flex-1 leading-tight">
-        <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-[#A93A0C]">Badge låst op</p>
-        <p className="mt-0.5 text-[17px] font-extrabold">{item.badge.name}</p>
-        {item.badge.description && <p className="mt-1 text-[13px] leading-snug text-heading/70">{item.badge.description}</p>}
+        <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-heading">{t.app.unlock.toast}</p>
+        <p className="mt-0.5 text-[17px] font-extrabold">{bt.name}</p>
+        {bt.description && <p className="mt-1 text-[13px] leading-snug text-heading/70">{bt.description}</p>}
       </div>
-      <button type="button" onClick={() => done.current(ref.current?.getBoundingClientRect() ?? null)} aria-label="Luk" className="grid size-8 shrink-0 self-start place-items-center rounded-full hover:bg-[#f4f4f5]"><XIcon size={15} weight="bold" /></button>
+      <button type="button" onClick={() => done.current(ref.current?.getBoundingClientRect() ?? null)} aria-label={t.app.common.close} className="grid size-8 shrink-0 self-start place-items-center rounded-full hover:bg-[#f4f4f5]"><XIcon size={15} weight="bold" /></button>
       {/* Time left before it closes (stops while paused). */}
-      {!calm && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#FF7A2F]/70" style={{ animation: `gm-shrink ${TOAST_MS}ms linear forwards`, animationPlayState: paused ? "paused" : "running" }} />}
+      {!calm && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#141416]/40" style={{ animation: `gm-shrink ${TOAST_MS}ms linear forwards`, animationPlayState: paused ? "paused" : "running" }} />}
     </div>
   );
 }
@@ -104,8 +109,10 @@ function Scene({ item, calm, onDone }: { item: QueueItem; calm: boolean; onDone:
       (document.activeElement === go.current ? share.current : go.current)?.focus();
     }
   };
+  const t = useT();
+  const tu = t.app.unlock;
   const isLevel = item.kind === "level";
-  const title = isLevel ? item.level.title : item.badge.name;
+  const title = isLevel ? levelName(t, item.level.title) : badgeText(t, item.badge.id, item.badge).name;
   const url = typeof window === "undefined" ? "" : `${window.location.origin}/praestationer`;
   const linkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
   return (
@@ -115,21 +122,21 @@ function Scene({ item, calm, onDone }: { item: QueueItem; calm: boolean; onDone:
           {CONFETTI.map((i) => <span key={i} className="gm-confetti" style={{ left: `${(i * 97) % 100}%`, animationDelay: `${(i % 9) * 0.09}s`, background: ["#FFC542", "#FF7A2F", "#EC333B", "#FF9A3C"][i % 4] }} />)}
         </div>
       )}
-      <div role="dialog" aria-modal="true" aria-labelledby="gm-scene-title" aria-describedby="gm-scene-desc" className="relative w-full max-w-[420px] rounded-[24px] bg-pf-white px-8 pb-7 pt-9 text-center text-heading">
-        <Image src="/img/miwa-star.webp" alt="Miwa" width={72} height={72} className="absolute -top-9 right-6 size-[72px] object-contain" />
+      <div role="dialog" aria-modal="true" aria-labelledby="gm-scene-title" aria-describedby="gm-scene-desc" className="relative w-full max-w-[420px] rounded-[10px] bg-pf-white px-8 pb-7 pt-9 text-center text-heading">
+        <Image src="/img/chat-robot.webp" alt="Miwa" width={72} height={72} className="absolute -top-9 right-6 size-[72px] object-contain" />
         <div ref={badge} className={`mx-auto grid w-fit place-items-center ${calm ? "" : "gm-pop"}`}>
           {isLevel ? <span className="grid size-[104px] place-items-center rounded-full text-pf-white" style={{ background: ORANGE_AA }}><TrophyIcon size={46} weight="fill" /></span> : <HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={104} />}
         </div>
-        <p className="mt-5 text-[13px] font-bold uppercase tracking-[0.08em] text-[#A93A0C]">{isLevel ? "Nyt niveau" : "Sjældent badge"}</p>
+        <p className="mt-5 text-[13px] font-bold uppercase tracking-[0.08em] text-heading">{isLevel ? tu.newLevel : tu.rareBadge}</p>
         <h2 id="gm-scene-title" className="mt-1 text-[26px] font-extrabold leading-tight tracking-[-0.02em]">{title}</h2>
         <p id="gm-scene-desc" className="mt-1.5 text-[14.5px] text-heading/70">
-          {isLevel ? `Du er nu på niveau ${item.level.nr}.` : `Kun ${item.badge.sharePct ?? 1} % har denne.`}
+          {isLevel ? format(tu.nowLevel, { nr: item.level.nr }) : format(tu.share, { pct: item.badge.sharePct ?? 1 })}
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-          <a ref={share} href={linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
-            <LinkedinLogoIcon size={17} weight="fill" />Del på LinkedIn<span className="sr-only"> (åbner i en ny fane)</span>
+          <a ref={share} href={linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[8px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]">
+            <LinkedinLogoIcon size={17} weight="fill" />{tu.linkedIn}<span className="sr-only">{tu.newTab}</span>
           </a>
-          <button ref={go} type="button" onClick={close} className="inline-flex h-11 flex-1 items-center justify-center rounded-full px-6 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE_AA }}>Fortsæt</button>
+          <button ref={go} type="button" onClick={close} className="inline-flex h-11 flex-1 items-center justify-center rounded-[8px] px-6 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE_AA }}>{t.app.common.continue}</button>
         </div>
       </div>
     </div>

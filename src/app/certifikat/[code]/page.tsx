@@ -1,76 +1,74 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { AuthCard } from "@/components/auth/auth-shell";
 import { PrintButton } from "@/components/certificate/print-button";
-import { SiteFooter } from "@/components/legal/site-footer";
-import { SiteLogo } from "@/components/ui/brand";
-import { Badge, Notice } from "@/components/ui/primitives";
+import { BrandPanel } from "@/components/onboarding/frame";
+import { LegalLine } from "@/components/onboarding/legal-line";
+import { appCard } from "@/components/ui/family";
+import { Icon } from "@/components/ui/icons";
+import { Notice } from "@/components/ui/primitives";
 import { CERTIFICATE_DISCLAIMER } from "@/lib/config/certificates";
 import { formatDateDa } from "@/lib/format-date";
-import { getMessages } from "@/lib/i18n";
+
 import { findPublicCertificate } from "@/server/certificates/service";
 import { db } from "@/server/db";
+import { getT } from "@/server/i18n/locale";
 
 // Public verification page (docs/05 § 8, § 10a): only when the holder opted in; shows name, track, level, date.
-// Not indexed by search engines; unknown and disabled codes look the same. No route-group layout: own quiet top bar.
+// Not indexed by search engines; unknown and disabled codes look the same. No route-group layout: the cream split
+// screen from log ind (Marco 2026-12-12), with the brown panel and the legal links left out when printing.
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 function Row({ label, children, mono = false }: { label: string; children: React.ReactNode; mono?: boolean }) {
   return (
     <div className="flex flex-col gap-1">
-      <dt className="text-caption text-ink-muted">{label}</dt>
-      <dd className={mono ? "font-mono text-body tracking-[0.04em] text-ink" : "text-body text-ink"}>{children}</dd>
+      <dt className="text-[0.8125rem] text-web-muted">{label}</dt>
+      <dd className={mono ? "font-mono text-[0.9375rem] tracking-[0.04em] text-web-ink" : "text-[0.9375rem] font-medium text-web-ink"}>{children}</dd>
     </div>
   );
 }
 
 async function Content({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const m = getMessages();
+  const m = (await getT());
   const t = m.orgAdmin.certificatePublic;
   const v = m.certificateVerify;
   const lookup = safeDecode(code).slice(0, 32);
   const cert = await findPublicCertificate(db(), lookup);
   if (!cert) {
     return (
-      <div className="mx-auto w-full max-w-[440px]">
-        <AuthCard icon="search" iconTone="neutral" eyebrow={t.title} title={v.notFoundTitle}>
-          <Notice tone="error">{t.notFound}</Notice>
-        </AuthCard>
-      </div>
+      <AuthCard eyebrow={t.title} title={v.notFoundTitle}>
+        <Notice tone="error">{t.notFound}</Notice>
+      </AuthCard>
     );
   }
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-4 sm:items-center print:hidden">
-        <p className="flex flex-col items-start gap-1.5 text-body-sm text-ink-muted sm:flex-row sm:items-center sm:gap-2">
-          <Badge tone="success" icon="shield">
+    <div className="flex flex-col gap-[clamp(12px,2.4vh,24px)]">
+      <div className="flex items-center justify-between gap-4 print:hidden">
+        <p className="flex flex-col items-start gap-1.5 text-[0.875rem] text-web-body sm:flex-row sm:items-center sm:gap-2">
+          <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#e8f3ec] px-2 py-0.5 text-[12px] font-semibold text-[#1f6b43]">
+            <Icon name="shield" size={12} />
             {v.verified}
-          </Badge>
+          </span>
           {v.verifiedBody}
         </p>
         <PrintButton>{v.print}</PrintButton>
       </div>
-      <article data-testid="public-certificate" className="overflow-hidden rounded-xl border border-line bg-surface">
-        <div className="flex flex-col gap-10 px-6 py-10 sm:px-12 sm:py-14">
+      <article data-testid="public-certificate" className={`overflow-hidden ${appCard}`}>
+        <div className="flex flex-col gap-[clamp(16px,3.4vh,36px)] px-6 py-[clamp(20px,4vh,44px)] sm:px-10">
           <div className="flex items-start justify-between gap-4">
-            <SiteLogo />
-            <span className="hidden print:block">
-              <Badge tone="success" icon="check">
-                {v.verified}
-              </Badge>
-            </span>
+            <span className="text-[22px] leading-none font-extrabold tracking-[-0.03em] text-web-ink">Mindforward</span>
+            <span className="hidden rounded-[4px] bg-[#e8f3ec] px-2 py-0.5 text-[12px] font-semibold text-[#1f6b43] print:inline-flex">{v.verified}</span>
           </div>
-          <header className="flex flex-col gap-3">
-            <h1 className="text-overline text-ink-muted uppercase">{t.title}</h1>
-            <p className="text-title-1 break-words text-ink sm:text-display">{cert.holderName}</p>
-            <p className="text-body-lg text-ink-muted">
-              {v.hasCompleted} <span className="font-semibold text-ink">{cert.levelLabel}</span>
+          <header className="flex flex-col gap-2">
+            <h1 className="text-[0.8125rem] font-medium tracking-[0.08em] text-web-muted uppercase">{t.title}</h1>
+            <p className="text-[clamp(1.75rem,4.4vh,2.5rem)] leading-tight font-semibold tracking-[-0.02em] break-words text-web-ink">{cert.holderName}</p>
+            <p className="text-[clamp(1rem,2.2vh,1.125rem)] text-web-body">
+              {v.hasCompleted} <span className="font-semibold text-web-ink">{cert.levelLabel}</span>
             </p>
           </header>
-          <dl className="grid gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-2">
+          <dl className="grid gap-x-8 gap-y-[clamp(10px,2vh,20px)] border-t border-web-line pt-[clamp(14px,2.8vh,28px)] sm:grid-cols-2">
             <Row label={t.track}>{cert.trackName}</Row>
             <Row label={t.level}>{cert.levelLabel}</Row>
             <Row label={t.issued}>{formatDateDa(cert.issuedAt)}</Row>
@@ -79,7 +77,7 @@ async function Content({ params }: { params: Promise<{ code: string }> }) {
             </Row>
           </dl>
         </div>
-        <footer className="border-t border-line bg-sunken px-6 py-5 text-body-sm text-ink-muted sm:px-12">{CERTIFICATE_DISCLAIMER}</footer>
+        <footer className="border-t border-web-line bg-[#f7f7f8] px-6 py-4 text-[0.8125rem] text-web-muted sm:px-10">{CERTIFICATE_DISCLAIMER}</footer>
       </article>
     </div>
   );
@@ -87,23 +85,22 @@ async function Content({ params }: { params: Promise<{ code: string }> }) {
 
 export default function PublicCertificatePage(props: PageProps<"/certifikat/[code]">) {
   return (
-    <>
-      <header className="border-b border-line bg-surface print:hidden">
-        <div className="mx-auto flex h-16 max-w-app items-center px-4 sm:px-6">
-          <Link href="/" className="rounded-sm" aria-label={getMessages().logoLabel}>
-            <SiteLogo />
-          </Link>
-        </div>
-      </header>
-      <main id="indhold" className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-4 pt-10 pb-20 sm:px-6 sm:pt-16 print:max-w-none print:p-0">
-        <Suspense>
-          <Content params={props.params} />
-        </Suspense>
-      </main>
-      <div className="mt-auto print:hidden">
-        <SiteFooter variant="compact" />
+    <div className="grid min-h-svh bg-web-bg font-site lg:h-svh lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:overflow-hidden print:block print:h-auto print:bg-white">
+      <div className="contents print:hidden">
+        <BrandPanel />
       </div>
-    </>
+      <main id="indhold" className="flex flex-col px-5 py-6 sm:px-10 lg:h-svh lg:overflow-y-auto lg:px-[clamp(40px,7vw,120px)] lg:py-[clamp(16px,3.4vh,56px)] print:h-auto print:p-0">
+        <span className="text-[22px] leading-none font-extrabold tracking-[-0.03em] text-web-ink lg:hidden print:hidden">Mindforward</span>
+        <div className="mx-auto flex w-full max-w-[42rem] flex-1 flex-col justify-center py-[clamp(8px,2.4vh,40px)] print:max-w-none">
+          <Suspense>
+            <Content params={props.params} />
+          </Suspense>
+        </div>
+        <div className="print:hidden">
+          <LegalLine />
+        </div>
+      </main>
+    </div>
   );
 }
 

@@ -30,7 +30,7 @@ function Video({ compact }: { compact?: boolean }) {
   }, [playing, speed]);
   const cue = [...L.captions].reverse().find((c) => c.at <= t);
   return (
-    <div className={`relative overflow-hidden rounded-[18px] bg-[#201613] ${compact ? "h-[170px]" : "h-[360px]"}`}>
+    <div className={`relative overflow-hidden rounded-[10px] bg-[#201613] ${compact ? "h-[170px]" : "h-[360px]"}`}>
       <Image src={L.video.poster} alt="" fill sizes="900px" className={`object-cover ${playing ? "opacity-90" : "opacity-70"}`} />
       <span className="absolute inset-0 bg-gradient-to-t from-[#1a0f0c]/85 via-transparent to-[#1a0f0c]/30" />
       {!compact && <p className="absolute left-5 top-4 text-[14px] font-semibold text-pf-white">{L.video.title} <span className="font-normal text-pf-white/70">· {mmss(L.video.seconds)}</span></p>}
@@ -143,7 +143,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
       <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-[#f0f0f2] px-4 py-3">
         <button type="button" onClick={() => setChatOpen(false)} className="grid size-9 place-items-center rounded-full border border-[#141416]/15 lg:hidden" aria-label="Tilbage til lektionen"><ArrowLeftIcon size={15} weight="bold" /></button>
         <div className="min-w-0 flex-1 leading-tight"><b className="block text-[15px] font-semibold">Øvelse · Fri opgave</b><span className="text-[12px] text-heading/55">{sent} af {MAX_MESSAGES} beskeder</span></div>
-        <div className="inline-flex w-full rounded-[12px] border border-[var(--pf-ebe4e0)] p-[3px] text-[13px] font-medium sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none">
+        <div className="inline-flex w-full rounded-[10px] border border-[var(--pf-ebe4e0)] p-[3px] text-[13px] font-medium sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none">
           {([["own", "Min egen opgave"], ["case", "Eksempel-case"]] as const).map(([k, t]) => (
             <button key={k} type="button" onClick={() => switchVariant(k)} aria-pressed={variant === k} className={`h-8 rounded-[9px] px-3 ${variant === k ? "text-pf-white" : "hover:bg-[#f4f4f5]"}`} style={variant === k ? { background: ORANGE } : undefined}>{t}</button>
           ))}
@@ -151,9 +151,9 @@ export function InteraktivLektion({ start }: { start?: string }) {
       </header>
       <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 [scrollbar-width:none]" aria-live="polite">
         {msgs.map((m, i) => {
-          if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[80%] whitespace-pre-line rounded-[16px] rounded-br-[6px] bg-[#ffe9da] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
+          if (m.from === "me") return <div key={i} className="flex justify-end"><p className="max-w-[80%] whitespace-pre-line rounded-[10px] rounded-br-[6px] bg-[#f4f4f6] px-4 py-2.5 text-[14px] leading-relaxed">{m.text}</p></div>;
           if (m.from === "ai") return (
-            <div key={i} className="max-w-[92%] rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3">
+            <div key={i} className="max-w-[92%] rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 py-3">
               <p className="text-[12px] font-semibold text-heading/55">Øvemodel</p>
               <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed">{m.text}</p>
             </div>
@@ -161,7 +161,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
           if (m.kind === "feedback" && m.assessment) {
             const a = m.assessment, o = OUTCOME[a.outcome];
             return (
-              <div key={i} className="flex gap-3 rounded-[16px] p-4 text-pf-white" style={{ background: BROWN }}>
+              <div key={i} className="flex gap-3 rounded-[10px] p-4 text-pf-white" style={{ background: BROWN }}>
                 <Sofia size={38} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2"><p className="text-[12.5px] font-semibold text-[#FFC542]">Sofia · Bedømmelse</p><span className={`rounded-full px-2.5 py-0.5 text-[12px] font-bold ${o.tone}`}>{o.label}</span></div>
@@ -171,8 +171,8 @@ export function InteraktivLektion({ start }: { start?: string }) {
                   <p className="mt-2 text-[14px] leading-relaxed text-pf-white/90">{a.good}{a.improve ? ` ${a.improve}` : ""} {a.suggestion}</p>
                   {i === msgs.length - 1 && phase === "proev" && (
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      {a.outcome !== "loest" && <button type="button" onClick={() => document.getElementById("lk-draft")?.focus()} className="inline-flex h-9 items-center rounded-full border border-pf-white/30 px-4 text-[13px] font-semibold text-pf-white hover:bg-pf-white/10">Prøv igen</button>}
-                      <button type="button" onClick={finish} className="inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}>Videre<ArrowRightIcon size={13} weight="bold" /></button>
+                      {a.outcome !== "loest" && <button type="button" onClick={() => document.getElementById("lk-draft")?.focus()} className="inline-flex h-9 items-center rounded-[8px] border border-pf-white/30 px-4 text-[13px] font-semibold text-pf-white hover:bg-pf-white/10">Prøv igen</button>}
+                      <button type="button" onClick={finish} className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-4 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}>Videre<ArrowRightIcon size={13} weight="bold" /></button>
                       <button type="button" onClick={() => setDisagree(true)} disabled={disagree} className="ml-auto text-[12px] text-pf-white/55 underline-offset-2 hover:underline disabled:no-underline">{disagree ? "Tak, vi kigger på det" : "Det er jeg uenig i"}</button>
                     </div>
                   )}
@@ -185,7 +185,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
       </div>
       {phase === "proev" && (
         <div className="shrink-0 border-t border-[#f0f0f2] p-3">
-          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#FF7A2F]">
+          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-3 focus-within:border-[#141416]/35">
             <label htmlFor="lk-draft" className="sr-only">Skriv din prompt</label>
             <textarea id="lk-draft" rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} disabled={sent >= MAX_MESSAGES} placeholder={sent >= MAX_MESSAGES ? "Grænsen for beskeder er nået" : "Skriv din prompt …"} className="max-h-28 min-h-11 flex-1 resize-none bg-transparent py-2 text-[14px] outline-none placeholder:text-heading/45" />
             <button type="submit" aria-label="Send" disabled={!draft.trim() || sent >= MAX_MESSAGES} className="grid size-10 shrink-0 place-items-center rounded-full text-pf-white disabled:opacity-45" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={17} weight="fill" /></button>
@@ -221,7 +221,7 @@ export function InteraktivLektion({ start }: { start?: string }) {
       {phase === "videre" ? (
         <div className="grid min-h-0 flex-1 place-items-center">
           <div className={`${CARD} flex w-full max-w-[640px] flex-col items-center gap-5 p-8 text-center`}>
-            <span className="grid size-14 place-items-center rounded-[18px] text-pf-white" style={{ background: ORANGE }}><CheckIcon size={26} weight="bold" /></span>
+            <span className="grid size-14 place-items-center rounded-[10px] text-pf-white" style={{ background: ORANGE }}><CheckIcon size={26} weight="bold" /></span>
             <div className="w-full text-left"><SofiaCard title="Godt gået">{L.wrapUp}</SofiaCard></div>
             {finalAssessment && <p className="text-[13.5px] text-heading/65">Din øvelse: <b className="text-heading">{OUTCOME[finalAssessment.outcome].label}</b> · Lektionen er gennemført</p>}
             <div className="flex gap-3">

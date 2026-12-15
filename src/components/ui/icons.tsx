@@ -129,9 +129,9 @@ export function toneFor(name: IconName): IconTone {
 const SIZES = {
   xs: { box: "size-6 rounded-[7px]", glyph: 14 },
   sm: { box: "size-7 rounded-lg", glyph: 16 },
-  md: { box: "size-10 rounded-[11px]", glyph: 22 },
-  lg: { box: "size-12 rounded-[13px]", glyph: 26 },
-  xl: { box: "size-14 rounded-[15px]", glyph: 30 },
+  md: { box: "size-10 rounded-[10px]", glyph: 22 },
+  lg: { box: "size-12 rounded-[10px]", glyph: 26 },
+  xl: { box: "size-14 rounded-[10px]", glyph: 30 },
 } as const;
 
 /** Premium icon tile (icon system E). Decorative: pair it with visible text. */

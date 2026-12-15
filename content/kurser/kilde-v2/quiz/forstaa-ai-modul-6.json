@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz til Forstå AI, modul 6. Genbrugt og forbedret fra kilde/quiz/forstaa-ai.json (9. december 2026), skrevet om 15. december 2026: spørgsmål om hvorfor og hvornår, forklaringer uden 'Lektionen siger'. Lektion 6.2 er ny, og de tre spørgsmål til den er skrevet 15. december 2026. De gamle id'er forstaa-6-2 og forstaa-6-3 er nu forstaa-ai-6-3 og forstaa-ai-6-4. Skal læses af Nicholas.",
+  "lessons": {
+    "forstaa-ai-6-1": [
+      {
+        "question": "Hver mandag vil du have en oversigt over sidste uges ordrer uden selv at gøre noget. Hvad passer?",
+        "options": [
+          "En agent, der selv lægger en plan.",
+          "En planlagt opgave.",
+          "En chat, du åbner hver mandag."
+        ],
+        "correctIndex": 1,
+        "explanation": "En planlagt opgave kører af sig selv på et fast tidspunkt. Det er det laveste trin, der løser opgaven, og intet sendes til andre."
+      },
+      {
+        "question": "Hvorfor kan en agent gøre mere skade end en chat?",
+        "options": [
+          "Den handler selv: sender, gemmer og bestiller uden at vente på dig.",
+          "Den skriver dårligere tekster end en chat.",
+          "Den bruger en ældre sprogmodel end en chat."
+        ],
+        "correctIndex": 0,
+        "explanation": "En chat, der tager fejl, giver et dårligt udkast. En agent, der tager fejl, har allerede sendt mailen."
+      },
+      {
+        "question": "En agent, du satte i gang, sender en forkert mail til en kunde. Hvem har ansvaret?",
+        "options": [
+          "Leverandøren af AI-værktøjet.",
+          "Ingen, fordi agenten handlede selv.",
+          "Dig, fordi du satte den i gang."
+        ],
+        "correctIndex": 2,
+        "explanation": "Ansvaret flytter ikke over til agenten. Det er dig, der satte den i gang, og dig, der står med resultatet."
+      }
+    ],
+    "forstaa-ai-6-2": [
+      {
+        "question": "Hvornår giver det mening at lave en skill?",
+        "options": [
+          "Når du har løst den tre gange på samme måde.",
+          "Første gang du løser en ny slags opgave.",
+          "Når opgaven kun skal løses én gang."
+        ],
+        "correctIndex": 0,
+        "explanation": "En skill er en gemt arbejdsgang. Den betaler sig først, når du ved, hvordan opgaven skal løses, den kommer igen, og resultatet skal se ens ud hver gang."
+      },
+      {
+        "question": "Hele teamet skal svare på klager på samme måde. Hvorfor er en delt skill bedre end at skrive reglerne ind i hver medarbejders faste instruktioner?",
+        "options": [
+          "Fordi faste instruktioner kun virker i Copilot.",
+          "Fordi skillen gælder én slags opgave, og alle får samme udgave.",
+          "Fordi en skill selv sender svarene til kunderne."
+        ],
+        "correctIndex": 1,
+        "explanation": "Faste instruktioner gælder alt, man laver, og hver medarbejder får sin egen udgave. En skill gælder én slags opgave og kan deles. Den sender ikke noget selv."
+      },
+      {
+        "question": "Du vil lave en skill til klagesvar. Hvad må ikke stå i den?",
+        "options": [
+          "Hvilke trin svaret skal følge.",
+          "Hvordan resultatet skal se ud.",
+          "Kundenavne og andre fortrolige oplysninger."
+        ],
+        "correctIndex": 2,
+        "explanation": "En skill kan blive delt med andre. Derfor skal den beskrive arbejdsgangen, ikke indeholde kundenavne eller andet fortroligt."
+      }
+    ],
+    "forstaa-ai-6-3": [
+      {
+        "question": "Hvilken opgave egner sig bedst til en agent?",
+        "options": [
+          "At svare på en vred kundes klage om en forsinket levering.",
+          "Hver uge at finde nye ordrer, sammenligne dem med lageret og gemme en oversigt.",
+          "At skrive en enkelt mail til en kunde, som du skal bruge i dag."
+        ],
+        "correctIndex": 1,
+        "explanation": "En agent giver mening ved opgaver med flere trin, som du kan tjekke, og hvor en fejl er billig. Klager kræver dømmekraft, og én mail klarer du med en prompt."
+      },
+      {
+        "question": "Du giver en agent adgang til din mail. Hvad skal forbi dig først?",
+        "options": [
+          "Ingenting, hvis du har givet den et klart mål og en slutning.",
+          "Kun mails til nye kunder, som den ikke har skrevet til før.",
+          "Alt, der sendes til andre, koster penge eller ikke kan fortrydes."
+        ],
+        "correctIndex": 2,
+        "explanation": "Det, der ikke kan kaldes tilbage, skal et menneske godkende. En forkert mail til 200 kunder kan ikke fortrydes."
+      },
+      {
+        "question": "Hvorfor giver du en ny agent så lidt adgang som muligt?",
+        "options": [
+          "Så en fejl kun kan ramme det, den har adgang til.",
+          "Så den arbejder hurtigere.",
+          "Så den bruger færre penge på dit abonnement."
+        ],
+        "correctIndex": 0,
+        "explanation": "Jo mindre adgang, jo mindre kan en fejl ramme. Giv læseadgang før skriveadgang og én mappe før hele drevet, og lad den starte med udkast."
+      }
+    ],
+    "forstaa-ai-6-4": [
+      {
+        "question": "Du deler \"ugens kundestatus\" op i trin. Hvilket greb passer til \"Vurdér, hvad der skal gøres\"?",
+        "options": [
+          "Agent.",
+          "Ingen AI.",
+          "Planlagt opgave."
+        ],
+        "correctIndex": 1,
+        "explanation": "Beslutninger og alt, du ikke kan tjekke, hører under \"Ingen AI\". At vurdere, hvad der skal gøres, er din beslutning."
+      },
+      {
+        "question": "Hvor lægger du kontrolpunktet i din arbejdsgang?",
+        "options": [
+          "Før resultatet går videre, fx før mailen sendes.",
+          "Allersidst, efter at mailen er sendt.",
+          "Ingen steder, hvis du bruger en skabelon eller en skill."
+        ],
+        "correctIndex": 0,
+        "explanation": "Kontrolpunktet er der, hvor du ser resultatet, før det går videre. Efter afsendelse er det for sent, og en skabelon kan også give fejl."
+      },
+      {
+        "question": "Du har tegnet en arbejdsgang med fem trin. Hvordan går du i gang?",
+        "options": [
+          "Automatiserer alle fem trin på én gang, så du sparer mest tid.",
+          "Bygger en agent, der klarer hele opgaven fra start til slut.",
+          "Starter med ét trin og tager det næste, når det virker."
+        ],
+        "correctIndex": 2,
+        "explanation": "Ét trin ad gangen gør det let at se, hvad der går galt. Når det virker tre uger i træk, tager du det næste."
+      }
+    ]
+  }
+}

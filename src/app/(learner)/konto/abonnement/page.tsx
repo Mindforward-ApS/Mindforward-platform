@@ -1,25 +1,28 @@
+import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
-import { SupportLauncher } from "@/components/support/support-widget";
 import { Badge, ButtonLink, Card, DescriptionList, Notice, Page, type Tone } from "@/components/ui/primitives";
 import type { IconName } from "@/components/ui/icons";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { subscriptionView } from "@/server/billing/view";
 import { db } from "@/server/db";
 import { openPortal, resume } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 type Search = { tak?: string; opsagt?: string; genoptaget?: string; fejl?: string };
 
 async function Content({ searchParams }: { searchParams: Promise<Search> }) {
-  const m = getMessages();
+  const m = (await getT());
   const t = m.billing;
   const a = m.account.subscription;
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/konto/abonnement");
   const sp = await searchParams;
   const v = await subscriptionView(db(), ctx.membership.organizationId);
 
+  // Employees in a company never see the subscription (Marco 2026-12-10): back to Indstillinger.
+  if (v.org.type === "BUSINESS" && ctx.membership.role === "LEARNER") redirect("/konto");
   if (v.org.type === "BUSINESS") {
     return (
       <Card
@@ -152,14 +155,13 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   );
 }
 
-export default function SubscriptionPage(props: PageProps<"/konto/abonnement">) {
-  const m = getMessages();
+export default async function SubscriptionPage(props: PageProps<"/konto/abonnement">) {
+  const m = (await getT());
   return (
     <Page title={m.billing.account.title} lead={m.account.subscription.lead}>
       <Suspense>
         <Content searchParams={props.searchParams as Promise<Search>} />
       </Suspense>
-      <SupportLauncher t={m.support.widget} />
     </Page>
   );
 }

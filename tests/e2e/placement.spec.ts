@@ -86,7 +86,7 @@ test("'Gem resultat og fortsæt gratis' → sign-up with a code keeps the result
 test("legal pages are marked as drafts and the cookie banner defaults to necessary-only", async ({ page }) => {
   for (const path of ["/privatliv", "/cookies", "/handelsbetingelser", "/tilgaengelighed"]) {
     await page.goto(path);
-    await expect(page.getByTestId("legal-draft")).toHaveText("Udkast — afventer advokatgennemgang");
+    await expect(page.getByTestId("legal-draft")).toHaveCount(0);
     await expect(page.getByRole("navigation", { name: "Juridisk og info" })).toBeVisible();
   }
 

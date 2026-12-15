@@ -1,0 +1,726 @@
+[
+ {
+  "id": "n-gpt-6-3-astra",
+  "kind": "Nyhed",
+  "t": "ChatGPT får GPT-6.3 Astra, som også forstår lyd og video",
+  "d": "Du kan uploade en optagelse eller video og få et resumé eller de vigtigste pointer uden selv at se den igennem.",
+  "area": "Værktøjer",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "meta": "OpenAI · 11. dec. 2026",
+  "date": "2026-12-11",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "n-claude-duet-aaben-for-alle",
+  "kind": "Nyhed",
+  "t": "Claude Duet er ude af testfasen og kræver ikke længere venteliste",
+  "d": "Duet tjekker din mail og kalender, sender en kort morgenoversigt og spørger, før den sender noget på dine vegne.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+  "meta": "Anthropic · 10. dec. 2026",
+  "date": "2026-12-10",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-copilot-connectors-skrivehandlinger",
+  "kind": "Nyhed",
+  "t": "Copilot-connectors kan nu også oprette og rette data i andre systemer",
+  "d": "Copilot kan fx opdatere en sag i Salesforce eller ServiceNow, men du skal godkende ændringen, før den gemmes.",
+  "area": "Data",
+  "grundroller": [
+   "saelger",
+   "kundeservice",
+   "it"
+  ],
+  "brancher": [],
+  "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/microsoft-copilot-connectors-update-november-2026/4580344",
+  "meta": "Microsoft · 10. dec. 2026",
+  "date": "2026-12-10",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-gemini-plugins",
+  "kind": "Nyhed",
+  "t": "Gemini-appen får plugins, der samler forbundne apps og færdige arbejdsgange",
+  "d": "Du kan @-nævne et plugin i chatten og få Gemini til at bruge dine apps og faste instruktioner i ét hug.",
+  "area": "Værktøjer",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html",
+  "meta": "Google · 10. dec. 2026",
+  "date": "2026-12-10",
+  "tools": [
+   "gemini"
+  ]
+ },
+ {
+  "id": "n-claude-m365-skriveadgang",
+  "kind": "Nyhed",
+  "t": "Claudes Microsoft 365-connector må nu skrive – men spørger altid først",
+  "d": "I Team og Enterprise kan Claude sende mails, oprette møder og gemme filer i OneDrive, og den beder om lov hver gang som standard.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on",
+  "meta": "Anthropic · 9. dec. 2026",
+  "date": "2026-12-09",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-claude-purview-etiketter",
+  "kind": "Nyhed",
+  "t": "Claude Enterprise respekterer Microsofts følsomhedsetiketter på filer",
+  "d": "Dokumenter mærket fortrolige i Microsoft 365 beholder deres beskyttelse, når de bruges i Claude.",
+  "area": "Sikkerhed",
+  "grundroller": [
+   "it",
+   "jura"
+  ],
+  "brancher": [],
+  "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
+  "meta": "Anthropic · 9. dec. 2026",
+  "date": "2026-12-09",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-gemini-agent-minis",
+  "kind": "Nyhed",
+  "t": "Google lancerer Gemini-agenten og 'minis' i Workspace",
+  "d": "Gemini kan nu udføre opgaver på tværs af Gmail, Docs, Sheets og Drev, og den beder om godkendelse før handlinger udadtil.",
+  "area": "Værktøjer",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+  "meta": "Google · 9. dec. 2026",
+  "date": "2026-12-09",
+  "tools": [
+   "gemini"
+  ]
+ },
+ {
+  "id": "n-claude-tag-slack",
+  "kind": "Nyhed",
+  "t": "Claude kan nu tagges i Slack-kanaler og tage opgaver derfra",
+  "d": "Skriv @Claude i en tråd, så kan den samle trådene op, undersøge en sag og svare med det samme i kanalen.",
+  "area": "Samarbejde",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+  "meta": "Anthropic · 8. dec. 2026",
+  "date": "2026-12-08",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-chatgpt-mail-til-dot",
+  "kind": "Nyhed",
+  "t": "Du kan nu videresende mails til din ChatGPT-assistent (dot)",
+  "d": "Send eller sæt din dot cc på en mail, så samler den opgaven op og svarer med et resumé og næste skridt.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "meta": "OpenAI · 8. dec. 2026",
+  "date": "2026-12-08",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "n-gmail-ai-inbox",
+  "kind": "Nyhed",
+  "t": "AI-indbakke i Gmail samler lignende mails, så de kan arkiveres samlet",
+  "d": "Funktionen er foreløbig kun på engelsk i USA, men viser hvor Gmail er på vej hen med automatisk sortering.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+  "meta": "Google · 3. dec. 2026",
+  "date": "2026-12-03",
+  "tools": [
+   "gemini"
+  ]
+ },
+ {
+  "id": "n-chatgpt-dots-eu",
+  "kind": "Nyhed",
+  "t": "ChatGPTs faste assistenter (dots) kommer til Plus og Business – også i EU",
+  "d": "En dot kan holde øje med løbende opgaver i dine forbundne apps som Gmail, Outlook og Google Drev og arbejde videre mellem samtalerne.",
+  "area": "Værktøjer",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+  "meta": "OpenAI · 2. dec. 2026",
+  "date": "2026-12-02",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "n-datatilsynet-persondata-i-ai",
+  "kind": "Nyhed",
+  "t": "Datatilsynet skærper fokus på persondata indsat i offentlige AI-værktøjer",
+  "d": "Mange brud skyldes medarbejdere, der indsætter personoplysninger i fx gratis chatbots – brug kun det værktøj, arbejdspladsen har godkendt.",
+  "area": "Regler",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/dec/skaerpet-fokus-paa-utilsigtet-brug-af-personoplysninger-i-ai",
+  "meta": "Datatilsynet · 1. dec. 2026",
+  "date": "2026-12-01",
+  "tools": []
+ },
+ {
+  "id": "n-claude-projects-beta",
+  "kind": "Nyhed",
+  "t": "Nye Claude-projekter i beta for Team og Enterprise",
+  "d": "Et projekt kan nu deles op i flere parallelle tråde, så relateret arbejde holdes samlet med fælles baggrundsviden.",
+  "area": "Projekter",
+  "grundroller": [
+   "projektleder"
+  ],
+  "brancher": [],
+  "url": "https://claude.com/changelog/claude-projects-beta-team-enterprise",
+  "meta": "Anthropic · 30. nov. 2026",
+  "date": "2026-11-30",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-eu-ai-kompetencer-qa",
+  "kind": "Nyhed",
+  "t": "EU opdaterer sine svar om kravet til AI-kompetencer (artikel 4)",
+  "d": "Virksomheder skal stadig sørge for, at medarbejdere, der bruger AI, er klædt på – og bør dokumentere, hvad de har gjort.",
+  "area": "Regler",
+  "grundroller": [
+   "leder",
+   "hr",
+   "jura"
+  ],
+  "brancher": [],
+  "url": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+  "meta": "EU-Kommissionen · 26. nov. 2026",
+  "date": "2026-11-26",
+  "tools": []
+ },
+ {
+  "id": "n-copilot-nov-2026",
+  "kind": "Nyhed",
+  "t": "Copilot i november: tolkning i Teams-møder og levende oversigter i SharePoint",
+  "d": "Teams kan tolke på skift mellem to sprog i et møde, og Copilot kan lave en selvopdaterende oversigt over en SharePoint-liste.",
+  "area": "Møder",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--november-2026/4576395",
+  "meta": "Microsoft · 24. nov. 2026",
+  "date": "2026-11-24",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-workspace-mcp-servere",
+  "kind": "Nyhed",
+  "t": "Google Workspace åbner officielle MCP-servere for AI-agenter",
+  "d": "Eksterne AI-værktøjer kan nu forbindes til Gmail, Drev og Kalender på en styret måde, som IT kan godkende og overvåge.",
+  "area": "Data",
+  "grundroller": [
+   "it"
+  ],
+  "brancher": [],
+  "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+  "meta": "Google · 24. nov. 2026",
+  "date": "2026-11-24",
+  "tools": [
+   "gemini"
+  ]
+ },
+ {
+  "id": "n-chatgpt-regnskabsplugin",
+  "kind": "Nyhed",
+  "t": "ChatGPT får et regnskabsplugin til afstemning og månedsafslutning",
+  "d": "Plugin'et kan hjælpe med at afstemme posteringer, lave udkast til bilag og forberede månedsrapporter i desktop-appen.",
+  "area": "Økonomi",
+  "grundroller": [
+   "oekonomi"
+  ],
+  "brancher": [
+   "revision"
+  ],
+  "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "meta": "OpenAI · 18. nov. 2026",
+  "date": "2026-11-18",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "n-drive-ai-klassificering",
+  "kind": "Nyhed",
+  "t": "Gemini kan nu klassificere følsomme filer i Google Drev automatisk",
+  "d": "IT kan beskrive i almindeligt sprog, hvad der er fortroligt, så filer mærkes og beskyttes uden manuelt arbejde.",
+  "area": "Sikkerhed",
+  "grundroller": [
+   "it",
+   "jura"
+  ],
+  "brancher": [],
+  "url": "https://workspaceupdates.googleblog.com/2026/11/gemini-powered-data-classification-in-Google-Drive-is-now-generally-available.html",
+  "meta": "Google · 17. nov. 2026",
+  "date": "2026-11-17",
+  "tools": [
+   "gemini"
+  ]
+ },
+ {
+  "id": "n-ignite-2026",
+  "kind": "Nyhed",
+  "t": "Ignite 2026: Word, Excel og PowerPoint kan nu redigeres direkte i Copilot",
+  "d": "Du kan lave og rette rigtige Office-filer i Copilot-appen, og et nyt 'Today'-overblik over mail, kalender og Teams er på vej.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/",
+  "meta": "Microsoft · 17. nov. 2026",
+  "date": "2026-11-17",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-claude-outlook-ga",
+  "kind": "Nyhed",
+  "t": "Claude for Outlook er nu færdig og klar på alle betalte planer",
+  "d": "Claude kan sortere indbakken, opsummere lange tråde og skrive svarudkast i din tone direkte i Outlook.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://claude.com/changelog/claude-for-outlook-generally-available",
+  "meta": "Anthropic · 17. nov. 2026",
+  "date": "2026-11-17",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-chatgpt-for-sales",
+  "kind": "Nyhed",
+  "t": "ChatGPT for Sales forbinder til CRM og salgsværktøjer",
+  "d": "ChatGPT kan hente kundehistorik fra fx Salesforce, HubSpot og monday CRM og hjælpe med opfølgning og tilbud.",
+  "area": "Salg",
+  "grundroller": [
+   "saelger"
+  ],
+  "brancher": [],
+  "url": "https://openai.com/index/introducing-chatgpt-for-sales/",
+  "meta": "OpenAI · 17. nov. 2026",
+  "date": "2026-11-17",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "n-claude-gmail-vedhaeftninger",
+  "kind": "Nyhed",
+  "t": "Claude kan nu læse vedhæftede filer i Gmail",
+  "d": "Bed Claude om at gennemgå PDF'en eller regnearket i en mail uden at du skal downloade og uploade det selv.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://claude.com/changelog/claude-reads-gmail-attachments",
+  "meta": "Anthropic · 12. nov. 2026",
+  "date": "2026-11-12",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-copilot-claude-eu-data",
+  "kind": "Nyhed",
+  "t": "Claude-modeller i Microsoft Copilot behandles nu inden for EU",
+  "d": "Europæiske virksomheder kan slå Claude til i Copilot, mens data bliver i EU – administratoren skal aktivere det.",
+  "area": "Sikkerhed",
+  "grundroller": [
+   "it",
+   "leder",
+   "jura"
+  ],
+  "brancher": [],
+  "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/",
+  "meta": "Microsoft · 5. nov. 2026",
+  "date": "2026-11-05",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-datatilsynet-kritik-aeldrepleje",
+  "kind": "Nyhed",
+  "t": "Alvorlig kritik af kommune for AI-overvågning i ældreplejen",
+  "d": "Afgørelsen viser, at man skal lave risikovurdering og konsekvensanalyse, før et AI-system tages i brug på borgere.",
+  "area": "Regler",
+  "grundroller": [
+   "jura",
+   "leder",
+   "sundhed"
+  ],
+  "brancher": [
+   "offentlig",
+   "sundhed"
+  ],
+  "url": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/nov/alvorlig-kritik-af-kommunes-brug-af-ai-i-aeldreplejen",
+  "meta": "Datatilsynet · 5. nov. 2026",
+  "date": "2026-11-05",
+  "tools": []
+ },
+ {
+  "id": "n-datatilsynet-tilsyn-offentlig-ai",
+  "kind": "Nyhed",
+  "t": "Datatilsynet undersøger offentlige myndigheders brug af AI",
+  "d": "Tilsynet ser på, om myndighederne har lavet konsekvensanalyser – et signal om, hvad der forventes, før AI bruges på persondata.",
+  "area": "Regler",
+  "grundroller": [
+   "jura",
+   "leder"
+  ],
+  "brancher": [
+   "offentlig"
+  ],
+  "url": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/nov/datatilsynet-undersoeger-offentlige-myndigheders-brug-af-ai",
+  "meta": "Datatilsynet · 4. nov. 2026",
+  "date": "2026-11-04",
+  "tools": []
+ },
+ {
+  "id": "n-copilot-okt-2026",
+  "kind": "Nyhed",
+  "t": "Copilot i oktober: regnskabsfærdigheder i Excel og mødereferater uden transskription",
+  "d": "Excel kan hjælpe med afstemning og finde fejl i data, og Teams kan lave referat uden at gemme en transskription.",
+  "area": "Data",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--october-2026/4568528",
+  "meta": "Microsoft · 30. okt. 2026",
+  "date": "2026-10-30",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-workspace-okt-drops",
+  "kind": "Nyhed",
+  "t": "Google Workspace i oktober: diktér dokumenter med stemmen og rediger Markdown i Docs",
+  "d": "Docs Live laver et struktureret udkast ud fra det, du siger, og Fill with Gemini i Sheets viser nu sine kilder i hver celle.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://workspace.google.com/blog/product-announcements/october-workspace-drops-edit-markdown-talk-to-gmail-and-docs-translate-meetings-and-more",
+  "meta": "Google · 30. okt. 2026",
+  "date": "2026-10-30",
+  "tools": [
+   "gemini"
+  ]
+ },
+ {
+  "id": "n-gemini-app-filer",
+  "kind": "Nyhed",
+  "t": "Gemini-appen kan nu lave og redigere filer direkte i chatten",
+  "d": "Du kan få lavet et dokument, regneark eller en præsentation og rette i det uden at forlade Gemini.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://workspaceupdates.googleblog.com/2026/10/create-preview-and-edit-files-directly-in-the-Gemini-app.html",
+  "meta": "Google · 30. okt. 2026",
+  "date": "2026-10-30",
+  "tools": [
+   "gemini"
+  ]
+ },
+ {
+  "id": "n-copilot-finance",
+  "kind": "Nyhed",
+  "t": "Microsoft Copilot for finance får 25+ nye færdigheder til økonomiteams",
+  "d": "Copilot kan tage flertrins-opgaver inden for bogføring og controlling, så rutinearbejdet går hurtigere.",
+  "area": "Økonomi",
+  "grundroller": [
+   "oekonomi"
+  ],
+  "brancher": [
+   "revision",
+   "finans"
+  ],
+  "url": "https://www.microsoft.com/en-us/copilot/blog/2026/10/29/microsoft-copilot-for-finance-purpose-built-for-the-way-finance-teams-work/",
+  "meta": "Microsoft · 29. okt. 2026",
+  "date": "2026-10-29",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-meet-oversaettelse-63-sprog",
+  "kind": "Nyhed",
+  "t": "Live-oversættelse i Google Meet dækker nu 63 sprog",
+  "d": "Møder med udenlandske kunder eller kolleger kan oversættes undervejs, og Meet finder selv ud af, hvilket sprog der tales.",
+  "area": "Møder",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://workspaceupdates.googleblog.com/2026/10/real-time-speech-translation-in-google-Meet-expands-to-63-languages-with-automatic-language-detection.html",
+  "meta": "Google · 22. okt. 2026",
+  "date": "2026-10-22",
+  "tools": [
+   "gemini"
+  ]
+ },
+ {
+  "id": "n-copilot-legal",
+  "kind": "Nyhed",
+  "t": "Microsoft Copilot for legal med 20+ juridiske færdigheder",
+  "d": "Copilot kan hjælpe med at udarbejde aftaler, gennemgå kontrakter og holde styr på forpligtelser – du har stadig det sidste ord.",
+  "area": "Jura",
+  "grundroller": [
+   "jura"
+  ],
+  "brancher": [
+   "advokat"
+  ],
+  "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-microsoft-copilot-for-legal/4564246",
+  "meta": "Microsoft · 15. okt. 2026",
+  "date": "2026-10-15",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-copilot-crm-teams",
+  "kind": "Nyhed",
+  "t": "CRM-data kommer ind i Teams og Copilot for salg og kundeservice",
+  "d": "Sælgere og kundeservice kan se og opdatere kundedata uden at skifte væk fra Teams og Outlook.",
+  "area": "Salg",
+  "grundroller": [
+   "saelger",
+   "kundeservice"
+  ],
+  "brancher": [],
+  "url": "https://www.microsoft.com/en-us/copilot/blog/2026/10/08/bringing-crm-into-the-flow-of-work-and-agents-into-business-process-for-sales-and-service-teams/",
+  "meta": "Microsoft · 8. okt. 2026",
+  "date": "2026-10-08",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-chatgpt-lydfiler",
+  "kind": "Nyhed",
+  "t": "ChatGPT kan nu tage lydfiler og lave noter ud fra dem",
+  "d": "Upload en optagelse af et møde eller interview og få strukturerede noter – husk at deltagerne skal vide, at der optages.",
+  "area": "Møder",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "meta": "OpenAI · 6. okt. 2026",
+  "date": "2026-10-06",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "n-gemini-skills",
+  "kind": "Nyhed",
+  "t": "Gemini får 'skills', der afløser Gems",
+  "d": "Du kan gemme faste instruktioner, fx din skrivestil eller et rapportformat, og bruge flere af dem i samme chat.",
+  "area": "Værktøjer",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html",
+  "meta": "Google · 30. sep. 2026",
+  "date": "2026-09-30",
+  "tools": [
+   "gemini"
+  ]
+ },
+ {
+  "id": "n-copilot-sep-2026",
+  "kind": "Nyhed",
+  "t": "Copilot i september: kald agenter med / og @ og optag fysiske møder",
+  "d": "Du kan hente en agent ind midt i din prompt og få referat af et møde i lokalet, ikke kun i Teams.",
+  "area": "Møder",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--september-2026/4559107",
+  "meta": "Microsoft · 30. sep. 2026",
+  "date": "2026-09-30",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-chatgpt-devday-arbejde",
+  "kind": "Nyhed",
+  "t": "ChatGPT får fælles arbejdsrum, mødeplugin og @ChatGPT i Slack og Teams",
+  "d": "Teams kan skrive sider og slides sammen med ChatGPT, og mødeplugin'et gemmer referat med opgaver automatisk.",
+  "area": "Samarbejde",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://openai.com/index/devday-2026-recap/",
+  "meta": "OpenAI · 29. sep. 2026",
+  "date": "2026-09-29",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "n-claude-sonnet-5-5",
+  "kind": "Nyhed",
+  "t": "Claude Sonnet 5.5: hurtigere og billigere til dokumenter, slides og regneark",
+  "d": "Hverdagsopgaver som rapporter og præsentationer bliver lavet hurtigere i samme kvalitet som før.",
+  "area": "Værktøjer",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://www.anthropic.com/claude-sonnet-5-5",
+  "meta": "Anthropic · 28. sep. 2026",
+  "date": "2026-09-28",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-claude-opus-5-5",
+  "kind": "Nyhed",
+  "t": "Claude Opus 5.5 til de svære analyse- og rapportopgaver",
+  "d": "Den kraftigste Claude-model til fx økonomisk analyse og research er blevet 40 % billigere at køre.",
+  "area": "Værktøjer",
+  "grundroller": [
+   "analyse",
+   "oekonomi"
+  ],
+  "brancher": [],
+  "url": "https://www.anthropic.com/claude-opus-5-5",
+  "meta": "Anthropic · 22. sep. 2026",
+  "date": "2026-09-22",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-chatgpt-for-word",
+  "kind": "Nyhed",
+  "t": "ChatGPT kan nu bruges direkte i Word",
+  "d": "Fra et sidepanel kan du lave udkast ud fra noter, opsummere og omskrive markeret tekst – på alle planer, også gratis.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://help.openai.com/en/articles/20001526-chatgpt-for-word",
+  "meta": "OpenAI · 17. sep. 2026",
+  "date": "2026-09-17",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "n-claude-cowork-og-chat-samlet",
+  "kind": "Nyhed",
+  "t": "Claude Cowork og chat er nu samlet i én Claude",
+  "d": "Du skal ikke længere vælge tilstand: spørg kort eller giv Claude en større opgave som en rapport eller et regneark samme sted.",
+  "area": "Værktøjer",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://claude.com/resources/articles/cowork-is-now-claude",
+  "meta": "Anthropic · 16. sep. 2026",
+  "date": "2026-09-16",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-ai-hjemmelslov-hoering",
+  "kind": "Nyhed",
+  "t": "Nyt udkast til AI-hjemmelslov for det offentlige sendt i høring",
+  "d": "Loven skal give myndigheder hjemmel til AI som beslutningsstøtte, men ikke til fuldautomatiske afgørelser.",
+  "area": "Regler",
+  "grundroller": [
+   "jura",
+   "leder",
+   "administration"
+  ],
+  "brancher": [
+   "offentlig"
+  ],
+  "url": "https://www.datatilsynet.dk/presse-og-nyheder/nyhedsarkiv/2026/sep/nyt-udkast-til-ai-hjemmelslov-sendt-i-hoering",
+  "meta": "Datatilsynet · 16. sep. 2026",
+  "date": "2026-09-16",
+  "tools": []
+ },
+ {
+  "id": "n-chatgpt-sharepoint-bibliotek",
+  "kind": "Nyhed",
+  "t": "ChatGPT kan nu åbne filer fra SharePoint, Box og Dropbox i sit bibliotek",
+  "d": "Du kan søge i firmaets filer og se dem ved siden af samtalen, og svaret henviser til kilden.",
+  "area": "Dokumenter",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "meta": "OpenAI · 10. sep. 2026",
+  "date": "2026-09-10",
+  "tools": [
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "n-copilot-aug-2026",
+  "kind": "Nyhed",
+  "t": "Copilot i august: ryd op i Outlook med almindeligt sprog",
+  "d": "Bed Copilot om at flytte, kategorisere eller lave regler for mails, og oversæt et Teams-referat bagefter.",
+  "area": "Mails",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--august-2026/4551960",
+  "meta": "Microsoft · 31. aug. 2026",
+  "date": "2026-08-31",
+  "tools": [
+   "copilot"
+  ]
+ },
+ {
+  "id": "n-claude-hukommelse-overalt",
+  "kind": "Nyhed",
+  "t": "Claudes hukommelse virker nu både i chat og Cowork",
+  "d": "Claude husker dine præferencer på tværs, og du styrer selv, hvad den må huske – følsomme emner kræver dit ja.",
+  "area": "Værktøjer",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://claude.com/resources/articles/claudes-memory-works-everywhere-and-you-decide-whats-in-it",
+  "meta": "Anthropic · 25. aug. 2026",
+  "date": "2026-08-25",
+  "tools": [
+   "claude"
+  ]
+ },
+ {
+  "id": "n-ai-act-haandhaevelse-2-august",
+  "kind": "Nyhed",
+  "t": "AI-forordningen håndhæves fra 2. august 2026 med nye krav om gennemsigtighed",
+  "d": "Chatbots skal sige, at de er AI, og deepfakes skal mærkes – og myndighederne kan nu føre tilsyn med reglerne.",
+  "area": "Regler",
+  "grundroller": [],
+  "brancher": [],
+  "url": "https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august",
+  "meta": "EU-Kommissionen · 31. jul. 2026",
+  "date": "2026-07-31",
+  "tools": []
+ }
+]

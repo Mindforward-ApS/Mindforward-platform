@@ -1,0 +1,152 @@
+/* GENERERET af scripts/dark/generer.py (mørk tilstand, Marco 2026-12-09). Ret ikke i hånden: ret paletten i scriptet. */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { background: #17100e; }
+html[data-theme="dark"] .app {
+  --bg: #17100e;
+  --text: rgb(243 236 233 / 0.86);
+  --text-muted: rgb(243 236 233 / 0.6);
+  --heading: rgb(243 236 233);
+  --border: rgb(255 255 255 / 0.09);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --hover-fill: rgb(255 255 255 / 0.06);
+  --pf-cream: #211714;
+  --pf-ece5e0: #2a1e1a;
+  --pf-f3d9cf: rgb(255 122 47 / 0.14);
+  --pf-f6c9b6: rgb(255 122 47 / 0.14);
+  --pf-ddd: #2a1e1a;
+  --pf-e6dcd6: #2a1e1a;
+  --pf-e8f6ee: #211714;
+  --pf-ebe4e0: #2a1e1a;
+  --pf-ece4df: #2a1e1a;
+  --pf-eef8f2: #211714;
+  --pf-efe6e1: #2a1e1a;
+  --pf-efe8e4: #2a1e1a;
+  --pf-f1e6df: #2a1e1a;
+  --pf-f1e9e4: #2a1e1a;
+  --pf-f1ebe7: #2a1e1a;
+  --pf-f1f1f1: #2a1e1a;
+  --pf-f1faf5: #211714;
+  --pf-f3ece8: #2a1e1a;
+  --pf-f3eeeb: #2a1e1a;
+  --pf-f5efeb: #2a1e1a;
+  --pf-f5f0ed: #2a1e1a;
+  --pf-f7f2ee: #211714;
+  --pf-fbf6f3: #211714;
+  --pf-fbf8f6: #211714;
+  --pf-fcfaf9: #211714;
+  --pf-fde8dc: rgb(255 122 47 / 0.14);
+  --pf-fdf0ea: #211714;
+  --pf-fdf2ed: #211714;
+  --pf-fdf3dc: rgb(255 122 47 / 0.14);
+  --pf-fdf8f5: #211714;
+  --pf-fff: #211714;
+  background: #17100e;
+}
+html[data-theme="dark"] .app, html[data-theme="dark"] .app:has([data-pf-cream][data-pf-dash]), html[data-theme="dark"] .app:has([data-pf-cream]) { background: #17100e; }
+html[data-theme="dark"] .app .app-top, html[data-theme="dark"] .app header.app-top { background: transparent; }
+html[data-theme="dark"] .app .bg-pf-white, html[data-theme="dark"] .app .bg-white { background-color: #211714; }
+html[data-theme="dark"] .app .app-card { background: #211714; border-color: rgb(255 255 255 / 0.09); }
+html[data-theme="dark"] .app .text-heading { color: var(--heading); }
+html[data-theme="dark"] .app input, html[data-theme="dark"] .app textarea, html[data-theme="dark"] .app select { color: var(--heading); }
+html[data-theme="dark"] .app ::placeholder { color: rgb(243 236 233 / 0.4); }
+/* Sofia er filmet på hvid baggrund (mix-blend-multiply blander hvidt ind i siden). På mørk baggrund vises hun uden
+   blanding, på et lyst kort med runde hjørner, så hun står tydeligt. */
+html[data-theme="dark"] .app .mix-blend-multiply { mix-blend-mode: normal; background: #fff; border-radius: 18px; overflow: hidden; }
+/* Læringstid: de grå søjler bliver mørke. */
+html[data-theme="dark"] .app { --lt-bar: rgb(255 255 255 / 0.12); }
+/* Knapper, der skal blive hvide på farvede flader (niveaukortet). */
+html[data-theme="dark"] .app [data-keep-light] { background-color: #fff !important; }
+/* Badges: de låste ikke-optjente hexagoner er lyse; dæmp dem på mørk baggrund. */
+html[data-theme="dark"] .app [data-badge-locked] { opacity: 0.45; }
+html[data-theme="dark"] .app .bg-\[\#141416\]\/15 { background-color: rgb(255 255 255 / 0.15); }
+html[data-theme="dark"] .app .bg-\[\#141416\]\/35 { background-color: rgb(255 255 255 / 0.35); }
+html[data-theme="dark"] .app .bg-\[\#141416\]\/\[0\.05\] { background-color: rgb(255 255 255 / 0.05); }
+html[data-theme="dark"] .app .bg-\[\#141416\]\/\[0\.06\] { background-color: rgb(255 255 255 / 0.06); }
+html[data-theme="dark"] .app .bg-\[\#141416\]\/\[0\.07\] { background-color: rgb(255 255 255 / 0.07); }
+html[data-theme="dark"] .app .bg-\[\#141416\]\/\[0\.08\] { background-color: rgb(255 255 255 / 0.08); }
+html[data-theme="dark"] .app .bg-\[\#201613\]\/55 { background-color: rgb(255 255 255 / 0.55); }
+html[data-theme="dark"] .app .bg-\[\#201613\]\/60 { background-color: rgb(255 255 255 / 0.6); }
+html[data-theme="dark"] .app .bg-\[\#201613\]\/75 { background-color: rgb(255 255 255 / 0.75); }
+html[data-theme="dark"] .app .bg-\[\#d4d4d8\] { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .bg-\[\#d8f1e3\] { background-color: rgb(47 155 103 / 0.16); }
+html[data-theme="dark"] .app .bg-\[\#e6f4fb\] { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .bg-\[\#e8f6ee\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#ebebee\] { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .bg-\[\#ececef\] { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .bg-\[\#ecf7f0\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#eef8f2\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#f0f0f2\] { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .bg-\[\#f3f3f5\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#f4f4f5\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#f4f4f6\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#f7f7f8\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#fafafa\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#fbe1d6\] { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .bg-\[\#fbfbfc\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#fde3d3\] { background-color: rgb(255 122 47 / 0.14); }
+html[data-theme="dark"] .app .bg-\[\#fdeeed\] { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .bg-\[\#fdf0ea\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#ffe9da\] { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .bg-\[\#fff1c2\] { background-color: rgb(255 122 47 / 0.14); }
+html[data-theme="dark"] .app .bg-\[\#fff1e6\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#fff3e8\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#fff3ea\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#fff3eb\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#fff4ec\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#fff7f0\] { background-color: #211714; }
+html[data-theme="dark"] .app .bg-\[\#fffaf6\] { background-color: #211714; }
+html[data-theme="dark"] .app .border-\[\#141416\]\/10 { border-color: rgb(255 255 255 / 0.08000000000000002); }
+html[data-theme="dark"] .app .border-\[\#141416\]\/12 { border-color: rgb(255 255 255 / 0.096); }
+html[data-theme="dark"] .app .border-\[\#141416\]\/15 { border-color: rgb(255 255 255 / 0.12); }
+html[data-theme="dark"] .app .border-\[\#141416\]\/20 { border-color: rgb(255 255 255 / 0.16000000000000003); }
+html[data-theme="dark"] .app .border-\[\#141416\]\/25 { border-color: rgb(255 255 255 / 0.2); }
+html[data-theme="dark"] .app .border-\[\#141416\]\/30 { border-color: rgb(255 255 255 / 0.24); }
+html[data-theme="dark"] .app .border-\[\#141416\]\/\[0\.06\] { border-color: rgb(255 255 255 / 0.048); }
+html[data-theme="dark"] .app .border-\[\#141416\]\/\[0\.07\] { border-color: rgb(255 255 255 / 0.05600000000000001); }
+html[data-theme="dark"] .app .border-\[\#141416\]\/\[0\.08\] { border-color: rgb(255 255 255 / 0.064); }
+html[data-theme="dark"] .app .border-\[\#cfe9da\] { border-color: rgb(47 155 103 / 0.4); }
+html[data-theme="dark"] .app .border-\[\#d4d4d8\] { border-color: rgb(255 255 255 / 0.09); }
+html[data-theme="dark"] .app .border-\[\#e6e6e9\] { border-color: rgb(255 255 255 / 0.09); }
+html[data-theme="dark"] .app .border-\[\#ececef\] { border-color: rgb(255 255 255 / 0.09); }
+html[data-theme="dark"] .app .border-\[\#f0f0f2\] { border-color: rgb(255 255 255 / 0.09); }
+html[data-theme="dark"] .app .divide-\[\#f0f0f2\] > :not(:last-child) { border-color: rgb(255 255 255 / 0.09); }
+html[data-theme="dark"] .app .ring-\[\#e6e6e9\] { --tw-ring-color: rgb(255 255 255 / 0.09); }
+html[data-theme="dark"] .app .ring-\[\#efe6e1\] { --tw-ring-color: rgb(255 255 255 / 0.09); }
+html[data-theme="dark"] .app .text-\[\#141416\] { color: rgb(243 236 233 / 1); }
+html[data-theme="dark"] .app .text-\[\#141416\]\/40 { color: rgb(243 236 233 / 0.4); }
+html[data-theme="dark"] .app .text-\[\#141416\]\/45 { color: rgb(243 236 233 / 0.45); }
+html[data-theme="dark"] .app .text-\[\#141416\]\/50 { color: rgb(243 236 233 / 0.5); }
+html[data-theme="dark"] .app .text-\[\#141416\]\/55 { color: rgb(243 236 233 / 0.55); }
+html[data-theme="dark"] .app .text-\[\#141416\]\/60 { color: rgb(243 236 233 / 0.6); }
+html[data-theme="dark"] .app .text-\[\#141416\]\/70 { color: rgb(243 236 233 / 0.7); }
+html[data-theme="dark"] .app .text-\[\#141416\]\/75 { color: rgb(243 236 233 / 0.75); }
+html[data-theme="dark"] .app .text-\[\#141416\]\/80 { color: rgb(243 236 233 / 0.8); }
+html[data-theme="dark"] .app .text-\[\#141416\]\/85 { color: rgb(243 236 233 / 0.85); }
+html[data-theme="dark"] .app .text-\[\#1F7A4D\] { color: #5cbf8f; }
+html[data-theme="dark"] .app .text-\[\#201613\] { color: rgb(243 236 233 / 1); }
+html[data-theme="dark"] .app .text-\[\#2f7a4f\] { color: #5cbf8f; }
+html[data-theme="dark"] .app .text-\[\#7a5600\] { color: #ff9a5c; }
+html[data-theme="dark"] .app .text-\[\#A93A0C\] { color: #ff9a5c; }
+html[data-theme="dark"] .app .text-\[\#B42318\] { color: #ff9a5c; }
+html[data-theme="dark"] .app .text-\[\#E2453A\] { color: #ff9a5c; }
+html[data-theme="dark"] .app .text-\[\#EC333B\] { color: #ff9a5c; }
+html[data-theme="dark"] .app .text-\[\#b4461f\] { color: #ff9a5c; }
+html[data-theme="dark"] .app .text-\[\#d9541e\] { color: #ff9a5c; }
+html[data-theme="dark"] .app .text-\[\#d9541f\] { color: #ff9a5c; }
+html[data-theme="dark"] .app .hover\:bg-\[\#141416\]\/55:hover { background-color: rgb(255 255 255 / 0.55); }
+html[data-theme="dark"] .app .hover\:bg-\[\#141416\]\/\[0\.05\]:hover { background-color: rgb(255 255 255 / 0.05); }
+html[data-theme="dark"] .app .hover\:bg-\[\#141416\]\/\[0\.06\]:hover { background-color: rgb(255 255 255 / 0.06); }
+html[data-theme="dark"] .app .hover\:bg-\[\#201613\]\/75:hover { background-color: rgb(255 255 255 / 0.75); }
+html[data-theme="dark"] .app .hover\:bg-\[\#e6e6e9\]:hover { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .hover\:bg-\[\#f0f0f2\]:hover { background-color: #2a1e1a; }
+html[data-theme="dark"] .app .hover\:bg-\[\#f4f4f5\]:hover { background-color: #211714; }
+html[data-theme="dark"] .app .hover\:bg-\[\#f7f7f8\]:hover { background-color: #211714; }
+html[data-theme="dark"] .app .hover\:bg-\[\#f8f4f1\]:hover { background-color: #211714; }
+html[data-theme="dark"] .app .hover\:bg-\[\#fff1e6\]:hover { background-color: #211714; }
+html[data-theme="dark"] .app .hover\:border-\[\#141416\]\/25:hover { border-color: rgb(255 255 255 / 0.2); }
+html[data-theme="dark"] .app .hover\:border-\[\#141416\]\/30:hover { border-color: rgb(255 255 255 / 0.24); }
+html[data-theme="dark"] .app .hover\:border-\[\#141416\]\/35:hover { border-color: rgb(255 255 255 / 0.27999999999999997); }
+html[data-theme="dark"] .app .hover\:border-\[\#141416\]\/40:hover { border-color: rgb(255 255 255 / 0.32000000000000006); }
+html[data-theme="dark"] .app .hover\:text-\[\#141416\]:hover { color: rgb(243 236 233 / 1); }
+html[data-theme="dark"] .app .hover\:text-\[\#141416\]\/80:hover { color: rgb(243 236 233 / 0.8); }
+html[data-theme="dark"] .app .hover\:text-\[\#d9541e\]:hover { color: #ff9a5c; }

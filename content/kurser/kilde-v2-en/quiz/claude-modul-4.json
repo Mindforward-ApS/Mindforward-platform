@@ -1,0 +1,101 @@
+{
+  "comment": "Quiz for Claude module 4 (Collaboration). Three questions per lesson about why and when. Written on December 15, 2026, based on specifikationer/claude.md.",
+  "lessons": {
+    "claude-4-1": [
+      {
+        "question": "You just made a new document in Claude. Who can see it?",
+        "options": [
+          "Only you, until you share it",
+          "Everyone in your company",
+          "Everyone with a link"
+        ],
+        "correctIndex": 0,
+        "explanation": "A new document is private. Other people can see it only after you share it."
+      },
+      {
+        "question": "One section of the document needs to be fixed. How do you ask Claude to do it without changing the rest?",
+        "options": [
+          "Ask Claude to rewrite the document",
+          "Put a comment on the section and ask Claude to fix it there",
+          "Delete the section and wait for Claude to write a new one"
+        ],
+        "correctIndex": 1,
+        "explanation": "A comment points to the spot. Then Claude fixes only that section, and what your colleagues have approved stays as it is."
+      },
+      {
+        "question": "The document is an internal plan. Who do you share it with?",
+        "options": [
+          "Everyone with the link, because it is easy",
+          "The whole company",
+          "The named colleagues who will write it with you"
+        ],
+        "correctIndex": 2,
+        "explanation": "Share with the people who need it. A link can be passed on to people who should not see the plan."
+      }
+    ],
+    "claude-4-2": [
+      {
+        "question": "What do your colleagues get access to when you share a project?",
+        "options": [
+          "The project's files and instructions",
+          "Only the project's name",
+          "All your chats, including the ones outside the project"
+        ],
+        "correctIndex": 0,
+        "explanation": "The files and instructions come along. Check whether your threads in the project can be seen. Assume they can."
+      },
+      {
+        "question": "What do you do before you share a project?",
+        "options": [
+          "Rename the project",
+          "Check that everyone you share with is allowed to see all the files",
+          "Delete all the threads in the project"
+        ],
+        "correctIndex": 1,
+        "explanation": "A confidential draft or a salary overview does not belong in a project that several people can access. Remove it first."
+      },
+      {
+        "question": "The project is about one customer that three people in customer service work with. Who do you share it with?",
+        "options": [
+          "The whole company, so everyone can help",
+          "Nobody, projects should be private",
+          "The three people in customer service"
+        ],
+        "correctIndex": 2,
+        "explanation": "Share with the people who need it. The more people who have access, the more people can see the files."
+      }
+    ],
+    "claude-4-3": [
+      {
+        "question": "What do you check before you share a skill with colleagues?",
+        "options": [
+          "That it has been used at least ten times",
+          "That it does not contain customer names or confidential numbers",
+          "That it has a short name"
+        ],
+        "correctIndex": 1,
+        "explanation": "A shared skill has to work for every customer. Customer names and confidential numbers do not belong in it."
+      },
+      {
+        "question": "What do your colleagues need to know about your skill?",
+        "options": [
+          "What it is for, what it needs, and what it cannot do",
+          "How long it took to build",
+          "Which model you used when you made it"
+        ],
+        "correctIndex": 0,
+        "explanation": "Three lines make sure your colleagues use it for the right things and know where they need to step in themselves."
+      },
+      {
+        "question": "You are on a personal plan and want to share your skill with the whole team. What does it take?",
+        "options": [
+          "Sending it as an attachment in an email",
+          "Everyone signing up on your plan",
+          "A work account on Team or Enterprise"
+        ],
+        "correctIndex": 2,
+        "explanation": "Sharing with specific people or the whole organization is available on Team and Enterprise."
+      }
+    ]
+  }
+}

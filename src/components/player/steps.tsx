@@ -4,14 +4,14 @@ import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon } from "@/components/ui/icons";
 import { Badge, Button, cx, Notice } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 import type { OpenSandboxResult, PlayerActionResult, PlayerStep } from "@/server/modules/player-types";
 import { ChoiceCard, ContextPanel, MarkRow, num, PassBadge, ScoreBar, type ChoiceState } from "./kit";
 import { Markdown } from "./markdown";
 
 // Step renderers for all 7 step types (docs/05 § 2, WCAG § 9). Pure UI: every decision is made on the server.
 
-const t = getMessages().player;
 type Run = (action: () => Promise<PlayerActionResult>) => Promise<void>;
 type Of<T extends PlayerStep["type"]> = Extract<PlayerStep, { type: T }>;
 
@@ -36,17 +36,20 @@ interface Props<T extends PlayerStep["type"]> {
 
 /** Compact graded outcome under an answered step: badge with icon + points in mono. */
 function ResultLine({ step }: { step: PlayerStep }) {
+  const t = useT().player;
+  const locale = useLocale();
   if (!step.result || step.result.gradingStatus !== "GRADED") return null;
   const r = step.result;
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-md border border-line bg-surface px-4 py-3" data-testid={`step-result-${step.id}`}>
       <PassBadge passed={r.passed}>{r.passed ? t.status.passed : t.status.notPassed}</PassBadge>
-      <span className="font-mono text-mono text-ink-muted tabular-nums">{format(t.status.points, { points: num(r.points), max: num(r.maxPoints) })}</span>
+      <span className="font-mono text-mono text-ink-muted tabular-nums">{format(t.status.points, { points: num(r.points, locale), max: num(r.maxPoints, locale) })}</span>
     </div>
   );
 }
 
 function Explanation({ text }: { text?: string }) {
+  const t = useT().player;
   if (!text) return null;
   return (
     <Notice tone="info" title={t.quiz.explanation}>
@@ -77,6 +80,7 @@ function Read({ step }: Props<"READ">) {
 }
 
 function Demo({ step }: Props<"DEMO">) {
+  const t = useT().player;
   // Static frames with text (also the prefers-reduced-motion version, docs/05 § 2).
   return (
     <div className="flex flex-col gap-4">
@@ -114,8 +118,13 @@ const isDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
 
 const SandboxApp = dynamic(() => import("@/components/sandbox/sandbox-app").then((m) => m.SandboxApp), {
   ssr: false,
-  loading: () => <SandboxStatus text={t.click.sandboxLoading} />,
+  loading: () => <SandboxLoading />,
 });
+
+function SandboxLoading() {
+  const t = useT().player;
+  return <SandboxStatus text={t.click.sandboxLoading} />;
+}
 
 function SandboxStatus({ text, tone = "muted" }: { text: string; tone?: "muted" | "error" }) {
   return (
@@ -130,6 +139,7 @@ function SandboxStatus({ text, tone = "muted" }: { text: string; tone?: "muted" 
 
 /** The attempt-bound sandbox for this step, opened through the player's server action (session + props server-side). */
 function StepSandbox({ stepId, open }: { stepId: string; open: StepActions["openSandbox"] }) {
+  const t = useT().player;
   const desktop = useSyncExternalStore(subscribeDesktop, isDesktop, () => false);
   const [result, setResult] = useState<OpenSandboxResult | null>(null);
   const load = useEffectEvent(() => open(stepId));
@@ -153,6 +163,7 @@ function StepSandbox({ stepId, open }: { stepId: string; open: StepActions["open
 }
 
 function ClickTask({ step, run, pending, actions, readOnly, notice }: Props<"CLICK_TASK">) {
+  const t = useT().player;
   const open = step.status === "open" && !readOnly;
   const skipped = (step.result?.answer as { skipped?: boolean } | null)?.skipped === true;
   return (
@@ -200,12 +211,14 @@ function ClickTask({ step, run, pending, actions, readOnly, notice }: Props<"CLI
 }
 
 const CRITERION = {
-  2: { mark: "ok", word: t.prompt.score[2] },
-  1: { mark: "partial", word: t.prompt.score[1] },
-  0: { mark: "miss", word: t.prompt.score[0] },
+  2: { mark: "ok" },
+  1: { mark: "partial" },
+  0: { mark: "miss" },
 } as const;
 
 function PromptTask({ step, run, pending, actions, readOnly, notice, onNext }: Props<"PROMPT_TASK">) {
+  const t = useT().player;
+  const locale = useLocale();
   const [text, setText] = useState(step.lastSubmission ?? "");
   const field = useRef<HTMLTextAreaElement>(null);
   const canSubmit = step.status !== "closed" && !readOnly;
@@ -271,10 +284,10 @@ function PromptTask({ step, run, pending, actions, readOnly, notice, onNext }: P
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line py-2.5 pr-3 pl-4">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span aria-hidden="true" className="font-mono text-mono text-ink-muted tabular-nums">
-                  {format(t.prompt.counterShort, { count: num(text.length), max: num(step.maxChars) })}
+                  {format(t.prompt.counterShort, { count: num(text.length, locale), max: num(step.maxChars, locale) })}
                 </span>
                 <span id={counterId} className="sr-only">
-                  {format(t.prompt.counter, { count: num(text.length), max: num(step.maxChars) })}
+                  {format(t.prompt.counter, { count: num(text.length, locale), max: num(step.maxChars, locale) })}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-caption text-ink-muted">
                   <Icon name="lock" size={14} />
@@ -289,7 +302,7 @@ function PromptTask({ step, run, pending, actions, readOnly, notice, onNext }: P
           </div>
           {/* Announced once the learner reaches 90 % of the limit (docs/05 § 9). */}
           <p className="sr-only" aria-live="polite">
-            {nearLimit ? format(t.prompt.counterNearLimit, { count: num(text.length), max: num(step.maxChars) }) : ""}
+            {nearLimit ? format(t.prompt.counterNearLimit, { count: num(text.length, locale), max: num(step.maxChars, locale) }) : ""}
           </p>
           {left !== undefined && left > 0 && <p className="text-body-sm text-ink-muted">{format(t.prompt.submissionsLeft, { left })}</p>}
         </form>
@@ -306,12 +319,12 @@ function PromptTask({ step, run, pending, actions, readOnly, notice, onNext }: P
             <div className="flex min-w-0 flex-1 flex-col gap-2.5">
               <div className="flex flex-wrap items-center gap-2" data-testid={`step-result-${step.id}`}>
                 <PassBadge passed={graded.passed}>{graded.passed ? t.prompt.passedStep : t.prompt.notPassedStep}</PassBadge>
-                <span className="font-mono text-mono text-ink-muted tabular-nums">{format(t.status.points, { points: num(graded.points), max: num(graded.maxPoints) })}</span>
+                <span className="font-mono text-mono text-ink-muted tabular-nums">{format(t.status.points, { points: num(graded.points, locale), max: num(graded.maxPoints, locale) })}</span>
               </div>
               <h3 id={`${step.id}-criteria`} className="text-title-3 text-ink">
                 {t.prompt.criteria}
               </h3>
-              <ScoreBar pct={pct} passed={graded.passed} label={format(t.status.points, { points: num(graded.points), max: num(graded.maxPoints) })} />
+              <ScoreBar pct={pct} passed={graded.passed} label={format(t.status.points, { points: num(graded.points, locale), max: num(graded.maxPoints, locale) })} />
             </div>
           </div>
           {(graded.blockedMessage || (graded.warnings ?? []).length > 0) && (
@@ -342,7 +355,7 @@ function PromptTask({ step, run, pending, actions, readOnly, notice, onNext }: P
                     mark={look?.mark ?? "none"}
                     title={c.label}
                     reason={c.feedback}
-                    word={look?.word}
+                    word={c.score !== undefined ? t.prompt.score[c.score] : undefined}
                     points={c.score !== undefined ? format(t.status.pointsShort, { points: c.score, max: 2 }) : "–"}
                   />
                 );
@@ -385,6 +398,7 @@ function PromptTask({ step, run, pending, actions, readOnly, notice, onNext }: P
 }
 
 function Quiz({ step, run, pending, actions, readOnly }: Props<"QUIZ">) {
+  const t = useT().player;
   const own = (step.result?.answer as { optionIds?: string[] } | null)?.optionIds ?? [];
   const [selected, setSelected] = useState<string[]>(own);
   const answered = step.status !== "open";
@@ -458,6 +472,7 @@ function Quiz({ step, run, pending, actions, readOnly }: Props<"QUIZ">) {
 }
 
 function SpotError({ step, run, pending, actions, readOnly }: Props<"SPOT_ERROR">) {
+  const t = useT().player;
   const own = (step.result?.answer as { segmentIds?: string[] } | null)?.segmentIds ?? [];
   const [marked, setMarked] = useState<string[]>(own);
   const answered = step.status !== "open";
@@ -545,6 +560,7 @@ const VERDICT = {
 } as const;
 
 function Judgment({ step, run, pending, actions, readOnly }: Props<"JUDGMENT">) {
+  const t = useT().player;
   const own = (step.result?.answer as { optionId?: string } | null)?.optionId;
   const [selected, setSelected] = useState<string | undefined>(own);
   const answered = step.status !== "open";
@@ -632,9 +648,10 @@ export function StepBody(props: Omit<Props<PlayerStep["type"]>, "step"> & { step
   }
 }
 
-const HINT_META = { 1: t.hints.metaNone, 2: t.hints.metaHalf, 3: t.hints.metaAll } as const;
+const HINT_META = { 1: "metaNone", 2: "metaHalf", 3: "metaAll" } as const;
 
 export function HintPanel({ step, run, pending, take, readOnly }: { step: PlayerStep; run: Run; pending: boolean; take: (level: number) => () => Promise<PlayerActionResult>; readOnly: boolean }) {
+  const t = useT().player;
   if (step.hintCount === 0) return null;
   const next = step.hintLevelUsed + 1;
   const canTake = !readOnly && step.status !== "closed" && next <= 3;
@@ -648,7 +665,7 @@ export function HintPanel({ step, run, pending, take, readOnly }: { step: Player
       </h3>
       <div aria-live="polite" className="flex flex-col gap-2">
         {step.hints.map((h) => (
-          <Notice key={h.level} tone="hint" title={format(t.hints.level, { level: h.level })} meta={HINT_META[h.level]}>
+          <Notice key={h.level} tone="hint" title={format(t.hints.level, { level: h.level })} meta={t.hints[HINT_META[h.level]]}>
             {h.text}
           </Notice>
         ))}

@@ -1,0 +1,165 @@
+{
+  "comment": "Quiz til Copilot modul 2 (Funktioner), skrevet af Claude 15. december 2026 efter specifikationer/copilot.md. Tester hvorfor og hvornår, ikke hvor knapperne er. 2.4 venter på, at færdigheder er set i en konto; spørgsmålene her afhænger ikke af knapperne. Skal læses af Nicholas.",
+  "lessons": {
+    "copilot-2-1": [
+      {
+        "question": "Du skal have tre forslag til en emnelinje. Hvilket svar vælger du?",
+        "options": [
+          "Hurtigt svar",
+          "Grundigt svar",
+          "Det er lige meget"
+        ],
+        "correctIndex": 0,
+        "explanation": "En dygtig kollega kunne svare med det samme. Så er et hurtigt svar nok."
+      },
+      {
+        "question": "Hvornår vælger du grundigt svar?",
+        "options": [
+          "Når du har travlt",
+          "Når du skal rette en stavefejl",
+          "Når opgaven er noget, du selv ville bruge tid på, fx at sammenligne to tilbud"
+        ],
+        "correctIndex": 2,
+        "explanation": "Grundigt svar er til det, en kollega ville bede om ti minutter til: sammenligne, finde fejl, regne igennem."
+      },
+      {
+        "question": "Du får et tyndt svar på en svær opgave. Hvad prøver du først?",
+        "options": [
+          "Skriver hele prompten om fra bunden",
+          "Prøver igen med grundigt svar",
+          "Opgiver og gør det selv"
+        ],
+        "correctIndex": 1,
+        "explanation": "Et tyndt svar på en svær opgave skyldes ofte, at Copilot svarede hurtigt. Prøv med grundigt svar, før du skriver prompten om."
+      }
+    ],
+    "copilot-2-2": [
+      {
+        "question": "Hvilken prompt er mest værd at gemme?",
+        "options": [
+          "En, du skrev én gang til en opgave, der ikke kommer igen",
+          "En, du bruger hver uge, og som giver et godt svar",
+          "En, der gav et dårligt svar, så du kan huske den"
+        ],
+        "correctIndex": 1,
+        "explanation": "Gem de prompts, der virker, og som du skal bruge igen. Så skal du ikke skrive dem forfra."
+      },
+      {
+        "question": "Hvad fjerner du fra en prompt, før du deler den med teamet?",
+        "options": [
+          "Kundenavne og tal",
+          "Formatet",
+          "Ingenting, den skal deles, som den er"
+        ],
+        "correctIndex": 0,
+        "explanation": "En delt prompt kan blive læst af andre. Skriv \"[kunde]\" eller \"[beløb]\" i stedet for navne og tal."
+      },
+      {
+        "question": "Du henter en gemt prompt frem til ugens status. Hvad gør du, før du sender den?",
+        "options": [
+          "Sender den uændret, den virkede jo sidst",
+          "Skriver den forfra, så den passer",
+          "Retter det, der er anderledes i dag, fx ugenummeret"
+        ],
+        "correctIndex": 2,
+        "explanation": "En gemt prompt er et godt udgangspunkt. Ret det, der har ændret sig, og send."
+      }
+    ],
+    "copilot-2-3": [
+      {
+        "question": "Hvad svarer Copilot ud fra i en notesbog?",
+        "options": [
+          "Det, du har lagt ind i notesbogen",
+          "Hele nettet",
+          "Alle filer i virksomheden"
+        ],
+        "correctIndex": 0,
+        "explanation": "En notesbog er en mappe til ét projekt. Copilot svarer kun ud fra de kilder, du har lagt ind."
+      },
+      {
+        "question": "Hvornår er en notesbog bedre end en almindelig chat?",
+        "options": [
+          "Når du har et enkelt spørgsmål, der er klaret i dag",
+          "Når opgaven kommer igen og bruger de samme filer",
+          "Når du vil have et hurtigt svar"
+        ],
+        "correctIndex": 1,
+        "explanation": "Kommer opgaven igen med de samme filer, så ligger de klar i notesbogen, og du skal ikke vedhæfte dem hver gang."
+      },
+      {
+        "question": "Hvad kan du ikke uden licens i en notesbog?",
+        "options": [
+          "Oprette en notesbog",
+          "Lægge filer ind som kilder",
+          "Bruge mails, Teams-møder og SharePoint-sider som kilder"
+        ],
+        "correctIndex": 2,
+        "explanation": "Notesbøger findes også uden licens med op til 50 kilder. Mails, Teams-møder og SharePoint-sider som kilder kræver licens."
+      }
+    ],
+    "copilot-2-4": [
+      {
+        "question": "Hvornår er en færdighed nyttig?",
+        "options": [
+          "Når en opgave skal løses på samme måde hver gang",
+          "Når du vil have et hurtigt svar på et enkelt spørgsmål",
+          "Når du vil have Copilot til at huske dit navn"
+        ],
+        "correctIndex": 0,
+        "explanation": "En færdighed får Copilot til at løse opgaven i faste trin. Så afhænger resultatet ikke af, hvordan du lige skrev prompten."
+      },
+      {
+        "question": "Hvordan ved du, at Copilot faktisk bruger færdigheden?",
+        "options": [
+          "Det kan du ikke se",
+          "Copilot viser det, når den bruger en færdighed",
+          "Svaret bliver altid længere"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot viser, når den bruger en færdighed. Tjek det, så du ved, at opgaven er løst på den faste måde."
+      },
+      {
+        "question": "Du vil vide, hvad en færdighed er, og hvornår det kan betale sig at lave en. Hvor lærer du det?",
+        "options": [
+          "I lektionen Brug en færdighed",
+          "Hos IT",
+          "I Forstå AI-lektionen Forstå, hvad en skill er"
+        ],
+        "correctIndex": 2,
+        "explanation": "Det står i Forstå AI, fordi det gælder alle værktøjer. I Copilot hedder en skill en færdighed."
+      }
+    ],
+    "copilot-2-5": [
+      {
+        "question": "Hvilke fire ting skal en planlagt opgave have?",
+        "options": [
+          "Hvornår, hvad og i hvilket format, hvad den bygger på, og hvem der får resultatet",
+          "Et navn, en farve, en prioritet og en frist",
+          "Hvornår, hvor lang den må være, hvilken model og hvilken licens"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hvornår, hvad og hvordan, hvad den bygger på, og hvem der får det. Mangler en af dem, gætter Copilot."
+      },
+      {
+        "question": "Du sætter en ny planlagt opgave op. Hvem bør resultatet gå til de første gange?",
+        "options": [
+          "Hele teamet",
+          "Dig selv",
+          "Din leder"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lad resultatet gå til dig selv først. Så kan du se, om det er godt nok, før andre får det."
+      },
+      {
+        "question": "Hvorfor kigger du dine planlagte opgaver igennem en gang om måneden?",
+        "options": [
+          "Fordi de holder op med at virke efter en måned",
+          "Fordi Microsoft kræver det",
+          "For at slette dem, ingen bruger, så de ikke kører forgæves"
+        ],
+        "correctIndex": 2,
+        "explanation": "En opgave, ingen læser, er spild. Ryd op, så kun det, du bruger, kører."
+      }
+    ]
+  }
+}

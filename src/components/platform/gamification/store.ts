@@ -1,6 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { format, getMessages, type Messages } from "@/lib/i18n";
+import { badgeText, levelName } from "./names";
 
 // Client state for gamification v1 (Marco 2026-12-06): the HUD numbers (XP, level, streak, badge count), the
 // accessibility/learning preferences and the unlock queue. One module-level store, so any component can announce a
@@ -53,7 +55,11 @@ interface State {
 
 /** The level ladder comes from the server config (src/server/gamification/config.ts) via init(). */
 let LEVEL_STEPS: number[] = [0];
+/** Companies get no XP at all (00 § 10k): no "+X XP" and no level-up scene. Set by init(). */
+let NO_XP = false;
 let TITLES: string[] = ["Nysgerrig"];
+/** The viewer's dictionary for the live-region text; set by GamificationInit (Danish until then). */
+let T: Messages = getMessages("da");
 
 const INITIAL: State = {
   ready: false,
@@ -88,12 +94,16 @@ export const gamification = {
     listeners.add(l);
     return () => listeners.delete(l);
   },
-  init(hud: Hud, prefs: Prefs, unseen: UnlockBadge[], levels: { title: string; minXp: number }[]) {
+  init(hud: Hud, prefs: Prefs, unseen: UnlockBadge[], levels: { title: string; minXp: number }[], noXp = false) {
     if (state.ready) return;
+    NO_XP = noXp;
     LEVEL_STEPS = levels.map((l) => l.minXp);
     TITLES = levels.map((l) => l.title);
     // A setting changed before the server's numbers arrived wins over them.
     set({ ready: true, hud, prefs: { ...prefs, ...early }, queue: unseen.map((b) => ({ key: `u${seq++}`, kind: "badge" as const, badge: b, counted: true })) });
+  },
+  setMessages(t: Messages) {
+    T = t;
   },
   setPrefs(p: Partial<Prefs>) {
     if (!state.ready) early = { ...early, ...p };
@@ -108,13 +118,13 @@ export const gamification = {
   announce(r: GamificationResult | null | undefined) {
     if (!r) return;
     const items: QueueItem[] = [];
-    if (r.newLevel) items.push({ key: `l${seq++}`, kind: "level", level: r.newLevel });
+    if (r.newLevel && !NO_XP) items.push({ key: `l${seq++}`, kind: "level", level: r.newLevel });
     for (const b of r.unlockedBadges) items.push({ key: `b${seq++}`, kind: "badge", badge: b });
     set({ hud: hudFor(r.totalXp, state.hud), queue: [...state.queue, ...items] });
     const parts = [
-      ...r.unlockedBadges.map((b) => `Badge låst op: ${b.name}.`),
-      ...(r.newLevel ? [`Nyt niveau: ${r.newLevel.title}.`] : []),
-      ...(r.xpGained > 0 ? [`+${r.xpGained} XP.`] : []),
+      ...r.unlockedBadges.map((b) => format(T.app.unlock.saidBadge, { name: badgeText(T, b.id, b).name })),
+      ...(r.newLevel && !NO_XP ? [format(T.app.unlock.saidLevel, { title: levelName(T, r.newLevel.title) })] : []),
+      ...(r.xpGained > 0 && !NO_XP ? [`+${r.xpGained} XP.`] : []),
     ];
     if (parts.length) gamification.say(parts.join(" "));
   },
@@ -124,7 +134,7 @@ export const gamification = {
     const fresh = unseen.filter((b) => !queued.has(b.id) && !shown.has(b.id));
     if (!fresh.length) return set({ hud: { ...hud, badges: { ...hud.badges, unlocked: hud.badges.unlocked } } });
     set({ hud, queue: [...state.queue, ...fresh.map((b) => ({ key: `p${seq++}`, kind: "badge" as const, badge: b, counted: true }))] });
-    gamification.say(fresh.map((b) => `Badge låst op: ${b.name}.`).join(" "));
+    gamification.say(fresh.map((b) => format(T.app.unlock.saidBadge, { name: badgeText(T, b.id, b).name })).join(" "));
   },
   /** The head of the queue is done: drop it and hop the counter if it was a badge. */
   shift() {

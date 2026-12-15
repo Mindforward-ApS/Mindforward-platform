@@ -50,22 +50,22 @@ describe("loginCodeSchema", () => {
 });
 
 describe("steps (preview order)", () => {
-  it("privat: tilmeld → kode → velkommen → medlemskab → start → værktøj → (test) → plan", () => {
-    expect(onboardingSteps("privat", "FROM_SCRATCH")).toEqual(["tilmeld", "kode", "velkommen", "medlemskab", "start", "vaerktoej", "plan"]);
-    expect(onboardingSteps("privat", "PLACEMENT_TEST")).toEqual(["tilmeld", "kode", "velkommen", "medlemskab", "start", "vaerktoej", "test", "plan"]);
+  it("privat: tilmeld → kode → tilgængelighed → medlemskab → job → start → værktøj → (test) → læring → plan", () => {
+    expect(onboardingSteps("privat", "FROM_SCRATCH")).toEqual(["tilmeld", "kode", "tilgaengelighed", "medlemskab", "job", "start", "vaerktoej", "laering", "plan"]);
+    expect(onboardingSteps("privat", "PLACEMENT_TEST")).toEqual(["tilmeld", "kode", "tilgaengelighed", "medlemskab", "job", "start", "vaerktoej", "test", "laering", "plan"]);
   });
 
   it("erhverv: company and invite instead of membership", () => {
-    expect(onboardingSteps("virksomhed", null)).toEqual(["tilmeld", "kode", "velkommen", "firma", "inviter", "start", "vaerktoej", "plan"]);
+    expect(onboardingSteps("virksomhed", null)).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "inviter", "job", "start", "vaerktoej", "test", "laering", "plan"]);
   });
 
   it("invited employee: no company or membership steps", () => {
-    expect(onboardingSteps("medarbejder", "FROM_SCRATCH")).toEqual(["velkommen", "start", "vaerktoej", "plan"]);
+    expect(onboardingSteps("medarbejder", "FROM_SCRATCH")).toEqual(["tilgaengelighed", "job", "start", "vaerktoej", "laering", "plan"]);
   });
 
   it("progress counts the flow's steps", () => {
     expect(progressPct(null, "type", null)).toBe(0);
-    expect(progressPct("privat", "tilmeld", null)).toBe(Math.round((1 / 7) * 100));
+    expect(progressPct("privat", "tilmeld", null)).toBe(Math.round((1 / 10) * 100));
     expect(progressPct("privat", "plan", "FROM_SCRATCH")).toBe(100);
     expect(progressPct("virksomhed", "plan", "PLACEMENT_TEST")).toBe(100);
   });

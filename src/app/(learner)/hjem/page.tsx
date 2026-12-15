@@ -1,67 +1,87 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
-import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
+import { MineKurserNy } from "@/components/platform/kurser/MineKurserNy";
+import { chosenTool, summary, visibleKurser } from "@/server/kurser/catalog";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
+import { TilDig } from "@/components/platform/oversigt/TilDig";
 import { SofiaKort } from "@/components/platform/oversigt/SofiaKort";
 import { Vaerktoejer } from "@/components/platform/oversigt/Vaerktoejer";
+import { StreakKort } from "@/components/platform/oversigt/StreakKort";
+import { demoStreak } from "@/components/platform/demo-data";
+import { db } from "@/server/db";
+import { activityStreak } from "@/server/platform/views";
 import { DashboardExtras } from "@/components/platform/gamification/DashboardExtras";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
-import { demoCourse } from "@/server/courses/demo-forloeb";
+import { getT } from "@/server/i18n/locale";
+import { format } from "@/lib/i18n";
+import { getLocale } from "@/server/i18n/locale";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT()).app.nav.dashboard };
+}
 
-const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
-const OUTLINE = "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#FF7A2F] px-5 text-[13.5px] font-semibold text-[#d9541e] transition hover:bg-[#fff1e6]";
 
 // Dashboard (Marco 2026-12-02 reference; 2026-12-06: no greeting, the Fortsæt lektion card replaced by the Miwa chat
-// card): Miwa chat card, then Mine kurser and I dag side by side. Course data = the example courses on Kurser; "Fra din leder" is example content.
+// card): Miwa chat card, then Din læringsplan and Til dig side by side. "Til dig" is example content.
 async function Content() {
-  await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
+  const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
+  const t = (await getT()).app;
+  const ty = t.forYou;
+  // Real streak when there is one, otherwise the shared example (same as the top bar and Præstationer).
+  const real = await activityStreak(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }).catch(() => null);
+  const { streak, week } = real?.streak ? real : demoStreak;
 
-  const current = LAB_KURSER.find((k) => k.done > 0 && k.done < k.total) ?? LAB_KURSER[0];
+  const tool = await chosenTool(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId });
+  const org = await db().organization.findUnique({ where: { id: ctx.membership.organizationId }, select: { type: true } });
+  const isBusiness = org?.type === "BUSINESS";
+  const firstName = ctx.user.name.split(/\s+/)[0] ?? "";
+  // Sofia-kortet peger på første lektion i det første kursus (fremdriften i de nye kurser ligger i browseren indtil videre).
+  const k0 = visibleKurser(tool, (await getLocale()))[0]!;
+  const l0 = k0.modules[0]!.lessons[0]!;
+  const first = { course: k0.title, title: l0.title, nr: l0.nr, total: k0.modules.reduce((s, m) => s + m.lessons.length, 0), href: `/forloeb/${k0.slug}/${l0.nr.replace(".", "-")}` };
 
   // Never scrolls (Marco): the page fills the window; the hero takes what is left and shrinks on short screens.
   return (
     <div data-pf-cream data-pf-dash className="flex flex-col gap-[clamp(10px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
-      {/* Mød Sofia in the left half, where the "Fortsæt lektion" card was; she answers in the card (Marco 2026-12-06).
-          weekMinutes = this week's example total in Læringstid. */}
-      <div className="grid min-h-[140px] flex-[1000_1_0%] gap-5 lg:max-h-[250px] lg:grid-cols-[1.75fr_1fr]">
-        <div data-tour="miwa-kort" className="min-h-[150px]"><SofiaKort k={{ course: current.t, done: current.done, total: current.total, nextTitle: demoCourse(current.slug)?.lessons[current.done]?.t ?? null, nextHref: current.href, weekMinutes: 145 }} /></div>
-        {/* Learning time per week, beside the Miwa card and above I dag (Marco 2026-12-06). */}
-        <div className="hidden min-h-[150px] min-w-0 lg:block lg:pl-5"><Laeringstid /></div>
-      </div>
-
-      <div className="grid flex-[1_0_auto] gap-5 lg:grid-cols-[1.75fr_1fr]">
-        {/* Left column: Mine kurser, and under it Værktøjer: skills, connectors and prompts (Marco 2026-12-06). The two
-            spacers share the free height, so Mine kurser → Værktøjer and Værktøjer → the bottom of the screen are equal. */}
-        <div className="flex min-w-0 flex-col">
-          {/* Mine kurser: one box with arrows, two course cards per view (Marco 2026-12-06 reference, no book icon). */}
-          <MineKurserBoks courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
-          <span aria-hidden className="min-h-[20px] flex-1" />
-          <Vaerktoejer />
-          <span aria-hidden className="min-h-[20px] flex-1" />
+      {/* Two columns that each fill the window (Marco 2026-12-10: Mine kurser lower, more room for Mød Sofia so her
+          answers can be read). Left: Mød Sofia takes all free height, then Mine kurser and Værktøjer. Right: Læringstid,
+          the streak and I dag, where Dagens øvelse takes the free height. Both columns end at the same line. */}
+      <div className="grid gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[1.75fr_1fr] lg:pb-[clamp(8px,1.6vh,16px)]">
+        <div className="flex min-w-0 flex-col gap-[clamp(10px,2.2vh,20px)] lg:min-h-0">
+          <div data-tour="miwa-kort" className="min-h-[170px] lg:min-h-[170px] lg:flex-1"><SofiaKort name={(ctx.user.name || "").split(/\s+/)[0] ?? ""} k={{ course: first.course, done: 0, total: first.total, nextTitle: first.title, nextHref: first.href, weekMinutes: 145 }} /></div>
+          {/* Mine kurser: low cards with the picture on the left (Marco 2026-12-10). */}
+          {/* Mine kurser: whole 16:9 pictures (nothing cut off); Mød Sofia takes the spare height, so there are no gaps. */}
+          <div className="flex min-w-0 shrink-0">
+            <MineKurserNy slim fit title={t.dashboard.learningPlan} kurser={visibleKurser(tool, (await getLocale())).map(summary)} />
+          </div>
+          <div className="min-w-0 shrink-0">
+            <Vaerktoejer />
+          </div>
         </div>
 
-        {/* I dag */}
-        <section className="lg:border-l lg:border-[#141416]/10 lg:pl-5">
-          <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">I dag</h2>
-          <div className="mt-[clamp(6px,1.3vh,12px)] flex flex-col gap-[clamp(6px,1.3vh,12px)]">
-            <div data-tour="dagens-oevelse" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-3`}>
-              <span className="relative aspect-[124/72] w-[clamp(84px,7vw,124px)] shrink-0 overflow-hidden rounded-[12px]"><Image src="/img/kort-mails.webp" alt="" fill sizes="124px" className="object-cover" /></span>
-              <span className="min-w-[150px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Dagens øvelse</b><span className="mt-1 block text-[13.5px] text-heading/70">Forbedr en kundemail med AI</span></span>
-              <Link href="/sandkasse" className={OUTLINE}>Start øvelse<ArrowRightIcon size={13} weight="bold" /></Link>
-            </div>
-            <div data-tour="fra-leder" className={`${CARD} flex flex-wrap items-center gap-x-4 gap-y-2 p-4`}>
-              <span className="min-w-[180px] flex-1 leading-tight"><b className="block text-[18px] font-semibold">Fra din leder</b><b className="mt-1 block text-[14.5px]">Gennemfør lektion {current.done + 1}</b><span className="mt-0.5 block text-[13px] text-heading/65">En del af jeres AI-kompetenceforløb for teamet.</span></span>
-              <Link href={current.href} className={OUTLINE}>Inden fredag</Link>
-            </div>
-            {/* Gamification v1: Miwa's review question (when due) and the time saver. */}
-            <DashboardExtras />
+        {/* Right column: Læringstid, streak and Til dig */}
+        <section data-miwa-cover className="flex min-h-0 flex-col lg:border-l lg:border-[#141416]/10 lg:pl-5">
+          {/* Learning time per week, above the streak and Til dig (Marco 2026-12-06); the same height as before; Til dig takes the free height with as many messages as fit (Marco 2026-12-10). */}
+          <div className="mb-[clamp(10px,2.2vh,20px)] hidden h-[clamp(140px,calc(100svh-600px),280px)] min-w-0 shrink-0 lg:block"><Laeringstid /></div>
+          {/* Streak in full size under Læringstid; I dag moves down under it (Marco 2026-12-07). */}
+          <div className="mb-[clamp(10px,2vh,20px)] hidden lg:block"><StreakKort streak={streak} week={week} /></div>
+          <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">{ty.title}</h2>
+          <div className="mt-[clamp(6px,1.3vh,12px)] flex min-h-0 flex-1 flex-col gap-[clamp(6px,1.3vh,12px)]">
+            {/* Til dig (Marco 2026-12-10, replaces Dagens øvelse, Fra din leder and the time saver card): one list of
+                what needs you now. Example rows until skub and the week goal run on real data. */}
+            <TilDig max={4}
+              rows={[
+                { key: "skub", ...ty.nudge, isNew: true, detail: format(ty.nudge.detail, { name: firstName }) },
+                { key: "uge", ...ty.week, href: first.href },
+                { key: "oevelse", ...ty.exercise, href: "/sandkasse" },
+                { key: "tildelt", ...ty.assigned, href: "/forloeb/forstaa-ai" },
+                { key: "sofia", ...ty.sofia },
+                { key: "playbook", ...ty.playbook, href: "/playbook" },
+              ]}
+            />
+            {/* Gamification v1: Sofia's review question (when due); the time saver only for personal accounts. */}
+            <div data-gami className="contents"><DashboardExtras saver={!isBusiness} /></div>
           </div>
         </section>
       </div>

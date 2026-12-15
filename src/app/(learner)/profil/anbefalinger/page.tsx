@@ -1,20 +1,27 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { ProfileShell } from "@/components/profile/profile-shell";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { PF_BTN, PF_BTN_WHITE, PF_CARD, PF_ORANGE, ProfileShell } from "@/components/profile/profile-shell";
 import type { DemoPanelData } from "@/components/profile/demo-panel";
 import { RecommendationList, type RecommendationCard } from "@/components/profile/recommendation-list";
-import { Badge, ButtonLink, cx, EmptyState } from "@/components/ui/primitives";
-import { formatDateDa } from "@/lib/format-date";
-import { format, getMessages } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { canRunDemo } from "@/server/connectors/demo";
 import type { ConnectorPlatformKey } from "@/server/connectors/scoring";
 import { platformForUser, recommendationsFor } from "@/server/connectors/service";
 import { db } from "@/server/db";
+import { getLocale, getT } from "@/server/i18n/locale";
 
-// Step 3: ranked connectors for the learner's industry, systems and AI platform, with "Prøv den".
+/** A date in the UI language, Copenhagen time (Danish: 15.12.2026, English: 12/15/2026). */
+function dateIn(tag: string) {
+  const f = new Intl.DateTimeFormat(tag, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Copenhagen" });
+  return (d: Date | null | undefined) => (d ? f.format(d) : "");
+}
+
+// Step 3: ranked connectors for the learner's industry, systems and AI platform, with "Prøv den". Platform look; "Færdig"
+// goes to the dashboard.
 
 const PLATFORMS: ConnectorPlatformKey[] = ["CHATGPT", "COPILOT", "CLAUDE"];
 
@@ -26,7 +33,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ platform?: st
   const platform = asked ?? (await platformForUser(db(), scope)) ?? "CHATGPT";
   const [rec, canDemo] = await Promise.all([recommendationsFor(db(), scope, platform), canRunDemo(db(), scope.organizationId)]);
   if (!rec) redirect("/profil/virksomhed");
-  const t = getMessages().profile;
+  const t = (await getT()).profile;
+  const formatDate = dateIn(intlTag(await getLocale()));
   const platformName = t.platforms[platform];
   const industry = rec.profile.industry?.name ?? "";
 
@@ -52,66 +60,55 @@ async function Content({ searchParams }: { searchParams: Promise<{ platform?: st
   });
 
   return (
-    <ProfileShell step={3}>
-      <header className="flex flex-wrap items-end justify-between gap-6">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <p className="text-overline text-ink-subtle uppercase">{format(t.results.eyebrow, { industry })}</p>
-          <h1 className="text-title-1 text-ink">{t.results.title}</h1>
-          <p className="text-body-lg text-ink-muted">{format(t.results.lead, { platform: platformName })}</p>
-        </div>
-        <nav aria-label={t.results.platformLabel} className="flex flex-col gap-2">
-          <span className="text-caption text-ink-subtle">{t.results.platformLabel}</span>
-          <div className="inline-flex flex-wrap gap-1.5">
+    <ProfileShell step={3} eyebrow={format(t.results.eyebrow, { industry })} title={t.results.title} lead={format(t.results.lead, { platform: platformName })}>
+      <section className={`${PF_CARD} flex min-h-0 flex-1 flex-col`}>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--pf-ebe4e0)] px-4 py-3">
+          <span className="text-[13px] font-semibold text-heading/60">{t.results.platformLabel}</span>
+          <nav aria-label={t.results.platformLabel} className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
             {PLATFORMS.map((p) => (
               <Link
                 key={p}
                 href={`/profil/anbefalinger?platform=${p.toLowerCase()}`}
                 aria-current={p === platform ? "page" : undefined}
-                className={cx("rounded-full px-5 py-2.5 text-label transition-colors", p === platform ? "bg-tint text-tint-ink" : "text-ink-muted hover:bg-sunken hover:text-ink")}
+                className={`flex h-8 items-center rounded-[6px] px-3 text-[13px] font-semibold transition ${p === platform ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}
               >
                 {t.platforms[p]}
               </Link>
             ))}
-          </div>
-        </nav>
-      </header>
-
-      {cards.length === 0 ? (
-        <EmptyState icon="link" title={format(t.results.none, { platform: platformName })} />
-      ) : (
-        <RecommendationList
-          items={cards}
-          platform={platform}
-          platformName={platformName}
-          canDemo={canDemo}
-          t={{ official: t.results.official, thirdParty: t.results.thirdParty, covers: t.results.covers, usesYourSystem: t.results.usesYourSystem, source: t.results.source, tryIt: t.results.tryIt, tryLocked: t.results.tryLocked, demo: { ...t.demo, generic: t.demo.errors.generic } }}
-        />
-      )}
-
-      {rec.unavailable.length > 0 && (
-        <section className="flex flex-col gap-3 rounded-2xl border border-dashed border-line-strong/40 p-5 sm:p-6" data-testid="unavailable">
-          <h2 className="text-title-3 text-ink">{format(t.results.unavailableTitle, { platform: platformName })}</h2>
-          <p className="text-body-sm text-ink-muted">{format(t.results.unavailableLead, { platform: platformName })}</p>
-          <ul className="flex flex-wrap gap-2">
-            {rec.unavailable.map((u) => (
-              <li key={u.id}>
-                <Badge>{u.name}</Badge>
-              </li>
-            ))}
-          </ul>
-          {checked._max.lastVerifiedAt && <p className="text-caption text-ink-subtle">{format(t.results.checkedOn, { date: formatDateDa(checked._max.lastVerifiedAt) })}</p>}
-        </section>
-      )}
-
-      <div className="flex flex-wrap items-center gap-3">
-        <ButtonLink href="/hjem" size="lg" trailingIcon="arrowRight">
-          {t.results.done}
-        </ButtonLink>
-        <ButtonLink href="/profil/systemer" variant="ghost" size="lg">
-          {t.results.change}
-        </ButtonLink>
-      </div>
-      <p className="max-w-2xl text-caption text-ink-subtle">{t.results.disclaimer}</p>
+          </nav>
+        </div>
+        {/* The list scrolls inside the card, so the page never does. */}
+        <div className="relative min-h-0 flex-1 overflow-y-auto p-4 [scrollbar-width:thin]">
+          {cards.length === 0 ? (
+            <p className="rounded-[8px] border border-dashed border-[#e6e6e9] px-4 py-8 text-center text-[13.5px] text-heading/60">{format(t.results.none, { platform: platformName })}</p>
+          ) : (
+            <RecommendationList
+              items={cards}
+              platform={platform}
+              platformName={platformName}
+              canDemo={canDemo}
+              t={{ official: t.results.official, thirdParty: t.results.thirdParty, covers: t.results.covers, usesYourSystem: t.results.usesYourSystem, source: t.results.source, tryIt: t.results.tryIt, tryLocked: t.results.tryLocked, demo: { ...t.demo, generic: t.demo.errors.generic } }}
+            />
+          )}
+          {rec.unavailable.length > 0 && (
+            <section className="mt-3 flex flex-col gap-2 rounded-[8px] border border-dashed border-[#e6e6e9] p-4" data-testid="unavailable">
+              <h2 className="text-[14.5px] font-bold">{format(t.results.unavailableTitle, { platform: platformName })}</h2>
+              <p className="text-[13px] text-heading/60">{format(t.results.unavailableLead, { platform: platformName })}</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {rec.unavailable.map((u) => (
+                  <li key={u.id} className="rounded-[6px] border border-[#e6e6e9] bg-pf-white px-2 py-0.5 text-[12.5px] font-medium">{u.name}</li>
+                ))}
+              </ul>
+              {checked._max.lastVerifiedAt && <p className="text-[12px] text-heading/50">{format(t.results.checkedOn, { date: formatDate(checked._max.lastVerifiedAt) })}</p>}
+            </section>
+          )}
+          <p className="mt-3 text-[12px] text-heading/50">{t.results.disclaimer}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--pf-ebe4e0)] px-4 py-3">
+          <Link href="/hjem" className={`${PF_BTN} text-pf-white`} style={{ background: PF_ORANGE }}>{t.results.done}<ArrowRightIcon size={14} weight="bold" /></Link>
+          <Link href="/profil/systemer" className={PF_BTN_WHITE}>{t.results.change}</Link>
+        </div>
+      </section>
     </ProfileShell>
   );
 }

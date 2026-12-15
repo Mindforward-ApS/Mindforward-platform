@@ -1,0 +1,133 @@
+{
+  "comment": "Draft quiz, written by Claude on December 15, 2026, based on the lessons in kilde-v2/chatgpt and the specification. Tests why and when. To be reviewed by Nicholas.",
+  "lessons": {
+    "chatgpt-5-1": [
+      {
+        "question": "What do you test a skill with?",
+        "options": [
+          "The task you built it from",
+          "Three new tasks and one it shouldn't be used for",
+          "As many tasks as possible at once"
+        ],
+        "correctIndex": 1,
+        "explanation": "The task you built it from always works. New tasks reveal the mistakes, and a wrong task shows whether it says no."
+      },
+      {
+        "question": "A test task went wrong. What do you fix?",
+        "options": [
+          "The whole skill, so it gets better",
+          "The one step that went wrong",
+          "The name of the skill"
+        ],
+        "correctIndex": 1,
+        "explanation": "If you fix one step, you know what helped. If you rewrite the whole thing, you can create new mistakes."
+      },
+      {
+        "question": "When is a skill ready to be shared again?",
+        "options": [
+          "When it has handled the new tasks and said no to the wrong one",
+          "When it has handled one task",
+          "When it has a new name"
+        ],
+        "correctIndex": 0,
+        "explanation": "Test again with the task that failed. If it works, and the others still work, it's ready."
+      }
+    ],
+    "chatgpt-5-2": [
+      {
+        "question": "Which point in the plan is the most important?",
+        "options": [
+          "Who uses it",
+          "Where it must stop and ask",
+          "What it should be called"
+        ],
+        "correctIndex": 1,
+        "explanation": "Without a place to stop, the agent decides for itself where the line is."
+      },
+      {
+        "question": "When is a skill enough, so you don't need an agent?",
+        "options": [
+          "When the task can be done in one chat without other programs",
+          "When the whole team has to do the task",
+          "When the task runs every week"
+        ],
+        "correctIndex": 0,
+        "explanation": "An agent is for tasks with several steps or several programs. If it can be done in one chat, a skill is enough."
+      },
+      {
+        "question": "Why do you limit the agent's task to one thing?",
+        "options": [
+          "Because agents can only do one thing",
+          "Because a narrow task is easier to test and trust",
+          "Because it makes the agent faster"
+        ],
+        "correctIndex": 1,
+        "explanation": "An agent for everything can't be tested properly. A narrow task is one you can test and trust."
+      }
+    ],
+    "chatgpt-5-3": [
+      {
+        "question": "What does the agent need from you when you build it?",
+        "options": [
+          "Your plan with the task, the knowledge, what it may do and where it stops",
+          "Access to everything, so it doesn't get stuck",
+          "A name and a picture"
+        ],
+        "correctIndex": 0,
+        "explanation": "The plan tells the agent what to do and where the line is. Without it, the agent guesses."
+      },
+      {
+        "question": "How much access do you give the agent?",
+        "options": [
+          "Access to all programs, so it can help with more",
+          "Only the programs the task requires",
+          "The same access as you have"
+        ],
+        "correctIndex": 1,
+        "explanation": "As little access as possible. What the agent can't reach, it can't get wrong."
+      },
+      {
+        "question": "What do you do before you share the agent with the team?",
+        "options": [
+          "Test it with three tasks, including one it must say no to",
+          "Ask a colleague to use it on a real customer",
+          "Share it and fix the mistakes as they show up"
+        ],
+        "correctIndex": 0,
+        "explanation": "Test with a normal task, one with missing information and one it shouldn't do. The last one is the most important."
+      }
+    ],
+    "chatgpt-5-4": [
+      {
+        "question": "Who owns a shared skill?",
+        "options": [
+          "Everyone who uses it",
+          "One specific person who fixes and tests it",
+          "The workspace admin"
+        ],
+        "correctIndex": 1,
+        "explanation": "If there's no owner, no one does it. One person fixes it, tests it and answers questions."
+      },
+      {
+        "question": "When do you check a skill?",
+        "options": [
+          "When prices, rules or files change, and on a fixed date",
+          "Only when a customer complains",
+          "Once a year"
+        ],
+        "correctIndex": 0,
+        "explanation": "The skill doesn't change by itself. Check it when something changes, and on a fixed date, so it also gets checked when no one has said anything."
+      },
+      {
+        "question": "You're using a colleague's skill and find a mistake. What do you do?",
+        "options": [
+          "Fix it yourself in your copy",
+          "Report the mistake where you've agreed to",
+          "Stop using it"
+        ],
+        "correctIndex": 1,
+        "explanation": "If each colleague fixes their own copy, you soon have five versions. Report the mistake, so the owner can fix it for everyone."
+      }
+    ]
+  }
+}

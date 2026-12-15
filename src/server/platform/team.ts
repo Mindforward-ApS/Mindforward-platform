@@ -1,6 +1,7 @@
 import "server-only";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { allEmployees, type EmployeeRow } from "@/server/admin/queries";
+import { kursus } from "@/server/kurser/catalog";
 
 // "Mit hold" (company admins): the active employees from the admin read model (status, best score, certificates,
 // last activity; never answers or prompt texts) plus forløb progress as counts. Org-scoped on every query.
@@ -23,24 +24,34 @@ export function teamState(status: EmployeeRow["status"], progress: number, lesso
   return lastDays === null || lastDays > 3 ? "idle" : "active";
 }
 
+/** Lessons that can be opened today in a course of the new catalog. */
+function readyLessons(slug: string): Set<string> {
+  const k = kursus(slug);
+  return new Set(k ? k.modules.flatMap((m) => m.lessons.filter((l) => l.blocks.length > 0).map((l) => l.id)) : []);
+}
+
 export async function listTeam(db: PrismaClient, organizationId: string, now = new Date()): Promise<TeamMember[]> {
-  const [rows, readyLessons, completions] = await Promise.all([
+  // Progress in the new courses (Marco 2026-12-11): finished lessons from kursus_fremdrift, of the lessons that can be
+  // opened today in Forstå AI plus the employee's own tool.
+  const [rows, done] = await Promise.all([
     allEmployees(db, organizationId),
-    db.courseLesson.count({ where: { status: "READY", module: { status: "READY" } } }),
-    db.courseLessonCompletion.groupBy({ by: ["userId"], where: { organizationId }, _count: { _all: true }, _max: { completedAt: true } }),
+    db.kursusFremdrift.findMany({ where: { organizationId, NOT: { itemId: { startsWith: "skip:" } } }, select: { userId: true, itemId: true, completedAt: true } }),
   ]);
   const userIds = await db.membership.findMany({
     where: { organizationId, id: { in: rows.map((r) => r.memberId) } },
     select: { id: true, userId: true },
   });
   const userOf = new Map(userIds.map((m) => [m.id, m.userId]));
-  const byUser = new Map(completions.map((c) => [c.userId, { done: c._count._all, last: c._max.completedAt }]));
+  const forstaa = readyLessons("forstaa-ai");
   return rows.map((row) => {
-    const c = byUser.get(userOf.get(row.memberId) ?? "");
-    const done = c?.done ?? 0;
-    const progress = readyLessons ? Math.min(100, Math.round((done / readyLessons) * 100)) : 0;
-    const last = [row.lastActivityAt, c?.last ?? null].filter((d): d is Date => d instanceof Date).sort((a, b) => b.getTime() - a.getTime())[0];
+    const userId = userOf.get(row.memberId) ?? "";
+    const tool = row.tracks[0]?.name.toLowerCase().replace(/^microsoft 365 /, "").replace(/\s+/g, "") ?? "";
+    const open = new Set([...forstaa, ...readyLessons(tool)]);
+    const mine = done.filter((d) => d.userId === userId && open.has(d.itemId));
+    const progress = open.size ? Math.min(100, Math.round((mine.length / open.size) * 100)) : 0;
+    const lastDone = mine.reduce<Date | null>((a, d) => (!a || d.completedAt > a ? d.completedAt : a), null);
+    const last = [row.lastActivityAt, lastDone].filter((d): d is Date => d instanceof Date).sort((a, b) => b.getTime() - a.getTime())[0];
     const lastDays = last ? Math.max(0, Math.floor((now.getTime() - last.getTime()) / DAY)) : null;
-    return { row, progress, lastDays, state: teamState(row.status, progress, done, lastDays) };
+    return { row, progress, lastDays, state: teamState(row.status, progress, mine.length, lastDays) };
   });
 }

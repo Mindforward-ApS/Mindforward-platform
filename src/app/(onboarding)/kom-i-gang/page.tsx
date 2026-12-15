@@ -1,35 +1,37 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { CompanyForm, InviteForm, MembershipForm, StartForm, ToolForm } from "@/components/onboarding/forms";
+import { A11yForm, CompanyForm, InviteForm, JobForm, LearnForm, MembershipForm, StartForm, ToolForm } from "@/components/onboarding/forms";
 import { OnboardingFrame } from "@/components/onboarding/frame";
-import { SoftNote } from "@/components/onboarding/parts";
+import { PRIMARY_CLASS, SoftNote } from "@/components/onboarding/parts";
 import { BrandIcon } from "@/components/ui/brand-icon";
-import { Icon } from "@/components/ui/icons";
 import {
   formatKroner,
   isPostAuthStep,
   onboardingPrices,
   onboardingSteps,
   progressPct,
+  sideSteps,
   type OnboardingKind,
   type OnboardingRole,
   type StepId,
 } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
-import { format, getMessages } from "@/lib/i18n";
+
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
-import { loadOnboarding, nextStepFor, OnboardingError, planPreview, slugOfTrack, type OnboardingContext } from "@/server/onboarding/service";
-import { finishOnboarding, inviteTeam, makeInviteLink, saveCompanyStep, saveMembership, saveStart, saveTool } from "./actions";
+import { loadOnboarding, nextStepFor, OnboardingError, slugOfTrack, type OnboardingContext } from "@/server/onboarding/service";
+import { finishOnboarding, inviteTeam, makeInviteLink, saveAccessibility, saveCompanyStep, saveJob, saveLearning, saveMembership, saveStart, saveTool } from "./actions";
+import { getPreferences } from "@/server/lessonflow/service";
+import { kursus, TOOL_NAME, type Tool } from "@/server/kurser/catalog";
+import { getLocale, getT } from "@/server/i18n/locale";
+import { format } from "@/lib/i18n";
 
 // Onboarding after the code (approved preview, Marco 11 Nov 2026): one question per screen with a progress bar.
 // The step comes from ?trin= but never jumps past the first unanswered step; answers are prefilled when going back.
 
 type Search = { trin?: string; type?: string };
-
-const PRIMARY_LINK = "grid h-12 w-full place-items-center rounded-[10px] bg-web-stage text-[0.9375rem] font-semibold text-web-white transition hover:bg-web-stage-raised";
 
 function kindOf(role: OnboardingRole): OnboardingKind {
   return role === "privat" ? "privat" : "virksomhed";
@@ -50,7 +52,9 @@ function backFor(steps: StepId[], step: StepId, noOrg: boolean): string | null {
 async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const ctx = await guardPage(() => requireUser(), "/kom-i-gang");
   const sp = await searchParams;
-  const t = getMessages().onboarding;
+  const m = await getT();
+  const t = m.onboarding;
+  const pg = m.practice.onboardingPage;
 
   let o: OnboardingContext | null = null;
   if (ctx.session.activeOrganizationId) {
@@ -72,29 +76,36 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const requested = isPostAuthStep(sp.trin) && steps.includes(sp.trin) ? sp.trin : open;
   // Never past the first open step ("velkommen" and "inviter" are always reachable before it).
   let step: StepId = steps.indexOf(requested) <= steps.indexOf(open) || requested === "inviter" ? requested : open;
-  if (noOrg && step !== "velkommen") step = "firma";
+  if (step === "velkommen") step = "tilgaengelighed";
+  if (noOrg && step !== "tilgaengelighed") step = "firma";
   if (step === "inviter" && (noOrg || role !== "virksomhed")) step = open;
   if (step === "test" && o?.trackKey) redirect(`/niveautest/${slugOfTrack(o.trackKey) ?? ""}?fra=kom-i-gang`);
 
-  const frame = { kind, pct: progressPct(role, step, path), backHref: backFor(steps, step, noOrg) };
-  const afterWelcome = steps[steps.indexOf("velkommen") + 1] ?? open;
+  const frame = { kind, pct: progressPct(role, step, path), backHref: backFor(steps, step, noOrg), steps: sideSteps(role, path, step, await getLocale()) };
 
   switch (step) {
-    case "velkommen": {
-      const user = await db().user.findUnique({ where: { id: ctx.user.id }, select: { firstName: true, name: true } });
-      const name = user?.firstName || user?.name.split(" ")[0] || t.welcome.fallbackName;
+    case "tilgaengelighed": {
+      const p = await getPreferences(db(), ctx.user.id);
       return (
-        <OnboardingFrame {...frame} backHref={null} title={format(t.welcome.title, { name })} lead={t.welcome.lead}>
-          <div className="grid gap-5">
-            <div className="grid place-items-center rounded-[16px] bg-web-surface py-8 ring-1 ring-web-line">
-              <span className="grid size-16 place-items-center rounded-full bg-web-coral text-[1.75rem] text-web-white">
-                <Icon name="check" />
-              </span>
-            </div>
-            <Link href={hrefFor(afterWelcome, noOrg)} className={PRIMARY_LINK}>
-              {t.continue}
-            </Link>
-          </div>
+        <OnboardingFrame {...frame} title={pg.a11yTitle} lead={pg.a11yLead}>
+          <A11yForm initial={{ largeText: p.largeText, highContrast: p.highContrast, dyslexia: p.dyslexia, calm: p.calm }} action={saveAccessibility} />
+        </OnboardingFrame>
+      );
+    }
+    case "job": {
+      const orgId = ctx.session.activeOrganizationId;
+      const p = orgId ? await db().onboardingProfile.findUnique({ where: { organizationId_userId: { userId: ctx.user.id, organizationId: orgId } }, select: { brancheSlug: true, stillingSlug: true } }) : null;
+      return (
+        <OnboardingFrame {...frame} title={pg.jobTitle} lead={pg.jobLead}>
+          <JobForm initial={{ branche: p?.brancheSlug ?? "", stilling: p?.stillingSlug ?? "" }} action={saveJob} />
+        </OnboardingFrame>
+      );
+    }
+    case "laering": {
+      const p = await getPreferences(db(), ctx.user.id);
+      return (
+        <OnboardingFrame {...frame} title={pg.learnTitle} lead={pg.learnLead}>
+          <LearnForm initial={{ format: p.learnFormat === "listen" ? "listen" : "read", depth: p.readDepth }} action={saveLearning} />
         </OnboardingFrame>
       );
     }
@@ -138,7 +149,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             // The data processing agreement must be accepted before the first invitation (docs/10 § 1.2).
             dpaNotice={
               <SoftNote>
-                {getMessages().orgAdmin.invite.dpaRequired}{" "}
+                {(await getT()).orgAdmin.invite.dpaRequired}{" "}
                 {isOwner && (
                   <Link href="/virksomhed/databehandleraftale" className="font-semibold text-web-ink underline">
                     {t.invite.dpaLink}
@@ -148,7 +159,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             }
             action={inviteTeam}
             linkAction={makeInviteLink}
-            skipHref={hrefFor("start", false)}
+            skipHref={hrefFor("job", false)}
             linkPlaceholder={`${new URL(serverEnv().APP_URL).host}/deltag/…`}
           />
         </OnboardingFrame>
@@ -172,64 +183,42 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
       );
     }
     default: {
-      // "plan"
+      // "plan" — Du er klar! (Marco 2026-12-11): the tool and the first modules in the order of Kurser, then the
+      // dashboard.
       if (!o) redirect(hrefFor("firma", true));
-      const plan = await planPreview(db(), o);
-      const fromTest = o.profile?.startPath === "PLACEMENT_TEST";
-      const personal = o.profile?.personalPlan;
-      const band = o.profile?.teamSizeBand;
+      const tool = o.trackKey ? slugOfTrack(o.trackKey) : null;
+      const intro = tool ? kursus(tool) : null;
+      const forstaa = kursus("forstaa-ai");
+      const first = [
+        ...(intro?.modules[0] ? [{ title: intro.modules[0].title, label: format(pg.moduleLabel, { course: TOOL_NAME[tool as Tool], n: 1 }) }] : []),
+        ...(forstaa?.modules.slice(0, 2).map((m, i) => ({ title: m.title, label: format(pg.moduleLabel, { course: pg.understandAi, n: i + 1 }) })) ?? []),
+      ];
+      const name = (await db().user.findUnique({ where: { id: ctx.user.id }, select: { firstName: true, name: true } }));
+      const who = name?.firstName || name?.name.split(" ")[0] || "";
       return (
-        <OnboardingFrame {...frame} title={t.plan.title} lead={fromTest ? t.plan.leadTest : t.plan.leadScratch}>
-          <div className="grid gap-4">
-            {plan && (
-              <div className="rounded-[16px] bg-web-stage p-5" data-testid="onboarding-plan">
-                <div className="flex items-center gap-3">
-                  <BrandIcon brand={plan.trackSlug} size={36} className="rounded-[9px]" />
-                  <p className="font-semibold text-web-white">{format(t.plan.level, { tool: t.tool.names[plan.trackSlug], level: plan.levelName })}</p>
-                </div>
-                <ol className="mt-4 grid gap-2 text-[0.9375rem] text-web-white/80">
-                  {plan.lessons.map((x, k) => (
-                    <li key={x} className="flex items-center gap-3">
-                      <span
-                        className={`grid size-6 shrink-0 place-items-center rounded-full text-[0.75rem] font-bold ${k === 0 ? "bg-web-coral text-web-ink" : "bg-web-stage-glass text-web-white"}`}
-                      >
-                        {k + 1}
-                      </span>
-                      {x}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-            {role === "virksomhed" && (
-              <SoftNote>
-                {t.plan.adminNote.split("{team}")[0]}
-                <b className="text-web-ink">{t.plan.team}</b>
-                {t.plan.adminNote.split("{team}")[1]}
-              </SoftNote>
-            )}
-            {role === "privat" && personal && (
-              <p className="text-center text-[0.8125rem] text-web-muted" data-testid="onboarding-membership">
-                {format(t.plan.payNote, { plan: t.membership[personal === "SINGLE" ? "single" : personal === "FRIEND" ? "friend" : "student"] })}{" "}
-                {/* Only Enkelt bruger has a checkout today (B2C_MONTHLY); the others wait for Stripe prices. */}
-                {onboardingPrices.personal[personal].billingPlanKey && (
-                  <Link href="/koeb" className="font-semibold text-web-ink underline">
-                    {t.plan.toCheckout}
-                  </Link>
-                )}
+        <OnboardingFrame {...frame} title={who ? format(pg.planReadyName, { name: who }) : pg.planReady} lead={o.profile?.startPath === "PLACEMENT_TEST" ? pg.fromTest : pg.fromScratch}>
+          <div className="grid gap-[clamp(10px,1.8vh,16px)]">
+            {tool && (
+              <p className="flex items-center gap-3 text-[1rem] font-semibold text-web-ink">
+                <BrandIcon brand={tool} size={32} className="rounded-[8px]" />
+                {TOOL_NAME[tool as Tool]}
               </p>
             )}
-            {role === "virksomhed" && band && onboardingPrices.team[band].billingPlanKey && (
-              <p className="text-center text-[0.8125rem] text-web-muted">
-                {t.plan.trialNote}{" "}
-                <Link href="/virksomhed/abonnement" className="font-semibold text-web-ink underline">
-                  {t.plan.toTrial}
-                </Link>
-              </p>
-            )}
+            <ol className="grid gap-[clamp(6px,1vh,8px)]" data-testid="onboarding-plan">
+              {first.map((x, i) => (
+                <li key={x.title + i} className="flex items-center gap-4 rounded-[10px] border-[1.5px] border-web-line-strong bg-web-white p-[clamp(10px,1.6vh,16px)]">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-web-bg text-[0.875rem] font-semibold text-web-ink ring-1 ring-web-line">{i + 1}</span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block text-[0.8125rem] text-web-muted">{x.label}</span>
+                    <span className="block text-[1rem] font-semibold text-web-ink">{x.title}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            {role === "virksomhed" && <SoftNote>{pg.colleagues}</SoftNote>}
             <form action={finishOnboarding}>
-              <button type="submit" className="grid h-12 w-full place-items-center rounded-[10px] bg-web-coral text-[0.9375rem] font-semibold text-web-ink">
-                {t.plan.startLesson}
+              <button type="submit" className={PRIMARY_CLASS}>
+                {pg.toDashboard}
               </button>
             </form>
           </div>

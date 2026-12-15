@@ -1,0 +1,2196 @@
+[
+  {
+    "id": "y-chatgpt-kom-i-gang-openai",
+    "kind": "YouTube",
+    "t": "Kom i gang med ChatGPT på arbejdet",
+    "d": "OpenAI viser grundfunktionerne, så du hurtigt kan bruge ChatGPT til dine egne arbejdsopgaver.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=GphgJjaKKhw",
+    "meta": "YouTube · OpenAI · engelsk · 6 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-work-20-min-jeff-su",
+    "kind": "YouTube",
+    "t": "Det vigtigste i ChatGPT på 20 minutter",
+    "d": "Jeff Su gennemgår de funktioner, der sparer mest tid i en almindelig kontorhverdag.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=KmcTu2EigTs",
+    "meta": "YouTube · Jeff Su · engelsk · 20 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-forklaret-10-min-dansk",
+    "kind": "YouTube",
+    "t": "ChatGPT forklaret på dansk",
+    "d": "En rolig dansk introduktion til, hvad ChatGPT kan, og hvordan du stiller gode spørgsmål.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=AAwI5Cxw2Wc",
+    "meta": "YouTube · AI For Alle - Med Henriette · dansk · 20 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-kom-i-gang-hk",
+    "kind": "YouTube",
+    "t": "Kom i gang med ChatGPT (HK)",
+    "d": "HK viser på få minutter, hvordan du opretter dig og kommer i gang med ChatGPT.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=uu5IzWpHtgk",
+    "meta": "YouTube · HK Hovedstaden · dansk · 3 min · 2024",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-app-computer-dansk",
+    "kind": "YouTube",
+    "t": "ChatGPT-appen på computeren forklaret",
+    "d": "Dansk gennemgang af ChatGPT's computer-app og dens forskellige arbejdstilstande.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=sGOHRERsLl0",
+    "meta": "YouTube · Lars Nielsen · dansk · 39 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-projects-vidensassistent",
+    "kind": "YouTube",
+    "t": "ChatGPT som vidensassistent med projekter og kilder",
+    "d": "Sådan samler du dokumenter i et projekt og tjekker, hvor svarene kommer fra.",
+    "area": "Viden",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=_hM_wJSfB60",
+    "meta": "YouTube · Moselstudio · dansk · 20 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-claude-kom-i-gang-anthropic",
+    "kind": "YouTube",
+    "t": "Kom i gang med Claude",
+    "d": "Anthropics egen introduktion til Claude: chat, filer og de vigtigste indstillinger.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=0vZ_UVLhSQQ",
+    "meta": "YouTube · Anthropic · engelsk · 5 min · 2025",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-projekter-anthropic",
+    "kind": "YouTube",
+    "t": "Arbejd med projekter i Claude",
+    "d": "Officiel guide til at samle viden og instruktioner i et projekt, så Claude kender din opgave.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=GJ5jTgcbRHA",
+    "meta": "YouTube · Anthropic · engelsk · 7 min · 2025",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-cowork-kom-i-gang",
+    "kind": "YouTube",
+    "t": "Kom i gang med Claude Cowork",
+    "d": "Kort officiel video om, hvordan Claude kan løse opgaver med dine filer på computeren.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=Lbml7IuGJYw",
+    "meta": "YouTube · Claude · engelsk · 4 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-begynder-kevin-stratvert",
+    "kind": "YouTube",
+    "t": "Claude for begyndere trin for trin",
+    "d": "Kevin Stratvert viser, hvordan du bruger Claude til skrivning, opsummering og analyse.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=r2vYObllqJU",
+    "meta": "YouTube · Kevin Stratvert · engelsk · 9 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-20-min-jeff-su",
+    "kind": "YouTube",
+    "t": "Det vigtigste i Claude på 20 minutter",
+    "d": "Overblik over de Claude-funktioner, der giver mest værdi i en travl arbejdsdag.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=z9rdrNrkvDY",
+    "meta": "YouTube · Jeff Su · engelsk · 19 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-begyndere-dansk",
+    "kind": "YouTube",
+    "t": "Claude for begyndere på dansk",
+    "d": "Dansk gennemgang af alt det, du skal vide for at komme godt i gang med Claude.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=534HOIt1iLY",
+    "meta": "YouTube · Vivian Bille · dansk · 24 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-cowork-kevin-stratvert",
+    "kind": "YouTube",
+    "t": "Claude Cowork trin for trin",
+    "d": "Se Claude Cowork løse en rigtig kontoropgave fra start til slut.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=YYr7hw5EAtk",
+    "meta": "YouTube · Kevin Stratvert · engelsk · 10 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-copilot-365-20-min-dansk",
+    "kind": "YouTube",
+    "t": "Lær Copilot 365 på 20 minutter",
+    "d": "Dansk begynderkursus i Copilot i Outlook, Word, Excel og Teams.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=Oz4vLJHt-y8",
+    "meta": "YouTube · Anders Jensen DK · dansk · 20 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-kom-i-gang-dansk",
+    "kind": "YouTube",
+    "t": "Kom i gang med Microsoft Copilot",
+    "d": "Dansk begynderguide til Copilot: hvor du finder den, og hvad du kan bede den om.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=i_uiL6pWmCw",
+    "meta": "YouTube · BrianHS · dansk · 9 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-kom-i-gang-hk",
+    "kind": "YouTube",
+    "t": "Sådan kommer du i gang med Copilot (HK)",
+    "d": "HK viser de første skridt med Microsoft Copilot i en almindelig kontorhverdag.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=gipmpjRPf6w",
+    "meta": "YouTube · HK Hovedstaden · dansk · 8 min · 2024",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-mail-moeder-word-excel-dansk",
+    "kind": "YouTube",
+    "t": "Copilot på dansk: mail, møder, Word og Excel",
+    "d": "Dansk tur gennem Copilot i de Office-programmer, du bruger hver dag.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=o_4UOLChX8w",
+    "meta": "YouTube · Moselstudio · dansk · 21 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-egne-dokumenter-dansk",
+    "kind": "YouTube",
+    "t": "Brug dine egne dokumenter som kilde i Copilot",
+    "d": "Sådan får du Copilot til at svare ud fra jeres egne filer i stedet for internettet.",
+    "area": "Viden",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=U9wCAeneuEY",
+    "meta": "YouTube · BrianHS · dansk · 8 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-m365-copilot-begynder-lisa-crosbie",
+    "kind": "YouTube",
+    "t": "Microsoft 365 Copilot fra bunden",
+    "d": "Grundig begyndervejledning til Copilot i hele Microsoft 365.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=0_mqsU7yh5Q",
+    "meta": "YouTube · Lisa Crosbie · engelsk · 53 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-chat-vs-m365-copilot",
+    "kind": "YouTube",
+    "t": "Copilot Chat eller Microsoft 365 Copilot?",
+    "d": "Forskellen på gratis Copilot Chat og den betalte licens, forklaret enkelt.",
+    "area": "Kom i gang",
+    "grundroller": [],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=vDOjRBeMmiU",
+    "meta": "YouTube · Chris Menard · engelsk · 5 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-chatgpt-lille-virksomhed-openai",
+    "kind": "YouTube",
+    "t": "En lille virksomhed vokser med ChatGPT",
+    "d": "OpenAI-case om, hvordan en ejer bruger ChatGPT til at drive og udvikle sin virksomhed.",
+    "area": "Ledelse",
+    "grundroller": [
+      "leder"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=mPAmXQnhv2E",
+    "meta": "YouTube · OpenAI · engelsk · 2 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-strategi-praesentation",
+    "kind": "YouTube",
+    "t": "Fra forretningsspørgsmål til strategipræsentation",
+    "d": "OpenAI viser, hvordan ChatGPT omsætter et ledelsesspørgsmål til et færdigt beslutningsoplæg.",
+    "area": "Strategi",
+    "grundroller": [
+      "leder",
+      "analyse"
+    ],
+    "brancher": [
+      "raadgivning"
+    ],
+    "url": "https://www.youtube.com/watch?v=XjSJ6ybS9I8",
+    "meta": "YouTube · OpenAI · engelsk · 2 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-business-danske-virksomheder",
+    "kind": "YouTube",
+    "t": "ChatGPT Business: hvad kan danske virksomheder gøre nu?",
+    "d": "Dansk overblik over ChatGPT til virksomheder og de første fornuftige skridt.",
+    "area": "Ledelse",
+    "grundroller": [
+      "leder"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=2D3vfuVZOWk",
+    "meta": "YouTube · Moselstudio · dansk · 12 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-smvdanmark-hvad-kan-man-med-ai",
+    "kind": "YouTube",
+    "t": "Hvad kan man med AI? (SMVdanmark)",
+    "d": "Webinar fra SMVdanmark med introduktion og konkrete eksempler for mindre virksomheder.",
+    "area": "Ledelse",
+    "grundroller": [
+      "leder"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=3S-GEHmqXBg",
+    "meta": "YouTube · SMVdanmark · dansk · 1 t 1 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-chatgpt-for-salg-openai",
+    "kind": "YouTube",
+    "t": "ChatGPT til salg",
+    "d": "OpenAI's korte præsentation af, hvordan sælgere bruger ChatGPT i hverdagen.",
+    "area": "Salg",
+    "grundroller": [
+      "saelger"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=pmOJIq7Ah00",
+    "meta": "YouTube · OpenAI · engelsk · 1 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-kunderesearch-opsoegning",
+    "kind": "YouTube",
+    "t": "Kunderesearch og opsøgende mails med ChatGPT",
+    "d": "Se hvordan du researcher en kunde og skriver en målrettet første henvendelse.",
+    "area": "Salg",
+    "grundroller": [
+      "saelger"
+    ],
+    "brancher": [
+      "engroshandel",
+      "it-software"
+    ],
+    "url": "https://www.youtube.com/watch?v=5DbZAMGZ5oM",
+    "meta": "YouTube · OpenAI · engelsk · 2 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-forbered-kundemode",
+    "kind": "YouTube",
+    "t": "Forbered kundemøder med ChatGPT",
+    "d": "OpenAI viser, hvordan du samler baggrund og spørgsmål før et vigtigt kundemøde.",
+    "area": "Møder",
+    "grundroller": [
+      "saelger",
+      "kundeservice"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=yQZgOSHHxjk",
+    "meta": "YouTube · OpenAI · engelsk · 2 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-claude-cowork-salg",
+    "kind": "YouTube",
+    "t": "Claude til sælgere",
+    "d": "Claudes egen video om at forberede møder, opfølgning og pipeline med Claude.",
+    "area": "Salg",
+    "grundroller": [
+      "saelger"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=dDg7vhvtbEE",
+    "meta": "YouTube · Claude · engelsk · 4 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-m365-copilot-salg-workday",
+    "kind": "YouTube",
+    "t": "Microsoft 365 Copilot i salgsarbejdet",
+    "d": "Microsoft følger en sælgers dag: mails, mødeforberedelse og tilbud med Copilot.",
+    "area": "Salg",
+    "grundroller": [
+      "saelger"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=BgkVYGcHtxk",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 9 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-m365-copilot-kundeservice-workday",
+    "kind": "YouTube",
+    "t": "Microsoft 365 Copilot i kundeservice",
+    "d": "Microsoft viser, hvordan kundeservice besvarer henvendelser hurtigere med Copilot.",
+    "area": "Kundeservice",
+    "grundroller": [
+      "kundeservice"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=8TwBunVEmlM",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 11 min · 2024",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-kundeservice-arbejdsgange",
+    "kind": "YouTube",
+    "t": "Automatiser kundeservice-opgaver med Copilot",
+    "d": "Microsoft Learn viser gentagne kundeservice-opgaver, som Copilot kan tage sig af.",
+    "area": "Kundeservice",
+    "grundroller": [
+      "kundeservice"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=jgdCgLfNBLg",
+    "meta": "YouTube · Microsoft Learn · engelsk · 2 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-claude-lyft-kundesupport",
+    "kind": "YouTube",
+    "t": "Sådan bruger Lyft Claude i kundesupport",
+    "d": "Case fra Claude om hurtigere og mere menneskelige svar til kunderne.",
+    "area": "Kundeservice",
+    "grundroller": [
+      "kundeservice"
+    ],
+    "brancher": [
+      "transport"
+    ],
+    "url": "https://www.youtube.com/watch?v=sZHGbRYQti4",
+    "meta": "YouTube · Claude · engelsk · 2 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-modstroem-ai-kundesvar",
+    "kind": "YouTube",
+    "t": "Modstrøm bruger AI til at svare kunderne",
+    "d": "Dansk energiselskab viser, hvordan AI hjælper kundeservice med svar i praksis.",
+    "area": "Kundeservice",
+    "grundroller": [
+      "kundeservice"
+    ],
+    "brancher": [
+      "energi"
+    ],
+    "stillinger": [
+      "energi--kundeservice"
+    ],
+    "url": "https://www.youtube.com/watch?v=YM0f1yiTiNA",
+    "meta": "YouTube · Lexii · dansk · 1 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-chatgpt-regnskab-openai",
+    "kind": "YouTube",
+    "t": "ChatGPT til regnskab",
+    "d": "OpenAI's præsentation af ChatGPT til bogføring, afstemning og regnskabsopgaver.",
+    "area": "Økonomi",
+    "grundroller": [
+      "oekonomi"
+    ],
+    "brancher": [
+      "revision"
+    ],
+    "url": "https://www.youtube.com/watch?v=AhmCKHNqhB8",
+    "meta": "YouTube · OpenAI · engelsk · 1 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-copilot-excel-regnskab-skills",
+    "kind": "YouTube",
+    "t": "Nye regnskabsfunktioner i Copilot i Excel",
+    "d": "Microsoft viser de nye Copilot-færdigheder til regnskabsarbejde i Excel.",
+    "area": "Økonomi",
+    "grundroller": [
+      "oekonomi"
+    ],
+    "brancher": [
+      "revision"
+    ],
+    "stillinger": [
+      "revision--bogholder"
+    ],
+    "url": "https://www.youtube.com/watch?v=639cBYyIxFc",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 1 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-claude-cowork-oekonomi-boucher",
+    "kind": "YouTube",
+    "t": "Claude Cowork til økonomiopgaver",
+    "d": "Sådan lader du Claude arbejde med regneark og rapporter i økonomifunktionen.",
+    "area": "Økonomi",
+    "grundroller": [
+      "oekonomi"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=omADhvncu1k",
+    "meta": "YouTube · Nicolas Boucher · engelsk · 13 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-cowork-revisionsfirmaer",
+    "kind": "YouTube",
+    "t": "Claude Cowork i revisions- og regnskabsfirmaer",
+    "d": "Guide til hvordan revisions- og bogføringsfirmaer bruger Claude i det daglige arbejde.",
+    "area": "Økonomi",
+    "grundroller": [
+      "oekonomi",
+      "leder"
+    ],
+    "brancher": [
+      "revision"
+    ],
+    "stillinger": [
+      "revision--revisor",
+      "revision--partner-revisor"
+    ],
+    "url": "https://www.youtube.com/watch?v=SAGeq_LTOpg",
+    "meta": "YouTube · Accounting Firm Coach with Jason Staats · engelsk · 34 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-hk-regnskabsanalyse-ai",
+    "kind": "YouTube",
+    "t": "Regnskabsanalyse med AI (HK)",
+    "d": "HK viser, hvordan du analyserer et regnskab med AI og forbereder en lønforhandling.",
+    "area": "Økonomi",
+    "grundroller": [
+      "oekonomi",
+      "analyse"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=zQxYCbEaF18",
+    "meta": "YouTube · HK Hovedstaden · dansk · 12 min · 2025",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-excel-margin-fejl-dansk",
+    "kind": "YouTube",
+    "t": "ChatGPT og Excel: find fejl og beregn margin",
+    "d": "Dansk gennemgang af fejlfinding, marginberegning og kontrol af rapporter i Excel.",
+    "area": "Økonomi",
+    "grundroller": [
+      "oekonomi"
+    ],
+    "brancher": [
+      "engroshandel"
+    ],
+    "url": "https://www.youtube.com/watch?v=nU6tfiXJduI",
+    "meta": "YouTube · Moselstudio · dansk · 21 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-hk-superkraefter-excel",
+    "kind": "YouTube",
+    "t": "Få superkræfter i Excel med AI (HK)",
+    "d": "HK viser formler, oprydning og analyser i Excel med hjælp fra AI.",
+    "area": "Data",
+    "grundroller": [
+      "oekonomi",
+      "administration"
+    ],
+    "brancher": [
+      "administration"
+    ],
+    "url": "https://www.youtube.com/watch?v=YAA46cNMYQ4",
+    "meta": "YouTube · HK Hovedstaden · dansk · 19 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-claude-finansiel-sektor-anthropic",
+    "kind": "YouTube",
+    "t": "Sådan ændrer Claude arbejdet i finanssektoren",
+    "d": "Anthropic viser eksempler fra banker og forsikring på analyser og rådgivning med Claude.",
+    "area": "Finans",
+    "grundroller": [
+      "analyse",
+      "leder"
+    ],
+    "brancher": [
+      "finans"
+    ],
+    "stillinger": [
+      "finans--risikoanalytiker"
+    ],
+    "url": "https://www.youtube.com/watch?v=a8PmR-fNQ_0",
+    "meta": "YouTube · Anthropic · engelsk · 18 min · 2025",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-agenter-finans",
+    "kind": "YouTube",
+    "t": "Claude-agenter til finansielle virksomheder",
+    "d": "Kort officiel video om nye Claude-agenter til opgaver i bank og finans.",
+    "area": "Finans",
+    "grundroller": [
+      "oekonomi",
+      "analyse"
+    ],
+    "brancher": [
+      "finans"
+    ],
+    "stillinger": [
+      "finans--controller"
+    ],
+    "url": "https://www.youtube.com/watch?v=foxeK2AXfHQ",
+    "meta": "YouTube · Claude · engelsk · 1 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-copilot-assistenter-direktion",
+    "kind": "YouTube",
+    "t": "Copilot for assistenter og sekretærer",
+    "d": "Microsoft viser, hvordan administrative assistenter får mere fra hånden med Copilot.",
+    "area": "Administration",
+    "grundroller": [
+      "administration"
+    ],
+    "brancher": [
+      "administration"
+    ],
+    "stillinger": [
+      "administration--sekretaer-assistent"
+    ],
+    "url": "https://www.youtube.com/watch?v=neFVrxeL7mI",
+    "meta": "YouTube · Microsoft Community Learning · engelsk · 7 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-outlook-5-maader",
+    "kind": "YouTube",
+    "t": "5 måder at bruge Copilot i Outlook",
+    "d": "Microsofts korte guide til opsummering af tråde, svarudkast og bedre mails.",
+    "area": "Mails",
+    "grundroller": [
+      "administration"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=PrI7xxo8AKQ",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 2 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-outlook-moede-fra-mail",
+    "kind": "YouTube",
+    "t": "Planlæg et møde ud fra en mail med Copilot",
+    "d": "Kort dansk video: lad Copilot i Outlook lave mødeindkaldelsen ud fra en mailtråd.",
+    "area": "Møder",
+    "grundroller": [
+      "administration"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=TUK9wtFFOEk",
+    "meta": "YouTube · Anders Jensen DK · dansk · 4 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-teams-copilot-telefon-referent",
+    "kind": "YouTube",
+    "t": "Brug telefonen som referent med Teams og Copilot",
+    "d": "Dansk vejledning til at få referat af fysiske møder via Teams og Copilot.",
+    "area": "Møder",
+    "grundroller": [
+      "administration",
+      "projektleder"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=lt2eCdp7PMU",
+    "meta": "YouTube · Anders Jensen DK · dansk · 4 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-teams-moeder-tholfsen",
+    "kind": "YouTube",
+    "t": "Copilot i Teams-møder: 5 funktioner",
+    "d": "Mike Tholfsen viser opsummering, opgaver og spørgsmål under og efter møder.",
+    "area": "Møder",
+    "grundroller": [
+      "administration",
+      "projektleder"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=l0nh1sYtY5A",
+    "meta": "YouTube · Mike Tholfsen · engelsk · 12 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-word-rediger-trin",
+    "kind": "YouTube",
+    "t": "Rediger dokumenter med Copilot i Word",
+    "d": "Microsofts trinvise gennemgang af at skrive om, forkorte og forbedre tekst i Word.",
+    "area": "Tekst",
+    "grundroller": [
+      "administration",
+      "kommunikation"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=vnxPcYGtw_8",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 9 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-hk-powerpoint-ai",
+    "kind": "YouTube",
+    "t": "Lav PowerPoint-præsentationer med AI (HK)",
+    "d": "HK viser, hvordan du hurtigere laver præsentationer med hjælp fra AI.",
+    "area": "Præsentationer",
+    "grundroller": [
+      "administration",
+      "kommunikation"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=30FchY7ZgUA",
+    "meta": "YouTube · HK Hovedstaden · dansk · 13 min · 2025",
+    "tools": []
+  },
+  {
+    "id": "y-claude-i-outlook-dansk",
+    "kind": "YouTube",
+    "t": "Claude i Outlook: din indbakke med AI",
+    "d": "Dansk test af Claude i Outlook til at sortere, opsummere og besvare mails.",
+    "area": "Mails",
+    "grundroller": [
+      "administration"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=jXl-bwEheXE",
+    "meta": "YouTube · Lars Nielsen · dansk · 23 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-planner-copilot-agent",
+    "kind": "YouTube",
+    "t": "Projektstyring med Planner-agenten i Copilot",
+    "d": "Scott Brant viser, hvordan Copilot opretter planer og opgaver i Microsoft Planner.",
+    "area": "Projekter",
+    "grundroller": [
+      "projektleder"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=TvaiI69MEGI",
+    "meta": "YouTube · Scott Brant · engelsk · 15 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-projektledelse-microsoft",
+    "kind": "YouTube",
+    "t": "AI-drevet projektledelse med Copilot",
+    "d": "Microsoft Community Learning viser statusrapporter, risici og planer med Copilot.",
+    "area": "Projekter",
+    "grundroller": [
+      "projektleder"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=fxw6_4WkMSo",
+    "meta": "YouTube · Microsoft Community Learning · engelsk · 15 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-projektledere-planer-risici",
+    "kind": "YouTube",
+    "t": "Copilot for projektledere: planer, risici og status",
+    "d": "Konkrete eksempler på projektplaner, risikolister og statusrapporter med Copilot.",
+    "area": "Projekter",
+    "grundroller": [
+      "projektleder"
+    ],
+    "brancher": [
+      "it-software"
+    ],
+    "url": "https://www.youtube.com/watch?v=oGjBgUIJCFs",
+    "meta": "YouTube · PPM Works · engelsk · 33 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-claude-cowork-projektarbejde",
+    "kind": "YouTube",
+    "t": "En uges projektarbejde på en dag med Claude",
+    "d": "Interview og demo af et Claude-oplæg, der tager sig af typisk projektlederarbejde.",
+    "area": "Projekter",
+    "grundroller": [
+      "projektleder"
+    ],
+    "brancher": [
+      "it-software",
+      "raadgivning"
+    ],
+    "stillinger": [
+      "it-software--produktejer"
+    ],
+    "url": "https://www.youtube.com/watch?v=p2qmX6TM0kw",
+    "meta": "YouTube · How I AI · engelsk · 46 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-m365-copilot-hr-workday",
+    "kind": "YouTube",
+    "t": "Microsoft 365 Copilot i HR",
+    "d": "Microsoft følger en HR-medarbejders dag med jobopslag, onboarding og medarbejderspørgsmål.",
+    "area": "HR",
+    "grundroller": [
+      "hr"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=I7pVkTlvxq8",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 11 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-chatgpt-hr-8-arbejdsgange",
+    "kind": "YouTube",
+    "t": "ChatGPT til HR: 8 praktiske arbejdsgange",
+    "d": "Konkrete HR-opgaver som politikker, onboarding og jobopslag løst med ChatGPT.",
+    "area": "HR",
+    "grundroller": [
+      "hr"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=CtlzJzDw4e4",
+    "meta": "YouTube · Srijith Nair · engelsk · 8 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-dansk-hr-ai-rekruttering",
+    "kind": "YouTube",
+    "t": "AI i rekruttering: bedre screening og jobopslag",
+    "d": "Kort video fra DANSK HR om skarpere jobopslag og screening med AI.",
+    "area": "Rekruttering",
+    "grundroller": [
+      "hr"
+    ],
+    "brancher": [
+      "rekruttering"
+    ],
+    "stillinger": [
+      "rekruttering--rekrutteringskonsulent"
+    ],
+    "url": "https://www.youtube.com/watch?v=n1uF7u2JpHE",
+    "meta": "YouTube · DANSK HR · dansk · 3 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-ai-rekruttering-ansvarligt",
+    "kind": "YouTube",
+    "t": "AI i rekruttering – ansvarligt og effektivt",
+    "d": "Dansk webinar om, hvordan du bruger AI i rekruttering uden at gå på kompromis.",
+    "area": "Rekruttering",
+    "grundroller": [
+      "hr"
+    ],
+    "brancher": [
+      "rekruttering"
+    ],
+    "url": "https://www.youtube.com/watch?v=nbLzzjFVOy0",
+    "meta": "YouTube · Københavns Erhvervshus · dansk · 46 min · 2025",
+    "tools": []
+  },
+  {
+    "id": "y-claude-vs-chatgpt-rekruttering",
+    "kind": "YouTube",
+    "t": "Claude eller ChatGPT til rekruttering?",
+    "d": "En rekrutterer sammenligner de to værktøjer på rigtige rekrutteringsopgaver.",
+    "area": "Rekruttering",
+    "grundroller": [
+      "hr"
+    ],
+    "brancher": [
+      "rekruttering"
+    ],
+    "stillinger": [
+      "rekruttering--rekrutteringskonsulent"
+    ],
+    "url": "https://www.youtube.com/watch?v=CxKUZGBzPsI",
+    "meta": "YouTube · Recruiter Preston · engelsk · 17 min · 2026",
+    "tools": [
+      "chatgpt",
+      "claude"
+    ]
+  },
+  {
+    "id": "y-chatgpt-marketingideer-openai",
+    "kind": "YouTube",
+    "t": "Fra marketingidé til færdigt materiale",
+    "d": "OpenAI viser, hvordan en marketingidé bliver til færdige tekster og materialer.",
+    "area": "Marketing",
+    "grundroller": [
+      "marketing"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=NSqlZ1L81nQ",
+    "meta": "YouTube · OpenAI · engelsk · 3 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-claude-cowork-marketing-ops",
+    "kind": "YouTube",
+    "t": "Claude til marketingdrift",
+    "d": "Claudes egen video om at samle data, lave rapporter og planlægge kampagner.",
+    "area": "Marketing",
+    "grundroller": [
+      "marketing"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=lsufr1i6ACY",
+    "meta": "YouTube · Claude · engelsk · 4 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-copilot-cowork-marketing",
+    "kind": "YouTube",
+    "t": "Sådan bruger marketingteams Copilot Cowork",
+    "d": "Microsoft viser et marketingteams arbejdsgang med Copilot fra brief til leverance.",
+    "area": "Marketing",
+    "grundroller": [
+      "marketing"
+    ],
+    "brancher": [
+      "marketing"
+    ],
+    "url": "https://www.youtube.com/watch?v=r1A380ru_i4",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 10 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-claude-cowork-8-marketing-cases",
+    "kind": "YouTube",
+    "t": "8 måder marketingfolk kan bruge Claude Cowork",
+    "d": "Grace Leung viser konkrete marketingopgaver løst med Claude Cowork.",
+    "area": "Marketing",
+    "grundroller": [
+      "marketing"
+    ],
+    "brancher": [
+      "marketing"
+    ],
+    "stillinger": [
+      "marketing--some-specialist"
+    ],
+    "url": "https://www.youtube.com/watch?v=qiqw-_6TUZ0",
+    "meta": "YouTube · Grace Leung · engelsk · 21 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-erhvervshus-ai-kollega-marketing",
+    "kind": "YouTube",
+    "t": "Byg din egen AI-kollega til marketingafdelingen",
+    "d": "Webinar fra Erhvervshus Hovedstaden om en fast AI-assistent til marketingopgaver.",
+    "area": "Marketing",
+    "grundroller": [
+      "marketing"
+    ],
+    "brancher": [
+      "marketing"
+    ],
+    "url": "https://www.youtube.com/watch?v=HFD-iT-cR-A",
+    "meta": "YouTube · Erhvervshus Hovedstaden · dansk · 1 t 16 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-erhvervshus-produktbilleder-ai",
+    "kind": "YouTube",
+    "t": "Lav dine egne produktbilleder med AI",
+    "d": "Webinar fra Erhvervshus Hovedstaden om produktbilleder til webshop og annoncer.",
+    "area": "Design",
+    "grundroller": [
+      "marketing",
+      "design"
+    ],
+    "brancher": [
+      "engroshandel",
+      "marketing"
+    ],
+    "stillinger": [
+      "engroshandel--marketingkoordinator"
+    ],
+    "url": "https://www.youtube.com/watch?v=87fGdfNnSFY",
+    "meta": "YouTube · Erhvervshus Hovedstaden · dansk · 1 t 16 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-claude-i-word-dansk",
+    "kind": "YouTube",
+    "t": "Claude i Word – hvor godt er det?",
+    "d": "Dansk test af Claude direkte i Word til skrivning og redigering af dokumenter.",
+    "area": "Tekst",
+    "grundroller": [
+      "kommunikation",
+      "administration"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=zNOlxq7I5Lk",
+    "meta": "YouTube · Lars Nielsen · dansk · 25 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-ai-pr-gode-raad",
+    "kind": "YouTube",
+    "t": "AI i PR: det må du og det må du ikke",
+    "d": "Ærlig gennemgang af, hvor AI hjælper i PR-arbejdet, og hvor du skal passe på.",
+    "area": "Kommunikation",
+    "grundroller": [
+      "kommunikation"
+    ],
+    "brancher": [
+      "raadgivning"
+    ],
+    "stillinger": [
+      "raadgivning--kommunikationskonsulent"
+    ],
+    "url": "https://www.youtube.com/watch?v=2JWgH0C8eTE",
+    "meta": "YouTube · PRLab: The Public Relations Channel · engelsk · 8 min · 2025",
+    "tools": []
+  },
+  {
+    "id": "y-ai-vaerktoejer-journalister",
+    "kind": "YouTube",
+    "t": "AI-værktøjer for journalister",
+    "d": "Tech-journalisten Chris Stokel-Walker viser, hvordan journalister bruger AI i research og redigering.",
+    "area": "Medier",
+    "grundroller": [
+      "kommunikation"
+    ],
+    "brancher": [
+      "medier"
+    ],
+    "stillinger": [
+      "medier--journalist"
+    ],
+    "url": "https://www.youtube.com/watch?v=6fPCf7k69oM",
+    "meta": "YouTube · Civic Journalism Lab · engelsk · 1 t 10 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-panel-ai-journalistikken-dansk",
+    "kind": "YouTube",
+    "t": "Panel: AI i journalistikken",
+    "d": "Danske mediefolk diskuterer, hvordan AI bruges i redaktionerne i dag.",
+    "area": "Medier",
+    "grundroller": [
+      "kommunikation"
+    ],
+    "brancher": [
+      "medier"
+    ],
+    "stillinger": [
+      "medier--redaktoer"
+    ],
+    "url": "https://www.youtube.com/watch?v=fRLMO7A-BDs",
+    "meta": "YouTube · Kunstig Intelligens i Medierne · dansk · 45 min · 2025",
+    "tools": []
+  },
+  {
+    "id": "y-m365-copilot-it-workday",
+    "kind": "YouTube",
+    "t": "Microsoft 365 Copilot i IT-afdelingen",
+    "d": "Microsoft følger en IT-medarbejders dag med fejlsøgning, dokumentation og support.",
+    "area": "IT",
+    "grundroller": [
+      "it"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=-jV67ObIiS4",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 8 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-chatgpt-it-openai",
+    "kind": "YouTube",
+    "t": "IT-arbejdet gentænkt med ChatGPT",
+    "d": "OpenAI viser, hvordan IT-teams bruger ChatGPT til support og drift.",
+    "area": "IT",
+    "grundroller": [
+      "it"
+    ],
+    "brancher": [
+      "it-software"
+    ],
+    "stillinger": [
+      "it-software--it-supporter"
+    ],
+    "url": "https://www.youtube.com/watch?v=Q_MEaNdMpZw",
+    "meta": "YouTube · OpenAI · engelsk · 3 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-github-copilot-kom-i-gang",
+    "kind": "YouTube",
+    "t": "Kom i gang med GitHub Copilot",
+    "d": "GitHubs egen introduktion til AI-hjælp, mens du skriver kode.",
+    "area": "IT",
+    "grundroller": [
+      "it"
+    ],
+    "brancher": [
+      "it-software"
+    ],
+    "stillinger": [
+      "it-software--udvikler"
+    ],
+    "url": "https://www.youtube.com/watch?v=n0NlxUyA7FI",
+    "meta": "YouTube · GitHub · engelsk · 11 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-claude-code-30-min-anthropic",
+    "kind": "YouTube",
+    "t": "Claude Code på 30 minutter",
+    "d": "Anthropic viser, hvordan udviklere bruger Claude Code i et rigtigt projekt.",
+    "area": "IT",
+    "grundroller": [
+      "it"
+    ],
+    "brancher": [
+      "it-software"
+    ],
+    "stillinger": [
+      "it-software--udvikler"
+    ],
+    "url": "https://www.youtube.com/watch?v=6eBSHbLKuN0",
+    "meta": "YouTube · Anthropic · engelsk · 28 min · 2025",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-code-dansk-moselstudio",
+    "kind": "YouTube",
+    "t": "Claude Code på dansk: kom i gang",
+    "d": "Dansk introduktion til Claude Code med prompts, CLAUDE.md og test.",
+    "area": "IT",
+    "grundroller": [
+      "it"
+    ],
+    "brancher": [
+      "it-software",
+      "marketing"
+    ],
+    "stillinger": [
+      "marketing--webudvikler"
+    ],
+    "url": "https://www.youtube.com/watch?v=9oH6rDkVfQw",
+    "meta": "YouTube · Moselstudio · dansk · 14 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-m365-copilot-jura-workday",
+    "kind": "YouTube",
+    "t": "Microsoft 365 Copilot i juridisk arbejde",
+    "d": "Microsoft følger en jurists dag med kontrakter, research og mails.",
+    "area": "Jura",
+    "grundroller": [
+      "jura"
+    ],
+    "brancher": [
+      "advokat"
+    ],
+    "url": "https://www.youtube.com/watch?v=6iLRtQcpkVc",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 7 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-copilot-for-legal",
+    "kind": "YouTube",
+    "t": "Copilot til jurister",
+    "d": "Microsofts præsentation af Copilot-funktioner målrettet juridiske opgaver.",
+    "area": "Jura",
+    "grundroller": [
+      "jura"
+    ],
+    "brancher": [
+      "advokat",
+      "offentlig"
+    ],
+    "url": "https://www.youtube.com/watch?v=UiqHNdRkfWI",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 2 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-claude-cowork-juridiske-teams",
+    "kind": "YouTube",
+    "t": "Claude for juridiske teams",
+    "d": "Claudes egen video om kontraktgennemgang og juridiske arbejdsgange.",
+    "area": "Jura",
+    "grundroller": [
+      "jura"
+    ],
+    "brancher": [
+      "advokat"
+    ],
+    "stillinger": [
+      "advokat--advokat"
+    ],
+    "url": "https://www.youtube.com/watch?v=EPUg9pmfPk0",
+    "meta": "YouTube · Claude · engelsk · 3 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-chatgpt-advokater-styrker-svagheder",
+    "kind": "YouTube",
+    "t": "ChatGPT for advokater: hvad virker, og hvad gør ikke",
+    "d": "Ærlig gennemgang af ChatGPT's styrker og faldgruber i juridisk arbejde.",
+    "area": "Jura",
+    "grundroller": [
+      "jura"
+    ],
+    "brancher": [
+      "advokat"
+    ],
+    "stillinger": [
+      "advokat--advokat"
+    ],
+    "url": "https://www.youtube.com/watch?v=GL9HLNRGyNI",
+    "meta": "YouTube · Liam Barnes · engelsk · 23 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-mlaw-ai-advokatbranchen",
+    "kind": "YouTube",
+    "t": "AI i advokatbranchen: muligheder og faldgruber",
+    "d": "Dansk advokatfirma om, hvordan AI kan bruges ansvarligt i advokatarbejdet.",
+    "area": "Jura",
+    "grundroller": [
+      "jura",
+      "leder"
+    ],
+    "brancher": [
+      "advokat"
+    ],
+    "stillinger": [
+      "advokat--partner"
+    ],
+    "url": "https://www.youtube.com/watch?v=vqjyY5aA6FY",
+    "meta": "YouTube · MLAW - Mieritz Advokatfirma · dansk · 1 t 6 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-chatgpt-dataanalyse-jeff-su",
+    "kind": "YouTube",
+    "t": "Dataanalyse med ChatGPT på 12 minutter",
+    "d": "Jeff Su viser, hvordan du får overblik over et datasæt og laver grafer med ChatGPT.",
+    "area": "Data",
+    "grundroller": [
+      "analyse"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=FKLr3ft8ea0",
+    "meta": "YouTube · Jeff Su · engelsk · 12 min · 2025",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-claude-excel-kevin-stratvert",
+    "kind": "YouTube",
+    "t": "Claude i Excel trin for trin",
+    "d": "Kevin Stratvert viser, hvordan Claude bygger og forklarer regneark direkte i Excel.",
+    "area": "Data",
+    "grundroller": [
+      "analyse",
+      "oekonomi"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=9OsKjq_rVXc",
+    "meta": "YouTube · Kevin Stratvert · engelsk · 9 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-copilot-excel-kevin-stratvert",
+    "kind": "YouTube",
+    "t": "Copilot i Excel: komplet guide",
+    "d": "Gennemgang af formler, analyser og diagrammer med Copilot i Excel.",
+    "area": "Data",
+    "grundroller": [
+      "analyse",
+      "oekonomi"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=KXqR6VuPBlk",
+    "meta": "YouTube · Kevin Stratvert · engelsk · 16 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-prompts-strategikonsulent",
+    "kind": "YouTube",
+    "t": "5 prompts der får dig til at tænke som en strategikonsulent",
+    "d": "Strukturerede prompts til problemanalyse og anbefalinger i rådgivningsopgaver.",
+    "area": "Strategi",
+    "grundroller": [
+      "analyse"
+    ],
+    "brancher": [
+      "raadgivning"
+    ],
+    "stillinger": [
+      "raadgivning--konsulent"
+    ],
+    "url": "https://www.youtube.com/watch?v=sHPTK-uh530",
+    "meta": "YouTube · Dan Galletta · engelsk · 11 min · 2025",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-claude-powerpoint-konsulent",
+    "kind": "YouTube",
+    "t": "Tidligere McKinsey-konsulent tester Claude i PowerPoint",
+    "d": "En erfaren konsulent vurderer Claudes slides op mod konsulentstandard.",
+    "area": "Præsentationer",
+    "grundroller": [
+      "analyse"
+    ],
+    "brancher": [
+      "raadgivning"
+    ],
+    "stillinger": [
+      "raadgivning--analytiker"
+    ],
+    "url": "https://www.youtube.com/watch?v=0EKUBCCOlxc",
+    "meta": "YouTube · Firm Learning · engelsk · 15 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-copilot-indkoeber-dag",
+    "kind": "YouTube",
+    "t": "En indkøbers dag med AI",
+    "d": "Microsoft viser en indkøbers arbejdsdag med Copilot til leverandører og aftaler.",
+    "area": "Indkøb",
+    "grundroller": [
+      "indkoeb"
+    ],
+    "brancher": [
+      "engroshandel",
+      "industri"
+    ],
+    "stillinger": [
+      "engroshandel--indkoeber",
+      "industri--indkoeber"
+    ],
+    "url": "https://www.youtube.com/watch?v=JlboecG78zs",
+    "meta": "YouTube · Microsoft Industry Solutions Delivery · engelsk · 5 min · 2024",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-ibm-ai-indkoeb",
+    "kind": "YouTube",
+    "t": "AI i indkøb: sourcing, kontrakter og leverandører",
+    "d": "IBM forklarer, hvor AI hjælper i indkøbsprocessen fra sourcing til kontrakt.",
+    "area": "Indkøb",
+    "grundroller": [
+      "indkoeb"
+    ],
+    "brancher": [
+      "engroshandel",
+      "industri",
+      "haandvaerk"
+    ],
+    "stillinger": [
+      "haandvaerk--indkoeber"
+    ],
+    "url": "https://www.youtube.com/watch?v=0BH56EBEk28",
+    "meta": "YouTube · IBM · engelsk · 9 min · 2025",
+    "tools": []
+  },
+  {
+    "id": "y-m365-copilot-drift-workday",
+    "kind": "YouTube",
+    "t": "Microsoft 365 Copilot i drift og operations",
+    "d": "Microsoft følger en driftsmedarbejder gennem planlægning, rapporter og opfølgning.",
+    "area": "Logistik",
+    "grundroller": [
+      "logistik"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=RlOjsBoq81A",
+    "meta": "YouTube · Microsoft Copilot · engelsk · 7 min · 2024",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-ibm-ai-forsyningskaeder",
+    "kind": "YouTube",
+    "t": "Sæt AI i arbejde i forsyningskæden",
+    "d": "IBM forklarer, hvordan AI hjælper med planlægning og overblik i forsyningskæden.",
+    "area": "Logistik",
+    "grundroller": [
+      "logistik",
+      "indkoeb"
+    ],
+    "brancher": [
+      "transport",
+      "engroshandel",
+      "industri"
+    ],
+    "stillinger": [
+      "industri--produktionsplanlaegger"
+    ],
+    "url": "https://www.youtube.com/watch?v=dUWd2IFPQrM",
+    "meta": "YouTube · IBM · engelsk · 11 min · 2025",
+    "tools": []
+  },
+  {
+    "id": "y-fragtformidlere-ai",
+    "kind": "YouTube",
+    "t": "Sådan arbejder fragtformidlere hurtigere med AI",
+    "d": "Podcast fra branchen om AI til tilbud, opfølgning og kundekontakt i transport.",
+    "area": "Logistik",
+    "grundroller": [
+      "logistik",
+      "saelger"
+    ],
+    "brancher": [
+      "transport"
+    ],
+    "stillinger": [
+      "transport--speditoer",
+      "transport--disponent-trafikplanlaegger"
+    ],
+    "url": "https://www.youtube.com/watch?v=ZhT7qv1Yr3k",
+    "meta": "YouTube · Freight 360 · engelsk · 44 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-scania-chatgpt",
+    "kind": "YouTube",
+    "t": "Scania effektiviserer arbejdet med ChatGPT",
+    "d": "OpenAI-case om, hvordan Scania bruger ChatGPT på tværs af medarbejderne.",
+    "area": "Ledelse",
+    "grundroller": [
+      "leder",
+      "logistik"
+    ],
+    "brancher": [
+      "transport",
+      "industri"
+    ],
+    "stillinger": [
+      "transport--direktoer",
+      "industri--direktoer"
+    ],
+    "url": "https://www.youtube.com/watch?v=0luMwmnvRuQ",
+    "meta": "YouTube · OpenAI · engelsk · 2 min · 2025",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-daugaard-ai-logistik",
+    "kind": "YouTube",
+    "t": "Daugaard gentænker logistikken med AI",
+    "d": "Kort dansk case om en transportvirksomhed, der bruger AI på tværs af landegrænser.",
+    "area": "Logistik",
+    "grundroller": [
+      "logistik",
+      "leder"
+    ],
+    "brancher": [
+      "transport"
+    ],
+    "url": "https://www.youtube.com/watch?v=rfU0kVq_FQc",
+    "meta": "YouTube · IndustriensFond · dansk · 2 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-agco-copilot-studio",
+    "kind": "YouTube",
+    "t": "AGCO bruger AI-agenter i produktionen",
+    "d": "Microsoft-case om en producent, der bruger Copilot-agenter i arbejdsgangene.",
+    "area": "Produktion",
+    "grundroller": [
+      "teknik",
+      "leder"
+    ],
+    "brancher": [
+      "industri"
+    ],
+    "url": "https://www.youtube.com/watch?v=6BPEWtfMlXA",
+    "meta": "YouTube · Microsoft Power Platform · engelsk · 2 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-chatgpt-prompts-ingenioerer",
+    "kind": "YouTube",
+    "t": "10 ChatGPT-prompts for ingeniører",
+    "d": "Prompts der sparer tid på rapporter, beregninger og tekniske notater.",
+    "area": "Teknik",
+    "grundroller": [
+      "teknik"
+    ],
+    "brancher": [
+      "industri",
+      "energi",
+      "arkitekt-ingenioer"
+    ],
+    "stillinger": [
+      "energi--ingenioer"
+    ],
+    "url": "https://www.youtube.com/watch?v=qHLtoNiwx4U",
+    "meta": "YouTube · The Revenue Ready Engineer · engelsk · 20 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-claude-byggeri-josh-turner",
+    "kind": "YouTube",
+    "t": "Claude i byggeriet: hvad virker, og hvad gør ikke",
+    "d": "Ærlig gennemgang af Claude til tilbud, dokumenter og byggesager.",
+    "area": "Byggeri",
+    "grundroller": [
+      "projektleder",
+      "teknik"
+    ],
+    "brancher": [
+      "haandvaerk"
+    ],
+    "stillinger": [
+      "haandvaerk--projektleder"
+    ],
+    "url": "https://www.youtube.com/watch?v=DQwlMX27E6k",
+    "meta": "YouTube · Josh Turner | Construction AI · engelsk · 11 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-chatgpt-tegninger-gennemgang",
+    "kind": "YouTube",
+    "t": "Gennemgå byggetegninger med ChatGPT",
+    "d": "Kort demo af, hvordan ChatGPT hjælper med at gennemgå og spørge ind til tegninger.",
+    "area": "Byggeri",
+    "grundroller": [
+      "teknik",
+      "projektleder"
+    ],
+    "brancher": [
+      "arkitekt-ingenioer",
+      "haandvaerk"
+    ],
+    "stillinger": [
+      "arkitekt-ingenioer--byggeleder"
+    ],
+    "url": "https://www.youtube.com/watch?v=GZwCy2uZAAU",
+    "meta": "YouTube · The Modern Engineer · engelsk · 4 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-konstruktoerer-ai-forkert",
+    "kind": "YouTube",
+    "t": "Sådan bør ingeniører bruge AI",
+    "d": "En konstruktionsingeniør viser typiske fejl og bedre måder at bruge AI på.",
+    "area": "Teknik",
+    "grundroller": [
+      "teknik"
+    ],
+    "brancher": [
+      "arkitekt-ingenioer"
+    ],
+    "stillinger": [
+      "arkitekt-ingenioer--ingenioer"
+    ],
+    "url": "https://www.youtube.com/watch?v=6T-PqBk8bmI",
+    "meta": "YouTube · Brendan Hasty · engelsk · 12 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-ai-for-arkitekter-2026",
+    "kind": "YouTube",
+    "t": "Sådan bruger en arkitekt AI i praksis",
+    "d": "En arkitekt viser sine faktiske AI-arbejdsgange fra skitse til projektmateriale.",
+    "area": "Design",
+    "grundroller": [
+      "design"
+    ],
+    "brancher": [
+      "arkitekt-ingenioer"
+    ],
+    "stillinger": [
+      "arkitekt-ingenioer--arkitekt"
+    ],
+    "url": "https://www.youtube.com/watch?v=ojcWIL1pgz4",
+    "meta": "YouTube · Architect Russell · engelsk · 13 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-contech-ai-fremtidens-byggeri",
+    "kind": "YouTube",
+    "t": "AI i fremtidens byggeri",
+    "d": "Dansk oplæg fra ConTech Lab om, hvordan AI ændrer byggebranchen.",
+    "area": "Byggeri",
+    "grundroller": [
+      "leder",
+      "projektleder"
+    ],
+    "brancher": [
+      "haandvaerk",
+      "arkitekt-ingenioer"
+    ],
+    "stillinger": [
+      "haandvaerk--mester-ejer"
+    ],
+    "url": "https://www.youtube.com/watch?v=LFsItl0Vj8Y",
+    "meta": "YouTube · ConTech Lab · dansk · 23 min · 2025",
+    "tools": []
+  },
+  {
+    "id": "y-molio-webinar-ai-byggeriet",
+    "kind": "YouTube",
+    "t": "Webinar: AI i byggeriet (Molio)",
+    "d": "Molio, byggeriets videnscenter, gennemgår muligheder og faldgruber ved AI.",
+    "area": "Byggeri",
+    "grundroller": [
+      "projektleder",
+      "teknik"
+    ],
+    "brancher": [
+      "haandvaerk",
+      "arkitekt-ingenioer"
+    ],
+    "stillinger": [
+      "arkitekt-ingenioer--tegner-bim-koordinator"
+    ],
+    "url": "https://www.youtube.com/watch?v=lNv8VfbvKOU",
+    "meta": "YouTube · Molio Youtube · dansk · 1 t 2 min · 2024",
+    "tools": []
+  },
+  {
+    "id": "y-chatgpt-ejendomsmaeglere-openai",
+    "kind": "YouTube",
+    "t": "ChatGPT til ejendomsmæglere",
+    "d": "OpenAI's korte præsentation af ChatGPT målrettet ejendomshandel.",
+    "area": "Ejendom",
+    "grundroller": [
+      "saelger"
+    ],
+    "brancher": [
+      "ejendom"
+    ],
+    "stillinger": [
+      "ejendom--ejendomsmaegler"
+    ],
+    "url": "https://www.youtube.com/watch?v=5dsbNngehvs",
+    "meta": "YouTube · OpenAI · engelsk · 1 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-chatgpt-guide-maeglere",
+    "kind": "YouTube",
+    "t": "ChatGPT-guide for ejendomsmæglere",
+    "d": "Konkrete eksempler på boligtekster, kundemails og opfølgning for mæglere.",
+    "area": "Ejendom",
+    "grundroller": [
+      "saelger"
+    ],
+    "brancher": [
+      "ejendom"
+    ],
+    "stillinger": [
+      "ejendom--ejendomsmaegler",
+      "ejendom--udlejningskonsulent"
+    ],
+    "url": "https://www.youtube.com/watch?v=00Iso_KglTY",
+    "meta": "YouTube · Mike Sherrard · engelsk · 9 min · 2025",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-claude-ejendomsadministration",
+    "kind": "YouTube",
+    "t": "Claude i ejendomsadministration",
+    "d": "En ejendomsadministrator viser, hvordan Claude hjælper med lejersager og dokumenter.",
+    "area": "Ejendom",
+    "grundroller": [
+      "administration",
+      "kundeservice"
+    ],
+    "brancher": [
+      "ejendom"
+    ],
+    "stillinger": [
+      "ejendom--ejendomsadministrator",
+      "ejendom--kundeservice-lejere"
+    ],
+    "url": "https://www.youtube.com/watch?v=2IyTPI2neRw",
+    "meta": "YouTube · Peter Lohmann · engelsk · 21 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-claude-nonprofits-fundraising",
+    "kind": "YouTube",
+    "t": "Claude for foreninger og organisationer",
+    "d": "Sådan sparer organisationer tid på ansøgninger og medlemskommunikation med Claude.",
+    "area": "Organisation",
+    "grundroller": [
+      "kommunikation",
+      "analyse"
+    ],
+    "brancher": [
+      "organisationer"
+    ],
+    "stillinger": [
+      "organisationer--konsulent-raadgiver"
+    ],
+    "url": "https://www.youtube.com/watch?v=YGRD7dqsYFk",
+    "meta": "YouTube · Joanne Toller - Fundraising Coach · engelsk · 7 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-chatgpt-fondsansoegninger",
+    "kind": "YouTube",
+    "t": "Skriv fondsansøgninger med ChatGPT",
+    "d": "Prompts og fremgangsmåde til hurtigere og bedre fondsansøgninger.",
+    "area": "Organisation",
+    "grundroller": [
+      "kommunikation",
+      "projektleder"
+    ],
+    "brancher": [
+      "organisationer"
+    ],
+    "stillinger": [
+      "organisationer--projektleder"
+    ],
+    "url": "https://www.youtube.com/watch?v=CoR0ZqyiUPM",
+    "meta": "YouTube · Joanne Toller - Fundraising Coach · engelsk · 9 min · 2025",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-globeteam-ai-copilot-kommuner",
+    "kind": "YouTube",
+    "t": "AI og Copilot i kommuner",
+    "d": "Dansk webinar om erfaringer med Copilot og AI i den kommunale administration.",
+    "area": "Offentlig",
+    "grundroller": [
+      "administration",
+      "leder"
+    ],
+    "brancher": [
+      "offentlig"
+    ],
+    "stillinger": [
+      "offentlig--sagsbehandler",
+      "offentlig--chef-leder"
+    ],
+    "url": "https://www.youtube.com/watch?v=ux3RclIlraM",
+    "meta": "YouTube · Globeteam A/S · dansk · 1 t 46 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-rockwool-tillid-ai-offentlig",
+    "kind": "YouTube",
+    "t": "Tillid, når AI flytter ind i det offentlige",
+    "d": "ROCKWOOL Fonden om borgernes tillid og ansvarlig brug af AI i offentlig sektor.",
+    "area": "Offentlig",
+    "grundroller": [
+      "leder",
+      "jura"
+    ],
+    "brancher": [
+      "offentlig"
+    ],
+    "stillinger": [
+      "offentlig--jurist"
+    ],
+    "url": "https://www.youtube.com/watch?v=Bz_pAqHTejo",
+    "meta": "YouTube · ROCKWOOL Fonden · dansk · 39 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-m365-copilot-energi",
+    "kind": "YouTube",
+    "t": "Microsoft 365 Copilot i energisektoren",
+    "d": "Webinar om konkrete Copilot-eksempler for energi- og forsyningsvirksomheder.",
+    "area": "Energi",
+    "grundroller": [
+      "leder",
+      "projektleder"
+    ],
+    "brancher": [
+      "energi"
+    ],
+    "stillinger": [
+      "energi--direktoer",
+      "energi--projektleder"
+    ],
+    "url": "https://www.youtube.com/watch?v=f8W26B0_Snk",
+    "meta": "YouTube · Valorem Reply · engelsk · 56 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-dragon-copilot-overblik",
+    "kind": "YouTube",
+    "t": "Dragon Copilot til klinikere: overblik",
+    "d": "Microsoft for Healthcare viser AI-hjælp til journalnotater og dokumentation.",
+    "area": "Sundhed",
+    "grundroller": [
+      "sundhed"
+    ],
+    "brancher": [
+      "sundhed"
+    ],
+    "stillinger": [
+      "sundhed--laege"
+    ],
+    "url": "https://www.youtube.com/watch?v=ALK-1XtwkNs",
+    "meta": "YouTube · Microsoft for Healthcare · engelsk · 3 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-dragon-copilot-sygeplejersker",
+    "kind": "YouTube",
+    "t": "Dragon Copilot til sygeplejersker",
+    "d": "Kort video om, hvordan sygeplejersker sparer tid på dokumentation.",
+    "area": "Sundhed",
+    "grundroller": [
+      "sundhed"
+    ],
+    "brancher": [
+      "sundhed"
+    ],
+    "stillinger": [
+      "sundhed--sygeplejerske"
+    ],
+    "url": "https://www.youtube.com/watch?v=Trsbkcga5b8",
+    "meta": "YouTube · Microsoft for Healthcare · engelsk · 1 min · 2025",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-chatgpt-fysioterapi",
+    "kind": "YouTube",
+    "t": "ChatGPT og AI i fysioterapi",
+    "d": "En erfaren fysioterapeut viser, hvor AI hjælper i klinikken, og hvor det ikke gør.",
+    "area": "Sundhed",
+    "grundroller": [
+      "sundhed"
+    ],
+    "brancher": [
+      "sundhed"
+    ],
+    "stillinger": [
+      "sundhed--fysioterapeut"
+    ],
+    "url": "https://www.youtube.com/watch?v=aA6H3lZc3p4",
+    "meta": "YouTube · Mike Reinold · engelsk · 20 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-ai-tandlaeger-praksis",
+    "kind": "YouTube",
+    "t": "Praktisk AI i tandlægepraksis",
+    "d": "Podcast for tandlæger om konkrete måder at spare tid med AI i klinikken.",
+    "area": "Sundhed",
+    "grundroller": [
+      "sundhed",
+      "leder"
+    ],
+    "brancher": [
+      "sundhed"
+    ],
+    "stillinger": [
+      "sundhed--tandlaege",
+      "sundhed--praksisejer"
+    ],
+    "url": "https://www.youtube.com/watch?v=cmin0h7GNyE",
+    "meta": "YouTube · Jaz Gulati - Protrusive Dental Podcast · engelsk · 1 t 10 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-chatgpt-oversaetter-patient-laege",
+    "kind": "YouTube",
+    "t": "ChatGPT som tolk mellem patient og læge",
+    "d": "Dansk demo af ChatGPT som oversætter i en samtale – husk: aldrig patientdata i AI.",
+    "area": "Sundhed",
+    "grundroller": [
+      "sundhed"
+    ],
+    "brancher": [
+      "sundhed"
+    ],
+    "stillinger": [
+      "sundhed--laege"
+    ],
+    "url": "https://www.youtube.com/watch?v=JTpTBpKlRgE",
+    "meta": "YouTube · Dr. Pihl - digital sundhed // digital health · dansk · 5 min · 2024",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-claude-for-teachers",
+    "kind": "YouTube",
+    "t": "Planlæg undervisning smartere med Claude",
+    "d": "Claudes egen video om forberedelse af forløb og materialer til undervisning.",
+    "area": "Undervisning",
+    "grundroller": [
+      "undervisning"
+    ],
+    "brancher": [
+      "undervisning"
+    ],
+    "stillinger": [
+      "undervisning--laerer-underviser"
+    ],
+    "url": "https://www.youtube.com/watch?v=V-OOEC5RNaQ",
+    "meta": "YouTube · Claude · engelsk · 3 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-copilot-study-learn-agent",
+    "kind": "YouTube",
+    "t": "Study and Learn-agenten i Copilot",
+    "d": "Microsoft Education viser, hvordan Copilot kan bruges til læring og vejledning.",
+    "area": "Undervisning",
+    "grundroller": [
+      "undervisning"
+    ],
+    "brancher": [
+      "undervisning"
+    ],
+    "stillinger": [
+      "undervisning--studievejleder"
+    ],
+    "url": "https://www.youtube.com/watch?v=w3w8Qks9N7c",
+    "meta": "YouTube · Microsoft Education · engelsk · 14 min · 2026",
+    "tools": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "y-chatgpt-laerere-7-prompts",
+    "kind": "YouTube",
+    "t": "ChatGPT for lærere: 7 prompts der sparer tid",
+    "d": "Konkrete prompts til forberedelse, differentiering og feedback.",
+    "area": "Undervisning",
+    "grundroller": [
+      "undervisning"
+    ],
+    "brancher": [
+      "undervisning"
+    ],
+    "stillinger": [
+      "undervisning--laerer-underviser"
+    ],
+    "url": "https://www.youtube.com/watch?v=RdKAq1FLmME",
+    "meta": "YouTube · Teachers Tech · engelsk · 8 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  {
+    "id": "y-ai-elevers-laering-forskning",
+    "kind": "YouTube",
+    "t": "Brug AI til at øge elevernes læring",
+    "d": "Dansk gennemgang af, hvad forskningen siger om AI og læring.",
+    "area": "Undervisning",
+    "grundroller": [
+      "undervisning"
+    ],
+    "brancher": [
+      "undervisning"
+    ],
+    "url": "https://www.youtube.com/watch?v=4OGHksX4OyY",
+    "meta": "YouTube · BrianHS · dansk · 15 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-systime-ai-haandbogen",
+    "kind": "YouTube",
+    "t": "AI-håndbogen (Systime-webinar)",
+    "d": "Dansk webinar fra Systime om AI i undervisningen og på uddannelsesinstitutioner.",
+    "area": "Undervisning",
+    "grundroller": [
+      "undervisning",
+      "leder"
+    ],
+    "brancher": [
+      "undervisning"
+    ],
+    "stillinger": [
+      "undervisning--leder-rektor"
+    ],
+    "url": "https://www.youtube.com/watch?v=kK_aHu7grLY",
+    "meta": "YouTube · Systime · dansk · 1 t 3 min · 2026",
+    "tools": []
+  },
+  {
+    "id": "y-ai-grafisk-design-workflow",
+    "kind": "YouTube",
+    "t": "AI i grafisk designarbejde",
+    "d": "Satori Graphics viser, hvordan en designer bruger AI i hele arbejdsgangen.",
+    "area": "Design",
+    "grundroller": [
+      "design"
+    ],
+    "brancher": [
+      "marketing",
+      "medier"
+    ],
+    "stillinger": [
+      "marketing--grafisk-designer",
+      "medier--grafiker"
+    ],
+    "url": "https://www.youtube.com/watch?v=WpkOJ-4sTlw",
+    "meta": "YouTube · Satori Graphics · engelsk · 12 min · 2025",
+    "tools": []
+  },
+  {
+    "id": "y-claude-cowork-kreativ-strateg",
+    "kind": "YouTube",
+    "t": "Claude Cowork for kreative strateger",
+    "d": "En kreativ strateg viser research, briefs og idéudvikling med Claude.",
+    "area": "Design",
+    "grundroller": [
+      "design",
+      "marketing"
+    ],
+    "brancher": [
+      "marketing"
+    ],
+    "stillinger": [
+      "marketing--tekstforfatter",
+      "marketing--strateg"
+    ],
+    "url": "https://www.youtube.com/watch?v=UGiN8aVy2l8",
+    "meta": "YouTube · Dara Denney · engelsk · 16 min · 2026",
+    "tools": [
+      "claude"
+    ]
+  },
+  {
+    "id": "y-canva-chatgpt-dansk",
+    "kind": "YouTube",
+    "t": "Canva og ChatGPT: lav design med AI",
+    "d": "Dansk guide til at kombinere ChatGPT og Canva til hurtigt grafisk materiale.",
+    "area": "Design",
+    "grundroller": [
+      "design",
+      "marketing"
+    ],
+    "brancher": [],
+    "url": "https://www.youtube.com/watch?v=NXxngW4udFU",
+    "meta": "YouTube · Canva Designfans · dansk · 8 min · 2026",
+    "tools": [
+      "chatgpt"
+    ]
+  }
+]

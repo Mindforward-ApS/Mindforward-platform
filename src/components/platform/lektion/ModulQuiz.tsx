@@ -12,7 +12,7 @@ import type { AnswerLessonResult } from "@/app/(learner)/forloeb/actions";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
-const CARD = "rounded-[18px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const POINTS_PER = 10;
 
 export interface QuizData {
@@ -95,7 +95,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
       <div className="flex flex-col gap-4 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
         <Crumbs d={d} last="Resultat" />
         <header className="flex shrink-0 flex-col items-center text-center">
-          <span className="grid size-[72px] place-items-center rounded-[24px] text-pf-white shadow-[0_14px_30px_-12px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><CheckIcon size={34} weight="bold" /></span>
+          <span className="grid size-[72px] place-items-center rounded-[10px] text-pf-white shadow-[0_14px_30px_-12px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><CheckIcon size={34} weight="bold" /></span>
           <h1 className="mt-4 text-[38px] font-extrabold leading-tight tracking-[-0.03em]">Du har gennemført quizzen!</h1>
           <p className="mt-1 text-[15.5px] text-heading/70">{correct === total ? "Flot arbejde! Du har vist, at du har forstået de vigtigste pointer i modulet." : "Godt gået! Du kan altid gå tilbage til lektionerne og tage quizzen igen."}</p>
         </header>
@@ -105,17 +105,17 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
           <div className="flex flex-col items-center justify-center gap-1"><b className="text-[20px] font-bold">{allDone ? "Modul gennemført" : `${goals.filter((g) => g.ok).length} af ${total} lektioner`}</b><span className="text-[13px] text-heading/60">{allDone ? "Alle lektioner er bestået" : "Svar rigtigt på resten for at bestå"}</span></div>
         </section>
         {d.tryIt && (
-          <section className="relative grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_380px] items-center gap-8 overflow-hidden rounded-[22px] bg-[#fff3ea] p-8">
+          <section className="relative grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_380px] items-center gap-8 overflow-hidden rounded-[10px] bg-[#fff3ea] p-8">
             <div>
               <p className="inline-flex rounded-full bg-pf-white px-3 py-1 text-[13px] font-semibold">Prøv det i praksis</p>
               <h2 className="mt-3 text-[32px] font-extrabold leading-tight tracking-[-0.025em]">Har du lyst til at teste det af?</h2>
               <p className="mt-2 max-w-[560px] text-[15px] leading-relaxed text-heading/75">{d.tryIt.text}</p>
               <div className="mt-5 flex gap-3">
-                {d.tryIt.href ? <Link href={d.tryIt.href} className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE }}>Start øvelsen<ArrowRightIcon size={15} weight="bold" /></Link> : null}
-                <Link href={d.courseHref} className="inline-flex h-11 items-center rounded-full border border-[#141416]/20 bg-pf-white px-6 text-[14px] font-semibold hover:bg-[#f7f7f8]">{d.tryIt.href ? "Spring over" : "Tilbage til forløbet"}</Link>
+                {d.tryIt.href ? <Link href={d.tryIt.href} className="inline-flex h-11 items-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white" style={{ background: ORANGE }}>Start øvelsen<ArrowRightIcon size={15} weight="bold" /></Link> : null}
+                <Link href={d.courseHref} className="inline-flex h-11 items-center rounded-[8px] border border-[#141416]/20 bg-pf-white px-6 text-[14px] font-semibold hover:bg-[#f7f7f8]">{d.tryIt.href ? "Spring over" : "Tilbage til forløbet"}</Link>
               </div>
             </div>
-            <div className="relative h-full min-h-[200px] overflow-hidden rounded-[22px]"><Image src={d.cover} alt="" fill sizes="380px" className="object-cover" /></div>
+            <div className="relative h-full min-h-[200px] overflow-hidden rounded-[10px]"><Image src={d.cover} alt="" fill sizes="380px" className="object-cover" /></div>
           </section>
         )}
       </div>
@@ -131,7 +131,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
         <div className="flex min-h-0 flex-col gap-4">
           <header className="flex shrink-0 items-center gap-4">
             <div>
-              <p className="text-[14px] font-bold text-[#d9541e]">Quiz</p>
+              <p className="text-[14px] font-bold text-heading/60">Quiz</p>
               <h1 className="text-[30px] font-extrabold leading-tight tracking-[-0.025em]">Modul {d.module.nr}: {d.module.title}</h1>
               <p className="mt-0.5 text-[14.5px] text-heading/70">Test din viden og se, hvor godt du har forstået lektionerne i modulet.</p>
             </div>
@@ -148,7 +148,7 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
                 const on = picked[i] === n;
                 return (
                   <li key={o}>
-                    <button type="button" onClick={() => pick(n)} disabled={solved(i) || pending} aria-pressed={on} className={`flex w-full items-center gap-4 rounded-[14px] border px-5 py-3.5 text-left text-[15px] transition ${on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"} disabled:cursor-default`}>
+                    <button type="button" onClick={() => pick(n)} disabled={solved(i) || pending} aria-pressed={on} className={`flex w-full items-center gap-4 rounded-[10px] border px-5 py-3.5 text-left text-[15px] transition ${on ? "border-[#141416]/35 bg-[#f4f4f6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"} disabled:cursor-default`}>
                       <span className={`grid size-5 shrink-0 place-items-center rounded-full ${on ? "" : "border-[1.5px] border-[#141416]/25"}`} style={on ? { background: ORANGE } : undefined}>{on && <span className="size-2 rounded-full bg-pf-white" />}</span>
                       {o}
                     </button>
@@ -157,14 +157,14 @@ export function ModulQuiz({ d, answer }: { d: QuizData; answer: (lessonSlug: str
               })}
             </ul>
             {r !== undefined && (
-              <div role="status" className={`mt-4 rounded-[14px] px-5 py-4 ${r ? "bg-[#fff3ea]" : "bg-[#f3f3f5]"}`}>
+              <div role="status" className={`mt-4 rounded-[10px] px-5 py-4 ${r ? "bg-[#fff3ea]" : "bg-[#f3f3f5]"}`}>
                 <b className="text-[16px] font-semibold">{r ? "Korrekt!" : "Ikke helt."}</b>
                 <p className="mt-0.5 text-[14px] text-heading/75">{r ? `Lektionen "${q.lessonTitle}" er nu markeret som gennemført.` : "Prøv et af de andre svar."}</p>
               </div>
             )}
             <div className="mt-auto flex items-center justify-between pt-5">
-              {i > 0 ? <button type="button" onClick={() => setI(i - 1)} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" />Forrige spørgsmål</button> : <span />}
-              <button type="button" onClick={() => (isLast ? setDone(true) : setI(i + 1))} disabled={!solved(i)} className="inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-semibold text-pf-white transition disabled:opacity-45" style={{ background: ORANGE }}>{isLast ? "Se resultat" : "Næste spørgsmål"}<ArrowRightIcon size={15} weight="bold" /></button>
+              {i > 0 ? <button type="button" onClick={() => setI(i - 1)} className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-5 text-[14px] font-semibold hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" />Forrige spørgsmål</button> : <span />}
+              <button type="button" onClick={() => (isLast ? setDone(true) : setI(i + 1))} disabled={!solved(i)} className="inline-flex h-11 items-center gap-2 rounded-[8px] px-6 text-[14px] font-semibold text-pf-white transition disabled:opacity-45" style={{ background: ORANGE }}>{isLast ? "Se resultat" : "Næste spørgsmål"}<ArrowRightIcon size={15} weight="bold" /></button>
             </div>
           </section>
         </div>

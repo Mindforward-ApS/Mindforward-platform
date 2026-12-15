@@ -24,7 +24,7 @@ export function Panel({
   "aria-label"?: string;
 }) {
   return (
-    <Tag className={cx("flex flex-col gap-4 rounded-card border border-line bg-surface p-6 sm:px-7 sm:py-6.5", className)} {...rest}>
+    <Tag className={cx("flex flex-col gap-4 rounded-[10px] border border-line bg-surface p-6 sm:px-7 sm:py-6.5", className)} {...rest}>
       {(title || actions) && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           {title && <h2 className="text-[1.125rem] leading-snug font-semibold tracking-[-0.01em] text-ink">{title}</h2>}
@@ -40,7 +40,7 @@ export function Panel({
 export function HeroCard({ children, aside, className, ...rest }: { children: ReactNode; aside?: ReactNode; className?: string; "data-testid"?: string }) {
   return (
     <section
-      className={cx("mf-hero grid min-w-0 grid-cols-1 gap-6 overflow-hidden rounded-card p-6 sm:px-7.5 sm:py-7 md:min-h-[14.5rem]", aside ? "md:grid-cols-[minmax(0,1fr)_auto]" : "", className)}
+      className={cx("mf-hero grid min-w-0 grid-cols-1 gap-6 overflow-hidden rounded-[10px] p-6 sm:px-7.5 sm:py-7 md:min-h-[14.5rem]", aside ? "md:grid-cols-[minmax(0,1fr)_auto]" : "", className)}
       {...rest}
     >
       <div className="flex min-w-0 flex-col">{children}</div>
@@ -89,7 +89,7 @@ export function HeroPills({ items, label }: { items: ReactNode[]; label: string 
   return (
     <ul aria-label={label} className="flex flex-col gap-2.5 md:w-[17rem]">
       {items.map((g, i) => (
-        <li key={i} className="flex items-start gap-2.5 rounded-xl border border-hero-pill-line bg-hero-pill px-4 py-2.5 text-body-sm text-on-hero">
+        <li key={i} className="flex items-start gap-2.5 rounded-[10px] border border-hero-pill-line bg-hero-pill px-4 py-2.5 text-body-sm text-on-hero">
           <span aria-hidden="true" className="mt-[0.55em] size-[5px] shrink-0 rounded-full bg-on-hero" />
           <span>{g}</span>
         </li>
@@ -179,4 +179,4 @@ export function KpiRow({
 
 /** A pill-shaped link or button look (top-right actions, white with a light border). */
 export const pillClass =
-  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-5 text-label text-ink transition-colors duration-[120ms] hover:bg-sunken";
+  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[8px] border border-line bg-surface px-5 text-label text-ink transition-colors duration-[120ms] hover:bg-sunken";

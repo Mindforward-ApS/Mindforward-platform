@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz til Copilot modul 6 (Copilot i dine programmer), skrevet af Claude 15. december 2026 efter specifikationer/copilot.md. Tester hvorfor og hvornår, ikke hvor knapperne er. Skal læses af Nicholas.",
+  "lessons": {
+    "copilot-6-1": [
+      {
+        "question": "Copilot har skrevet et udkast til et svar på en klage. Hvem trykker send?",
+        "options": [
+          "Copilot, når udkastet er godt nok",
+          "Du selv, når du har tjekket udkastet",
+          "Den, der sendte klagen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot skriver udkastet. Det er dig, der tjekker og sender det, og dit navn, der står under."
+      },
+      {
+        "question": "Hvad tjekker du i udkastet, før du sender det?",
+        "options": [
+          "Navne, datoer og løfter",
+          "Kun stavefejl",
+          "Om det er langt nok"
+        ],
+        "correctIndex": 0,
+        "explanation": "Navne, datoer og løfter er det, der koster mest, hvis det er forkert. Hold dem op mod mailen og jeres filer."
+      },
+      {
+        "question": "Du har ikke licens. Kan du bruge Copilot i Outlook?",
+        "options": [
+          "Nej, Copilot i Outlook kræver altid licens",
+          "Kun på telefonen",
+          "Ja, Copilot Chat findes i sidepanelet i Outlook også uden licens"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot Chat ligger i sidepanelet i Outlook, også uden licens. Hvad der ellers virker uden licens, er ikke helt på plads."
+      }
+    ],
+    "copilot-6-2": [
+      {
+        "question": "Hvad bør en god opsummering af en lang mailtråd indeholde?",
+        "options": [
+          "Hvad tråden handler om, og hvem der venter på hvad",
+          "Alle mails i tråden, bare kortere",
+          "Et færdigt svar til alle i tråden"
+        ],
+        "correctIndex": 0,
+        "explanation": "Du skal vide, hvad sagen handler om, og hvem der venter på svar. Så ved du, hvad du skal gøre."
+      },
+      {
+        "question": "Hvornår spørger du Copilot i stedet for at søge?",
+        "options": [
+          "Når du kender emnelinjen ordret",
+          "Når du ikke kan huske afsenderen eller ordene i mailen",
+          "Aldrig. Søgning er altid bedre"
+        ],
+        "correctIndex": 1,
+        "explanation": "Søgning kræver, at du kender ordene. Copilot kan finde mailen ud fra, hvad den handler om."
+      },
+      {
+        "question": "Copilot har opsummeret en tråd, du skal svare på. Hvad skal du stadig selv læse?",
+        "options": [
+          "Ingenting. Opsummeringen er nok",
+          "Kun den første mail i tråden",
+          "Det, du skal svare på, beslutte eller love noget om"
+        ],
+        "correctIndex": 2,
+        "explanation": "Opsummeringen er et overblik. Skal du svare, beslutte eller love noget, så læs selve mailen."
+      }
+    ],
+    "copilot-6-3": [
+      {
+        "question": "Hvad skal være slået til, for at Copilot kan lave et referat af et Teams-møde?",
+        "options": [
+          "Kameraet for alle deltagere",
+          "Optagelse eller transskription",
+          "Chatten i mødet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot kan kun lave et referat, når mødet er optaget eller transskriberet."
+      },
+      {
+        "question": "Hvad gør du, før mødet bliver optaget?",
+        "options": [
+          "Siger det til deltagerne",
+          "Ingenting. Teams siger det selv",
+          "Beder IT om lov"
+        ],
+        "correctIndex": 0,
+        "explanation": "Alle skal vide, at mødet bliver optaget, før I går i gang."
+      },
+      {
+        "question": "Du har ikke licens, men skal have beslutninger og opgaver ud af et møde. Hvad gør du?",
+        "options": [
+          "Venter, til du får licens",
+          "Beder en kollega med licens om at sende referatet",
+          "Vedhæfter mødenoterne i Copilot Chat og beder om det samme"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot i Teams kræver licens. Uden licens kan du vedhæfte mødenoterne i Copilot Chat og bede om beslutninger og opgaver dér."
+      }
+    ],
+    "copilot-6-4": [
+      {
+        "question": "Hvad skal Copilot have for at skrive et godt udkast i Word?",
+        "options": [
+          "Formål, modtager, en disposition og den fil, det skal bygge på",
+          "Kun en titel",
+          "Et færdigt dokument, den kan kopiere"
+        ],
+        "correctIndex": 0,
+        "explanation": "Med formål, modtager, disposition og kilde ved Copilot, hvad udkastet skal, og hvad det skal bygge på."
+      },
+      {
+        "question": "Hvorfor retter du ét afsnit ad gangen?",
+        "options": [
+          "Fordi Copilot kun kan rette korte tekster",
+          "Så du kan se præcis, hvad der er ændret",
+          "Fordi det er billigere"
+        ],
+        "correctIndex": 1,
+        "explanation": "Retter du det hele på én gang, ændrer Copilot også det, der var fint, og du kan ikke se, hvad der er nyt."
+      },
+      {
+        "question": "Din virksomhed har over 2.000 brugere, og du har ikke licens. Hvordan får du hjælp til et dokument?",
+        "options": [
+          "Det kan du ikke",
+          "Du kopierer hele dokumentet ind i en mail til dig selv",
+          "Du vedhæfter dokumentet i Copilot Chat"
+        ],
+        "correctIndex": 2,
+        "explanation": "Uden licens kan du vedhæfte dokumentet i Copilot Chat og bede om det samme dér."
+      }
+    ],
+    "copilot-6-5": [
+      {
+        "question": "Hvorfor beder du Copilot om en formel i stedet for et tal?",
+        "options": [
+          "Fordi en formel kan du tjekke, og et tal kan du ikke",
+          "Fordi Copilot ikke kan regne",
+          "Fordi formler ser mere professionelle ud"
+        ],
+        "correctIndex": 0,
+        "explanation": "Et tal kommer uden forklaring. En formel viser, hvilke celler der regnes på, og du kan prøve den af."
+      },
+      {
+        "question": "Hvordan tjekker du en ny formel?",
+        "options": [
+          "Du beder Copilot om at tjekke den",
+          "Du prøver den på tre rækker, du kan regne i hovedet",
+          "Du ser, om resultatet ser rimeligt ud"
+        ],
+        "correctIndex": 1,
+        "explanation": "Passer formlen på tre rækker, du selv kan regne, passer den sikkert også på resten."
+      },
+      {
+        "question": "Copilot har skrevet en formel, du ikke forstår. Hvad gør du?",
+        "options": [
+          "Bruger den, for Copilot ved bedst",
+          "Sletter den og regner i hånden",
+          "Beder om en forklaring, til du kan sige med egne ord, hvad den gør"
+        ],
+        "correctIndex": 2,
+        "explanation": "Brug ikke en formel, du ikke forstår. Kan du forklare den, kan du også se, om den er forkert."
+      }
+    ],
+    "copilot-6-6": [
+      {
+        "question": "Du beder Copilot om de største afvigelser i et regneark. Hvad beder du om ud over svaret?",
+        "options": [
+          "En længere forklaring",
+          "Beregningen bag tallene",
+          "En pænere tabel"
+        ],
+        "correctIndex": 1,
+        "explanation": "Beregningen viser, hvordan Copilot har regnet. I Budget 2026 afslørede den, at den største afvigelse var en fejl i en formel."
+      },
+      {
+        "question": "Overtiden steg i samme kvartal, som der manglede to pakkere. Hvad kan du sige ud fra regnearket?",
+        "options": [
+          "At overtiden skyldes de manglende pakkere",
+          "At de manglende pakkere ikke har noget med det at gøre",
+          "At de to ting hænger sammen i tid, men ikke, at det ene skyldes det andet"
+        ],
+        "correctIndex": 2,
+        "explanation": "Regnearket viser, at to ting skete samtidig. Det viser ikke, at det ene er årsagen til det andet."
+      },
+      {
+        "question": "Hvor mange tal tjekker du mindst selv, før du bruger en analyse fra Copilot?",
+        "options": [
+          "Ét, og helst det, du vil bruge mest",
+          "Ingen, hvis beregningen er vist",
+          "Alle sammen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tjek mindst ét tal selv, og vælg det, der ville være dyrest at tage fejl af."
+      }
+    ]
+  }
+}

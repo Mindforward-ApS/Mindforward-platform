@@ -140,6 +140,7 @@ export const daBilling = {
       cvr: "Skriv et CVR-nummer med 8 cifre.",
       trialUsed: "Der er allerede brugt en prøveperiode for dette CVR-nummer.",
       minSeats: "Vælg mindst {min} brugere.",
+      contactSales: "Over 25 licenser laver vi en løsning sammen med jer. Skriv til hej@mindforward.dk, så kontakter vi jer.",
       belowUsed: "Der er {used} pladser i brug. Fjern brugere eller invitationer først.",
       hasSubscription: "Virksomheden har allerede et abonnement.",
       generic: "Noget gik galt. Prøv igen.",

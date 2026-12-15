@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { COOKIE_CHOICE, COOKIE_CHOICE_EVENT, readCookieChoice, type CookieChoice } from "@/components/legal/cookie-banner";
+import { darkButton, lightButton, tag } from "@/components/ui/family";
 
 const MAX_AGE = 180 * 24 * 60 * 60;
-const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 type T = { necessary: string; necessaryHint: string; alwaysOn: string; statistics: string; statisticsHint: string; rejectAll: string; save: string; saved: string };
 
 /** Same cookie and event as the banner, so analytics follows the choice at once. */
@@ -25,18 +25,18 @@ export function CookieSettings({ t }: { t: T }) {
       <ul className="divide-y divide-[#f0f0f2] border-b border-[#f0f0f2]">
         <li className="flex items-center gap-4 px-5 py-4">
           <span className="min-w-0 flex-1 leading-tight"><b className="block text-[15px]">{t.necessary}</b><span className="mt-1 block text-[13px] text-[#141416]/65">{t.necessaryHint}</span></span>
-          <span className="shrink-0 rounded-full bg-[#f0f0f2] px-3 py-1 text-[12px] font-semibold text-[#141416]/75">{t.alwaysOn}</span>
+          <span className={`shrink-0 ${tag}`}>{t.alwaysOn}</span>
         </li>
         <li className="flex items-center gap-4 px-5 py-4">
           <span className="min-w-0 flex-1 leading-tight"><b className="block text-[15px]">{t.statistics}</b><span className="mt-1 block text-[13px] text-[#141416]/65">{t.statisticsHint}</span></span>
-          <button type="button" role="switch" aria-checked={stats} aria-label={t.statistics} onClick={() => { setStats((s) => !s); setSaved(false); }} className={`relative h-7 w-12 shrink-0 rounded-full transition ${stats ? "" : "bg-[#e6dfda]"}`} style={stats ? { background: ORANGE } : undefined}>
+          <button type="button" role="switch" aria-checked={stats} aria-label={t.statistics} onClick={() => { setStats((s) => !s); setSaved(false); }} className={`relative h-7 w-12 shrink-0 rounded-full transition ${stats ? "bg-[#201613]" : "bg-[#e6e6e9]"}`}>
             <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all ${stats ? "left-6" : "left-1"}`} />
           </button>
         </li>
       </ul>
       <div className="mt-auto flex flex-col gap-3 border-t border-[#f0f0f2] p-5 sm:flex-row">
-        <button type="button" onClick={() => save("necessary")} className="h-12 flex-1 rounded-full border border-[#141416]/20 text-[15px] font-semibold hover:bg-[#f7f7f8]">{t.rejectAll}</button>
-        <button type="button" onClick={() => save(stats ? "statistics" : "necessary")} className="h-12 flex-1 rounded-full text-[15px] font-semibold text-white transition hover:brightness-105" style={{ background: ORANGE }}>{t.save}</button>
+        <button type="button" onClick={() => save("necessary")} className={lightButton("app", "flex-1")}>{t.rejectAll}</button>
+        <button type="button" onClick={() => save(stats ? "statistics" : "necessary")} className={darkButton("app", "flex-1")}>{t.save}</button>
       </div>
       {saved && <p role="status" className="px-5 pb-5 text-[13.5px] font-semibold text-[#141416]/75">{t.saved}</p>}
     </div>

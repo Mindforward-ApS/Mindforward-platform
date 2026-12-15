@@ -33,3 +33,13 @@ export function BezelSubmit({ icon, children, ...props }: { icon: ReactNode; chi
     </button>
   );
 }
+
+/** The family's black button for the auth forms (Marco 2026-12-11). */
+export function SubmitDark({ children }: { children: ReactNode }) {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={pending} aria-disabled={pending} className="flex h-[clamp(40px,6vh,56px)] w-full items-center justify-center rounded-[8px] bg-[#201613] text-[1rem] font-semibold text-white transition hover:bg-[#2e1f1c] disabled:opacity-60">
+      {children}
+    </button>
+  );
+}

@@ -1,15 +1,15 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { SignupForm } from "@/components/onboarding/forms";
 import { OnboardingFrame } from "@/components/onboarding/frame";
-import { ChoiceLinkBody, choiceLinkClass, IconCircle } from "@/components/onboarding/parts";
-import { Icon } from "@/components/ui/icons";
-import { onboardingKind, progressPct } from "@/lib/config/onboarding";
-import { getMessages } from "@/lib/i18n";
+import { onboardingKind, progressPct, sideSteps } from "@/lib/config/onboarding";
+import { signInWithProvider } from "@/app/(auth)/log-ind/actions";
+
 import { safeNextPath } from "@/lib/safe-next";
 import { getAuthContext } from "@/server/auth/authz";
 import { requestSignupCode } from "./actions";
+import { getLocale, getT } from "@/server/i18n/locale";
+import { format } from "@/lib/i18n";
 
 // "Tilmeld" (approved preview, Marco 11 Nov 2026). The website's "Tilmeld dig" / "Tilmeld jer" buttons link here
 // with ?type=privat / ?type=virksomhed, which skips the first choice. With ?next= (invitation, saved test
@@ -22,48 +22,39 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const next = safeNextPath(sp.next);
   if (await getAuthContext()) redirect(next ? `/start?next=${encodeURIComponent(next)}` : "/kom-i-gang");
   const kind = onboardingKind.safeParse(sp.type).data ?? null;
-  const t = getMessages().onboarding;
+  const m = await getT();
+  const t = m.onboarding;
+  const pg = m.practice.signupPage;
 
-  if (!kind && !next) {
-    return (
-      <OnboardingFrame kind={null} pct={0} title={t.type.title} lead={t.type.lead}>
-        <div className="grid gap-3">
-          <Link href="/opret?type=privat" className={choiceLinkClass}>
-            <ChoiceLinkBody
-              title={t.type.privat}
-              sub={t.type.privatSub}
-              icon={
-                <IconCircle>
-                  <Icon name="user" />
-                </IconCircle>
-              }
-            />
-          </Link>
-          <Link href="/opret?type=virksomhed" className={choiceLinkClass}>
-            <ChoiceLinkBody
-              title={t.type.virksomhed}
-              sub={t.type.virksomhedSub}
-              icon={
-                <IconCircle>
-                  <Icon name="building" />
-                </IconCircle>
-              }
-            />
-          </Link>
-        </div>
-      </OnboardingFrame>
-    );
-  }
-
+  // One sign-up screen (Marco 2026-12-11): the Virksomhed/Privat switch is in the form, Google and Microsoft below.
+  const role = kind ?? "virksomhed";
   return (
     <OnboardingFrame
       kind={kind}
-      pct={progressPct(kind ?? "privat", "tilmeld", null)}
-      backHref={kind && !next ? "/opret" : null}
-      title={kind === "virksomhed" ? t.signup.titleVirksomhed : t.signup.titlePrivat}
+      pct={progressPct(role, "tilmeld", null)}
+      title={kind === "privat" ? pg.titlePersonal : pg.titleBusiness}
       lead={t.signup.lead}
+      steps={sideSteps(role, null, "tilmeld", await getLocale())}
     >
-      <SignupForm t={t.signup} kind={kind} next={next} action={requestSignupCode} />
+      <SignupForm
+        t={t.signup}
+        kind={kind}
+        next={next}
+        action={requestSignupCode}
+        sso={
+          <form action={signInWithProvider} className="grid gap-[clamp(8px,1.4vh,14px)]">
+            {next && <input type="hidden" name="next" value={next} />}
+            <input type="hidden" name="fra" value="opret" />
+            {(["google", "microsoft"] as const).map((b) => (
+              <button key={b} type="submit" name="provider" value={b} className="flex h-[clamp(40px,5.6vh,48px)] w-full items-center justify-center gap-3 rounded-[8px] border border-web-line-strong bg-web-white text-[0.9375rem] font-medium text-web-ink transition hover:border-web-stage-muted/60">
+                {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
+                <img src={`/brands/${b}.svg`} alt="" width={20} height={20} />
+                {format(pg.continueWith, { provider: b === "google" ? "Google" : "Microsoft" })}
+              </button>
+            ))}
+          </form>
+        }
+      />
     </OnboardingFrame>
   );
 }

@@ -9,9 +9,14 @@ import { useId, type ComponentType } from "react";
 import { ArrowRightIcon, LockSimpleIcon, RocketLaunchIcon, type IconProps } from "@phosphor-icons/react";
 import { demoStreak } from "@/components/platform/demo-data";
 import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
-import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
+import type { ReactNode } from "react";
+import { CertifikatBoks } from "@/components/platform/kurser/CertifikatBoks";
+import type { KursusSummary } from "@/server/kurser/catalog";
 import { BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
 import { HexBadge as SharedHexBadge, toneFor } from "@/components/platform/gamification/HexBadge";
+import { badgeText, levelName } from "@/components/platform/gamification/names";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format, intlTag } from "@/lib/i18n";
 
 export interface PraestationerData {
   streak: number;
@@ -19,13 +24,13 @@ export interface PraestationerData {
   lessonsDone: number;
   /** Gamification v1 (2026-12-06): the real badges (shared hex look) and XP level. */
   badges: { id: string; name: string; icon: string; tier: "COMMON" | "RARE"; unlocked: boolean }[];
-  xp: { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number };
+  /** null in companies: no XP in B2B (00 § 10k). */
+  xp: { xp: number; level: string; next: { title: string; minXp: number } | null; pct: number } | null;
 }
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 // No card frames (Marco 2026-12-03): sections sit on the white page, split by thin lines.
-const BOX = "rounded-[14px] border border-[#ececef] bg-pf-white";
-const nf = new Intl.NumberFormat("da-DK");
+const BOX = "rounded-[10px] border border-[#ececef] bg-pf-white";
 
 // Level and XP come from gamification v1 (src/server/gamification/config.ts); the badges from the badge table.
 const EXERCISES = { done: 9, total: 12 };
@@ -45,7 +50,7 @@ function HexBadge({ Icon, tone, size }: { Icon: Icon; tone: Tone; size: number }
   const id = useId();
   const c = TONES[tone];
   return (
-    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size * 1.1 }}>
+    <span data-badge-locked={tone === "lock" || undefined} className="relative grid shrink-0 place-items-center" style={{ width: size, height: size * 1.1 }}>
       <svg viewBox="0 0 100 110" className="absolute inset-0 size-full drop-shadow-[0_6px_10px_rgba(120,50,10,.22)]" aria-hidden>
         <defs>
           <linearGradient id={`${id}r`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c.rim[0]} /><stop offset=".5" stopColor={c.rim[1]} /><stop offset="1" stopColor={c.rim[2]} /></linearGradient>
@@ -64,6 +69,7 @@ function HexBadge({ Icon, tone, size }: { Icon: Icon; tone: Tone; size: number }
 // Laurel branch for the level emblem: leaves along an arc, drawn for the left side and mirrored for the right.
 function Ring({ pct, size }: { pct: number; size: number }) {
   const id = useId();
+  const overall = useT().app.achievements.overall;
   const r = 42, c = 2 * Math.PI * r;
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
@@ -74,7 +80,7 @@ function Ring({ pct, size }: { pct: number; size: number }) {
       </svg>
       <div className="absolute inset-0 grid place-content-center text-center leading-tight">
         <b className="text-[30px] font-extrabold tracking-[-0.03em]">{pct}%</b>
-        <span className="text-[11.5px] text-heading/65">samlet</span>
+        <span className="text-[11.5px] text-heading/65">{overall}</span>
       </div>
     </div>
   );
@@ -97,7 +103,10 @@ function Head({ t, more, href }: { t: string; more?: string; href?: string }) {
   );
 }
 
-export function Praestationer({ data }: { data: PraestationerData }) {
+export function Praestationer({ data, kurser, certs }: { data: PraestationerData; kurser: KursusSummary[]; certs: Record<string, ReactNode> }) {
+  const t = useT();
+  const ta = t.app.achievements;
+  const nf = new Intl.NumberFormat(intlTag(useLocale()));
   const place = [...BOARD].sort((a, b) => b.points - a.points).findIndex((p) => p.name === ME) + 1;
   const modulesTotal = LAB_KURSER.reduce((s, k) => s + k.total, 0);
   const modulesDone = data.lessonsDone || LAB_KURSER.reduce((s, k) => s + k.done, 0);
@@ -105,71 +114,74 @@ export function Praestationer({ data }: { data: PraestationerData }) {
   // Real streak when there is one, otherwise the same example as the Dashboard.
   const { streak } = data.streak ? data : demoStreak;
   const earned = data.badges.filter((b) => b.unlocked).length;
-  const nextPct = data.xp.pct;
+  const nextPct = data.xp?.pct ?? 0;
   const bars = [
-    { t: "Forløb startet", v: started, of: LAB_KURSER.length },
-    { t: "Moduler gennemført", v: modulesDone, of: modulesTotal },
-    { t: "Øvelser klaret", v: EXERCISES.done, of: EXERCISES.total },
+    { t: ta.started, v: started, of: LAB_KURSER.length },
+    { t: ta.modules, v: modulesDone, of: modulesTotal },
+    { t: ta.exercises, v: EXERCISES.done, of: EXERCISES.total },
   ];
   const overall = Math.round(bars.reduce((s, b) => s + b.v / b.of, 0) / bars.length * 100);
   const recent = [
-    { t: "Badge låst op!", s: `Top 10: du er nr. ${place} på leaderboardet`, when: "For 2 timer siden" },
-    { t: "Modul gennemført!", s: `${LAB_KURSER[0].t}, modul ${LAB_KURSER[0].done}`, when: "For 5 timer siden" },
-    { t: "Ny stime!", s: `${streak} ${streak === 1 ? "dag" : "dage"} i træk med læring`, when: "For 1 dag siden" },
+    { t: ta.recentBadge, s: format(ta.recentBadgeSub, { place }), when: ta.recentBadgeWhen },
+    { t: ta.recentModule, s: format(ta.recentModuleSub, { course: t.learn.lab[LAB_KURSER[0].slug as keyof typeof t.learn.lab]?.t ?? LAB_KURSER[0].t, n: LAB_KURSER[0].done }), when: ta.recentModuleWhen },
+    { t: ta.recentStreak, s: format(streak === 1 ? ta.recentStreakSubOne : ta.recentStreakSub, { n: streak }), when: ta.recentStreakWhen },
   ];
 
   // Same system as the dashboard (Marco 2026-12-06: "ustruktureret"): light grey page, every block a white card with
   // its heading above it in one size, and 20px between all blocks. Content is unchanged.
   return (
     <div data-pf-cream data-pf-dash className="grid gap-5 pt-2 text-heading lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:pb-5">
-      <h1 className="sr-only">Præstationer</h1>
+      <h1 className="sr-only">{ta.title}</h1>
 
       {/* Overall progress: the card is as tall as the course cards beside it (same row). */}
       <section data-tour="pr-fremgang" className="flex min-h-0 min-w-0 flex-col">
-        <Head t="Din samlede fremgang" />
+        <Head t={ta.progressTitle} />
         {/* Ring on the left; on the right the three counts as a list like "Seneste præstationer" (no bars, Marco
             2026-12-06): name and share on the left, the count on the right, a thin line between rows. */}
         <div className={`${BOX} mt-[clamp(8px,1.4vh,14px)] flex min-h-0 flex-1 items-stretch gap-5 px-5 py-[clamp(6px,1.2vh,12px)]`}>
           <div className="flex shrink-0 items-center"><Ring pct={overall} size={132} /></div>
           <ul className="flex min-w-0 flex-1 flex-col">
-            {bars.map(({ t, v, of }) => (
-              <li key={t} className="flex flex-1 items-center gap-3.5 border-t border-[#f0f0f2] first:border-0">
-                <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-semibold">{t}</b><span className="block truncate text-[12.5px] text-heading/65">{Math.round((v / of) * 100)}% gennemført</span></span>
-                <span className="shrink-0 text-[13px] font-semibold tabular-nums">{v} af {of}</span>
+            {bars.map(({ t: label, v, of }) => (
+              <li key={label} className="flex flex-1 items-center gap-3.5 border-t border-[#f0f0f2] first:border-0">
+                <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-semibold">{label}</b><span className="block truncate text-[12.5px] text-heading/65">{format(ta.pctDone, { p: Math.round((v / of) * 100) })}</span></span>
+                <span className="shrink-0 text-[13px] font-semibold tabular-nums">{format(ta.of, { v, total: of })}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Your forløb: the same cards as Mine kurser on the dashboard, two per view. */}
-      <div className="flex min-h-0 min-w-0 flex-col">
-        <MineKurserBoks title="Dine forløb" tour="pr-forloeb" fit courses={LAB_KURSER.map(({ slug, t, img, done, total, min, stars, locked, href }) => ({ slug, t, img, done, total, min, stars, locked, href }))} />
+      {/* Certifikater (Marco 2026-12-09, was "Dine forløb"): one card per certificate, the same cards as Mine kurser. */}
+      <div id="certifikater" className="flex min-h-0 min-w-0 scroll-mt-4 flex-col">
+        <CertifikatBoks kurser={kurser} certs={certs} />
       </div>
 
       {/* Left, second row: next goal (compact), then the latest achievements fill the rest. */}
       <div className="flex min-h-0 min-w-0 flex-col gap-5">
+        {/* Dit næste mål is the XP level, so companies don't get it (00 § 10k). */}
+        {data.xp && (
         <section className="flex shrink-0 flex-col">
-          <Head t="Dit næste mål" />
+          <Head t={ta.nextGoal} />
           <div className={`${BOX} mt-[clamp(8px,1.4vh,14px)] px-5 py-[clamp(10px,1.8vh,16px)]`}>
             <div className="flex items-center gap-4">
               <HexBadge Icon={RocketLaunchIcon} tone="ember" size={48} />
               <span className="min-w-0 flex-1 leading-snug">
-                <b className="block text-[16px] font-semibold">{data.xp.next?.title ?? data.xp.level}</b>
-                <span className="mt-0.5 block truncate text-[13px] text-heading/70">Lås op for nye badges, forløb og fordele.</span>
+                <b className="block text-[16px] font-semibold">{levelName(t, data.xp!.next?.title ?? data.xp!.level)}</b>
+                <span className="mt-0.5 block truncate text-[13px] text-heading/70">{ta.nextGoalBody}</span>
               </span>
-              <span className="shrink-0 text-[13px] font-semibold tabular-nums">{nf.format(data.xp.xp)} / {nf.format(data.xp.next?.minXp ?? data.xp.xp)} XP</span>
+              <span className="shrink-0 text-[13px] font-semibold tabular-nums">{nf.format(data.xp!.xp)} / {nf.format(data.xp!.next?.minXp ?? data.xp!.xp)} XP</span>
             </div>
             <span className="mt-3 block"><Bar pct={nextPct} /></span>
           </div>
         </section>
+        )}
 
         <section className="flex min-h-0 flex-1 flex-col">
-          <Head t="Seneste præstationer" />
+          <Head t={ta.recentTitle} />
           <ul className={`${BOX} mt-[clamp(8px,1.4vh,14px)] flex min-h-0 flex-1 flex-col overflow-y-auto px-5 [scrollbar-width:none]`}>
-            {recent.map(({ t, s, when }) => (
-              <li key={t} className="flex min-h-[48px] flex-1 items-center gap-3.5 border-t border-[#f0f0f2] first:border-0">
-                <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{t}</b><span className="block truncate text-[12.5px] text-heading/65">{s}</span></span>
+            {recent.map(({ t: label, s, when }) => (
+              <li key={label} className="flex min-h-[48px] flex-1 items-center gap-3.5 border-t border-[#f0f0f2] first:border-0">
+                <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{label}</b><span className="block truncate text-[12.5px] text-heading/65">{s}</span></span>
                 <span className="shrink-0 text-[12px] text-heading/60">{when}</span>
               </li>
             ))}
@@ -179,12 +191,12 @@ export function Praestationer({ data }: { data: PraestationerData }) {
 
       {/* Badges (there will be many more): tight rows that fit their content; the rest scrolls inside the card. */}
       <section data-tour="pr-badges" className="flex min-h-0 min-w-0 flex-col">
-        <Head t={`Dine badges (${earned} af ${data.badges.length})`} more="Se dine certifikater" href="/certifikater" />
-        <Link href="/praestationer/badges" aria-label={`Se alle badges: ${earned} af ${data.badges.length} låst op`} className={`${BOX} mt-[clamp(8px,1.4vh,14px)] grid min-h-0 flex-1 auto-rows-max grid-cols-6 content-start gap-x-3 gap-y-5 overflow-y-auto px-4 py-5 [scrollbar-width:none] hover:border-[#141416]/30`}>
+        <Head t={format(ta.badgesTitle, { earned, total: data.badges.length })} more={ta.seeCertificates} href="/certifikater" />
+        <Link href="/praestationer/badges" aria-label={format(ta.badgesAria, { earned, total: data.badges.length })} className={`${BOX} mt-[clamp(8px,1.4vh,14px)] grid min-h-0 flex-1 auto-rows-max grid-cols-6 content-start gap-x-3 gap-y-5 overflow-y-auto px-4 py-5 [scrollbar-width:none] hover:border-[#141416]/30`}>
           {data.badges.map((b) => (
             <div key={b.id} className="flex flex-col items-center gap-1.5">
               <SharedHexBadge icon={b.icon} tone={toneFor(b.tier, b.unlocked)} size={46} />
-              <b className={`px-1 text-center text-[12px] font-semibold leading-tight ${b.unlocked ? "" : "text-heading/60"}`}>{b.name}</b>
+              <b className={`px-1 text-center text-[12px] font-semibold leading-tight ${b.unlocked ? "" : "text-heading/60"}`}>{badgeText(t, b.id, b).name}</b>
             </div>
           ))}
         </Link>

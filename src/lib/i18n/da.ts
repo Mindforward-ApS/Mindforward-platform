@@ -1,4 +1,9 @@
+import type { Widen } from "./types";
 import { orgAdminMessages } from "./da-admin";
+import { daApp } from "./da-app";
+import { daLearn } from "./da-learn";
+import { daPages } from "./da-pages";
+import { daPractice } from "./da-practice";
 import { daBilling } from "./da-billing";
 import { daContent } from "./da-content";
 import { daCourses } from "./da-courses";
@@ -33,6 +38,10 @@ export const da = {
   monthly: daMonthly,
   support: daSupport,
   marketing: daMarketing,
+  app: daApp,
+  learn: daLearn,
+  pages: daPages,
+  practice: daPractice,
   shell: {
     skipToContent: "Spring til indhold",
     mainNav: "Hovedmenu",
@@ -317,4 +326,4 @@ export const da = {
   },
 } as const;
 
-export type Messages = typeof da;
+export type Messages = Widen<typeof da>;

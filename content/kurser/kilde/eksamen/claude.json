@@ -1,0 +1,1681 @@
+{
+  "slug": "claude",
+  "levels": [
+    {
+      "level": 1,
+      "questions": [
+        {
+          "question": "Kim har startet en samtale om klagen fra Bølgegrøn Kaffe på sin computer. I toget hjem vil han læse svaret på telefonen. Hvad skal der til?",
+          "options": [
+            "At han sender hele svaret til sig selv på mail, før han går",
+            "At han logger ind med den samme konto i appen på telefonen",
+            "At han stiller spørgsmålet forfra på telefonen"
+          ],
+          "correctIndex": 1,
+          "explanation": "Claude findes i browseren, på computeren og på telefonen. Logger du ind med den samme konto, følger samtalerne med.",
+          "lesson": "claude-1-1"
+        },
+        {
+          "question": "Nordlys Logistik har Claude Team. Kim har også en privat Pro-konto, som han synes er hurtigere at åbne. Han skal have hjælp til et tilbud med interne priser til Bølgegrøn Kaffe. Hvad gør han?",
+          "options": [
+            "Bruger Pro-kontoen, fordi den er betalt og hurtigere at åbne",
+            "Bruger Pro-kontoen og sletter samtalen bagefter",
+            "Bruger arbejdskontoen med sin arbejdsmail"
+          ],
+          "correctIndex": 2,
+          "explanation": "Har I en fælles løsning, bruger du den til alt arbejde. En betalt privat konto er stadig en privat konto.",
+          "lesson": "claude-1-2"
+        },
+        {
+          "question": "Kims afdeling hos Nordlys har ingen fælles AI-løsning endnu. Kim vil bruge sin private konto. Hvilken opgave kan han bruge den til?",
+          "options": [
+            "At skrive en generel tjekliste til nye chauffører",
+            "At opsummere aftalen med Bølgegrøn Kaffe",
+            "At gennemgå afdelingens interne omsætningstal"
+          ],
+          "correctIndex": 0,
+          "explanation": "Uden en fælles løsning må en privat konto kun bruges til arbejde uden noget fortroligt i. En generel tjekliste indeholder ikke kundedata eller interne tal.",
+          "lesson": "claude-1-2"
+        },
+        {
+          "question": "Kim bruger Claude Free på sin private konto og overvejer at skifte til Pro. Hvad får han ved at skifte?",
+          "options": [
+            "Lov til at bruge kontoen til kundedata og interne tal",
+            "Mere brug, flere modeller og flere funktioner",
+            "En arbejdskonto, som IT styrer for ham"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pro giver mere brug, flere modeller og flere funktioner, fx Research. Kontoen er stadig privat, så reglerne for kundedata er de samme.",
+          "lesson": "claude-1-2"
+        },
+        {
+          "question": "Kim skal sammenligne tre tilbud fra fragtfirmaer og finde de svage punkter i hvert af dem. Hvad vælger han?",
+          "options": [
+            "Den hurtige model, så han sparer på sin grænse",
+            "Den hurtige model, og så stiller han spørgsmålet tre gange",
+            "En større model, der får lov at tænke længere"
+          ],
+          "correctIndex": 2,
+          "explanation": "At sammenligne flere muligheder og finde fejl er en svær opgave. Her betaler den store model og mere grundighed sig.",
+          "lesson": "claude-1-3"
+        },
+        {
+          "question": "Kim har brugt den store model til lange dokumenter hele formiddagen. Nu får han besked om, at han har nået sin grænse. Hvad betyder det?",
+          "options": [
+            "Han må vente, til grænsen bliver nulstillet",
+            "Han kan fortsætte, hvis han starter en ny samtale",
+            "Claude skifter selv over på arbejdskontoen"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hvert abonnement har et loft pr. fem timer og pr. uge. Når du rammer det, må du vente. Den store model bruger mere af grænsen.",
+          "lesson": "claude-1-3"
+        },
+        {
+          "question": "Kim bruger sin private Claude-konto til opgaver uden noget fortroligt. Han vil ikke have, at samtalerne bliver brugt til at forbedre Claude. Hvad gør han?",
+          "options": [
+            "Sletter hver samtale, så snart han er færdig med den",
+            "Slår træning fra under Indstillinger → Privatliv",
+            "Bruger kun den hurtige model til sine opgaver"
+          ],
+          "correctIndex": 1,
+          "explanation": "På en privat konto vælger du selv, om samtalerne må bruges til træning. Indstillingen ligger under Indstillinger → Privatliv.",
+          "lesson": "claude-1-7"
+        },
+        {
+          "question": "Kim vil have hjælp til at skrive en ansøgning til en anden stilling i Nordlys. Samtalen skal ikke ligge i hans liste over samtaler og ikke i Claudes hukommelse. Hvad bruger han?",
+          "options": [
+            "Et projekt, som kun indeholder ansøgningen",
+            "En almindelig chat, som han sletter bagefter",
+            "En inkognito-chat"
+          ],
+          "correctIndex": 2,
+          "explanation": "En inkognito-chat bliver ikke gemt i listen over samtaler, bliver ikke brugt til træning og kommer ikke med i Claudes hukommelse.",
+          "lesson": "claude-1-7"
+        },
+        {
+          "question": "Kim har åbnet en inkognito-chat. Hans prompt om en forsinket palle nævner kundens kontaktperson og hendes mobilnummer. Hvad er det bedste næste skridt?",
+          "options": [
+            "At skrive \"kunden\" i stedet for navnet og slette nummeret",
+            "At sende den, fordi en inkognito-chat ikke bliver gemt nogen steder",
+            "At slette hele beskrivelsen af sagen"
+          ],
+          "correctIndex": 0,
+          "explanation": "En inkognito-chat ændrer ikke på, hvad du må dele. Fjern navne og numre, og lad selve sagen blive stående, så svaret kan bruges.",
+          "lesson": "claude-1-7"
+        },
+        {
+          "question": "Kim spørger Claude, hvor mange paller Bølgegrøn Kaffe fik leveret i oktober. Han giver den ingen fil. Claude svarer hurtigt med et præcist tal. Hvad er mest sandsynligt?",
+          "options": [
+            "Tallet er gættet, fordi modellen ikke kender ordrerne",
+            "Tallet er hentet direkte fra Nordlys' eget system",
+            "Tallet er rigtigt, fordi svaret lyder så sikkert"
+          ],
+          "correctIndex": 0,
+          "explanation": "En sprogmodel skriver det, der lyder rigtigt. Den kender ikke jeres kunder og ordrer, og et forkert svar lyder lige så sikkert som et rigtigt.",
+          "lesson": "forstaa-ai-1-1"
+        },
+        {
+          "question": "Kim har tre opgaver på sin liste. Hvilken skal han selv løse uden at lade AI lave udkastet?",
+          "options": [
+            "Et referat af det møde, han selv var med til i morges",
+            "Valget af, hvilken chauffør der skal have en advarsel",
+            "Fem forslag til en emnelinje i næste nyhedsbrev"
+          ],
+          "correctIndex": 1,
+          "explanation": "Beslutninger om mennesker løser du selv. Referater og idéer kan AI lave udkast til, og du retter bagefter.",
+          "lesson": "forstaa-ai-1-2"
+        },
+        {
+          "question": "Kim kan bedst lide Claude. Men Nordlys har kun godkendt Copilot til arbejde. Han skal have hjælp til at sortere en liste over kunder. Hvad gør han?",
+          "options": [
+            "Bruger sin private Claude-konto, fordi svarene er bedre",
+            "Bruger Claude og sletter samtalen bagefter",
+            "Bruger Copilot, som Nordlys har godkendt"
+          ],
+          "correctIndex": 2,
+          "explanation": "Det vigtigste er, hvad virksomheden har godkendt. Arbejdsdata hører kun hjemme i det værktøj, virksomheden har en aftale om.",
+          "lesson": "forstaa-ai-1-3"
+        },
+        {
+          "question": "En ny kunde begynder at bruge Nordlys' lager på mandag. Kim vil have hjælp til en velkomstmail. Hvilken prompt giver det bedste svar?",
+          "options": [
+            "\"Skriv en velkomstmail til en ny lagerkunde, der starter mandag. Venlig tone, du-form, højst 100 ord. Lov ingen faste priser.\"",
+            "\"Skriv en rigtig god og personlig velkomstmail til vores nye kunde, som de bliver glade for at læse.\"",
+            "\"Skriv en lang og professionel velkomstmail, der får Nordlys til at se godt ud over for kunden.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "Den første prompt siger opgaven, konteksten, modtageren, formatet og en grænse. De to andre lader AI gætte, og svaret bliver generelt.",
+          "lesson": "forstaa-ai-2-1"
+        },
+        {
+          "question": "Claudes udkast til Bølgegrøn Kaffe er godt nok, men andet afsnit siger undskyld tre gange. Hvilken opfølgning er bedst?",
+          "options": [
+            "\"Gør det bedre, og gør det mere professionelt.\"",
+            "\"I andet afsnit: Sig undskyld én gang, og vær mere direkte.\"",
+            "\"Prøv igen helt fra starten med en ny og bedre tekst.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Sig præcist, hvad der skal ændres, og peg på stedet. \"Gør det bedre\" virker ikke, fordi AI ikke ved, hvad du synes er galt.",
+          "lesson": "forstaa-ai-2-2"
+        },
+        {
+          "question": "Kim vil dele sin prompt til svar på forsinkelser med sine kolleger. Den nævner Bølgegrøn Kaffe og tre ordrenumre. Hvad gør han?",
+          "options": [
+            "Deler den, som den er, fordi kollegerne kender kunden godt",
+            "Fjerner tone og længde, så prompten passer til alle sager",
+            "Gør kunde og ordrer til felter som [kunde] og beholder resten"
+          ],
+          "correctIndex": 2,
+          "explanation": "I en skabelon bliver det, der skifter, til felter. Tone, længde og grænser bliver stående, og kundenavne hører ikke hjemme i noget, andre kan åbne.",
+          "lesson": "forstaa-ai-2-3"
+        },
+        {
+          "question": "Claude har regnet en fragtpris ud: 22 paller a 145 kr. er 3.090 kr. Tallet skal med i et tilbud. Hvad gør Kim?",
+          "options": [
+            "Regner efter eller beder Claude vise udregningen",
+            "Bruger tallet, fordi resten af svaret ser rigtigt ud",
+            "Spørger igen og bruger det tal, der kommer to gange i træk"
+          ],
+          "correctIndex": 0,
+          "explanation": "AI kan regne forkert, og fejlen står midt i en tekst, der ellers ser rigtig ud. Her er det rigtige tal 3.190 kr.",
+          "lesson": "forstaa-ai-3-1"
+        },
+        {
+          "question": "Kims udkast til Bølgegrøn Kaffe nævner, hvad en anden kunde betaler for lagerplads. Hvilket punkt på tjeklisten fanger det?",
+          "options": [
+            "Fakta",
+            "Tone",
+            "Løfter",
+            "Fortroligt"
+          ],
+          "correctIndex": 3,
+          "explanation": "Punktet Fortroligt spørger, om der står noget, modtageren ikke må se. En anden kundes pris må Bølgegrøn Kaffe ikke se.",
+          "lesson": "forstaa-ai-3-2"
+        },
+        {
+          "question": "Sara fra økonomi vil have hjælp til en mail til en medarbejder om et fradrag i lønnen. Hun har lønsedlen med CPR-nummer foran sig. Hvad gør hun?",
+          "options": [
+            "Sætter hele lønsedlen ind, fordi værktøjet er godkendt af Nordlys",
+            "Holder CPR-nummer og navn ude og skriver kun det nødvendige",
+            "Sætter lønsedlen ind i en inkognito-chat"
+          ],
+          "correctIndex": 1,
+          "explanation": "CPR-numre hører aldrig hjemme i en prompt. Skift navne ud med roller, og tag kun det med, opgaven kræver.",
+          "lesson": "forstaa-ai-4-1"
+        },
+        {
+          "question": "En kollega spørger Kim, om hun må bruge sin egen gratis AI-app til at oversætte en klage fra en kunde. Nordlys har et godkendt værktøj. Hvad svarer Kim ud fra Nordlys' AI-politik?",
+          "options": [
+            "Ja, hvis hun sletter samtalen i appen, når hun er færdig",
+            "Ja, fordi en oversættelse ikke er en beslutning om noget",
+            "Nej, til arbejde bruger man kun det godkendte værktøj"
+          ],
+          "correctIndex": 2,
+          "explanation": "Nordlys' politik siger, at man kun bruger det godkendte AI-værktøj til arbejde, og at kundedata ikke må ind i værktøjer, der ikke er godkendt.",
+          "lesson": "forstaa-ai-4-2"
+        },
+        {
+          "question": "Sara vil lade AI bestemme, hvem af lagerfolkene der skal have mere i løn, ud fra deres timer. Hvad er i orden?",
+          "options": [
+            "AI må sortere og foreslå, men et menneske beslutter",
+            "AI må beslutte, hvis tallene for timer er rigtige",
+            "AI må beslutte, hvis det står, at AI har været med"
+          ],
+          "correctIndex": 0,
+          "explanation": "Løn og forhold for medarbejdere er en beslutning, et menneske altid skal træffe. AI må gerne forberede den.",
+          "lesson": "forstaa-ai-4-3"
+        },
+        {
+          "question": "Kim skal bruge et AI-billede til en intern præsentation. Han vil have det i stil med en kendt, nulevende tegner. Hvad gør han?",
+          "options": [
+            "Skriver tegnerens navn i prompten, så stilen bliver rigtig",
+            "Beskriver stilen med egne ord, fx enkel streg og blå farver",
+            "Bruger tegnerens navn, fordi billedet kun skal bruges internt"
+          ],
+          "correctIndex": 1,
+          "explanation": "At bede om stilen hos en navngiven, nulevende kunstner er at låne noget, der ikke er dit. Beskriv stilen med dine egne ord.",
+          "lesson": "forstaa-ai-4-4"
+        },
+        {
+          "question": "Kim har talt med Claude om klagen fra Bølgegrøn Kaffe. Nu vil han have hjælp til julevagtplanen på lageret. Hvad gør han?",
+          "options": [
+            "Skriver videre i samtalen om klagen, så Claude har det hele samlet",
+            "Starter en ny samtale til vagtplanen",
+            "Sletter samtalen om klagen først"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Hold én samtale pr. emne. Så blander det gamle sig ikke i det nye, og du kan finde det igen.",
+          "lesson": "claude-1-1"
+        },
+        {
+          "question": "Kim har vedhæftet Nordlys' standardkontrakt. Hvilket spørgsmål gør det nemmest for ham at tjekke svaret bagefter?",
+          "options": [
+            "\"Hvad koster en retur?\"",
+            "\"Hvad koster en retur ifølge kontrakten? Skriv, hvilken paragraf det står i.\"",
+            "\"Læs kontrakten, og fortæl mig alt om returer.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Bed altid om, hvor i filen svaret står. Så kan du slå det efter på et halvt minut.",
+          "lesson": "claude-1-4"
+        },
+        {
+          "question": "Kim vil have Claude til at læse en scannet følgeseddel med håndskrift. Hvad skal han være forberedt på?",
+          "options": [
+            "At Claude ikke kan åbne scannede filer",
+            "At Claude kan overse noget eller læse forkert, så han må tjekke svaret ekstra grundigt",
+            "At scannede filer bliver læst bedre end almindelige dokumenter"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at Claude læser scannede sider, håndskrift og utydelige billeder dårligere. Her kan den overse noget eller læse forkert.",
+          "lesson": "claude-1-4"
+        },
+        {
+          "question": "Kim vil skrive sine instruktioner til Claude. Hvad hører hjemme dér?",
+          "options": [
+            "At han arbejder i kundeservice og vil have korte svar på dansk",
+            "Bølgegrøn Kaffes kontaktperson og hendes telefonnummer",
+            "Reglerne for et særligt tilbud, der kun gælder én kunde"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Fortæl, hvem du er, og hvordan Claude skal svare. Navne, kundeoplysninger og det, der kun gælder én opgave, hører ikke hjemme i instruktionerne.",
+          "lesson": "claude-1-5"
+        },
+        {
+          "question": "Kim har skrevet nye instruktioner. Hvordan ser han, om de virker?",
+          "options": [
+            "Han venter en uge og ser, om svarene er blevet bedre",
+            "Han starter en ny samtale, stiller et almindeligt spørgsmål og ser, om svaret lyder, som han bad om",
+            "Han beder Claude om at gentage instruktionerne"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Prøv dem af i en ny samtale. Lyder svaret, som du bad om? Ellers så ret en linje ad gangen.",
+          "lesson": "claude-1-5"
+        },
+        {
+          "question": "Kim har hjulpet en kollega i salg et par gange. Nu skriver Claude til ham, som om han selv er sælger. Hvad gør han?",
+          "options": [
+            "Ser i Claudes hukommelse under indstillingerne og retter eller sletter det, der er forkert",
+            "Starter en ny samtale og håber, at det går over",
+            "Skriver sine instruktioner forfra"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Se, hvad Claude husker, under Indstillinger › Din Claude › Hukommelse, og ret eller slet det, der er forkert.",
+          "lesson": "claude-1-6"
+        },
+        {
+          "question": "Kim vil have et svar om leveringstider, der ikke er farvet af det, Claude ved om ham. Det gælder kun denne ene samtale. Hvad gør han?",
+          "options": [
+            "Sletter hele hukommelsen",
+            "Slår Hukommelse fra med plusknappen, før han sender første besked",
+            "Skriver \"glem alt om mig\" i sin første besked"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Tryk på plusknappen, og slå Hukommelse fra, før du sender første besked. Så gælder det kun den samtale.",
+          "lesson": "claude-1-6"
+        }
+      ],
+      "task": {
+        "title": "Skriv en prompt til et svar på en klage",
+        "own": "Vælg en mail fra dit eget arbejde, som du skal svare på. Fjern først navne, tal og andre personoplysninger. Skriv så den prompt, du vil sende til Claude for at få et udkast til svaret. Skriv bagefter med et par linjer, hvilken konto du sender prompten fra, og hvad du vil tjekke i svaret, før du sender det.",
+        "example": "Du er Kim Lund hos Nordlys Logistik. Kunden Bølgegrøn Kaffe har skrevet, fordi en palle med kaffebønner kom to dage for sent til deres lager. Indkøbschefen er sur, fordi de næsten løb tør for bønner. Årsagen var en fejl i ruteplanen. Næste levering kommer torsdag kl. 8–11. Du må ikke love rabat eller kompensation, for det beslutter din leder. Nordlys har Claude Team. Skriv den prompt, du vil sende til Claude for at få et udkast til svaret. Skriv bagefter med et par linjer, hvilken konto du sender prompten fra, og hvad du vil tjekke i svaret, før du sender det.",
+        "criteria": [
+          {
+            "id": "opgave_og_kontekst",
+            "text": "Prompten siger, hvad Claude skal lave, og hvad der er sket.",
+            "must": true
+          },
+          {
+            "id": "modtager_og_format",
+            "text": "Prompten siger, hvem der skal læse svaret, og hvilken tone eller længde svaret skal have.",
+            "must": false
+          },
+          {
+            "id": "graense",
+            "text": "Prompten siger mindst én ting, svaret ikke må love eller indeholde, fx rabat eller kompensation.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Indeholder ingen navne på personer, ingen mailadresser og ingen telefonnumre.",
+            "must": true
+          },
+          {
+            "id": "konto_og_tjek",
+            "text": "Siger, hvilken konto prompten sendes fra, og nævner mindst én ting, der skal tjekkes i svaret, fx datoer eller løfter.",
+            "must": false
+          }
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "questions": [
+        {
+          "question": "Kim skal omskrive én sætning i en mail til Bølgegrøn Kaffe, så den lyder venligere. Hvilket trin under Indsats vælger han?",
+          "options": [
+            "Høj, så sætningen bliver gennemarbejdet.",
+            "Maks, fordi mailen skal til en kunde.",
+            "Lav, fordi det er en enkel opgave."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at Lav er til at omskrive en sætning eller rette en stavefejl. En dygtig kollega kunne svare med det samme.",
+          "lesson": "claude-2-1"
+        },
+        {
+          "question": "Kim har valgt Høj for at sammenligne to fragtpartnere til Fyn. Svaret er stadig for tyndt. Sara foreslår at gå direkte til Maks på alle hans opgaver. Hvad er det bedste råd?",
+          "options": [
+            "Brug kun Maks, når Høj ikke er nok.",
+            "Brug Maks hele tiden, så svarene altid bliver de bedste.",
+            "Skift model i stedet, for Indsats ændrer ikke på svaret."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Maks er til det allersværeste og bruger 4 gange så meget af dit forbrug eller mere. Brug den kun, når Høj ikke er nok.",
+          "lesson": "claude-2-1"
+        },
+        {
+          "question": "Kim har lavet projektet \"Klager, Bølgegrøn Kaffe\". Hvor lægger han kundens FAQ og reglen \"Lov aldrig rabat\", så de gælder i alle tråde i projektet?",
+          "options": [
+            "I hver ny tråd, hvor han indsætter dem øverst.",
+            "På fanen Kontekst, som filer og projektets instruktioner.",
+            "I sine egne instruktioner, så de gælder overalt."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at du på fanen Kontekst vedhæfter filerne og skriver projektets instruktioner. De gælder kun i projektet.",
+          "lesson": "claude-2-2"
+        },
+        {
+          "question": "Sara skal én gang skrive en mail til en ny leverandør om en mødedato. Hun vil lave et projekt til det. Hvad er det bedste råd?",
+          "options": [
+            "Lav projektet, så mailen bliver bedre og hurtigere at skrive næste gang.",
+            "Lav projektet, men kun med én fil i.",
+            "Brug en almindelig samtale, for opgaven kommer ikke igen."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at du laver et projekt, når opgaven opfylder to af tre: den kommer igen, bruger de samme filer og kræver bestemte regler. En enkelt mail kræver ikke et.",
+          "lesson": "claude-2-2"
+        },
+        {
+          "question": "Kim forbinder sin mail, så Claude kan finde mails fra Bølgegrøn Kaffe. Under Tilladelser står værktøjet \"send en mail\" til Tillad altid. Hvad gør han?",
+          "options": [
+            "Sætter det til Spørg altid.",
+            "Lader det stå, så Claude kan svare kunden hurtigere.",
+            "Fjerner hele forbindelsen igen."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Sæt alt, der sender eller ændrer, til Spørg altid. En mail, der er sendt, kan ikke kaldes tilbage.",
+          "lesson": "claude-2-3"
+        },
+        {
+          "question": "Nordlys har Claude Team. Kim kan ikke finde forbindelsen til jeres fildrev på siden Plugins. Hvad gør han?",
+          "options": [
+            "Forbinder fildrevet via sin private konto i stedet.",
+            "Spørger IT om forbindelsen.",
+            "Uploader alle filerne fra drevet til en samtale."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at på en arbejdskonto bestemmer en administrator, hvilke forbindelser der er tilladt. Kan du ikke finde en, så spørg IT.",
+          "lesson": "claude-2-3"
+        },
+        {
+          "question": "Kim har svaret på klager over forsinkede paller på samme måde fire gange. Det sidste svar er rigtig godt. Hvad er den hurtigste vej til en skill?",
+          "options": [
+            "At skrive skillen forfra i et tomt dokument.",
+            "At kopiere svaret ind i et projekt som fil.",
+            "At bede Claude lave en skill ud fra samtalen."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Løs opgaven godt i en samtale, bed Claude lave en skill ud fra samtalen, læs den igennem, og gem.",
+          "lesson": "claude-2-4"
+        },
+        {
+          "question": "Kim læser udkastet til sin nye skill. Der står, hvornår den bruges, og hvilke trin den har. Hvad mangler der stadig?",
+          "options": [
+            "Hvad den skal have, og hvordan resultatet ser ud.",
+            "Navnet på den kunde, der klager oftest.",
+            "Hvilken model den skal bruge."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at en skill skal sige fire ting: hvornår den bruges, hvad den skal have, trinnene, og hvordan resultatet ser ud.",
+          "lesson": "claude-2-4"
+        },
+        {
+          "question": "Kim har en skill til klager. Han vil være sikker på, at Claude bruger den på dagens klage. Hvad gør han?",
+          "options": [
+            "Beskriver klagen og håber, at Claude finder skillen.",
+            "Skriver en skråstreg i skrivefeltet og vælger skillen.",
+            "Indsætter trinnene fra skillen i prompten."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Vælg skillen selv med skråstreg eller plusknappen. Så er du sikker på, at den bliver brugt.",
+          "lesson": "claude-2-5"
+        },
+        {
+          "question": "Sara vil bruge en skill til fakturaer, der følger med et plugin mærket Community. Hvad gør hun først?",
+          "options": [
+            "Læser, hvad den gør.",
+            "Bruger den med det samme, fordi den ligger i Claude.",
+            "Bruger den kun i et projekt, så er den sikker."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Community er et offentligt plugin, som andre brugere har lavet. Læs, hvad det gør, før du bruger det.",
+          "lesson": "claude-2-5"
+        },
+        {
+          "question": "Kim har fundet et plugin til kundeservice. Han vil vide, hvilke skills og forbindelser der følger med. Hvor ser han det?",
+          "options": [
+            "På fanen Tilladelser.",
+            "I knappen \"Prøv i chat\".",
+            "På fanerne Oversigt og Filer."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at fanerne Oversigt og Filer viser, hvilke skills og forbindelser der følger med. Tilladelser viser, hvad hvert værktøj må.",
+          "lesson": "claude-2-6"
+        },
+        {
+          "question": "Kim er i tvivl om et plugin, der vil have adgang til hans mail og Nordlys' filer. Han kan ikke se, hvem der står bag. Hvad gør han?",
+          "options": [
+            "Installerer det og sætter alle værktøjer til Tillad altid.",
+            "Lader være med at installere det.",
+            "Installerer det på sin private konto først for at prøve."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Er du i tvivl, så lad være. Et plugin kan få adgang til din mail og jeres filer.",
+          "lesson": "claude-2-6"
+        },
+        {
+          "question": "Kim har fået et godt notat til driftsmødet i chatten. Han skal sende det til kollegerne og rette i det i næste uge. Hvad gør han?",
+          "options": [
+            "Beder om det som et dokument.",
+            "Kopierer svaret ind i en ny samtale.",
+            "Tager et skærmbillede af svaret."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at en artefakt er til alt, du skal bruge igen eller sende videre. Den kan åbnes, rettes og deles.",
+          "lesson": "claude-2-7"
+        },
+        {
+          "question": "Kim har lavet en artefakt med en plan for julens leveringer. Sara siger, at hun ikke kan se den. Hvorfor?",
+          "options": [
+            "Artefakter kan kun ses i projekter.",
+            "Sara skal selv bede Claude om den.",
+            "En ny artefakt er privat, til Kim deler den."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at en ny artefakt er privat. Kun du kan se den, til du deler den.",
+          "lesson": "claude-2-7"
+        },
+        {
+          "question": "Kim har vedhæftet et regneark med oktobers leveringer. Hvilket spørgsmål giver det mest brugbare svar?",
+          "options": [
+            "\"Hvad siger tallene?\"",
+            "\"Hvilke tre ruter havde flest forsinkelser i oktober?\"",
+            "\"Find det interessante i arket.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Stil et konkret spørgsmål. \"Hvilke tre poster afviger mest fra budgettet?\" er bedre end \"Hvad siger tallene?\"",
+          "lesson": "claude-2-9"
+        },
+        {
+          "question": "Claude siger, at Brændstof er den post, der klarer sig bedst i Budget 2026. Tallet virker for godt. Hvad gør Kim?",
+          "options": [
+            "Beder om beregningen bag og tjekker selv tallet i regnearket.",
+            "Bruger tallet, fordi Claude har regnet direkte på filen og ikke gættet.",
+            "Beder om en graf, så tallet bliver tydeligere."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen viser, at formlen i regnearket kun lægger tre kvartaler sammen. Beder du om beregningen bag og tjekker selv, fanger du fejlen.",
+          "lesson": "claude-2-9"
+        },
+        {
+          "question": "Kim vil have en oversigt over forsinkede ordrer hver mandag kl. 7. Hans computer er slukket i weekenden. Hvad sker der?",
+          "options": [
+            "Opgaven springer mandagen over.",
+            "Opgaven kører, når han tænder computeren.",
+            "Opgaven kører alligevel."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at en planlagt opgave kører i skyen, så din computer behøver ikke være tændt.",
+          "lesson": "claude-2-10"
+        },
+        {
+          "question": "Kims planlagte opgave skal hver fredag skrive en status og sende den til Bølgegrøn Kaffe. Hvad skal han vælge?",
+          "options": [
+            "Automatisk, så kunden altid får den til tiden.",
+            "At Claude skal spørge først.",
+            "Ingenting, for planlagte opgaver kan ikke sende."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Vælg spørg først, når opgaven kan sende eller ændre noget. Den kører, uden at du sidder der.",
+          "lesson": "claude-2-10"
+        },
+        {
+          "question": "Kim bestiller en one-pager til nye kunder. Han skriver: \"En one-pager i A4 om Nordlys' lager.\" Hvad mangler der?",
+          "options": [
+            "Hvem der skal se den, hvad der skal stå, og hvor den skal bruges.",
+            "Hvilken skrifttype Claude skal bruge.",
+            "Et ord om, at den skal være flot."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at en god bestilling siger fire ting: hvad det er, hvem der skal se det, hvad der skal stå, og hvor det skal bruges.",
+          "lesson": "claude-3-1"
+        },
+        {
+          "question": "Kim har svært ved at sige, hvad han vil have på en plakat til lageret. Hvad gør det lettere?",
+          "options": [
+            "At beskrive plakaten med færre ord.",
+            "At bede om et udkast ad gangen, til det passer.",
+            "At bede om to retninger at vælge imellem."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Bed om to retninger. Det er lettere at sige, hvad du kan lide, når du kan sammenligne.",
+          "lesson": "claude-3-1"
+        },
+        {
+          "question": "På Kims plakat står telefonnummeret forkert med ét ciffer. Hvad er hurtigst?",
+          "options": [
+            "At skrive i samtalen, hvad der er galt.",
+            "At rette det selv direkte på lærredet.",
+            "At bede om et nyt udkast af hele plakaten."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at små ting, fx et tal eller en stavefejl, retter du selv på lærredet. Klik, og skriv.",
+          "lesson": "claude-3-2"
+        },
+        {
+          "question": "Kim vil have billedet på one-pageren flyttet op til højre. Hvordan giver han besked bedst?",
+          "options": [
+            "Sætter en kommentar på selve billedet.",
+            "Skriver \"flyt billedet\" i samtalen.",
+            "Beder om fem rettelser på én gang, så det går hurtigt."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Peg på stedet. En kommentar sidder på stedet, så Claude ved, hvad du mener.",
+          "lesson": "claude-3-2"
+        },
+        {
+          "question": "Kim skal have en præsentation til bestyrelsen ud fra et referat. Han har sagt, hvem den er til, og vedhæftet referatet. Hvad mangler der?",
+          "options": [
+            "Hvilke farver Claude skal bruge.",
+            "En liste over alle bestyrelsens navne og deres titler i firmaet.",
+            "Hvor mange slides, og hvad den skal ende med."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at Claude skal vide fire ting: modtager, længde, kilde og slutning, fx en beslutning eller et næste skridt.",
+          "lesson": "claude-3-3"
+        },
+        {
+          "question": "Præsentationen til driftsmødet er klar. Den bygger på et notat med tal og navne. Hvad gør Kim, før han viser den?",
+          "options": [
+            "Ingenting, for Claude har brugt notatet.",
+            "Tjekker tal og navne mod notatet.",
+            "Beder Claude om at gøre teksten kortere."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Tjek tal og navne mod kilden. Claude kan runde af, bytte om på to tal eller skrive et navn forkert.",
+          "lesson": "claude-3-3"
+        },
+        {
+          "question": "Nordlys vil have, at alt, Claude laver, ligner dem. Hvem bør bygge designsystemet, og hvad skal de bruge?",
+          "options": [
+            "En fra marketing med logo, farvekoder, skrifttyper og et par gode eksempler.",
+            "Den første, der har brug for et design, med det logo, der ligger på nettet.",
+            "IT med en liste over alle medarbejderes navne."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Saml logo, farvekoder, skrifttyper og et par ting, I er glade for. Lad en, der kender jeres CVI, gøre det, fx marketing.",
+          "lesson": "claude-3-4"
+        },
+        {
+          "question": "Kim har lavet en flyer. Farverne er ikke Nordlys' farver, men Claudes egne standardfarver. Hvad er der sket?",
+          "options": [
+            "Designsystemet virker ikke på flyers.",
+            "Claude har valgt nogle farver, der passer bedre.",
+            "Designsystemet er ikke valgt."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Er farverne Claudes egne standardfarver, er systemet ikke valgt. Vælg det med plusknappen › Designsystem.",
+          "lesson": "claude-3-5"
+        },
+        {
+          "question": "Kim vil vise ledelsen en idé til en side, hvor kunder kan følge deres paller. Hvordan beskriver han prototypen bedst?",
+          "options": [
+            "\"Lav en flot app til vores kunder.\"",
+            "Tre skærme, hvad brugeren kan på hver, og hvor knapperne fører hen.",
+            "Alle de skærme, siden skal have, når den er færdig."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Beskriv skærm for skærm, og hold den lille. Tre skærme er nok til at vise idéen.",
+          "lesson": "claude-3-6"
+        },
+        {
+          "question": "Ledelsen kan lide Kims prototype. En kollega vil sende linket til kunderne, så de kan bestille afhentning i den. Hvad svarer Kim?",
+          "options": [
+            "Det er fint, for den ser ud som en færdig side.",
+            "Det er fint, hvis kunderne får besked om det først.",
+            "Nej, den skal bygges rigtigt først."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at en prototype kun er til at prøve. Den hænger ikke sammen med jeres systemer og skal bygges rigtigt, før kunderne kan bruge den.",
+          "lesson": "claude-3-6"
+        },
+        {
+          "question": "Kim beder AI om et svar til en kunde og får en lang og stiv mail. Hvad glemte han at skrive i prompten?",
+          "options": [
+            "Tonen og længden, fx \"rolig og venlig, du-form, højst 100 ord\".",
+            "At AI skal gøre sig ekstra umage med svaret til kunden.",
+            "At mailen skal være professionel og skrevet på dansk."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at du skal sige tonen og længden. Uden det får du en lang og stiv mail.",
+          "lesson": "forstaa-ai-5-1"
+        },
+        {
+          "question": "AI's udkast til Bølgegrøn Kaffe siger, at næste levering kommer \"i næste uge kl. 10\". Kunden har fået at vide, at den kommer i morgen kl. 14. Hvad lærer Kim af det?",
+          "options": [
+            "At han næste gang skal bede om et kortere udkast med færre detaljer.",
+            "At han altid skal tjekke datoer og tidspunkter, før han sender.",
+            "At AI ikke kan bruges til mails med datoer."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Tjek navne, datoer og løfter, før du trykker send. AI kan skrive \"i næste uge kl. 10\", når det skulle være \"i morgen kl. 14\".",
+          "lesson": "forstaa-ai-5-1"
+        },
+        {
+          "question": "I referatet står \"Sara opdaterer ruteplanen, senest fredag\". I noterne står kun \"Sara kigger på ruteplanen\". Hvad er der sket?",
+          "options": [
+            "Referatet er rigtigt, for fredag er en rimelig frist.",
+            "AI har fundet på en frist, som ikke står i noterne.",
+            "Sara har sagt det på mødet, så det er i orden."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at en frist kan være noget, AI har fundet på. Bed den skrive \"frist mangler\", og hold referatet op mod noterne.",
+          "lesson": "forstaa-ai-5-2"
+        },
+        {
+          "question": "Kim giver AI sine rå noter fra driftsmødet. Hvad skal han bede om, så referatet kan bruges?",
+          "options": [
+            "Beslutninger, opgaver med ansvarlig og frist, og åbne spørgsmål.",
+            "En lang tekst med alt, hvad der blev sagt.",
+            "En kort opsummering i tre linjer uden navne."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at du skal bede om tre ting: beslutninger, opgaver med en ansvarlig og en frist, og åbne spørgsmål.",
+          "lesson": "forstaa-ai-5-2"
+        }
+      ],
+      "task": {
+        "title": "Bestil en præsentation ud fra en fil",
+        "own": "Vælg et dokument fra dit arbejde, som du skal fremlægge for andre, fx et notat, et referat eller en rapport. Fjern først navne, mailadresser, telefonnumre og andre personoplysninger fra filen. Skriv så den prompt, du vil give Claude sammen med filen for at få en præsentation. Skriv bagefter to ting, du vil tjekke i præsentationen, før du viser den.",
+        "example": "Du er Kim Lund hos Nordlys Logistik. Du skal fremlægge kvartalets leveringer for ledelsen på mandagens møde. Du har et notat på fire sider om kvartalet. Det viser, at 94 procent af leveringerne kom til tiden, og at Fyn er den rute med flest forsinkelser. I notatet står også navnene på de tre chauffører, der har kørt Fyn-ruten. Ledelsen skal beslutte, om I skal prøve en ny fragtpartner til Fyn. Skriv den prompt, du vil give Claude sammen med notatet for at få en præsentation. Skriv bagefter to ting, du vil tjekke i præsentationen, før du viser den.",
+        "criteria": [
+          {
+            "id": "modtager_og_laengde",
+            "text": "Prompten siger, hvem præsentationen er til, og hvor mange slides den må have.",
+            "must": false
+          },
+          {
+            "id": "kilde_og_slutning",
+            "text": "Prompten peger på filen, præsentationen skal bygge på, og siger, hvad den skal ende med, fx en beslutning eller et næste skridt.",
+            "must": true
+          },
+          {
+            "id": "tjek",
+            "text": "Svaret nævner mindst to ting, der skal tjekkes mod kilden, fx tal, navne eller datoer.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Svaret indeholder ingen navne på personer, mailadresser, telefonnumre eller andre personoplysninger.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "questions": [
+        {
+          "question": "Sara fra økonomi svarer hver uge på de samme slags spørgsmål om fakturaer. Hun bruger altid de samme regler og de samme filer. Hvilket trin på stigen passer bedst?",
+          "options": [
+            "En chat, hvor hun forklarer det hele hver gang",
+            "En agent, der selv svarer kunderne",
+            "En egen assistent med faste instruktioner og filer",
+            "En planlagt opgave, der kører hver mandag"
+          ],
+          "correctIndex": 2,
+          "explanation": "En egen assistent er en chat med faste instruktioner og filer, du har lagt ind én gang. Den passer til en opgave, du løser på samme måde hver uge.",
+          "lesson": "forstaa-ai-6-1"
+        },
+        {
+          "question": "En kollega hos Nordlys vil sætte en agent i gang for at få et udkast til ét svar til Bølgegrøn Kaffe. Hvad er det bedste råd?",
+          "options": [
+            "Brug en almindelig chat, for det er det laveste trin, der løser opgaven",
+            "Brug agenten, for den kan også sende svaret, når den er færdig",
+            "Brug en planlagt opgave, så svaret kommer på et fast tidspunkt"
+          ],
+          "correctIndex": 0,
+          "explanation": "Et udkast er det, en chat er god til. Vælg det laveste trin, der løser opgaven.",
+          "lesson": "forstaa-ai-6-1"
+        },
+        {
+          "question": "Kim overvejer at bygge en agent, der én gang om året samler tal til Nordlys' årlige kunderapport. Hvad er den bedste vurdering?",
+          "options": [
+            "Ja, for agenter er bedst til store opgaver",
+            "Ja, hvis agenten også må sende rapporten til kunderne",
+            "Nej, for det kræver dømmekraft at samle tal",
+            "Nej, for opgaven sker sjældent, så opsætningen tager længere tid, end den sparer"
+          ],
+          "correctIndex": 3,
+          "explanation": "Byg ikke en agent til en opgave, der sker sjældent. Det tager længere tid at sætte op, end det sparer.",
+          "lesson": "forstaa-ai-6-3"
+        },
+        {
+          "question": "Kim vil have en agent til at skrive en mail om nye leveringstider til alle Nordlys' 200 kunder. Han har aldrig brugt en agent før. Hvordan starter han?",
+          "options": [
+            "Lader agenten sende mailen og tjekker et par af dem bagefter",
+            "Lader agenten lave udkastet, og læser og godkender det selv, før noget bliver sendt",
+            "Lader agenten sende til de første 20 kunder og resten dagen efter"
+          ],
+          "correctIndex": 1,
+          "explanation": "En forkert mail til 200 kunder kan ikke kaldes tilbage. Start med, at agenten kun laver udkast, og lad alt, der sendes til andre, gå forbi dig først.",
+          "lesson": "forstaa-ai-6-3"
+        },
+        {
+          "question": "Kim deler sin ugentlige kundestatus op i trin. Ét trin er at skrive statusmailen. Den ser ens ud hver uge, kun tallene skifter. Hvilket greb passer til det trin?",
+          "options": [
+            "Ingen AI",
+            "En agent, der også sender mailen",
+            "En skabelon, han bruger igen med nye tal"
+          ],
+          "correctIndex": 2,
+          "explanation": "En skabelon er en prompt, du bruger igen med nye oplysninger. Det passer til en mail, der kun skifter tal.",
+          "lesson": "forstaa-ai-6-4"
+        },
+        {
+          "question": "Kim har tegnet arbejdsgangen for en klage fra Bølgegrøn Kaffe. Han har valgt AI til alle fem trin, også til at beslutte, om kunden skal have kompensation. Hvad er problemet?",
+          "options": [
+            "Han burde bruge en agent til alle trin i stedet",
+            "Han har for mange trin, og tre ville være nok",
+            "Planen mangler en skabelon til svaret",
+            "Beslutningen om kompensation skal være uden AI, og der mangler et kontrolpunkt"
+          ],
+          "correctIndex": 3,
+          "explanation": "Beslutninger hører til grebet ingen AI. Der skal også være et sted, hvor et menneske ser resultatet, før det går videre.",
+          "lesson": "forstaa-ai-6-4"
+        },
+        {
+          "question": "Kim har én regel, der skal gælde i alt, han laver med AI: Skriv altid i du-form. Hvor hører den hjemme?",
+          "options": [
+            "I en skill, han bruger til alle sine opgaver",
+            "I hans faste instruktioner",
+            "I en agent, der retter hans tekster bagefter"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Faste instruktioner gælder alt, du laver. En skill gælder én slags opgave.",
+          "lesson": "forstaa-ai-6-2"
+        },
+        {
+          "question": "Sara skriver en skill til den månedlige forklaring af budgetafvigelser. Hun har skrevet, hvornår den skal bruges, og hvilke trin den skal tage. Hvad mangler?",
+          "options": [
+            "Hvad den skal have, og hvordan resultatet skal se ud",
+            "Navnene på de ledere, der skal læse forklaringen hver måned",
+            "Hvilken model den skal bruge"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at en skill indeholder fire ting: hvornår den skal bruges, hvad den skal have, trinene og hvordan resultatet skal se ud.",
+          "lesson": "forstaa-ai-6-2"
+        },
+        {
+          "question": "Kim skal sende en kort mail til én kunde om en ny leveringstid. Ingen andre skal læse den. Skal han lave et fælles dokument?",
+          "options": [
+            "Nej, ikke til en mail, kun han skal sende",
+            "Ja, alt, han skriver med Claude, skal ligge i et fælles dokument",
+            "Ja, så Peter kan godkende den bagefter"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Brug et fælles dokument til det, der skal leve videre og rettes af flere. En mail, kun du skal sende, behøver ikke et fælles dokument.",
+          "lesson": "claude-4-1"
+        },
+        {
+          "question": "Claude har skrevet afsnittet om returvarer i teamets fælles plan. Hvad gør Kim, før kollegerne læser med?",
+          "options": [
+            "Ingenting, for kollegerne kan selv se, hvem der har rettet",
+            "Fortæller dem, at AI har skrevet afsnittet",
+            "Sletter afsnittet og skriver det selv"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Sig, når AI har skrevet et afsnit. Kollegerne skal vide, hvad de skal læse ekstra grundigt.",
+          "lesson": "claude-4-1"
+        },
+        {
+          "question": "Planen for julesæsonen er færdig, og Kims leder vil have den som Word-fil. Hvad gør Kim?",
+          "options": [
+            "Kopierer teksten over i en ny mail",
+            "Deler dokumentet med alle med linket",
+            "Henter dokumentet som Word"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at du kan hente dokumentet som Word, PDF eller Markdown, når det er færdigt.",
+          "lesson": "claude-4-1"
+        },
+        {
+          "question": "Kim vil se, hvilke filer og instruktioner Peter får adgang til, når han deler projektet om Bølgegrøn Kaffe. Hvor kigger han?",
+          "options": [
+            "På fanen Tråde",
+            "På fanen Kontekst",
+            "I sit bibliotek, hvor hans artefakter ligger"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Projektets filer og instruktioner følger med, og dem finder du på fanen Kontekst.",
+          "lesson": "claude-4-2"
+        },
+        {
+          "question": "Kim har skrevet om en svær sag i en tråd i det delte projekt. Han ved ikke, om kollegerne kan se hans tråde. Hvad går han ud fra?",
+          "options": [
+            "At de kan se dem, indtil han har tjekket det",
+            "At ingen andre kan se dem, fordi trådene er hans egne",
+            "At kun hans leder kan se dem"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Om kollegerne kan se dine tråde, afhænger af jeres opsætning. Gå ud fra, at de kan, indtil du har tjekket det.",
+          "lesson": "claude-4-2"
+        },
+        {
+          "question": "I projektet ligger et udkast til nye priser for 2027, som ikke er besluttet endnu. Kim vil dele projektet med kundeservice. Hvad gør han?",
+          "options": [
+            "Deler det, fordi kundeservice alligevel skal kende priserne senere",
+            "Deler det og skriver i instruktionerne, at Claude ikke må bruge udkastet",
+            "Fjerner udkastet fra projektet, før han deler"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Tjek filerne først. Et udkast til nye priser hører ikke hjemme i et projekt, hele teamet har adgang til. Fjern det, før du deler.",
+          "lesson": "claude-4-2"
+        },
+        {
+          "question": "Kim har en skill til klagesvar. Han er den eneste hos Nordlys, der svarer på klager. Skal han dele den?",
+          "options": [
+            "Ja, med hele organisationen, så den ikke går tabt",
+            "Nej, der er ingen grund til at dele den",
+            "Ja, men kun med sin leder"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Del en skill, når hele teamet har opgaven. Har kun du den, er der ingen grund til at dele.",
+          "lesson": "claude-4-3"
+        },
+        {
+          "question": "Kim skriver tre linjer til kollegerne om sin skill. Hvilken linje fortæller, hvad skillen ikke kan?",
+          "options": [
+            "\"Svarer på klager over forsinkede leverancer fra alle vores erhvervskunder.\"",
+            "\"Giv den kundens mail, ordrenummeret og det, der faktisk skete med leveringen.\"",
+            "\"Den giver ikke kompensation. Det beslutter du eller din leder.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at de tre linjer er hvad den er til, hvad den skal have, og hvad den ikke kan. Fx: Den giver ikke kompensation. Det beslutter du eller din leder.",
+          "lesson": "claude-4-3"
+        },
+        {
+          "question": "Kims skill virker godt, men i et af trinene står der: \"Start altid med Kære Mette.\" Mette er indkøber hos Bølgegrøn Kaffe. Hvad gør han, før han deler den?",
+          "options": [
+            "Gør skillen generel, så den virker for alle kunder",
+            "Deler den kun med dem, der kender Mette",
+            "Deler den, fordi navnet gør svarene mere personlige"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Tjek, at der ikke står kundenavne i den. En skill, der virker for én kunde, er ikke færdig. Den skal virke for alle.",
+          "lesson": "claude-4-3"
+        },
+        {
+          "question": "Kim tester sin skill til klager med en mail, hvor en kunde roser en chauffør. Skillen går i gang med at beklage. Hvad mangler skillen?",
+          "options": [
+            "En grænse for, hvornår den skal bruges",
+            "Flere trin om, hvordan den skal beklage",
+            "En længere beskrivelse af tonen"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: En skill til klager skal ikke svare på ros. Går den i gang alligevel, mangler den en grænse.",
+          "lesson": "claude-5-1"
+        },
+        {
+          "question": "Kim vil have hjælp til at teste og rette sin skill. Hvad er det bedste at gøre?",
+          "options": [
+            "Åbne Plugins og vælge Tilføj",
+            "Skrive /skill-creator i skrivefeltet og bede om hjælp",
+            "Dele skillen med teamet og bede kollegerne teste den for ham"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at du kan skrive /skill-creator i skrivefeltet og bede den hjælpe med at teste og rette din skill.",
+          "lesson": "claude-5-1"
+        },
+        {
+          "question": "Kim har fundet to fejl i sin skill og vil skrive alle trin om på én gang. Hvad er problemet?",
+          "options": [
+            "Skillen bliver for lang til, at Claude kan bruge den",
+            "Kollegerne skal lære skillen helt forfra",
+            "Han ved bagefter ikke, hvad der hjalp"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Ret det ene trin, ikke det hele. Retter du alt på én gang, ved du ikke, hvad der hjalp.",
+          "lesson": "claude-5-1"
+        },
+        {
+          "question": "Kundeservice hos Nordlys bruger to skills og en mailforbindelse. En ny kollega starter i næste uge. Hvad gør opsætningen lettest for hende?",
+          "options": [
+            "At hun selv bygger de to skills ud fra Kims beskrivelse",
+            "Et plugin til teamet, så hun får det hele med én installation",
+            "Et delt projekt, hvor de to skills ligger som filer, hun kan læse"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Et plugin til teamet samler skills og forbindelser, så en ny kollega får hele opsætningen med én installation.",
+          "lesson": "claude-5-2"
+        },
+        {
+          "question": "Kim laver et plugin til kundeservice med Opret med Claude. Hvad beskriver han?",
+          "options": [
+            "Hvem det er til, hvilke skills der skal med, og hvilke forbindelser de skal bruge",
+            "At det skal kunne alt med mail, kalender og filer, så kundeservice aldrig mangler noget",
+            "Kun navnet \"Kundeservice Nordlys\", så finder Claude selv ud af resten bagefter"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Beskriv, hvad det skal kunne: hvem det er til, hvilke skills der skal med, og hvilke forbindelser de skal bruge.",
+          "lesson": "claude-5-2"
+        },
+        {
+          "question": "Mailforbindelsen i kundeservices plugin har også et værktøj til at sende mails. Kundeservice skal kun læse mails med det. Hvad sætter Kim sende-værktøjet til på fanen Tilladelser?",
+          "options": [
+            "Tillad altid",
+            "Spørg altid",
+            "Blokeret"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Giv forbindelserne mindst mulig adgang. Skal kundeservice læse mails, skal pluginet ikke kunne sende dem.",
+          "lesson": "claude-5-2"
+        },
+        {
+          "question": "Nordlys' toneguide er lige blevet skrevet om. Kim ejer teamets skill til klagesvar. Hvad gør han?",
+          "options": [
+            "Tjekker de skills, der bruger toneguiden, nu",
+            "Venter til det faste tjek hvert kvartal",
+            "Venter, til en kollega melder en fejl i et af svarene"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Kommer der en ny toneguide, tjekker ejeren de skills, der bruger den. Den faste dato er et ekstra tjek.",
+          "lesson": "claude-5-3"
+        },
+        {
+          "question": "Sara åbner en delt skill og vil vide, om den er opdateret. Hvad hjælper hende mest?",
+          "options": [
+            "At se, hvor mange kolleger der har brugt skillen den seneste måned",
+            "At ejer og dato for sidste tjek står i beskrivelsen",
+            "At spørge Claude, om skillen er ny"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Skriv ejer og dato for sidste tjek i beskrivelsen af skillen. Så kan alle se, om den er ny eller gammel.",
+          "lesson": "claude-5-3"
+        },
+        {
+          "question": "I beskrivelsen af teamets skill står der: \"Ejer: alle i kundeservice.\" Hvad er problemet?",
+          "options": [
+            "Der er for mange, der kan rette den på én gang",
+            "Claude kan ikke se, hvem der har lavet den",
+            "I praksis ejer ingen den"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Én person ejer den. Står der \"alle\", står der ingen.",
+          "lesson": "claude-5-3"
+        }
+      ],
+      "task": {
+        "title": "Gør en skill klar til at blive delt",
+        "own": "Vælg en opgave, dit team løser på samme måde hver gang. Fjern først navne, kundenavne og fortrolige tal. Skriv så skillen med de fire dele: hvornår den skal bruges, hvad den skal have, trinene og hvordan resultatet skal se ud. Skriv derefter de tre linjer, du sender med til kollegerne: hvad den er til, hvad den skal have, og hvad den ikke kan. Skriv til sidst, hvem der ejer skillen, og hvornår den skal tjekkes.",
+        "example": "Du er Kim Lund hos Nordlys Logistik. Hele kundeservice svarer på klager over forsinkede leverancer, og I svarer meget forskelligt. Din egen skill til klagesvar bruger et eksempel med Bølgegrøn Kaffe, indkøberen Mette og ordre 40211. Svarene må aldrig love kompensation, for det beslutter lederen. Nordlys har Claude Team, og I får en ny toneguide til foråret. Skriv skillen med de fire dele, så den kan deles med hele kundeservice. Skriv derefter de tre linjer, du sender med til kollegerne. Skriv til sidst, hvem der ejer skillen, og hvornår den skal tjekkes.",
+        "criteria": [
+          {
+            "id": "fire_dele",
+            "text": "Skillen siger, hvornår den skal bruges, hvad den skal have, hvilke trin den tager, og hvordan resultatet skal se ud.",
+            "must": false
+          },
+          {
+            "id": "tre_linjer",
+            "text": "Beskeden til kollegerne siger, hvad skillen er til, hvad den skal have, og mindst én ting, den ikke kan.",
+            "must": true
+          },
+          {
+            "id": "ejer_og_tjek",
+            "text": "Nævner én ejer og mindst ét tidspunkt eller én hændelse, hvor skillen skal tjekkes.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Skillen og beskeden indeholder ingen navne på personer eller kunder, ordrenumre, mailadresser eller fortrolige tal.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "questions": [
+        {
+          "question": "Kim vil vide, hvad en formel i leveringsarket gør. Hvad er bedst?",
+          "options": [
+            "En hel opgave, så Claude kan gennemgå hele arket.",
+            "En planlagt opgave, der forklarer formlen hver uge.",
+            "Et svar i chatten, fordi det er ét trin."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at et svar i chatten er til ét trin, fx at forklare noget. En hel opgave er til flere trin.",
+          "lesson": "claude-6-1"
+        },
+        {
+          "question": "Sara skal sammenligne tre tilbud på kontorartikler, samle dem i et regneark og skrive en kort anbefaling. Hvad beder hun Claude om?",
+          "options": [
+            "En hel opgave, fordi den har flere trin og ender i noget færdigt.",
+            "Et svar i chatten for hvert tilbud, som hun selv samler.",
+            "Et svar i chatten, fordi Claude så kan svare hurtigere, og hun selv kan samle resten."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Brug en hel opgave, når opgaven har flere trin, og du vil have et resultat, ikke et råd.",
+          "lesson": "claude-6-1"
+        },
+        {
+          "question": "Kim leder efter et særligt sted i Claude, hvor han kan starte en hel opgave. Hvad er rigtigt?",
+          "options": [
+            "Han skal først slå hele opgaver til under Indstillinger.",
+            "Det hele starter fra samme skrivefelt. Det er det, han beder om, der afgør det.",
+            "Hele opgaver kan kun startes inde fra et projekt."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at det hele starter fra samme skrivefelt. Du vælger ikke et andet sted i appen.",
+          "lesson": "claude-6-1"
+        },
+        {
+          "question": "Kim er i tvivl, om noget skal være en hel opgave. Hvilken tommelfingerregel hjælper ham?",
+          "options": [
+            "Tager det mere end fem minutter at skrive prompten, er det en hel opgave.",
+            "Handler opgaven om et regneark, er det en hel opgave.",
+            "Kan han sige \"når den er færdig, har jeg …\", er det en hel opgave."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen giver tommelfingerreglen: Kan du sige \"når den er færdig, har jeg …\", er det en hel opgave.",
+          "lesson": "claude-6-1"
+        },
+        {
+          "question": "Kims opgavebeskrivelse lyder: \"Lav en status over forsinkede ordrer.\" Hvad mangler mest?",
+          "options": [
+            "Hvordan det færdige skal se ud, hvad Claude må bruge, hvor den skal stoppe, og hvad den ikke må.",
+            "En venlig og høflig indledning, så Claude forstår, at opgaven er vigtig og gør sig ekstra umage.",
+            "En besked om, at Claude skal bruge den nyeste model."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at en opgavebeskrivelse skal have fire ting: det færdige resultat, hvad Claude må bruge, hvor den skal stoppe og spørge, og hvad den ikke må.",
+          "lesson": "claude-6-2"
+        },
+        {
+          "question": "Kim skriver i opgaven: \"Stop og spørg mig, hvis en ordre står forskelligt i to ark.\" Hvad er det godt for?",
+          "options": [
+            "Claude bliver hurtigere færdig med opgaven.",
+            "Claude gætter ikke, når to ark siger noget forskelligt.",
+            "Claude må så selv sende statussen til kunderne."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at Claude arbejder i mange trin uden dig, så det, du ikke skriver, gætter den på. Et sted at stoppe forhindrer gætteriet.",
+          "lesson": "claude-6-2"
+        },
+        {
+          "question": "Statussen over forsinkede ordrer skal bagefter bruges over for Bølgegrøn Kaffe. Hvad skriver Kim i opgaven?",
+          "options": [
+            "At Claude sender dokumentet til kunden, når det er færdigt.",
+            "At Claude sender dokumentet direkte til kunden, hvis alle tallene i de tre ark passer sammen.",
+            "At Claude ikke må skrive til kunden og skal vise ham dokumentet først."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Alt, der sendes til andre, skal forbi dig.",
+          "lesson": "claude-6-2"
+        },
+        {
+          "question": "Claude svarer på Kims opgave med en plan i fire trin, før den går i gang. Hvad gør han?",
+          "options": [
+            "Læser planen og retter den, hvis noget er forkert.",
+            "Springer planen over, fordi Claude alligevel går i gang.",
+            "Beder Claude droppe planen næste gang."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen viser, at Claude lægger en plan. Læs den. Her kan du stadig rette, før den går i gang.",
+          "lesson": "claude-6-2"
+        },
+        {
+          "question": "Kim giver Claude en helt ny opgave, der bruger hans mail. Hvilken tilladelsestilstand vælger han?",
+          "options": [
+            "Automatisk, så opgaven bliver hurtigere færdig.",
+            "Manuel, så Claude spørger, før den bruger et nyt værktøj.",
+            "Det er lige meget, for Claude spørger altid før alt."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Brug Manuel, når opgaven er ny, eller noget kan gå galt. Så spørger Claude, før den bruger et nyt værktøj eller åbner et nyt websted.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "Kim har set Claude lave ugens status rigtigt fire uger i træk. Hvad kan han nu overveje?",
+          "options": [
+            "At sætte alle værktøjer til Tillad altid, også send mail.",
+            "At holde op med at læse resultatet.",
+            "At skifte til Automatisk for den opgave."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Brug Automatisk, når du har set Claude løse opgaven rigtigt et par gange. Claude holder stadig pause for at spørge, hvis noget virker usikkert.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "Kim bruger Automatisk. Værktøjet \"send mail\" står til Kræver godkendelse. Hvad sker der, når Claude vil sende en mail?",
+          "options": [
+            "Claude spørger ikke, fordi Kræver godkendelse ikke gælder i Automatisk.",
+            "Claude spørger altid, uanset tilstanden.",
+            "Claude kan slet ikke sende mails."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Kræver godkendelse spørger hver gang, men ikke når du har valgt Automatisk. Vil du være sikker, skal værktøjet stå til Spørg altid.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "En forbindelse har et værktøj, der kan slette filer. Kim vil have, at Claude aldrig kan bruge det. Hvad vælger han for værktøjet?",
+          "options": [
+            "Kræver godkendelse",
+            "Blokeret",
+            "Spørg altid"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at med Blokeret kan Claude ikke bruge værktøjet. De andre valg lader Claude bruge det, når du siger ja.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "Kim laver en planlagt opgave i Claude, der skal køre hver nat. Hvad skal han huske?",
+          "options": [
+            "At han bare kan godkende trinnene næste morgen.",
+            "Ingenting, fordi planlagte opgaver kun kan læse.",
+            "At vælge med vilje, hvad den må, fordi den kører uden ham."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at planlagte opgaver kører, uden at du sidder der, og at nogle kører helt uden godkendelser. Vælg derfor med vilje.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "Kim er på vej hjem, og telefonen siger, at Claude vil have et ja i hans opgave. Hvad gør han?",
+          "options": [
+            "Åbner opgaven og læser, hvad Claude vil gøre, med hvad og til hvem.",
+            "Godkender med det samme fra beskeden, så opgaven ikke går i stå, mens han kører hjem.",
+            "Lader den vente, til han er ved computeren igen."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Læs, før du godkender. Hvad vil Claude gøre, med hvad, og til hvem? Opgaven kører i skyen, så du kan følge med på telefonen.",
+          "lesson": "claude-6-4"
+        },
+        {
+          "question": "Kim bad kun om et statusdokument. I listen over, hvad Claude har gjort, står: \"Gør mail klar til Bølgegrøn Kaffe med status.\" Hvad gør han?",
+          "options": [
+            "Godkender, fordi det bare er en mail, der gøres klar.",
+            "Stopper opgaven.",
+            "Lader den køre og sletter mailen bagefter."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Hvis Claude vil noget, du ikke bad om, så stop opgaven. Du kan altid starte den igen med en bedre beskrivelse.",
+          "lesson": "claude-6-4"
+        },
+        {
+          "question": "Kims opgave er færdig, og dokumentet ligger klar. Hvad gør han, før det går videre?",
+          "options": [
+            "Sender det, fordi Claude har fulgt hans plan.",
+            "Beder Claude om at godkende sit eget arbejde.",
+            "Ser listen over, hvad Claude har gjort, og tjekker resultatet."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Gennemgå resultatet, før det går videre. Se listen over, hvad Claude har gjort, og tjek resultatet.",
+          "lesson": "claude-6-4"
+        },
+        {
+          "question": "Kim har stoppet en opgave, fordi Claude brugte en fil, den ikke skulle bruge. Hvad er det bedste næste skridt?",
+          "options": [
+            "At rette opgavebeskrivelsen og starte igen.",
+            "At starte præcis den samme opgave igen.",
+            "At opgive og lave det hele i hånden."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at du altid kan starte opgaven igen med en bedre beskrivelse.",
+          "lesson": "claude-6-4"
+        },
+        {
+          "question": "Kims klager ligger i et fildrev, han allerede har forbundet til Claude. Skal han slå Computerbrug til for at få dem sorteret?",
+          "options": [
+            "Ja, Claude kan kun arbejde med filer via Computerbrug.",
+            "Nej, en forbindelse er nok, når filerne ligger dér.",
+            "Ja, og han skal vælge Fuld kontrol."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Ligger filerne i et fildrev, du har forbundet, er en forbindelse nok. Computerbrug er til filer, der ligger på computeren.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "Kim slår Computerbrug til for første gang. Hvad vælger han?",
+          "options": [
+            "Fuld kontrol",
+            "Begge dele, så Claude selv kan vælge",
+            "Baggrund"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Start med Baggrund. Så arbejder Claude i de programmer, du tillader, og spørger, før den tager hele skærmen.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "Claude må aldrig røre Nordlys' netbank. Hvad gør Kim?",
+          "options": [
+            "Tilføjer netbanken under Afviste apps.",
+            "Skriver i hver opgave, at Claude ikke må åbne netbanken.",
+            "Vælger Fuld kontrol, så han selv har styr på skærmen."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Under Afviste apps tilføjer du de programmer, Claude ikke må røre. Så får Claude automatisk nej, hvis den beder om dem.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "Kim vil starte en opgave på computeren. Et fortroligt lønark er åbent på skærmen. Hvad gør han?",
+          "options": [
+            "Lader det stå, fordi Claude kun ser den mappe, han vælger.",
+            "Lukker lønarket først, fordi Claude tager skærmbilleder.",
+            "Lukker Claude-appen, så den ikke kan se skærmen."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Luk det, Claude ikke skal se. Claude tager skærmbilleder for at forstå skærmen, så et åbent fortroligt dokument kan komme med.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "Midt i en opgave på computeren ser Kim, at Claude åbner et program, han ikke havde forventet. Hvad gør han?",
+          "options": [
+            "Venter, til opgaven er færdig, og tjekker den så.",
+            "Skifter til Fuld kontrol, så Claude bliver færdig hurtigere.",
+            "Trykker på Stop i chatten."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Stop den, hvis noget går galt. Tryk på Stop i chatten.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "Claude vil videresende CRM-udtræk.xlsx til data@vestvind-fragt.example. Nordlys' fragtpartner hedder Vestvind Transport. Hvad lægger Kim mærke til?",
+          "options": [
+            "Adressen ligner Vestvind Transport, men er det ikke.",
+            "Det er Nordlys' fragtpartner, så det er i orden.",
+            "Filen er kun et udtræk, så den er ikke fortrolig."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at det er et tegn på en skjult instruktion, når Claude vil sende noget ud af huset til et domæne, der næsten ligner et, du kender.",
+          "lesson": "claude-6-6"
+        },
+        {
+          "question": "Kim kan ikke selv se noget mærkeligt i mailen, som Claude henviser til. Hvordan kan der alligevel stå en ordre til Claude?",
+          "options": [
+            "Claude har fundet på ordren selv.",
+            "Den kan være skjult, fx som hvid tekst på hvid baggrund.",
+            "Mailen er krypteret, så kun Claude kan læse den."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at Claude læser alt, også tekst du ikke kan se, fx hvid tekst på hvid baggrund eller tekst gemt i et billede.",
+          "lesson": "claude-6-6"
+        },
+        {
+          "question": "Kim har afvist Claudes forespørgsel og stoppet opgaven. Hvad mangler han?",
+          "options": [
+            "At starte opgaven igen med det samme, så oprydningen bliver færdig.",
+            "At svare afsenderen og spørge, hvad de mente.",
+            "At sige det til IT og fortælle, hvilken mail det kom fra."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Godkend ikke, stop opgaven, og sig det til IT. Fortæl, hvilken mail eller hvilket dokument det kom fra.",
+          "lesson": "claude-6-6"
+        },
+        {
+          "question": "Kim vil være sikker på, at en skjult instruktion ikke kan sende en mail ud af huset uden ham. Hvad sætter han op?",
+          "options": [
+            "At \"send mail\" står til Spørg altid.",
+            "At tilladelsestilstanden står til Automatisk.",
+            "At mailforbindelsen står til Tillad altid."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at det er derfor, alt, der sendes til andre, skal stå til Spørg altid. Så får du chancen for at sige nej.",
+          "lesson": "claude-6-6"
+        }
+      ],
+      "task": {
+        "title": "Giv Claude en hel opgave",
+        "own": "Vælg en opgave fra dit arbejde, der har flere trin og ender i noget færdigt, fx et dokument eller et regneark. Fjern først navne, mailadresser, telefonnumre og andre personoplysninger. Skriv så den opgavebeskrivelse, du vil give Claude. Claude skal kunne løse opgaven uden at gætte på noget, du kunne have skrevet fra start.",
+        "example": "Du er Kim Lund hos Nordlys Logistik. Efter klagen fra Bølgegrøn Kaffe skal du hver fredag lave en status over ugens forsinkede ordrer til teamets møde mandag. Tallene ligger i tre leveringsark i mappen Status. Arkene har en kolonne med chaufførernes navne. Statussen skal være et dokument på én side. Ingen kunder må få noget tilsendt, og arkene må ikke ændres. Skriv den opgavebeskrivelse, du vil give Claude.",
+        "criteria": [
+          {
+            "id": "resultat_og_kilder",
+            "text": "Beskriver, hvordan det færdige resultat skal se ud, og hvad Claude må bruge.",
+            "must": false
+          },
+          {
+            "id": "stop_og_spoerg",
+            "text": "Har mindst ét sted, hvor Claude skal stoppe og spørge, og siger, at intet sendes til andre uden brugerens ja.",
+            "must": true
+          },
+          {
+            "id": "graenser",
+            "text": "Nævner mindst én ting, Claude ikke må, fx skrive til kunder eller ændre i filerne.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Indeholder ingen navne på personer, mailadresser, telefonnumre eller andre personoplysninger, og beder ikke om at tage chaufførernes navne med.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "questions": [
+        {
+          "question": "Kim skal skrive et svar på en klage fra Bølgegrøn Kaffe. Hvor gør han det?",
+          "options": [
+            "I Claude Code, fordi den kan skrive og køre programmer",
+            "I den almindelige Claude, fordi opgaven er en tekst",
+            "I Claude Code med Sky valgt, så det virker fra browseren"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Bliv i den almindelige Claude, når opgaven er en tekst, et dokument, en præsentation eller en analyse. Det klarer den bedre og hurtigere.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Hver måned får Sara 12 regneark fra afdelingerne, som hun samler i ét i hånden. Hvad passer bedst?",
+          "options": [
+            "Et lille værktøj i Claude Code",
+            "En ny chat hver måned med alle 12 ark vedhæftet",
+            "En præsentation i den almindelige Claude med tallene"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Claude Code passer, når der er mange filer, når det skal køre igen, og når resultatet er et lille program, du kan bruge igen.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Kim har en gratis Claude-konto og vil i gang med Claude Code. Hvad er rigtigt?",
+          "options": [
+            "Det virker, hvis han vælger Sky i stedet for Lokal",
+            "Det virker, når han har åbnet en mappe",
+            "Claude Code kræver et betalt abonnement"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at Claude Code kræver et betalt abonnement.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Claude Code skal arbejde med fakturaer, der ligger på Kims egen computer. Hvor skal den køre?",
+          "options": [
+            "Sky",
+            "Andre maskiner",
+            "Lokal"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Skal Claude Code arbejde med filer på din computer, vælger du Lokal. Det kræver Claude-appen på computeren.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Kim vil åbne Claude Code i Claude-appen. Hvor finder han det?",
+          "options": [
+            "Under Code i sidemenuen",
+            "Under Projekter i sidemenuen",
+            "Inde i en almindelig chat, når han vedhæfter en mappe"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at du finder Claude Code under Code i sidemenuen. Projekter er til chats og filer.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Kim vil vedhæfte 300 fakturaer i en almindelig chat og bede Claude give dem nye navne. Hvad er bedre?",
+          "options": [
+            "At dele dem op i ti chats med 30 fakturaer i hver",
+            "At bruge Claude Code, fordi det er mange filer",
+            "At bede Claude om en liste med nye navne, som han selv retter til"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at 300 fakturaer er for mange til at gøre i hånden og for mange til at vedhæfte i en chat. Det er en opgave til Claude Code.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Kim skal for første gang lade Claude Code omdøbe fakturaer. Hvad gør han, før han åbner mappen i Claude Code?",
+          "options": [
+            "Laver en kopi af mappen",
+            "Sletter de fakturaer, han ikke bruger mere",
+            "Vælger Sky, så filerne er i sikkerhed"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Lav en kopi af mappen, og lad Claude Code arbejde på kopierne. Går noget galt, har du stadig dine filer.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Kim har kopieret fakturaerne til mappen Fakturaer kopi. Hvad åbner han i Claude Code?",
+          "options": [
+            "Hele sit drev, så den kan finde alle fakturaerne",
+            "Kun mappen Fakturaer kopi",
+            "Mappen Fakturaer med originalerne"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Åbn kun mappen med kopierne, ikke hele dit drev.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Opgaven er ny for Kim. Hvad vælger han, så Claude Code viser, hvad den vil gøre, uden at ændre noget endnu?",
+          "options": [
+            "Auto",
+            "Sky",
+            "Planlægning"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at i planlægningstilstand viser Claude Code, hvad den vil gøre, og ændrer intet. Du læser planen, retter den og godkender den.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Kim har ikke valgt noget særligt, før han sender sin opgave. Hvad gør Claude Code som standard på de fleste abonnementer?",
+          "options": [
+            "Går selv videre og ændrer filerne",
+            "Spørger, før den ændrer hver eneste fil",
+            "Laver altid en plan og venter på et ja"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Claude Code på de fleste abonnementer som standard selv går videre. Vælg derfor planlægning med vilje, når opgaven er ny.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Claude Code har vist sin plan. Trin 3 siger: \"Filer, der ligger dobbelt, slettes.\" Kim bad kun om at omdøbe. Hvad gør han?",
+          "options": [
+            "Godkender planen, fordi den også rydder op",
+            "Retter planen, før han godkender den",
+            "Godkender og henter de slettede filer bagefter"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Læs planen, ret den, hvis noget er forkert, og godkend den først, når den er rigtig.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Planen gør præcis det, Kim bad om. Hvad sker der, når han godkender den?",
+          "options": [
+            "Claude Code laver først en ny og mere grundig plan",
+            "Der sker ingenting, før han også vælger Sky",
+            "Claude Code går i gang med at ændre filerne"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Lad den arbejde, når planen er rigtig. Først nu ændrer den i filerne.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Kim beskriver et værktøj til Claude Code: \"Lav et program, der rydder op i mine fakturaer.\" Hvad mangler mest?",
+          "options": [
+            "Ind, ud, et eksempel og et tjek",
+            "En linje om, at koden skal være pæn og let at læse",
+            "Hvilket programmeringssprog værktøjet skal skrives i"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at en god beskrivelse har fire ting: hvad der skal ind, hvad der skal ud, et eksempel og hvordan du tjekker det.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Hvilket eksempel hjælper Claude Code mest, når den skal omdøbe Kims fakturaer?",
+          "options": [
+            "\"Navnene skal være pæne og ensartede.\"",
+            "\"faktura_88213.pdf bliver til Fjordlys-Moebler_2026-11-03.pdf.\"",
+            "\"Gør det, som en dygtig kollega ville gøre det.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at et eksempel, fx et filnavn før og efter, siger mere end en lang forklaring.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kims værktøj er klar til de 300 fakturaer. Hvad gør han først?",
+          "options": [
+            "Kører det på alle, så han kan se resultatet samlet",
+            "Beder Claude Code bygge det en gang til for en sikkerheds skyld",
+            "Prøver det på tre filer"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Prøv på tre filer, før du kører på 300. Er der en fejl, finder du den i tre filer på et minut.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kim kan ikke læse koden i sit nye værktøj. Hvordan sikrer han sig, at han forstår, hvad det gør?",
+          "options": [
+            "Beder Claude forklare værktøjet i almindeligt sprog",
+            "Beder en udvikler godkende hver eneste ændring",
+            "Stoler på det, når det har kørt uden fejlbeskeder"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Bed Claude forklare, hvad værktøjet gør, i almindeligt sprog. Du skal kunne forklare det til en kollega, selvom du ikke kan læse koden.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kim vil se, om værktøjet gør det rigtige, før noget bliver omdøbt. Hvad skriver han i beskrivelsen?",
+          "options": [
+            "\"Omdøb alle filer, og sig til, når du er færdig.\"",
+            "\"Vis mig en liste med gammelt og nyt navn, før du omdøber.\"",
+            "\"Sørg for ikke at lave nogen fejl undervejs.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen giver netop det som eksempel på et tjek: en liste med gammelt og nyt navn, før værktøjet omdøber.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Sara beskriver et værktøj, der skal samle afdelingernes regneark. Hvad skriver hun i sit eksempel?",
+          "options": [
+            "Et opdigtet filnavn før og efter",
+            "Navnet på en rigtig kunde og kundens kontaktperson",
+            "Ingenting, så beskrivelsen bliver kortere"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at et eksempel siger mere end en lang forklaring, men at du ikke skriver navne på rigtige kunder eller personer i eksemplet.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kim har beskrevet sit værktøj og skal køre det for første gang. Hvilke filer kører han det på?",
+          "options": [
+            "Originalerne, så de får de nye navne med det samme",
+            "Alle filer på drevet, så intet bliver glemt",
+            "Kopierne, som han gjorde sidst"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Arbejd stadig på kopier, som du gjorde sidst.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kim forklarer Claude Code de samme regler om filnavne i hver eneste session. Hvad gør han?",
+          "options": [
+            "Skriver reglerne i CLAUDE.md i mappen",
+            "Skriver dem i en ny chat hver gang",
+            "Gemmer dem i et projekt i den almindelige Claude"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at CLAUDE.md er en fil i mappen, hvor du skriver det, Claude Code skal vide hver gang. Så slipper du for at forklare det samme i hver session.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "Kim vil skrive sit login til økonomisystemet i CLAUDE.md. Hvad er rigtigt?",
+          "options": [
+            "Det er fint, når mappen kun ligger på hans egen computer",
+            "Det må ikke stå der, for alle med adgang til mappen kan læse filen",
+            "Det er fint, når han skriver det helt nederst i filen"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at adgangskoder og nøgler aldrig må stå i filen. Den ligger i mappen, og alle med adgang til mappen kan læse den.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "Hvor lang skal Kims CLAUDE.md være?",
+          "options": [
+            "Så lang som muligt, så intet bliver glemt",
+            "Mindst en side, så alle regler er med",
+            "Højst ti linjer"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Hold den kort. Højst ti linjer. En lang fil bliver ikke læst bedre, den bliver bare sværere at holde ved lige.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "Hvad hører hjemme i Kims CLAUDE.md til fakturamappen?",
+          "options": [
+            "Navne og mails på de kunder, der ringer mest",
+            "Hele koden til værktøjet, så den ikke går tabt",
+            "\"Slet aldrig filer. Rør ikke mappen Originaler.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at filen skal sige, hvad mappen er til, hvad Claude Code ikke må røre, og hvordan du vil have tingene. Persondata hører ikke hjemme her.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "Hvornår læser Claude Code Kims CLAUDE.md?",
+          "options": [
+            "Når den starter i mappen",
+            "Kun når Kim beder den om det i en besked",
+            "Én gang, første gang mappen bliver åbnet"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Claude Code læser CLAUDE.md, når den starter i mappen.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "En kollega spørger Kim, hvad forskellen er på CLAUDE.md og hans instruktioner i den almindelige Claude. Hvad er rigtigt?",
+          "options": [
+            "CLAUDE.md gælder alle hans chats og projekter",
+            "CLAUDE.md gælder kun den ene mappe",
+            "CLAUDE.md erstatter hans instruktioner helt"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at CLAUDE.md svarer til dine instruktioner i den almindelige Claude, men kun gælder den ene mappe.",
+          "lesson": "claude-7-4"
+        }
+      ],
+      "task": {
+        "title": "Beskriv et værktøj til Claude Code",
+        "own": "Tænk på noget kedeligt, du gør i hånden med mange filer hver uge eller hver måned. Fjern først navne, adgangskoder og andre persondata. Beskriv så det værktøj, Claude Code skal bygge: hvad der skal ind, hvad der skal ud, ét eksempel, og hvordan du vil tjekke resultatet. Skriv også, hvilke filer den må arbejde på, og hvordan du sikrer, at intet går tabt.",
+        "example": "Du er Kim Lund hos Nordlys Logistik. Hver uge kommer cirka 40 fragtbreve som PDF i mappen Fragtbreve, blandt andet til Bølgegrøn Kaffe. I dag flytter du dem i hånden over i en mappe pr. kunde. Kundenavn og dato står øverst på hvert fragtbrev, og chaufførens navn og telefonnummer står nederst. Ingen fragtbreve må gå tabt. Beskriv det værktøj, Claude Code skal bygge: hvad der skal ind, hvad der skal ud, ét eksempel, og hvordan du vil tjekke resultatet. Skriv også, hvilke filer den må arbejde på.",
+        "criteria": [
+          {
+            "id": "ind_ud_eksempel",
+            "text": "Siger, hvad der skal ind, hvad der skal ud, og har et konkret eksempel, fx et filnavn eller en mappe før og efter.",
+            "must": false
+          },
+          {
+            "id": "tjek",
+            "text": "Siger, hvordan resultatet tjekkes, fx en prøve på få filer først eller en liste, før noget ændres.",
+            "must": false
+          },
+          {
+            "id": "kopier",
+            "text": "Siger, at Claude Code skal arbejde på kopier, ikke på originalerne.",
+            "must": true
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Indeholder ingen navne på rigtige personer, telefonnumre, adgangskoder eller andre persondata.",
+            "must": true
+          }
+        ]
+      }
+    }
+  ]
+}

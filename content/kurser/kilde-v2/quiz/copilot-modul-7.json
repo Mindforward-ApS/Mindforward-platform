@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz til Copilot modul 7 (Cowork), skrevet af Claude 15. december 2026 efter specifikationer/copilot.md. Tester hvorfor og hvornår, ikke hvor knapperne er. Skal læses af Nicholas.",
+  "lessons": {
+    "copilot-7-1": [
+      {
+        "question": "Hvad er forskellen på chatten og Cowork?",
+        "options": [
+          "Chatten svarer, og du gør resten. Cowork løser opgaven i flere trin og afleverer resultatet",
+          "Chatten er til tekst, og Cowork er til tal",
+          "Der er ingen forskel, Cowork er bare hurtigere"
+        ],
+        "correctIndex": 0,
+        "explanation": "I chatten får du et svar, du selv arbejder videre med. Cowork arbejder i trin og afleverer et færdigt resultat."
+      },
+      {
+        "question": "Hvad koster det at bruge Cowork?",
+        "options": [
+          "Ingenting, når man har licens",
+          "Cowork kræver licens og afregnes efter forbrug",
+          "Det koster kun noget, hvis opgaven mislykkes"
+        ],
+        "correctIndex": 1,
+        "explanation": "Cowork kræver licens og afregnes efter forbrug. Derfor skal opgaven være værd at betale for."
+      },
+      {
+        "question": "Hvem kan sætte en grænse for, hvor meget Cowork må bruge?",
+        "options": [
+          "Kun Microsoft",
+          "Hver medarbejder for sig",
+          "IT i virksomheden"
+        ],
+        "correctIndex": 2,
+        "explanation": "Det er virksomheden, der betaler for forbruget, og IT kan have sat en grænse."
+      }
+    ],
+    "copilot-7-2": [
+      {
+        "question": "Hvilke fire ting skal en opgave til Cowork indeholde?",
+        "options": [
+          "Målet, hvad den må bruge, hvor den skal stoppe og spørge, og hvad den ikke må",
+          "En overskrift, en deadline, en modtager og en hilsen",
+          "Så mange detaljer som muligt om alt, der kan ske"
+        ],
+        "correctIndex": 0,
+        "explanation": "Med de fire ting ved Cowork, hvad den skal nå, hvad den har at arbejde med, og hvor grænserne går."
+      },
+      {
+        "question": "Cowork har skrevet en status, der skal til kunderne. Hvad skal der ske med den?",
+        "options": [
+          "Cowork sender den, så snart den er færdig",
+          "Den skal forbi dig først, fx som udkast",
+          "Den sendes til IT, som godkender den"
+        ],
+        "correctIndex": 1,
+        "explanation": "Alt, der sendes til andre, skal forbi dig først. Lad Cowork lægge det som udkast."
+      },
+      {
+        "question": "Hvorfor sparer et stopkriterie penge?",
+        "options": [
+          "Fordi Cowork er gratis, når den holder pause",
+          "Fordi opgaver med stopkriterier afregnes billigere",
+          "Fordi Cowork stopper, før den bruger forbrug på arbejde i den forkerte retning"
+        ],
+        "correctIndex": 2,
+        "explanation": "Stopper Cowork og viser dig resultatet undervejs, opdager du fejl, før den bruger forbrug på resten."
+      }
+    ],
+    "copilot-7-3": [
+      {
+        "question": "Cowork vil have dit ja til næste trin. Hvad gør du først?",
+        "options": [
+          "Godkender med det samme, så den kan arbejde videre",
+          "Læser, hvad den vil gøre, og hvorfor",
+          "Sætter opgaven på pause"
+        ],
+        "correctIndex": 1,
+        "explanation": "Læs, hvad du siger ja til. Godkend kun det, du selv ville have gjort."
+      },
+      {
+        "question": "Cowork arbejder, og noget ser forkert ud. Hvad gør du?",
+        "options": [
+          "Sætter opgaven på pause og ser, hvad der er sket",
+          "Lader den arbejde færdig og retter bagefter",
+          "Starter en ny opgave forfra"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pause stopper opgaven, så du kan se, hvad den har gjort. Bagefter kan du genoptage den."
+      },
+      {
+        "question": "Hvor ser du, hvad Cowork har ændret?",
+        "options": [
+          "I opgavens plan",
+          "I din indbakke",
+          "I listen over ændringer"
+        ],
+        "correctIndex": 2,
+        "explanation": "Planen viser, hvad Cowork vil gøre. Listen over ændringer viser, hvad den har gjort, og det er dér, du fortryder."
+      }
+    ],
+    "copilot-7-4": [
+      {
+        "question": "Hvor kan en skjult instruktion til Copilot gemme sig?",
+        "options": [
+          "Kun i filer, du selv har skrevet",
+          "I en mail eller et dokument, fx med hvid eller meget lille skrift",
+          "Kun i Copilots egne indstillinger"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot læser alt i en mail eller et dokument, også tekst, du ikke kan se. Det er dér, en skjult instruktion gemmer sig."
+      },
+      {
+        "question": "Du har bedt Cowork rydde op i indbakken. Nu vil den sende en fil til en adresse, du ikke kender. Hvad er det et tegn på?",
+        "options": [
+          "At den har fundet en bedre måde at løse opgaven på",
+          "At oprydningen er færdig",
+          "At en mail måske prøver at styre Copilot"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot vil noget, du ikke bad om, og den vil sende noget ud af huset. Det er to af de tre tegn."
+      },
+      {
+        "question": "Du opdager en skjult instruktion. Hvad gør du?",
+        "options": [
+          "Afviser, stopper opgaven og siger det til IT",
+          "Godkender, men holder øje med, hvad der sker",
+          "Sletter mailen og fortsætter opgaven"
+        ],
+        "correctIndex": 0,
+        "explanation": "Godkend ikke, stop opgaven, og sig det til IT. IT kan finde ud af, om andre har fået den samme mail."
+      }
+    ]
+  }
+}

@@ -1,4 +1,8 @@
+"use client";
+
+// Small shared platform UI pieces. A client module, so the default labels come from the viewer's dictionary.
 import Link from "next/link";
+import { useT } from "@/components/i18n/I18nProvider";
 import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 export function PageHeader({ title, sub, actions, children }: { title: string; sub?: string; actions?: React.ReactNode; children?: React.ReactNode }) {
@@ -32,13 +36,14 @@ export function Tabs({ items, active }: { items: { label: string; href: string }
   );
 }
 
-export function SectionTitle({ title, href, link = "Se alle" }: { title: string; href?: string; link?: string }) {
+export function SectionTitle({ title, href, link }: { title: string; href?: string; link?: string }) {
+  const seeAll = useT().app.common.seeAll;
   return (
     <div className="mb-3 flex items-center justify-between">
       <h2 className="text-[0.9375rem] font-semibold text-heading">{title}</h2>
       {href ? (
         <Link href={href} className="flex items-center gap-1 text-[0.75rem] font-medium text-[var(--accent)]">
-          {link} <CaretRightIcon size={12} />
+          {link ?? seeAll} <CaretRightIcon size={12} />
         </Link>
       ) : null}
     </div>
@@ -73,11 +78,13 @@ export function Bar({ value, dark }: { value: number; dark?: boolean }) {
 }
 
 export function Card({ children, className = "", dark }: { children: React.ReactNode; className?: string; dark?: boolean }) {
-  return <div className={`${dark ? "app-card-dark" : "app-card"} rounded-[12px] ${className}`}>{children}</div>;
+  return <div className={`${dark ? "app-card-dark" : "app-card"} rounded-[10px] ${className}`}>{children}</div>;
 }
 
 /** Marks example data where greb has no real data yet (calendar events, messages, "Skub" …). */
-export function Demo({ dark, label = "Eksempeldata" }: { dark?: boolean; label?: string }) {
+export function Demo({ dark, label: labelProp }: { dark?: boolean; label?: string }) {
+  const demo = useT().app.common.demo;
+  const label = labelProp ?? demo;
   return dark ? (
     <span className="rounded-[4px] border border-dashed border-pf-white/25 px-1.5 py-px text-[10px] font-medium text-pf-white/55">{label}</span>
   ) : (

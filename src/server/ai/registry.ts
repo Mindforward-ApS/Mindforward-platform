@@ -6,6 +6,10 @@ import { supportAgentV1 } from "./prompts/support-agent.v1";
 import { connectorDemoV1 } from "./prompts/connector-demo.v1";
 import { sofiaAssessV1, sofiaHintV1, sofiaReplyV1 } from "./prompts/sofia-tutor.v1";
 import { practiceExerciseV1 } from "./prompts/practice-exercise.v1";
+import { gradeLessonTaskV1 } from "./prompts/grade-lesson-task.v1";
+import { gradeLessonTaskV2 } from "./prompts/grade-lesson-task.v2";
+import { miwaChatV1 } from "./prompts/miwa-chat.v1";
+import { miwaChatV2 } from "./prompts/miwa-chat.v2";
 
 // Prompt registry (docs/02 § 6): all versions per key + the active one. ACTIVE is config, so a prompt can be rolled
 // back by changing one line (later: a FeatureFlag value) without touching call sites.
@@ -22,6 +26,8 @@ const PROMPTS: Record<string, Record<string, PromptDefinition>> = {
   "sofia-assess": { v1: sofiaAssessV1 },
   "sofia-hint": { v1: sofiaHintV1 },
   "practice-exercise": { v1: practiceExerciseV1 },
+  "grade-lesson-task": { v1: gradeLessonTaskV1, v2: gradeLessonTaskV2 },
+  "miwa-chat": { v1: miwaChatV1, v2: miwaChatV2 },
 };
 
 const ACTIVE: Record<string, string> = {
@@ -36,6 +42,8 @@ const ACTIVE: Record<string, string> = {
   "sofia-assess": "v1",
   "sofia-hint": "v1",
   "practice-exercise": "v1",
+  "grade-lesson-task": "v2",
+  "miwa-chat": "v2",
 };
 
 export class UnknownPromptError extends Error {}

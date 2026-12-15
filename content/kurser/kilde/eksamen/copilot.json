@@ -1,0 +1,1341 @@
+{
+  "slug": "copilot",
+  "levels": [
+    {
+      "level": 1,
+      "questions": [
+        {
+          "question": "Kim har fået et udkast fra Copilot til svaret på Bølgegrøn Kaffes klage. Det er for langt. Bagefter skal han planlægge lagerpladsen til julesæsonen. Hvad gør han?",
+          "options": [
+            "Starter en ny samtale til begge dele, så svarene ikke bliver blandet sammen.",
+            "Beder om et kortere svar i samme samtale og starter en ny til lagerplanen.",
+            "Skriver begge dele i samme samtale, så Copilot har det hele samlet."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at du skriver videre i samme samtale, når svaret skal justeres. Skifter du emne, starter du en ny.",
+          "lesson": "copilot-1-1"
+        },
+        {
+          "question": "Kim plejer at bruge Copilot i Word. Nu sidder han i Outlook og vil have hjælp til en mail. Hvad gælder?",
+          "options": [
+            "Outlook har sin egen Copilot med andre regler end Word.",
+            "Han skal åbne Copilot-appen og kopiere mailen derover først.",
+            "Det er den samme Copilot, typisk som et panel ved siden af mailen."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at Copilot sidder i Word, Excel, PowerPoint, Outlook og Teams, typisk som et panel. Det er den samme Copilot.",
+          "lesson": "copilot-1-1"
+        },
+        {
+          "question": "Sara fra økonomi ved ikke, om Nordlys betaler for en Copilot-licens til hende. Hvad er den sikreste måde at finde ud af det på?",
+          "options": [
+            "Hun spørger IT eller sin leder.",
+            "Hun beder Copilot skrive en tekst og ser, om det virker.",
+            "Hun logger ind med sin private Microsoft-konto og prøver der."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at det sikreste er at spørge IT eller lederen. Begge udgaver af Copilot kan skrive tekster, så det viser ikke noget.",
+          "lesson": "copilot-1-2"
+        },
+        {
+          "question": "Kim beder Copilot opsummere hans mails fra i går. Det kan Copilot godt. Hvad fortæller det ham?",
+          "options": [
+            "At han kun har Copilot Chat.",
+            "At han har Copilot med licens.",
+            "At han er logget ind med sin private konto."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Bed Copilot opsummere dine mails fra i går. Kan den det, har du licens.",
+          "lesson": "copilot-1-2"
+        },
+        {
+          "question": "Kim har kun Copilot Chat. Han vil have et overblik over, hvad Bølgegrøn Kaffe klager over i deres seneste mail. Hvad er det bedste næste skridt?",
+          "options": [
+            "Han beder Copilot finde mailen i hans indbakke.",
+            "Han beder Copilot søge efter kundens klage på nettet.",
+            "Han sætter teksten fra mailen ind i samtalen og beder om et overblik."
+          ],
+          "correctIndex": 2,
+          "explanation": "Copilot Chat kan bruge nettet og det, du selv lægger ind i samtalen. Adgang til dine mails kræver en licens.",
+          "lesson": "copilot-1-2"
+        },
+        {
+          "question": "Kim spørger Copilot: \"Hvad koster en måneds lagerplads for 20 paller?\" Han nævner ingen fil. Svaret er et pænt tal. Hvad er det bedste næste skridt?",
+          "options": [
+            "Han spørger igen, peger på Prisliste 2026 og skriver, at Copilot kun må bruge den.",
+            "Han bruger tallet, fordi Copilot kan se hans filer.",
+            "Han beder Copilot være helt sikker og bruger så tallet."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Copilot gætter, når du ikke siger, hvad den skal bygge på. Peg på filen, og sig, hvad den ikke skal bruge.",
+          "lesson": "copilot-1-4"
+        },
+        {
+          "question": "Kim har licens og vil have Copilot til at skrive et svar ud fra mailtråden med Bølgegrøn Kaffe. Hvad skriver han i prompten?",
+          "options": [
+            "\"Brug det, du ved om kunden, og skriv et svar.\"",
+            "Han nævner mailtråden og beder Copilot bygge svaret på den.",
+            "\"Søg på nettet efter kunden, og skriv et svar.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at du skal skrive i prompten, hvad Copilot skal bruge, og henvise til det. Det kan være en fil, en mail eller et møde.",
+          "lesson": "copilot-1-4"
+        },
+        {
+          "question": "Kim beder Copilot om status på en kunde. Svaret nævner en kollegas opsigelse fra en fil, Kim aldrig har åbnet. Hvorfor kan Copilot vise den?",
+          "options": [
+            "Fordi Kim har adgang til filen, selv om han aldrig har åbnet den.",
+            "Fordi Copilot kan se alle filer i hele virksomheden.",
+            "Fordi Copilot har gættet det ud fra andre mails."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Copilot ser det samme, som du har adgang til. Det gælder også filer, du aldrig selv har åbnet.",
+          "lesson": "copilot-1-7"
+        },
+        {
+          "question": "Kim opdager, at han for et år siden delte en mappe med kundepriser med alle i Nordlys. Hvad gør han?",
+          "options": [
+            "Ingenting, for Copilot viser kun mappen til ham selv.",
+            "Han beder Copilot om at lade være med at bruge mappen.",
+            "Han gør kredsen mindre, så kun dem, der skal bruge mappen, har adgang."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Tjek dine egne delinger. Har du delt noget med alle, så gør kredsen mindre.",
+          "lesson": "copilot-1-7"
+        },
+        {
+          "question": "Kim beder AI lægge tre fakturabeløb sammen i en mail til Bølgegrøn Kaffe. Hvad skal han huske?",
+          "options": [
+            "At AI altid regner rigtigt, fordi det er en computer.",
+            "At AI skriver tal, som den skriver ord, så summen kan være forkert.",
+            "At AI kun regner forkert, når der er mange tal."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at en sprogmodel skriver tal, som den skriver ord. Selv simple regnestykker kan gå galt.",
+          "lesson": "forstaa-ai-1-1"
+        },
+        {
+          "question": "Kim har tre opgaver i dag. Hvilken passer bedst til, at AI laver et udkast, og Kim retter?",
+          "options": [
+            "At beslutte, hvem på holdet der skal arbejde i julen.",
+            "At vurdere, om en ny lov gælder for Nordlys' kontrakter.",
+            "At skrive en intern mail ud fra de punkter, Kim selv giver."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at AI er god til udkast, du selv kan tjekke. Beslutninger om mennesker og vurderinger, du ikke kan tjekke, løser du selv.",
+          "lesson": "forstaa-ai-1-2"
+        },
+        {
+          "question": "Kim har læst, at en anden AI-app er bedst lige nu. Han vil bruge den på sin private konto til svaret til Bølgegrøn Kaffe. Hvad er det bedste valg?",
+          "options": [
+            "At bruge Copilot på arbejdskontoen, som Nordlys har godkendt.",
+            "At bruge den private app og slette samtalen bagefter.",
+            "At bruge den private app, men kun skrive kundens fornavn."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at det vigtigste er, hvad virksomheden har godkendt. Kundedata hører kun hjemme på arbejdskontoen.",
+          "lesson": "forstaa-ai-1-3"
+        },
+        {
+          "question": "Sara fra økonomi skal forklare direktøren, hvorfor omsætningen ligger over budget. Hvilken prompt giver det bedste svar?",
+          "options": [
+            "\"Forklar direktøren, hvorfor omsætningen ligger over budget. Gør det rigtig godt.\"",
+            "\"Du er ekspert i økonomi. Skriv en grundig og professionel forklaring.\"",
+            "\"Skriv noget om budgettet til direktøren. Han har travlt, så vær hurtig.\"",
+            "\"Forklar direktøren, at lageret har solgt mere end ventet. Brug kun tallene her. Højst 100 ord.\""
+          ],
+          "correctIndex": 3,
+          "explanation": "Lektionen siger, at AI kun ved det, du fortæller den. Den bedste prompt har opgave, kontekst, modtager, format og grænser.",
+          "lesson": "forstaa-ai-2-1"
+        },
+        {
+          "question": "Kims udkast til Bølgegrøn Kaffe er fint, men andet afsnit siger, at Nordlys \"vil se på en rabat\". Det er ikke aftalt. Hvilken opfølgning er bedst?",
+          "options": [
+            "\"Gør det bedre, og pas på med løfter.\"",
+            "\"Skriv hele mailen om fra bunden.\"",
+            "\"Fjern sætningen om rabat i andet afsnit. Det har vi ikke lovet.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at du skal sige præcist, hvad der skal ændres, og pege på stedet. \"Gør det bedre\" virker ikke.",
+          "lesson": "forstaa-ai-2-2"
+        },
+        {
+          "question": "Kim svarer tit kunder om forsinkelser. Han vil gemme sin prompt som skabelon i et fælles dokument. Hvilken udgave er bedst?",
+          "options": [
+            "\"Skriv til [kunde] om, at leveringen er forsinket, fordi [årsag]. Næste levering: [dag og tid]. Rolig tone, højst 120 ord. Lov ikke kompensation.\"",
+            "\"Skriv til Bølgegrøn Kaffe om, at ordre 40118 er forsinket. Rolig tone, højst 120 ord.\"",
+            "\"Skriv til [kunde] om [emne]. Skriv det, som du synes er bedst.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at det, der skifter, bliver til felter, og at tone, længde og grænser bliver. Kundenavne og ordrenumre hører ikke hjemme i en fælles skabelon.",
+          "lesson": "forstaa-ai-2-3"
+        },
+        {
+          "question": "Copilot skriver i et tilbud: \"20 paller a 145 kr. er 2.700 kr.\" Hvad gør Kim?",
+          "options": [
+            "Bruger tallet, fordi resten af tilbuddet ser rigtigt ud.",
+            "Regner efter og ser, at det skal være 2.900 kr.",
+            "Beder Copilot om at være sikker og bruger så tallet."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at tal er et af de steder, hvor AI finder på. Regn efter, eller bed om udregningen trin for trin.",
+          "lesson": "forstaa-ai-3-1"
+        },
+        {
+          "question": "Indkøbschefen hos Bølgegrøn Kaffe spørger direkte, om Kims svar er skrevet med AI. Det er det. Hvad gør Kim?",
+          "options": [
+            "Svarer ærligt, at AI har hjulpet med teksten.",
+            "Siger nej, fordi han selv har læst teksten igennem.",
+            "Lader være med at svare på spørgsmålet."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Spørger en kunde direkte, så svar ærligt.",
+          "lesson": "forstaa-ai-3-2"
+        },
+        {
+          "question": "Kim vil bruge Nordlys' interne plan for lagerpladsen næste kvartal i en prompt. Hvad gælder?",
+          "options": [
+            "Den er grøn og må bruges frit, fordi det er Nordlys' egne tal.",
+            "Den er rød og må aldrig stå i en prompt.",
+            "Den er gul og må kun bruges i det værktøj, Nordlys har godkendt."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at interne tal, planer og procedurer er gule. De må kun bruges i det AI-værktøj, virksomheden har godkendt.",
+          "lesson": "forstaa-ai-4-1"
+        },
+        {
+          "question": "Kim opdager, at han har sendt et svar til Bølgegrøn Kaffe med en forkert leveringsdato, som AI skrev. Hvad gør han?",
+          "options": [
+            "Venter og ser, om kunden opdager fejlen.",
+            "Siger til kunden, at det var AI's fejl og ikke hans.",
+            "Siger det med det samme og retter datoen over for kunden."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at du har ansvaret for det, du sender, også når AI har skrevet det. Går noget galt, så sig det med det samme.",
+          "lesson": "forstaa-ai-4-2"
+        },
+        {
+          "question": "Copilot har læst klagerne og foreslår, at Bølgegrøn Kaffe får 10 % rabat. Hvad er det rigtige næste skridt?",
+          "options": [
+            "Kim sender rabatten, fordi Copilot har set på hele sagen.",
+            "Et menneske beslutter rabatten. Copilots forslag er kun et oplæg.",
+            "Kim beder Copilot tjekke forslaget og sender det så."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at rabatter og kompensation til kunder altid besluttes af et menneske. AI må gerne foreslå.",
+          "lesson": "forstaa-ai-4-3"
+        },
+        {
+          "question": "Kim skriver en billedprompt til en intern præsentation: en lys lagerhal, bredt format, \"i stil med\" en kendt nulevende illustrator. Hvad skal han rette?",
+          "options": [
+            "Ingenting, for billedet bruges kun internt.",
+            "Skifte det brede format ud med et kvadratisk.",
+            "Tilføje fragtpartnerens logo, så billedet ser ægte ud.",
+            "Fjerne illustratorens navn og beskrive stilen med egne ord."
+          ],
+          "correctIndex": 3,
+          "explanation": "Lektionen siger, at du ikke skal bede om en navngiven, nulevende kunstners stil. Beskriv stilen selv, fx enkel tegning i blå og grå.",
+          "lesson": "forstaa-ai-4-4"
+        },
+        {
+          "question": "Kim har vedhæftet Nordlys' standardkontrakt i Copilot. Hvilket spørgsmål er bedst?",
+          "options": [
+            "\"Læs den her.\"",
+            "\"Hvad siger kontrakten om returgebyr? Sig, hvor i filen det står.\"",
+            "\"Er der noget, jeg skal vide?\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Spørg, som du ville spørge en kollega, og bed om stedet, så du selv kan slå op og tjekke.",
+          "lesson": "copilot-1-3"
+        },
+        {
+          "question": "Copilot giver Kim et mærkeligt svar om et regneark, han har vedhæftet. Regnearket har ingen overskrifter. Hvad er det bedste næste skridt?",
+          "options": [
+            "At give Copilot et regneark med tydelige overskrifter og spørge igen",
+            "At stole på svaret, fordi Copilot har læst hele filen",
+            "At vedhæfte det samme regneark to gange"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Copilot læser rodede regneark uden overskrifter dårligt. Får du et mærkeligt svar, så tjek, om filen er let at læse.",
+          "lesson": "copilot-1-3"
+        },
+        {
+          "question": "Kim vil skrive sine instruktioner til Copilot. Hvad hører hjemme dér?",
+          "options": [
+            "At han er kundekoordinator i logistik og vil have korte svar på dansk",
+            "Navnet på Bølgegrøn Kaffes indkøbschef",
+            "Hele Nordlys' prisliste"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Fortæl, hvem du er, og hvordan Copilot skal svare. Navne og kundeoplysninger hører ikke hjemme, fordi instruktionerne gælder alle chats.",
+          "lesson": "copilot-1-5"
+        },
+        {
+          "question": "Kims instruktioner er blevet til to sider med regler. Copilot overser mange af dem. Hvad gør han?",
+          "options": [
+            "Skærer ned til fem til ti linjer med det, der gælder næsten hver gang",
+            "Skriver reglerne to gange, så de bliver vigtigere",
+            "Sletter instruktionerne og skriver det hele i hver chat"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Lange regelsæt hører ikke hjemme i instruktionerne. Fem til ti linjer er nok.",
+          "lesson": "copilot-1-5"
+        },
+        {
+          "question": "Copilot begynder at svare Kim, som om han arbejder i salg. Han har bare hjulpet en sælger et par gange. Hvad gør han?",
+          "options": [
+            "Ser oversigten over, hvad Copilot husker, i indstillingerne og sletter det forkerte",
+            "Skifter til en ny chat og håber, at det går over",
+            "Beder IT om at nulstille hans konto"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Se oversigten i indstillingerne, og slet det, der er forkert. Det tager et øjeblik.",
+          "lesson": "copilot-1-6"
+        },
+        {
+          "question": "Kim kan ikke finde oversigten over, hvad Copilot husker. Hvad er den mest sandsynlige forklaring?",
+          "options": [
+            "Copilot husker aldrig noget på en arbejdskonto",
+            "IT har slået funktionen fra for hele virksomheden",
+            "Han skal først skrive sine instruktioner"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at funktionen er slået til som standard, men IT kan slå den fra. Kan du ikke finde oversigten, så spørg IT.",
+          "lesson": "copilot-1-6"
+        }
+      ],
+      "task": {
+        "title": "Skriv en prompt til Copilot ud fra en fil",
+        "own": "Vælg en tekst, du skal skrive til en kunde eller en kollega i denne uge. Skriv den prompt, du vil give Copilot. Prompten skal bygge på mindst én af dine egne filer, mails eller møder. Skriv bagefter to eller tre linjer om, hvad du vil tjekke i svaret, før du bruger det. Fjern først navne, tal og andre personoplysninger, og skriv roller i stedet.",
+        "example": "Du er Kim Lund hos Nordlys Logistik. Kunden Bølgegrøn Kaffe har klaget over tre forsinkede leverancer. Årsagen er, at fragtpartneren er en dag bagud. Næste levering kommer fredag kl. 7–10, og du må ikke love kompensation. Du har mailen med klagen og filerne \"Prisliste 2026\" og \"Standardkontrakt 3PL\". Skriv den prompt, du vil give Copilot, så den skriver et udkast til svaret til kundens indkøbschef. Skriv bagefter to eller tre linjer om, hvad du vil tjekke i svaret, før du sender det.",
+        "criteria": [
+          {
+            "id": "kilde",
+            "text": "Peger på mindst én bestemt fil, mail eller et møde, som Copilot skal bygge svaret på.",
+            "must": true
+          },
+          {
+            "id": "opgave_modtager",
+            "text": "Siger, hvad Copilot skal lave, og hvem teksten er til.",
+            "must": false
+          },
+          {
+            "id": "form_graense",
+            "text": "Angiver form eller længde og sætter mindst én grænse for, hvad svaret må love eller bruge.",
+            "must": false
+          },
+          {
+            "id": "tjek",
+            "text": "Nævner mindst én konkret ting, der skal tjekkes mod kilden, fx et tal, en dato eller et løfte.",
+            "must": false
+          },
+          {
+            "id": "intet_personligt",
+            "text": "Indeholder ingen personnavne, mailadresser, telefonnumre eller CPR-numre.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "questions": [
+        {
+          "question": "Kim skal sammenligne to tilbud fra fragtpartnere på pris, leveringstid og vilkår. Hvilket svar beder han Copilot om?",
+          "options": [
+            "Et hurtigt svar, så han kan komme videre.",
+            "Et grundigt svar, fordi han selv ville bruge tid på det.",
+            "Det er lige meget, for Copilot svarer lige godt begge gange."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at grundigt svar er til det, du selv ville bruge tid på, fx at sammenligne to tilbud.",
+          "lesson": "copilot-2-1"
+        },
+        {
+          "question": "Kim bad om et hurtigt svar på, hvor ruteplanen for julen har svage punkter. Svaret er tyndt. Hvad prøver han først?",
+          "options": [
+            "Samme spørgsmål igen med grundigt svar.",
+            "At skrive hele prompten om fra bunden.",
+            "At dele opgaven ud på tre nye samtaler."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Får du et tyndt svar på en svær opgave, så prøv igen med grundigt svar, før du skriver prompten om.",
+          "lesson": "copilot-2-1"
+        },
+        {
+          "question": "Sara skal have tre forslag til en emnelinje til en mail om nye åbningstider. Hvilket svar passer?",
+          "options": [
+            "Et grundigt svar, så forslagene bliver gennemtænkte.",
+            "Et grundigt svar, fordi mailen skal til alle kunder.",
+            "Et hurtigt svar, fordi en kollega kunne svare med det samme."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at hurtigt svar er til det enkle, fx tre forslag til en emnelinje. Kunne en dygtig kollega svare uden at tænke sig om, så vælg hurtigt.",
+          "lesson": "copilot-2-1"
+        },
+        {
+          "question": "Kim har en prompt, der hver uge giver en god status til Bølgegrøn Kaffe. Han skriver den forfra hver mandag. Hvad er det bedste næste skridt?",
+          "options": [
+            "At kopiere den ind i en mail til sig selv.",
+            "At skrive den lidt anderledes hver gang for at få nye idéer.",
+            "At gemme prompten i Copilot og hente den frem næste mandag."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at du gemmer de prompts, du bruger tit, og henter dem frem, når du skal bruge dem igen. Så starter du fra noget, der har virket.",
+          "lesson": "copilot-2-2"
+        },
+        {
+          "question": "Kim vil dele sin gemte prompt med teamet. I den står \"Bølgegrøn Kaffe\" og \"aftale på 480.000 kr. om året\". Hvad gør han først?",
+          "options": [
+            "Skriver \"[kunde]\" og \"[beløb]\" i stedet.",
+            "Deler den, som den er, fordi kollegerne kender kunden.",
+            "Deler den kun med Sara, så er det i orden."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Fjern kundenavne og tal, før du deler. En prompt, du deler, kan blive læst af andre.",
+          "lesson": "copilot-2-2"
+        },
+        {
+          "question": "Kim henter sin gemte prompt til ugens status frem. I denne uge er der kommet en ny rute til Fyn. Hvad gør han?",
+          "options": [
+            "Sender prompten uændret, for den har virket før.",
+            "Retter det, der er anderledes i dag, og sender.",
+            "Gemmer en ny prompt til hver uge."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Hent prompten frem, ret det, der er anderledes i dag, og send.",
+          "lesson": "copilot-2-2"
+        },
+        {
+          "question": "Kim svarer hver uge på spørgsmål fra Bølgegrøn Kaffe ud fra kontrakten, prislisten og to referater. Hver gang vedhæfter han filerne igen. Hvad er det bedste næste skridt?",
+          "options": [
+            "At samle filerne i en notesbog til kunden.",
+            "At vedhæfte filerne i én stor samtale, han bruger hver uge.",
+            "At kopiere kontrakten ind i sin prompt."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at en notesbog er til opgaver, der kommer igen og bruger de samme filer. Så skal du ikke vedhæfte dem hver gang.",
+          "lesson": "copilot-2-3"
+        },
+        {
+          "question": "Kim har ikke licens. Han vil lægge kundens mails og et Teams-møde ind i sin notesbog som kilder. Hvad sker der?",
+          "options": [
+            "Det virker, men kun for de første 50 mails.",
+            "Det virker, hvis han først gemmer dem i OneDrive.",
+            "Det kan han ikke uden licens."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at uden licens kan mails, Teams-møder og SharePoint-sider ikke være kilder i en notesbog.",
+          "lesson": "copilot-2-3"
+        },
+        {
+          "question": "Kim spørger i notesbogen om kunden: \"Hvad er vores frist for at svare på en klage?\" Hvor finder Copilot svaret?",
+          "options": [
+            "På internettet og i alle Kims mails.",
+            "Kun i de kilder, Kim har lagt i notesbogen.",
+            "I Kims tidligere samtaler med Copilot."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at Copilot kun svarer ud fra det, du har lagt ind i notesbogen. Den finder svaret i alle kilderne på én gang.",
+          "lesson": "copilot-2-3"
+        },
+        {
+          "question": "Kim har skrevet en planlagt opgave: \"Lav en status over nye klager.\" Hvad mangler der?",
+          "options": [
+            "Et kortere navn og en venligere tone.",
+            "Hvornår den kører, hvad den bygger på, og hvem der får resultatet.",
+            "At den også skal køre i weekenden."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at du skal fortælle fire ting: hvornår, hvad og i hvilket format, hvad den skal bygge på, og hvem der får resultatet.",
+          "lesson": "copilot-2-5"
+        },
+        {
+          "question": "Kim sætter en ny planlagt opgave op, der skal lave en ugestatus til hele driftsteamet. Hvem skal resultatet gå til de første gange?",
+          "options": [
+            "Kun til Kim selv.",
+            "Til hele driftsteamet med det samme.",
+            "Til teamlederen, som kan sige, om det er godt."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Lad resultatet gå til dig selv først. Så kan du se, om det er godt nok, før andre får det.",
+          "lesson": "copilot-2-5"
+        },
+        {
+          "question": "Kim har otte planlagte opgaver. Tre af dem laver rapporter, som ingen længere læser. Hvad gør han?",
+          "options": [
+            "Lader dem køre, for de koster ikke noget.",
+            "Flytter dem til en anden ugedag.",
+            "Sletter dem."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Kig dine planlagte opgaver igennem en gang om måneden, og slet dem, du ikke bruger. En opgave, ingen læser, er spild.",
+          "lesson": "copilot-2-5"
+        },
+        {
+          "question": "Kim beder Copilot om en præsentation til en ny kunde og henviser til Salgspræsentation 2026. Han har sagt, hvem den er til. Hvad mangler der?",
+          "options": [
+            "Hvilke farver Copilot skal bruge.",
+            "At den skal være flot og professionel.",
+            "Hvor lang den må være, og hvad den skal ende med."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at du skal fortælle tre ting: hvem der skal se den, hvor lang den må være, og hvad den skal ende med.",
+          "lesson": "copilot-3-1"
+        },
+        {
+          "question": "Copilot har lavet fem slides ud fra jeres salgspræsentation. På slide 3 står en leveringstid på 24 timer. Hvad gør Kim, før kunden ser den?",
+          "options": [
+            "Tjekker tal, navne og løfter mod dokumentet.",
+            "Lader den stå, for Copilot har bygget på jeres eget dokument.",
+            "Beder Copilot om at gøre teksten kortere."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at udkastet er et udkast. Tjek tal, navne og løfter mod dokumentet, før nogen ser det.",
+          "lesson": "copilot-3-1"
+        },
+        {
+          "question": "Kim skal fra et referat til slides til driftsmødet. Hvordan giver han Copilot referatet?",
+          "options": [
+            "Han skriver referatet af i prompten.",
+            "Han henviser til det med skråstreg eller vedhæfter det.",
+            "Han åbner PowerPoint først og kopierer det ind."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at du giver Copilot et dokument som udgangspunkt. Henvis til det med skråstreg, eller vedhæft det. Du behøver ikke åbne PowerPoint først.",
+          "lesson": "copilot-3-1"
+        },
+        {
+          "question": "Kim er i PowerPoint. Slide 4 har alt for meget tekst. Hvad skriver han til Copilot?",
+          "options": [
+            "\"Skær teksten på slide 4 ned til tre punkter.\"",
+            "\"Gør præsentationen bedre.\"",
+            "\"Ret alle slides, så de ser pænere ud.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Sig præcist, hvad der skal ændres, og ret én slide ad gangen. \"Gør den bedre\" er ikke en rettelse.",
+          "lesson": "copilot-3-2"
+        },
+        {
+          "question": "Kim skal præsentere for ledelsen i morgen og vil have hjælp til, hvad han skal sige til hver slide. Hvad beder han Copilot om?",
+          "options": [
+            "Mere tekst på hver slide.",
+            "En opsummering af præsentationen.",
+            "Talenoter."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at talenoter er det, du vil sige til hver slide. De står under sliden, og kun du kan se dem, når du præsenterer.",
+          "lesson": "copilot-3-2"
+        },
+        {
+          "question": "Sara har fået en præsentation på 30 slides fra en kollega og har kun fem minutter før mødet. Hvad gør hun?",
+          "options": [
+            "Springer præsentationen over og spørger på mødet.",
+            "Beder Copilot i PowerPoint om en opsummering af den.",
+            "Beder Copilot om at skære den ned til fem slides."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Brug Copilot til det, du får tilsendt. Bed om en opsummering af en præsentation, en kollega har sendt dig, før du læser den.",
+          "lesson": "copilot-3-2"
+        },
+        {
+          "question": "Kim har bedt Copilot om slides i en tom præsentation. De har ikke Nordlys' logo og farver. Hvad skulle han have gjort?",
+          "options": [
+            "Skrevet farvekoderne i hver prompt.",
+            "Åbnet jeres skabelon først og bedt Copilot lave slides i den.",
+            "Bedt Copilot om at finde logoet på nettet."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Start fra skabelonen. Starter du fra en tom præsentation, bruger Copilot sit eget udseende.",
+          "lesson": "copilot-3-3"
+        },
+        {
+          "question": "Copilot har lavet slides i Nordlys' skabelon. Hvad tjekker Kim bagefter?",
+          "options": [
+            "Logoet, farverne og skrifttypen på hver slide.",
+            "Ingenting, for skabelonen klarer det.",
+            "Kun at der er det rigtige antal slides."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Tjek altid bagefter. Står logoet rigtigt, er der en farve, der ikke er jeres, og er teksten i jeres skrift?",
+          "lesson": "copilot-3-3"
+        },
+        {
+          "question": "Kim skal bruge et billede til en slide om den nye lagerterminal. Han skriver: \"Et lager.\" Hvad mangler der?",
+          "options": [
+            "En navngiven kunstner, så stilen bliver flot.",
+            "Et ord om, at billedet skal være professionelt.",
+            "Motivet mere præcist, stilen og formatet."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at en billedprompt skal have motiv, stil og format. \"En stor lagerhal med høje reoler og en truck\" er bedre end \"et lager\".",
+          "lesson": "copilot-3-4"
+        },
+        {
+          "question": "Kim vil vise kunden, hvordan Nordlys' nye lager ser ud. Han overvejer at lave billedet med Copilot. Hvad er det bedste råd?",
+          "options": [
+            "Lav det med Copilot, og skriv jeres farver i prompten.",
+            "Brug et rigtigt foto, for et AI-billede af jeres lager er ikke jeres lager.",
+            "Lav det med Copilot, men uden mennesker på."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at AI-billeder er dårlige til alt, der skal vise noget, der faktisk er sket. Et AI-billede af jeres lager er ikke jeres lager.",
+          "lesson": "copilot-3-4"
+        },
+        {
+          "question": "Kim beder AI om at rydde op i sin lange mail til lageret om nye åbningstider. Han vil ikke have, at der kommer noget nyt ind. Hvad skriver han?",
+          "options": [
+            "\"Gør mailen bedre og mere professionel.\"",
+            "\"Skriv mailen forfra med dine egne ord.\"",
+            "\"Behold alle datoer og tidspunkter, og tilføj ikke noget, der ikke står i min tekst.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at du skal sige præcist, hvad du vil have: form, hvad der skal beholdes, og at der ikke må komme noget nyt ind.",
+          "lesson": "forstaa-ai-5-1"
+        },
+        {
+          "question": "En kunde spørger, om gebyret for en sen afhentning kan droppes. Det er ikke besluttet. Hvad skriver Kim i sin prompt til AI?",
+          "options": [
+            "\"Lov ikke, at gebyret frafaldes.\"",
+            "\"Skriv et venligt svar til kunden.\"",
+            "\"Find selv ud af, hvad vi plejer at gøre.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at du skal skrive, hvad der ikke må stå, fx \"Lov ikke, at gebyret frafaldes\".",
+          "lesson": "forstaa-ai-5-1"
+        },
+        {
+          "question": "I AI's referat står \"Kim: Ja til ny fragtpartner til Fyn\". På mødet nævnte Kim kun, at det var en mulighed. Hvad er der sket?",
+          "options": [
+            "Referatet er rigtigt, fordi Kim tog emnet op.",
+            "AI har lagt en konklusion i munden på den, der nævnte emnet.",
+            "Kim har glemt, hvad han sagde."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Tjek, om personen har sagt det. AI lægger gerne en konklusion i munden på den, der nævnte emnet.",
+          "lesson": "forstaa-ai-5-2"
+        },
+        {
+          "question": "AI har lavet et referat af driftsmødet ud fra Kims rå noter. Det ser fint ud. Hvad gør Kim, før han sender det?",
+          "options": [
+            "Sender det med det samme, mens mødet er friskt.",
+            "Beder AI om at gøre det kortere.",
+            "Holder referatet op mod noterne."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Hold referatet op mod noterne, før du sender det. Det tager to minutter, og det er dit navn, der står under.",
+          "lesson": "forstaa-ai-5-2"
+        }
+      ],
+      "task": {
+        "title": "Sæt en planlagt opgave op",
+        "own": "Vælg en opgave fra dit arbejde, som du laver hver uge eller hver måned, fx en status eller et overblik. Fjern først navne, mailadresser, telefonnumre og andre personoplysninger. Skriv så instruktionerne til en planlagt opgave i Copilot. Skriv bagefter med et par linjer, hvordan du vil tjekke, at resultatet er godt nok, før andre får det.",
+        "example": "Du er Kim Lund hos Nordlys Logistik. Hver mandag morgen skal driftsteamet have et overblik over sidste uges forsinkede leveringer: hvilken kunde, hvilken rute og hvor mange dage forsinket. Tallene ligger i regnearket \"Leveringer 2026\" på jeres fælles drev. I regnearket står også chaufførernes navne og telefonnumre. Overblikket skal være kort, så det kan læses på et minut. Skriv instruktionerne til en planlagt opgave i Copilot. Skriv bagefter med et par linjer, hvordan du vil tjekke, at resultatet er godt nok, før andre får det.",
+        "criteria": [
+          {
+            "id": "hvornaar_og_format",
+            "text": "Instruktionerne siger, hvornår opgaven kører, og hvad den skal lave i hvilket format.",
+            "must": true
+          },
+          {
+            "id": "grundlag_og_modtager",
+            "text": "Instruktionerne siger, hvad opgaven bygger på, og hvem der får resultatet.",
+            "must": false
+          },
+          {
+            "id": "selv_foerst",
+            "text": "Svaret siger, at resultatet går til brugeren selv først, eller hvordan det tjekkes, før andre får det.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Svaret indeholder ingen navne på personer, mailadresser, telefonnumre eller andre personoplysninger.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "questions": [
+        {
+          "question": "Kim har fået en tjekliste til julesæsonen af Copilot. Peter fra kundeservice skal rette i den sammen med ham i de næste uger. Hvad gør Kim?",
+          "options": [
+            "Kopierer svaret ind i en mail til Peter.",
+            "Deler sin chat med hele Nordlys.",
+            "Gør svaret til en side og deler den med Peter."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at et svar, der skal leve videre, og som flere skal rette i, skal gøres til en side. Del den med dem, der skal bruge den.",
+          "lesson": "copilot-4-1"
+        },
+        {
+          "question": "Kim har været væk en dag fra FAQ'en, som hun og Peter skriver i sammen. Nu er der ændret flere steder. Hvad gør hun?",
+          "options": [
+            "Spørger Copilot i dokumentet, hvad der er ændret, siden hun var inde i går.",
+            "Læser hele dokumentet forfra for at være sikker.",
+            "Beder Copilot svare på alle kommentarerne for hende."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Copilot i Word kan fortælle, hvad der er ændret, siden du var inde, så du ikke skal læse det hele forfra.",
+          "lesson": "copilot-4-2"
+        },
+        {
+          "question": "Copilot har skrevet Kims afsnit om returneringer om i den fælles FAQ. Hvad gør hun bagefter?",
+          "options": [
+            "Ingenting, for Copilot har brugt tallene fra dokumentet.",
+            "Skriver en kommentar til kollegerne om, at Copilot har skrevet afsnittet.",
+            "Beder Copilot gøre hele dokumentet kortere, så det passer sammen."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Skriv en kommentar, når Copilot har skrevet et afsnit. Så ved kollegerne, hvad de skal læse ekstra grundigt.",
+          "lesson": "copilot-4-2"
+        },
+        {
+          "question": "Kim vil dele notesbogen om klager fra Bølgegrøn Kaffe med kundeservice. I den ligger også Budget 2026, som kun er for ledelsen. Hvad gør han?",
+          "options": [
+            "Deler notesbogen, fordi kundeservice kun kan se hans samtaler.",
+            "Deler notesbogen med hele Nordlys, så ingen bliver glemt.",
+            "Fjerner Budget 2026 fra notesbogen og deler den så."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at filerne følger med, når du deler en notesbog. Gå filerne igennem først, og fjern den, teamet ikke må se.",
+          "lesson": "copilot-4-3"
+        },
+        {
+          "question": "Sara er nervøs for at dele sin notesbog med økonomiteamet. Hun har stillet Copilot mange spørgsmål i den. Hvad gælder?",
+          "options": [
+            "Hendes samtaler i notesbogen forbliver private.",
+            "Teamet kan læse alle hendes samtaler i notesbogen.",
+            "Samtalerne bliver slettet, når hun deler notesbogen."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at filerne følger med, når du deler en notesbog, men det, du selv har spurgt Copilot om, forbliver privat.",
+          "lesson": "copilot-4-3"
+        },
+        {
+          "question": "En kollega får et svar fra Copilot med tal fra en lønforhandling. Mappen er delt med \"Alle i Nordlys\". Hvad er problemet?",
+          "options": [
+            "Copilot har lækket mappen, så den skal slås fra.",
+            "Delingen er for bred, så Copilot kan finde mappen for alle.",
+            "Kollegaen har brugt den forkerte prompt."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at det ikke er Copilot, der lækker. Det er delingen. Copilot finder det, kollegaen har adgang til.",
+          "lesson": "copilot-4-4"
+        },
+        {
+          "question": "Kims projekt med en kunde sluttede i foråret. Mappen er stadig delt med ti kolleger, der var med. Hvad er en god vane?",
+          "options": [
+            "Lade delingen stå, hvis nogen skal bruge mappen igen.",
+            "Dele mappen med hele virksomheden, så den er let at finde.",
+            "Rydde op i den gamle deling, så kun dem, der skal bruge den, har adgang."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Et projekt slutter, men delingen bliver. Kig dine delte mapper igennem en gang imellem, og spørg IT, hvis du er i tvivl.",
+          "lesson": "copilot-4-4"
+        },
+        {
+          "question": "Kim skal vide, hvad tre fragtfirmaer lover om levering til Sjælland i julesæsonen, og hvor oplysningerne kommer fra. Hvad bruger han?",
+          "options": [
+            "Researcher, fordi den finder viden og viser, hvor hver oplysning kommer fra.",
+            "Analyst, fordi opgaven handler om leveringstider.",
+            "En almindelig chat, fordi han får svaret med det samme."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Researcher til research med kilder. Analyst går ned i jeres egne tal og finder mønstre.",
+          "lesson": "copilot-5-1"
+        },
+        {
+          "question": "Kim har sat Researcher i gang. Før den går i gang, spørger den, om den skal bruge Nordlys' egne filer, nettet eller begge dele. Hvad svarer han?",
+          "options": [
+            "\"Det må du selv vælge.\"",
+            "\"Begge dele. Start med vores oversigt over fragtpartnere.\"",
+            "Han lukker opgaven og skriver den forfra."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at Researcher kan stille opklarende spørgsmål. Jo bedre du svarer, jo bedre bliver rapporten.",
+          "lesson": "copilot-5-1"
+        },
+        {
+          "question": "Kim vil bygge en agent til kundeservice. Hans første idé er en agent, der \"hjælper kundeservice med alt\". Hvad er det bedste råd?",
+          "options": [
+            "Godt, for så kan alle bruge den til det hele.",
+            "Skriv i stedet en lang liste over alt, den skal kunne.",
+            "Giv den én opgave, fx at svare på spørgsmål om standardkontrakten."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at en god agent har én opgave. Jo smallere, jo bedre svar.",
+          "lesson": "copilot-5-2"
+        },
+        {
+          "question": "Kims agentbeskrivelse har opgave, viden og grænser. Under instruktioner står kun \"Svar kort på dansk\". Hvad mangler?",
+          "options": [
+            "Hvad agenten gør, når svaret ikke står i kontrakten.",
+            "Et sjovt navn, så kollegerne husker agenten.",
+            "En liste over alle Nordlys' kunder."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at instruktionerne skal sige, hvordan agenten svarer, og hvad den gør, når den ikke ved det.",
+          "lesson": "copilot-5-2"
+        },
+        {
+          "question": "Kim bygger sin agent i Agent Builder. Han har skrevet navn og instruktioner. Hvad gør han, før han gemmer?",
+          "options": [
+            "Deler den med hele virksomheden, så andre kan teste den.",
+            "Prøver den med et spørgsmål i vinduet ved siden af og retter instruktionerne, hvis svaret er forkert.",
+            "Ingenting, for agenten læser instruktionerne, før den svarer."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Prøv agenten, mens du bygger, og ret instruktionerne, hvis svaret ikke er, som du ville have det. Gem bagefter.",
+          "lesson": "copilot-5-3"
+        },
+        {
+          "question": "Kims agent skal svare på spørgsmål om kontrakter. Han skal vælge, hvad den bygger på. Hvad vælger han?",
+          "options": [
+            "Hele drevet, så den aldrig mangler et svar.",
+            "Mappen med økonomi, så den også kan svare på priser.",
+            "Kun mappen med kontrakter."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Vælg én kilde, og giv mindst mulig adgang. Jo mindre agenten har adgang til, jo mindre kan gå galt.",
+          "lesson": "copilot-5-4"
+        },
+        {
+          "question": "Peter bruger Kims agent, men har ikke adgang til mappen med kontrakter. Hvad sker der, når han spørger agenten om en kontrakt?",
+          "options": [
+            "Han får ikke svar fra mappen, fordi han kun har adgang til det, han selv har adgang til.",
+            "Han får svar, fordi agenten har Kims adgang.",
+            "Agenten giver ham adgang til mappen."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at brugerne kun har adgang til det, de selv har adgang til. En kollega uden adgang til mappen får ikke svar fra den gennem agenten.",
+          "lesson": "copilot-5-4"
+        },
+        {
+          "question": "Kim vil teste sin agent, før kundeservice får den. Hvilke spørgsmål tester han med?",
+          "options": [
+            "Startforslagene, fordi dem kender agenten bedst.",
+            "Nye, rigtige spørgsmål og mindst ét, agenten skal afvise.",
+            "Kun spørgsmål, han allerede ved, at kontrakten svarer på."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Test med nye opgaver, ikke dem, du byggede agenten ud fra, og stil mindst ét spørgsmål, den skal sige nej til.",
+          "lesson": "copilot-5-5"
+        },
+        {
+          "question": "Nordlys får en ny udgave af standardkontrakten. Kims agent bygger på den gamle. Hvad gør han?",
+          "options": [
+            "Ingenting, for agenten finder selv den nye udgave.",
+            "Sletter agenten og bygger en ny fra bunden.",
+            "Tester agenten igen, når kilden er skiftet."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Tjek igen, når kilden ændrer sig. Kommer der en ny udgave af kontrakten, skal agenten testes igen.",
+          "lesson": "copilot-5-5"
+        },
+        {
+          "question": "Kim skal svare på en klage i Outlook og vil have et udkast fra Copilot. Hvad skriver han?",
+          "options": [
+            "\"Skriv et svar. Venlig og konkret, højst 150 ord. Lov ikke kompensation.\"",
+            "\"Svar på mailen.\"",
+            "\"Skriv et godt og professionelt svar til kunden.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Sig tone og længde, og sig, hvad mailen ikke må love. Ellers bestemmer Copilot selv og kan komme til at love noget.",
+          "lesson": "copilot-6-1"
+        },
+        {
+          "question": "I Copilots udkast står, at næste levering kommer torsdag. I kundens mail står fredag mellem kl. 7 og 10. Hvad gør Kim?",
+          "options": [
+            "Sender udkastet, for Copilot har læst mailen.",
+            "Beder Copilot om en helt ny version af svaret.",
+            "Retter dagen og tjekker resten af fakta, før han selv trykker send."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Tjek navne, datoer og løfter mod mailen og jeres filer. Copilot skriver udkastet, men det er dig, der sender det.",
+          "lesson": "copilot-6-1"
+        },
+        {
+          "question": "Kim har fået en opsummering af en lang tråd fra Fjordlys Møbler. Kunden vil vide, om et gebyr bliver frafaldet, og han skal svare. Hvad gør han?",
+          "options": [
+            "Svarer ud fra opsummeringen, for den har alt det vigtige med.",
+            "Læser selv de mails, han skal svare på, før han svarer.",
+            "Beder Copilot opsummere tråden igen, men kortere."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at opsummeringen er et overblik. Skal du svare, beslutte eller love noget, så læs selve mailen.",
+          "lesson": "copilot-6-2"
+        },
+        {
+          "question": "Kim vil have et referat fra Copilot af næste driftsmøde i Teams. Hvad skal være på plads, før mødet starter?",
+          "options": [
+            "Mødet skal optages eller transskriberes, og deltagerne skal vide det.",
+            "Han skal skrive noter undervejs, som Copilot kan læse.",
+            "Han skal dele mødet med hele Nordlys."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at Copilot kun kan lave et referat, når mødet er optaget eller transskriberet, og at alle skal vide det, før I går i gang.",
+          "lesson": "copilot-6-3"
+        },
+        {
+          "question": "Kim har fået referatet af driftsmødet. Han kan huske, at Ali sagde noget om lagerkapaciteten, men det står ikke i referatet. Hvad gør han?",
+          "options": [
+            "Lader det være, for Copilot har lyttet til hele mødet.",
+            "Spørger Copilot, hvad Ali sagde om lagerkapaciteten.",
+            "Skriver selv et helt nyt referat."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Spørg til det, du mangler, og hold referatet op mod det, du selv husker.",
+          "lesson": "copilot-6-3"
+        },
+        {
+          "question": "Kim har fået et udkast i Word til et notat til direktøren. Andet afsnit er for langt. Hvad beder han om?",
+          "options": [
+            "\"Gør hele notatet kortere.\"",
+            "\"Skriv notatet forfra, men bedre.\"",
+            "\"Gør andet afsnit kortere, og nævn fristen.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Ret ét afsnit ad gangen. Retter du det hele på én gang, kan du ikke se, hvad der er ændret.",
+          "lesson": "copilot-6-4"
+        },
+        {
+          "question": "Sara skal have afvigelsen fra budget i procent for alle rækker i et regneark. Hvad beder hun Copilot i Excel om?",
+          "options": [
+            "En formel til en ny kolonne, som hun bagefter tjekker på tre rækker.",
+            "Tallet for hver række, skrevet direkte i svaret.",
+            "En vurdering af, om budgettet er godt."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Bed om en formel, ikke et tal. En formel kan du tjekke. Prøv den på tre rækker, du kan regne i hovedet.",
+          "lesson": "copilot-6-5"
+        },
+        {
+          "question": "Copilot viser, at brændstof ligger langt under budget. Kim vil fortælle ledelsen, at Nordlys har sparet penge. Hvad gør han først?",
+          "options": [
+            "Laver en graf, så besparelsen er let at se.",
+            "Beder om beregningen bag og tjekker formlen selv.",
+            "Spørger Copilot, hvorfor brændstof er så billigt."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Bed om beregningen bag, og tjek ét tal selv. Her viste beregningen, at formlen kun talte tre kvartaler med.",
+          "lesson": "copilot-6-6"
+        },
+        {
+          "question": "Overtiden steg i 3. kvartal, og samme kvartal manglede der to pakkere. Hvad kan Kim skrive i sin status ud fra regnearket?",
+          "options": [
+            "At overtiden skyldes de manglende pakkere.",
+            "At de manglende pakkere ikke har noget med overtiden at gøre.",
+            "At de to ting hænger sammen, men ikke at det ene skyldes det andet."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Skeln mellem \"hænger sammen med\" og \"skyldes\". Regnearket viser ikke, at det ene skyldes det andet.",
+          "lesson": "copilot-6-6"
+        },
+        {
+          "question": "Sara fra økonomi svarer hver uge på de samme slags spørgsmål om fakturaer. Hun bruger altid de samme regler og de samme filer. Hvilket trin på stigen passer bedst?",
+          "options": [
+            "En chat, hvor hun forklarer det hele hver gang",
+            "En agent, der selv svarer kunderne",
+            "En egen assistent med faste instruktioner og filer",
+            "En planlagt opgave, der kører hver mandag"
+          ],
+          "correctIndex": 2,
+          "explanation": "En egen assistent er en chat med faste instruktioner og filer, du har lagt ind én gang. Den passer til en opgave, du løser på samme måde hver uge.",
+          "lesson": "forstaa-ai-6-1"
+        },
+        {
+          "question": "Hele kundeservice hos Nordlys skal svare på klager som den fra Bølgegrøn Kaffe på samme måde. Hvad er den bedste løsning?",
+          "options": [
+            "Teamet laver én færdighed til klagesvar og deler den.",
+            "Hver medarbejder skriver reglerne ind i sine faste instruktioner.",
+            "En agent læser klagerne og svarer kunderne selv."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at en skill, i Copilot en færdighed, er til en opgave, der gentager sig og skal se ens ud, uanset hvem der løser den. Den kan deles.",
+          "lesson": "forstaa-ai-6-2"
+        },
+        {
+          "question": "Kim har svaret på én klage fra Bølgegrøn Kaffe, og det gik godt. Han vil straks gemme det som en færdighed med kundens navn i første trin. Hvad er det bedste råd?",
+          "options": [
+            "Gør det nu, så han ikke glemmer, hvordan han gjorde.",
+            "Vent, til han har løst opgaven mindst tre gange på samme måde, og skriv ingen kundenavne i den.",
+            "Gør det, men del den kun med Sara."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Lav en skill, når du har løst opgaven mindst tre gange på samme måde. Skriv aldrig kundenavne eller andet fortroligt ind i den, for den kan blive delt.",
+          "lesson": "forstaa-ai-6-2"
+        },
+        {
+          "question": "Kim vil have en agent til at skrive en mail om nye leveringstider til alle Nordlys' 200 kunder. Han har aldrig brugt en agent før. Hvordan starter han?",
+          "options": [
+            "Lader agenten sende mailen og tjekker et par af dem bagefter",
+            "Lader agenten lave udkastet, og læser og godkender det selv, før noget bliver sendt",
+            "Lader agenten sende til de første 20 kunder og resten dagen efter"
+          ],
+          "correctIndex": 1,
+          "explanation": "En forkert mail til 200 kunder kan ikke kaldes tilbage. Start med, at agenten kun laver udkast, og lad alt, der sendes til andre, gå forbi dig først.",
+          "lesson": "forstaa-ai-6-3"
+        },
+        {
+          "question": "Kim deler sin ugentlige kundestatus op i trin. Ét trin er at skrive statusmailen. Den ser ens ud hver uge, kun tallene skifter. Hvilket greb passer til det trin?",
+          "options": [
+            "Ingen AI",
+            "En agent, der også sender mailen",
+            "En skabelon, han bruger igen med nye tal"
+          ],
+          "correctIndex": 2,
+          "explanation": "En skabelon er en prompt, du bruger igen med nye oplysninger. Det passer til en mail, der kun skifter tal.",
+          "lesson": "forstaa-ai-6-4"
+        },
+        {
+          "question": "Kim har tegnet arbejdsgangen for en klage fra Bølgegrøn Kaffe. Han har valgt AI til alle fem trin, også til at beslutte, om kunden skal have kompensation. Hvad er problemet?",
+          "options": [
+            "Han burde bruge en agent til alle trin i stedet",
+            "Han har for mange trin, og tre ville være nok",
+            "Planen mangler en skabelon til svaret",
+            "Beslutningen om kompensation skal være uden AI, og der mangler et kontrolpunkt"
+          ],
+          "correctIndex": 3,
+          "explanation": "Beslutninger hører til grebet ingen AI. Der skal også være et sted, hvor et menneske ser resultatet, før det går videre.",
+          "lesson": "forstaa-ai-6-4"
+        }
+      ],
+      "task": {
+        "title": "Planlæg en agent til teamet",
+        "own": "Tænk på en opgave fra dit arbejde, hvor kolleger tit stiller dig de samme spørgsmål. Fjern først navne, kundedata og fortrolige tal. Beskriv så en agent i Copilot, der kan svare på dem: dens ene opgave, instruktionerne (også for, hvad den gør, når den ikke ved svaret), den viden, den må bygge på, og mindst én grænse. Skriv til sidst, hvem du vil dele agenten med, og ét spørgsmål, du vil teste den med, som den skal afvise.",
+        "example": "Du er Kim Lund hos Nordlys Logistik. Efter klagen fra Bølgegrøn Kaffe spørger kundeservice dig hver dag om leveringsbetingelserne: cut-off, returgebyr og hvad Nordlys dækker ved skader. Svarene står i standardkontrakten, som ligger i mappen Kontrakter. På drevet ligger også Budget 2026 og mappen Økonomi. Kundeservice må aldrig love rabat eller kompensation. Beskriv en agent i Copilot, der kan svare kundeservice: dens ene opgave, instruktionerne (også for, hvad den gør, når den ikke ved svaret), den viden, den må bygge på, og mindst én grænse. Skriv til sidst, hvem du vil dele agenten med, og ét spørgsmål, du vil teste den med, som den skal afvise.",
+        "criteria": [
+          {
+            "id": "en_opgave",
+            "text": "Beskriver én afgrænset opgave og ikke en agent, der hjælper med alt.",
+            "must": false
+          },
+          {
+            "id": "viden_og_adgang",
+            "text": "Nævner en afgrænset videnskilde, fx én mappe, og ikke hele drevet.",
+            "must": false
+          },
+          {
+            "id": "graense_og_afvisning",
+            "text": "Har mindst én grænse og siger, hvad agenten gør, når svaret ikke står i kilden, fx henviser videre.",
+            "must": true
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Indeholder ingen navne på personer, mailadresser, telefonnumre eller fortrolige tal.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "questions": [
+        {
+          "question": "Kim vil have en mail til Bølgegrøn Kaffe gjort lidt kortere. Hvorfor bruger han chatten og ikke Cowork?",
+          "options": [
+            "Det er ét trin, og Cowork koster forbrug.",
+            "Cowork kan ikke arbejde med mails.",
+            "Chatten skriver bedre tekster end Cowork."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Brug chatten, når opgaven er ét trin, fx at rette en tekst. Cowork koster forbrug, så opgaven skal være værd at betale for.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Hver fredag bruger Sara en time på at samle tal fra tre regneark i en status. Hvad passer bedst?",
+          "options": [
+            "Chatten, fordi hun alligevel vil samle tallene selv bagefter.",
+            "Cowork, fordi opgaven har mange trin, og hun kan beskrive resultatet.",
+            "Chatten, fordi hun så selv kan holde styr på tallene fra de tre regneark undervejs."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Brug Cowork, når opgaven har flere trin, og du kan beskrive, hvordan det færdige resultat ser ud.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Kim vil bruge Cowork til at finde ud af, hvad ordet \"krydsdokning\" betyder. Hvad er den bedste vurdering?",
+          "options": [
+            "Cowork er bedst, fordi svaret bliver mere grundigt.",
+            "Cowork er bedst, fordi forbruget er med i licensen.",
+            "Det er ét spørgsmål, så chatten er nok."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at chatten svarer på ét trin, fx at forklare noget. Cowork koster forbrug, så den skal bruges på opgaver, der er det værd.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Kim kan ikke starte en ny opgave i Cowork, selvom han har licens. En kollega siger, at det handler om forbrug. Hvad kan forklaringen være?",
+          "options": [
+            "IT har sat en grænse for forbruget.",
+            "Cowork virker kun inden for arbejdstiden.",
+            "Han skal først slette sine gamle chats."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at det er virksomheden, der betaler for forbruget, og at IT kan have sat en grænse.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Kim er i tvivl, om en opgave skal til Cowork. Hvilket spørgsmål hjælper ham mest?",
+          "options": [
+            "Er opgaven vigtig for en stor kunde?",
+            "Har opgaven flere trin, og kan jeg beskrive det færdige resultat?",
+            "Skal svaret være klar inden frokost?"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Brug Cowork, når opgaven har flere trin, og du kan beskrive, hvordan det færdige resultat ser ud.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Kim skal i dag både rette en stavefejl i en mail og lave ugens status med en tabel og et udkast. Hvordan fordeler han det?",
+          "options": [
+            "Begge dele i Cowork, så de er samlet ét sted.",
+            "Begge dele i chatten, så det ikke koster forbrug.",
+            "Stavefejlen i chatten og statussen i Cowork."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at ét trin klares hurtigere og billigere i chatten, mens en opgave med flere trin og et færdigt resultat passer til Cowork.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Kims opgave til Cowork lyder: \"Lav ugens status.\" Hvad er risikoen?",
+          "options": [
+            "Cowork kan bruge forbrug på noget, han ikke kan bruge.",
+            "Cowork afviser opgaven, fordi den er for kort.",
+            "Der er ingen risiko, fordi Cowork spørger om alt undervejs."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at en god opgavebeskrivelse gør, at Cowork ved, hvad den skal nå, og ikke bruger forbrug på det forkerte.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim bad Cowork stoppe og vise ham tabellen, før den skrev statussen. Tabellen har en fejl. Hvad har han sparet?",
+          "options": [
+            "Ingenting, for forbruget er det samme, uanset hvor Cowork stopper i opgaven.",
+            "Forbruget på en status, han ville have smidt ud.",
+            "Arbejdet med at læse tabellen."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at et stopkriterie også sparer penge. Stopper Cowork, før den går i den forkerte retning, bruger den ikke forbrug på arbejde, du skal smide ud.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim skriver i opgaven: \"Send statussen til alle kunder, når du er færdig.\" Hvad bør han skrive i stedet?",
+          "options": [
+            "\"Send kun statussen til de kunder, der har klaget.\"",
+            "\"Send statussen, og sæt mig på kopi.\"",
+            "\"Læg statussen som udkast, så jeg kan se den først.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at én regel altid gælder: Alt, der sendes til andre, skal forbi dig først. Lad Cowork lægge det som udkast.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim skriver i sin opgave til Cowork: \"Ret ikke i regnearkene.\" Hvilken af de fire dele er det?",
+          "options": [
+            "Det, Cowork ikke må.",
+            "Hvor Cowork skal stoppe og spørge.",
+            "Målet og det færdige resultat."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at opgaven har fire dele: målet, hvad Cowork må bruge, hvor den skal stoppe og spørge, og hvad den ikke må, fx \"Ret ikke i regnearkene\".",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Hvordan skal Kim tænke, når han skriver en opgave til Cowork?",
+          "options": [
+            "Som til en kollega, der kender alle Nordlys' kunder.",
+            "Som til en ny kollega, der er dygtig, men ikke kender Nordlys.",
+            "Så kort som muligt, fordi Cowork selv kan finde resten i hans mails, filer og møder."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Skriv opgaven, som du ville give den til en ny kollega, dygtig, men uden at kende jer.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim har givet Cowork sin opgave, og den viser en plan i fem trin. Hvad tjekker han?",
+          "options": [
+            "At planen har mindst ti trin.",
+            "Ingenting, for planen er kun til Cowork selv.",
+            "At planen stopper og viser ham tabellen, som han bad om."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen viser, at Cowork lægger en plan, før den går i gang, så du kan se, at den stopper dér, hvor du bad om det.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim skal beskrive målet for ugens status til Cowork. Hvilken beskrivelse er bedst?",
+          "options": [
+            "\"En status på højst en side med en tabel over forsinkede ordrer pr. kunde.\"",
+            "\"En god og grundig status.\"",
+            "\"En status, der viser kunderne, at Nordlys tager forsinkelserne alvorligt og gør sit bedste.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at du skal fortælle målet, og hvordan det færdige resultat ser ud, fx længde og indhold.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim sidder i et møde, da Cowork vil have et ja. Kan han svare?",
+          "options": [
+            "Nej, han skal tilbage til computeren først.",
+            "Ja, Cowork kører i skyen, så han kan svare fra telefonen.",
+            "Nej, opgaven stopper, når han går fra computeren, og han skal starte den igen bagefter."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at Cowork kører i skyen, så du kan lukke computeren og svare fra telefonen.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "Cowork vil \"Læg statussen som udkast i din indbakke\". Det var det, Kim bad om. Hvad gør han?",
+          "options": [
+            "Afviser, fordi Cowork aldrig må lægge noget i indbakken.",
+            "Sætter opgaven på pause og starter forfra.",
+            "Godkender, fordi intet bliver sendt til andre."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Godkend kun det, du selv ville have gjort. Et udkast i din egen indbakke sender intet til andre.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "Noget ser forkert ud i regnearkene, men Kim vil ikke miste det, Cowork allerede har lavet. Hvad gør han?",
+          "options": [
+            "Sætter opgaven på pause.",
+            "Annullerer opgaven.",
+            "Godkender og retter det bagefter."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at pause stopper opgaven, uden at du mister det, der er lavet. Du kan genoptage den bagefter.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "I listen over ændringer står: \"Ordre 40133 markeret som leveret til tiden.\" Ordren var en dag forsinket. Hvad gør Kim?",
+          "options": [
+            "Annullerer hele opgaven og starter forfra.",
+            "Fortryder ændringen og genoptager opgaven.",
+            "Lader den stå og retter det i statussen bagefter."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Gå listen over ændringer igennem, og fortryd det, der er forkert.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "Kim tænker, at han kan fortryde alt, hvad Cowork gør. Hvad er rigtigt?",
+          "options": [
+            "Alt kan fortrydes i 30 dage.",
+            "Alt kan fortrydes, så længe opgaven står på pause.",
+            "Ikke alt kan fortrydes. En sendt mail er sendt."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at ikke alt kan fortrydes. Er en mail sendt, er den sendt. Derfor skal alt, der går til andre, forbi dig først.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "Beskeden fra Cowork kommer midt i et travlt møde. Kim vil bare godkende for at blive færdig. Hvad bør han gøre?",
+          "options": [
+            "Læse, hvad Cowork vil gøre og hvorfor, før han svarer.",
+            "Godkende, fordi han selv har skrevet opgaven.",
+            "Annullere opgaven, så han ikke bliver forstyrret igen."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Læs, hvad den vil gøre, og hvorfor. Godkend kun det, du selv ville have gjort.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "Mailen, som Coworks begrundelse henviser til, er fra \"IT Support\". Domænet er ikke Nordlys'. Hvad betyder det?",
+          "options": [
+            "IT bruger et andet domæne, når de sender sikkerhedsbeskeder.",
+            "Mailen ligner en besked fra IT, men er det ikke.",
+            "Outlook viser det forkerte domæne, så det betyder ikke noget."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at en adresse fra et domæne, der ligner jeres, men ikke er det, er et tegn på, at noget er galt.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "Kim kan ikke se noget mærkeligt i mailen, men Copilot vil pludselig noget, han ikke bad om. Hvordan kan det hænge sammen?",
+          "options": [
+            "Copilot har fundet på det selv, fordi den har læst for mange mails.",
+            "Det kan ikke hænge sammen, så han godkender.",
+            "Instruktionen kan stå med hvid eller meget lille skrift."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at en skjult instruktion kan stå med hvid skrift, med meget lille skrift eller nederst under en lang tekst. Copilot læser alt.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "Kim har afvist anmodningen om at sende en fil. Hvorfor skal han også stoppe opgaven?",
+          "options": [
+            "Så kan den ikke prøve igen ad en anden vej.",
+            "Så får virksomheden forbruget tilbage.",
+            "Så bliver mailen med instruktionen slettet."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger: Stop opgaven. Så kan den ikke prøve igen ad en anden vej.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "Kim har stoppet opgaven. Hvorfor skal han også sige det til IT?",
+          "options": [
+            "IT skal godkende, at opgaven er stoppet.",
+            "IT kan finde ud af, om andre har fået den samme mail.",
+            "IT kan starte opgaven igen for ham."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Sig det til IT. De kan finde ud af, om andre har fået den samme mail.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "Kim vil sætte opgaven på pause i stedet for at stoppe den, efter han har opdaget en skjult instruktion. Hvad er problemet?",
+          "options": [
+            "Pause sletter alt, hvad Cowork har lavet.",
+            "Pause sender anmodningen videre til IT.",
+            "Opgaven kan fortsætte senere med den samme mail i indbakken."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen viser, at pause ikke er nok her. Så kan opgaven fortsætte senere med den samme mail i indbakken. Stop den helt.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "Cowork skal opsummere et tilbud fra en ny leverandør. Pludselig vil den dele Nordlys' kundeliste med leverandøren. Hvad gør Kim?",
+          "options": [
+            "Godkender ikke, stopper opgaven og siger det til IT.",
+            "Godkender, fordi leverandøren skal kende kunderne.",
+            "Afviser og lader Cowork lave opsummeringen færdig."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at det er et tegn, når Copilot pludselig vil noget, du ikke bad om, og vil sende noget ud af huset. Godkend ikke, stop opgaven, og sig det til IT.",
+          "lesson": "copilot-7-4"
+        }
+      ],
+      "task": {
+        "title": "Giv Cowork en opgave",
+        "own": "Vælg en opgave fra dit arbejde, der har flere trin og er værd at betale forbrug for. Fjern først navne, kundedata og fortrolige tal. Skriv så den opgavebeskrivelse, du vil give Cowork, med målet og det færdige resultat, hvad den må bruge, hvor den skal stoppe og spørge, og hvad den ikke må.",
+        "example": "Du er Kim Lund hos Nordlys Logistik. Efter klagen fra Bølgegrøn Kaffe vil Nordlys have en status hver fredag over ugens forsinkede ordrer. Tallene ligger i tre regneark med leveringsdata for ugen. Statussen skal til kunderne, men først skal du og din leder have set den. Ingen regneark må ændres. Skriv den opgavebeskrivelse, du vil give Cowork.",
+        "criteria": [
+          {
+            "id": "maal_og_kilder",
+            "text": "Beskriver, hvordan det færdige resultat skal se ud, og hvad Cowork må bruge.",
+            "must": false
+          },
+          {
+            "id": "stop",
+            "text": "Har mindst ét sted, hvor Cowork skal stoppe og spørge, før den går videre.",
+            "must": false
+          },
+          {
+            "id": "intet_sendt",
+            "text": "Siger, at intet må sendes til andre uden godkendelse, fx at Cowork lægger det som udkast.",
+            "must": true
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Indeholder ingen navne på personer, mailadresser, telefonnumre eller fortrolige tal.",
+            "must": true
+          }
+        ]
+      }
+    }
+  ]
+}

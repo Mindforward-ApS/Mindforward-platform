@@ -1,0 +1,101 @@
+{
+  "comment": "Quiz til Forstå AI, modul 2. Genbrugt og forbedret fra kilde/quiz/forstaa-ai.json (9. december 2026), skrevet om 15. december 2026: spørgsmål om hvorfor og hvornår, forklaringer uden 'Lektionen siger'. Skal læses af Nicholas.",
+  "lessons": {
+    "forstaa-ai-2-1": [
+      {
+        "question": "Din prompt er \"Skriv et svar på en klage.\" Svaret er pænt og generelt. Hvorfor?",
+        "options": [
+          "AI mangler kontekst, modtager, format og grænser.",
+          "Prompten er ikke høflig nok.",
+          "AI er dårlig til klager."
+        ],
+        "correctIndex": 0,
+        "explanation": "AI ved kun det, du fortæller den. Uden kontekst, modtager, format og grænser skriver den et svar, der kunne sendes til hvem som helst."
+      },
+      {
+        "question": "Du vil sikre, at AI ikke lover kunden kompensation. Hvilken del af prompten hører det til?",
+        "options": [
+          "Formatet.",
+          "Grænserne.",
+          "Modtageren."
+        ],
+        "correctIndex": 1,
+        "explanation": "Grænserne er det, svaret ikke må indeholde eller love. \"Lov ikke kompensation\" er en grænse."
+      },
+      {
+        "question": "Hvorfor skal du skrive prompten, som om den var til en vikar på første dag?",
+        "options": [
+          "Fordi AI virker bedst med få og korte nøgleord.",
+          "Fordi AI allerede kender jeres kunder og aftaler.",
+          "Fordi AI kan sit fag, men ikke kender jer eller kunden."
+        ],
+        "correctIndex": 2,
+        "explanation": "En dygtig vikar kan sit fag, men kender hverken jer eller kunden. Det samme gælder AI, så du skal fortælle det, den ikke kan vide."
+      }
+    ],
+    "forstaa-ai-2-2": [
+      {
+        "question": "Svaret er for langt og for undskyldende. Hvilken opfølgning virker bedst?",
+        "options": [
+          "\"Gør det bedre, og gør det mere professionelt.\"",
+          "\"Kortere, og beklag kun én gang.\"",
+          "\"Prøv igen med en helt ny udgave.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "\"Gør det bedre\" virker ikke, fordi AI ikke ved, hvad du synes er galt. Sig præcist, hvad der skal ændres."
+      },
+      {
+        "question": "Du har rettet det samme svar tre gange uden at komme nærmere. Hvad gør du?",
+        "options": [
+          "Starter forfra med en ny prompt, der bruger det, du har lært.",
+          "Bliver ved med at rette i samme samtale, til svaret sidder.",
+          "Skriver \"Gør det bedre\" igen, så AI forstår, at det er vigtigt."
+        ],
+        "correctIndex": 0,
+        "explanation": "Tre rettelser uden fremskridt betyder, at prompten var forkert. Skriv en ny med det, du har lært."
+      },
+      {
+        "question": "Du har arbejdet på et tilbud i en lang samtale og vil nu skrive et nyhedsbrev. Hvad gør du?",
+        "options": [
+          "Fortsætter i samme samtale, så AI har mest muligt at bygge på.",
+          "Beder AI om at glemme alt om tilbuddet.",
+          "Starter en ny samtale."
+        ],
+        "correctIndex": 2,
+        "explanation": "Når emnet skifter, starter du en ny samtale. Det gamle emne påvirker ellers de nye svar."
+      }
+    ],
+    "forstaa-ai-2-3": [
+      {
+        "question": "Du vil lave en skabelon ud fra din prompt til klagesvar. Hvad bliver til felter?",
+        "options": [
+          "Tonen, længden og formatet, så kollegerne selv kan vælge.",
+          "Det, der skifter fra gang til gang, fx kunde og dato.",
+          "Hele prompten, så skabelonen kan bruges til alle opgaver."
+        ],
+        "correctIndex": 1,
+        "explanation": "Det, der skifter, bliver til felter som [kunde] og [dato]. Tone, længde og grænser beholder du, fordi det er dem, der gør skabelonen god."
+      },
+      {
+        "question": "Din skabelon skal ligge i et fælles dokument. Hvad skal du fjerne?",
+        "options": [
+          "Kundenavne, priser, rabatter og personoplysninger.",
+          "Kravene til tone og længde.",
+          "Grænserne, så kollegerne selv kan vælge."
+        ],
+        "correctIndex": 0,
+        "explanation": "En skabelon, andre kan åbne, må ikke indeholde kundenavne, priser, rabatter eller personoplysninger."
+      },
+      {
+        "question": "Hvornår skal du rette i en skabelon?",
+        "options": [
+          "Én gang om året, når I gennemgår jeres prompts.",
+          "Aldrig. En skabelon skal være ens hver gang.",
+          "Når du har rettet det samme i svaret to gange."
+        ],
+        "correctIndex": 2,
+        "explanation": "Retter du det samme i svaret to gange, mangler det i skabelonen. Så ret skabelonen i stedet for svaret."
+      }
+    ]
+  }
+}

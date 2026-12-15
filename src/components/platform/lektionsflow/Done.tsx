@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import { ArrowRightIcon, CheckIcon, FlagIcon } from "@phosphor-icons/react";
 import { HexBadge, toneFor } from "@/components/platform/gamification/HexBadge";
 import { ACCENT_TEXT, ORANGE_AA } from "@/components/platform/gamification/tokens";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 
 export interface DoneData {
   xpGained: number;
@@ -33,35 +35,36 @@ function CountUp({ to, calm }: { to: number; calm: boolean }) {
   return <>{calm ? to : n}</>;
 }
 
-const dur = (s: number) => (s < 60 ? `${s} sek` : `${Math.round(s / 60)} min`);
-
 export function Done({ d, calm }: { d: DoneData; calm: boolean }) {
+  const t = useT().learn;
+  const td = t.flow.done;
+  const dur = (s: number) => (s < 60 ? format(td.seconds, { n: s }) : format(t.common.minutes, { n: Math.round(s / 60) }));
   const stats = [
-    { t: "Tid brugt", v: dur(d.seconds) },
-    { t: "Quiz", v: `${d.quiz.right} af ${d.quiz.of}${d.quiz.firstTry ? " i første forsøg" : ""}` },
-    { t: "Modul", v: `${d.module.done} af ${d.module.total}` },
+    { t: td.timeSpent, v: dur(d.seconds) },
+    { t: td.quiz, v: `${format(td.of, { n: d.quiz.right, total: d.quiz.of })}${d.quiz.firstTry ? td.firstTry : ""}` },
+    { t: td.module, v: format(td.of, { n: d.module.done, total: d.module.total }) },
   ];
   return (
     <div className="mx-auto flex max-w-[640px] flex-col items-center text-center">
       <span className={`grid size-24 place-items-center rounded-full text-pf-white ${calm ? "" : "lf-check"}`} style={{ background: ORANGE_AA }} aria-hidden>
         <CheckIcon size={48} weight="bold" />
       </span>
-      <h1 className="mt-4 text-[28px] font-extrabold tracking-[-0.025em]">Lektion gennemført</h1>
+      <h1 className="mt-4 text-[28px] font-extrabold tracking-[-0.025em]">{td.title}</h1>
       <p className="mt-1 text-[22px] font-extrabold tabular-nums" style={{ color: ACCENT_TEXT }}>
         <span aria-hidden>+<CountUp to={d.xpGained} calm={calm} /> XP</span>
-        <span className="sr-only">Du fik {d.xpGained} XP.</span>
+        <span className="sr-only">{format(td.xpSr, { n: d.xpGained })}</span>
       </p>
       <dl className="mt-5 grid w-full grid-cols-3 gap-2.5">
         {stats.map((s) => (
-          <div key={s.t} className="rounded-[14px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-3">
+          <div key={s.t} className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 py-3">
             <dt className="text-[12.5px] font-semibold text-heading/65">{s.t}</dt>
             <dd className="mt-0.5 text-[15.5px] font-bold">{s.v}</dd>
           </div>
         ))}
       </dl>
       {d.badges.length > 0 && (
-        <section aria-label="Nye badges" className="mt-5 w-full rounded-[16px] border border-[var(--pf-ebe4e0)] bg-[#fffaf6] px-4 py-3.5">
-          <p className="text-[12.5px] font-bold uppercase tracking-[0.06em]" style={{ color: ACCENT_TEXT }}>{d.badges.length === 1 ? "Nyt badge" : "Nye badges"}</p>
+        <section aria-label={td.badgesAria} className="mt-5 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#fffaf6] px-4 py-3.5">
+          <p className="text-[12.5px] font-bold uppercase tracking-[0.06em]" style={{ color: ACCENT_TEXT }}>{d.badges.length === 1 ? td.badgeOne : td.badgeMany}</p>
           <ul className="mt-2 flex flex-wrap justify-center gap-5">
             {d.badges.map((b) => (
               <li key={b.id} className="flex flex-col items-center gap-1.5">
@@ -72,10 +75,10 @@ export function Done({ d, calm }: { d: DoneData; calm: boolean }) {
           </ul>
         </section>
       )}
-      <Link href={d.next.href} className="mt-5 flex w-full items-center gap-4 rounded-[16px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3.5 text-left hover:border-[#141416]/35">
-        <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-[#ffe9da]" aria-hidden>{d.next.kind === "mission" ? <FlagIcon size={20} weight="fill" style={{ color: ACCENT_TEXT }} /> : <ArrowRightIcon size={20} weight="bold" style={{ color: ACCENT_TEXT }} />}</span>
+      <Link href={d.next.href} className="mt-5 flex w-full items-center gap-4 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3.5 text-left hover:border-[#141416]/35">
+        <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-[#f4f4f6]" aria-hidden>{d.next.kind === "mission" ? <FlagIcon size={20} weight="fill" style={{ color: ACCENT_TEXT }} /> : <ArrowRightIcon size={20} weight="bold" style={{ color: ACCENT_TEXT }} />}</span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[12.5px] font-semibold text-heading/65">{d.next.kind === "mission" ? "Modulets mission" : d.next.kind === "lesson" ? "Næste lektion" : "Forløbet"}</span>
+          <span className="block text-[12.5px] font-semibold text-heading/65">{d.next.kind === "mission" ? td.mission : d.next.kind === "lesson" ? t.common.nextLesson : td.course}</span>
           <b className="block truncate text-[15.5px]">{d.next.title}</b>
         </span>
       </Link>

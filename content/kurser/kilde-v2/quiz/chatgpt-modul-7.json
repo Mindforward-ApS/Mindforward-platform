@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz til ChatGPT modul 7 (Codex), skrevet af Claude 15. december 2026 ud fra lektionerne i kilde-v2/chatgpt/chatgpt-modul-7-codex.md og specifikationens 'Quiz tester'. Skal læses af Nicholas.",
+  "lessons": {
+    "chatgpt-7-1": [
+      {
+        "question": "Hvilke fire dele skal en opgave til Codex have?",
+        "options": [
+          "Mål, kontekst, rammer og færdig, når",
+          "Rolle, tone, længde og format",
+          "Model, mappe, tidspunkt og modtager"
+        ],
+        "correctIndex": 0,
+        "explanation": "Mål siger, hvad der skal være anderledes. Kontekst peger på filerne. Rammer siger, hvad den ikke må røre. Færdig, når siger, hvordan du ser, at det virker."
+      },
+      {
+        "question": "Hvilken del mangler oftest i en opgave til Codex?",
+        "options": [
+          "Målet",
+          "Færdig, når",
+          "Hvilken mappe det drejer sig om"
+        ],
+        "correctIndex": 1,
+        "explanation": "Uden \"færdig, når\" ved Codex ikke, hvornår den skal stoppe, og du ved ikke, hvad du skal tjekke."
+      },
+      {
+        "question": "Du skal have lavet en præsentation til ledelsen. Hvad bruger du?",
+        "options": [
+          "Codex, fordi den kan lave filer",
+          "Codex, fordi præsentationen skal ligge i en mappe",
+          "Work, fordi det er et dokument og ikke et værktøj"
+        ],
+        "correctIndex": 2,
+        "explanation": "Codex er til det, der skal ske med mange filer, og til små værktøjer. Dokumenter og præsentationer laver du i Work."
+      }
+    ],
+    "chatgpt-7-2": [
+      {
+        "question": "Hvornår beder du Codex om en plan først?",
+        "options": [
+          "Altid, også ved små opgaver",
+          "Når opgaven er stor, uklar eller svær at beskrive",
+          "Kun når Codex selv foreslår det"
+        ],
+        "correctIndex": 1,
+        "explanation": "En plan hjælper ved store og uklare opgaver. En lille, klar opgave kræver ikke en."
+      },
+      {
+        "question": "Hvad kigger du efter, når du læser Codex' plan?",
+        "options": [
+          "Gæt, ting du ikke bad om, og ting der mangler",
+          "Om planen er skrevet i et pænt sprog",
+          "Om planen har mindst fem trin"
+        ],
+        "correctIndex": 0,
+        "explanation": "Læs planen som en bestilling: Mangler der noget, gør den mere, end du bad om, og gætter den et sted?"
+      },
+      {
+        "question": "I planen står: \"Datoer som 03-11-2026 går jeg ud fra er måned-dag-år.\" Hvad gør du?",
+        "options": [
+          "Lader den gå i gang, den ved nok bedst",
+          "Sletter planen og skriver opgaven forfra",
+          "Retter gættet, før den går i gang"
+        ],
+        "correctIndex": 2,
+        "explanation": "\"Går jeg ud fra\" er et gæt. Ret det i planen, før en eneste fil bliver ændret."
+      }
+    ],
+    "chatgpt-7-3": [
+      {
+        "question": "Hvorfor giver du Codex en kopi af mappen første gang?",
+        "options": [
+          "Fordi Codex kun kan læse kopier",
+          "Så originalerne er urørte, hvis noget går galt",
+          "Fordi kopier fylder mindre"
+        ],
+        "correctIndex": 1,
+        "explanation": "Codex kan ændre og slette filer. Arbejd på kopier, til du har set den løse opgaven rigtigt."
+      },
+      {
+        "question": "Hvor meget adgang giver du Codex til at omdøbe fakturaerne?",
+        "options": [
+          "Fuld adgang, så den ikke skal spørge",
+          "Kun læse",
+          "Skrive i arbejdsmappen"
+        ],
+        "correctIndex": 2,
+        "explanation": "Den skal kunne omdøbe filerne i mappen, men ikke mere. Kun læse er for lidt, og fuld adgang er mere, end opgaven kræver."
+      },
+      {
+        "question": "Hvornår skal Codex spørge dig først?",
+        "options": [
+          "Før den gør noget uden for mappen eller på nettet",
+          "Før hver eneste fil, den omdøber",
+          "Aldrig, når den først er sat i gang"
+        ],
+        "correctIndex": 0,
+        "explanation": "Inde i mappen må den arbejde. Alt uden for mappen eller på nettet skal forbi dig."
+      }
+    ],
+    "chatgpt-7-4": [
+      {
+        "question": "Dit værktøj skal omdøbe 300 fakturaer. Hvor mange prøver du på først?",
+        "options": [
+          "Alle 300, så du ser det hele på én gang",
+          "Tre",
+          "Ingen, Codex tester selv"
+        ],
+        "correctIndex": 1,
+        "explanation": "Prøv på tre filer, før du kører på 300. Er der en fejl, rammer den tre filer og ikke alle."
+      },
+      {
+        "question": "Hvad skal en god besked om en fejl indeholde?",
+        "options": [
+          "Hvad du så, hvad du forventede, og hvilken fil det drejer sig om",
+          "\"Det virker ikke, prøv igen\"",
+          "En ny opgave skrevet helt forfra"
+        ],
+        "correctIndex": 0,
+        "explanation": "\"Det virker ikke\" giver Codex intet at gå efter. Et konkret eksempel og det, du forventede, gør det let at finde fejlen."
+      },
+      {
+        "question": "Du læser ikke kode. Hvad beder du Codex om, så du selv kan vurdere værktøjet?",
+        "options": [
+          "At skrive koden kortere",
+          "At bruge et andet programmeringssprog",
+          "At forklare, hvad værktøjet gør, trin for trin i almindeligt sprog"
+        ],
+        "correctIndex": 2,
+        "explanation": "En forklaring uden kode lader dig se, om værktøjet gør det, du bad om."
+      }
+    ],
+    "chatgpt-7-5": [
+      {
+        "question": "Hvad kan Codex tjekke for dig?",
+        "options": [
+          "Prøve værktøjet af, sige hvad der kan gå galt, og gennemgå sit eget arbejde",
+          "Kun om koden er pænt skrevet",
+          "Intet, det skal du gøre selv"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bed om de tre ting hver gang. Så finder Codex fejl, du ikke selv kan se i koden."
+      },
+      {
+        "question": "Hvad tjekker du selv, når Codex er færdig?",
+        "options": [
+          "Koden linje for linje",
+          "Fem tilfældige filer, om resultatet passer",
+          "Ingenting, hvis Codex skriver, at det virker"
+        ],
+        "correctIndex": 1,
+        "explanation": "En stikprøve på fem tilfældige filer fanger de fejl, der ikke ses i Codex' egen gennemgang."
+      },
+      {
+        "question": "Codex skriver \"Det virker\". Hvorfor er det ikke nok?",
+        "options": [
+          "Fordi Codex altid tager fejl",
+          "Fordi du skal kunne læse koden selv",
+          "Fordi det kun betyder, at værktøjet kørte, ikke at resultatet er rigtigt"
+        ],
+        "correctIndex": 2,
+        "explanation": "Et værktøj kan køre uden fejl og stadig give forkerte navne. Bed om at se resultatet, og tag selv en stikprøve."
+      }
+    ],
+    "chatgpt-7-6": [
+      {
+        "question": "Hvornår hører en besked til i AGENTS.md?",
+        "options": [
+          "Når den har virket to gange",
+          "Første gang du skriver den",
+          "Når opgaven er færdig og ikke skal laves igen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Har du skrevet det samme to gange, og har det virket, så gem det i filen. Så læser Codex det selv."
+      },
+      {
+        "question": "Hvad må aldrig stå i AGENTS.md?",
+        "options": [
+          "Hvad mappen er til",
+          "Adgangskoder og persondata",
+          "Hvad Codex ikke må røre"
+        ],
+        "correctIndex": 1,
+        "explanation": "Filen ligger i mappen og læses hver gang. Adgangskoder og persondata hører ikke hjemme dér."
+      },
+      {
+        "question": "Hvornår tilføjer du en ny regel i filen?",
+        "options": [
+          "Hver gang du starter en ny opgave",
+          "Når filen er under ti linjer",
+          "Når den samme fejl sker anden gang"
+        ],
+        "correctIndex": 2,
+        "explanation": "Første gang retter du fejlen i opgaven. Sker den igen, bliver den en regel i filen. Så holder du den kort."
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "comment": "Quiz til Forstå AI, modul 1. Genbrugt og forbedret fra kilde/quiz/forstaa-ai.json (9. december 2026), skrevet om 15. december 2026: spørgsmål om hvorfor og hvornår, forklaringer uden 'Lektionen siger'. Skal læses af Nicholas.",
+  "lessons": {
+    "forstaa-ai-1-1": [
+      {
+        "question": "AI skriver en pris i et tilbud, som du ikke selv har givet den. Hvad er den mest sandsynlige forklaring?",
+        "options": [
+          "Modellen har slået prisen op i jeres systemer.",
+          "Modellen har fundet på et tal, der lyder rigtigt.",
+          "Modellen har regnet prisen ud fra markedet."
+        ],
+        "correctIndex": 1,
+        "explanation": "En sprogmodel gætter det næste ord og slår ikke op i en database. Mangler den viden, fylder den hullet med noget, der lyder rigtigt."
+      },
+      {
+        "question": "Du stiller det samme faktaspørgsmål to gange og får to forskellige tal. Hvad betyder det?",
+        "options": [
+          "Det er et advarselstegn. Tjek tallet i en kilde, før du bruger det.",
+          "Det seneste svar er det rigtige, fordi modellen har tænkt mere.",
+          "Modellen er ved at blive opdateret, så prøv igen i morgen."
+        ],
+        "correctIndex": 0,
+        "explanation": "Modellen vælger ord med lidt tilfældighed. Til idéer er det en fordel. Til tal og fakta er det et advarselstegn."
+      },
+      {
+        "question": "AI svarer meget sikkert på et spørgsmål om jeres nye prisliste. Hvad gør du?",
+        "options": [
+          "Bruger svaret, fordi det er skrevet overbevisende.",
+          "Beder AI om at være helt sikker og bruger så svaret.",
+          "Giver AI prislisten og tjekker selv svaret mod den."
+        ],
+        "correctIndex": 2,
+        "explanation": "Modellen kender kun jeres priser, hvis du giver den dem. Og et forkert svar lyder lige så sikkert som et rigtigt."
+      }
+    ],
+    "forstaa-ai-1-2": [
+      {
+        "question": "Hvilken opgave egner sig bedst til, at AI laver udkastet, og du retter?",
+        "options": [
+          "Et referat af et møde, du selv var med til.",
+          "En vurdering af, om en medarbejder skal afskediges.",
+          "En juridisk vurdering af en kontrakt, når du ikke er jurist."
+        ],
+        "correctIndex": 0,
+        "explanation": "Et referat kan du selv tjekke, fordi du var med. Beslutninger om mennesker og vurderinger, du ikke kan tjekke, løser du selv."
+      },
+      {
+        "question": "Du skal sætte det endelige beløb i et tilbud til en kunde. Hvordan bruger du AI?",
+        "options": [
+          "AI regner beløbet ud, og du sender det direkte.",
+          "Du sætter selv beløbet, fordi en fejl koster penge og tillid.",
+          "AI finder beløbet, fordi den kender branchens priser."
+        ],
+        "correctIndex": 1,
+        "explanation": "Et forkert beløb i et tilbud koster penge og tillid. Jo dyrere en fejl er, jo mere af arbejdet skal du selv lave."
+      },
+      {
+        "question": "AI skal skrive om en bestemt kundes behov. Hvad skal der til?",
+        "options": [
+          "Intet. AI kender de fleste virksomheder fra nettet.",
+          "At du beder den gætte kundens behov ud fra branchen.",
+          "At du selv fortæller AI om kunden i prompten."
+        ],
+        "correctIndex": 2,
+        "explanation": "AI kan skrive om branchen generelt, men den kender kun jeres kunde, hvis du fortæller den om kunden."
+      }
+    ],
+    "forstaa-ai-1-3": [
+      {
+        "question": "Du skal vælge AI-værktøj til dit arbejde. Hvad tjekker du først?",
+        "options": [
+          "Hvilket værktøj der klarer sig bedst i test lige nu.",
+          "Hvilket værktøj din virksomhed har godkendt.",
+          "Hvilket værktøj dine venner bruger privat."
+        ],
+        "correctIndex": 1,
+        "explanation": "Arbejdsdata hører kun hjemme i det værktøj, virksomheden har en aftale om. Hvem der er bedst, skifter fra måned til måned."
+      },
+      {
+        "question": "Hvorfor må du ikke analysere en kundeliste på din private AI-konto?",
+        "options": [
+          "Virksomheden har ingen aftale med leverandøren om jeres data.",
+          "En privat konto kan ikke læse filer.",
+          "Du må gerne, hvis du sletter samtalen bagefter."
+        ],
+        "correctIndex": 0,
+        "explanation": "En privat konto er ikke en arbejdskonto. Kundedata hører kun hjemme på arbejdskontoen, hvor virksomheden har aftalen. At slette samtalen ændrer ikke på det."
+      },
+      {
+        "question": "Jeres virksomhed har ikke valgt værktøj endnu, og I arbejder i Word, Outlook og Teams. Hvor starter du?",
+        "options": [
+          "Med det værktøj, der har flest brugere lige nu.",
+          "Med en privat konto, indtil IT har valgt.",
+          "Med Copilot, som allerede sidder i de programmer."
+        ],
+        "correctIndex": 2,
+        "explanation": "Har I ikke valgt endnu, så start med det, der ligger tættest på det, I bruger i forvejen. Arbejdsdata hører stadig ikke hjemme på en privat konto."
+      }
+    ]
+  }
+}

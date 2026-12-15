@@ -4,8 +4,9 @@ import type { PrismaClient } from "@/generated/prisma/client";
 import { PREVIEW_DEMO_EMAIL, ensurePreviewDemoUser } from "@/server/auth/preview-access";
 import { setActiveOrganization } from "@/server/orgs/service";
 
-// Preview only (Marco 2026-12-01: "så jeg kan skifte min profil mellem admin og normal"). The demo user switches
-// between "medarbejder" (personal account, learner view) and "admin" (owner of a demo company with colleagues). The
+// Preview only (Marco 2026-12-01: "så jeg kan skifte min profil mellem admin og normal"; 2026-12-10: three profiles).
+// The demo user switches between "admin" (owner of a demo company with colleagues), "medarbejder" (employee in the same
+// company) and "privat" (personal account). The
 // owner console (/admin) is Marco and Nicholas' own panel and is never reachable from the platform. Called only from /api/dev/rolle, which is locked like /api/dev/adgang.
 
 const COMPANY = "Nordlys Demo A/S";
@@ -24,15 +25,29 @@ async function ensureDemoCompany(db: PrismaClient, userId: string): Promise<stri
   return org.id;
 }
 
-export async function setPreviewRole(db: PrismaClient, userId: string, sessionId: string, role: "admin" | "medarbejder"): Promise<boolean> {
+/** The three preview profiles (Marco 2026-12-10): admin = owner of the demo company, medarbejder = an ordinary employee
+ *  in the same company (B2B, what customers get), privat = the personal account (B2C). */
+export type PreviewRole = "admin" | "medarbejder" | "privat";
+
+export async function setPreviewRole(db: PrismaClient, userId: string, sessionId: string, role: PreviewRole): Promise<boolean> {
   const user = await db.user.findUnique({ where: { id: userId }, select: { email: true } });
   if (user?.email !== PREVIEW_DEMO_EMAIL) return false;
-  if (role === "admin") {
-    const orgId = await ensureDemoCompany(db, userId);
-    await setActiveOrganization(db, sessionId, orgId);
-  } else {
-    const { organizationId } = await ensurePreviewDemoUser(db);
-    await setActiveOrganization(db, sessionId, organizationId);
+  const personal = await ensurePreviewDemoUser(db);
+  if (role === "privat") {
+    await setActiveOrganization(db, sessionId, personal.organizationId);
+    return true;
   }
+  const orgId = await ensureDemoCompany(db, userId);
+  await db.membership.update({ where: { organizationId_userId: { organizationId: orgId, userId } }, data: { role: role === "admin" ? "OWNER" : "LEARNER" } });
+  if (role === "medarbejder") {
+    // Same tool as in the personal account, and onboarding counts as done, so the employee lands on the dashboard.
+    const own = await db.onboardingProfile.findUnique({ where: { organizationId_userId: { organizationId: personal.organizationId, userId } }, select: { trackId: true } });
+    await db.onboardingProfile.upsert({
+      where: { organizationId_userId: { organizationId: orgId, userId } },
+      create: { userId, organizationId: orgId, trackId: own?.trackId ?? null, completedAt: new Date() },
+      update: {},
+    });
+  }
+  await setActiveOrganization(db, sessionId, orgId);
   return true;
 }

@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz for Copilot module 3 (Design), written by Claude on December 15, 2026, based on specifikationer/copilot.md. Tests why and when, not where the buttons are. To be reviewed by Nicholas.",
+  "lessons": {
+    "copilot-3-1": [
+      {
+        "question": "What does Copilot need to know to make a good first draft of a presentation?",
+        "options": [
+          "Who will see it, how long it can be, and what it should end with",
+          "Which font you like",
+          "How much time you have spent on the topic"
+        ],
+        "correctIndex": 0,
+        "explanation": "Audience, length and ending, and ideally a document to build on. Then the draft comes closer to what you need."
+      },
+      {
+        "question": "Copilot has made a draft from your sales presentation. What do you check before the customer sees it?",
+        "options": [
+          "That there are a lot of slides",
+          "Numbers, names and promises against the document",
+          "Nothing, since it built on the document"
+        ],
+        "correctIndex": 1,
+        "explanation": "The draft is a draft. Copilot can get a number wrong or promise something you cannot deliver."
+      },
+      {
+        "question": "You do not have a license to make presentations in Copilot. What do you do?",
+        "options": [
+          "Give up on using Copilot for the presentation",
+          "Use your personal Copilot instead",
+          "Ask Copilot Chat for a slide-by-slide outline and build the slides yourself in PowerPoint"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot Chat can make the outline. Then building the rest yourself goes quickly. Your personal Copilot does not belong at work."
+      }
+    ],
+    "copilot-3-2": [
+      {
+        "question": "Why do you edit one slide at a time?",
+        "options": [
+          "Because Copilot can only see one slide",
+          "So you can see what changes and undo what you do not like",
+          "Because it is faster to fix the whole presentation afterward"
+        ],
+        "correctIndex": 1,
+        "explanation": "When you edit one slide at a time, you stay in control of what Copilot has changed."
+      },
+      {
+        "question": "Which edit is precise enough?",
+        "options": [
+          "Cut the text down to three bullet points",
+          "Make it better",
+          "Fix the presentation"
+        ],
+        "correctIndex": 0,
+        "explanation": "A precise edit says what should change. Copilot does not know what \"better\" means to you."
+      },
+      {
+        "question": "What are speaker notes?",
+        "options": [
+          "Comments from your colleagues",
+          "The text on the slide itself",
+          "What you plan to say for each slide, which only you can see when you present"
+        ],
+        "correctIndex": 2,
+        "explanation": "Speaker notes are below the slide and help you while you present. The audience does not see them."
+      }
+    ],
+    "copilot-3-3": [
+      {
+        "question": "What is CVI?",
+        "options": [
+          "Your company's visual identity: logo, colors and fonts",
+          "A feature in Copilot",
+          "A type of license"
+        ],
+        "correctIndex": 0,
+        "explanation": "CVI is what makes your material look like your company: logo, colors and fonts."
+      },
+      {
+        "question": "Why do you start from your template and not from a blank presentation?",
+        "options": [
+          "Because Copilot cannot make slides in a blank presentation",
+          "Because then Copilot builds with your logo, colors and font from the first slide",
+          "Because the template makes the presentation shorter"
+        ],
+        "correctIndex": 1,
+        "explanation": "If you start from a blank presentation, Copilot uses its own look. If you start from the template, it looks like your company right away."
+      },
+      {
+        "question": "Copilot has made three slides in the template. What do you do afterward?",
+        "options": [
+          "Send them, since the template takes care of the rest",
+          "Redo them in a blank presentation",
+          "Check the logo, colors and font on each slide"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot can get things wrong, even in a template. Check the logo, colors and font, and fix the slides that went wrong."
+      }
+    ],
+    "copilot-3-4": [
+      {
+        "question": "Which three things should an image prompt have?",
+        "options": [
+          "Subject, style and format",
+          "Price, deadline and recipient",
+          "Artist, logo and person"
+        ],
+        "correctIndex": 0,
+        "explanation": "The subject says what the image shows. The style says how it looks. The format says where it will be used."
+      },
+      {
+        "question": "What are AI images bad for?",
+        "options": [
+          "Icons for a slide",
+          "Showing something that actually happened, for example your new terminal",
+          "Mood images"
+        ],
+        "correctIndex": 1,
+        "explanation": "An AI image of your terminal is not your terminal. Use a real photo when the image has to show something that happened."
+      },
+      {
+        "question": "You are not sure whether you may use an AI image with a recognizable person. Where do you find the rules?",
+        "options": [
+          "In the lesson Make images and graphics",
+          "In Copilot's settings",
+          "In the Understand AI lesson Use AI images without breaking copyright"
+        ],
+        "correctIndex": 2,
+        "explanation": "The rules about copyright, recognizable people and labeling apply to all tools, so they are in Understand AI."
+      }
+    ]
+  }
+}

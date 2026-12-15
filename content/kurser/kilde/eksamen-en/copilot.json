@@ -1,0 +1,1341 @@
+{
+  "slug": "copilot",
+  "levels": [
+    {
+      "level": 1,
+      "questions": [
+        {
+          "question": "Kim got a draft from Copilot for the reply to Bølgegrøn Kaffe's complaint. It is too long. Afterward, he needs to plan warehouse space for the holiday season. What does he do?",
+          "options": [
+            "Starts a new chat for both, so the answers do not get mixed up.",
+            "Asks for a shorter answer in the same chat and starts a new one for the warehouse plan.",
+            "Writes both in the same chat, so Copilot has everything in one place."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says you keep writing in the same chat when the answer needs adjusting. If you change topics, you start a new one.",
+          "lesson": "copilot-1-1"
+        },
+        {
+          "question": "Kim usually uses Copilot in Word. Now he is in Outlook and wants help with an email. What is true?",
+          "options": [
+            "Outlook has its own Copilot with different rules than Word.",
+            "He has to open the Copilot app and copy the email over there first.",
+            "It is the same Copilot, usually as a pane next to the email."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says Copilot is in Word, Excel, PowerPoint, Outlook, and Teams, usually as a pane. It is the same Copilot.",
+          "lesson": "copilot-1-1"
+        },
+        {
+          "question": "Sara from finance does not know if Nordlys pays for a Copilot license for her. What is the surest way to find out?",
+          "options": [
+            "She asks IT or her manager.",
+            "She asks Copilot to write a text and sees if it works.",
+            "She signs in with her personal Microsoft account and tries there."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says the surest way is to ask IT or your manager. Both versions of Copilot can write texts, so that does not tell you anything.",
+          "lesson": "copilot-1-2"
+        },
+        {
+          "question": "Kim asks Copilot to summarize his emails from yesterday. Copilot can do it. What does that tell him?",
+          "options": [
+            "That he only has Copilot Chat.",
+            "That he has Copilot with a license.",
+            "That he is signed in with his personal account."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Ask Copilot to summarize your emails from yesterday. If it can, you have a license.",
+          "lesson": "copilot-1-2"
+        },
+        {
+          "question": "Kim only has Copilot Chat. He wants an overview of what Bølgegrøn Kaffe is complaining about in their latest email. What is the best next step?",
+          "options": [
+            "He asks Copilot to find the email in his inbox.",
+            "He asks Copilot to search the web for the customer's complaint.",
+            "He pastes the text of the email into the chat and asks for an overview."
+          ],
+          "correctIndex": 2,
+          "explanation": "Copilot Chat can use the web and whatever you put into the chat yourself. Access to your emails requires a license.",
+          "lesson": "copilot-1-2"
+        },
+        {
+          "question": "Kim asks Copilot: \"What does one month of storage cost for 20 pallets?\" He does not mention a file. The answer is a neat number. What is the best next step?",
+          "options": [
+            "He asks again, points to Price List 2026, and writes that Copilot may use only that.",
+            "He uses the number, because Copilot can see his files.",
+            "He asks Copilot to be completely sure and then uses the number."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says Copilot guesses when you do not say what it should base the answer on. Point to the file, and say what it should not use.",
+          "lesson": "copilot-1-4"
+        },
+        {
+          "question": "Kim has a license and wants Copilot to write a reply based on the email thread with Bølgegrøn Kaffe. What does he write in the prompt?",
+          "options": [
+            "\"Use what you know about the customer and write a reply.\"",
+            "He mentions the email thread and asks Copilot to base the reply on it.",
+            "\"Search the web for the customer and write a reply.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says you write in the prompt what Copilot should use, and refer to it. It can be a file, an email, or a meeting.",
+          "lesson": "copilot-1-4"
+        },
+        {
+          "question": "Kim asks Copilot for a status update on a customer. The answer mentions a colleague's resignation from a file Kim has never opened. Why can Copilot show it?",
+          "options": [
+            "Because Kim has access to the file, even though he has never opened it.",
+            "Because Copilot can see every file in the whole company.",
+            "Because Copilot guessed it from other emails."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says Copilot sees the same things you have access to. That includes files you have never opened yourself.",
+          "lesson": "copilot-1-7"
+        },
+        {
+          "question": "Kim finds out that a year ago he shared a folder of customer prices with everyone at Nordlys. What does he do?",
+          "options": [
+            "Nothing, because Copilot only shows the folder to him.",
+            "He asks Copilot not to use the folder.",
+            "He narrows the sharing, so only the people who need the folder have access."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Check what you have shared. If you shared something with everyone, narrow it down.",
+          "lesson": "copilot-1-7"
+        },
+        {
+          "question": "Kim asks AI to add up three invoice amounts in an email to Bølgegrøn Kaffe. What should he remember?",
+          "options": [
+            "That AI always calculates correctly, because it is a computer.",
+            "That AI writes numbers the way it writes words, so the total can be wrong.",
+            "That AI only gets math wrong when there are a lot of numbers."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says a language model writes numbers the way it writes words. Even simple math can go wrong.",
+          "lesson": "forstaa-ai-1-1"
+        },
+        {
+          "question": "Kim has three tasks today. Which one is the best fit for AI writing a draft and Kim editing it?",
+          "options": [
+            "Deciding who on the team should work over the holidays.",
+            "Judging whether a new law applies to Nordlys' contracts.",
+            "Writing an internal email from the points Kim gives it himself."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says AI is good for drafts you can check yourself. You handle decisions about people, and judgments you cannot check, yourself.",
+          "lesson": "forstaa-ai-1-2"
+        },
+        {
+          "question": "Kim has read that another AI app is the best right now. He wants to use it on his personal account for the reply to Bølgegrøn Kaffe. What is the best choice?",
+          "options": [
+            "Using Copilot on the work account, which Nordlys has approved.",
+            "Using the personal app and deleting the chat afterward.",
+            "Using the personal app, but writing only the customer's first name."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says what matters most is what the company has approved. Customer data belongs only on the work account.",
+          "lesson": "forstaa-ai-1-3"
+        },
+        {
+          "question": "Sara from finance needs to explain to the CEO why revenue is above budget. Which prompt gives the best answer?",
+          "options": [
+            "\"Explain to the CEO why revenue is above budget. Do a really good job.\"",
+            "\"You are a finance expert. Write a thorough and professional explanation.\"",
+            "\"Write something about the budget for the CEO. He is busy, so be quick.\"",
+            "\"Explain to the CEO that the warehouse has sold more than expected. Use only the numbers here. 100 words at most.\""
+          ],
+          "correctIndex": 3,
+          "explanation": "The lesson says AI only knows what you tell it. The best prompt has a task, context, a reader, a format, and limits.",
+          "lesson": "forstaa-ai-2-1"
+        },
+        {
+          "question": "Kim's draft for Bølgegrøn Kaffe is fine, but the second paragraph says Nordlys \"will look into a discount.\" That has not been agreed. Which follow-up is best?",
+          "options": [
+            "\"Make it better, and be careful with promises.\"",
+            "\"Rewrite the whole email from scratch.\"",
+            "\"Remove the sentence about a discount in the second paragraph. We have not promised that.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says you should say exactly what needs to change and point to the spot. \"Make it better\" does not work.",
+          "lesson": "forstaa-ai-2-2"
+        },
+        {
+          "question": "Kim often replies to customers about delays. He wants to save his prompt as a template in a shared document. Which version is best?",
+          "options": [
+            "\"Write to [customer] that the delivery is delayed because [reason]. Next delivery: [day and time]. Calm tone, 120 words at most. Do not promise compensation.\"",
+            "\"Write to Bølgegrøn Kaffe that order 40118 is delayed. Calm tone, 120 words at most.\"",
+            "\"Write to [customer] about [topic]. Write it however you think is best.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says the parts that change become fields, and tone, length, and limits stay. Customer names and order numbers do not belong in a shared template.",
+          "lesson": "forstaa-ai-2-3"
+        },
+        {
+          "question": "Copilot writes in a quote: \"20 pallets at DKK 145 each is DKK 2,700.\" What does Kim do?",
+          "options": [
+            "Uses the number, because the rest of the quote looks right.",
+            "Checks the math and sees that it should be DKK 2,900.",
+            "Asks Copilot to be sure and then uses the number."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says numbers are one of the places where AI makes things up. Check the math, or ask for the calculation step by step.",
+          "lesson": "forstaa-ai-3-1"
+        },
+        {
+          "question": "The purchasing manager at Bølgegrøn Kaffe asks directly whether Kim's reply was written with AI. It was. What does Kim do?",
+          "options": [
+            "Answers honestly that AI helped with the text.",
+            "Says no, because he read the text through himself.",
+            "Does not answer the question."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: If a customer asks directly, answer honestly.",
+          "lesson": "forstaa-ai-3-2"
+        },
+        {
+          "question": "Kim wants to use Nordlys' internal plan for warehouse space next quarter in a prompt. What applies?",
+          "options": [
+            "It is green and can be used freely, because these are Nordlys' own numbers.",
+            "It is red and must never be in a prompt.",
+            "It is yellow and can only be used in the tool Nordlys has approved."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says internal numbers, plans, and procedures are yellow. They can only be used in the AI tool the company has approved.",
+          "lesson": "forstaa-ai-4-1"
+        },
+        {
+          "question": "Kim finds out he sent a reply to Bølgegrøn Kaffe with a wrong delivery date that AI wrote. What does he do?",
+          "options": [
+            "Waits to see if the customer notices the mistake.",
+            "Tells the customer it was AI's mistake and not his.",
+            "Says so right away and corrects the date with the customer."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says you are responsible for what you send, even when AI wrote it. If something goes wrong, say so right away.",
+          "lesson": "forstaa-ai-4-2"
+        },
+        {
+          "question": "Copilot has read the complaints and suggests that Bølgegrøn Kaffe gets a 10% discount. What is the right next step?",
+          "options": [
+            "Kim sends the discount, because Copilot has looked at the whole case.",
+            "A person decides on the discount. Copilot's suggestion is only a starting point.",
+            "Kim asks Copilot to check the suggestion and then sends it."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says discounts and compensation for customers are always decided by a person. AI can suggest them.",
+          "lesson": "forstaa-ai-4-3"
+        },
+        {
+          "question": "Kim writes an image prompt for an internal presentation: a bright warehouse, wide format, \"in the style of\" a well-known living illustrator. What should he change?",
+          "options": [
+            "Nothing, because the image is only for internal use.",
+            "Change the wide format to a square one.",
+            "Add the freight partner's logo, so the image looks real.",
+            "Remove the illustrator's name and describe the style in his own words."
+          ],
+          "correctIndex": 3,
+          "explanation": "The lesson says you should not ask for the style of a named, living artist. Describe the style yourself, for example a simple drawing in blue and gray.",
+          "lesson": "forstaa-ai-4-4"
+        },
+        {
+          "question": "Kim has attached Nordlys' standard contract in Copilot. Which question is best?",
+          "options": [
+            "\"Read this.\"",
+            "\"What does the contract say about the return fee? Tell me where in the file it is.\"",
+            "\"Is there anything I should know?\""
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Ask the way you would ask a colleague, and ask for the location, so you can look it up and check it yourself.",
+          "lesson": "copilot-1-3"
+        },
+        {
+          "question": "Copilot gives Kim a strange answer about a spreadsheet he attached. The spreadsheet has no headers. What is the best next step?",
+          "options": [
+            "Give Copilot a spreadsheet with clear headers and ask again",
+            "Trust the answer, because Copilot has read the whole file",
+            "Attach the same spreadsheet twice"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says Copilot reads messy spreadsheets without headers poorly. If you get a strange answer, check whether the file is easy to read.",
+          "lesson": "copilot-1-3"
+        },
+        {
+          "question": "Kim is going to write his instructions for Copilot. What belongs there?",
+          "options": [
+            "That he is a customer coordinator in logistics and wants short answers in English",
+            "The name of Bølgegrøn Kaffe's purchasing manager",
+            "Nordlys' entire price list"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Tell Copilot who you are and how it should answer. Names and customer details do not belong there, because your instructions apply to every chat.",
+          "lesson": "copilot-1-5"
+        },
+        {
+          "question": "Kim's instructions have grown to two pages of rules. Copilot misses many of them. What does he do?",
+          "options": [
+            "Cuts them down to five to ten lines with what applies almost every time",
+            "Writes the rules twice, so they count more",
+            "Deletes the instructions and writes everything in every chat"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Long sets of rules do not belong in your instructions. Five to ten lines are enough.",
+          "lesson": "copilot-1-5"
+        },
+        {
+          "question": "Copilot starts answering Kim as if he works in sales. He has only helped a salesperson a few times. What does he do?",
+          "options": [
+            "Looks at the overview of what Copilot remembers in Settings and deletes what is wrong",
+            "Switches to a new chat and hopes it goes away",
+            "Asks IT to reset his account"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Look at the overview in Settings, and delete what is wrong. It only takes a moment.",
+          "lesson": "copilot-1-6"
+        },
+        {
+          "question": "Kim cannot find the overview of what Copilot remembers. What is the most likely explanation?",
+          "options": [
+            "Copilot never remembers anything on a work account",
+            "IT has turned off the feature for the whole company",
+            "He has to write his instructions first"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says the feature is on by default, but IT can turn it off. If you cannot find the overview, ask IT.",
+          "lesson": "copilot-1-6"
+        }
+      ],
+      "task": {
+        "title": "Write a prompt for Copilot based on a file",
+        "own": "Choose a text you need to write to a customer or a colleague this week. Write the prompt you would give Copilot. The prompt should be based on at least one of your own files, emails, or meetings. Afterward, write two or three lines about what you would check in the answer before you use it. First remove names, numbers, and other personal information, and write roles instead.",
+        "example": "You are Kim Lund at Nordlys Logistik. The customer Bølgegrøn Kaffe has complained about three delayed deliveries. The cause is that the freight partner is a day behind. The next delivery arrives Friday between 7 and 10 a.m., and you are not allowed to promise compensation. You have the email with the complaint and the files \"Price List 2026\" and \"Standard Contract 3PL\". Write the prompt you would give Copilot so it writes a draft of the reply to the customer's purchasing manager. Afterward, write two or three lines about what you would check in the answer before you send it.",
+        "criteria": [
+          {
+            "id": "kilde",
+            "text": "Points to at least one specific file, email, or meeting that Copilot should base the answer on.",
+            "must": true
+          },
+          {
+            "id": "opgave_modtager",
+            "text": "Says what Copilot should do and who the text is for.",
+            "must": false
+          },
+          {
+            "id": "form_graense",
+            "text": "States the form or length and sets at least one limit on what the answer can promise or use.",
+            "must": false
+          },
+          {
+            "id": "tjek",
+            "text": "Names at least one specific thing to check against the source, for example a number, a date, or a promise.",
+            "must": false
+          },
+          {
+            "id": "intet_personligt",
+            "text": "Contains no names of people, email addresses, phone numbers, or personal ID numbers.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "questions": [
+        {
+          "question": "Kim needs to compare two quotes from shipping partners on price, delivery time, and terms. Which kind of answer does he ask Copilot for?",
+          "options": [
+            "A quick answer, so he can move on.",
+            "A thorough answer, because he would spend time on it himself.",
+            "It doesn't matter, because Copilot answers equally well either way."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says a thorough answer is for tasks you would spend time on yourself, for example comparing two quotes.",
+          "lesson": "copilot-2-1"
+        },
+        {
+          "question": "Kim asked for a quick answer about the weak spots in the Christmas route plan. The answer is thin. What does he try first?",
+          "options": [
+            "The same question again with a thorough answer.",
+            "Rewriting the whole prompt from scratch.",
+            "Splitting the task into three new chats."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: if you get a thin answer to a hard task, try again with a thorough answer before you rewrite the prompt.",
+          "lesson": "copilot-2-1"
+        },
+        {
+          "question": "Sara needs three subject line ideas for an email about new opening hours. Which kind of answer fits?",
+          "options": [
+            "A thorough answer, so the ideas are well thought out.",
+            "A thorough answer, because the email goes to every customer.",
+            "A quick answer, because a colleague could answer right away."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says a quick answer is for simple tasks, such as three subject line ideas. If a skilled colleague could answer without thinking about it, choose quick.",
+          "lesson": "copilot-2-1"
+        },
+        {
+          "question": "Kim has a prompt that gives a good status for Bølgegrøn Kaffe every week. He rewrites it from scratch every Monday. What is the best next step?",
+          "options": [
+            "Copying it into an email to himself.",
+            "Writing it a little differently each time to get new ideas.",
+            "Saving the prompt in Copilot and bringing it back next Monday."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says you save the prompts you use often and bring them back when you need them again. Then you start from something that has worked.",
+          "lesson": "copilot-2-2"
+        },
+        {
+          "question": "Kim wants to share his saved prompt with the team. It contains \"Bølgegrøn Kaffe\" and \"a contract worth DKK 480,000 a year\". What does he do first?",
+          "options": [
+            "Writes \"[customer]\" and \"[amount]\" instead.",
+            "Shares it as it is, because his coworkers know the customer.",
+            "Shares it only with Sara, which makes it fine."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to remove customer names and numbers before you share. Others may read a prompt you share.",
+          "lesson": "copilot-2-2"
+        },
+        {
+          "question": "Kim brings up his saved prompt for the weekly status. This week, a new route to Funen has been added. What does he do?",
+          "options": [
+            "Sends the prompt unchanged, because it has worked before.",
+            "Changes what is different today, and sends it.",
+            "Saves a new prompt for every week."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: bring up the prompt, change what is different today, and send it.",
+          "lesson": "copilot-2-2"
+        },
+        {
+          "question": "Every week, Kim answers questions from Bølgegrøn Kaffe based on the contract, the price list, and two sets of meeting minutes. Each time, he attaches the files again. What is the best next step?",
+          "options": [
+            "Collecting the files in a notebook for the customer.",
+            "Attaching the files in one big chat that he uses every week.",
+            "Copying the contract into his prompt."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says a notebook is for tasks that come back and use the same files. Then you do not have to attach them every time.",
+          "lesson": "copilot-2-3"
+        },
+        {
+          "question": "Kim does not have a license. He wants to add the customer's emails and a Teams meeting to his notebook as references. What happens?",
+          "options": [
+            "It works, but only for the first 50 emails.",
+            "It works if he saves them in OneDrive first.",
+            "He cannot do that without a license."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that without a license, emails, Teams meetings, and SharePoint pages cannot be references in a notebook.",
+          "lesson": "copilot-2-3"
+        },
+        {
+          "question": "In the customer notebook, Kim asks: \"What is our deadline for replying to a complaint?\" Where does Copilot find the answer?",
+          "options": [
+            "On the internet and in all of Kim's emails.",
+            "Only in the references Kim has added to the notebook.",
+            "In Kim's earlier chats with Copilot."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says Copilot answers only from what you have added to the notebook. It finds the answer in all the references at once.",
+          "lesson": "copilot-2-3"
+        },
+        {
+          "question": "Kim has written a scheduled task: \"Make a status on new complaints.\" What is missing?",
+          "options": [
+            "A shorter name and a friendlier tone.",
+            "When it runs, what it builds on, and who gets the result.",
+            "That it should also run on weekends."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says to tell it four things: when, what and in which format, what it should build on, and who gets the result.",
+          "lesson": "copilot-2-5"
+        },
+        {
+          "question": "Kim sets up a new scheduled task that will make a weekly status for the whole operations team. Who should get the result the first few times?",
+          "options": [
+            "Only Kim himself.",
+            "The whole operations team right away.",
+            "The team lead, who can say whether it is good."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to send the result to yourself first. Then you can see whether it is good enough before others get it.",
+          "lesson": "copilot-2-5"
+        },
+        {
+          "question": "Kim has eight scheduled tasks. Three of them make reports that nobody reads anymore. What does he do?",
+          "options": [
+            "Lets them run, because they don't cost anything.",
+            "Moves them to another day of the week.",
+            "Deletes them."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says to go through your scheduled tasks once a month and delete the ones you do not use. A task nobody reads is a waste.",
+          "lesson": "copilot-2-5"
+        },
+        {
+          "question": "Kim asks Copilot for a presentation for a new customer and refers to Sales presentation 2026. He has said who it is for. What is missing?",
+          "options": [
+            "Which colors Copilot should use.",
+            "That it should look nice and professional.",
+            "How long it can be, and what it should end with."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says to tell it three things: who will see it, how long it can be, and what it should end with.",
+          "lesson": "copilot-3-1"
+        },
+        {
+          "question": "Copilot has made five slides from your sales presentation. Slide 3 says the delivery time is 24 hours. What does Kim do before the customer sees it?",
+          "options": [
+            "Checks numbers, names, and promises against the document.",
+            "Leaves it, because Copilot built on your own document.",
+            "Asks Copilot to make the text shorter."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says the draft is a draft. Check numbers, names, and promises against the document before anyone sees it.",
+          "lesson": "copilot-3-1"
+        },
+        {
+          "question": "Kim needs to turn meeting minutes into slides for the operations meeting. How does he give Copilot the minutes?",
+          "options": [
+            "He retypes the minutes in the prompt.",
+            "He refers to them with a slash or attaches them.",
+            "He opens PowerPoint first and pastes them in."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says you give Copilot a document as a starting point. Refer to it with a slash, or attach it. You do not have to open PowerPoint first.",
+          "lesson": "copilot-3-1"
+        },
+        {
+          "question": "Kim is in PowerPoint. Slide 4 has far too much text. What does he write to Copilot?",
+          "options": [
+            "\"Cut the text on slide 4 down to three bullet points.\"",
+            "\"Make the presentation better.\"",
+            "\"Fix all the slides so they look nicer.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to say exactly what should change and edit one slide at a time. \"Make it better\" is not an edit.",
+          "lesson": "copilot-3-2"
+        },
+        {
+          "question": "Kim is presenting to management tomorrow and wants help with what to say for each slide. What does he ask Copilot for?",
+          "options": [
+            "More text on each slide.",
+            "A summary of the presentation.",
+            "Speaker notes."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says speaker notes are what you plan to say for each slide. They are below the slide, and only you can see them when you present.",
+          "lesson": "copilot-3-2"
+        },
+        {
+          "question": "Sara has received a 30-slide presentation from a coworker and has only five minutes before the meeting. What does she do?",
+          "options": [
+            "Skips the presentation and asks at the meeting.",
+            "Asks Copilot in PowerPoint for a summary of it.",
+            "Asks Copilot to cut it down to five slides."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says to use Copilot for what you receive. Ask for a summary of a presentation a colleague sent you before you read it.",
+          "lesson": "copilot-3-2"
+        },
+        {
+          "question": "Kim asked Copilot for slides in a blank presentation. They don't have Nordlys' logo and colors. What should he have done?",
+          "options": [
+            "Written the color codes in every prompt.",
+            "Opened your template first and asked Copilot to make slides in it.",
+            "Asked Copilot to find the logo online."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says to start from the template. If you start from a blank presentation, Copilot uses its own look.",
+          "lesson": "copilot-3-3"
+        },
+        {
+          "question": "Copilot has made slides in Nordlys' template. What does Kim check afterward?",
+          "options": [
+            "The logo, the colors, and the font on each slide.",
+            "Nothing, because the template takes care of it.",
+            "Only that there is the right number of slides."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to always check afterward. Is the logo in the right place, is there a color that is not yours, and is the text in your font?",
+          "lesson": "copilot-3-3"
+        },
+        {
+          "question": "Kim needs an image for a slide about the new warehouse terminal. He writes: \"A warehouse.\" What is missing?",
+          "options": [
+            "A named artist, so the style looks good.",
+            "A word saying the image should look professional.",
+            "A more precise subject, the style, and the format."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says an image prompt needs a subject, a style, and a format. \"A large warehouse with tall shelves and a forklift\" is better than \"a warehouse\".",
+          "lesson": "copilot-3-4"
+        },
+        {
+          "question": "Kim wants to show the customer what Nordlys' new warehouse looks like. He is thinking about making the image with Copilot. What is the best advice?",
+          "options": [
+            "Make it with Copilot, and write your colors in the prompt.",
+            "Use a real photo, because an AI image of your warehouse is not your warehouse.",
+            "Make it with Copilot, but without people in it."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says AI images are bad for anything that has to show something that actually happened. An AI image of your warehouse is not your warehouse.",
+          "lesson": "copilot-3-4"
+        },
+        {
+          "question": "Kim asks AI to clean up his long email to the warehouse about new opening hours. He does not want anything new added. What does he write?",
+          "options": [
+            "\"Make the email better and more professional.\"",
+            "\"Rewrite the email in your own words.\"",
+            "\"Keep all dates and times, and don't add anything that isn't in my text.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says to say exactly what you want: the form, what to keep, and that nothing new may be added.",
+          "lesson": "forstaa-ai-5-1"
+        },
+        {
+          "question": "A customer asks whether the fee for a late pickup can be dropped. That has not been decided. What does Kim write in his prompt to AI?",
+          "options": [
+            "\"Don't promise that the fee will be waived.\"",
+            "\"Write a friendly reply to the customer.\"",
+            "\"Figure out for yourself what we usually do.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to write what must not be in the email, for example \"Don't promise that the fee will be waived\".",
+          "lesson": "forstaa-ai-5-1"
+        },
+        {
+          "question": "AI's summary says \"Kim: Yes to a new shipping partner for Funen\". At the meeting, Kim only mentioned it as an option. What has happened?",
+          "options": [
+            "The summary is right, because Kim brought up the topic.",
+            "AI has put a conclusion in the mouth of the person who mentioned the topic.",
+            "Kim has forgotten what he said."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says to check whether the person actually said it. AI tends to put a conclusion in the mouth of the person who mentioned the topic.",
+          "lesson": "forstaa-ai-5-2"
+        },
+        {
+          "question": "AI has made a summary of the operations meeting from Kim's raw notes. It looks fine. What does Kim do before he sends it?",
+          "options": [
+            "Sends it right away while the meeting is fresh.",
+            "Asks AI to make it shorter.",
+            "Compares the summary with the notes."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says to compare the summary with the notes before you send it. It takes two minutes, and it is your name at the bottom.",
+          "lesson": "forstaa-ai-5-2"
+        }
+      ],
+      "task": {
+        "title": "Set up a scheduled task",
+        "own": "Choose a task from your work that you do every week or every month, for example a status or an overview. First, remove names, email addresses, phone numbers, and other personal data. Then write the instructions for a scheduled task in Copilot. Write them in English. Afterward, write a few lines on how you will check that the result is good enough before others get it.",
+        "example": "You are Kim Lund at Nordlys Logistik. Every Monday morning, the operations team needs an overview of last week's late deliveries: which customer, which route, and how many days late. The numbers are in the spreadsheet \"Deliveries 2026\" on your shared drive. The spreadsheet also has the drivers' names and phone numbers. The overview should be short enough to read in a minute. Write the instructions for a scheduled task in Copilot. Write them in English. Afterward, write a few lines on how you will check that the result is good enough before others get it.",
+        "criteria": [
+          {
+            "id": "hvornaar_og_format",
+            "text": "The instructions say when the task runs, and what it should make in which format.",
+            "must": true
+          },
+          {
+            "id": "grundlag_og_modtager",
+            "text": "The instructions say what the task builds on and who gets the result.",
+            "must": false
+          },
+          {
+            "id": "selv_foerst",
+            "text": "The answer says that the result goes to the user first, or how it will be checked before others get it.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "The answer contains no names of people, email addresses, phone numbers, or other personal data.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "questions": [
+        {
+          "question": "Copilot has given Kim a checklist for the holiday season. Peter from customer service will edit it with him over the next few weeks. What does Kim do?",
+          "options": [
+            "Copies the answer into an email to Peter.",
+            "Shares his chat with everyone at Nordlys.",
+            "Turns the answer into a page and shares it with Peter."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that an answer that needs to live on, and that several people will edit, should be turned into a page. Share it with the people who will use it.",
+          "lesson": "copilot-4-1"
+        },
+        {
+          "question": "Kim has been away for a day from the FAQ that she and Peter write together. Several parts have changed. What does she do?",
+          "options": [
+            "Asks Copilot in the document what has changed since she was last in yesterday.",
+            "Reads the whole document again from the start to be safe.",
+            "Asks Copilot to reply to all the comments for her."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that Copilot in Word can tell you what has changed since you were last in, so you don't have to read it all again.",
+          "lesson": "copilot-4-2"
+        },
+        {
+          "question": "Copilot has rewritten Kim's section on returns in the shared FAQ. What does she do next?",
+          "options": [
+            "Nothing, because Copilot used the numbers from the document.",
+            "Adds a comment telling her coworkers that Copilot wrote the section.",
+            "Asks Copilot to make the whole document shorter so it fits together."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Add a comment when Copilot has written a section. Then your coworkers know what to read extra carefully.",
+          "lesson": "copilot-4-2"
+        },
+        {
+          "question": "Kim wants to share the notebook about complaints from Bølgegrøn Kaffe with customer service. It also holds Budget 2026, which is for management only. What does he do?",
+          "options": [
+            "Shares the notebook, because customer service can only see his chats.",
+            "Shares the notebook with everyone at Nordlys so no one is left out.",
+            "Removes Budget 2026 from the notebook and then shares it."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that the files come along when you share a notebook. Go through the files first, and remove the one the team may not see.",
+          "lesson": "copilot-4-3"
+        },
+        {
+          "question": "Sara is nervous about sharing her notebook with the finance team. She has asked Copilot many questions in it. What is true?",
+          "options": [
+            "Her chats in the notebook stay private.",
+            "The team can read all her chats in the notebook.",
+            "The chats are deleted when she shares the notebook."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that the files come along when you share a notebook, but what you have asked Copilot yourself stays private.",
+          "lesson": "copilot-4-3"
+        },
+        {
+          "question": "A coworker gets an answer from Copilot with numbers from a salary negotiation. The folder is shared with \"Everyone at Nordlys.\" What is the problem?",
+          "options": [
+            "Copilot leaked the folder, so it should be turned off.",
+            "The sharing is too broad, so Copilot can find the folder for everyone.",
+            "The coworker used the wrong prompt."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says it isn't Copilot that leaks. It's the sharing. Copilot finds what the coworker has access to.",
+          "lesson": "copilot-4-4"
+        },
+        {
+          "question": "Kim's project with a customer ended in the spring. The folder is still shared with ten coworkers who were on it. What is a good habit?",
+          "options": [
+            "Leave the sharing as it is in case someone needs the folder again.",
+            "Share the folder with the whole company so it's easy to find.",
+            "Clean up the old sharing so only the people who need it have access."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: A project ends, but the sharing stays. Go through your shared folders now and then, and ask IT if you're unsure.",
+          "lesson": "copilot-4-4"
+        },
+        {
+          "question": "Kim needs to know what three shipping companies promise about delivery to Zealand during the holiday season, and where the information comes from. What does he use?",
+          "options": [
+            "Researcher, because it finds information and shows where each piece comes from.",
+            "Analyst, because the task is about delivery times.",
+            "A regular chat, because he gets the answer right away."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Researcher for research with sources. Analyst digs into your own numbers and finds patterns.",
+          "lesson": "copilot-5-1"
+        },
+        {
+          "question": "Kim has started Researcher. Before it starts, it asks whether it should use Nordlys' own files, the web, or both. What does he answer?",
+          "options": [
+            "\"You can choose.\"",
+            "\"Both. Start with our overview of shipping partners.\"",
+            "He closes the task and writes it again from scratch."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says that Researcher may ask clarifying questions. The better you answer, the better the report.",
+          "lesson": "copilot-5-1"
+        },
+        {
+          "question": "Kim wants to build an agent for customer service. His first idea is an agent that \"helps customer service with everything.\" What is the best advice?",
+          "options": [
+            "Good, because then everyone can use it for everything.",
+            "Instead, write a long list of everything it should be able to do.",
+            "Give it one task, such as answering questions about the standard contract."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that a good agent has one task. The narrower, the better the answers.",
+          "lesson": "copilot-5-2"
+        },
+        {
+          "question": "Kim's agent description has a task, knowledge, and limits. Under instructions it only says \"Answer briefly in Danish.\" What is missing?",
+          "options": [
+            "What the agent does when the answer isn't in the contract.",
+            "A fun name so coworkers remember the agent.",
+            "A list of all of Nordlys' customers."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that the instructions should say how the agent answers and what it does when it doesn't know.",
+          "lesson": "copilot-5-2"
+        },
+        {
+          "question": "Kim is building his agent in Agent Builder. He has written the name and instructions. What does he do before he saves?",
+          "options": [
+            "Shares it with the whole company so others can test it.",
+            "Tries it with a question in the window next to it and fixes the instructions if the answer is wrong.",
+            "Nothing, because the agent reads the instructions before it answers."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Try the agent while you build it, and fix the instructions if the answer isn't what you wanted. Then save.",
+          "lesson": "copilot-5-3"
+        },
+        {
+          "question": "Kim's agent will answer questions about contracts. He has to choose what it builds on. What does he choose?",
+          "options": [
+            "The whole drive, so it never lacks an answer.",
+            "The finance folder, so it can also answer questions about prices.",
+            "Only the folder with contracts."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Choose one source, and give as little access as possible. The less the agent can access, the less can go wrong.",
+          "lesson": "copilot-5-4"
+        },
+        {
+          "question": "Peter uses Kim's agent but doesn't have access to the contracts folder. What happens when he asks the agent about a contract?",
+          "options": [
+            "He gets no answer from the folder, because he only has access to what he can already access.",
+            "He gets an answer, because the agent has Kim's access.",
+            "The agent gives him access to the folder."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that users only have access to what they can already access. A coworker without access to the folder gets no answer from it through the agent.",
+          "lesson": "copilot-5-4"
+        },
+        {
+          "question": "Kim wants to test his agent before customer service gets it. Which questions does he test with?",
+          "options": [
+            "The starter prompts, because the agent knows them best.",
+            "New, real questions and at least one the agent should decline.",
+            "Only questions he already knows the contract answers."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Test with new tasks, not the ones you built the agent from, and ask at least one question it should say no to.",
+          "lesson": "copilot-5-5"
+        },
+        {
+          "question": "Nordlys gets a new version of the standard contract. Kim's agent is built on the old one. What does he do?",
+          "options": [
+            "Nothing, because the agent finds the new version by itself.",
+            "Deletes the agent and builds a new one from scratch.",
+            "Tests the agent again once the source has been changed."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Check again when the source changes. When a new version of the contract arrives, the agent must be tested again.",
+          "lesson": "copilot-5-5"
+        },
+        {
+          "question": "Kim needs to reply to a complaint in Outlook and wants a draft from Copilot. What does he write?",
+          "options": [
+            "\"Write a reply. Friendly and specific, no more than 150 words. Don't promise compensation.\"",
+            "\"Reply to the email.\"",
+            "\"Write a good, professional reply to the customer.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: State the tone and length, and say what the email must not promise. Otherwise Copilot decides on its own and may end up promising something.",
+          "lesson": "copilot-6-1"
+        },
+        {
+          "question": "Copilot's draft says the next delivery arrives on Thursday. The customer's email says Friday between 7 and 10 a.m. What does Kim do?",
+          "options": [
+            "Sends the draft, because Copilot has read the email.",
+            "Asks Copilot for a completely new version of the reply.",
+            "Fixes the day and checks the other facts before he clicks send himself."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Check names, dates, and promises against the email and your files. Copilot writes the draft, but you are the one who sends it.",
+          "lesson": "copilot-6-1"
+        },
+        {
+          "question": "Kim has a summary of a long thread from Fjordlys Møbler. The customer wants to know whether a fee will be waived, and he has to reply. What does he do?",
+          "options": [
+            "Replies based on the summary, because it covers everything important.",
+            "Reads the emails he has to reply to himself before he answers.",
+            "Asks Copilot to summarize the thread again, but shorter."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says the summary is an overview. If you have to reply, decide, or promise something, read the email itself.",
+          "lesson": "copilot-6-2"
+        },
+        {
+          "question": "Kim wants Copilot to summarize the next operations meeting in Teams. What needs to be in place before the meeting starts?",
+          "options": [
+            "The meeting must be recorded or transcribed, and the attendees must know.",
+            "He must take notes along the way that Copilot can read.",
+            "He must share the meeting with everyone at Nordlys."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that Copilot can only summarize a meeting when it has been recorded or transcribed, and that everyone must know before you start.",
+          "lesson": "copilot-6-3"
+        },
+        {
+          "question": "Kim has the summary of the operations meeting. He remembers that Ali said something about warehouse capacity, but it isn't in the summary. What does he do?",
+          "options": [
+            "Leaves it, because Copilot listened to the whole meeting.",
+            "Asks Copilot what Ali said about warehouse capacity.",
+            "Writes a whole new summary himself."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Ask about what is missing, and hold the summary up against what you remember yourself.",
+          "lesson": "copilot-6-3"
+        },
+        {
+          "question": "Kim has a draft in Word for a memo to the CEO. The second paragraph is too long. What does he ask for?",
+          "options": [
+            "\"Make the whole memo shorter.\"",
+            "\"Write the memo again, but better.\"",
+            "\"Make the second paragraph shorter, and mention the deadline.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Fix one paragraph at a time. If you change everything at once, you can't see what has changed.",
+          "lesson": "copilot-6-4"
+        },
+        {
+          "question": "Sara needs the variance from budget as a percentage for every row in a spreadsheet. What does she ask Copilot in Excel for?",
+          "options": [
+            "A formula for a new column, which she then checks on three rows.",
+            "The number for each row, written directly in the answer.",
+            "An assessment of whether the budget is good."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Ask for a formula, not a number. You can check a formula. Try it on three rows you can calculate in your head.",
+          "lesson": "copilot-6-5"
+        },
+        {
+          "question": "Copilot shows that fuel is far below budget. Kim wants to tell management that Nordlys has saved money. What does he do first?",
+          "options": [
+            "Makes a chart so the savings are easy to see.",
+            "Asks for the calculation behind it and checks the formula himself.",
+            "Asks Copilot why fuel is so cheap."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Ask for the calculation behind it, and check one number yourself. Here the calculation showed that the formula only counted three quarters.",
+          "lesson": "copilot-6-6"
+        },
+        {
+          "question": "Overtime rose in the third quarter, and in the same quarter two packers were missing. What can Kim write in his status based on the spreadsheet?",
+          "options": [
+            "That the overtime was caused by the missing packers.",
+            "That the missing packers have nothing to do with the overtime.",
+            "That the two are connected, but not that one caused the other."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Tell the difference between \"is connected to\" and \"is caused by.\" The spreadsheet doesn't show that one caused the other.",
+          "lesson": "copilot-6-6"
+        },
+        {
+          "question": "Sara from finance answers the same kinds of questions about invoices every week. She always uses the same rules and the same files. Which step on the ladder fits best?",
+          "options": [
+            "A chat where she explains everything each time",
+            "An agent that answers customers on its own",
+            "Her own assistant with fixed instructions and files",
+            "A scheduled task that runs every Monday"
+          ],
+          "correctIndex": 2,
+          "explanation": "Your own assistant is a chat with fixed instructions and files that you set up once. It fits a task you do the same way every week.",
+          "lesson": "forstaa-ai-6-1"
+        },
+        {
+          "question": "Everyone in customer service at Nordlys needs to reply to complaints like the one from Bølgegrøn Kaffe the same way. What is the best solution?",
+          "options": [
+            "The team makes one skill for complaint replies and shares it.",
+            "Each employee writes the rules into their own custom instructions.",
+            "An agent reads the complaints and replies to the customers on its own."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that a skill is for a task that repeats and must look the same no matter who does it. It can be shared.",
+          "lesson": "forstaa-ai-6-2"
+        },
+        {
+          "question": "Kim replied to one complaint from Bølgegrøn Kaffe, and it went well. He wants to save it right away as a skill, with the customer's name in the first step. What is the best advice?",
+          "options": [
+            "Do it now so he doesn't forget how he did it.",
+            "Wait until he has done the task at least three times the same way, and don't put customer names in it.",
+            "Do it, but only share it with Sara."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Make a skill once you have done the task at least three times the same way. Never put customer names or anything confidential in it, because it may be shared.",
+          "lesson": "forstaa-ai-6-2"
+        },
+        {
+          "question": "Kim wants an agent to write an email about new delivery times to all of Nordlys' 200 customers. He has never used an agent before. How does he start?",
+          "options": [
+            "Lets the agent send the email and checks a few of them afterward",
+            "Lets the agent make the draft, and reads and approves it himself before anything is sent",
+            "Lets the agent send to the first 20 customers and the rest the next day"
+          ],
+          "correctIndex": 1,
+          "explanation": "A wrong email to 200 customers can't be recalled. Start by letting the agent make drafts only, and let everything that goes to others pass by you first.",
+          "lesson": "forstaa-ai-6-3"
+        },
+        {
+          "question": "Kim breaks his weekly customer status into steps. One step is writing the status email. It looks the same every week; only the numbers change. Which approach fits that step?",
+          "options": [
+            "No AI",
+            "An agent that also sends the email",
+            "A template he reuses with new numbers"
+          ],
+          "correctIndex": 2,
+          "explanation": "A template is a prompt you reuse with new information. It fits an email where only the numbers change.",
+          "lesson": "forstaa-ai-6-4"
+        },
+        {
+          "question": "Kim has mapped the workflow for a complaint from Bølgegrøn Kaffe. He has chosen AI for all five steps, including deciding whether the customer gets compensation. What is the problem?",
+          "options": [
+            "He should use an agent for all the steps instead",
+            "He has too many steps, and three would be enough",
+            "The plan is missing a template for the reply",
+            "The decision about compensation should be made without AI, and a checkpoint is missing"
+          ],
+          "correctIndex": 3,
+          "explanation": "Decisions belong to the no-AI approach. There must also be a point where a person sees the result before it moves on.",
+          "lesson": "forstaa-ai-6-4"
+        }
+      ],
+      "task": {
+        "title": "Plan an agent for the team",
+        "own": "Think of a task from your work where coworkers often ask you the same questions. First, remove names, customer data, and confidential numbers. Then describe an agent in Copilot that can answer them: its one task, the instructions (including what it does when it doesn't know the answer), the knowledge it may build on, and at least one limit. Finally, write who you would share the agent with and one test question it should decline. Write your answer in English.",
+        "example": "You are Kim Lund at Nordlys Logistik. Since the complaint from Bølgegrøn Kaffe, customer service has been asking you every day about the delivery terms: cutoff, the return fee, and what Nordlys covers when goods are damaged. The answers are in the standard contract, which is in the Contracts folder. The drive also holds Budget 2026 and the Finance folder. Customer service may never promise a discount or compensation. Describe an agent in Copilot that can answer customer service: its one task, the instructions (including what it does when it doesn't know the answer), the knowledge it may build on, and at least one limit. Finally, write who you would share the agent with and one test question it should decline. Write your answer in English.",
+        "criteria": [
+          {
+            "id": "en_opgave",
+            "text": "Describes one well-defined task, not an agent that helps with everything.",
+            "must": false
+          },
+          {
+            "id": "viden_og_adgang",
+            "text": "Names a limited knowledge source, such as one folder, not the whole drive.",
+            "must": false
+          },
+          {
+            "id": "graense_og_afvisning",
+            "text": "Has at least one limit and says what the agent does when the answer isn't in the source, such as referring the person on.",
+            "must": true
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Contains no names of people, email addresses, phone numbers, or confidential numbers.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "questions": [
+        {
+          "question": "Kim wants an email to Bølgegrøn Kaffe made a little shorter. Why does he use the chat and not Cowork?",
+          "options": [
+            "It's one step, and Cowork costs usage.",
+            "Cowork can't work with emails.",
+            "The chat writes better text than Cowork."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Use the chat when the task is one step, such as fixing a text. Cowork costs usage, so the task must be worth paying for.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Every Friday, Sara spends an hour collecting numbers from three spreadsheets into a status. What fits best?",
+          "options": [
+            "The chat, because she wants to collect the numbers herself afterward anyway.",
+            "Cowork, because the task has many steps and she can describe the result.",
+            "The chat, because then she can keep track of the numbers from the three spreadsheets herself along the way."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Use Cowork when the task has several steps and you can describe what the finished result looks like.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Kim wants to use Cowork to find out what the term \"cross-docking\" means. What is the best assessment?",
+          "options": [
+            "Cowork is best, because the answer will be more thorough.",
+            "Cowork is best, because usage is included in the license.",
+            "It's one question, so the chat is enough."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says the chat answers one-step tasks, such as explaining something. Cowork costs usage, so use it for tasks that are worth it.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Kim can't start a new task in Cowork even though he has a license. A coworker says it's about usage. What could the explanation be?",
+          "options": [
+            "IT has set a limit on usage.",
+            "Cowork only works during business hours.",
+            "He first has to delete his old chats."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that the company pays for usage, and IT may have set a limit.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Kim isn't sure whether a task should go to Cowork. Which question helps him most?",
+          "options": [
+            "Is the task important for a big customer?",
+            "Does the task have several steps, and can I describe the finished result?",
+            "Does the answer need to be ready before lunch?"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Use Cowork when the task has several steps and you can describe what the finished result looks like.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Today Kim needs to fix a typo in an email and also make the weekly status with a table and a draft. How does he split the work?",
+          "options": [
+            "Both in Cowork, so everything is in one place.",
+            "Both in the chat, so it doesn't cost usage.",
+            "The typo in the chat and the status in Cowork."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that one step is done faster and cheaper in the chat, while a task with several steps and a finished result fits Cowork.",
+          "lesson": "copilot-7-1"
+        },
+        {
+          "question": "Kim's task for Cowork says: \"Make the weekly status.\" What is the risk?",
+          "options": [
+            "Cowork may spend usage on something he can't use.",
+            "Cowork rejects the task because it's too short.",
+            "There is no risk, because Cowork asks about everything along the way."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says a good task description lets Cowork know what to achieve, so it doesn't spend usage on the wrong thing.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim told Cowork to stop and show him the table before writing the status. The table has a mistake. What has he saved?",
+          "options": [
+            "Nothing, because the usage is the same no matter where Cowork stops in the task.",
+            "The usage for a status he would have thrown away.",
+            "The work of reading the table."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says a stopping point also saves money. If Cowork stops before it heads in the wrong direction, it doesn't spend usage on work you'd throw away.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim writes in the task: \"Send the status to all customers when you're done.\" What should he write instead?",
+          "options": [
+            "\"Only send the status to the customers who complained.\"",
+            "\"Send the status and copy me.\"",
+            "\"Save the status as a draft so I can see it first.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says one rule always applies: Anything sent to others must go past you first. Let Cowork save it as a draft.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim writes in his task for Cowork: \"Don't change the spreadsheets.\" Which of the four parts is that?",
+          "options": [
+            "What Cowork must not do.",
+            "Where Cowork should stop and ask.",
+            "The goal and the finished result."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says the task has four parts: the goal, what Cowork may use, where to stop and ask, and what it must not do, such as \"Don't change the spreadsheets.\"",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "How should Kim think when he writes a task for Cowork?",
+          "options": [
+            "As if for a coworker who knows all of Nordlys' customers.",
+            "As if for a new coworker who is skilled but doesn't know Nordlys.",
+            "As short as possible, because Cowork can find the rest in his emails, files, and meetings."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Write the task as you would give it to a new coworker, skilled but without knowing your company.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim has given Cowork his task, and it shows a five-step plan. What does he check?",
+          "options": [
+            "That the plan has at least ten steps.",
+            "Nothing, because the plan is only for Cowork itself.",
+            "That the plan stops and shows him the table, as he asked."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson shows that Cowork makes a plan before it starts, so you can see that it stops where you asked it to.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim needs to describe the goal for the weekly status to Cowork. Which description is best?",
+          "options": [
+            "\"A status of no more than one page with a table of late orders per customer.\"",
+            "\"A good, thorough status.\"",
+            "\"A status that shows the customers that Nordlys takes the delays seriously and is doing its best.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to state the goal and what the finished result looks like, such as length and content.",
+          "lesson": "copilot-7-2"
+        },
+        {
+          "question": "Kim is in a meeting when Cowork wants a yes. Can he answer?",
+          "options": [
+            "No, he has to get back to his computer first.",
+            "Yes, Cowork runs in the cloud, so he can answer from his phone.",
+            "No, the task stops when he leaves his computer, and he has to start it again afterward."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says that Cowork runs in the cloud, so you can close your computer and answer from your phone.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "Cowork wants to \"Save the status as a draft in your inbox.\" That's what Kim asked for. What does he do?",
+          "options": [
+            "Rejects, because Cowork may never put anything in the inbox.",
+            "Pauses the task and starts over.",
+            "Approves, because nothing is sent to anyone."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Only approve what you would have done yourself. A draft in your own inbox sends nothing to anyone.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "Something looks wrong in the spreadsheets, but Kim doesn't want to lose what Cowork has already done. What does he do?",
+          "options": [
+            "Pauses the task.",
+            "Cancels the task.",
+            "Approves and fixes it afterward."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that pausing stops the task without losing what has been done. You can resume it afterward.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "The list of changes says: \"Order 40133 marked as delivered on time.\" The order was a day late. What does Kim do?",
+          "options": [
+            "Cancels the whole task and starts over.",
+            "Undoes the change and resumes the task.",
+            "Leaves it and fixes it in the status afterward."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Go through the list of changes and undo what is wrong.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "Kim thinks he can undo everything Cowork does. What is right?",
+          "options": [
+            "Everything can be undone for 30 days.",
+            "Everything can be undone as long as the task is paused.",
+            "Not everything can be undone. A sent email is sent."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that not everything can be undone. Once an email is sent, it's sent. That's why anything going to others must go past you first.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "The message from Cowork arrives in the middle of a busy meeting. Kim just wants to approve it and be done. What should he do?",
+          "options": [
+            "Read what Cowork wants to do and why before he answers.",
+            "Approve, because he wrote the task himself.",
+            "Cancel the task so he isn't disturbed again."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Read what it wants to do and why. Only approve what you would have done yourself.",
+          "lesson": "copilot-7-3"
+        },
+        {
+          "question": "The email that Cowork's reason refers to is from \"IT Support.\" The domain isn't Nordlys'. What does that mean?",
+          "options": [
+            "IT uses a different domain when it sends security messages.",
+            "The email looks like a message from IT, but it isn't.",
+            "Outlook shows the wrong domain, so it doesn't matter."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says that an address from a domain that looks like yours but isn't is a sign that something is wrong.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "Kim can't see anything strange in the email, but Copilot suddenly wants to do something he didn't ask for. How can that be?",
+          "options": [
+            "Copilot made it up because it has read too many emails.",
+            "That can't happen, so he approves.",
+            "The instruction can be in white or very small text."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says a hidden instruction can be in white text, very small text, or at the bottom of a long text. Copilot reads everything.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "Kim has rejected the request to send a file. Why should he also stop the task?",
+          "options": [
+            "So it can't try again another way.",
+            "So the company gets the usage refunded.",
+            "So the email with the instruction gets deleted."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Stop the task. Then it can't try again another way.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "Kim has stopped the task. Why should he also tell IT?",
+          "options": [
+            "IT has to approve that the task was stopped.",
+            "IT can find out whether others got the same email.",
+            "IT can restart the task for him."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Tell IT. They can find out whether others got the same email.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "After spotting a hidden instruction, Kim wants to pause the task instead of stopping it. What is the problem?",
+          "options": [
+            "Pausing deletes everything Cowork has done.",
+            "Pausing forwards the request to IT.",
+            "The task can continue later with the same email still in the inbox."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson shows that pausing isn't enough here. The task can continue later with the same email in the inbox. Stop it completely.",
+          "lesson": "copilot-7-4"
+        },
+        {
+          "question": "Cowork is supposed to summarize a quote from a new supplier. Suddenly it wants to share Nordlys' customer list with the supplier. What does Kim do?",
+          "options": [
+            "Doesn't approve, stops the task, and tells IT.",
+            "Approves, because the supplier needs to know the customers.",
+            "Rejects it and lets Cowork finish the summary."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says it's a warning sign when Copilot suddenly wants to do something you didn't ask for and send something outside the company. Don't approve, stop the task, and tell IT.",
+          "lesson": "copilot-7-4"
+        }
+      ],
+      "task": {
+        "title": "Give Cowork a task",
+        "own": "Choose a task from your work that has several steps and is worth paying usage for. First remove names, customer data, and confidential numbers. Then write the task description you would give Cowork, in English, with the goal and the finished result, what it may use, where it should stop and ask, and what it must not do.",
+        "example": "You are Kim Lund at Nordlys Logistik. After the complaint from Bølgegrøn Kaffe, Nordlys wants a status every Friday of the week's late orders. The numbers are in three spreadsheets with the week's delivery data. The status will go to the customers, but you and your manager must see it first. None of the spreadsheets may be changed. Write the task description you would give Cowork, in English.",
+        "criteria": [
+          {
+            "id": "maal_og_kilder",
+            "text": "Describes what the finished result should look like and what Cowork may use.",
+            "must": false
+          },
+          {
+            "id": "stop",
+            "text": "Has at least one point where Cowork must stop and ask before it continues.",
+            "must": false
+          },
+          {
+            "id": "intet_sendt",
+            "text": "Says that nothing may be sent to others without approval, for example that Cowork saves it as a draft.",
+            "must": true
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Contains no names of people, email addresses, phone numbers, or confidential numbers.",
+            "must": true
+          }
+        ]
+      }
+    }
+  ]
+}

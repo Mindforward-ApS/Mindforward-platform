@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz for Claude module 3 (Design). Three questions per lesson about why and when. Written on December 15, 2026, based on specifikationer/claude.md.",
+  "lessons": {
+    "claude-3-1": [
+      {
+        "question": "You need a one-pager for new customers. Which request gives the best first draft?",
+        "options": [
+          "One that says what it is, who it is for, what it should say, and where it will be used",
+          "One that says it should look nice and modern",
+          "One that asks Claude to come up with the content itself"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude cannot guess the audience, the content, and the use. With those four things, the first draft gets much closer."
+      },
+      {
+        "question": "Why do you ask for two directions instead of one?",
+        "options": [
+          "Because otherwise Claude only makes half the design",
+          "Because it is easier to say what you want when you can compare",
+          "Because one of the drafts is always wrong"
+        ],
+        "correctIndex": 1,
+        "explanation": "Two drafts side by side make it easier to see what you like and what you do not."
+      },
+      {
+        "question": "You need the design again next week. What do you do?",
+        "options": [
+          "Take a screenshot before you close the chat",
+          "Ask Claude to make it again from the same request",
+          "Find it under Artifacts in Your library"
+        ],
+        "correctIndex": 2,
+        "explanation": "Everything you make is saved as an artifact. You find it again in Your library and can keep editing it."
+      }
+    ],
+    "claude-3-2": [
+      {
+        "question": "There is a typo in the heading. What is fastest?",
+        "options": [
+          "Fix it yourself directly on the canvas",
+          "Describe the mistake in the chat",
+          "Ask Claude to make the design again from scratch"
+        ],
+        "correctIndex": 0,
+        "explanation": "You fix small things yourself. It takes longer to describe a word than to fix it."
+      },
+      {
+        "question": "The image at the top needs to move. Why do you put a comment on the image itself?",
+        "options": [
+          "Because comments are free and messages in the chat are not",
+          "Because then Claude knows exactly which spot you mean",
+          "Because images cannot be changed from the chat"
+        ],
+        "correctIndex": 1,
+        "explanation": "A comment sits on the spot. Then Claude does not have to guess which image you mean."
+      },
+      {
+        "question": "You want five things changed in the design. What do you do?",
+        "options": [
+          "Write all five in one message, so it goes faster",
+          "Start a new design",
+          "Ask for one change at a time"
+        ],
+        "correctIndex": 2,
+        "explanation": "One change at a time makes it easy to see what changed, and what went wrong if something does."
+      }
+    ],
+    "claude-3-3": [
+      {
+        "question": "What does Claude need to know to make a useful presentation?",
+        "options": [
+          "Which font you like best",
+          "The audience, the number of slides, the source, and what it should end with",
+          "How much time you have spent on the topic"
+        ],
+        "correctIndex": 1,
+        "explanation": "The audience, length, source, and ending decide what goes in and what goes at the end."
+      },
+      {
+        "question": "The presentation is built from meeting notes. What do you check before you show it?",
+        "options": [
+          "Numbers and names against the meeting notes",
+          "That there are images on every slide",
+          "That it has exactly five slides"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude can round numbers or mix up names. The source is the answer key."
+      },
+      {
+        "question": "You need to show the presentation at a meeting outside Claude. What do you do?",
+        "options": [
+          "Copy the text into an email",
+          "Take a screenshot of every slide",
+          "Download it as a file, for example PowerPoint or PDF"
+        ],
+        "correctIndex": 2,
+        "explanation": "You can download the presentation as a file and show it wherever you want. The available formats can change."
+      }
+    ],
+    "claude-3-4": [
+      {
+        "question": "What is a design system in Claude?",
+        "options": [
+          "A template for one specific presentation",
+          "Your logo, colors, fonts, and standard elements in one place, so Claude can use them",
+          "A list of the designs you have made"
+        ],
+        "correctIndex": 1,
+        "explanation": "The design system brings your brand guidelines together. Then everything Claude makes looks like you from the start."
+      },
+      {
+        "question": "What do you give Claude to build the system?",
+        "options": [
+          "Your logo, colors, fonts, and a few things you are happy with",
+          "Your website address and nothing else",
+          "A description of what you sell"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude builds the system from the material it gets. A good example shows how everything looks together."
+      },
+      {
+        "question": "Who should build the company's design system?",
+        "options": [
+          "The first person who needs a design",
+          "Every employee, each on their own",
+          "Someone who knows your brand guidelines, for example marketing"
+        ],
+        "correctIndex": 2,
+        "explanation": "Mistakes in the system show up in everything that gets made. So someone who knows your brand guidelines should build and check it, and on a work account it should be built only once."
+      }
+    ],
+    "claude-3-5": [
+      {
+        "question": "What happens when you have chosen your design system?",
+        "options": [
+          "Claude builds the design with your logo, colors, and fonts from the start",
+          "Claude shares the design with the whole company",
+          "Claude locks the design so nobody can edit it"
+        ],
+        "correctIndex": 0,
+        "explanation": "The system gives Claude your brand guidelines, so you do not have to fix colors and fonts afterward."
+      },
+      {
+        "question": "The design was made with your design system. What do you still check before you share it?",
+        "options": [
+          "Nothing, the system has checked it",
+          "The logo and the colors",
+          "Only the spelling"
+        ],
+        "correctIndex": 1,
+        "explanation": "The system uses the files it was given. If the logo is old, the old logo comes along. You are the one sending the design."
+      },
+      {
+        "question": "Who can lock a team to one approved design system?",
+        "options": [
+          "The person who built the system",
+          "Each employee for themselves",
+          "An admin on the work account"
+        ],
+        "correctIndex": 2,
+        "explanation": "On Team and Enterprise, an admin can lock a team to one system, so everyone uses the approved one."
+      }
+    ],
+    "claude-3-6": [
+      {
+        "question": "What is a prototype for?",
+        "options": [
+          "To show an idea people can click through before anyone builds it for real",
+          "To take real orders from customers",
+          "To replace your website"
+        ],
+        "correctIndex": 0,
+        "explanation": "A prototype looks finished, but it is only for trying out and showing. It is not connected to your systems."
+      },
+      {
+        "question": "What is the best way to describe a prototype to Claude?",
+        "options": [
+          "With one word, for example order page",
+          "Screen by screen: what the user should be able to do and where the buttons lead",
+          "With a long list of everything the page might need to do later"
+        ],
+        "correctIndex": 1,
+        "explanation": "When you describe it screen by screen, Claude builds what you mean, and you can fix one screen at a time."
+      },
+      {
+        "question": "A colleague wants to use the prototype to take customer orders. What do you say?",
+        "options": [
+          "That it is fine if the buttons work",
+          "That it first has to be shared with a link",
+          "That it cannot do that, because it does not save or send anything"
+        ],
+        "correctIndex": 2,
+        "explanation": "A prototype shows the idea. It has to be built for real before customers can use it."
+      }
+    ]
+  }
+}

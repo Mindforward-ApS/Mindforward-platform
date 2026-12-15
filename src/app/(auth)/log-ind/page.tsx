@@ -1,7 +1,6 @@
 import { Suspense } from "react";
-import { AuthMain, AuthWelcome } from "@/components/auth/auth-shell";
+import { AuthMain } from "@/components/auth/auth-shell";
 import { LoginForm } from "@/components/auth/login-form";
-import { getMessages } from "@/lib/i18n";
 
 async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; next?: string; error?: string }> }) {
   const sp = await searchParams;
@@ -9,9 +8,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
 }
 
 export default function LoginPage(props: PageProps<"/log-ind">) {
-  const t = getMessages();
   return (
-    <AuthMain aside={<AuthWelcome greeting={t.auth.welcomeBack} />}>
+    <AuthMain>
       <Suspense>
         <Content searchParams={props.searchParams as Promise<{ fejl?: string; next?: string; error?: string }>} />
       </Suspense>

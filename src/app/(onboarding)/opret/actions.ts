@@ -5,13 +5,14 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { onboardingKind, signupInput } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
-import { getMessages } from "@/lib/i18n";
+
 import { safeNextPath } from "@/lib/safe-next";
 import { getAuth } from "@/server/auth/better-auth";
 import { PENDING_LOGIN_COOKIE, PENDING_LOGIN_MAX_AGE, sealPendingLogin, sendLoginCode } from "@/server/auth/login-code";
 import { db } from "@/server/db";
 import { logger } from "@/server/observability/logger";
 import { requestMeta } from "@/server/security/request-meta";
+import { getT } from "@/server/i18n/locale";
 
 // Public (pre-login) action — allowlisted in tests/unit/authz-scan.test.ts. "Tilmeld": fornavn, efternavn,
 // telefon, e-mail → a 6-digit code by email (rate-limited per email and IP) → /opret/kode.
@@ -24,7 +25,7 @@ export interface SignupFormState {
 const str = (v: FormDataEntryValue | null) => (typeof v === "string" ? v.slice(0, 300) : "");
 
 export async function requestSignupCode(_prev: SignupFormState | null, formData: FormData): Promise<SignupFormState> {
-  const t = getMessages().onboarding.signup.errors;
+  const t = (await getT()).onboarding.signup.errors;
   const values = { firstName: str(formData.get("firstName")), lastName: str(formData.get("lastName")), phone: str(formData.get("phone")), email: str(formData.get("email")) };
   const kind = onboardingKind.optional().catch(undefined).parse(formData.get("kind") ?? undefined);
   const next = safeNextPath(z.string().max(200).catch("").parse(formData.get("next") ?? ""));

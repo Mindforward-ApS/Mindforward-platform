@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icons";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import type { MemberCourseProgress } from "@/server/courses/service";
+import { getT } from "@/server/i18n/locale";
 
 // Hjem: "Dine forløb" — one card per tool with the learner's progress in the open module (the :3500 "Mine kurser" row).
 // Tool names are text only, no vendor logos.
 
-export function HomeCourses({ courses }: { courses: MemberCourseProgress[] }) {
-  const t = getMessages().courses.home;
+export async function HomeCourses({ courses }: { courses: MemberCourseProgress[] }) {
+  const t = (await getT()).courses.home;
   if (courses.length === 0) return null;
   return (
     <section aria-labelledby="home-courses" className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6 sm:px-7" data-testid="home-courses">

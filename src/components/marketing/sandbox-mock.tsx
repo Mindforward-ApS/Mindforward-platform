@@ -1,12 +1,12 @@
 import { Icon, type IconName } from "@/components/ui/icons";
 import { Badge, cx } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+import { getT } from "@/server/i18n/locale";
 
 // Illustration of the practice environment (own visual identity, generic menu terms only — docs/04 § 3).
 // Nordlys Logistik data is fictional; the fixed sandbox disclaimer is shown on the frame.
 
-export function SandboxMock() {
-  const all = getMessages();
+export async function SandboxMock() {
+  const all = (await getT());
   const t = all.marketing.sandbox.mock;
   const s = all.sandbox;
   const nav: [IconName, string][] = [

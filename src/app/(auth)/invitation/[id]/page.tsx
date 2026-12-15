@@ -1,16 +1,20 @@
 import { Suspense } from "react";
 import { AuthCard, AuthMain } from "@/components/auth/auth-shell";
-import { ButtonLink, Notice } from "@/components/ui/primitives";
-import { SubmitButton } from "@/components/ui/submit-button";
-import { format, getMessages } from "@/lib/i18n";
+import Link from "next/link";
+import { darkButton } from "@/components/ui/family";
+import { DarkSubmit, LightSubmit } from "@/components/ui/family-buttons";
+import { Icon } from "@/components/ui/icons";
+import { Notice } from "@/components/ui/primitives";
+import { format } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { acceptInvitation, rejectInvitation } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // The invitation id is an unguessable token from Better Auth; the page shows only org and inviter name.
 async function Content({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ fejl?: string }> }) {
-  const t = getMessages().invitation;
-  const brand = getMessages().brand;
+  const t = (await getT()).invitation;
+  const brand = (await getT()).brand;
   const [{ id }, sp, ctx] = await Promise.all([params, searchParams, getAuthContext()]);
   const invitation = await db().invitation.findUnique({
     where: { id },
@@ -19,23 +23,24 @@ async function Content({ params, searchParams }: { params: Promise<{ id: string 
   const valid = invitation && invitation.status === "pending" && invitation.expiresAt > new Date();
   if (!valid) {
     return (
-      <AuthCard icon="mail" iconTone="neutral" eyebrow={t.overline} title={brand}>
+      <AuthCard eyebrow={t.overline} title={brand}>
         <Notice tone="error">{t.expired}</Notice>
       </AuthCard>
     );
   }
 
   const card = (children: React.ReactNode) => (
-    <AuthCard icon="users" eyebrow={brand} title={format(t.title, { organization: invitation.organization.name })} lead={format(t.invitedBy, { inviter: invitation.inviter.name })}>
+    <AuthCard eyebrow={brand} title={format(t.title, { organization: invitation.organization.name })} lead={format(t.invitedBy, { inviter: invitation.inviter.name })}>
       {children}
     </AuthCard>
   );
 
   if (!ctx) {
     return card(
-      <ButtonLink href={`/log-ind?next=${encodeURIComponent(`/invitation/${id}`)}`} trailingIcon="arrowRight" className="w-full">
+      <Link href={`/log-ind?next=${encodeURIComponent(`/invitation/${id}`)}`} className={darkButton("auth", "w-full")}>
         {t.loginToAccept}
-      </ButtonLink>,
+        <Icon name="arrowRight" />
+      </Link>,
     );
   }
 
@@ -47,13 +52,11 @@ async function Content({ params, searchParams }: { params: Promise<{ id: string 
         <div className="flex flex-col gap-3">
           <form action={acceptInvitation}>
             <input type="hidden" name="invitationId" value={id} />
-            <SubmitButton className="w-full">{t.accept}</SubmitButton>
+            <DarkSubmit className="w-full">{t.accept}</DarkSubmit>
           </form>
           <form action={rejectInvitation}>
             <input type="hidden" name="invitationId" value={id} />
-            <SubmitButton variant="secondary" className="w-full">
-              {t.reject}
-            </SubmitButton>
+            <LightSubmit className="w-full">{t.reject}</LightSubmit>
           </form>
         </div>
       )}

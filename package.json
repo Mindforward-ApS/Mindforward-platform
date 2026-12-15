@@ -25,7 +25,9 @@
     "inngest:dev": "inngest-cli dev --no-discovery -u http://localhost:3000/api/inngest",
     "marketing:newsletter": "tsx --tsconfig scripts/tsconfig.cli.json scripts/send-newsletter.ts",
     "admin:grant": "tsx --conditions=react-server scripts/grant-admin.ts",
-    "check:client-secrets": "tsx scripts/check-client-secrets.ts"
+    "check:client-secrets": "tsx scripts/check-client-secrets.ts",
+    "kurser:import": "tsx scripts/kurser/importer.ts",
+    "klik:sync": "node scripts/kurser/sync-klik.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.133.0",
@@ -40,6 +42,7 @@
     "@sentry/nextjs": "11.7.0",
     "better-auth": "1.7.7",
     "inngest": "4.23.0",
+    "lucide-react": "^1.91.0",
     "next": "16.4.6",
     "node-html-parser": "9.0.4",
     "otplib": "13.5.0",

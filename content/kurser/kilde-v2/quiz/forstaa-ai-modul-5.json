@@ -1,0 +1,69 @@
+{
+  "comment": "Quiz til Forstå AI, modul 5. Genbrugt og forbedret fra kilde/quiz/forstaa-ai.json (9. december 2026), skrevet om 15. december 2026: spørgsmål om hvorfor og hvornår, forklaringer uden 'Lektionen siger'. Skal læses af Nicholas.",
+  "lessons": {
+    "forstaa-ai-5-1": [
+      {
+        "question": "Du skal svare en kunde med hjælp fra AI. Hvad giver du AI?",
+        "options": [
+          "Kun emnelinjen, så AI selv kan gætte resten af sagen.",
+          "En besked om at skrive en venlig og professionel mail.",
+          "Mailen, du svarer på, og den tone og længde, du vil have."
+        ],
+        "correctIndex": 2,
+        "explanation": "Med mailen skal AI ikke gætte, hvad der blev spurgt om. Uden tone og længde får du en lang og stiv mail."
+      },
+      {
+        "question": "Du beder AI rydde op i din egen tekst. Hvilken linje forhindrer, at der kommer noget nyt ind?",
+        "options": [
+          "\"Gør teksten mere professionel og letlæst.\"",
+          "\"Tilføj ikke noget, der ikke står i min tekst.\"",
+          "\"Skriv det om, som du selv synes er bedst.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "Siger du ikke, at intet nyt må komme med, fylder AI gerne på. Sig præcist, hvad der skal blive, og hvad der ikke må komme til."
+      },
+      {
+        "question": "Udkastet til kunden er klar. Hvad tjekker du, før du trykker send?",
+        "options": [
+          "Navne, datoer og løfter.",
+          "Om AI har brugt mange fagord.",
+          "Om mailen er længere end kundens."
+        ],
+        "correctIndex": 0,
+        "explanation": "Det er dér, AI oftest tager fejl: Den blander navne sammen, skriver forkerte tidspunkter og lover ting, ingen har besluttet."
+      }
+    ],
+    "forstaa-ai-5-2": [
+      {
+        "question": "Hvilken linje i din referat-prompt forhindrer, at AI gætter frister?",
+        "options": [
+          "\"Skriv 'frist mangler', hvis fristen ikke står i noterne.\"",
+          "\"Gør referatet kort og præcist, så alle kan læse det.\"",
+          "\"Find selv passende frister til de opgaver, der mangler.\""
+        ],
+        "correctIndex": 0,
+        "explanation": "Uden den linje fylder AI hullerne ud. Med den kan du se, hvad der mangler, i stedet for at få en frist, ingen har sagt."
+      },
+      {
+        "question": "I noterne står \"Ali undersøger muligheden\". Referatet siger \"Det blev besluttet\". Hvad er der sket?",
+        "options": [
+          "AI har rettet en fejl i dine noter.",
+          "AI har gjort en undersøgelse til en beslutning.",
+          "Referatet er rigtigt, fordi Ali tog opgaven."
+        ],
+        "correctIndex": 1,
+        "explanation": "AI lægger gerne en konklusion i munden på den, der nævnte emnet. Hold derfor referatet op mod noterne, før du sender det."
+      },
+      {
+        "question": "Du vil optage et møde, så AI kan lave referatet. Hvad gør du først?",
+        "options": [
+          "Optager i stilhed, så du ikke forstyrrer mødet.",
+          "Optager og sletter optagelsen, når referatet er skrevet.",
+          "Spørger alle på forhånd og optager kun, hvis de siger ja."
+        ],
+        "correctIndex": 2,
+        "explanation": "En optagelse er persondata om alle, der taler. Sig det på forhånd, og optag kun, hvis alle siger ja, og jeres regler tillader det."
+      }
+    ]
+  }
+}

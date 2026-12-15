@@ -22,6 +22,12 @@ export function createPrismaClient(connectionString: string): PrismaClient {
   const adapter = isNeon ? new PrismaNeon({ connectionString }) : new PrismaPg({ connectionString });
   // The omit-typed client is invariant in its omit generic; callers keep the plain PrismaClient type, and
   // the fields are absent at runtime unless a query sets `omit: { field: false }` (tests/integration/prompt-privacy).
+  // MF_QUERY_LOG=1: one log line per query with its duration (local speed work only; never set in production).
+  if (process.env.MF_QUERY_LOG === "1") {
+    const c = new PrismaClient({ adapter, omit: PRIVATE_TEXT_OMIT, log: [{ emit: "event", level: "query" }] });
+    c.$on("query", (e) => console.log(`[q] ${e.duration}ms ${e.query.slice(0, 140).replace(/\s+/g, " ")}`));
+    return c as unknown as PrismaClient;
+  }
   return new PrismaClient({ adapter, omit: PRIVATE_TEXT_OMIT }) as unknown as PrismaClient;
 }
 

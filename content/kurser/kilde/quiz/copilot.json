@@ -1,0 +1,165 @@
+{
+  "comment": "Udkast til quiz, skrevet af Claude 9. december 2026 ud fra lektionernes tekst. Skal læses af Nicholas.",
+  "lessons": {
+    "copilot-1-1": [
+      {
+        "question": "Copilots svar skal justeres lidt. Hvad gør du?",
+        "options": [
+          "Starter en ny samtale og stiller spørgsmålet forfra",
+          "Skriver videre i samme samtale og beder om justeringen",
+          "Åbner Copilot i et andet program og prøver der"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot kan se alt, hvad I har skrevet i samme samtale. Skal svaret justeres, skriver du bare videre."
+      },
+      {
+        "question": "Du vil have Copilot til at bruge dine egne mails og møder i svaret. Hvad skal du vælge i chatten?",
+        "options": [
+          "Arbejde",
+          "Web",
+          "Det er lige meget, for Copilot bruger altid begge dele"
+        ],
+        "correctIndex": 0,
+        "explanation": "Med Arbejde kan Copilot også bruge dine mails, møder, chats og filer. Med Web svarer den ud fra nettet og det, du selv lægger ind."
+      },
+      {
+        "question": "En knap i Copilot er flyttet efter en opdatering. Hvordan finder du den?",
+        "options": [
+          "Venter, til den kommer tilbage",
+          "Leder samme sted på skærmen som før",
+          "Leder efter knappens navn"
+        ],
+        "correctIndex": 2,
+        "explanation": "Knapperne flytter sig, når Microsoft opdaterer. Navnene skifter sjældnere, så led efter navnet."
+      }
+    ],
+    "copilot-1-2": [
+      {
+        "question": "Hvad er den vigtigste forskel på Copilot Chat og Microsoft 365 Copilot?",
+        "options": [
+          "Kun Microsoft 365 Copilot kan skrive tekster",
+          "Microsoft 365 Copilot kan også bruge dine møder, mails, chats og filer",
+          "Copilot Chat virker kun på telefonen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Begge kan skrive, opsummere og give idéer. Forskellen er, hvad Copilot kan se: med licens også dine møder, mails, chats og filer."
+      },
+      {
+        "question": "Du har kun Copilot Chat. Hvilken opgave kan du løse?",
+        "options": [
+          "Få foreslået tre punkter til et svar på en klage, som du har sat ind i prompten",
+          "Få opsummeret de mails, du fik i går",
+          "Få at vide, hvad der blev besluttet på gårsdagens møde"
+        ],
+        "correctIndex": 0,
+        "explanation": "Copilot Chat kan bruge nettet og det, du selv lægger ind i samtalen. Mails og møder kræver en licens."
+      },
+      {
+        "question": "Du vil bruge Copilot til en arbejdsopgave. Hvilken konto logger du ind med?",
+        "options": [
+          "Din private Microsoft-konto, hvis den er hurtigere",
+          "Det er lige meget, det er den samme Copilot",
+          "Din arbejdskonto"
+        ],
+        "correctIndex": 2,
+        "explanation": "Den private Copilot er en helt anden løsning og hører ikke hjemme på arbejdet. Log altid ind med din arbejdskonto til arbejdsopgaver."
+      }
+    ],
+    "copilot-1-3": [
+      {
+        "question": "Du skal bruge fem idéer til en emnelinje. Hvor starter du?",
+        "options": [
+          "I chatten",
+          "Hos en agent",
+          "I Excel"
+        ],
+        "correctIndex": 0,
+        "explanation": "Korte idéer og spørgsmål hører til i chatten. Huskereglen er: tænk i chatten, byg i programmet, giv det store til en agent."
+      },
+      {
+        "question": "Resultatet skal ende som et færdigt dokument. Hvor starter du?",
+        "options": [
+          "Hos en agent, fordi den er grundigst",
+          "I programmet, hvor dokumentet skal ende",
+          "I chatten, og så kopierer du det over bagefter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Skal det ende som et dokument, et regneark eller en mail, så start i programmet. Så lander resultatet der, hvor du skal bruge det."
+      },
+      {
+        "question": "Hvornår giver det mest mening at bede om et grundigt svar?",
+        "options": [
+          "Når en sætning skal gøres mere høflig",
+          "Når du skal have tre hurtige idéer",
+          "Når flere muligheder skal sammenlignes og vejes"
+        ],
+        "correctIndex": 2,
+        "explanation": "Et hurtigt svar er nok til det enkle. Et grundigt svar er bedre, når noget skal sammenlignes, vejes eller regnes igennem."
+      }
+    ],
+    "copilot-1-4": [
+      {
+        "question": "Hvorfor bliver svaret bedre, når du peger Copilot på en bestemt fil?",
+        "options": [
+          "Copilot bygger på det, der står i filen, i stedet for at gætte",
+          "Copilot svarer hurtigere med en fil",
+          "Copilot må kun svare, når der er en fil med"
+        ],
+        "correctIndex": 0,
+        "explanation": "Uden en kilde gætter Copilot. Peger du på en fil, bygger den på det, der står i filen, og du kan tjekke svaret bagefter."
+      },
+      {
+        "question": "Du har kun Copilot Chat. Hvad kan du pege Copilot på?",
+        "options": [
+          "Dine mails fra den seneste uge",
+          "Filer, du selv lægger ind i samtalen",
+          "Referatet fra et Teams-møde, du var med til"
+        ],
+        "correctIndex": 1,
+        "explanation": "Uden licens kan Copilot kun bruge de filer, du selv lægger ind. Mails, møder og chats kræver en Microsoft 365 Copilot-licens."
+      },
+      {
+        "question": "Copilot har skrevet et tilbud ud fra en prisliste. Hvad er en god vane bagefter?",
+        "options": [
+          "At sende det med det samme, fordi det bygger på en fil",
+          "At bede Copilot skrive det om, til det lyder bedre",
+          "At finde ét tal i svaret og se, om det står i filen"
+        ],
+        "correctIndex": 2,
+        "explanation": "Tjek ét tal i svaret mod filen. Så ved du, om Copilot har brugt kilden rigtigt."
+      }
+    ],
+    "copilot-1-5": [
+      {
+        "question": "Hvad kan Copilot se, når du har en licens?",
+        "options": [
+          "Det samme, som du selv har adgang til",
+          "Alle filer i virksomheden",
+          "Kun de filer, du selv har lavet"
+        ],
+        "correctIndex": 0,
+        "explanation": "Copilot ser det samme, som du selv har adgang til. Kan du åbne en fil, kan Copilot også bruge den."
+      },
+      {
+        "question": "Et svar fra Copilot viser løntal fra en mappe, der er delt med alle. Hvad betyder det?",
+        "options": [
+          "At Copilot har brudt ind i en lukket mappe",
+          "At mappen er delt for bredt, så du har adgang til den",
+          "At Copilot har opfundet tallene"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot har fundet noget, du har adgang til, fordi mappen er delt for bredt. Det er adgangen, der skal rettes."
+      },
+      {
+        "question": "Copilot viser dig noget fortroligt, du ikke burde se. Hvad gør du?",
+        "options": [
+          "Gemmer det, så du kan vise kollegerne, hvad Copilot kan",
+          "Slår Copilot fra og prøver igen i morgen",
+          "Lader være med at bruge det og siger det til ejeren eller IT"
+        ],
+        "correctIndex": 2,
+        "explanation": "Brug det ikke, og del det ikke videre. Sig det til ejeren eller IT, så adgangen kan blive rettet."
+      }
+    ]
+  }
+}

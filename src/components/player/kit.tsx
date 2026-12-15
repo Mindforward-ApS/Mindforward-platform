@@ -2,13 +2,14 @@ import Link from "next/link";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { Badge, cx } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+import { useT } from "@/components/i18n/I18nProvider";
+import { defaultLocale, intlTag, type Locale } from "@/lib/i18n";
 
 // Player-local building blocks (choice cards, score bar, criterion rows). Built from the shared kit and tokens only.
 
-/** Danish number formatting: "2.000", "86". */
-export function num(n: number): string {
-  return Math.round(n).toLocaleString("da-DK");
+/** Number formatting in the UI language: "2.000" (da), "2,000" (en). */
+export function num(n: number, locale: Locale = defaultLocale): string {
+  return Math.round(n).toLocaleString(intlTag(locale));
 }
 
 export type ChoiceState = "idle" | "selected" | "correct" | "partial" | "wrong" | "muted";
@@ -125,11 +126,12 @@ export function ContextPanel({ title, icon, children, tone = "surface" }: { titl
 
 /** Module header shared by the player and the result: back link and the module name. */
 export function PlayerHeader({ title, large = false }: { title: string; large?: boolean }) {
+  const t = useT().player;
   return (
     <div className={cx("flex flex-col", large ? "gap-4" : "gap-1.5")}>
       <Link href="/moduler" className="inline-flex items-center gap-1.5 self-start rounded-xs text-label text-ink-muted transition-colors hover:text-ink">
         <Icon name="arrowLeft" />
-        {getMessages().player.intro.back}
+        {t.intro.back}
       </Link>
       <h1 className={cx("text-ink", large ? "text-title-1" : "text-title-3")}>{title}</h1>
     </div>

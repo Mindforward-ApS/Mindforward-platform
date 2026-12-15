@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icons";
 import { Badge, ButtonLink, cx } from "@/components/ui/primitives";
 import { billingRules, plans, type PlanConfig } from "@/lib/config/plans";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { planPrice } from "@/server/billing/vat";
+import { getT } from "@/server/i18n/locale";
 
 // Landing-page price cards. Every amount comes from src/lib/config/plans.ts (CLAUDE.md: never hardcode prices).
 // B2C is shown incl. VAT; B2B per seat excl. VAT with the VAT-inclusive figure next to it (docs/07 § 2).
@@ -76,8 +77,8 @@ function PriceCard({
   );
 }
 
-export function Pricing() {
-  const t = getMessages().marketing.pricing;
+export async function Pricing() {
+  const t = (await getT()).marketing.pricing;
   const personal = plan("B2C_MONTHLY");
   const monthly = plan("B2B_MONTHLY");
   const annual = plan("B2B_ANNUAL");

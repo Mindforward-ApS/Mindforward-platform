@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import { ActionForm } from "@/components/admin/action-form";
-import { AdminShell, Section } from "@/components/admin/admin-shell";
+import { AdminTabs } from "@/components/platform/shell/AdminTabs";
+import { ReportPreviewCard } from "@/components/admin/ReportPreviewCard";
+import { DownloadSimpleIcon, FileTextIcon } from "@phosphor-icons/react/dist/ssr";
 import { splitLine } from "@/components/admin/admin-ui";
-import { Icon } from "@/components/ui/icons";
-import { Badge, Button, Field, Notice, Select, TextArea } from "@/components/ui/primitives";
+import { Badge } from "@/components/ui/primitives";
 import { isoDay } from "@/lib/format-date";
-import { getMessages } from "@/lib/i18n";
+
 import { assertBusinessOrg } from "@/server/admin/context";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
@@ -13,18 +14,22 @@ import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { buildReportDocument, type ReportDocument } from "@/server/reports/render";
 import { loadReportData } from "@/server/reports/report";
-import { SubmitButton } from "@/components/ui/submit-button";
 import { saveAiPolicyUrl } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // V7 Rapport: "Dokumentation af AI-kompetencetiltag" — period, filters, own notes, CSV + PDF export, preview.
 
 const JOB_ROLES = ["SALES", "HR", "FINANCE", "CUSTOMER_SERVICE", "LEADERSHIP", "OPERATIONS", "OTHER"] as const;
 
 /** The preview, laid out as the printed document: title block, meta, summary figures, employee table. */
-function ReportPreview({ doc }: { doc: ReportDocument }) {
-  const t = getMessages().orgAdmin.report;
+const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
+const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+const INK = "var(--pf-201613)";
+
+async function ReportPreview({ doc }: { doc: ReportDocument }) {
+  const t = (await getT()).orgAdmin.report;
   return (
-    <article className="flex flex-col gap-8 rounded-card border border-line bg-surface px-6 py-8 sm:px-10 sm:py-12 print:border-0 print:p-0">
+    <article className="flex flex-col gap-8 rounded-[10px] border border-line bg-surface px-6 py-8 sm:px-10 sm:py-12 print:border-0 print:p-0">
       <header className="flex flex-col gap-4 border-b border-line pb-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-overline text-ink-muted uppercase">{t.documentLabel}</p>
@@ -75,7 +80,7 @@ function ReportPreview({ doc }: { doc: ReportDocument }) {
 
       <section className="flex flex-col gap-3">
         <h4 className="text-title-3 text-ink">{t.tableTitle}</h4>
-        <div tabIndex={0} className="overflow-x-auto rounded-2xl border border-line print:overflow-visible">
+        <div tabIndex={0} className="overflow-x-auto rounded-[10px] border border-line print:overflow-visible">
           <table className="w-full border-collapse text-left text-body-sm">
             <thead>
               <tr>
@@ -118,7 +123,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
     return c;
   }, "/virksomhed/rapport");
   const sp = await searchParams;
-  const t = getMessages().orgAdmin.report;
+  const t = (await getT()).orgAdmin.report;
+  const jobRoleNames = (await getT()).orgAdmin.jobRoles;
   const orgId = ctx.membership.organizationId;
   const now = new Date();
   const [org, tracks] = await Promise.all([
@@ -127,78 +133,76 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   ]);
   const preview = buildReportDocument(await loadReportData(db(), { organizationId: orgId, from: org.createdAt, to: now }, now));
 
+  const input = "h-10 w-full rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[14px] text-heading outline-none focus:border-[#141416]/40";
+  const label = "mb-1 block text-[13px] font-semibold";
   return (
-    <>
-      {sp.fejl === "noter" && <Notice tone="error">{getMessages().orgAdmin.errors.reportNotesBanned}</Notice>}
-      {sp.fejl === "input" && <Notice tone="error">{t.inputError}</Notice>}
-      {sp.ko && <Notice tone="success">{t.queued}</Notice>}
-
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:items-start print:hidden">
-        <Section title={t.exportTitle} description={t.exportDescription}>
-          <form method="post" action="/api/virksomhed/rapport" className="flex flex-col gap-5" data-testid="report-form">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label={t.from} name="from" type="date" defaultValue={isoDay(org.createdAt)} />
-              <Field label={t.to} name="to" type="date" defaultValue={isoDay(now)} />
-              <Select label={t.track} name="trackId" defaultValue="">
-                <option value="">{t.all}</option>
-                {tracks.map((tr) => (
-                  <option key={tr.id} value={tr.id}>
-                    {tr.displayName}
-                  </option>
-                ))}
-              </Select>
-              <Select label={t.jobRole} name="jobRole" defaultValue="">
-                <option value="">{t.all}</option>
-                {JOB_ROLES.map((r) => (
-                  <option key={r} value={r}>
-                    {getMessages().orgAdmin.jobRoles[r]}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <TextArea label={t.notes} name="notes" rows={3} maxLength={4000} />
-            <div className="flex flex-wrap gap-3">
-              <Button type="submit" name="format" value="csv" icon="download">
-                {t.csv}
-              </Button>
-              <Button type="submit" name="format" value="pdf" variant="secondary" icon="file">
-                {t.pdf}
-              </Button>
-            </div>
-          </form>
-        </Section>
-
-        <Section title={t.aiPolicyTitle} description={t.aiPolicyDescription}>
-          <ActionForm action={saveAiPolicyUrl}>
-            <Field label={t.policyUrl} name="aiPolicyUrl" type="url" defaultValue={org.aiPolicyUrl ?? ""} maxLength={500} />
-            <div>
-              <SubmitButton variant="secondary">{t.policySave}</SubmitButton>
-            </div>
-          </ActionForm>
-        </Section>
+    <div className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
+      <AdminTabs />
+      <div>
+        <h1 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">{(await getT()).pages.report.title}</h1>
+        <p className="mt-1 text-[14px] text-heading/65">{t.lead}</p>
       </div>
+      {sp.fejl === "noter" && <p role="alert" className="rounded-[8px] border border-[#EC333B]/30 bg-pf-white px-4 py-2.5 text-[13.5px] text-[#b42318]">{(await getT()).orgAdmin.errors.reportNotesBanned}</p>}
+      {sp.fejl === "input" && <p role="alert" className="rounded-[8px] border border-[#EC333B]/30 bg-pf-white px-4 py-2.5 text-[13.5px] text-[#b42318]">{t.inputError}</p>}
+      {sp.ko && <p role="status" className="rounded-[8px] border border-[#2f9b67]/30 bg-pf-white px-4 py-2.5 text-[13.5px] text-[#1f6f49]">{t.queued}</p>}
 
-      <section className="flex flex-col gap-3" data-testid="report-preview">
-        <div className="flex flex-col gap-1 print:hidden">
-          <h2 className="text-title-3 text-ink">{t.preview}</h2>
-          <p className="flex items-start gap-2 text-body-sm text-ink-muted">
-            <Icon name="info" className="mt-0.5" />
-            {t.previewNote}
-          </p>
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] print:block">
+        <div className="flex min-h-0 flex-col gap-4 print:hidden">
+          <section className={`${CARD} px-5 py-[clamp(12px,2vh,20px)]`}>
+            <h2 className="text-[16px] font-bold">{t.exportTitle}</h2>
+            <p className="mt-0.5 text-[13px] text-heading/60">{t.exportDescription}</p>
+            <form method="post" action="/api/virksomhed/rapport" className="mt-3 flex flex-col gap-3" data-testid="report-form">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label><span className={label}>{t.from}</span><input type="date" name="from" defaultValue={isoDay(org.createdAt)} className={input} /></label>
+                <label><span className={label}>{t.to}</span><input type="date" name="to" defaultValue={isoDay(now)} className={input} /></label>
+                <label><span className={label}>{t.track}</span>
+                  <select name="trackId" defaultValue="" className={input}>
+                    <option value="">{t.all}</option>
+                    {tracks.map((tr) => <option key={tr.id} value={tr.id}>{tr.displayName}</option>)}
+                  </select>
+                </label>
+                <label><span className={label}>{t.jobRole}</span>
+                  <select name="jobRole" defaultValue="" className={input}>
+                    <option value="">{t.all}</option>
+                    {JOB_ROLES.map((r) => <option key={r} value={r}>{jobRoleNames[r]}</option>)}
+                  </select>
+                </label>
+              </div>
+              <label><span className={label}>{t.notes}</span><textarea name="notes" rows={1} maxLength={4000} className={`${input} h-auto resize-none py-2`} /></label>
+              <div className="flex flex-wrap gap-2.5">
+                <button type="submit" name="format" value="csv" className="inline-flex h-10 items-center gap-1.5 rounded-[8px] px-4 text-[13.5px] font-semibold text-pf-white" style={{ background: ORANGE }}><DownloadSimpleIcon size={15} weight="bold" />{t.csv}</button>
+                <button type="submit" name="format" value="pdf" className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30"><FileTextIcon size={15} />{t.pdf}</button>
+              </div>
+            </form>
+          </section>
+
+          <section className={`${CARD} px-5 py-[clamp(12px,2vh,20px)]`}>
+            <h2 className="text-[16px] font-bold">{t.aiPolicyTitle}</h2>
+            <p className="mt-0.5 text-[13px] text-heading/60">{t.aiPolicyDescription}</p>
+            <ActionForm action={saveAiPolicyUrl}>
+              <div className="mt-3 flex gap-2.5">
+                <label className="min-w-0 flex-1"><span className="sr-only">{t.policyUrl}</span><input type="url" name="aiPolicyUrl" defaultValue={org.aiPolicyUrl ?? ""} maxLength={500} placeholder="https://" className={input} /></label>
+                <button type="submit" className="h-10 shrink-0 rounded-[8px] px-4 text-[13.5px] font-semibold text-pf-white" style={{ background: INK }}>{t.policySave}</button>
+              </div>
+            </ActionForm>
+          </section>
         </div>
-        <ReportPreview doc={preview} />
-      </section>
-    </>
+
+        {/* Preview as a small card: open it large or download it as a PDF (Marco 2026-12-11). */}
+        <ReportPreviewCard title={t.preview} note={t.previewNote} from={isoDay(org.createdAt)} to={isoDay(now)}>
+          <ReportPreview doc={preview} />
+        </ReportPreviewCard>
+      </div>
+    </div>
   );
 }
 
 export default function ReportPage(props: PageProps<"/virksomhed/rapport">) {
-  const t = getMessages().orgAdmin.report;
   return (
-    <AdminShell title={t.title} lead={t.lead}>
+    <div data-pf-cream>
       <Suspense>
         <Content searchParams={props.searchParams as Promise<{ fejl?: string; ko?: string }>} />
       </Suspense>
-    </AdminShell>
+    </div>
   );
 }

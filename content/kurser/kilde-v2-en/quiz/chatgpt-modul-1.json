@@ -1,0 +1,261 @@
+{
+  "comment": "Quiz for ChatGPT module 1 · Understand ChatGPT. Written by Claude on December 15, 2026, based on the lessons in kilde-v2/chatgpt/chatgpt-modul-1-forstaa-chatgpt.md and the specification's 'Quiz tester'. Reuses questions from kilde/quiz/chatgpt.json where they fit. To be read by Nicholas. English translation of the Danish quiz.",
+  "lessons": {
+    "chatgpt-1-1": [
+      {
+        "question": "You've been writing with ChatGPT about a complaint, and now you need to start on a budget. What do you do?",
+        "options": [
+          "Start a new chat",
+          "Keep writing in the chat about the complaint",
+          "Delete the chat about the complaint first"
+        ],
+        "correctIndex": 0,
+        "explanation": "If you change topics, start a new chat. One chat per topic, so the old topic doesn't mix into the answers."
+      },
+      {
+        "question": "You need to find an answer you got last week and the contract you attached. Where do you look?",
+        "options": [
+          "Both are in Settings",
+          "They're gone once you've closed the chat",
+          "The chat is under Recents in the sidebar, and the file is in Library"
+        ],
+        "correctIndex": 2,
+        "explanation": "Your old chats are in the sidebar with the newest at the top, and files you have used are in Library. Search looks in both places at once."
+      },
+      {
+        "question": "A colleague has shared a skill with you. Where do you find it?",
+        "options": [
+          "In Library with your files",
+          "Under Plugins, on the Skills tab",
+          "Under your name in the account menu"
+        ],
+        "correctIndex": 1,
+        "explanation": "Skills are under Plugins in the sidebar, on their own tab. Library is for files and images."
+      }
+    ],
+    "chatgpt-1-2": [
+      {
+        "question": "What is the most important difference between a personal account and a work account?",
+        "options": [
+          "On the work account, the company has the agreement, and an admin decides what is turned on",
+          "The work account always has the newest models",
+          "The personal account can't be used on your phone"
+        ],
+        "correctIndex": 0,
+        "explanation": "On Business and Enterprise, the company has the agreement with OpenAI, and an admin controls the features. On a personal account, you decide yourself."
+      },
+      {
+        "question": "Why do you need to know which plan you have before you go on?",
+        "options": [
+          "Because it decides how well ChatGPT understands your language",
+          "Because you pay for the course with it",
+          "Because it decides how much you can use ChatGPT and which features you have"
+        ],
+        "correctIndex": 2,
+        "explanation": "Your plan decides your usage and features. Then you know what you can follow along with in your own account and where you only read along."
+      },
+      {
+        "question": "In the middle of a task, you get a message that you've reached your limit. What can you do?",
+        "options": [
+          "Create a new account so the limit resets",
+          "Wait until the limit resets, or continue with a simpler answer",
+          "Delete your old chats to make room"
+        ],
+        "correctIndex": 1,
+        "explanation": "All plans have a limit. If you hit it, you can wait or continue with a simpler answer. Old chats have nothing to do with the limit."
+      }
+    ],
+    "chatgpt-1-3": [
+      {
+        "question": "You need to fix three spelling mistakes in an email. Which model do you choose?",
+        "options": [
+          "The default",
+          "The biggest one, to be safe",
+          "It doesn't matter, they give the same result"
+        ],
+        "correctIndex": 0,
+        "explanation": "The default handles simple things quickly and well. The big models are slower and meant for hard things."
+      },
+      {
+        "question": "You got a thin answer on a hard analysis. What do you do?",
+        "options": [
+          "Switch down to a smaller model",
+          "Ask the same question again without changing anything",
+          "Switch up to a bigger model or a more thorough answer"
+        ],
+        "correctIndex": 2,
+        "explanation": "The rule of thumb: Stay on the default, and switch up when the answer is too thin."
+      },
+      {
+        "question": "Your colleague has a model in the menu that you don't have. You're on the same plan. Why?",
+        "options": [
+          "Your colleague paid extra for it",
+          "OpenAI rolls out the model menu in stages, so it can look different from account to account",
+          "Your account is broken"
+        ],
+        "correctIndex": 1,
+        "explanation": "The model menu looks different from account to account, because it's rolled out in stages. Your plan also decides which models you have."
+      }
+    ],
+    "chatgpt-1-4": [
+      {
+        "question": "Which file does ChatGPT have the hardest time reading correctly?",
+        "options": [
+          "A blurry scan of a handwritten page",
+          "A spreadsheet with clear column headings",
+          "A Word document with ordinary text"
+        ],
+        "correctIndex": 0,
+        "explanation": "ChatGPT reads worst what you yourself find hard to read. Handwriting and blurry scans are most often misread."
+      },
+      {
+        "question": "Why do you ask ChatGPT to show where in the file the answer is?",
+        "options": [
+          "So the answer gets longer",
+          "So ChatGPT remembers the file for next time",
+          "So you can look it up and see if it's right"
+        ],
+        "correctIndex": 2,
+        "explanation": "ChatGPT can read long documents inaccurately. An answer without a reference is a guess until you have seen the place."
+      },
+      {
+        "question": "You attached the standard contract yesterday. Where do you find it today?",
+        "options": [
+          "Under Plugins",
+          "In Library",
+          "It's been deleted, so you have to attach it again from your computer"
+        ],
+        "correctIndex": 1,
+        "explanation": "Files you have used are in Library. You can choose them from there with Add from library."
+      }
+    ],
+    "chatgpt-1-5": [
+      {
+        "question": "Which task is an image good for?",
+        "options": [
+          "Turning a photo of the whiteboard from a meeting into a list of decisions",
+          "Getting ChatGPT to guess who is in a picture",
+          "Getting ChatGPT to remember the image for next time"
+        ],
+        "correctIndex": 0,
+        "explanation": "Images are good for everything you would otherwise have to type out: a whiteboard, an error message or a chart."
+      },
+      {
+        "question": "ChatGPT has turned a photo of a handwritten whiteboard into a list. What do you check first?",
+        "options": [
+          "Whether the list is nicely formatted",
+          "Whether ChatGPT used the same words as you",
+          "Numbers and names, because handwriting and small numbers are most often misread"
+        ],
+        "correctIndex": 2,
+        "explanation": "Handwriting and small numbers are what ChatGPT most often misreads. Ask it to mark what it's unsure about, and check that yourself."
+      },
+      {
+        "question": "Which image should you not give ChatGPT?",
+        "options": [
+          "A screenshot of an error message in an app",
+          "A screenshot of the customer system with names and addresses",
+          "A chart of revenue per quarter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Don't take pictures of people, ID or screens with customer data. The rules are in Understand AI."
+      }
+    ],
+    "chatgpt-1-6": [
+      {
+        "question": "What belongs in your instructions to ChatGPT?",
+        "options": [
+          "What applies almost every time, for example your role and how long the answers should be",
+          "The names of your most important customers",
+          "The rules for one specific customer"
+        ],
+        "correctIndex": 0,
+        "explanation": "The instructions apply in all new chats. Write what applies almost every time, and what you would otherwise correct in every answer."
+      },
+      {
+        "question": "You want to put an important customer's name and agreement in your instructions. What do you do?",
+        "options": [
+          "Write it, so you don't have to repeat it",
+          "Write only the customer's name, not the agreement",
+          "Leave it out, because the instructions go with you into every chat"
+        ],
+        "correctIndex": 2,
+        "explanation": "Names and customer details don't belong in the instructions. What only applies to one customer goes in the prompt or in a project."
+      },
+      {
+        "question": "You've written your instructions. How do you check that they work?",
+        "options": [
+          "Ask ChatGPT if it has read them",
+          "Start a new chat and ask an ordinary question without explaining anything",
+          "Continue in an old chat"
+        ],
+        "correctIndex": 1,
+        "explanation": "The instructions apply to new chats. Ask an ordinary question, and see if the answer has the tone and length you asked for."
+      }
+    ],
+    "chatgpt-1-7": [
+      {
+        "question": "What is the difference between your instructions and what ChatGPT remembers?",
+        "options": [
+          "You write the instructions yourself. What ChatGPT remembers, it notes on its own from your chats",
+          "There is no difference",
+          "The instructions only apply to one chat"
+        ],
+        "correctIndex": 0,
+        "explanation": "You write the instructions. What ChatGPT remembers, it builds up on its own while you talk, so it can be wrong."
+      },
+      {
+        "question": "ChatGPT wrongly thinks you work in sales. What do you do?",
+        "options": [
+          "Write in every new chat that you don't work in sales",
+          "Delete everything ChatGPT remembers and start over",
+          "Find the detail in the summary and correct or delete it"
+        ],
+        "correctIndex": 2,
+        "explanation": "Fix the mistake where it is. Then you keep what's right and don't have to repeat yourself."
+      },
+      {
+        "question": "You deleted the chat where you mentioned a colleague in sales. Why might ChatGPT still think you work in sales?",
+        "options": [
+          "Because deleting takes a week",
+          "Because what it noted is in the summary and doesn't necessarily disappear with the chat",
+          "Because it reads your emails"
+        ],
+        "correctIndex": 1,
+        "explanation": "If you delete a chat, what ChatGPT remembered from it doesn't necessarily disappear. Delete the detail in the summary."
+      }
+    ],
+    "chatgpt-1-8": [
+      {
+        "question": "You turn off \"Improve the model for everyone\". What does that change?",
+        "options": [
+          "Your new chats won't be used to train OpenAI's models",
+          "Your chats are deleted",
+          "You may now paste in confidential customer data"
+        ],
+        "correctIndex": 0,
+        "explanation": "The setting decides whether your chats may be used for training. It deletes nothing and doesn't change what you may share."
+      },
+      {
+        "question": "A chat must not stay in your history afterwards. What do you choose?",
+        "options": [
+          "A regular chat that you delete afterwards",
+          "A chat in a project",
+          "A temporary chat"
+        ],
+        "correctIndex": 2,
+        "explanation": "A temporary chat isn't saved in your list, isn't used for training and doesn't remember anything for next time."
+      },
+      {
+        "question": "You've turned off training and are using a temporary chat. May you now paste in a customer's name and the amount in their agreement?",
+        "options": [
+          "Yes, now it won't be saved",
+          "No. The settings change what OpenAI does with the text, not what you may share",
+          "Yes, if you delete the chat afterwards"
+        ],
+        "correctIndex": 1,
+        "explanation": "Neither one gives you permission to share something you're not allowed to share. Remove names and numbers when the task can be done without them."
+      }
+    ]
+  }
+}

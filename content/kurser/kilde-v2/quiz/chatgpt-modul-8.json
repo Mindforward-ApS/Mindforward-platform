@@ -1,0 +1,37 @@
+{
+  "comment": "Quiz til ChatGPT modul 8 (Slutprojekt), skrevet af Claude 15. december 2026. Specifikationen siger 'ingen quiz', pensumkortet har quiz. Skrevet, så den kan bruges eller slettes. Skal læses af Nicholas.",
+  "lessons": {
+    "chatgpt-8-1": [
+      {
+        "question": "Hvilken opgave egner sig bedst til dit slutprojekt?",
+        "options": [
+          "En opgave, der kommer igen hver uge og tager mindst en halv time",
+          "En stor opgave, du kun skal løse én gang",
+          "En opgave med mange persondata, fordi den tager længst tid"
+        ],
+        "correctIndex": 0,
+        "explanation": "En opgave, der kommer igen, giver dig noget, du bruger hver uge. Persondata hører ikke hjemme i projektet."
+      },
+      {
+        "question": "Hvornår laver du en GPT eller en skill oven i projektet?",
+        "options": [
+          "Altid, det er en del af projektet",
+          "Når opgaven er ens hver gang",
+          "Kun når projektet har mere end fem filer"
+        ],
+        "correctIndex": 1,
+        "explanation": "Et projekt samler filer og instruktioner. Er opgaven ens hver gang, kan en GPT eller en skill gøre den hurtigere."
+      },
+      {
+        "question": "Hvorfor prøver du arbejdsgangen på tre rigtige opgaver?",
+        "options": [
+          "Fordi platformen kræver tre forsøg",
+          "For at se, om ChatGPT svarer det samme hver gang",
+          "For at finde det, du skal rette, før du stoler på den"
+        ],
+        "correctIndex": 2,
+        "explanation": "Første forsøg er sjældent perfekt. Tre rigtige opgaver viser, hvad der mangler, og hver rettelse gør arbejdsgangen bedre."
+      }
+    ]
+  }
+}

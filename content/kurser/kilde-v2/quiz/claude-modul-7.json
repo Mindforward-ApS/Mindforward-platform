@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz til Claude modul 7 (Claude Code). Tre spørgsmål pr. lektion om hvorfor og hvornår. Skrevet 15. december 2026 efter specifikationer/claude.md.",
+  "lessons": {
+    "claude-7-1": [
+      {
+        "question": "Hvad er Claude Code?",
+        "options": [
+          "Claude, der arbejder i en mappe med filer og kan skrive og køre små programmer",
+          "En særlig model, der kun forstår programmeringssprog",
+          "Et kursus i at lære at kode"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude Code arbejder med filer i en mappe og bygger små programmer. Du skal kunne beskrive og tjekke, ikke kode."
+      },
+      {
+        "question": "Hvilken opgave passer til Claude Code?",
+        "options": [
+          "At skrive et svar på en klage",
+          "At omdøbe 300 fakturaer, så hver hedder kundenavn og dato",
+          "At lave en præsentation til et kundemøde"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mange filer og noget, der skal ske igen. Det er der, et lille værktøj sparer tid."
+      },
+      {
+        "question": "Hvornår bliver du i den almindelige Claude?",
+        "options": [
+          "Når opgaven har mere end ti filer",
+          "Når du skal bruge et værktøj hver måned",
+          "Når opgaven er en tekst, et dokument eller en analyse"
+        ],
+        "correctIndex": 2,
+        "explanation": "Tekster, dokumenter og analyser klarer den almindelige Claude bedre og hurtigere."
+      }
+    ],
+    "claude-7-2": [
+      {
+        "question": "Hvad gør planlægning i Claude Code?",
+        "options": [
+          "Den viser, hvad Claude Code vil gøre, og ændrer intet",
+          "Den planlægger, hvornår værktøjet skal køre",
+          "Den sletter gamle filer, før arbejdet starter"
+        ],
+        "correctIndex": 0,
+        "explanation": "I planlægning ser du planen først. Du kan rette den, før en eneste fil bliver ændret."
+      },
+      {
+        "question": "Hvorfor lader du Claude Code arbejde på kopier?",
+        "options": [
+          "Fordi Claude Code ikke kan åbne originaler",
+          "Fordi kopier er hurtigere at arbejde med",
+          "Fordi du stadig har dine filer, hvis noget går galt"
+        ],
+        "correctIndex": 2,
+        "explanation": "Claude Code kan ændre og slette filer. Med kopier kan du prøve ting af uden at miste noget."
+      },
+      {
+        "question": "Hvad kan Claude Code, som den almindelige Claude ikke kan?",
+        "options": [
+          "Svare på dansk",
+          "Arbejde direkte i en mappe med mange filer og køre små programmer på dem",
+          "Lave præsentationer"
+        ],
+        "correctIndex": 1,
+        "explanation": "Claude Code arbejder i en mappe og kører programmer. Derfor skal du også bestemme, hvad den må."
+      }
+    ],
+    "claude-7-3": [
+      {
+        "question": "Hvad skal en god beskrivelse af et værktøj indeholde?",
+        "options": [
+          "Hvilket programmeringssprog Claude Code skal bruge",
+          "Hvad der skal ind, hvad der skal ud, et eksempel og hvordan du tjekker det",
+          "Hvor lang tid opgaven tager i hånden"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ind, ud og et eksempel viser, hvad du vil have. Tjekket viser, om du fik det."
+      },
+      {
+        "question": "Værktøjet skal omdøbe 300 filer. Hvad gør du først?",
+        "options": [
+          "Prøver det på tre filer",
+          "Kører det på alle 300 med det samme",
+          "Prøver det på originalerne"
+        ],
+        "correctIndex": 0,
+        "explanation": "Er der en fejl, finder du den i tre filer på et minut, og ingen andre filer er ramt."
+      },
+      {
+        "question": "Hvad beder du Claude forklare, når værktøjet er færdigt?",
+        "options": [
+          "Hver linje i koden",
+          "Hvor mange tokens det brugte",
+          "Hvad værktøjet gør, i almindeligt sprog"
+        ],
+        "correctIndex": 2,
+        "explanation": "Du skal kunne forklare værktøjet til en kollega og vide, hvad det gør med dine filer, også selvom du ikke kan læse koden."
+      }
+    ],
+    "claude-7-4": [
+      {
+        "question": "Hvad er CLAUDE.md til?",
+        "options": [
+          "At gemme dine adgangskoder ét sikkert sted",
+          "At skrive det, Claude Code skal vide hver gang, den arbejder i mappen",
+          "At lave en kopi af alle filerne i mappen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Claude Code læser filen, når den starter i mappen. Så slipper du for at forklare det samme hver gang."
+      },
+      {
+        "question": "Hvad hører hjemme i CLAUDE.md?",
+        "options": [
+          "Hvad mappen er til, hvad Claude Code ikke må røre, og hvordan du vil have tingene",
+          "En lang beskrivelse af hele virksomheden",
+          "En liste over kunderne med mails"
+        ],
+        "correctIndex": 0,
+        "explanation": "Kort og om mappen: formål, grænser og faste regler. Højst ti linjer."
+      },
+      {
+        "question": "Hvad må aldrig stå i CLAUDE.md?",
+        "options": [
+          "Hvilke filer den ikke må slette",
+          "Hvordan filnavnene skal se ud",
+          "Adgangskoder og persondata"
+        ],
+        "correctIndex": 2,
+        "explanation": "Filen ligger i mappen, og alle med adgang til mappen kan læse den. Hemmeligheder og persondata hører ikke hjemme der."
+      }
+    ]
+  }
+}

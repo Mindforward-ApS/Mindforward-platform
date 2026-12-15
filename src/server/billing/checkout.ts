@@ -26,7 +26,8 @@ export type CheckoutError =
   | "MIN_SEATS"
   | "BELOW_USED"
   | "INVALID_CVR"
-  | "TRIAL_USED";
+  | "TRIAL_USED"
+  | "CONTACT_SALES";
 
 export type CheckoutResult = { ok: true; url: string } | { ok: false; error: CheckoutError };
 
@@ -165,7 +166,9 @@ export async function startB2BCheckout(
   if (org.type !== "BUSINESS") return { ok: false, error: "NOT_BUSINESS" };
   const plan = getPlan(args.planKey);
   // Server-side minimum regardless of the UI (docs/07 § 4.2).
-  if (!Number.isInteger(args.seats) || args.seats < Math.max(plan.minSeats, billingRules.b2bMinSeats) || args.seats > 500) return { ok: false, error: "MIN_SEATS" };
+  if (!Number.isInteger(args.seats) || args.seats < Math.max(plan.minSeats, billingRules.b2bMinSeats)) return { ok: false, error: "MIN_SEATS" };
+  // Over 25 licences: a solution we agree on together, not an online purchase (Marco 2026-12-11).
+  if (args.seats > billingRules.b2bMaxSeats) return { ok: false, error: "CONTACT_SALES" };
   if (args.seats < (await seatUsage(deps.db, org.id, nowOf(deps)))) return { ok: false, error: "BELOW_USED" };
   const limited = await consumeRateLimit(deps.db, `checkout:${org.id}`, CHECKOUT_RATE_LIMIT);
   if (!limited.allowed) return { ok: false, error: "RATE_LIMITED" };
@@ -210,6 +213,35 @@ export async function startB2BCheckout(
   }
   if (!session.url) throw new Error("Stripe returned a checkout session without url");
   await writeAudit(deps.db, { action: "CHECKOUT_STARTED", actorUserId: args.user.id, organizationId: org.id, targetType: "checkout_session", targetId: session.id, metadata: { planKey: plan.key, seats: args.seats } });
+  return { ok: true, url: session.url };
+}
+
+/** "Tilføj kort" (Marco 2026-12-11): Stripe Checkout in setup mode saves a new card on the customer; the webhook makes it
+ *  the default card for future payments. Stripe handles the card number, so it never touches our servers. */
+export async function startAddCard(
+  deps: BillingDeps,
+  args: { organizationId: string; user: { id: string; email: string }; returnPath: string },
+): Promise<CheckoutResult> {
+  const org = await deps.db.organization.findUniqueOrThrow({ where: { id: args.organizationId } });
+  const limited = await consumeRateLimit(deps.db, `checkout:${org.id}`, CHECKOUT_RATE_LIMIT);
+  if (!limited.allowed) return { ok: false, error: "RATE_LIMITED" };
+  const customer = await ensureCustomer(deps, org, org.billingEmail ?? args.user.email);
+  const app = deps.env.APP_URL;
+  const session = await deps.stripe.checkout.sessions.create(
+    {
+      mode: "setup",
+      ui_mode: "hosted_page",
+      currency: "dkk",
+      customer,
+      locale: "da",
+      metadata: { organizationId: org.id, purpose: "add_card" },
+      success_url: `${app}${args.returnPath}${args.returnPath.includes("?") ? "&" : "?"}kort=tilfoejet`,
+      cancel_url: `${app}${args.returnPath}`,
+    },
+    { idempotencyKey: `add-card:${org.id}:${randomUUID()}` },
+  );
+  if (!session.url) throw new Error("Stripe returned a checkout session without url");
+  await writeAudit(deps.db, { action: "CHECKOUT_STARTED", actorUserId: args.user.id, organizationId: org.id, targetType: "checkout_session", targetId: session.id, metadata: { purpose: "add_card" } });
   return { ok: true, url: session.url };
 }
 

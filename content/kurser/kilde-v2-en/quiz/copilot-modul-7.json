@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz for Copilot module 7 (Cowork), written by Claude on December 15, 2026, based on specifikationer/copilot.md. Tests why and when, not where the buttons are. To be reviewed by Nicholas.",
+  "lessons": {
+    "copilot-7-1": [
+      {
+        "question": "What is the difference between chat and Cowork?",
+        "options": [
+          "Chat answers, and you do the rest. Cowork completes the task in several steps and delivers the result",
+          "Chat is for text, and Cowork is for numbers",
+          "There is no difference. Cowork is just faster"
+        ],
+        "correctIndex": 0,
+        "explanation": "In chat, you get an answer that you work on further yourself. Cowork works in steps and delivers a finished result."
+      },
+      {
+        "question": "What does it cost to use Cowork?",
+        "options": [
+          "Nothing, once you have a license",
+          "Cowork requires a license and is billed by usage",
+          "It only costs something if the task fails"
+        ],
+        "correctIndex": 1,
+        "explanation": "Cowork requires a license and is billed by usage. That's why the task has to be worth paying for."
+      },
+      {
+        "question": "Who can set a limit on how much Cowork may use?",
+        "options": [
+          "Only Microsoft",
+          "Each employee individually",
+          "IT at your company"
+        ],
+        "correctIndex": 2,
+        "explanation": "Your company pays for the usage, and IT may have set a limit."
+      }
+    ],
+    "copilot-7-2": [
+      {
+        "question": "Which four things should a task for Cowork include?",
+        "options": [
+          "The goal, what it may use, where it should stop and ask, and what it must not do",
+          "A heading, a deadline, a recipient, and a greeting",
+          "As many details as possible about everything that could happen"
+        ],
+        "correctIndex": 0,
+        "explanation": "With those four things, Cowork knows what to achieve, what it has to work with, and where the limits are."
+      },
+      {
+        "question": "Cowork has written a status update that will go to customers. What should happen to it?",
+        "options": [
+          "Cowork sends it as soon as it's done",
+          "It has to go through you first, for example as a draft",
+          "It is sent to IT for approval"
+        ],
+        "correctIndex": 1,
+        "explanation": "Anything that goes to other people has to go through you first. Let Cowork save it as a draft."
+      },
+      {
+        "question": "Why does a stopping point save money?",
+        "options": [
+          "Because Cowork is free while it's paused",
+          "Because tasks with stopping points are billed at a lower rate",
+          "Because Cowork stops before it spends usage on work in the wrong direction"
+        ],
+        "correctIndex": 2,
+        "explanation": "If Cowork stops and shows you the result along the way, you catch mistakes before it spends usage on the rest."
+      }
+    ],
+    "copilot-7-3": [
+      {
+        "question": "Cowork needs your yes for the next step. What do you do first?",
+        "options": [
+          "Approve right away so it can keep working",
+          "Read what it wants to do, and why",
+          "Pause the task"
+        ],
+        "correctIndex": 1,
+        "explanation": "Read what you're saying yes to. Approve only what you would have done yourself."
+      },
+      {
+        "question": "Cowork is working, and something looks wrong. What do you do?",
+        "options": [
+          "Pause the task and see what has happened",
+          "Let it finish and fix things afterward",
+          "Start a new task from scratch"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pause stops the task so you can see what it has done. Afterward, you can resume it."
+      },
+      {
+        "question": "Where do you see what Cowork has changed?",
+        "options": [
+          "In the task's plan",
+          "In your inbox",
+          "In the list of changes"
+        ],
+        "correctIndex": 2,
+        "explanation": "The plan shows what Cowork is going to do. The list of changes shows what it has done, and that's where you undo things."
+      }
+    ],
+    "copilot-7-4": [
+      {
+        "question": "Where can a hidden instruction to Copilot be hiding?",
+        "options": [
+          "Only in files you wrote yourself",
+          "In an email or a document, for example in white or very small text",
+          "Only in Copilot's own settings"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot reads everything in an email or a document, including text you can't see. That's where a hidden instruction hides."
+      },
+      {
+        "question": "You asked Cowork to clean up your inbox. Now it wants to send a file to an address you don't know. What is that a sign of?",
+        "options": [
+          "That it has found a better way to do the task",
+          "That the cleanup is finished",
+          "That an email may be trying to control Copilot"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot wants to do something you didn't ask for, and it wants to send something outside the company. Those are two of the three signs."
+      },
+      {
+        "question": "You discover a hidden instruction. What do you do?",
+        "options": [
+          "Reject the request, stop the task, and tell IT",
+          "Approve it, but keep an eye on what happens",
+          "Delete the email and continue the task"
+        ],
+        "correctIndex": 0,
+        "explanation": "Don't approve, stop the task, and tell IT. IT can find out whether other people got the same email."
+      }
+    ]
+  }
+}

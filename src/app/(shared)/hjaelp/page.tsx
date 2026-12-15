@@ -3,17 +3,19 @@ import { Stage } from "@/components/courses/course-ui";
 import { ArticleCard, SupportCard, teaser } from "@/components/marketing/help";
 import { Icon } from "@/components/ui/icons";
 import { Hjaelp } from "@/components/platform/hjaelp/Hjaelp";
-import { Button } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { lightButton } from "@/components/ui/family";
+import { format } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
-import { excerpt, helpArticleUrl, helpIndex } from "@/server/support/help";
+import { db } from "@/server/db";
+import { helpArticleUrl, helpIndex } from "@/server/support/help";
+import { getT } from "@/server/i18n/locale";
 
 // Help center (docs/08 § 5). Signed out: the public article list + full-text search (?q=), no personal data.
 // Signed in: the platform Hjælpecenter (Marco 2026-11-30) inside the app frame, fed by the same articles; the top
 // bar's search lands here with ?q= as the starting query.
 
 async function Results({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
-  const t = getMessages().support.help;
+  const t = (await getT()).support.help;
   const raw = (await searchParams).q;
   const q = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 200) ?? "";
   if (!q) return null;
@@ -22,7 +24,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string | 
     <section className="flex max-w-read flex-col gap-4" data-testid="help-results">
       <h2 className="text-title-3 text-ink">{format(t.results, { q })}</h2>
       {hits.length === 0 && (
-        <p className="rounded-lg border border-dashed border-line bg-surface px-6 py-8 text-center text-body-sm text-ink-muted">{t.noResults}</p>
+        <p className="rounded-[10px] border border-dashed border-[#e6e6e9] bg-white px-6 py-8 text-center text-body-sm text-[#141416]/60">{t.noResults}</p>
       )}
       <ul className="flex flex-col gap-3">
         {hits.map((h) => (
@@ -33,8 +35,8 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string | 
   );
 }
 
-function SearchForm({ defaultValue }: { defaultValue?: string }) {
-  const t = getMessages().support.help;
+async function SearchForm({ defaultValue }: { defaultValue?: string }) {
+  const t = (await getT()).support.help;
   return (
     <form action="/hjaelp" method="get" role="search" className="flex flex-col gap-2">
       <label htmlFor="help-q" className="text-label text-web-white">
@@ -50,12 +52,12 @@ function SearchForm({ defaultValue }: { defaultValue?: string }) {
             maxLength={200}
             defaultValue={defaultValue}
             placeholder={t.searchPlaceholder}
-            className="h-12 w-full rounded-sm border border-line-strong bg-surface pr-3 pl-11 text-body text-ink shadow-xs transition-[border-color,box-shadow] duration-[120ms] placeholder:text-ink-subtle focus:border-accent focus:shadow-ring focus:outline-none"
+            className="h-12 w-full rounded-[8px] border border-[#e6e6e9] bg-white pr-3 pl-11 text-body text-[#141416] transition-[border-color,box-shadow] duration-[120ms] placeholder:text-[#141416]/45 focus:border-[#141416]/40 focus:outline-none"
           />
         </span>
-        <Button type="submit" size="lg">
+        <button type="submit" className={lightButton("lg")}>
           {t.searchButton}
-        </Button>
+        </button>
       </div>
     </form>
   );
@@ -66,26 +68,23 @@ async function Search({ searchParams }: { searchParams: Promise<{ q?: string | s
   return <SearchForm defaultValue={(Array.isArray(raw) ? raw[0] : raw)?.slice(0, 200)} />;
 }
 
-// No certificates in the platform yet, so that article stays out of the signed-in lists.
-const HIDDEN_IN_APP = new Set(["certifikat"]);
-
 async function Gate({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
   const ctx = await getAuthContext();
   if (!ctx) return <PublicHelp sp={sp} />;
   const raw = (await sp).q;
   const q = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 200) ?? "";
-  const articles = helpIndex()
-    .all()
-    .filter((a) => !HIDDEN_IN_APP.has(a.slug))
-    .map((a) => ({ slug: a.slug, title: a.title, excerpt: excerpt(a.body), keywords: a.keywords }));
+  // Employees in a company get no subscription help (Marco 2026-12-10).
+  const orgId = ctx.session.activeOrganizationId;
+  const m = orgId ? await db().membership.findFirst({ where: { userId: ctx.user.id, organizationId: orgId, deactivatedAt: null }, select: { role: true, organization: { select: { type: true } } } }) : null;
+  const employee = m?.organization.type === "BUSINESS" && m.role === "LEARNER";
   return (
     <div data-pf-cream>
-      <Hjaelp articles={articles} initialQuery={q} />
+      <Hjaelp initialQuery={q} employee={employee} />
     </div>
   );
 }
 
-export default function HelpCenterPage(props: PageProps<"/hjaelp">) {
+export default async function HelpCenterPage(props: PageProps<"/hjaelp">) {
   const sp = props.searchParams as Promise<{ q?: string | string[] }>;
   return (
     <Suspense>
@@ -94,9 +93,9 @@ export default function HelpCenterPage(props: PageProps<"/hjaelp">) {
   );
 }
 
-function PublicHelp({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
-  const t = getMessages().support.help;
-  const m = getMessages().marketing.help;
+async function PublicHelp({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
+  const t = (await getT()).support.help;
+  const m = (await getT()).marketing.help;
   const articles = helpIndex().all();
   return (
     <main className="flex flex-1 flex-col">
@@ -105,7 +104,7 @@ function PublicHelp({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
         <Stage>
           <div className="flex max-w-read flex-col gap-6">
             <div className="flex flex-col gap-3">
-              <p className="text-overline text-web-coral uppercase">{m.eyebrow}</p>
+              <p className="text-overline text-web-stage-text uppercase">{m.eyebrow}</p>
               <h1 className="text-title-1 text-web-white sm:text-display">{t.title}</h1>
               <p className="text-body-lg text-web-stage-text">{t.intro}</p>
             </div>

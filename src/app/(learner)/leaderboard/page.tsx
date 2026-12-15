@@ -5,8 +5,11 @@ import { LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { Leaderboard } from "@/components/platform/leaderboard/Leaderboard";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
+import { getT } from "@/server/i18n/locale";
 
-export const metadata: Metadata = { title: "Leaderboard" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT()).pages.meta.leaderboard };
+}
 
 // Leaderboard (Marco 2026-11-30): example ranking until there is a points backend.
 async function Content() {

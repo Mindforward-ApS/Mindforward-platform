@@ -1,0 +1,101 @@
+{
+  "comment": "Quiz til Claude modul 5 (Skills og plugins). Tre spørgsmål pr. lektion om hvorfor og hvornår. Skrevet 15. december 2026 efter specifikationer/claude.md.",
+  "lessons": {
+    "claude-5-1": [
+      {
+        "question": "Hvad tester du din skill med?",
+        "options": [
+          "Den opgave, du byggede den ud fra, fem gange",
+          "Tre nye opgaver og én, den ikke skal bruges til",
+          "Kun de opgaver, kollegerne har klaget over"
+        ],
+        "correctIndex": 1,
+        "explanation": "Den første opgave virker altid. Nye opgaver viser, om den holder, og den forkerte opgave viser, om den ved, hvornår den skal sige fra."
+      },
+      {
+        "question": "Én test gik galt, fordi skillen lovede en rabat. Hvad retter du?",
+        "options": [
+          "Det trin, der skriver svaret, så det siger, at den ikke må love kompensation",
+          "Hele skillen, så den er helt ny",
+          "Ingenting, det var kun én test"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ret det ene trin, der gik galt. Retter du det hele, ved du ikke, hvad der hjalp."
+      },
+      {
+        "question": "Hvornår er din skill klar til at blive delt?",
+        "options": [
+          "Når den har virket én gang",
+          "Når den har en lang beskrivelse",
+          "Når den har klaret nye testopgaver og sagt fra over for en opgave, den ikke skal løse"
+        ],
+        "correctIndex": 2,
+        "explanation": "Kollegerne bruger den på alle mulige opgaver. Den skal holde på flere end den første og kende sine grænser."
+      }
+    ],
+    "claude-5-2": [
+      {
+        "question": "Hvad indeholder et plugin til teamet?",
+        "options": [
+          "Teamets mails og filer",
+          "De skills og forbindelser, teamet bruger",
+          "En liste over teamets medlemmer"
+        ],
+        "correctIndex": 1,
+        "explanation": "Et plugin er en pakke med skills og forbindelser. En ny kollega får det hele med én installation."
+      },
+      {
+        "question": "Kundeservice skal læse mails i deres plugin. Hvordan sætter du mailforbindelsen op?",
+        "options": [
+          "Så den kan alt, så ingen skal spørge om lov",
+          "Så den slet ikke kan bruges",
+          "Så den kan læse, og alt, der sender, skal spørge først"
+        ],
+        "correctIndex": 2,
+        "explanation": "Giv mindst mulig adgang. Det, der sender noget til andre, skal forbi et menneske."
+      },
+      {
+        "question": "Du har bygget et plugin og vil give det til hele afdelingen. Hvad skal der til?",
+        "options": [
+          "En arbejdskonto på Team eller Enterprise",
+          "At du sender et skærmbillede af det",
+          "At alle bygger det samme plugin selv"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pluginet ligger på din egen konto. Deling med bestemte personer eller hele organisationen kræver Team eller Enterprise."
+      }
+    ],
+    "claude-5-3": [
+      {
+        "question": "Hvem bør eje en skill, som hele teamet bruger?",
+        "options": [
+          "Alle i teamet i fællesskab",
+          "Én bestemt person",
+          "Den, der sidst har brugt den"
+        ],
+        "correctIndex": 1,
+        "explanation": "Står der alle, står der ingen. Én ejer sørger for, at den bliver rettet."
+      },
+      {
+        "question": "Hvornår skal en skill til tilbud tjekkes?",
+        "options": [
+          "Når der kommer en ny prisliste og på en fast dato, fx hvert kvartal",
+          "Kun når en kunde klager",
+          "Aldrig, når den først virker"
+        ],
+        "correctIndex": 0,
+        "explanation": "Skillen bygger på prislisten. Ændres den, er skillen forældet, til nogen retter den."
+      },
+      {
+        "question": "En kollega finder en fejl i en delt skill. Hvad er det bedste?",
+        "options": [
+          "At kollegaen retter sin egen kopi",
+          "At kollegaen holder op med at bruge den",
+          "At kollegaen melder den det faste sted, så ejeren retter den for alle"
+        ],
+        "correctIndex": 2,
+        "explanation": "Når fejl meldes ét sted, bliver de rettet én gang for alle, i stedet for at hver person har sin egen udgave."
+      }
+    ]
+  }
+}

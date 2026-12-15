@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz for ChatGPT module 7 (Codex), written by Claude on December 15, 2026 from the lessons in kilde-v2/chatgpt/chatgpt-modul-7-codex.md and the specification's 'Quiz tests'. To be read by Nicholas.",
+  "lessons": {
+    "chatgpt-7-1": [
+      {
+        "question": "Which four parts should a task for Codex have?",
+        "options": [
+          "Goal, context, limits and done when",
+          "Role, tone, length and format",
+          "Model, folder, time and recipient"
+        ],
+        "correctIndex": 0,
+        "explanation": "Goal says what should be different. Context points to the files. Limits say what it must not touch. Done when says how you see that it works."
+      },
+      {
+        "question": "Which part is most often missing in a task for Codex?",
+        "options": [
+          "The goal",
+          "Done when",
+          "Which folder it's about"
+        ],
+        "correctIndex": 1,
+        "explanation": "Without \"done when\", Codex doesn't know when to stop, and you don't know what to check."
+      },
+      {
+        "question": "You need a presentation for management. What do you use?",
+        "options": [
+          "Codex, because it can make files",
+          "Codex, because the presentation has to be in a folder",
+          "Work, because it's a document and not a tool"
+        ],
+        "correctIndex": 2,
+        "explanation": "Codex is for things that have to happen to many files, and for small tools. You make documents and presentations in Work."
+      }
+    ],
+    "chatgpt-7-2": [
+      {
+        "question": "When do you ask Codex for a plan first?",
+        "options": [
+          "Always, even for small tasks",
+          "When the task is big, unclear or hard to describe",
+          "Only when Codex suggests it"
+        ],
+        "correctIndex": 1,
+        "explanation": "A plan helps with big and unclear tasks. A small, clear task doesn't need one."
+      },
+      {
+        "question": "What do you look for when you read Codex's plan?",
+        "options": [
+          "Guesses, things you didn't ask for, and things that are missing",
+          "Whether the plan is written in nice language",
+          "Whether the plan has at least five steps"
+        ],
+        "correctIndex": 0,
+        "explanation": "Read the plan like an order: Is anything missing, does it do more than you asked, and is it guessing anywhere?"
+      },
+      {
+        "question": "The plan says: \"I assume dates like 03-11-2026 are month-day-year.\" What do you do?",
+        "options": [
+          "Let it start, it probably knows best",
+          "Delete the plan and write the task again from scratch",
+          "Correct the guess before it starts"
+        ],
+        "correctIndex": 2,
+        "explanation": "\"I assume\" is a guess. Correct it in the plan before a single file is changed."
+      }
+    ],
+    "chatgpt-7-3": [
+      {
+        "question": "Why do you give Codex a copy of the folder the first time?",
+        "options": [
+          "Because Codex can only read copies",
+          "So the originals are untouched if something goes wrong",
+          "Because copies take up less space"
+        ],
+        "correctIndex": 1,
+        "explanation": "Codex can change and delete files. Work on copies until you have seen it do the task right."
+      },
+      {
+        "question": "How much access do you give Codex to rename the invoices?",
+        "options": [
+          "Full access, so it doesn't have to ask",
+          "Read only",
+          "Write in the work folder"
+        ],
+        "correctIndex": 2,
+        "explanation": "It needs to be able to rename the files in the folder, but nothing more. Read only is too little, and full access is more than the task needs."
+      },
+      {
+        "question": "When should Codex ask you first?",
+        "options": [
+          "Before it does anything outside the folder or on the internet",
+          "Before every single file it renames",
+          "Never, once it has started"
+        ],
+        "correctIndex": 0,
+        "explanation": "Inside the folder, it may work. Anything outside the folder or on the internet has to go past you."
+      }
+    ],
+    "chatgpt-7-4": [
+      {
+        "question": "Your tool will rename 300 invoices. How many do you try it on first?",
+        "options": [
+          "All 300, so you see everything at once",
+          "Three",
+          "None, Codex tests on its own"
+        ],
+        "correctIndex": 1,
+        "explanation": "Try it on three files before you run it on 300. If there's a mistake, it hits three files and not all of them."
+      },
+      {
+        "question": "What should a good message about a mistake include?",
+        "options": [
+          "What you saw, what you expected, and which file it's about",
+          "\"It doesn't work, try again\"",
+          "A new task written from scratch"
+        ],
+        "correctIndex": 0,
+        "explanation": "\"It doesn't work\" gives Codex nothing to go on. A specific example and what you expected make the mistake easy to find."
+      },
+      {
+        "question": "You don't read code. What do you ask Codex for, so you can judge the tool yourself?",
+        "options": [
+          "To write the code shorter",
+          "To use a different programming language",
+          "To explain what the tool does, step by step, in plain language"
+        ],
+        "correctIndex": 2,
+        "explanation": "An explanation without code lets you see whether the tool does what you asked."
+      }
+    ],
+    "chatgpt-7-5": [
+      {
+        "question": "What can Codex check for you?",
+        "options": [
+          "Try out the tool, say what can go wrong, and review its own work",
+          "Only whether the code is nicely written",
+          "Nothing, you have to do that yourself"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ask for those three things every time. Then Codex finds mistakes you can't see in the code yourself."
+      },
+      {
+        "question": "What do you check yourself when Codex is done?",
+        "options": [
+          "The code, line by line",
+          "Five random files, to see if the result is right",
+          "Nothing, if Codex says it works"
+        ],
+        "correctIndex": 1,
+        "explanation": "A spot check of five random files catches the mistakes that Codex's own review doesn't show."
+      },
+      {
+        "question": "Codex says \"It works\". Why isn't that enough?",
+        "options": [
+          "Because Codex is always wrong",
+          "Because you have to be able to read the code yourself",
+          "Because it only means the tool ran, not that the result is right"
+        ],
+        "correctIndex": 2,
+        "explanation": "A tool can run without errors and still give the wrong names. Ask to see the result, and do a spot check yourself."
+      }
+    ],
+    "chatgpt-7-6": [
+      {
+        "question": "When does a message belong in AGENTS.md?",
+        "options": [
+          "When it has worked twice",
+          "The first time you write it",
+          "When the task is done and won't be done again"
+        ],
+        "correctIndex": 0,
+        "explanation": "If you have written the same thing twice and it worked, save it in the file. Then Codex reads it on its own."
+      },
+      {
+        "question": "What must never be in AGENTS.md?",
+        "options": [
+          "What the folder is for",
+          "Passwords and personal data",
+          "What Codex must not touch"
+        ],
+        "correctIndex": 1,
+        "explanation": "The file is in the folder and is read every time. Passwords and personal data don't belong there."
+      },
+      {
+        "question": "When do you add a new rule to the file?",
+        "options": [
+          "Every time you start a new task",
+          "When the file is under ten lines",
+          "When the same mistake happens a second time"
+        ],
+        "correctIndex": 2,
+        "explanation": "The first time, you fix the mistake in the task. If it happens again, it becomes a rule in the file. That keeps the file short."
+      }
+    ]
+  }
+}

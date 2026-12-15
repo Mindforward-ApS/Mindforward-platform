@@ -1,0 +1,69 @@
+{
+  "comment": "Quiz for Understand AI, module 3. Reused and improved from kilde/quiz/forstaa-ai.json (December 9, 2026), rewritten December 15, 2026: questions about why and when, explanations without 'The lesson says'. To be reviewed by Nicholas.",
+  "lessons": {
+    "forstaa-ai-3-1": [
+      {
+        "question": "AI writes: \"According to section 14 of the Transport Act, you must pay compensation.\" What do you do?",
+        "options": [
+          "Find the section yourself. If you cannot find it, do not use it.",
+          "Use it, because AI rarely makes up laws.",
+          "Ask AI to confirm that the section exists, and then use it."
+        ],
+        "correctIndex": 0,
+        "explanation": "AI often makes up sources such as legal sections and laws, and it readily confirms its own mistakes. Find the source yourself."
+      },
+      {
+        "question": "AI has calculated an order total for you. What is the best next step?",
+        "options": [
+          "Trust the number, because computers calculate correctly.",
+          "Check the math, or ask AI to show the calculation step by step.",
+          "Round the number so small mistakes do not matter."
+        ],
+        "correctIndex": 1,
+        "explanation": "A language model calculates the way it writes. 14 parcels at DKK 89 each can become DKK 1,146, even though the correct answer is DKK 1,246."
+      },
+      {
+        "question": "Which line in the prompt makes AI guess less often?",
+        "options": [
+          "\"Answer as briefly and precisely as possible.\"",
+          "\"Be completely sure of your answer before you write it.\"",
+          "\"Write 'missing' if the information is not there.\""
+        ],
+        "correctIndex": 2,
+        "explanation": "When AI is allowed to write \"missing\", it does not have to fill the gap. Then it guesses less often, and you can see where to look."
+      }
+    ],
+    "forstaa-ai-3-2": [
+      {
+        "question": "You ask AI to check its own draft. Which prompt works best?",
+        "options": [
+          "\"Is this good enough to send to the customer?\"",
+          "\"Check the draft against these four requirements, and quote every failure.\"",
+          "\"Fix all the mistakes you can find in the draft.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "Without requirements, AI almost always says yes. Give it specific requirements, and ask it to quote the spot that does not meet them."
+      },
+      {
+        "question": "AI has reviewed your quote and says all the prices are correct. What do you do?",
+        "options": [
+          "Check the prices against the price list yourself before you send it.",
+          "Send the quote, because AI has approved it.",
+          "Ask AI to check one more time, and then send it."
+        ],
+        "correctIndex": 0,
+        "explanation": "AI's review is a help, not an approval. You check facts and promises against the source yourself, because your name is on it."
+      },
+      {
+        "question": "The draft promises the customer a discount nobody has decided on. Which item on the checklist catches that?",
+        "options": [
+          "Tone.",
+          "Confidential information.",
+          "Promises."
+        ],
+        "correctIndex": 2,
+        "explanation": "Under \"Promises\", you check whether the text promises something nobody has decided on: a discount, a deadline or compensation."
+      }
+    ]
+  }
+}

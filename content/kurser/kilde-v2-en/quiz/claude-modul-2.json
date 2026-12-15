@@ -1,0 +1,325 @@
+{
+  "comment": "Quiz for the Claude course, module 2 (Features). Written by Claude on December 15, 2026, based on the specification (claude.md) and the lessons in kilde-v2/claude/claude-modul-2-funktioner.md. Three questions per lesson about why and when. To be reviewed by Nicholas.",
+  "lessons": {
+    "claude-2-1": [
+      {
+        "question": "You need three ideas for a subject line. How much should Claude think?",
+        "options": [
+          "A little. A fast answer is enough for something simple",
+          "As much as possible, so the ideas are as good as they can be",
+          "It does not matter for a short answer"
+        ],
+        "correctIndex": 0,
+        "explanation": "If a skilled colleague could answer right away, a fast answer is enough. A thorough answer takes longer and uses more of your usage."
+      },
+      {
+        "question": "When do you choose a thorough answer?",
+        "options": [
+          "When you are in a hurry",
+          "When the task is something you would spend time on yourself, for example comparing two quotes",
+          "When you write to a colleague"
+        ],
+        "correctIndex": 1,
+        "explanation": "Thorough is for comparing, finding mistakes, working through numbers, or reading something long."
+      },
+      {
+        "question": "What is the difference between choosing a model and choosing how thoroughly Claude answers?",
+        "options": [
+          "There is no difference",
+          "The model decides the language, and thoroughness decides the length",
+          "The model is who answers. Thoroughness is how much it thinks before it answers"
+        ],
+        "correctIndex": 2,
+        "explanation": "You choose both in the same menu, but they control two different things."
+      }
+    ],
+    "claude-2-2": [
+      {
+        "question": "You wrote instructions in a project about one customer. Where do they apply?",
+        "options": [
+          "Only in the threads in that project",
+          "In all your chats",
+          "Only in the first thread"
+        ],
+        "correctIndex": 0,
+        "explanation": "A project's instructions apply only inside the project. Your own instructions apply everywhere."
+      },
+      {
+        "question": "When does it make sense to create a project?",
+        "options": [
+          "For every new email",
+          "When the task comes back, uses the same files, or needs specific rules. At least two of the three",
+          "Only when you work with other people"
+        ],
+        "correctIndex": 1,
+        "explanation": "Two out of three: it comes back, it uses the same files, it needs specific rules. A single email does not need a project."
+      },
+      {
+        "question": "You need a customer's FAQ in every reply to that customer. Where do you put it?",
+        "options": [
+          "You attach it in every new chat",
+          "In your own instructions",
+          "In the customer's project, so every thread in the project can use it"
+        ],
+        "correctIndex": 2,
+        "explanation": "Every thread in a project can use the project's files. Then you do not have to attach them every time."
+      }
+    ],
+    "claude-2-3": [
+      {
+        "question": "What does a connector do?",
+        "options": [
+          "It gives Claude access to another app, for example your email or calendar",
+          "It shares your chats with colleagues",
+          "It makes Claude faster"
+        ],
+        "correctIndex": 0,
+        "explanation": "A connector lets Claude find and use what you would otherwise have to copy in."
+      },
+      {
+        "question": "Which tool in an email connector should you set to always ask?",
+        "options": [
+          "Search emails",
+          "Send email",
+          "Read emails"
+        ],
+        "correctIndex": 1,
+        "explanation": "Anything that sends or changes something should go through you. You cannot take back a sent email. Reading does not change anything."
+      },
+      {
+        "question": "You are on a work account and cannot find the connector to your company's file drive. Why?",
+        "options": [
+          "Connectors are only available on personal accounts",
+          "You have to turn off training first",
+          "An admin decides which connectors are allowed"
+        ],
+        "correctIndex": 2,
+        "explanation": "On Team and Enterprise, an admin controls the connectors. Ask IT."
+      }
+    ],
+    "claude-2-4": [
+      {
+        "question": "When is a task ready to become a skill?",
+        "options": [
+          "When you have done it the same way at least three times",
+          "The first time you do it",
+          "When it is too hard for an ordinary prompt"
+        ],
+        "correctIndex": 0,
+        "explanation": "A skill saves a way of working. It should first prove that it works a few times."
+      },
+      {
+        "question": "What is the fastest way to a skill?",
+        "options": [
+          "Writing it from scratch in an empty file",
+          "Doing the task well in a chat and asking Claude to make a skill from it",
+          "Copying a colleague's prompt"
+        ],
+        "correctIndex": 1,
+        "explanation": "When the task is done well, Claude already knows how to do it. Then it can write the skill."
+      },
+      {
+        "question": "What must never be in a skill?",
+        "options": [
+          "The steps",
+          "What the result should look like",
+          "Customer names and confidential numbers"
+        ],
+        "correctIndex": 2,
+        "explanation": "A skill gets reused, for many customers and maybe by many colleagues. Names and confidential numbers do not belong in it."
+      }
+    ],
+    "claude-2-5": [
+      {
+        "question": "You want to be sure your skill gets used. What do you do?",
+        "options": [
+          "Choose it yourself with a slash in the message box or in the + menu",
+          "Write the prompt again from scratch",
+          "Wait for Claude to find it"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude can find a skill on its own when the task fits. If you choose it yourself, you know it gets used."
+      },
+      {
+        "question": "Why should you check that Claude actually used the skill?",
+        "options": [
+          "Because skills only work once",
+          "So you know the answer follows your way of working and is not just an ordinary answer",
+          "Because otherwise Claude deletes it"
+        ],
+        "correctIndex": 1,
+        "explanation": "Claude shows when it uses a skill. Check that the answer follows the steps."
+      },
+      {
+        "question": "A skill comes with a plugin labeled Community. What does that mean?",
+        "options": [
+          "Anthropic made it",
+          "It is only for your own team",
+          "Other users made it, so you read what it does before you use it"
+        ],
+        "correctIndex": 2,
+        "explanation": "Verified has been checked. Community is made by other users. Check who is behind it."
+      }
+    ],
+    "claude-2-6": [
+      {
+        "question": "What is the difference between a connector, a skill, and a plugin?",
+        "options": [
+          "A connector gives access, a skill is a way of working, and a plugin is a package with both",
+          "They are three names for the same thing",
+          "A plugin is a connector to email, and a skill is a connector to a calendar"
+        ],
+        "correctIndex": 0,
+        "explanation": "A plugin bundles skills and connectors for one purpose, so you get the whole setup with one install."
+      },
+      {
+        "question": "What do you check before you install a plugin?",
+        "options": [
+          "Only whether it is free",
+          "Who is behind it, what it contains, and what it gets access to",
+          "Whether it has a lot of skills"
+        ],
+        "correctIndex": 1,
+        "explanation": "Label, contents, and access. A plugin can get access to your email and your company's files."
+      },
+      {
+        "question": "You are on Team and cannot install a plugin. Why?",
+        "options": [
+          "Plugins only work on Free",
+          "You have to build a skill first",
+          "An owner decides which plugins members can add"
+        ],
+        "correctIndex": 2,
+        "explanation": "On Team and Enterprise, an owner controls which plugins can be added. Ask IT."
+      }
+    ],
+    "claude-2-7": [
+      {
+        "question": "When should an answer be an artifact?",
+        "options": [
+          "When you will use it again or pass it on",
+          "When the answer is longer than five lines",
+          "Always, so you do not lose anything"
+        ],
+        "correctIndex": 0,
+        "explanation": "An artifact lives on after the chat. An answer you read once can just stay in the chat."
+      },
+      {
+        "question": "Where do you find an artifact you made last week?",
+        "options": [
+          "Under Plugins",
+          "Under Your library, where everything Claude has made is kept",
+          "Only in the chat where it was made"
+        ],
+        "correctIndex": 1,
+        "explanation": "Everything you have made is collected under Your library."
+      },
+      {
+        "question": "Who can see an artifact you just made?",
+        "options": [
+          "Everyone in the company",
+          "Everyone who has a link to the chat",
+          "Only you, until you share it"
+        ],
+        "correctIndex": 2,
+        "explanation": "A new artifact is private. Other people can see it only after you share it."
+      }
+    ],
+    "claude-2-8": [
+      {
+        "question": "When is research better than an ordinary answer?",
+        "options": [
+          "When the question needs several sources, for example what other companies do about a problem",
+          "When you need opening hours",
+          "When you are in a hurry"
+        ],
+        "correctIndex": 0,
+        "explanation": "Research searches many places in several rounds. It takes longer, so use it when one search is not enough."
+      },
+      {
+        "question": "What do you do when the report is done?",
+        "options": [
+          "Pass it on, because the sources are listed",
+          "Open at least one source yourself and see if it says what Claude writes",
+          "Ask Claude to write it again"
+        ],
+        "correctIndex": 1,
+        "explanation": "The sources make the report possible to check, but only if you check. Open at least one."
+      },
+      {
+        "question": "Why do you narrow down the topic in a research task?",
+        "options": [
+          "Because otherwise Claude will not search",
+          "To make the report longer",
+          "So Claude looks in the right places and does not give you a broad answer you cannot use"
+        ],
+        "correctIndex": 2,
+        "explanation": "Country, time period, and industry make the answer precise and useful for what you need."
+      }
+    ],
+    "claude-2-9": [
+      {
+        "question": "When Claude works with numbers in a spreadsheet, what do you ask for besides the answer itself?",
+        "options": [
+          "The calculation behind it, so you can see which cells and formulas the answer is based on",
+          "A shorter answer",
+          "That Claude is completely sure"
+        ],
+        "correctIndex": 0,
+        "explanation": "The calculation shows what the answer is based on. Then you can catch a mistake, even a mistake in the spreadsheet itself."
+      },
+      {
+        "question": "Overtime went up at the same time as the number of packages. What can you say?",
+        "options": [
+          "That the overtime is caused by the extra packages",
+          "That the two things are related, but not that one causes the other",
+          "That the numbers are wrong"
+        ],
+        "correctIndex": 1,
+        "explanation": "Two things happening at the same time shows a relationship. Whether one causes the other is something you have to find out another way."
+      },
+      {
+        "question": "How many of Claude's numbers do you at least check yourself in the spreadsheet?",
+        "options": [
+          "None, Claude calculates in code",
+          "All of them",
+          "At least one"
+        ],
+        "correctIndex": 2,
+        "explanation": "Check at least one number yourself. That is how you catch a mistake before it ends up in a report."
+      }
+    ],
+    "claude-2-10": [
+      {
+        "question": "Which four things should a scheduled task say?",
+        "options": [
+          "When, what and in which format, what it is based on, and who gets the result",
+          "Which model, which color, which language, and how long",
+          "Who made it, when it was made, and how many times it has run"
+        ],
+        "correctIndex": 0,
+        "explanation": "The task runs without you, so it has to manage on its own with those four things."
+      },
+      {
+        "question": "Your computer is turned off on Monday morning. Does your scheduled task still run?",
+        "options": [
+          "No, the Claude app has to be open",
+          "Yes, it runs in the cloud",
+          "Only if you chose a small model"
+        ],
+        "correctIndex": 1,
+        "explanation": "Scheduled tasks run in the cloud, so your computer does not have to be on."
+      },
+      {
+        "question": "Why do you deliberately choose whether a scheduled task should ask first?",
+        "options": [
+          "Because otherwise it cannot be saved",
+          "Because then it runs faster",
+          "Because it runs while you are not there. If it can send or change something, it should ask first"
+        ],
+        "correctIndex": 2,
+        "explanation": "Nobody is watching when the task runs. Choose ask first when it can do something you cannot undo."
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz for Understand AI, module 4. Reused and improved from kilde/quiz/forstaa-ai.json (December 9, 2026), rewritten December 15, 2026: questions about why and when, explanations without 'The lesson says'. To be read by Nicholas.",
+  "lessons": {
+    "forstaa-ai-4-1": [
+      {
+        "question": "Which piece of information never belongs in a prompt, not even in the approved tool?",
+        "options": [
+          "A colleague's CPR number (Danish personal ID number).",
+          "The text from your website.",
+          "Internal sales figures for last quarter."
+        ],
+        "correctIndex": 0,
+        "explanation": "CPR numbers and health information never belong in a prompt. Internal figures are yellow and can be used in the approved tool."
+      },
+      {
+        "question": "You want to use a customer email as the starting point for a prompt. What do you do with the customer's name and email address?",
+        "options": [
+          "Keep them, so the AI can write a more personal reply.",
+          "Replace the name with a role and delete the address.",
+          "Keep them and delete the whole conversation afterward."
+        ],
+        "correctIndex": 1,
+        "explanation": "The AI does not need the name to write the reply. Replace names with roles, and delete contact details. Deleting the conversation afterward does not make it okay."
+      },
+      {
+        "question": "You have removed personal data from your prompt. How do you know when you are done?",
+        "options": [
+          "When all numbers and amounts have been removed from the text.",
+          "When the AI does not warn you about personal data in the text.",
+          "When a stranger cannot tell who it is about."
+        ],
+        "correctIndex": 2,
+        "explanation": "Read the prompt as if you were a stranger. If you can tell who it is about, you are not done. What the task requires can stay."
+      }
+    ],
+    "forstaa-ai-4-2": [
+      {
+        "question": "You are unsure whether you can use AI for a task, and the policy does not mention it. What do you do?",
+        "options": [
+          "Do it, because anything that is not forbidden is allowed.",
+          "Follow the thinking behind the policy and ask your manager.",
+          "Stop using AI altogether."
+        ],
+        "correctIndex": 1,
+        "explanation": "No policy covers everything. Follow the thinking behind it: do not mislead, protect data, and remember that you are responsible. If you are in doubt, ask."
+      },
+      {
+        "question": "You realize that you pasted a customer list into a tool that is not approved. What now?",
+        "options": [
+          "Tell your manager right away.",
+          "Delete the conversation and say nothing.",
+          "Wait and see if anything happens."
+        ],
+        "correctIndex": 0,
+        "explanation": "The sooner something is discovered, the smaller the damage. That is why you say so right away."
+      },
+      {
+        "question": "AI wrote most of a newsletter to customers. What does Nordlys Logistik's policy say?",
+        "options": [
+          "The text cannot be used when AI wrote most of it.",
+          "It is enough that you have read it carefully.",
+          "The text must be labeled because it is mostly written by AI."
+        ],
+        "correctIndex": 2,
+        "explanation": "Point 4 in Nordlys Logistik's policy says that text for customers and the public must be labeled when it is mostly written by AI. You also need to read it through, but that alone is not enough."
+      }
+    ],
+    "forstaa-ai-4-3": [
+      {
+        "question": "A colleague asks why you need to take an AI course. What is the best answer based on Article 4?",
+        "options": [
+          "The company must give employees the AI knowledge they need.",
+          "All employees must pass a specific test in using AI.",
+          "Otherwise the company may not use AI when dealing with customers."
+        ],
+        "correctIndex": 0,
+        "explanation": "Article 4 is about AI literacy. The company must put measures in place that give employees the knowledge they need. The rule does not require a specific test."
+      },
+      {
+        "question": "AI has sorted 80 applications for a job. What can it do now?",
+        "options": [
+          "Reject the weakest applicants, so you save time.",
+          "Summarize and suggest. A human decides who moves on.",
+          "Send a polite rejection to those with the lowest scores."
+        ],
+        "correctIndex": 1,
+        "explanation": "Who gets hired or rejected matters a lot to a person. A human makes that decision. AI can summarize, sort and suggest."
+      },
+      {
+        "question": "A customer asks for compensation for a late delivery. Who decides the amount?",
+        "options": [
+          "AI, based on the customer's history.",
+          "AI, if the amount is under DKK 500.",
+          "A human. AI can suggest an amount."
+        ],
+        "correctIndex": 2,
+        "explanation": "Prices, discounts and compensation for customers are decisions a human must always make. AI prepares, you decide."
+      }
+    ],
+    "forstaa-ai-4-4": [
+      {
+        "question": "Which image prompt can you use for an internal presentation?",
+        "options": [
+          "A forklift in a bright warehouse, simple drawing in blue and gray, wide format.",
+          "Our CEO on a forklift, in the style of a famous living artist.",
+          "A warehouse with a competitor's logo on the wall, as a photo."
+        ],
+        "correctIndex": 0,
+        "explanation": "The first one has a subject, a style and a format, and none of the three things that have to go: recognizable people, other companies' logos and a named artist's style."
+      },
+      {
+        "question": "You want to make an AI image of \"our team\" for the website with people who do not exist. What applies?",
+        "options": [
+          "It is fine, because the people in the image do not exist.",
+          "It is misleading. Label it as AI-generated, or do not use it.",
+          "It is fine, as long as the image looks completely real."
+        ],
+        "correctIndex": 1,
+        "explanation": "If anyone could think the image is real, it is misleading. The more real it looks, the bigger the problem."
+      },
+      {
+        "question": "When should you not use an AI image?",
+        "options": [
+          "When you need an icon for an internal document.",
+          "When you need a mood image for a presentation.",
+          "When the image needs to show something that actually happened."
+        ],
+        "correctIndex": 2,
+        "explanation": "AI images are good for illustrations, icons and mood. They are bad for anything that needs to show something that actually happened, because what they show never happened."
+      }
+    ]
+  }
+}

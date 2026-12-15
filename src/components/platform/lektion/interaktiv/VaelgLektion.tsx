@@ -63,7 +63,7 @@ export function VaelgLektion() {
       {phase === "videre" ? (
         <div className="grid flex-1 place-items-center">
           <div className={`${CARD} flex w-full max-w-[640px] flex-col items-center gap-5 p-8 text-center`}>
-            <span className="grid size-14 place-items-center rounded-[18px] text-pf-white" style={{ background: ORANGE }}><CheckIcon size={26} weight="bold" /></span>
+            <span className="grid size-14 place-items-center rounded-[10px] text-pf-white" style={{ background: ORANGE }}><CheckIcon size={26} weight="bold" /></span>
             <div className="w-full text-left"><SofiaCard title="Godt gået">Nu kan du se forskel på en svag og en stærk prompt. I næste lektion lærer du at styre formatet, så du får en punktliste, når du vil have en punktliste.</SofiaCard></div>
             {result && <p className="text-[13.5px] text-heading/65">Din øvelse: <b className="text-heading">{OUTCOME[result.outcome].label}</b> · Lektionen er gennemført</p>}
             <div className="flex gap-3"><Link href="/lektion" className={GHOST}>Til kursusoverblikket</Link><Link href="/lektion" className={BTN} style={{ background: ORANGE }}>Næste lektion: Styr formatet<ArrowRightIcon size={15} weight="bold" /></Link></div>
@@ -91,7 +91,7 @@ export function VaelgLektion() {
                   const on = pick === i;
                   return (
                     <li key={o}>
-                      <button type="button" onClick={() => setPick(i)} aria-pressed={on} className={`flex w-full items-start gap-3 rounded-[14px] border px-4 py-3 text-left text-[14px] leading-relaxed transition ${on ? "border-[#FF7A2F] bg-[#fff1e6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>
+                      <button type="button" onClick={() => setPick(i)} aria-pressed={on} className={`flex w-full items-start gap-3 rounded-[10px] border px-4 py-3 text-left text-[14px] leading-relaxed transition ${on ? "border-[#141416]/35 bg-[#f4f4f6]" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>
                         <b className={`grid size-7 shrink-0 place-items-center rounded-full text-[13px] ${on ? "text-pf-white" : "border border-[#141416]/20"}`} style={on ? { background: ORANGE } : undefined}>{"ABC"[i]}</b>
                         <span className="pt-0.5">{o}</span>
                       </button>
@@ -100,18 +100,18 @@ export function VaelgLektion() {
                 })}
               </ul>
               <label className="block"><span className="text-[13px] font-semibold">Hvorfor? (én sætning)</span>
-                <input value={why} onChange={(e) => setWhy(e.target.value)} placeholder="Fx: Den fortæller, hvem jeg skriver til, og hvad jeg vil opnå." className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#FF7A2F]" />
+                <input value={why} onChange={(e) => setWhy(e.target.value)} placeholder="Fx: Den fortæller, hvem jeg skriver til, og hvad jeg vil opnå." className="mt-1.5 h-11 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-4 text-[14px] outline-none focus:border-[#141416]/35" />
               </label>
               {/* Hint ladder: one step per click (screen 5) */}
               {HINTS.slice(0, hints).map((h, i) => <SofiaCard key={h} title={`Hjælp ${i + 1} af 3`}>{h}</SofiaCard>)}
               {result && (
-                <div className="flex gap-3 rounded-[16px] p-4 text-pf-white" style={{ background: BROWN }}>
+                <div className="flex gap-3 rounded-[10px] p-4 text-pf-white" style={{ background: BROWN }}>
                   <Sofia size={38} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2"><p className="text-[12.5px] font-semibold text-[#FFC542]">Sofia · Bedømmelse</p><span className={`rounded-full px-2.5 py-0.5 text-[12px] font-bold ${OUTCOME[result.outcome].tone}`}>{OUTCOME[result.outcome].label}</span></div>
                     <p className="mt-2 text-[14px] leading-relaxed text-pf-white/90">{result.text}</p>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <button type="button" onClick={finish} className="inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}>Videre<ArrowRightIcon size={13} weight="bold" /></button>
+                      <button type="button" onClick={finish} className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-4 text-[13px] font-semibold text-pf-white" style={{ background: ORANGE }}>Videre<ArrowRightIcon size={13} weight="bold" /></button>
                       <button type="button" onClick={() => setDisagree(true)} disabled={disagree} className="ml-auto text-[12px] text-pf-white/55 hover:underline disabled:no-underline">{disagree ? "Tak, vi kigger på det" : "Det er jeg uenig i"}</button>
                     </div>
                   </div>

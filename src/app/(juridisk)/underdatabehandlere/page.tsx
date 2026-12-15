@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import { LegalSections } from "@/components/legal/legal-sections";
 import { LegalShell } from "@/components/legal/legal-shell";
 import { formatDateDa } from "@/lib/format-date";
-import { getMessages } from "@/lib/i18n";
+
 import { subprocessorsFileSchema } from "@/lib/schemas/legal";
 import raw from "../../../../content/legal/subprocessors.json";
+import { getT } from "@/server/i18n/locale";
 
 // Public sub-processor list (launch gate J6, docs/10). Data lives in content/legal/subprocessors.json.
 // New look 2026-12-01: one row per supplier that folds open with purpose, data, location, transfer and status.
 
 const file = subprocessorsFileSchema.parse(raw);
 
-export const metadata: Metadata = { title: getMessages().placement.legal.subprocessors.title };
+export const metadata: Metadata = { title: (await getT()).placement.legal.subprocessors.title };
 
-export default function Page() {
-  const legal = getMessages().placement.legal;
+export default async function Page() {
+  const legal = (await getT()).placement.legal;
   const t = legal.subprocessors;
   const c = t.columns;
   const anyUnverified = file.subprocessors.some((s) => !s.verified);

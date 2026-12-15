@@ -3,13 +3,12 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/ui/icons";
 import { Badge, Button, cx, Kbd, Notice, StepSegments } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 import type { OpenSandboxResult, PlayerActionResult, PlayerState } from "@/server/modules/player-types";
 import { num, PlayerHeader } from "./kit";
 import { ModuleResult } from "./module-result";
 import { HintPanel, StepBody, type StepActions } from "./steps";
-
-const t = getMessages().player;
 
 export interface PlayerServerActions {
   start: (slug: string) => Promise<PlayerActionResult>;
@@ -29,19 +28,6 @@ function firstOpenIndex(state: PlayerState): number {
   return i;
 }
 
-const NOTICES = {
-  PII_REJECTED: t.prompt.piiRejected,
-  GRADING_ERROR: t.prompt.gradingError,
-  GRADING_PENDING: getMessages().support.grading.pending,
-  NOT_IMPROVED: t.prompt.notImproved,
-  CLICK_NOT_YET: t.click.notYet,
-  CLICK_UNAVAILABLE: t.click.unavailable,
-} as const;
-
-function errorText(code: string): string {
-  return (t.errors as Record<string, string>)[code] ?? t.errors.generic;
-}
-
 /** True when the keyboard event comes from a control that uses arrow keys itself. */
 function isTyping(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -49,6 +35,18 @@ function isTyping(target: EventTarget | null): boolean {
 }
 
 export function ModulePlayer({ initial, actions }: { initial: PlayerState; actions: PlayerServerActions }) {
+  const messages = useT();
+  const t = messages.player;
+  const locale = useLocale();
+  const NOTICES = {
+    PII_REJECTED: t.prompt.piiRejected,
+    GRADING_ERROR: t.prompt.gradingError,
+    GRADING_PENDING: messages.support.grading.pending,
+    NOT_IMPROVED: t.prompt.notImproved,
+    CLICK_NOT_YET: t.click.notYet,
+    CLICK_UNAVAILABLE: t.click.unavailable,
+  } as const;
+  const errorText = (code: string): string => (t.errors as Record<string, string>)[code] ?? t.errors.generic;
   const [state, setState] = useState(initial);
   const [index, setIndex] = useState(() => firstOpenIndex(initial));
   const [message, setMessage] = useState<{ tone: "info" | "error"; text: string } | null>(null);
@@ -157,7 +155,7 @@ export function ModulePlayer({ initial, actions }: { initial: PlayerState; actio
                 <span className="text-accent">{format(t.nav.progress, { current: index + 1, total })}</span>
                 <span className="text-ink-muted"> · {t.nav.stepType[step.type]}</span>
               </p>
-              <p className="font-mono text-mono text-ink-muted tabular-nums">{isLast ? t.nav.lastStep : format(t.nav.minutesLeft, { minutes: num(minutesLeft) })}</p>
+              <p className="font-mono text-mono text-ink-muted tabular-nums">{isLast ? t.nav.lastStep : format(t.nav.minutesLeft, { minutes: num(minutesLeft, locale) })}</p>
             </div>
             <StepSegments current={index + 1} total={total} label={format(t.nav.progress, { current: index + 1, total })} />
           </nav>
@@ -171,7 +169,7 @@ export function ModulePlayer({ initial, actions }: { initial: PlayerState; actio
             {step.points > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="neutral">
-                  <span className="font-mono tabular-nums">{format(t.nav.points, { points: num(step.points) })}</span>
+                  <span className="font-mono tabular-nums">{format(t.nav.points, { points: num(step.points, locale) })}</span>
                 </Badge>
                 {step.mustPass && (
                   <Badge tone="accent" icon="shield">

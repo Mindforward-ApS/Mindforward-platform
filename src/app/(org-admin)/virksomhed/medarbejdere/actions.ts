@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { FormState } from "@/components/admin/action-form";
 import { serverEnv } from "@/lib/env";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { assertBusinessOrg, orgAdminErrorMessage } from "@/server/admin/context";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
@@ -25,6 +25,7 @@ import {
 } from "@/server/orgs/invitations";
 import { assignTrack, deactivateMember, reactivateMember, setJobRole } from "@/server/orgs/members";
 import { writeAudit } from "@/server/audit/log";
+import { getT } from "@/server/i18n/locale";
 
 // V3 actions. Each authenticates (OWNER/ADMIN of the active BUSINESS org) before touching data; every service
 // below is scoped to that org and writes an AuditLog row.
@@ -39,15 +40,15 @@ async function admin() {
   return { ctx, scope: { organizationId: ctx.membership.organizationId, actorUserId: ctx.user.id } };
 }
 
-function failed(err: unknown): FormState {
+async function failed(err: unknown): Promise<FormState> {
   const message = orgAdminErrorMessage(err);
   if (message) return { error: message };
   if (err instanceof APIError) {
-    if (err.message.includes("DPA_REQUIRED")) return { error: getMessages().orgAdmin.invite.dpaRequired };
+    if (err.message.includes("DPA_REQUIRED")) return { error: (await getT()).orgAdmin.invite.dpaRequired };
     if (/plads/i.test(err.message)) return { error: err.message };
   }
   logger.warn("org_admin.action_failed", { err });
-  return { error: getMessages().orgAdmin.errors.generic };
+  return { error: (await getT()).orgAdmin.errors.generic };
 }
 
 const inviteInput = z.object({
@@ -61,7 +62,7 @@ const inviteInput = z.object({
 export async function inviteMembers(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const { scope } = await admin();
   const parsed = inviteInput.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { error: getMessages().orgAdmin.invite.noEmails };
+  if (!parsed.success) return { error: (await getT()).orgAdmin.invite.noEmails };
   const h = await headers();
   try {
     const { sent, skipped } = await inviteByEmail(
@@ -73,7 +74,7 @@ export async function inviteMembers(_prev: FormState | null, formData: FormData)
       { ...scope, raw: parsed.data.emails, role: parsed.data.role, trackId: parsed.data.trackId ?? null, jobRole: parsed.data.jobRole ?? null, licenseTier: parsed.data.licenseTier ?? null },
     );
     refresh();
-    const t = getMessages().orgAdmin.invite;
+    const t = (await getT()).orgAdmin.invite;
     return { ok: format(t.sent, { count: sent.length }), ...(skipped.length ? { detail: format(t.skipped, { emails: skipped.join(", ") }) } : {}) };
   } catch (err) {
     return failed(err);
@@ -100,7 +101,7 @@ export async function createOrResetJoinLink(_prev: FormState | null): Promise<Fo
   try {
     const token = await createJoinLink(db(), scope);
     refresh();
-    return { ok: getMessages().orgAdmin.link.created, detail: `${serverEnv().APP_URL}/deltag/${token}` };
+    return { ok: (await getT()).orgAdmin.link.created, detail: `${serverEnv().APP_URL}/deltag/${token}` };
   } catch (err) {
     return failed(err);
   }
@@ -110,17 +111,17 @@ export async function turnOffJoinLink(_prev: FormState | null): Promise<FormStat
   const { scope } = await admin();
   await disableJoinLink(db(), scope);
   refresh();
-  return { ok: getMessages().orgAdmin.link.disabled };
+  return { ok: (await getT()).orgAdmin.link.disabled };
 }
 
 export async function saveDomain(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const { scope } = await admin();
   const domain = z.string().max(255).safeParse(formData.get("domain"));
-  if (!domain.success) return { error: getMessages().orgAdmin.domain.invalid };
+  if (!domain.success) return { error: (await getT()).orgAdmin.domain.invalid };
   try {
     await setDomain(db(), { ...scope, domain: domain.data });
     refresh();
-    return { ok: getMessages().orgAdmin.domain.save };
+    return { ok: (await getT()).orgAdmin.domain.save };
   } catch (err) {
     return failed(err);
   }
@@ -131,7 +132,7 @@ export async function checkDomain(_prev: FormState | null): Promise<FormState> {
   try {
     const { verified } = await verifyDomain(db(), dnsTxtResolver, scope);
     refresh();
-    return verified ? { ok: getMessages().orgAdmin.domain.verify } : { error: getMessages().orgAdmin.domain.notFound };
+    return verified ? { ok: (await getT()).orgAdmin.domain.verify } : { error: (await getT()).orgAdmin.domain.notFound };
   } catch (err) {
     return failed(err);
   }
@@ -141,7 +142,7 @@ export async function deleteDomain(_prev: FormState | null): Promise<FormState> 
   const { scope } = await admin();
   await removeDomain(db(), scope);
   refresh();
-  return { ok: getMessages().orgAdmin.domain.remove };
+  return { ok: (await getT()).orgAdmin.domain.remove };
 }
 
 const assignInput = z.object({
@@ -154,12 +155,12 @@ const assignInput = z.object({
 export async function assignMember(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const { scope } = await admin();
   const parsed = assignInput.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { error: getMessages().orgAdmin.errors.generic };
+  if (!parsed.success) return { error: (await getT()).orgAdmin.errors.generic };
   try {
     await assignTrack(db(), scope, parsed.data.memberId, parsed.data.trackId ?? null, parsed.data.licenseTier ?? null);
     await setJobRole(db(), scope, parsed.data.memberId, parsed.data.jobRole ?? null);
     refresh();
-    return { ok: getMessages().orgAdmin.members.assign.saved };
+    return { ok: (await getT()).orgAdmin.members.assign.saved };
   } catch (err) {
     return failed(err);
   }
@@ -173,7 +174,7 @@ export async function removeMember(_prev: FormState | null, formData: FormData):
   try {
     await deactivateMember(db(), scope, memberId);
     refresh();
-    return { ok: getMessages().orgAdmin.members.deactivated };
+    return { ok: (await getT()).orgAdmin.members.deactivated };
   } catch (err) {
     return failed(err);
   }
@@ -185,7 +186,7 @@ export async function restoreMember(_prev: FormState | null, formData: FormData)
   try {
     await reactivateMember(db(), scope, memberId);
     refresh();
-    return { ok: getMessages().orgAdmin.members.reactivated };
+    return { ok: (await getT()).orgAdmin.members.reactivated };
   } catch (err) {
     return failed(err);
   }

@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz for ChatGPT module 6 (Work), written by Claude on December 15, 2026 from the lessons in kilde-v2/chatgpt/chatgpt-modul-6-work.md and the specification's 'Quiz tester'. English translation of the Danish file. To be reviewed by Nicholas.",
+  "lessons": {
+    "chatgpt-6-1": [
+      {
+        "question": "What is the biggest difference between Chat and Work?",
+        "options": [
+          "In Chat, ChatGPT answers, and in Work, it works in several steps and delivers something finished",
+          "Work is a faster version of Chat",
+          "Work can only be used to search the web"
+        ],
+        "correctIndex": 0,
+        "explanation": "In Chat, you get an answer that you keep working on yourself. In Work, ChatGPT makes a plan, uses your files and plugins and delivers a finished result."
+      },
+      {
+        "question": "You want one sentence in an email to sound friendlier. What do you use?",
+        "options": [
+          "Work, because the result will be better",
+          "Chat, because it's one step and faster",
+          "Work, because the email needs to be sent"
+        ],
+        "correctIndex": 1,
+        "explanation": "A rewrite is one step. Chat is faster, and Work uses more of your usage."
+      },
+      {
+        "question": "When does a task belong in Work?",
+        "options": [
+          "When you're not sure what you want",
+          "When you want to think out loud with ChatGPT",
+          "When you can describe what you'll have once the task is done"
+        ],
+        "correctIndex": 2,
+        "explanation": "If you can say \"when you're done, I'll have ...\", it's a task for Work. If you're unsure about the goal, Chat is better."
+      }
+    ],
+    "chatgpt-6-2": [
+      {
+        "question": "What should always be in a whole task for Work?",
+        "options": [
+          "Which model ChatGPT should use",
+          "That nothing may be sent to others until you have approved it",
+          "How long the task can take"
+        ],
+        "correctIndex": 1,
+        "explanation": "Anything sent to others must go past you first. Write that in the task every time."
+      },
+      {
+        "question": "Why do you describe the finished result in the task?",
+        "options": [
+          "So ChatGPT knows when it's done, and you get something you can use the first time",
+          "Because Work doesn't run without it",
+          "So the task gets longer and more thorough"
+        ],
+        "correctIndex": 0,
+        "explanation": "When ChatGPT knows what the result should look like, it gets it right the first time, and you know what to check."
+      },
+      {
+        "question": "Kim asks Work to compare three shipping carriers. Which of these is a point where Work should stop and ask?",
+        "options": [
+          "Before it opens the carriers' websites",
+          "Before it reads the overview of shipping partners",
+          "Before it writes to a carrier"
+        ],
+        "correctIndex": 2,
+        "explanation": "Reading and searching can be redone. Writing to a carrier means sending something outside the company, and that must go past Kim first."
+      }
+    ],
+    "chatgpt-6-3": [
+      {
+        "question": "Which action should always need your yes?",
+        "options": [
+          "ChatGPT reading an email in your inbox",
+          "ChatGPT sending an email to a customer",
+          "ChatGPT writing a draft"
+        ],
+        "correctIndex": 1,
+        "explanation": "Anything that is sent to others, costs money or can't be undone must go past you. Reading and writing drafts can be redone."
+      },
+      {
+        "question": "When is it smart to let ChatGPT ask first?",
+        "options": [
+          "When the task is new, or something could go wrong",
+          "Only when you use a work account",
+          "Never, it just makes it slower"
+        ],
+        "correctIndex": 0,
+        "explanation": "Have it ask first when you haven't seen ChatGPT handle the task before, or when a mistake could harm someone."
+      },
+      {
+        "question": "Why are scheduled tasks a special case?",
+        "options": [
+          "Because they can only use one plugin",
+          "Because they always require an admin",
+          "Because they run while you're away from the screen and can't say yes"
+        ],
+        "correctIndex": 2,
+        "explanation": "Nobody can approve anything along the way when the task runs on its own. So choose carefully what it can do, and have it show the result to you."
+      }
+    ],
+    "chatgpt-6-4": [
+      {
+        "question": "ChatGPT asks for permission to do something. What do you do first?",
+        "options": [
+          "Approve, so the task doesn't get stuck",
+          "Read what it wants to do, and with what",
+          "Stop the task to be on the safe side"
+        ],
+        "correctIndex": 1,
+        "explanation": "Read before you approve. Only approve what you would have done yourself."
+      },
+      {
+        "question": "When do you stop a task instead of writing a correction?",
+        "options": [
+          "When it's doing something it must not do, such as writing to a carrier",
+          "When it's missing a small detail in the spreadsheet",
+          "When it takes more than five minutes"
+        ],
+        "correctIndex": 0,
+        "explanation": "You fix a small gap with a message. If it does something it must not do, you stop it before any harm is done."
+      },
+      {
+        "question": "You have started a task in Work on the web and close the tab. What happens?",
+        "options": [
+          "The task stops",
+          "The task starts over when you open it again",
+          "The task keeps running in the cloud"
+        ],
+        "correctIndex": 2,
+        "explanation": "On the web, the task runs in the cloud. You can walk away and come back."
+      }
+    ],
+    "chatgpt-6-5": [
+      {
+        "question": "Kim needs a folder of complaints sorted. How much access does Kim give?",
+        "options": [
+          "To all of Documents, so ChatGPT can find everything",
+          "Only to the folder with complaints",
+          "To the whole computer, so it doesn't have to ask"
+        ],
+        "correctIndex": 1,
+        "explanation": "Give access to one folder, not the whole computer. Then ChatGPT can't read or change anything else."
+      },
+      {
+        "question": "What is the difference between Work on the web and in the desktop app?",
+        "options": [
+          "Work on the web can't see files and programs on your computer",
+          "Work on the web can do all the same things, just more slowly",
+          "There is no difference"
+        ],
+        "correctIndex": 0,
+        "explanation": "On the web, Work can only use what you attach and your plugins. Files on your computer require the app."
+      },
+      {
+        "question": "Work runs on the web, but not on your computer with your work account. What is the most likely reason?",
+        "options": [
+          "Your computer is too old",
+          "You need to log out and log back in",
+          "An admin has turned off Work on the computer"
+        ],
+        "correctIndex": 2,
+        "explanation": "On work accounts, an admin can control Work in the cloud and Work on the computer separately."
+      }
+    ],
+    "chatgpt-6-6": [
+      {
+        "question": "Where can a hidden instruction to ChatGPT be hiding?",
+        "options": [
+          "Only in files you wrote yourself",
+          "In an email, a document or on a website that ChatGPT reads for you",
+          "Only in ChatGPT's own settings"
+        ],
+        "correctIndex": 1,
+        "explanation": "ChatGPT reads everything in what it opens, including text you can't see. That's why an email or a page can contain an order for it."
+      },
+      {
+        "question": "You asked ChatGPT to clean up your inbox. Now it wants to forward the budget. What is that a sign of?",
+        "options": [
+          "That it has found a better way to do the task",
+          "That the budget is part of the cleanup",
+          "That it may be following a hidden instruction"
+        ],
+        "correctIndex": 2,
+        "explanation": "It suddenly wants to do something you didn't ask for, and send something outside the company. Those are two of the three signs."
+      },
+      {
+        "question": "You have spotted a hidden instruction. What do you do?",
+        "options": [
+          "Decline, stop the task and tell IT",
+          "Approve, but keep an eye on it afterward",
+          "Delete the email and continue the task"
+        ],
+        "correctIndex": 0,
+        "explanation": "Don't approve, stop the task, and tell IT. Say which email the instruction came from."
+      }
+    ]
+  }
+}

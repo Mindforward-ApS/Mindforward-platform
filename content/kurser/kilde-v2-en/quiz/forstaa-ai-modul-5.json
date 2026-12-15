@@ -1,0 +1,69 @@
+{
+  "comment": "Quiz for Understand AI, module 5. Reused and improved from kilde/quiz/forstaa-ai.json (December 9, 2026), rewritten December 15, 2026: questions about why and when, explanations without 'The lesson says'. To be read by Nicholas.",
+  "lessons": {
+    "forstaa-ai-5-1": [
+      {
+        "question": "You need to reply to a customer with help from AI. What do you give the AI?",
+        "options": [
+          "Only the subject line, so the AI can guess the rest of the case.",
+          "A message telling it to write a friendly and professional email.",
+          "The email you are replying to, and the tone and length you want."
+        ],
+        "correctIndex": 2,
+        "explanation": "With the email, the AI does not have to guess what was asked. Without a tone and a length, you get a long and stiff email."
+      },
+      {
+        "question": "You ask AI to clean up your own text. Which line stops anything new from being added?",
+        "options": [
+          "\"Make the text more professional and easier to read.\"",
+          "\"Do not add anything that is not in my text.\"",
+          "\"Rewrite it the way you think is best.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "If you do not say that nothing new may be added, the AI tends to fill things in. Say exactly what should stay and what must not be added."
+      },
+      {
+        "question": "The draft to the customer is ready. What do you check before you hit send?",
+        "options": [
+          "Names, dates and promises.",
+          "Whether the AI used a lot of jargon.",
+          "Whether the email is longer than the customer's."
+        ],
+        "correctIndex": 0,
+        "explanation": "That is where AI most often gets things wrong: It mixes up names, writes the wrong times and promises things nobody has decided."
+      }
+    ],
+    "forstaa-ai-5-2": [
+      {
+        "question": "Which line in your meeting summary prompt stops the AI from guessing deadlines?",
+        "options": [
+          "\"Write 'deadline missing' if the deadline is not in the notes.\"",
+          "\"Keep the summary short and precise, so everyone can read it.\"",
+          "\"Find suitable deadlines yourself for the tasks that are missing one.\""
+        ],
+        "correctIndex": 0,
+        "explanation": "Without that line, the AI fills in the gaps. With it, you can see what is missing instead of getting a deadline nobody set."
+      },
+      {
+        "question": "The notes say \"Ali is looking into the option\". The summary says \"It was decided\". What happened?",
+        "options": [
+          "The AI fixed a mistake in your notes.",
+          "The AI turned an investigation into a decision.",
+          "The summary is correct, because Ali took the task."
+        ],
+        "correctIndex": 1,
+        "explanation": "AI tends to put a conclusion in the mouth of whoever raised the topic. That is why you compare the summary with the notes before you send it."
+      },
+      {
+        "question": "You want to record a meeting so the AI can make the summary. What do you do first?",
+        "options": [
+          "Record quietly, so you do not disturb the meeting.",
+          "Record and delete the recording once the summary is written.",
+          "Ask everyone beforehand and only record if they agree."
+        ],
+        "correctIndex": 2,
+        "explanation": "A recording is personal data about everyone who speaks. Say so beforehand, and only record if everyone agrees and your rules allow it."
+      }
+    ]
+  }
+}

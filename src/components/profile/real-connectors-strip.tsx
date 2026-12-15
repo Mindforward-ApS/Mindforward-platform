@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
+import { getT } from "@/server/i18n/locale";
 
 // Below the øvemiljø, clearly outside it (Marco 15 Oct 2026, "begge dele"): the REAL connectors for this assistant and
 // industry, with a link to the full list. Vendor names only appear here, never inside the sandbox UI (docs/04 § 3).
 
-export function RealConnectorsStrip({ platformName, platformSlug, industry, names }: { platformName: string; platformSlug: string; industry: string; names: string[] }) {
-  const t = getMessages().profile.realStrip;
+export async function RealConnectorsStrip({ platformName, platformSlug, industry, names }: { platformName: string; platformSlug: string; industry: string; names: string[] }) {
+  const t = (await getT()).profile.realStrip;
   if (names.length === 0) return null;
   return (
     <aside className="mx-auto mt-4 mb-6 flex w-full max-w-wide flex-col gap-3 rounded-2xl border border-dashed border-line-strong/50 bg-surface px-5 py-4 sm:flex-row sm:items-center sm:gap-5 lg:mx-0" data-testid="real-connectors" aria-label={t.label}>

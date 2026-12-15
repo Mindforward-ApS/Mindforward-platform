@@ -62,7 +62,7 @@ export function LektionFokus({ lesson: l, tool, toolUrl, sandboxHref, label, clo
   const doneOk = ok || initiallyCompleted;
 
   return (
-    <div data-pf-fill data-testid="lesson-fokus" className="flex min-h-[calc(100svh-6.5rem)] flex-col overflow-hidden rounded-[12px] border bg-pf-white lg:h-[max(560px,calc(100svh-5.9rem))] lg:min-h-0" style={{ borderColor: LINE }}>
+    <div data-pf-fill data-testid="lesson-fokus" className="flex min-h-[calc(100svh-6.5rem)] flex-col overflow-hidden rounded-[10px] border bg-pf-white lg:h-[max(560px,calc(100svh-5.9rem))] lg:min-h-0" style={{ borderColor: LINE }}>
       <header className="flex items-center gap-5 border-b px-5 py-4 sm:px-8" style={{ borderColor: LINE }}>
         <Link href={closeHref} aria-label="Luk lektionen" className="grid size-9 place-items-center rounded-[8px] text-pf-muted hover:bg-[var(--pf-f5f0ed)] hover:text-heading"><XIcon size={18} weight="bold" /></Link>
         <div className="flex flex-1 gap-1.5" role="progressbar" aria-label="Trin i lektionen" aria-valuemin={1} aria-valuemax={3} aria-valuenow={Math.min(step + 1, 3)}>

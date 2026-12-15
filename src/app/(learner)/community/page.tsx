@@ -5,8 +5,11 @@ import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import { Community } from "@/components/platform/community/Community";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
+import { getT } from "@/server/i18n/locale";
 
-export const metadata: Metadata = { title: "Community" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT()).pages.meta.community };
+}
 
 // Community (Marco 2026-11-30): example feed until there is a community backend.
 async function Content() {

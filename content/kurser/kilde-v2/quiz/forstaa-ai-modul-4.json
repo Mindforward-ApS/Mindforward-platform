@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz til Forstå AI, modul 4. Genbrugt og forbedret fra kilde/quiz/forstaa-ai.json (9. december 2026), skrevet om 15. december 2026: spørgsmål om hvorfor og hvornår, forklaringer uden 'Lektionen siger'. Skal læses af Nicholas.",
+  "lessons": {
+    "forstaa-ai-4-1": [
+      {
+        "question": "Hvilken oplysning hører aldrig hjemme i en prompt, heller ikke i det godkendte værktøj?",
+        "options": [
+          "En kollegas CPR-nummer.",
+          "Teksten fra jeres hjemmeside.",
+          "Interne salgstal for sidste kvartal."
+        ],
+        "correctIndex": 0,
+        "explanation": "CPR-numre og helbredsoplysninger hører aldrig hjemme i en prompt. Interne tal er gule og må bruges i det godkendte værktøj."
+      },
+      {
+        "question": "Du vil bruge en kundemail som udgangspunkt for en prompt. Hvad gør du med kundens navn og mailadresse?",
+        "options": [
+          "Beholder dem, så AI kan skrive et mere personligt svar.",
+          "Skifter navnet ud med en rolle og sletter adressen.",
+          "Beholder dem og sletter hele samtalen bagefter."
+        ],
+        "correctIndex": 1,
+        "explanation": "AI har ikke brug for navnet for at skrive svaret. Skift navne ud med roller, og slet kontaktoplysninger. At slette samtalen bagefter gør det ikke i orden."
+      },
+      {
+        "question": "Du har renset din prompt for personoplysninger. Hvordan ved du, om du er færdig?",
+        "options": [
+          "Når alle tal og beløb er fjernet fra teksten.",
+          "Når AI ikke advarer om personoplysninger i teksten.",
+          "Når en fremmed ikke kan se, hvem det handler om."
+        ],
+        "correctIndex": 2,
+        "explanation": "Læs prompten igennem som en fremmed. Kan du se, hvem det handler om, er du ikke færdig. Det, opgaven kræver, må gerne blive."
+      }
+    ],
+    "forstaa-ai-4-2": [
+      {
+        "question": "Du er i tvivl, om du må bruge AI til en opgave, og politikken nævner den ikke. Hvad gør du?",
+        "options": [
+          "Gør det, fordi alt, der ikke er forbudt, er tilladt.",
+          "Følger tanken bag politikken og spørger din leder.",
+          "Lader helt være med at bruge AI."
+        ],
+        "correctIndex": 1,
+        "explanation": "Ingen politik dækker alt. Følg tanken bag: ingen vildledning, pas på data, og du har ansvaret. Er du i tvivl, så spørg."
+      },
+      {
+        "question": "Du opdager, at du har sat en kundeliste ind i et værktøj, der ikke er godkendt. Hvad nu?",
+        "options": [
+          "Siger det med det samme til din leder.",
+          "Sletter samtalen og siger ikke noget.",
+          "Venter og ser, om der sker noget."
+        ],
+        "correctIndex": 0,
+        "explanation": "Jo hurtigere noget bliver opdaget, jo mindre bliver skaden. Derfor siger du det med det samme."
+      },
+      {
+        "question": "AI har skrevet det meste af et nyhedsbrev til kunderne. Hvad siger Nordlys Logistiks politik?",
+        "options": [
+          "Teksten må ikke bruges, når AI har skrevet det meste.",
+          "Det er nok, at du har læst den grundigt igennem.",
+          "Teksten skal mærkes, fordi den mest er skrevet af AI."
+        ],
+        "correctIndex": 2,
+        "explanation": "Punkt 4 i Nordlys Logistiks politik siger, at tekst til kunder og offentligheden skal mærkes, når den mest er skrevet af AI. Du skal også læse den igennem, men det er ikke nok alene."
+      }
+    ],
+    "forstaa-ai-4-3": [
+      {
+        "question": "En kollega spørger, hvorfor I skal tage et AI-forløb. Hvad er det bedste svar ud fra artikel 4?",
+        "options": [
+          "Virksomheden skal give medarbejderne den AI-viden, de har brug for.",
+          "Alle medarbejdere skal bestå en bestemt prøve i at bruge AI.",
+          "Virksomheden må ellers ikke bruge AI i kontakten med kunder."
+        ],
+        "correctIndex": 0,
+        "explanation": "Artikel 4 handler om AI-kompetencer. Virksomheden skal sætte tiltag i gang, der giver medarbejderne den viden, de har brug for. Reglen kræver ingen bestemt prøve."
+      },
+      {
+        "question": "AI har sorteret 80 ansøgninger til et job. Hvad må den gøre nu?",
+        "options": [
+          "Afvise de svageste ansøgere, så du sparer tid.",
+          "Opsummere og foreslå. Et menneske beslutter, hvem der går videre.",
+          "Sende et høfligt afslag til dem, der scorer lavest."
+        ],
+        "correctIndex": 1,
+        "explanation": "Hvem der bliver ansat eller afvist, betyder meget for en person. Den beslutning træffer et menneske. AI må gerne opsummere, sortere og foreslå."
+      },
+      {
+        "question": "En kunde beder om kompensation for en forsinket levering. Hvem beslutter beløbet?",
+        "options": [
+          "AI, ud fra kundens historik.",
+          "AI, hvis beløbet er under 500 kr.",
+          "Et menneske. AI må gerne foreslå et beløb."
+        ],
+        "correctIndex": 2,
+        "explanation": "Priser, rabatter og kompensation til kunder er beslutninger, et menneske altid skal træffe. AI forbereder, du beslutter."
+      }
+    ],
+    "forstaa-ai-4-4": [
+      {
+        "question": "Hvilken billedprompt kan du bruge til en intern præsentation?",
+        "options": [
+          "En gaffeltruck i en lys lagerhal, enkel tegning i blå og grå, bredt format.",
+          "Vores direktør på en gaffeltruck, i stil med en kendt nulevende kunstner.",
+          "En lagerhal med konkurrentens logo på væggen, som foto."
+        ],
+        "correctIndex": 0,
+        "explanation": "Den første har motiv, stil og format og ingen af de tre ting, der skal ud: genkendelige personer, andres logoer og en navngiven kunstners stil."
+      },
+      {
+        "question": "Du vil lave et AI-billede af \"vores hold\" til hjemmesiden med mennesker, der ikke findes. Hvad gælder?",
+        "options": [
+          "Det er fint, fordi personerne på billedet ikke findes.",
+          "Det vildleder. Mærk det som AI-genereret, eller lad være.",
+          "Det er fint, så længe billedet ser helt ægte ud."
+        ],
+        "correctIndex": 1,
+        "explanation": "Kan nogen tro, at billedet er ægte, vildleder det. Jo mere ægte det ser ud, jo større er problemet."
+      },
+      {
+        "question": "Hvornår skal du lade være med at bruge et AI-billede?",
+        "options": [
+          "Når du skal bruge et ikon til et internt dokument.",
+          "Når du skal bruge et stemningsbillede til en præsentation.",
+          "Når billedet skal vise noget, der faktisk er sket."
+        ],
+        "correctIndex": 2,
+        "explanation": "AI-billeder er gode til illustrationer, ikoner og stemning. De er dårlige til alt, der skal vise noget, der faktisk er sket, fordi det, de viser, aldrig er sket."
+      }
+    ]
+  }
+}

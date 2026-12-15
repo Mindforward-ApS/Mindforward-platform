@@ -1,0 +1,101 @@
+{
+  "comment": "Quiz for Understand AI, module 1. Reused and improved from kilde/quiz/forstaa-ai.json (December 9, 2026), rewritten December 15, 2026: questions about why and when, explanations without 'The lesson says'. To be reviewed by Nicholas.",
+  "lessons": {
+    "forstaa-ai-1-1": [
+      {
+        "question": "AI writes a price in a quote that you did not give it. What is the most likely explanation?",
+        "options": [
+          "The model looked up the price in your systems.",
+          "The model made up a number that sounds right.",
+          "The model calculated the price based on the market."
+        ],
+        "correctIndex": 1,
+        "explanation": "A language model guesses the next word and does not look anything up in a database. When it lacks knowledge, it fills the gap with something that sounds right."
+      },
+      {
+        "question": "You ask the same factual question twice and get two different numbers. What does that mean?",
+        "options": [
+          "It is a warning sign. Check the number in a source before you use it.",
+          "The latest answer is the correct one, because the model has thought more.",
+          "The model is being updated, so try again tomorrow."
+        ],
+        "correctIndex": 0,
+        "explanation": "The model picks words with a bit of randomness. For ideas, that is an advantage. For numbers and facts, it is a warning sign."
+      },
+      {
+        "question": "AI answers a question about your new price list with great confidence. What do you do?",
+        "options": [
+          "Use the answer, because it is written convincingly.",
+          "Ask AI to be completely sure, and then use the answer.",
+          "Give AI the price list, and check the answer against it yourself."
+        ],
+        "correctIndex": 2,
+        "explanation": "The model only knows your prices if you give them to it. And a wrong answer sounds just as confident as a correct one."
+      }
+    ],
+    "forstaa-ai-1-2": [
+      {
+        "question": "Which task is best suited for AI writing the draft and you editing it?",
+        "options": [
+          "A summary of a meeting you attended yourself.",
+          "An assessment of whether an employee should be let go.",
+          "A legal assessment of a contract when you are not a lawyer."
+        ],
+        "correctIndex": 0,
+        "explanation": "You can check a meeting summary yourself, because you were there. You handle decisions about people and assessments you cannot check yourself."
+      },
+      {
+        "question": "You need to set the final amount in a quote to a customer. How do you use AI?",
+        "options": [
+          "AI calculates the amount, and you send it directly.",
+          "You set the amount yourself, because a mistake costs money and trust.",
+          "AI finds the amount, because it knows the industry's prices."
+        ],
+        "correctIndex": 1,
+        "explanation": "A wrong amount in a quote costs money and trust. The more a mistake costs, the more of the work you should do yourself."
+      },
+      {
+        "question": "AI needs to write about a specific customer's needs. What does it take?",
+        "options": [
+          "Nothing. AI knows most companies from the web.",
+          "Asking it to guess the customer's needs based on the industry.",
+          "Telling AI about the customer yourself in the prompt."
+        ],
+        "correctIndex": 2,
+        "explanation": "AI can write about the industry in general, but it only knows your customer if you tell it about the customer."
+      }
+    ],
+    "forstaa-ai-1-3": [
+      {
+        "question": "You need to choose an AI tool for your work. What do you check first?",
+        "options": [
+          "Which tool performs best in tests right now.",
+          "Which tool your company has approved.",
+          "Which tool your friends use privately."
+        ],
+        "correctIndex": 1,
+        "explanation": "Work data belongs only in the tool your company has an agreement for. Which one is best changes from month to month."
+      },
+      {
+        "question": "Why are you not allowed to analyze a customer list on your personal AI account?",
+        "options": [
+          "The company has no agreement with the vendor about your data.",
+          "A personal account cannot read files.",
+          "You are allowed to if you delete the chat afterward."
+        ],
+        "correctIndex": 0,
+        "explanation": "A personal account is not a work account. Customer data belongs only in the work account, where the company has the agreement. Deleting the chat does not change that."
+      },
+      {
+        "question": "Your company has not chosen a tool yet, and you work in Word, Outlook and Teams. Where do you start?",
+        "options": [
+          "With the tool that has the most users right now.",
+          "With a personal account until IT has chosen.",
+          "With Copilot, which is already in those apps."
+        ],
+        "correctIndex": 2,
+        "explanation": "If you have not chosen yet, start with the one closest to what you already use. Work data still does not belong in a personal account."
+      }
+    ]
+  }
+}

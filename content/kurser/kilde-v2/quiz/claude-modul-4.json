@@ -1,0 +1,101 @@
+{
+  "comment": "Quiz til Claude modul 4 (Samarbejde). Tre spørgsmål pr. lektion om hvorfor og hvornår. Skrevet 15. december 2026 efter specifikationer/claude.md.",
+  "lessons": {
+    "claude-4-1": [
+      {
+        "question": "Du har lige lavet et nyt dokument i Claude. Hvem kan se det?",
+        "options": [
+          "Kun dig, til du deler det",
+          "Alle i din virksomhed",
+          "Alle med et link"
+        ],
+        "correctIndex": 0,
+        "explanation": "Et nyt dokument er privat. Andre kan først se det, når du deler det."
+      },
+      {
+        "question": "Ét afsnit i dokumentet skal rettes. Hvordan beder du Claude om det, uden at resten ændres?",
+        "options": [
+          "Beder Claude skrive dokumentet om",
+          "Sætter en kommentar på afsnittet og beder Claude rette dér",
+          "Sletter afsnittet og venter på, at Claude skriver et nyt"
+        ],
+        "correctIndex": 1,
+        "explanation": "En kommentar peger på stedet. Så retter Claude kun det afsnit, og det, kollegerne har godkendt, bliver stående."
+      },
+      {
+        "question": "Dokumentet er en intern plan. Hvem deler du det med?",
+        "options": [
+          "Alle med linket, så det er nemt",
+          "Hele virksomheden",
+          "De navngivne kolleger, der skal skrive med"
+        ],
+        "correctIndex": 2,
+        "explanation": "Del med de personer, der skal bruge det. Et link kan sendes videre til folk, der ikke skal se planen."
+      }
+    ],
+    "claude-4-2": [
+      {
+        "question": "Hvad får dine kolleger adgang til, når du deler et projekt?",
+        "options": [
+          "Projektets filer og instruktioner",
+          "Kun projektets navn",
+          "Alle dine chats, også uden for projektet"
+        ],
+        "correctIndex": 0,
+        "explanation": "Filerne og instruktionerne følger med. Om dine tråde i projektet kan ses, skal du tjekke. Gå ud fra, at de kan."
+      },
+      {
+        "question": "Hvad gør du, før du deler et projekt?",
+        "options": [
+          "Omdøber projektet",
+          "Tjekker, at alle, du deler med, må se alle filerne",
+          "Sletter alle tråde i projektet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Et fortroligt udkast eller en lønoversigt hører ikke hjemme i et projekt, flere har adgang til. Fjern det først."
+      },
+      {
+        "question": "Projektet handler om én kunde, som tre i kundeservice arbejder med. Hvem deler du med?",
+        "options": [
+          "Hele virksomheden, så alle kan hjælpe",
+          "Ingen, projekter skal være private",
+          "De tre i kundeservice"
+        ],
+        "correctIndex": 2,
+        "explanation": "Del med dem, der skal bruge det. Jo flere der har adgang, jo flere kan se filerne."
+      }
+    ],
+    "claude-4-3": [
+      {
+        "question": "Hvad tjekker du, før du deler en skill med kolleger?",
+        "options": [
+          "At den er brugt mindst ti gange",
+          "At der ikke står kundenavne eller fortrolige tal i den",
+          "At den har et kort navn"
+        ],
+        "correctIndex": 1,
+        "explanation": "En delt skill skal virke for alle kunder. Kundenavne og fortrolige tal hører ikke hjemme i den."
+      },
+      {
+        "question": "Hvad skal kollegerne vide om din skill?",
+        "options": [
+          "Hvad den er til, hvad den skal have, og hvad den ikke kan",
+          "Hvor lang tid det tog at bygge den",
+          "Hvilken model du brugte, da du lavede den"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tre linjer gør, at kollegerne bruger den til det rigtige og ved, hvor de selv skal træde til."
+      },
+      {
+        "question": "Du er på et privat abonnement og vil dele din skill med hele teamet. Hvad skal der til?",
+        "options": [
+          "At du sender den som vedhæftet fil i en mail",
+          "At alle opretter sig på dit abonnement",
+          "En arbejdskonto på Team eller Enterprise"
+        ],
+        "correctIndex": 2,
+        "explanation": "Deling med bestemte personer eller hele organisationen findes på Team og Enterprise."
+      }
+    ]
+  }
+}

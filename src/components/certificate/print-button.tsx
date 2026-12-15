@@ -1,12 +1,14 @@
 "use client";
 
-import { Button } from "@/components/ui/primitives";
+import { lightButton } from "@/components/ui/family";
+import { Icon } from "@/components/ui/icons";
 
-/** Opens the browser's print dialog (the certificate page has print styles). */
+/** Opens the browser's print dialog (the certificate page has print styles). White family button. */
 export function PrintButton({ children }: { children: string }) {
   return (
-    <Button type="button" variant="secondary" size="sm" icon="file" onClick={() => window.print()}>
+    <button type="button" onClick={() => window.print()} className={lightButton("app", "shrink-0")}>
+      <Icon name="file" size={15} />
       {children}
-    </Button>
+    </button>
   );
 }

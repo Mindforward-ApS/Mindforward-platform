@@ -1,0 +1,101 @@
+{
+  "comment": "Quiz for Understand AI, module 2. Reused and improved from kilde/quiz/forstaa-ai.json (December 9, 2026), rewritten December 15, 2026: questions about why and when, explanations without 'The lesson says'. To be reviewed by Nicholas.",
+  "lessons": {
+    "forstaa-ai-2-1": [
+      {
+        "question": "Your prompt is \"Write a reply to a complaint.\" The answer is polite and generic. Why?",
+        "options": [
+          "AI is missing context, recipient, format and limits.",
+          "The prompt is not polite enough.",
+          "AI is bad at complaints."
+        ],
+        "correctIndex": 0,
+        "explanation": "AI only knows what you tell it. Without context, recipient, format and limits, it writes an answer that could be sent to anyone."
+      },
+      {
+        "question": "You want to make sure AI does not promise the customer compensation. Which part of the prompt does that belong to?",
+        "options": [
+          "The format.",
+          "The limits.",
+          "The recipient."
+        ],
+        "correctIndex": 1,
+        "explanation": "The limits are what the answer must not contain or promise. \"Do not promise compensation\" is a limit."
+      },
+      {
+        "question": "Why should you write the prompt as if it were for a temp on their first day?",
+        "options": [
+          "Because AI works best with a few short keywords.",
+          "Because AI already knows your customers and agreements.",
+          "Because AI knows its trade but does not know your company or the customer."
+        ],
+        "correctIndex": 2,
+        "explanation": "A skilled temp knows their trade but knows neither your company nor the customer. The same goes for AI, so you need to tell it what it cannot know."
+      }
+    ],
+    "forstaa-ai-2-2": [
+      {
+        "question": "The answer is too long and too apologetic. Which follow-up works best?",
+        "options": [
+          "\"Make it better, and make it more professional.\"",
+          "\"Shorter, and apologize only once.\"",
+          "\"Try again with a completely new version.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "\"Make it better\" does not work, because AI does not know what you think is wrong. Say exactly what to change."
+      },
+      {
+        "question": "You have corrected the same answer three times without getting closer. What do you do?",
+        "options": [
+          "Start over with a new prompt that uses what you have learned.",
+          "Keep correcting in the same chat until the answer is right.",
+          "Write \"Make it better\" again so AI understands that it is important."
+        ],
+        "correctIndex": 0,
+        "explanation": "Three corrections without progress mean the prompt was wrong. Write a new one with what you have learned."
+      },
+      {
+        "question": "You have worked on a quote in a long chat and now want to write a newsletter. What do you do?",
+        "options": [
+          "Continue in the same chat so AI has as much as possible to build on.",
+          "Ask AI to forget everything about the quote.",
+          "Start a new chat."
+        ],
+        "correctIndex": 2,
+        "explanation": "When the topic changes, you start a new chat. Otherwise, the old topic affects the new answers."
+      }
+    ],
+    "forstaa-ai-2-3": [
+      {
+        "question": "You want to make a template from your prompt for complaint replies. What becomes fields?",
+        "options": [
+          "The tone, length and format, so colleagues can choose for themselves.",
+          "The parts that change from time to time, such as customer and date.",
+          "The whole prompt, so the template can be used for every task."
+        ],
+        "correctIndex": 1,
+        "explanation": "The parts that change become fields such as [customer] and [date]. You keep tone, length and limits, because they are what make the template good."
+      },
+      {
+        "question": "Your template will be stored in a shared document. What must you remove?",
+        "options": [
+          "Customer names, prices, discounts and personal data.",
+          "The requirements for tone and length.",
+          "The limits, so colleagues can choose for themselves."
+        ],
+        "correctIndex": 0,
+        "explanation": "A template others can open must not contain customer names, prices, discounts or personal data."
+      },
+      {
+        "question": "When should you update a template?",
+        "options": [
+          "Once a year, when you review your prompts.",
+          "Never. A template should be the same every time.",
+          "When you have made the same correction to the answer twice."
+        ],
+        "correctIndex": 2,
+        "explanation": "If you make the same correction to the answer twice, it is missing from the template. So fix the template instead of the answer."
+      }
+    ]
+  }
+}

@@ -5,8 +5,11 @@ import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import { Grupper } from "@/components/platform/community/Grupper";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
+import { getT } from "@/server/i18n/locale";
 
-export const metadata: Metadata = { title: "Mine organisationer" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT()).pages.meta.organizations };
+}
 
 // Mine organisationer = the community tab (Marco 2026-12-01). Example groups until there is a community backend.
 async function Content() {

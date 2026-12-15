@@ -17,7 +17,7 @@ const PATHS: Record<NurtureTemplate, string> = {
   "nurture-1": "/moduler",
   "nurture-2": "/moduler",
   "nurture-3": "/virksomhed/opret",
-  "nurture-4": "/plan",
+  "nurture-4": "/hjem",
 };
 
 /** Paying (or trialing) customer → stop every sales flow immediately (docs/09 § 4). */

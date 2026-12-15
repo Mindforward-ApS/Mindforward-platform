@@ -1,0 +1,229 @@
+{
+  "comment": "Quiz til Claude-forløbet, modul 1 (Forstå Claude). Skrevet af Claude 15. december 2026 ud fra specifikationen (claude.md) og lektionerne i kilde-v2/claude/claude-modul-1-forstaa-claude.md. Tre spørgsmål pr. lektion om hvorfor og hvornår. Skal læses af Nicholas.",
+  "lessons": {
+    "claude-1-1": [
+      {
+        "question": "Du har fået svar på et spørgsmål om en faktura. Nu vil du have hjælp til en helt anden opgave: et nyhedsbrev. Hvad gør du?",
+        "options": [
+          "Skriver videre i samme samtale, så Claude har det hele",
+          "Starter en ny samtale",
+          "Sletter den gamle samtale først"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nyt emne, ny samtale. Så blander fakturaen sig ikke i nyhedsbrevet, og du kan finde begge dele igen."
+      },
+      {
+        "question": "Du skal bruge en samtale fra sidste måned igen. Hvor finder du den hurtigst?",
+        "options": [
+          "Med Søg i sidemenuen",
+          "Under Plugins",
+          "I indstillingerne"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dine gamle samtaler ligger i sidemenuen, og Søg leder i dem alle. Det går hurtigere, hvis du har givet samtalen et navn, der siger, hvad den handler om."
+      },
+      {
+        "question": "En kollega siger, at Claude kan hente aftaler fra kalenderen. Hvor skal du lede efter den slags?",
+        "options": [
+          "Under Dit bibliotek",
+          "Under Plugins, hvor skills og forbindelser ligger",
+          "I modelvælgeren under skrivefeltet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Skills og forbindelser til fx mail og kalender ligger samlet under Plugins."
+      }
+    ],
+    "claude-1-2": [
+      {
+        "question": "Hvad er den vigtigste forskel på en privat konto og en arbejdskonto?",
+        "options": [
+          "Arbejdskontoen har altid de nyeste modeller",
+          "På arbejdskontoen har virksomheden aftalen, og en administrator bestemmer indstillingerne",
+          "Den private konto kan ikke bruges til arbejde"
+        ],
+        "correctIndex": 1,
+        "explanation": "På Team og Enterprise har virksomheden aftalen. En administrator bestemmer, hvilke funktioner der er slået til."
+      },
+      {
+        "question": "Hvorfor er det godt at vide, hvilket abonnement du har?",
+        "options": [
+          "Fordi abonnementet bestemmer, hvor meget du kan bruge Claude, og hvilke funktioner du har",
+          "Fordi svarene er mere korrekte på de dyre abonnementer",
+          "Fordi Claude kun svarer på dansk på de betalte abonnementer"
+        ],
+        "correctIndex": 0,
+        "explanation": "Abonnementet bestemmer forbruget og funktionerne. Så ved du, hvad du kan regne med."
+      },
+      {
+        "question": "Du har brugt Claude meget i dag og rammer grænsen. Hvad sker der?",
+        "options": [
+          "Dine samtaler bliver slettet",
+          "Du skifter automatisk til et dyrere abonnement",
+          "Du får besked og må vente, til grænsen nulstilles"
+        ],
+        "correctIndex": 2,
+        "explanation": "Alle abonnementer har en grænse. Rammer du den, får du besked og må vente, til den nulstilles."
+      }
+    ],
+    "claude-1-3": [
+      {
+        "question": "Du skal have rettet tre stavefejl i en mail. Hvilken slags model vælger du?",
+        "options": [
+          "En lille model",
+          "Den største model, du har",
+          "Det er ligegyldigt, de bruger lige meget af forbruget"
+        ],
+        "correctIndex": 0,
+        "explanation": "En lille model er hurtig og klarer det enkle. De store bruger mere af dit forbrug på noget, den lille kan."
+      },
+      {
+        "question": "Hvornår skifter du op til en større model?",
+        "options": [
+          "Altid, for så bliver svaret bedst",
+          "Når svaret er for tyndt, eller opgaven er svær, fx en lang kontrakt",
+          "Kun når du skriver på engelsk"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bliv på den model, der er valgt, og skift op, når svaret er for tyndt, eller opgaven kræver mere."
+      },
+      {
+        "question": "En model i menuen kan ikke vælges. Hvad er den mest sandsynlige grund?",
+        "options": [
+          "Den er i stykker",
+          "Den kræver, at du skriver længere prompts",
+          "Den er ikke med i dit abonnement"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hvilke modeller du kan vælge, afhænger af abonnementet. Den største er fx ikke med på Free."
+      }
+    ],
+    "claude-1-4": [
+      {
+        "question": "Hvilken fil har Claude sværest ved at læse rigtigt?",
+        "options": [
+          "En kontrakt skrevet i Word",
+          "En utydelig, scannet side med håndskrift",
+          "Et referat som PDF med almindelig tekst"
+        ],
+        "correctIndex": 1,
+        "explanation": "Scannede sider, håndskrift og utydelige billeder læser Claude dårligere. Her kan den overse noget eller læse forkert."
+      },
+      {
+        "question": "Hvorfor beder du Claude skrive, hvor i filen svaret står?",
+        "options": [
+          "Så du hurtigt kan slå det efter og se, om det passer",
+          "Så svaret bliver kortere",
+          "Fordi Claude ellers ikke læser hele filen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Med en paragraf eller et afsnit kan du tjekke svaret på et halvt minut."
+      },
+      {
+        "question": "Du vil vedhæfte et dokument med kunders navne og telefonnumre. Hvad gør du først?",
+        "options": [
+          "Vedhæfter det, fordi Claude ikke gemmer filer",
+          "Vedhæfter det i en ny samtale, så det ikke blandes med andet",
+          "Stopper op og tjekker, om du må dele det, og fjerner persondata, hvis opgaven kan løses uden"
+        ],
+        "correctIndex": 2,
+        "explanation": "Persondata kræver, at du stopper op først. Hvad du må dele, står i Forstå AI-lektionerne om data og regler."
+      }
+    ],
+    "claude-1-5": [
+      {
+        "question": "Hvad hører hjemme i dine instruktioner til Claude?",
+        "options": [
+          "Hvem du er, og hvordan Claude skal svare",
+          "Navnet på den kunde, du arbejder mest med",
+          "Alle regler fra personalehåndbogen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Instruktionerne gælder alle nye samtaler. Skriv det, der altid gælder: din rolle og hvordan du vil have svarene."
+      },
+      {
+        "question": "Hvorfor skal regler for én bestemt kunde ikke stå i dine instruktioner?",
+        "options": [
+          "Fordi Claude ikke kan læse kundenavne",
+          "Fordi instruktionerne gælder i alle samtaler, også dem, der ikke handler om kunden",
+          "Fordi instruktionerne højst må være tre linjer"
+        ],
+        "correctIndex": 1,
+        "explanation": "Det, der kun gælder én opgave eller kunde, hører til i et projekt. Instruktionerne følger med overalt."
+      },
+      {
+        "question": "Du har gemt dine instruktioner. Hvordan ser du, om de virker?",
+        "options": [
+          "Du åbner en gammel samtale og spørger igen",
+          "Du spørger Claude, om den har læst dem",
+          "Du starter en ny samtale og ser, om svaret lyder, som du bad om"
+        ],
+        "correctIndex": 2,
+        "explanation": "Instruktionerne gælder nye samtaler. Prøv dem af med et almindeligt spørgsmål, og ret en linje ad gangen."
+      }
+    ],
+    "claude-1-6": [
+      {
+        "question": "Hvad er forskellen på dine instruktioner og det, Claude husker?",
+        "options": [
+          "Der er ingen forskel",
+          "Instruktionerne skriver du selv. Det, Claude husker, skriver den selv",
+          "Det, Claude husker, gælder kun på telefonen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Du skriver dine instruktioner. Claude noterer selv ting om dig, mens I taler sammen, og de noter kan være forkerte."
+      },
+      {
+        "question": "Claude tror, du arbejder i salg, men du arbejder i kundeservice. Hvad gør du?",
+        "options": [
+          "Åbner listen over det, Claude husker, og sletter den forkerte oplysning",
+          "Skriver i hver ny samtale, at du ikke arbejder i salg",
+          "Lader det være, det retter sig selv"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ret eller slet det, der er forkert. Så bliver svarene ikke skrevet til den forkerte."
+      },
+      {
+        "question": "Du vil have et svar, der ikke er farvet af det, Claude ved om dig. Hvad gør du?",
+        "options": [
+          "Skifter til en mindre model",
+          "Skriver i prompten, at Claude skal glemme alt",
+          "Starter en ny samtale og slår Hukommelse fra i plusmenuen, før du sender første besked"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hukommelsen kan slås fra for en enkelt samtale i plusmenuen, før du sender første besked."
+      }
+    ],
+    "claude-1-7": [
+      {
+        "question": "Hvad ændrer det, når du slår træning fra?",
+        "options": [
+          "Dine samtaler bliver ikke brugt til at gøre Claudes modeller bedre",
+          "Dine samtaler bliver slettet med det samme",
+          "Du må dele alt med Claude"
+        ],
+        "correctIndex": 0,
+        "explanation": "Indstillingen bestemmer, om dine samtaler må bruges til træning. Den sletter ikke noget."
+      },
+      {
+        "question": "Hvornår bruger du en inkognito-chat?",
+        "options": [
+          "Når du vil arbejde i et projekt",
+          "Når samtalen ikke skal ligge i din historik eller blive husket",
+          "Når du vil dele samtalen med en kollega"
+        ],
+        "correctIndex": 1,
+        "explanation": "En inkognito-chat bliver ikke gemt i din liste, bliver ikke husket og bliver ikke brugt til træning. Den kan ikke startes i et projekt."
+      },
+      {
+        "question": "Du har slået træning fra og bruger inkognito. Må du så sætte en kundeliste ind?",
+        "options": [
+          "Ja, for så gemmer Anthropic intet",
+          "Ja, hvis du sletter samtalen bagefter",
+          "Kun hvis jeres regler tillader det. Indstillingerne ændrer ikke, hvad du må dele"
+        ],
+        "correctIndex": 2,
+        "explanation": "Indstillingerne styrer, hvad Anthropic gør med teksten. Hvad du må sende, bestemmer jeres regler."
+      }
+    ]
+  }
+}

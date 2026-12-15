@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { cx } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+import { getT } from "@/server/i18n/locale";
 
 // Forløb in the new website look (mindforward.dk on :3400): chocolate "stage" with a coral glow, cream page,
 // white cards with large radii, coral as the one accent, Inter. Colours come from the --mf-web-* tokens.
@@ -24,7 +24,7 @@ export function CourseMain({ children, narrow = false }: { children: ReactNode; 
 /** The website's dark stage: chocolate with a soft coral light from the top right. */
 export function Stage({ children, className = "", ...rest }: { children: ReactNode; className?: string; "data-testid"?: string }) {
   return (
-    <section {...rest} className={cx("relative isolate overflow-hidden rounded-[28px] bg-web-stage px-6 py-8 text-web-stage-text shadow-[0_24px_60px_-30px_var(--color-web-shadow)] sm:px-10 sm:py-10", className)}>
+    <section {...rest} className={cx("relative isolate overflow-hidden rounded-[10px] bg-web-stage px-6 py-8 text-web-stage-text sm:px-10 sm:py-10", className)}>
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_90%_at_85%_0%,var(--color-web-glow),transparent_70%)]" />
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_0%_100%,var(--color-web-stage-deep),transparent_70%)]" />
       {children}
@@ -75,8 +75,8 @@ export function WebCard({ title, children, className = "", ...rest }: { title?: 
   );
 }
 
-export function ToolPicker({ courses, current }: { courses: { slug: string; toolName: string }[]; current: string }) {
-  const t = getMessages().courses;
+export async function ToolPicker({ courses, current }: { courses: { slug: string; toolName: string }[]; current: string }) {
+  const t = (await getT()).courses;
   return (
     <nav aria-label={t.toolPicker} data-testid="tool-picker">
       <ul className="inline-flex flex-wrap gap-1 rounded-full border border-web-stage-line bg-web-stage-glass p-1">
@@ -116,11 +116,11 @@ export function LessonBadges({ badges, onStage = false }: { badges: string[]; on
   );
 }
 
-export function ComingSoon() {
+export async function ComingSoon() {
   return (
     <span className="inline-flex h-6 items-center gap-1 rounded-full bg-web-bg px-2.5 text-[0.75rem] font-medium text-web-muted ring-1 ring-inset ring-web-line">
       <Icon name="lock" size={12} />
-      {getMessages().courses.comingSoon}
+      {(await getT()).courses.comingSoon}
     </span>
   );
 }

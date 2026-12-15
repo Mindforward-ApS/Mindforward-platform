@@ -164,3 +164,31 @@ Marco ≤ 2 timer/uge efter launch: 1-klik-godkendelse af indhold, læse daglig 
 - **Mit hold er kun for Admin** og viser navn, score, fremskridt og seneste aktivitet. Aldrig det, en medarbejder skriver i øvemiljøet.
 - **Kolleger ser ikke hinandens resultater.** En medarbejder ser kun sit eget fremskridt.
 - **Community:** ingen medlemsliste. Et navn (og virksomheden, hvis man siger ja) vises kun ved egne opslag.
+
+## 10j. Nye kurser fra lektionsskabelonen (besluttet af Marco 9. dec. 2026)
+- **Kurserne er Nicholas' pakke fra 8. dec. 2026** (`content/kurser/kilde/`): Forstå AI (6 moduler, 17 lektioner), ChatGPT (7 moduler, 24 lektioner), Claude (8 moduler, 30 lektioner) og Copilot (8 moduler, 28 lektioner). De afløser eksempelkurserne og de gamle forløb på Kurser, Dashboardet og lektionssiderne.
+- **Forstå AI er for alle. ChatGPT, Claude og Copilot ser man kun, hvis man har valgt det værktøj** (ved tilmelding eller på Kurser). Uden valg vises kun Forstå AI.
+- **Markdown er kilden.** `pnpm kurser:import` læser filerne og skriver `content/kurser/kurser.json`. Feltnavnene fra `lektionsskabelon.md` bruges uændret.
+- **Tutoren hedder Sofia.** "Miwa" i Nicholas' filer skiftes til Sofia ved import.
+- **Quizzen bliver** efter hver lektion (det afviger fra lektionsskabelonen, der siger, at den er udgået). Spørgsmålene ligger i `content/kurser/kilde/quiz/` og er udkast, der skal læses af Nicholas.
+- **Rollerne tilpasses i øvemiljøet og i øvelsernes eksempler** (rollevarianterne), ikke med egne rolleforløb.
+- **Indtil Sofias bedømmelse er bygget** tjekker brugeren selv frie opgaver mod kriterierne (alle skal-kriterier; ved fire kriterier må ét af de øvrige mangle). "Vælg den bedste" tjekkes mod facit i koden.
+- **Niveautesten og planen bruger stadig de gamle kernemoduler**, indtil Nicholas og juristen har set Forstå AI.
+- **Midlertidigt:** gennemførte lektioner gemmes i browseren, ikke i databasen. Claude og Copilot står som "kommer snart" med indholdet fra strukturen.
+
+## 10k. Ingen XP i B2B (besluttet af Marco 10. dec. 2026)
+- **XP og XP-niveauerne (Nysgerrig, Prøver, Bruger, Automatør, Superbruger) er kun til B2C** (`Organization.type = PERSONAL`). I virksomheder (`BUSINESS`) vises de slet ikke, og admin kan heller ikke slå dem til.
+- I stedet for niveaukortet står AI-adoptionskortet (§ 10l). XP-beskeder ("+X XP"), "Nyt niveau"-scener og XP på Præstationer og Badges vises heller ikke i virksomheder (10. dec. 2026).
+
+## 10l. Dashboardet: Din læringsplan, Til dig og AI-adoption (besluttet af Marco 10. dec. 2026)
+- "Mine kurser" på dashboardet hedder **Din læringsplan**. Kursuskortene er de samme. Senere blandes opgaver fra øvemiljøet og Playbook ind.
+- "I dag" hedder **Til dig** og er ét kort med en liste: skub fra lederen, ugens mål og en øvelse, man ikke nåede. Det afløser Dagens øvelse, Fra din leder og timesparer-kortet. Indholdet er eksempler, indtil skub og ugemål kører på rigtige data. Klokken i topbaren bliver.
+- **AI-adoptionskortet** står i sidebaren for virksomheder, hvor niveaukortet står for privatkunder. Det er en lille quiz én gang om ugen: 1) "Har du brugt AI i dit arbejde denne uge?" (Ja, flere gange / Ja, én gang / Ikke endnu), 2) "Har du brugt noget af det, du har lært her?" (Ja / Lidt / Nej, ikke endnu; springes over efter "Ikke endnu"). Derefter "X af 4 uger" og tid sparet. Ét svar pr. person pr. uge (`AiAdoptionCheckIn`). Ledere ser kun samlede tal; lederens oversigt er ikke bygget endnu.
+- **Fire spørgsmål (Marco 10. dec. 2026):** 3) "Har du lært en ny skill eller funktion, du ikke kendte?" (Ja, flere / Ja, én / Nej, ikke denne uge), 4) fritekst "Hvordan har du implementeret det i dit arbejde?" med en lille send-knap (højst 1.000 tegn). Fritekst er medarbejderens egne ord og vises aldrig til admins. Åbent: skal den slettes efter 30 dage ligesom prompt-tekster?
+
+## 10m. Indhold godkendt og vejen til live for B2B (besluttet af Marco 10. dec. 2026)
+- **Nicholas har godkendt indholdet** i de nye kurser (TJEK-punkter, quizzer og modulerne).
+- **Certifikater** laver Marco selv færdige; platformen rører dem ikke imens.
+- **Før B2B går live:** skub skal virke, lederens AI-adoptions-dashboard skal bygges (fremgang, opgaver gennemført, procent rigtige, øvelse, svar i adoptionskortet), og fremdrift skal i databasen. Eksempeldata forsvinder ikke af sig selv; hvert sted skal have rigtige data eller en tom tilstand.
+
+- **12. dec. 2026 — Rigtige logoer på connectors i Playbook (Marco: "Vi må gerne bruge dem").** Connector-kortene i Playbook viser tjenestens eget logo, uændret (filer i `public/img/connectors/`, hentet fra tjenesternes egne sider/ikoner). Gælder kun Playbook; øvemiljøets forbindelser er stadig kun tekst. Advokat bør se på det før lancering (OPEN-QUESTIONS).

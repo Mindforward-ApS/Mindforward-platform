@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { AppIcon, Icon } from "@/components/ui/icons";
-import { ButtonLink } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+import { lightButton } from "@/components/ui/family";
+import { Icon } from "@/components/ui/icons";
+import { getT } from "@/server/i18n/locale";
 
 // Help center presentation helpers (docs/08 § 5). Display only — search and content live in src/server/support/help.ts.
 
@@ -14,30 +14,27 @@ export function teaser(body: string, max = 140): string {
 
 export function ArticleCard({ href, title, excerpt }: { href: string; title: string; excerpt?: string }) {
   return (
-    <li className="group relative flex flex-col gap-2 rounded-lg border border-line bg-surface p-5 transition-[box-shadow,border-color] duration-[120ms] hover:border-line-strong hover:shadow-sm">
-      <Link href={href} className="flex items-start justify-between gap-3 text-label text-ink after:absolute after:inset-0 after:rounded-lg">
+    <li className="group relative flex flex-col gap-1.5 rounded-[10px] border border-[#e6e6e9] bg-white px-4 py-3.5 transition-colors duration-[120ms] hover:border-[#141416]/30">
+      <Link href={href} className="flex items-start justify-between gap-3 text-[14px] font-semibold text-[#141416] after:absolute after:inset-0 after:rounded-[10px]">
         {title}
-        <Icon name="arrowRight" className="mt-0.5 shrink-0 text-ink-subtle transition-[color,transform] duration-[120ms] group-hover:translate-x-0.5 group-hover:text-accent" />
+        <Icon name="arrowRight" className="mt-0.5 shrink-0 text-[#141416]/45 transition-[color,transform] duration-[120ms] group-hover:translate-x-0.5 group-hover:text-[#141416]" />
       </Link>
-      {excerpt && <p className="text-body-sm text-ink-muted">{excerpt}</p>}
+      {excerpt && <p className="text-[13px] leading-snug text-[#141416]/60">{excerpt}</p>}
     </li>
   );
 }
 
-export function SupportCard() {
-  const t = getMessages().marketing.help;
+export async function SupportCard() {
+  const t = (await getT()).marketing.help;
   return (
-    <section className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-      <div className="flex gap-4">
-        <AppIcon name="chats" tone="sky" size="md" />
-        <div className="flex flex-col gap-1">
-          <h2 className="text-title-3 text-ink">{t.supportTitle}</h2>
-          <p className="text-body-sm text-ink-muted">{t.supportBody}</p>
-        </div>
+    <section className="flex flex-col gap-3 rounded-[10px] border border-[#e6e6e9] bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+      <div className="flex flex-col gap-0.5">
+        <h2 className="text-[15px] font-bold text-[#141416]">{t.supportTitle}</h2>
+        <p className="text-[13px] text-[#141416]/60">{t.supportBody}</p>
       </div>
-      <ButtonLink href="/konto/support" variant="secondary" className="shrink-0 self-start sm:self-center">
+      <Link href="/konto/support" className={lightButton("app", "shrink-0 self-start sm:self-center")}>
         {t.supportCta}
-      </ButtonLink>
+      </Link>
     </section>
   );
 }

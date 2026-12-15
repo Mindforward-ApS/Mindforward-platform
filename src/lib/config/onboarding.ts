@@ -23,12 +23,14 @@ export type StartPathKey = (typeof START_PATHS)[number];
 export const onboardingPrices = {
   personal: {
     SINGLE: { totalOre: planOre("B2C_MONTHLY"), perPersonOre: planOre("B2C_MONTHLY"), billingPlanKey: "B2C_MONTHLY" as const },
-    FRIEND: { totalOre: 10900, perPersonOre: 5450, billingPlanKey: null },
-    STUDENT: { totalOre: 3450, perPersonOre: 3450, billingPlanKey: null },
+    FRIEND: { totalOre: 13800, perPersonOre: 6900, billingPlanKey: null },
+    // Studerende: half price (Marco 2026-12-11).
+    STUDENT: { totalOre: Math.round(planOre("B2C_MONTHLY") / 2), perPersonOre: Math.round(planOre("B2C_MONTHLY") / 2), billingPlanKey: null },
   },
   team: {
     SIZE_1_9: { perUserOre: planOre("B2B_MONTHLY"), support: "chat" as const, billingPlanKey: "B2B_MONTHLY" as const },
-    SIZE_10_PLUS: { perUserOre: 5500, support: "phone" as const, billingPlanKey: null },
+    // 10–25 licences: from 10 % off (volume tiers in plans.ts); over 25 is ENTERPRISE (kontakt os).
+    SIZE_10_PLUS: { perUserOre: Math.round(planOre("B2B_MONTHLY") * 0.9), support: "phone" as const, billingPlanKey: null },
     ENTERPRISE: { perUserOre: null, support: "phone" as const, billingPlanKey: null },
   },
 } as const;
@@ -78,14 +80,57 @@ export type SignupInput = z.infer<typeof signupInput>;
 /** Who is onboarding: a private person, a company admin creating the company, or an invited employee. */
 export type OnboardingRole = "privat" | "virksomhed" | "medarbejder";
 
-export type StepId = "type" | "tilmeld" | "kode" | "velkommen" | "medlemskab" | "firma" | "inviter" | "start" | "vaerktoej" | "test" | "plan";
+export type StepId = "type" | "tilmeld" | "kode" | "velkommen" | "tilgaengelighed" | "job" | "medlemskab" | "firma" | "inviter" | "start" | "vaerktoej" | "test" | "laering" | "plan";
 
-/** The steps of each flow, in the preview's order (the progress bar counts these). */
+/** The steps of each flow (Marco 2026-12-11, the approved onboarding): no separate Velkommen (Du er klar! ends it),
+ *  Tilgængelighed after the e-mail, Sådan lærer du bedst before the plan. The progress bar counts these. */
 export function onboardingSteps(role: OnboardingRole, path: StartPathKey | null): StepId[] {
-  const tail: StepId[] = ["start", "vaerktoej", ...(path === "PLACEMENT_TEST" ? (["test"] as StepId[]) : []), "plan"];
-  if (role === "virksomhed") return ["tilmeld", "kode", "velkommen", "firma", "inviter", ...tail];
-  if (role === "medarbejder") return ["velkommen", ...tail];
-  return ["tilmeld", "kode", "velkommen", "medlemskab", ...tail];
+  const tail: StepId[] = ["job", "start", "vaerktoej", ...(path === "FROM_SCRATCH" ? [] : (["test"] as StepId[])), "laering", "plan"];
+  if (role === "virksomhed") return ["tilmeld", "kode", "tilgaengelighed", "firma", "inviter", ...tail];
+  if (role === "medarbejder") return ["tilgaengelighed", ...tail];
+  return ["tilmeld", "kode", "tilgaengelighed", "medlemskab", ...tail];
+}
+
+/** Names in the brown panel's step list: [name, while there, when done]. */
+export const STEP_LABELS: Record<Exclude<StepId, "type" | "velkommen">, [string, string, string]> = {
+  tilmeld: ["Tilmelding", "Opret din konto", "Konto oprettet"],
+  kode: ["Bekræft e-mail", "Tast koden fra mailen", "E-mail bekræftet"],
+  tilgaengelighed: ["Tilgængelighed", "Hvad skal vi tage hensyn til?", "Indstillinger gemt"],
+  job: ["Dit job", "Branche og stilling", "Job valgt"],
+  medlemskab: ["Medlemskab", "Vælg dit medlemskab", "Medlemskab valgt"],
+  firma: ["Om jeres virksomhed", "Firma og antal licenser", "Virksomhed oprettet"],
+  inviter: ["Invitér kolleger", "Med mail eller link", "Kolleger inviteret"],
+  start: ["Dit udgangspunkt", "Vælg niveau eller start fra bunden", "Udgangspunkt valgt"],
+  vaerktoej: ["Dine værktøjer", "ChatGPT, Copilot eller Claude", "Værktøj valgt"],
+  test: ["Niveautest", "12 spørgsmål · ca. 4 min.", "Niveau fundet"],
+  laering: ["Sådan lærer du bedst", "Læs eller lyd", "Læringsstil valgt"],
+  plan: ["Du er klar!", "Din plan", "Din plan"],
+};
+
+/** English labels for the step list, same keys and shape as STEP_LABELS. */
+export const STEP_LABELS_EN: typeof STEP_LABELS = {
+  tilmeld: ["Sign up", "Create your account", "Account created"],
+  kode: ["Confirm email", "Enter the code from the email", "Email confirmed"],
+  tilgaengelighed: ["Accessibility", "What should we keep in mind?", "Settings saved"],
+  job: ["Your job", "Industry and role", "Job selected"],
+  medlemskab: ["Membership", "Choose your membership", "Membership selected"],
+  firma: ["About your company", "Company and number of licenses", "Company created"],
+  inviter: ["Invite colleagues", "By email or link", "Colleagues invited"],
+  start: ["Your starting point", "Choose a level or start from scratch", "Starting point selected"],
+  vaerktoej: ["Your tools", "ChatGPT, Copilot or Claude", "Tool selected"],
+  test: ["Level test", "12 questions · about 4 min.", "Level found"],
+  laering: ["How you learn best", "Read or listen", "Learning style selected"],
+  plan: ["You're all set", "Your plan", "Your plan"],
+};
+
+export type SideStep = { label: string; sub?: string; state: "done" | "current" | "next" };
+
+/** The step list for the brown panel, with the current step marked. */
+export function sideSteps(role: OnboardingRole, path: StartPathKey | null, current: StepId, locale: "da" | "en" = "da"): SideStep[] {
+  const L = locale === "en" ? STEP_LABELS_EN : STEP_LABELS;
+  const steps = onboardingSteps(role, path).filter((s): s is keyof typeof STEP_LABELS => s in STEP_LABELS);
+  const at = steps.indexOf(current as keyof typeof STEP_LABELS);
+  return steps.map((s, i) => ({ label: L[s][0], sub: i < at ? L[s][2] : L[s][1], state: i < at ? "done" : i === at ? "current" : "next" }));
 }
 
 /** Progress in percent for a step, like the preview: (index + 1) / count. "type" is 0. */
@@ -116,6 +161,6 @@ export function nextOpenStep(s: OnboardingSnapshot): StepId {
 }
 
 /** Steps reachable via ?trin= once signed in (pre-auth steps and "test" are their own pages). */
-export const POST_AUTH_STEPS = ["velkommen", "medlemskab", "firma", "inviter", "start", "vaerktoej", "plan"] as const;
+export const POST_AUTH_STEPS = ["velkommen", "tilgaengelighed", "job", "medlemskab", "firma", "inviter", "start", "vaerktoej", "laering", "plan"] as const;
 export type PostAuthStep = (typeof POST_AUTH_STEPS)[number];
 export const isPostAuthStep = (s: unknown): s is PostAuthStep => typeof s === "string" && (POST_AUTH_STEPS as readonly string[]).includes(s);

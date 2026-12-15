@@ -1,0 +1,261 @@
+{
+  "comment": "Quiz til ChatGPT modul 1 · Forstå ChatGPT. Skrevet af Claude 15. december 2026 ud fra lektionerne i kilde-v2/chatgpt/chatgpt-modul-1-forstaa-chatgpt.md og specifikationens 'Quiz tester'. Genbruger spørgsmål fra kilde/quiz/chatgpt.json, hvor de passer. Skal læses af Nicholas.",
+  "lessons": {
+    "chatgpt-1-1": [
+      {
+        "question": "Du har skrevet med ChatGPT om en klage og skal nu i gang med et budget. Hvad gør du?",
+        "options": [
+          "Starter en ny chat",
+          "Skriver videre i samtalen om klagen",
+          "Sletter samtalen om klagen først"
+        ],
+        "correctIndex": 0,
+        "explanation": "Skifter du emne, starter du en ny chat. Én chat pr. emne, så det gamle emne ikke blander sig i svarene."
+      },
+      {
+        "question": "Du skal finde et svar, du fik i sidste uge, og den kontrakt, du vedhæftede. Hvor leder du?",
+        "options": [
+          "Begge dele ligger i indstillingerne",
+          "De er væk, når du har lukket samtalen",
+          "Samtalen ligger under Seneste i sidemenuen, og filen ligger i Bibliotek"
+        ],
+        "correctIndex": 2,
+        "explanation": "Dine gamle samtaler ligger i sidemenuen med den nyeste øverst, og filer, du har brugt, ligger i Bibliotek. Søgningen leder begge steder på én gang."
+      },
+      {
+        "question": "En kollega har delt en skill med dig. Hvor finder du den?",
+        "options": [
+          "I Bibliotek sammen med dine filer",
+          "Under Plugins, på fanen Skills",
+          "Under dit navn i kontomenuen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Skills ligger under Plugins i sidemenuen, på deres egen fane. Bibliotek er til filer og billeder."
+      }
+    ],
+    "chatgpt-1-2": [
+      {
+        "question": "Hvad er den vigtigste forskel på en privat konto og en arbejdskonto?",
+        "options": [
+          "På arbejdskontoen har virksomheden aftalen, og en administrator bestemmer, hvad der er slået til",
+          "Arbejdskontoen har altid de nyeste modeller",
+          "Den private konto kan ikke bruges på telefonen"
+        ],
+        "correctIndex": 0,
+        "explanation": "På Business og Enterprise har virksomheden aftalen med OpenAI, og en administrator styrer funktionerne. På en privat konto bestemmer du selv."
+      },
+      {
+        "question": "Hvorfor skal du vide, hvilket abonnement du har, før du går videre?",
+        "options": [
+          "Fordi det bestemmer, hvor godt ChatGPT forstår dansk",
+          "Fordi du skal betale for forløbet med det",
+          "Fordi det bestemmer, hvor meget du kan bruge ChatGPT, og hvilke funktioner du har"
+        ],
+        "correctIndex": 2,
+        "explanation": "Abonnementet bestemmer forbrug og funktioner. Så ved du, hvad du kan følge med i din egen konto, og hvor du kun læser med."
+      },
+      {
+        "question": "Midt i en opgave får du besked om, at du har nået din grænse. Hvad kan du gøre?",
+        "options": [
+          "Oprette en ny konto, så grænsen nulstilles",
+          "Vente, til grænsen nulstilles, eller fortsætte med et enklere svar",
+          "Slette dine gamle samtaler for at få plads"
+        ],
+        "correctIndex": 1,
+        "explanation": "Alle abonnementer har en grænse. Rammer du den, kan du vente eller fortsætte med et enklere svar. Gamle samtaler har ikke noget med grænsen at gøre."
+      }
+    ],
+    "chatgpt-1-3": [
+      {
+        "question": "Du skal rette tre stavefejl i en mail. Hvilken model vælger du?",
+        "options": [
+          "Standardvalget",
+          "Den største, så du er sikker",
+          "Det er ligegyldigt, de giver samme resultat"
+        ],
+        "correctIndex": 0,
+        "explanation": "Det enkle klarer standardvalget hurtigt og godt. De store modeller er langsommere og til det svære."
+      },
+      {
+        "question": "Du har fået et tyndt svar på en svær analyse. Hvad gør du?",
+        "options": [
+          "Skifter ned til en mindre model",
+          "Stiller det samme spørgsmål igen uden at ændre noget",
+          "Skifter op til en større model eller et grundigere svar"
+        ],
+        "correctIndex": 2,
+        "explanation": "Tommelfingerreglen: Bliv på standardvalget, og skift op, når svaret er for tyndt."
+      },
+      {
+        "question": "Din kollega har en model i menuen, som du ikke har. I har samme abonnement. Hvorfor?",
+        "options": [
+          "Din kollega har betalt ekstra for den",
+          "OpenAI ruller modelmenuen ud i etaper, så den kan se forskellig ud fra konto til konto",
+          "Din konto er gået i stykker"
+        ],
+        "correctIndex": 1,
+        "explanation": "Modelmenuen ser forskellig ud fra konto til konto, fordi den rulles ud i etaper. Abonnementet bestemmer også, hvilke modeller man har."
+      }
+    ],
+    "chatgpt-1-4": [
+      {
+        "question": "Hvilken fil har ChatGPT sværest ved at læse rigtigt?",
+        "options": [
+          "En utydelig scanning af et papir med håndskrift",
+          "Et regneark med tydelige kolonneoverskrifter",
+          "Et Word-dokument med almindelig tekst"
+        ],
+        "correctIndex": 0,
+        "explanation": "ChatGPT læser dårligst det, du selv har svært ved at læse. Håndskrift og utydelige scanninger bliver oftest læst forkert."
+      },
+      {
+        "question": "Hvorfor beder du ChatGPT vise, hvor i filen svaret står?",
+        "options": [
+          "Så svaret bliver længere",
+          "Så ChatGPT husker filen til næste gang",
+          "Så du kan slå op og se, om det passer"
+        ],
+        "correctIndex": 2,
+        "explanation": "ChatGPT kan læse lange dokumenter upræcist. Et svar uden henvisning er et gæt, indtil du har set stedet."
+      },
+      {
+        "question": "Du vedhæftede standardkontrakten i går. Hvor finder du den i dag?",
+        "options": [
+          "Under Plugins",
+          "I Bibliotek",
+          "Den er slettet, så du skal vedhæfte den igen fra computeren"
+        ],
+        "correctIndex": 1,
+        "explanation": "Filer, du har brugt, ligger i Bibliotek. Du kan vælge dem derfra med Tilføj fra bibliotek."
+      }
+    ],
+    "chatgpt-1-5": [
+      {
+        "question": "Hvilken opgave er et billede godt til?",
+        "options": [
+          "At gøre et foto af tavlen fra et møde til en liste over beslutninger",
+          "At få ChatGPT til at gætte, hvem der står på et billede",
+          "At få ChatGPT til at huske billedet til næste gang"
+        ],
+        "correctIndex": 0,
+        "explanation": "Billeder er gode til alt det, du ellers skulle skrive af: en tavle, en fejlmelding eller en graf."
+      },
+      {
+        "question": "ChatGPT har gjort et foto af en håndskrevet tavle til en liste. Hvad tjekker du først?",
+        "options": [
+          "Om listen er pænt sat op",
+          "Om ChatGPT har brugt de samme ord som dig",
+          "Tal og navne, fordi håndskrift og små tal oftest læses forkert"
+        ],
+        "correctIndex": 2,
+        "explanation": "Håndskrift og små tal er det, ChatGPT oftest læser forkert. Bed den markere det, den er i tvivl om, og tjek det selv."
+      },
+      {
+        "question": "Hvilket billede må du ikke give ChatGPT?",
+        "options": [
+          "Et skærmbillede af en fejlmelding i et program",
+          "Et skærmbillede af kundesystemet med navne og adresser",
+          "En graf over omsætningen pr. kvartal"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tag ikke billeder af mennesker, legitimation eller skærme med kundedata. Reglerne står i Forstå AI."
+      }
+    ],
+    "chatgpt-1-6": [
+      {
+        "question": "Hvad hører hjemme i dine instruktioner til ChatGPT?",
+        "options": [
+          "Det, der gælder næsten hver gang, fx din rolle og hvor lange svarene skal være",
+          "Navnene på dine vigtigste kunder",
+          "Reglerne for én bestemt kunde"
+        ],
+        "correctIndex": 0,
+        "explanation": "Instruktionerne gælder i alle nye chats. Skriv det, der gælder næsten hver gang, og det, du ellers retter i hvert svar."
+      },
+      {
+        "question": "Du vil skrive en vigtig kundes navn og aftale i dine instruktioner. Hvad gør du?",
+        "options": [
+          "Skriver det, så du slipper for at gentage det",
+          "Skriver kun kundens navn, ikke aftalen",
+          "Lader være, fordi instruktionerne følger med i alle samtaler"
+        ],
+        "correctIndex": 2,
+        "explanation": "Navne og kundeoplysninger hører ikke hjemme i instruktionerne. Det, der kun gælder én kunde, skriver du i prompten eller i et projekt."
+      },
+      {
+        "question": "Du har skrevet dine instruktioner. Hvordan tjekker du, at de virker?",
+        "options": [
+          "Spørger ChatGPT, om den har læst dem",
+          "Starter en ny chat og stiller et almindeligt spørgsmål uden at forklare noget",
+          "Fortsætter i en gammel samtale"
+        ],
+        "correctIndex": 1,
+        "explanation": "Instruktionerne gælder nye chats. Stil et almindeligt spørgsmål, og se, om svaret har den tone og længde, du bad om."
+      }
+    ],
+    "chatgpt-1-7": [
+      {
+        "question": "Hvad er forskellen på dine instruktioner og det, ChatGPT husker?",
+        "options": [
+          "Instruktionerne skriver du selv. Det, ChatGPT husker, noterer den selv fra jeres samtaler",
+          "Der er ingen forskel",
+          "Instruktionerne gælder kun én chat"
+        ],
+        "correctIndex": 0,
+        "explanation": "Du skriver instruktionerne. Det, ChatGPT husker, bygger den selv op, mens I taler sammen, og det kan derfor være forkert."
+      },
+      {
+        "question": "ChatGPT tror fejlagtigt, at du arbejder i salg. Hvad gør du?",
+        "options": [
+          "Skriver i hver ny chat, at du ikke arbejder i salg",
+          "Sletter alt, hvad ChatGPT husker, og starter forfra",
+          "Finder oplysningen i oversigten og retter eller sletter den"
+        ],
+        "correctIndex": 2,
+        "explanation": "Ret fejlen dér, hvor den står. Så beholder du det, der er rigtigt, og slipper for at gentage dig."
+      },
+      {
+        "question": "Du har slettet den chat, hvor du nævnte en kollega i salg. Hvorfor kan ChatGPT stadig tro, at du arbejder i salg?",
+        "options": [
+          "Fordi sletningen tager en uge",
+          "Fordi det, den har noteret, ligger i oversigten og ikke nødvendigvis forsvinder med chatten",
+          "Fordi den læser dine mails"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sletter du en chat, forsvinder det, ChatGPT har husket fra den, ikke nødvendigvis. Slet oplysningen i oversigten."
+      }
+    ],
+    "chatgpt-1-8": [
+      {
+        "question": "Du slår \"Gør modellen bedre for alle\" fra. Hvad ændrer det?",
+        "options": [
+          "Dine nye samtaler bliver ikke brugt til at træne OpenAIs modeller",
+          "Dine samtaler bliver slettet",
+          "Du må nu indsætte fortrolige kundedata"
+        ],
+        "correctIndex": 0,
+        "explanation": "Indstillingen bestemmer, om dine samtaler må bruges til træning. Den sletter intet og ændrer ikke, hvad du må dele."
+      },
+      {
+        "question": "En samtale må ikke ligge i din historik bagefter. Hvad vælger du?",
+        "options": [
+          "En almindelig chat, som du sletter bagefter",
+          "En chat i et projekt",
+          "En midlertidig chat"
+        ],
+        "correctIndex": 2,
+        "explanation": "En midlertidig chat bliver ikke gemt i din liste, bliver ikke brugt til træning og husker ikke noget til næste gang."
+      },
+      {
+        "question": "Du har slået træning fra og bruger en midlertidig chat. Må du nu indsætte en kundes navn og aftalens beløb?",
+        "options": [
+          "Ja, nu bliver det ikke gemt",
+          "Nej. Indstillingerne ændrer, hvad OpenAI gør med teksten, ikke hvad du må dele",
+          "Ja, hvis du sletter chatten bagefter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ingen af delene giver dig lov til at dele noget, du ikke må dele. Fjern navne og tal, når opgaven kan løses uden dem."
+      }
+    ]
+  }
+}

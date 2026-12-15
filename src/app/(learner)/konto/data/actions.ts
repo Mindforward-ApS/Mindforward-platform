@@ -5,17 +5,18 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { FormState } from "@/components/admin/action-form";
 import { serverEnv } from "@/lib/env";
-import { getMessages } from "@/lib/i18n";
+
 import { requireUser } from "@/server/auth/authz";
 import { getAuth } from "@/server/auth/better-auth";
 import { db } from "@/server/db";
 import { confirmAccountDeletion, GdprError, startAccountDeletion } from "@/server/gdpr/service";
 import { requestUserErase } from "@/server/jobs/org-admin";
 import { logger } from "@/server/observability/logger";
+import { getT } from "@/server/i18n/locale";
 
 export async function requestDeletion(_prev: FormState | null): Promise<FormState> {
   const ctx = await requireUser();
-  const t = getMessages().orgAdmin.myData;
+  const t = (await getT()).orgAdmin.myData;
   try {
     await startAccountDeletion(db(), ctx.user, serverEnv().APP_URL);
     return { ok: t.deleteSent };
@@ -28,7 +29,7 @@ export async function requestDeletion(_prev: FormState | null): Promise<FormStat
 /** Confirmation from the mailed link (the user must be logged in as the same account). */
 export async function confirmDeletion(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const ctx = await requireUser();
-  const t = getMessages().orgAdmin.myData;
+  const t = (await getT()).orgAdmin.myData;
   const token = z.string().min(10).max(200).safeParse(formData.get("token"));
   if (!token.success) return { error: t.confirmInvalid };
   try {

@@ -1,0 +1,389 @@
+{
+  "comment": "Quiz for ChatGPT module 2 · Features. Written by Claude on December 15, 2026, based on the lessons in kilde-v2/chatgpt/chatgpt-modul-2-funktioner.md and the specification's 'Quiz tests'. Reuses questions from kilde/quiz/chatgpt.json where they fit. To be reviewed by Nicholas. English translation of kilde-v2/quiz/chatgpt-modul-2.json.",
+  "lessons": {
+    "chatgpt-2-1": [
+      {
+        "question": "You need to make one sentence in an email more polite. What do you choose?",
+        "options": [
+          "A thorough answer, to be safe",
+          "The highest step on the slider",
+          "A quick answer"
+        ],
+        "correctIndex": 2,
+        "explanation": "A skilled colleague could answer without thinking about it. Then a quick answer is enough."
+      },
+      {
+        "question": "You need to compare three quotes from shipping carriers and recommend one. What do you choose?",
+        "options": [
+          "A thorough answer, because the task needs weighing up",
+          "A quick answer, because you're busy",
+          "It doesn't matter, the answers will be the same"
+        ],
+        "correctIndex": 0,
+        "explanation": "When several things need to be weighed against each other, it's a task you would spend time on yourself. Then ChatGPT should think it through too."
+      },
+      {
+        "question": "What is the difference between choosing a model and choosing how thoroughly ChatGPT should answer?",
+        "options": [
+          "There is no difference",
+          "The model is who answers. Thoroughness is how much it thinks before it answers",
+          "Thoroughness decides which language it answers in"
+        ],
+        "correctIndex": 1,
+        "explanation": "You choose the model in the menu and the thoroughness with the slider or Think. They are two different choices."
+      }
+    ],
+    "chatgpt-2-2": [
+      {
+        "question": "You write in a project's instructions: \"We never offer a discount without approval.\" Where does that apply?",
+        "options": [
+          "In all your chats",
+          "Only in the chat where you wrote it",
+          "Only in conversations inside the project"
+        ],
+        "correctIndex": 2,
+        "explanation": "The project's instructions apply only inside the project and take priority over your own instructions."
+      },
+      {
+        "question": "Which task should you make a project for?",
+        "options": [
+          "A customer you write to every week, with the same files and rules",
+          "A single email to a supplier",
+          "A quick question about a formula in Excel"
+        ],
+        "correctIndex": 0,
+        "explanation": "Make a project when two of three fit: The task comes back, uses the same files or needs specific rules."
+      },
+      {
+        "question": "You have a customer's contract and your guidelines, which every conversation about the customer should use. Where do you put them?",
+        "options": [
+          "In your own instructions",
+          "In the customer's project under Sources",
+          "In a new chat every time"
+        ],
+        "correctIndex": 1,
+        "explanation": "Every conversation in the project can use the files in the project. So you add them once. A customer project belongs on your work account."
+      }
+    ],
+    "chatgpt-2-3": [
+      {
+        "question": "What is a plugin in ChatGPT?",
+        "options": [
+          "A new model that answers faster",
+          "A folder for one customer",
+          "A program you connect to ChatGPT, such as your email or your calendar"
+        ],
+        "correctIndex": 2,
+        "explanation": "A plugin connects ChatGPT to another program, so it can find and use what you would otherwise have to copy in."
+      },
+      {
+        "question": "ChatGPT has written a draft of an email to a customer. What do you do before it's sent?",
+        "options": [
+          "Check who gets it, what it promises, and what is attached, and approve it yourself",
+          "Let ChatGPT send it, because it has read the email",
+          "Send it without reading it, because you have read access"
+        ],
+        "correctIndex": 0,
+        "explanation": "Anything that sends must go past you. A sent email is sent, so check the recipient, the promises and the attachments first."
+      },
+      {
+        "question": "On your work account, you can't find a plugin you need. Why?",
+        "options": [
+          "Because it's only available on the phone",
+          "Because an administrator decides which plugins are allowed. Ask IT",
+          "Because you have to install it in a temporary chat"
+        ],
+        "correctIndex": 1,
+        "explanation": "On a work account, an administrator decides which plugins are turned on. If you can't see it, it's probably turned off at your company."
+      }
+    ],
+    "chatgpt-2-4": [
+      {
+        "question": "Kim replies to complaints from all customers in the same way. What fits best when Kim has Plus?",
+        "options": [
+          "A project per customer",
+          "Your own instructions",
+          "A GPT for complaint replies"
+        ],
+        "correctIndex": 2,
+        "explanation": "A GPT is a set helper for one kind of task. A project is a folder for one topic, and skills require Business or Enterprise."
+      },
+      {
+        "question": "Which three parts should the instructions for a GPT have?",
+        "options": [
+          "What it should do and for whom, how it should answer, and which files it builds on",
+          "Name, logo and color",
+          "Price, plan and deadline"
+        ],
+        "correctIndex": 0,
+        "explanation": "With the three parts, the GPT knows what the task is, what the answer should look like, and what it should build on."
+      },
+      {
+        "question": "Your GPT works. What do you check before you share it?",
+        "options": [
+          "That it has a nice name",
+          "That it works on three different tasks, that the files contain no customer data, and who can open it",
+          "That it answers quickly"
+        ],
+        "correctIndex": 1,
+        "explanation": "Test it with three tasks, never put customer data in the files, and check who can open it."
+      }
+    ],
+    "chatgpt-2-5": [
+      {
+        "question": "When is a task ready to become a skill?",
+        "options": [
+          "The first time you do it",
+          "When it's too hard for a regular chat",
+          "When you have done it at least three times the same way"
+        ],
+        "correctIndex": 2,
+        "explanation": "A skill saves a workflow that works. If you have done the task three times the same way, you know what the steps are."
+      },
+      {
+        "question": "What is the fastest way to a skill?",
+        "options": [
+          "Asking ChatGPT to make it from a conversation where the task was done well",
+          "Writing it from scratch in an editor",
+          "Copying your instructions into it"
+        ],
+        "correctIndex": 0,
+        "explanation": "If you have already done the task well in a chat, ChatGPT can write the skill from the conversation."
+      },
+      {
+        "question": "You're writing a skill for complaint replies. What do you keep out of it?",
+        "options": [
+          "The steps",
+          "Customer names and anything else confidential",
+          "The format"
+        ],
+        "correctIndex": 1,
+        "explanation": "A skill may get shared. That's why it must never contain customer names or confidential information."
+      }
+    ],
+    "chatgpt-2-6": [
+      {
+        "question": "Where do you see the skills you can use?",
+        "options": [
+          "In Library",
+          "In your instructions under Personalization",
+          "Under Plugins, on the Skills tab"
+        ],
+        "correctIndex": 2,
+        "explanation": "Skills are under Plugins on the Skills tab, both your own and the ones others have shared."
+      },
+      {
+        "question": "You have a skill you didn't make yourself. Who may have shared it with you?",
+        "options": [
+          "A colleague or your workspace",
+          "Only OpenAI",
+          "Everyone who uses ChatGPT"
+        ],
+        "correctIndex": 0,
+        "explanation": "A skill can be shared with you by a colleague or by your workspace, so everyone in the company has it."
+      },
+      {
+        "question": "You've found a skill online that promises better quotes. What do you do before you install it?",
+        "options": [
+          "Install it and see what happens",
+          "Read it and check who made it and what it asks ChatGPT to do",
+          "Share it with the team first"
+        ],
+        "correctIndex": 1,
+        "explanation": "A skill is instructions, and ChatGPT follows them. Read it, and check who it's from, before you bring it in."
+      }
+    ],
+    "chatgpt-2-7": [
+      {
+        "question": "The second paragraph in your draft is too long. The rest is good. What do you write?",
+        "options": [
+          "Make a new version",
+          "Make it better",
+          "Make the second paragraph shorter, and keep the rest unchanged"
+        ],
+        "correctIndex": 2,
+        "explanation": "Point to the place, and say what should stay. If you ask for a new version, the good parts of the first draft disappear."
+      },
+      {
+        "question": "You have fixed the draft three times, and it's still not right. What now?",
+        "options": [
+          "Start over with a better description of the task",
+          "Fix it a fourth and fifth time",
+          "Send it as it is"
+        ],
+        "correctIndex": 0,
+        "explanation": "If you need to fix it more than three times, the request wasn't good enough. Then it's faster to start over with a better description."
+      },
+      {
+        "question": "The text is finished. What do you do before you send it?",
+        "options": [
+          "Ask ChatGPT to approve it",
+          "Read the whole text and check names, dates and promises",
+          "Send it, because ChatGPT wrote it"
+        ],
+        "correctIndex": 1,
+        "explanation": "It's your name at the bottom. Read all of it, and check what could be wrong: names, dates and promises."
+      }
+    ],
+    "chatgpt-2-8": [
+      {
+        "question": "When is it best to dictate to ChatGPT?",
+        "options": [
+          "When you need to write a one-line message",
+          "When you need to send confidential figures quickly",
+          "When you need to explain something long with a lot of background"
+        ],
+        "correctIndex": 2,
+        "explanation": "You talk faster than you type, so you include more background. A short message is faster to type."
+      },
+      {
+        "question": "What is the difference between dictating and talking with ChatGPT?",
+        "options": [
+          "When you dictate, what you say becomes text you can fix before you send it. In a conversation, you talk back and forth",
+          "There is no difference",
+          "Dictation only works on the phone"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dictation is for long messages you want to be able to fix. A voice conversation is for thinking out loud or practicing a difficult conversation."
+      },
+      {
+        "question": "ChatGPT misheard a customer name while you were dictating. What do you do?",
+        "options": [
+          "Send the message and fix it afterwards",
+          "Fix the name in the box before you send",
+          "Dictate the whole thing again"
+        ],
+        "correctIndex": 1,
+        "explanation": "What you dictate becomes text in the message box. Read it, and fix anything that was misheard before you send."
+      }
+    ],
+    "chatgpt-2-9": [
+      {
+        "question": "You want to record a meeting so ChatGPT can write the minutes. What do you need first?",
+        "options": [
+          "A paid plan",
+          "A long agenda",
+          "The participants' yes to the meeting being recorded"
+        ],
+        "correctIndex": 2,
+        "explanation": "Only record meetings where the participants know and have said yes. The rules are in Understand AI."
+      },
+      {
+        "question": "You want minutes that people actually use. What do you ask for?",
+        "options": [
+          "Decisions, who does what, and deadlines",
+          "A retelling of the whole meeting",
+          "A word-for-word quote from each participant"
+        ],
+        "correctIndex": 0,
+        "explanation": "Minutes are only worth something when they say who does what and when. Nobody reads a retelling."
+      },
+      {
+        "question": "The minutes have a deadline that nobody said out loud in the meeting. What does that mean?",
+        "options": [
+          "That it was agreed after the meeting",
+          "That ChatGPT guessed it",
+          "That the recording was too long"
+        ],
+        "correctIndex": 1,
+        "explanation": "If there's a date that nobody said, ChatGPT guessed. Ask where in the recording it is. If it can't point to the place, it has to go."
+      }
+    ],
+    "chatgpt-2-10": [
+      {
+        "question": "When is research better than a regular answer?",
+        "options": [
+          "When you need to know what time it is in New York",
+          "When you need to fix a typo",
+          "When you need to compare several sources to make a decision"
+        ],
+        "correctIndex": 2,
+        "explanation": "Research searches many places and puts together an answer with sources. A regular search handles a quick fact question."
+      },
+      {
+        "question": "Your research has a source next to every number. What do you do before you use the numbers?",
+        "options": [
+          "Open the source for the most important numbers and see whether it says the same thing and what the date is",
+          "Nothing, the sources make it right",
+          "Ask ChatGPT for more sources"
+        ],
+        "correctIndex": 0,
+        "explanation": "Sources don't make an answer right. They don't always say what ChatGPT writes, and an old price list isn't a price."
+      },
+      {
+        "question": "Why do you narrow down a research task?",
+        "options": [
+          "Because otherwise ChatGPT refuses to answer",
+          "Because a broad task gives a general answer and more sources to check",
+          "Because it makes the report longer"
+        ],
+        "correctIndex": 1,
+        "explanation": "Say what you need to decide, what should be compared, and which sources you trust. Then you get an answer you can use."
+      }
+    ],
+    "chatgpt-2-11": [
+      {
+        "question": "ChatGPT has found the three biggest variances in your spreadsheet. What do you ask for besides the answer?",
+        "options": [
+          "Nicer wording",
+          "More variances",
+          "Which rows are included, and how it calculated"
+        ],
+        "correctIndex": 2,
+        "explanation": "With the calculation behind it, you can find the rows in your own sheet and see whether the number matches."
+      },
+      {
+        "question": "Delays went up the same week you changed shipping partner. What can you conclude?",
+        "options": [
+          "That the two things happened at the same time, but not that one caused the other",
+          "That the change was the cause",
+          "That the numbers are wrong"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tell \"is linked to\" apart from \"is caused by\". There may be other explanations, such as the Christmas season."
+      },
+      {
+        "question": "How many numbers do you check yourself, at a minimum, in your own sheet?",
+        "options": [
+          "None, ChatGPT calculates in code",
+          "At least one",
+          "All of them, otherwise it's a waste of time"
+        ],
+        "correctIndex": 1,
+        "explanation": "Check at least one number. If it matches, that doesn't prove everything is right. If it doesn't match, you know you need to stop."
+      }
+    ],
+    "chatgpt-2-12": [
+      {
+        "question": "Which four things should a scheduled task have?",
+        "options": [
+          "A title, an icon, a color and a priority",
+          "Model, slider, project and plugin",
+          "When, what and in which format, what it builds on, and who gets the result"
+        ],
+        "correctIndex": 2,
+        "explanation": "A task that runs without you must be precise. Nobody fixes it along the way."
+      },
+      {
+        "question": "Your scheduled task needs your approval before it sends anything. What happens when it gets to that point?",
+        "options": [
+          "It waits until you reply",
+          "It sends anyway after an hour",
+          "It deletes itself"
+        ],
+        "correctIndex": 0,
+        "explanation": "An action that needs approval pauses the task until you reply. That's intended, but remember to look for it."
+      },
+      {
+        "question": "You create a scheduled task inside a project. What can't it do?",
+        "options": [
+          "Run on Mondays",
+          "Read the project's files",
+          "Show you the result"
+        ],
+        "correctIndex": 1,
+        "explanation": "A scheduled task in a project can't read the project's files. Have it build on a connected program instead."
+      }
+    ]
+  }
+}

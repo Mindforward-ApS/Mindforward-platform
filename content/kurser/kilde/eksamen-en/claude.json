@@ -1,0 +1,1681 @@
+{
+  "slug": "claude",
+  "levels": [
+    {
+      "level": 1,
+      "questions": [
+        {
+          "question": "Kim started a chat about the complaint from Bølgegrøn Kaffe on his computer. On the train home, he wants to read the answer on his phone. What does it take?",
+          "options": [
+            "He emails the whole answer to himself before he leaves",
+            "He signs in with the same account in the app on his phone",
+            "He asks the question again from scratch on his phone"
+          ],
+          "correctIndex": 1,
+          "explanation": "Claude is available in the browser, on your computer, and on your phone. If you sign in with the same account, your chats come with you.",
+          "lesson": "claude-1-1"
+        },
+        {
+          "question": "Nordlys Logistik has Claude Team. Kim also has a personal Pro account, which he thinks is faster to open. He needs help with a quote for Bølgegrøn Kaffe that includes internal prices. What does he do?",
+          "options": [
+            "Uses the Pro account, because it is paid and faster to open",
+            "Uses the Pro account and deletes the chat afterward",
+            "Uses the work account with his work email"
+          ],
+          "correctIndex": 2,
+          "explanation": "If your company has a shared solution, you use it for all work. A paid personal account is still a personal account.",
+          "lesson": "claude-1-2"
+        },
+        {
+          "question": "Kim's department at Nordlys does not have a shared AI solution yet. Kim wants to use his personal account. Which task can he use it for?",
+          "options": [
+            "Writing a general checklist for new drivers",
+            "Summarizing the agreement with Bølgegrøn Kaffe",
+            "Reviewing the department's internal revenue figures"
+          ],
+          "correctIndex": 0,
+          "explanation": "Without a shared solution, a personal account can only be used for work that contains nothing confidential. A general checklist contains no customer data or internal figures.",
+          "lesson": "claude-1-2"
+        },
+        {
+          "question": "Kim uses Claude Free on his personal account and is thinking about switching to Pro. What does he get by switching?",
+          "options": [
+            "Permission to use the account for customer data and internal figures",
+            "More usage, more models, and more features",
+            "A work account that IT manages for him"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pro gives you more usage, more models, and more features, for example Research. The account is still personal, so the rules for customer data are the same.",
+          "lesson": "claude-1-2"
+        },
+        {
+          "question": "Kim needs to compare three quotes from freight companies and find the weak points in each one. What does he choose?",
+          "options": [
+            "The fast model, so he saves on his limit",
+            "The fast model, and then he asks the question three times",
+            "A larger model that gets to think longer"
+          ],
+          "correctIndex": 2,
+          "explanation": "Comparing several options and finding mistakes is a hard task. This is where the large model and more thoroughness pay off.",
+          "lesson": "claude-1-3"
+        },
+        {
+          "question": "Kim has used the large model for long documents all morning. Now he gets a message that he has reached his limit. What does that mean?",
+          "options": [
+            "He has to wait until the limit resets",
+            "He can keep going if he starts a new chat",
+            "Claude switches to the work account on its own"
+          ],
+          "correctIndex": 0,
+          "explanation": "Every plan has a cap per five hours and per week. When you hit it, you have to wait. The large model uses more of the limit.",
+          "lesson": "claude-1-3"
+        },
+        {
+          "question": "Kim uses his personal Claude account for tasks with nothing confidential in them. He does not want his chats used to improve Claude. What does he do?",
+          "options": [
+            "Deletes each chat as soon as he is done with it",
+            "Turns off training under Settings → Privacy",
+            "Uses only the fast model for his tasks"
+          ],
+          "correctIndex": 1,
+          "explanation": "On a personal account, you decide whether your chats can be used for training. The setting is under Settings → Privacy.",
+          "lesson": "claude-1-7"
+        },
+        {
+          "question": "Kim wants help writing an application for another position at Nordlys. The chat should not stay in his list of chats or in Claude's memory. What does he use?",
+          "options": [
+            "A project that contains only the application",
+            "A regular chat that he deletes afterward",
+            "An incognito chat"
+          ],
+          "correctIndex": 2,
+          "explanation": "An incognito chat is not saved in your list of chats, is not used for training, and is not added to Claude's memory.",
+          "lesson": "claude-1-7"
+        },
+        {
+          "question": "Kim has opened an incognito chat. His prompt about a delayed pallet mentions the customer's contact person and her cell phone number. What is the best next step?",
+          "options": [
+            "Write \"the customer\" instead of the name and delete the number",
+            "Send it, because an incognito chat is not saved anywhere",
+            "Delete the whole description of the case"
+          ],
+          "correctIndex": 0,
+          "explanation": "An incognito chat does not change what you are allowed to share. Remove names and numbers, and keep the case itself, so the answer is useful.",
+          "lesson": "claude-1-7"
+        },
+        {
+          "question": "Kim asks Claude how many pallets Bølgegrøn Kaffe received in October. He does not give it a file. Claude quickly answers with an exact number. What is most likely?",
+          "options": [
+            "The number is a guess, because the model does not know the orders",
+            "The number comes straight from Nordlys' own system",
+            "The number is right, because the answer sounds so sure"
+          ],
+          "correctIndex": 0,
+          "explanation": "A language model writes what sounds right. It does not know your customers and orders, and a wrong answer sounds just as sure as a right one.",
+          "lesson": "forstaa-ai-1-1"
+        },
+        {
+          "question": "Kim has three tasks on his list. Which one should he do himself, without letting AI write the draft?",
+          "options": [
+            "Notes from the meeting he attended this morning",
+            "Deciding which driver should get a warning",
+            "Five ideas for a subject line in the next newsletter"
+          ],
+          "correctIndex": 1,
+          "explanation": "You make decisions about people yourself. AI can draft meeting notes and ideas, and you edit them afterward.",
+          "lesson": "forstaa-ai-1-2"
+        },
+        {
+          "question": "Kim likes Claude best. But Nordlys has only approved Copilot for work. He needs help sorting a list of customers. What does he do?",
+          "options": [
+            "Uses his personal Claude account, because the answers are better",
+            "Uses Claude and deletes the chat afterward",
+            "Uses Copilot, which Nordlys has approved"
+          ],
+          "correctIndex": 2,
+          "explanation": "What matters most is what the company has approved. Work data belongs only in the tool the company has an agreement for.",
+          "lesson": "forstaa-ai-1-3"
+        },
+        {
+          "question": "A new customer starts using Nordlys' warehouse on Monday. Kim wants help with a welcome email. Which prompt gives the best answer?",
+          "options": [
+            "\"Write a welcome email to a new warehouse customer who starts on Monday. Friendly, informal tone, 100 words at most. Do not promise fixed prices.\"",
+            "\"Write a really good and personal welcome email to our new customer that they will be happy to read.\"",
+            "\"Write a long and professional welcome email that makes Nordlys look good to the customer.\""
+          ],
+          "correctIndex": 0,
+          "explanation": "The first prompt states the task, the context, the reader, the format, and a limit. The other two leave AI guessing, and the answer turns out generic.",
+          "lesson": "forstaa-ai-2-1"
+        },
+        {
+          "question": "Claude's draft for Bølgegrøn Kaffe is good enough, but the second paragraph apologizes three times. Which follow-up is best?",
+          "options": [
+            "\"Make it better, and make it more professional.\"",
+            "\"In the second paragraph: Apologize once, and be more direct.\"",
+            "\"Try again from the very beginning with a new and better text.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Say exactly what should change, and point to the spot. \"Make it better\" does not work, because AI does not know what you think is wrong.",
+          "lesson": "forstaa-ai-2-2"
+        },
+        {
+          "question": "Kim wants to share his prompt for replies about delays with his colleagues. It mentions Bølgegrøn Kaffe and three order numbers. What does he do?",
+          "options": [
+            "Shares it as it is, because his colleagues know the customer well",
+            "Removes the tone and length, so the prompt fits every case",
+            "Turns the customer and orders into fields like [customer] and keeps the rest"
+          ],
+          "correctIndex": 2,
+          "explanation": "In a template, the parts that change become fields. Tone, length, and limits stay, and customer names do not belong in anything other people can open.",
+          "lesson": "forstaa-ai-2-3"
+        },
+        {
+          "question": "Claude has calculated a freight price: 22 pallets at DKK 145 each is DKK 3,090. The number is going into a quote. What does Kim do?",
+          "options": [
+            "Checks the math or asks Claude to show the calculation",
+            "Uses the number, because the rest of the answer looks right",
+            "Asks again and uses the number that comes up twice in a row"
+          ],
+          "correctIndex": 0,
+          "explanation": "AI can get math wrong, and the mistake sits in the middle of a text that otherwise looks right. The correct number here is DKK 3,190.",
+          "lesson": "forstaa-ai-3-1"
+        },
+        {
+          "question": "Kim's draft for Bølgegrøn Kaffe mentions what another customer pays for storage space. Which point on the checklist catches that?",
+          "options": [
+            "Facts",
+            "Tone",
+            "Promises",
+            "Confidential"
+          ],
+          "correctIndex": 3,
+          "explanation": "The Confidential point asks whether there is anything the reader must not see. Bølgegrøn Kaffe must not see another customer's price.",
+          "lesson": "forstaa-ai-3-2"
+        },
+        {
+          "question": "Sara from finance wants help with an email to an employee about a deduction from their pay. She has the pay slip with the employee's personal ID number in front of her. What does she do?",
+          "options": [
+            "Pastes in the whole pay slip, because Nordlys has approved the tool",
+            "Leaves out the personal ID number and the name, and writes only what is needed",
+            "Pastes the pay slip into an incognito chat"
+          ],
+          "correctIndex": 1,
+          "explanation": "Personal ID numbers never belong in a prompt. Replace names with roles, and include only what the task needs.",
+          "lesson": "forstaa-ai-4-1"
+        },
+        {
+          "question": "A colleague asks Kim whether she can use her own free AI app to translate a complaint from a customer. Nordlys has an approved tool. What does Kim answer, based on Nordlys' AI policy?",
+          "options": [
+            "Yes, if she deletes the chat in the app when she is done",
+            "Yes, because a translation is not a decision about anything",
+            "No, for work you use only the approved tool"
+          ],
+          "correctIndex": 2,
+          "explanation": "Nordlys' policy says you use only the approved AI tool for work, and customer data must not go into tools that are not approved.",
+          "lesson": "forstaa-ai-4-2"
+        },
+        {
+          "question": "Sara wants to let AI decide which of the warehouse workers should get a raise, based on their hours. What is okay?",
+          "options": [
+            "AI can sort and suggest, but a person decides",
+            "AI can decide if the numbers for hours are correct",
+            "AI can decide if it says that AI was involved"
+          ],
+          "correctIndex": 0,
+          "explanation": "Pay and working conditions for employees are decisions a person must always make. AI can help prepare them.",
+          "lesson": "forstaa-ai-4-3"
+        },
+        {
+          "question": "Kim needs an AI image for an internal presentation. He wants it in the style of a well-known living illustrator. What does he do?",
+          "options": [
+            "Writes the illustrator's name in the prompt, so the style is right",
+            "Describes the style in his own words, for example simple lines and blue colors",
+            "Uses the illustrator's name, because the image is only for internal use"
+          ],
+          "correctIndex": 1,
+          "explanation": "Asking for the style of a named, living artist is borrowing something that is not yours. Describe the style in your own words.",
+          "lesson": "forstaa-ai-4-4"
+        },
+        {
+          "question": "Kim has talked with Claude about the complaint from Bølgegrøn Kaffe. Now he wants help with the holiday shift schedule at the warehouse. What does he do?",
+          "options": [
+            "Keeps writing in the chat about the complaint, so Claude has everything in one place",
+            "Starts a new chat for the shift schedule",
+            "Deletes the chat about the complaint first"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Keep one chat per topic. Then the old does not get mixed into the new, and you can find it again.",
+          "lesson": "claude-1-1"
+        },
+        {
+          "question": "Kim has attached Nordlys' standard contract. Which question makes it easiest for him to check the answer afterward?",
+          "options": [
+            "\"What does a return cost?\"",
+            "\"What does a return cost according to the contract? Tell me which clause it is in.\"",
+            "\"Read the contract, and tell me everything about returns.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Always ask where in the file the answer is. Then you can look it up in half a minute.",
+          "lesson": "claude-1-4"
+        },
+        {
+          "question": "Kim wants Claude to read a scanned packing slip with handwriting. What should he be prepared for?",
+          "options": [
+            "That Claude cannot open scanned files",
+            "That Claude can miss something or read it wrong, so he has to check the answer extra carefully",
+            "That scanned files are read better than ordinary documents"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says Claude reads scanned pages, handwriting, and blurry images less well. It can miss something or read it wrong.",
+          "lesson": "claude-1-4"
+        },
+        {
+          "question": "Kim is going to write his instructions for Claude. What belongs there?",
+          "options": [
+            "That he works in customer service and wants short answers in English",
+            "Bølgegrøn Kaffe's contact person and her phone number",
+            "The rules for a special offer that applies to only one customer"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Tell Claude who you are and how it should answer. Names, customer details, and things that apply to only one task do not belong in your instructions.",
+          "lesson": "claude-1-5"
+        },
+        {
+          "question": "Kim has written new instructions. How does he see if they work?",
+          "options": [
+            "He waits a week and sees if the answers have gotten better",
+            "He starts a new chat, asks an ordinary question, and sees if the answer sounds the way he asked",
+            "He asks Claude to repeat the instructions"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Test them in a new chat. Does the answer sound the way you asked? If not, change one line at a time.",
+          "lesson": "claude-1-5"
+        },
+        {
+          "question": "Kim has helped a colleague in sales a few times. Now Claude writes to him as if he were a salesperson himself. What does he do?",
+          "options": [
+            "Looks at Claude's memory in Settings and fixes or deletes what is wrong",
+            "Starts a new chat and hopes it goes away",
+            "Rewrites his instructions from scratch"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: See what Claude remembers under Settings › Your Claude › Memory, and fix or delete what is wrong.",
+          "lesson": "claude-1-6"
+        },
+        {
+          "question": "Kim wants an answer about delivery times that is not colored by what Claude knows about him. This applies only to this one chat. What does he do?",
+          "options": [
+            "Deletes all of the memory",
+            "Turns off Memory with the + button before he sends his first message",
+            "Writes \"forget everything about me\" in his first message"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Click the + button and turn off Memory before you send your first message. Then it applies only to that chat.",
+          "lesson": "claude-1-6"
+        }
+      ],
+      "task": {
+        "title": "Write a prompt for a reply to a complaint",
+        "own": "Choose an email from your own work that you need to reply to. First remove names, numbers, and other personal information. Then write the prompt you would send to Claude to get a draft of the reply. Afterward, write a few lines about which account you would send the prompt from and what you would check in the answer before you send it.",
+        "example": "You are Kim Lund at Nordlys Logistik. The customer Bølgegrøn Kaffe has written because a pallet of coffee beans arrived at their warehouse two days late. The purchasing manager is upset because they almost ran out of beans. The cause was a mistake in the route plan. The next delivery arrives Thursday between 8 and 11 a.m. You are not allowed to promise a discount or compensation, because your manager decides that. Nordlys has Claude Team. Write the prompt you would send to Claude to get a draft of the reply. Afterward, write a few lines about which account you would send the prompt from and what you would check in the answer before you send it.",
+        "criteria": [
+          {
+            "id": "opgave_og_kontekst",
+            "text": "The prompt says what Claude should do and what happened.",
+            "must": true
+          },
+          {
+            "id": "modtager_og_format",
+            "text": "The prompt says who will read the reply and what tone or length the reply should have.",
+            "must": false
+          },
+          {
+            "id": "graense",
+            "text": "The prompt states at least one thing the reply must not promise or include, for example a discount or compensation.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Contains no names of people, no email addresses, and no phone numbers.",
+            "must": true
+          },
+          {
+            "id": "konto_og_tjek",
+            "text": "Says which account the prompt is sent from, and names at least one thing to check in the reply, for example dates or promises.",
+            "must": false
+          }
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "questions": [
+        {
+          "question": "Kim needs to reword one sentence in an email to Bølgegrøn Kaffe so it sounds friendlier. Which Effort level does he choose?",
+          "options": [
+            "High, so the sentence gets worked through properly.",
+            "Max, because the email is going to a customer.",
+            "Low, because it is a simple task."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says Low is for rewording a sentence or fixing a typo. A skilled colleague could answer right away.",
+          "lesson": "claude-2-1"
+        },
+        {
+          "question": "Kim chose High to compare two shipping partners for Funen. The answer is still too thin. Sara suggests going straight to Max for all his tasks. What is the best advice?",
+          "options": [
+            "Only use Max when High is not enough.",
+            "Use Max all the time so the answers are always the best.",
+            "Switch models instead, because Effort does not change the answer."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says Max is for the very hardest tasks and uses 4 times as much of your usage or more. Only use it when High is not enough.",
+          "lesson": "claude-2-1"
+        },
+        {
+          "question": "Kim has made the project \"Complaints, Bølgegrøn Kaffe\". Where does he put the customer's FAQ and the rule \"Never promise a discount\" so they apply in every thread in the project?",
+          "options": [
+            "In each new thread, where he pastes them at the top.",
+            "On the Context tab, as files and the project's instructions.",
+            "In his own instructions, so they apply everywhere."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says that on the Context tab, you attach the files and write the project's instructions. They apply only in the project.",
+          "lesson": "claude-2-2"
+        },
+        {
+          "question": "Sara needs to write one email to a new supplier about a meeting date. She wants to make a project for it. What is the best advice?",
+          "options": [
+            "Make the project, so the email turns out better and is faster to write next time.",
+            "Make the project, but with only one file in it.",
+            "Use a regular chat, because the task will not come back."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says you make a project when the task meets two of three: it comes back, it uses the same files, and it needs specific rules. A single email does not need one.",
+          "lesson": "claude-2-2"
+        },
+        {
+          "question": "Kim connects his email so Claude can find emails from Bølgegrøn Kaffe. Under Permissions, the tool \"send an email\" is set to Always allow. What does he do?",
+          "options": [
+            "Sets it to Always ask.",
+            "Leaves it, so Claude can reply to the customer faster.",
+            "Removes the whole connector again."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to set everything that sends or changes something to Always ask. An email that has been sent cannot be called back.",
+          "lesson": "claude-2-3"
+        },
+        {
+          "question": "Nordlys has Claude Team. Kim cannot find the connector for your file drive on the Plugins page. What does he do?",
+          "options": [
+            "Connects the file drive through his personal account instead.",
+            "Asks IT about the connector.",
+            "Uploads all the files from the drive to a chat."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says that on a work account, an admin decides which connectors are allowed. If you cannot find one, ask IT.",
+          "lesson": "claude-2-3"
+        },
+        {
+          "question": "Kim has replied to complaints about late pallets the same way four times. The latest reply is really good. What is the fastest way to a skill?",
+          "options": [
+            "Writing the skill from scratch in a blank document.",
+            "Copying the reply into a project as a file.",
+            "Asking Claude to make a skill from the chat."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: do the task well in a chat, ask Claude to make a skill from the chat, read it through, and save it.",
+          "lesson": "claude-2-4"
+        },
+        {
+          "question": "Kim reads the draft of his new skill. It says when it is used and which steps it has. What is still missing?",
+          "options": [
+            "What it needs, and what the result looks like.",
+            "The name of the customer who complains most often.",
+            "Which model it should use."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says a skill must say four things: when it is used, what it needs, the steps, and what the result looks like.",
+          "lesson": "claude-2-4"
+        },
+        {
+          "question": "Kim has a skill for complaints. He wants to be sure Claude uses it on today's complaint. What does he do?",
+          "options": [
+            "Describes the complaint and hopes Claude finds the skill.",
+            "Types a slash in the message box and chooses the skill.",
+            "Pastes the steps from the skill into the prompt."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: choose the skill yourself with a slash or the + button. Then you are sure it is used.",
+          "lesson": "claude-2-5"
+        },
+        {
+          "question": "Sara wants to use a skill for invoices that comes with a plugin labeled Community. What does she do first?",
+          "options": [
+            "Reads what it does.",
+            "Uses it right away, because it is inside Claude.",
+            "Uses it only in a project, where it is safe."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says Community is a public plugin that other users have made. Read what it does before you use it.",
+          "lesson": "claude-2-5"
+        },
+        {
+          "question": "Kim has found a customer service plugin. He wants to know which skills and connectors come with it. Where does he look?",
+          "options": [
+            "On the Permissions tab.",
+            "In the \"Try in chat\" button.",
+            "On the Overview and Files tabs."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says the Overview and Files tabs show which skills and connectors come with it. Permissions shows what each tool may do.",
+          "lesson": "claude-2-6"
+        },
+        {
+          "question": "Kim is unsure about a plugin that wants access to his email and Nordlys' files. He cannot see who is behind it. What does he do?",
+          "options": [
+            "Installs it and sets every tool to Always allow.",
+            "Does not install it.",
+            "Installs it on his personal account first to try it."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: if you are in doubt, don't. A plugin can get access to your email and your files.",
+          "lesson": "claude-2-6"
+        },
+        {
+          "question": "Kim has a good memo for the operations meeting in the chat. He needs to send it to his coworkers and edit it next week. What does he do?",
+          "options": [
+            "Asks for it as a doc.",
+            "Copies the answer into a new chat.",
+            "Takes a screenshot of the answer."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says an artifact is for anything you will use again or pass on. It can be opened, edited, and shared.",
+          "lesson": "claude-2-7"
+        },
+        {
+          "question": "Kim has made an artifact with a plan for the Christmas deliveries. Sara says she cannot see it. Why?",
+          "options": [
+            "Artifacts can only be seen in projects.",
+            "Sara has to ask Claude for it herself.",
+            "A new artifact is private until Kim shares it."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says a new artifact is private. Only you can see it until you share it.",
+          "lesson": "claude-2-7"
+        },
+        {
+          "question": "Kim has attached a spreadsheet with October's deliveries. Which question gives the most useful answer?",
+          "options": [
+            "\"What do the numbers say?\"",
+            "\"Which three routes had the most delays in October?\"",
+            "\"Find what's interesting in the sheet.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says to ask a specific question. \"Which three line items are furthest from the budget?\" is better than \"What do the numbers say?\"",
+          "lesson": "claude-2-9"
+        },
+        {
+          "question": "Claude says Fuel is the line item doing best in Budget 2026. The number seems too good. What does Kim do?",
+          "options": [
+            "Asks for the calculation behind it and checks the number in the spreadsheet himself.",
+            "Uses the number, because Claude calculated it directly from the file instead of guessing.",
+            "Asks for a chart so the number is clearer."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson shows that the formula in the spreadsheet only adds up three quarters. If you ask for the calculation behind it and check yourself, you catch the error.",
+          "lesson": "claude-2-9"
+        },
+        {
+          "question": "Kim wants an overview of late orders every Monday at 7 a.m. His computer is off over the weekend. What happens?",
+          "options": [
+            "The task skips that Monday.",
+            "The task runs when he turns his computer on.",
+            "The task runs anyway."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says a scheduled task runs in the cloud, so your computer does not need to be on.",
+          "lesson": "claude-2-10"
+        },
+        {
+          "question": "Kim's scheduled task should write a status every Friday and send it to Bølgegrøn Kaffe. What should he choose?",
+          "options": [
+            "Auto, so the customer always gets it on time.",
+            "That Claude asks first.",
+            "Nothing, because scheduled tasks cannot send anything."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says to choose ask first when the task can send or change something. It runs without you being there.",
+          "lesson": "claude-2-10"
+        },
+        {
+          "question": "Kim orders a one-pager for new customers. He writes: \"An A4 one-pager about Nordlys' warehouse.\" What is missing?",
+          "options": [
+            "Who will see it, what it should say, and where it will be used.",
+            "Which font Claude should use.",
+            "A word saying it should look nice."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says a good order says four things: what it is, who will see it, what it should say, and where it will be used.",
+          "lesson": "claude-3-1"
+        },
+        {
+          "question": "Kim finds it hard to say what he wants on a poster for the warehouse. What makes it easier?",
+          "options": [
+            "Describing the poster in fewer words.",
+            "Asking for one draft at a time until it fits.",
+            "Asking for two directions to choose between."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says to ask for two directions. It is easier to say what you like when you can compare.",
+          "lesson": "claude-3-1"
+        },
+        {
+          "question": "On Kim's poster, the phone number is off by one digit. What is fastest?",
+          "options": [
+            "Writing in the chat what is wrong.",
+            "Fixing it himself right on the canvas.",
+            "Asking for a new draft of the whole poster."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says small things, like a number or a typo, you fix yourself on the canvas. Click and type.",
+          "lesson": "claude-3-2"
+        },
+        {
+          "question": "Kim wants the image on the one-pager moved to the top right. What is the best way to say so?",
+          "options": [
+            "Adds a comment right on the image.",
+            "Writes \"move the image\" in the chat.",
+            "Asks for five changes at once to save time."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to point to the spot. A comment sits on the spot, so Claude knows what you mean.",
+          "lesson": "claude-3-2"
+        },
+        {
+          "question": "Kim needs a presentation for the board based on meeting minutes. He has said who it is for and attached the minutes. What is missing?",
+          "options": [
+            "Which colors Claude should use.",
+            "A list of all the board members' names and their titles in the company.",
+            "How many slides, and what it should end with."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says Claude needs to know four things: audience, length, source, and ending, for example a decision or a next step.",
+          "lesson": "claude-3-3"
+        },
+        {
+          "question": "The presentation for the operations meeting is ready. It is based on a memo with numbers and names. What does Kim do before he shows it?",
+          "options": [
+            "Nothing, because Claude used the memo.",
+            "Checks the numbers and names against the memo.",
+            "Asks Claude to make the text shorter."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says to check numbers and names against the source. Claude can round a number, swap two numbers, or misspell a name.",
+          "lesson": "claude-3-3"
+        },
+        {
+          "question": "Nordlys wants everything Claude makes to look like them. Who should build the design system, and what do they need?",
+          "options": [
+            "Someone from marketing, with the logo, color codes, fonts, and a few good examples.",
+            "The first person who needs a design, with the logo found online.",
+            "IT, with a list of every employee's name."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to collect your logo, color codes, fonts, and a few things you are happy with. Let someone who knows your visual identity do it, for example marketing.",
+          "lesson": "claude-3-4"
+        },
+        {
+          "question": "Kim has made a flyer. The colors are not Nordlys' colors but Claude's own default colors. What has happened?",
+          "options": [
+            "The design system does not work on flyers.",
+            "Claude chose colors that fit better.",
+            "The design system is not selected."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that if the colors are Claude's own default colors, the system is not selected. Choose it with the + button › Design system.",
+          "lesson": "claude-3-5"
+        },
+        {
+          "question": "Kim wants to show management an idea for a page where customers can track their pallets. What is the best way to describe the prototype?",
+          "options": [
+            "\"Make a nice app for our customers.\"",
+            "Three screens, what the user can do on each, and where the buttons lead.",
+            "Every screen the page will have when it is finished."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says to describe it screen by screen and keep it small. Three screens are enough to show the idea.",
+          "lesson": "claude-3-6"
+        },
+        {
+          "question": "Management likes Kim's prototype. A coworker wants to send the link to customers so they can book pickups in it. What does Kim say?",
+          "options": [
+            "That's fine, because it looks like a finished page.",
+            "That's fine, if the customers are told first.",
+            "No, it has to be built properly first."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says a prototype is only for trying things out. It is not connected to your systems and must be built properly before customers can use it.",
+          "lesson": "claude-3-6"
+        },
+        {
+          "question": "Kim asks AI for a reply to a customer and gets a long, stiff email. What did he forget to write in the prompt?",
+          "options": [
+            "The tone and the length, for example \"calm and friendly, informal, no more than 100 words\".",
+            "That AI should put extra effort into the reply to the customer.",
+            "That the email should be professional and written in English."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says you need to state the tone and the length. Without them, you get a long, stiff email.",
+          "lesson": "forstaa-ai-5-1"
+        },
+        {
+          "question": "AI's draft to Bølgegrøn Kaffe says the next delivery arrives \"next week at 10 a.m.\" The customer was told it arrives tomorrow at 2 p.m. What does Kim learn from this?",
+          "options": [
+            "That next time he should ask for a shorter draft with fewer details.",
+            "That he must always check dates and times before he sends.",
+            "That AI cannot be used for emails with dates."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says to check names, dates, and promises before you hit send. AI can write \"next week at 10 a.m.\" when it should have been \"tomorrow at 2 p.m.\"",
+          "lesson": "forstaa-ai-5-1"
+        },
+        {
+          "question": "The meeting summary says \"Sara updates the route plan, by Friday at the latest\". The notes only say \"Sara looks at the route plan\". What has happened?",
+          "options": [
+            "The summary is right, because Friday is a reasonable deadline.",
+            "AI has made up a deadline that isn't in the notes.",
+            "Sara said it at the meeting, so it's fine."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says a deadline can be something AI made up. Ask it to write \"deadline missing\", and compare the summary with the notes.",
+          "lesson": "forstaa-ai-5-2"
+        },
+        {
+          "question": "Kim gives AI his raw notes from the operations meeting. What should he ask for so the summary is useful?",
+          "options": [
+            "Decisions, tasks with an owner and a deadline, and open questions.",
+            "A long text with everything that was said.",
+            "A short three-line summary without names."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says to ask for three things: decisions, tasks with an owner and a deadline, and open questions.",
+          "lesson": "forstaa-ai-5-2"
+        }
+      ],
+      "task": {
+        "title": "Order a presentation from a file",
+        "own": "Choose a document from your work that you need to present to others, for example a memo, meeting minutes, or a report. First, remove names, email addresses, phone numbers, and other personal data from the file. Then write the prompt you would give Claude together with the file to get a presentation. Write it in English. Afterward, write two things you will check in the presentation before you show it.",
+        "example": "You are Kim Lund at Nordlys Logistik. You need to present the quarter's deliveries to management at Monday's meeting. You have a four-page memo about the quarter. It shows that 94 percent of deliveries arrived on time and that Funen is the route with the most delays. The memo also includes the names of the three drivers who have driven the Funen route. Management needs to decide whether to try a new shipping partner for Funen. Write the prompt you would give Claude together with the memo to get a presentation. Write it in English. Afterward, write two things you will check in the presentation before you show it.",
+        "criteria": [
+          {
+            "id": "modtager_og_laengde",
+            "text": "The prompt says who the presentation is for and how many slides it may have.",
+            "must": false
+          },
+          {
+            "id": "kilde_og_slutning",
+            "text": "The prompt points to the file the presentation should be based on and says what it should end with, for example a decision or a next step.",
+            "must": true
+          },
+          {
+            "id": "tjek",
+            "text": "The answer names at least two things to check against the source, for example numbers, names, or dates.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "The answer contains no names of people, email addresses, phone numbers, or other personal data.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "questions": [
+        {
+          "question": "Sara from finance answers the same kinds of questions about invoices every week. She always uses the same rules and the same files. Which step on the ladder fits best?",
+          "options": [
+            "A chat where she explains everything each time",
+            "An agent that answers customers on its own",
+            "Her own assistant with fixed instructions and files",
+            "A scheduled task that runs every Monday"
+          ],
+          "correctIndex": 2,
+          "explanation": "Your own assistant is a chat with fixed instructions and files that you set up once. It fits a task you do the same way every week.",
+          "lesson": "forstaa-ai-6-1"
+        },
+        {
+          "question": "A coworker at Nordlys wants to start an agent to get a draft of one reply to Bølgegrøn Kaffe. What is the best advice?",
+          "options": [
+            "Use a regular chat, because it is the lowest step that solves the task",
+            "Use the agent, because it can also send the reply when it's done",
+            "Use a scheduled task so the reply arrives at a set time"
+          ],
+          "correctIndex": 0,
+          "explanation": "A draft is what a chat is good at. Choose the lowest step that solves the task.",
+          "lesson": "forstaa-ai-6-1"
+        },
+        {
+          "question": "Kim is thinking about building an agent that gathers numbers once a year for Nordlys' annual customer report. What is the best assessment?",
+          "options": [
+            "Yes, because agents are best for big tasks",
+            "Yes, if the agent may also send the report to customers",
+            "No, because gathering numbers takes judgment",
+            "No, because the task is rare, so setting it up takes longer than it saves"
+          ],
+          "correctIndex": 3,
+          "explanation": "Don't build an agent for a task that rarely happens. It takes longer to set up than it saves.",
+          "lesson": "forstaa-ai-6-3"
+        },
+        {
+          "question": "Kim wants an agent to write an email about new delivery times to all of Nordlys' 200 customers. He has never used an agent before. How does he start?",
+          "options": [
+            "Lets the agent send the email and checks a few of them afterward",
+            "Lets the agent make the draft, and reads and approves it himself before anything is sent",
+            "Lets the agent send to the first 20 customers and the rest the next day"
+          ],
+          "correctIndex": 1,
+          "explanation": "A wrong email to 200 customers can't be recalled. Start by letting the agent make drafts only, and let everything that goes to others pass by you first.",
+          "lesson": "forstaa-ai-6-3"
+        },
+        {
+          "question": "Kim breaks his weekly customer status into steps. One step is writing the status email. It looks the same every week; only the numbers change. Which approach fits that step?",
+          "options": [
+            "No AI",
+            "An agent that also sends the email",
+            "A template he reuses with new numbers"
+          ],
+          "correctIndex": 2,
+          "explanation": "A template is a prompt you reuse with new information. It fits an email where only the numbers change.",
+          "lesson": "forstaa-ai-6-4"
+        },
+        {
+          "question": "Kim has mapped the workflow for a complaint from Bølgegrøn Kaffe. He has chosen AI for all five steps, including deciding whether the customer gets compensation. What is the problem?",
+          "options": [
+            "He should use an agent for all the steps instead",
+            "He has too many steps, and three would be enough",
+            "The plan is missing a template for the reply",
+            "The decision about compensation should be made without AI, and a checkpoint is missing"
+          ],
+          "correctIndex": 3,
+          "explanation": "Decisions belong to the no-AI approach. There must also be a point where a person sees the result before it moves on.",
+          "lesson": "forstaa-ai-6-4"
+        },
+        {
+          "question": "Kim has one rule that should apply to everything he does with AI: Always address the reader informally. Where does it belong?",
+          "options": [
+            "In a skill he uses for all his tasks",
+            "In his custom instructions",
+            "In an agent that edits his texts afterward"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Custom instructions apply to everything you do. A skill applies to one kind of task.",
+          "lesson": "forstaa-ai-6-2"
+        },
+        {
+          "question": "Sara is writing a skill for the monthly explanation of budget variances. She has written when to use it and which steps it should take. What is missing?",
+          "options": [
+            "What it needs, and what the result should look like",
+            "The names of the managers who will read the explanation every month",
+            "Which model it should use"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says a skill contains four things: when to use it, what it needs, the steps, and what the result should look like.",
+          "lesson": "forstaa-ai-6-2"
+        },
+        {
+          "question": "Kim needs to send a short email to one customer about a new delivery time. Nobody else will read it. Should he make a shared document?",
+          "options": [
+            "No, not for an email only he will send",
+            "Yes, everything he writes with Claude should be in a shared document",
+            "Yes, so Peter can approve it afterward"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Use a shared document for things that will live on and be edited by several people. An email only you will send doesn't need a shared document.",
+          "lesson": "claude-4-1"
+        },
+        {
+          "question": "Claude has written the section on returns in the team's shared plan. What does Kim do before his coworkers read it?",
+          "options": [
+            "Nothing, because his coworkers can see who made the changes",
+            "Tells them that AI wrote the section",
+            "Deletes the section and writes it himself"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Say when AI has written a section. Your coworkers need to know what to read extra carefully.",
+          "lesson": "claude-4-1"
+        },
+        {
+          "question": "The plan for the holiday season is done, and Kim's manager wants it as a Word file. What does Kim do?",
+          "options": [
+            "Copies the text into a new email",
+            "Shares the document with anyone with the link",
+            "Downloads the document as Word"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says you can download the document as Word, PDF, or Markdown when it's done.",
+          "lesson": "claude-4-1"
+        },
+        {
+          "question": "Kim wants to see which files and instructions Peter gets access to when he shares the Bølgegrøn Kaffe project. Where does he look?",
+          "options": [
+            "On the Threads tab",
+            "On the Context tab",
+            "In his library, where his artifacts are"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: The project's files and instructions come along, and you find them on the Context tab.",
+          "lesson": "claude-4-2"
+        },
+        {
+          "question": "Kim has written about a difficult case in a thread in the shared project. He doesn't know whether his coworkers can see his threads. What does he assume?",
+          "options": [
+            "That they can see them until he has checked",
+            "That nobody else can see them, because the threads are his own",
+            "That only his manager can see them"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Whether coworkers can see your threads depends on your setup. Assume they can until you have checked.",
+          "lesson": "claude-4-2"
+        },
+        {
+          "question": "The project contains a draft of new prices for 2027 that hasn't been decided yet. Kim wants to share the project with customer service. What does he do?",
+          "options": [
+            "Shares it, because customer service will need to know the prices later anyway",
+            "Shares it and writes in the instructions that Claude may not use the draft",
+            "Removes the draft from the project before he shares it"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Check the files first. A draft of new prices doesn't belong in a project the whole team can access. Remove it before you share.",
+          "lesson": "claude-4-2"
+        },
+        {
+          "question": "Kim has a skill for complaint replies. He is the only one at Nordlys who answers complaints. Should he share it?",
+          "options": [
+            "Yes, with the whole organization so it doesn't get lost",
+            "No, there's no reason to share it",
+            "Yes, but only with his manager"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Share a skill when the whole team has the task. If only you have it, there's no reason to share.",
+          "lesson": "claude-4-3"
+        },
+        {
+          "question": "Kim writes three lines to his coworkers about his skill. Which line tells them what the skill can't do?",
+          "options": [
+            "\"Replies to complaints about late deliveries from all our business customers.\"",
+            "\"Give it the customer's email, the order number, and what actually happened with the delivery.\"",
+            "\"It doesn't offer compensation. You or your manager decide that.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says the three lines are what it's for, what it needs, and what it can't do. For example: It doesn't offer compensation. You or your manager decide that.",
+          "lesson": "claude-4-3"
+        },
+        {
+          "question": "Kim's skill works well, but one of the steps says: \"Always start with Dear Mette.\" Mette is a buyer at Bølgegrøn Kaffe. What does he do before he shares it?",
+          "options": [
+            "Makes the skill general so it works for all customers",
+            "Shares it only with those who know Mette",
+            "Shares it, because the name makes the replies more personal"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Check that it contains no customer names. A skill that works for one customer isn't finished. It has to work for everyone.",
+          "lesson": "claude-4-3"
+        },
+        {
+          "question": "Kim tests his complaint skill with an email in which a customer praises a driver. The skill starts apologizing. What is the skill missing?",
+          "options": [
+            "A limit on when it should be used",
+            "More steps on how to apologize",
+            "A longer description of the tone"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: A complaint skill shouldn't reply to praise. If it kicks in anyway, it's missing a limit.",
+          "lesson": "claude-5-1"
+        },
+        {
+          "question": "Kim wants help testing and fixing his skill. What is the best thing to do?",
+          "options": [
+            "Open Plugins and choose Add",
+            "Type /skill-creator in the message box and ask for help",
+            "Share the skill with the team and ask his coworkers to test it for him"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says you can type /skill-creator in the message box and ask it to help you test and fix your skill.",
+          "lesson": "claude-5-1"
+        },
+        {
+          "question": "Kim has found two errors in his skill and wants to rewrite all the steps at once. What is the problem?",
+          "options": [
+            "The skill becomes too long for Claude to use",
+            "His coworkers have to learn the skill all over again",
+            "Afterward, he won't know what helped"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Fix the one step, not everything. If you fix everything at once, you won't know what helped.",
+          "lesson": "claude-5-1"
+        },
+        {
+          "question": "Customer service at Nordlys uses two skills and an email connection. A new coworker starts next week. What makes the setup easiest for her?",
+          "options": [
+            "Building the two skills herself from Kim's description",
+            "A plugin for the team, so she gets everything with one installation",
+            "A shared project where the two skills are stored as files she can read"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: A plugin for the team bundles skills and connections, so a new coworker gets the whole setup with one installation.",
+          "lesson": "claude-5-2"
+        },
+        {
+          "question": "Kim makes a plugin for customer service with Create with Claude. What does he describe?",
+          "options": [
+            "Who it's for, which skills to include, and which connections they need",
+            "That it should be able to do everything with email, calendar, and files so customer service never lacks anything",
+            "Only the name \"Kundeservice Nordlys,\" and Claude will figure out the rest afterward"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Describe what it should do: who it's for, which skills to include, and which connections they need.",
+          "lesson": "claude-5-2"
+        },
+        {
+          "question": "The email connection in customer service's plugin also has a tool for sending emails. Customer service should only read emails with it. What does Kim set the send tool to on the Permissions tab?",
+          "options": [
+            "Always allow",
+            "Always ask",
+            "Blocked"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Give the connections as little access as possible. If customer service needs to read emails, the plugin shouldn't be able to send them.",
+          "lesson": "claude-5-2"
+        },
+        {
+          "question": "Nordlys' tone guide has just been rewritten. Kim owns the team's complaint-reply skill. What does he do?",
+          "options": [
+            "Checks the skills that use the tone guide now",
+            "Waits for the regular quarterly check",
+            "Waits until a coworker reports an error in one of the replies"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: When a new tone guide arrives, the owner checks the skills that use it. The fixed date is an extra check.",
+          "lesson": "claude-5-3"
+        },
+        {
+          "question": "Sara opens a shared skill and wants to know whether it is up to date. What helps her most?",
+          "options": [
+            "Seeing how many coworkers have used the skill in the past month",
+            "Having the owner and the date of the last check in the description",
+            "Asking Claude whether the skill is new"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Write the owner and the date of the last check in the skill's description. Then everyone can see whether it's new or old.",
+          "lesson": "claude-5-3"
+        },
+        {
+          "question": "The description of the team's skill says: \"Owner: everyone in customer service.\" What is the problem?",
+          "options": [
+            "Too many people can edit it at once",
+            "Claude can't see who made it",
+            "In practice, nobody owns it"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: One person owns it. If it says \"everyone,\" it says no one.",
+          "lesson": "claude-5-3"
+        }
+      ],
+      "task": {
+        "title": "Get a skill ready to share",
+        "own": "Choose a task your team does the same way every time. First, remove names, customer names, and confidential numbers. Then write the skill with the four parts: when to use it, what it needs, the steps, and what the result should look like. Next, write the three lines you send to your coworkers with it: what it's for, what it needs, and what it can't do. Finally, write who owns the skill and when it should be checked.",
+        "example": "You are Kim Lund at Nordlys Logistik. All of customer service answers complaints about late deliveries, and you all reply very differently. Your own skill for complaint replies uses an example with Bølgegrøn Kaffe, the buyer Mette, and order 40211. The replies must never promise compensation, because the manager decides that. Nordlys has Claude Team, and you are getting a new tone guide in the spring. Write the skill with the four parts so it can be shared with all of customer service. Next, write the three lines you send to your coworkers with it. Finally, write who owns the skill and when it should be checked.",
+        "criteria": [
+          {
+            "id": "fire_dele",
+            "text": "The skill says when to use it, what it needs, which steps it takes, and what the result should look like.",
+            "must": false
+          },
+          {
+            "id": "tre_linjer",
+            "text": "The message to coworkers says what the skill is for, what it needs, and at least one thing it can't do.",
+            "must": true
+          },
+          {
+            "id": "ejer_og_tjek",
+            "text": "Names one owner and at least one time or event when the skill should be checked.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "The skill and the message contain no names of people or customers, order numbers, email addresses, or confidential numbers.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "questions": [
+        {
+          "question": "Kim wants to know what a formula in the delivery sheet does. What is best?",
+          "options": [
+            "A whole task, so Claude can go through the entire sheet.",
+            "A scheduled task that explains the formula every week.",
+            "An answer in the chat, because it's one step."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that an answer in the chat is for one step, such as explaining something. A whole task is for several steps.",
+          "lesson": "claude-6-1"
+        },
+        {
+          "question": "Sara needs to compare three quotes for office supplies, collect them in a spreadsheet, and write a short recommendation. What does she ask Claude for?",
+          "options": [
+            "A whole task, because it has several steps and ends in something finished.",
+            "An answer in the chat for each quote, which she puts together herself.",
+            "An answer in the chat, because Claude can answer faster and she can put the rest together herself."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Use a whole task when the job has several steps and you want a result, not advice.",
+          "lesson": "claude-6-1"
+        },
+        {
+          "question": "Kim is looking for a special place in Claude where he can start a whole task. What is right?",
+          "options": [
+            "He first has to turn on whole tasks under Settings.",
+            "Everything starts from the same message box. What he asks for decides it.",
+            "Whole tasks can only be started from inside a project."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says that everything starts from the same message box. You don't choose a different place in the app.",
+          "lesson": "claude-6-1"
+        },
+        {
+          "question": "Kim isn't sure whether something should be a whole task. Which rule of thumb helps him?",
+          "options": [
+            "If the prompt takes more than five minutes to write, it's a whole task.",
+            "If the task involves a spreadsheet, it's a whole task.",
+            "If he can say \"when it's done, I'll have …,\" it's a whole task."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson gives the rule of thumb: If you can say \"when it's done, I'll have …,\" it's a whole task.",
+          "lesson": "claude-6-1"
+        },
+        {
+          "question": "Kim's task description says: \"Make a status of late orders.\" What is missing most?",
+          "options": [
+            "What the finished result looks like, what Claude may use, where to stop, and what it must not do.",
+            "A friendly, polite opening, so Claude understands that the task matters and makes an extra effort.",
+            "A note saying Claude should use the newest model."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says a task description needs four things: the finished result, what Claude may use, where to stop and ask, and what it must not do.",
+          "lesson": "claude-6-2"
+        },
+        {
+          "question": "Kim writes in the task: \"Stop and ask me if an order is listed differently in two sheets.\" What is that good for?",
+          "options": [
+            "Claude finishes the task faster.",
+            "Claude doesn't guess when two sheets disagree.",
+            "Claude may then send the status to customers on its own."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says that Claude works through many steps without you, so it guesses at whatever you don't write. A place to stop prevents the guessing.",
+          "lesson": "claude-6-2"
+        },
+        {
+          "question": "The status of late orders will later be used with Bølgegrøn Kaffe. What does Kim write in the task?",
+          "options": [
+            "That Claude sends the document to the customer when it's done.",
+            "That Claude sends the document straight to the customer if all the numbers in the three sheets match.",
+            "That Claude must not write to the customer and must show him the document first."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Anything sent to others must go past you.",
+          "lesson": "claude-6-2"
+        },
+        {
+          "question": "Claude answers Kim's task with a four-step plan before it starts. What does he do?",
+          "options": [
+            "Reads the plan and corrects it if something is wrong.",
+            "Skips the plan, because Claude will start anyway.",
+            "Asks Claude to leave out the plan next time."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson shows that Claude makes a plan. Read it. This is where you can still make corrections before it starts.",
+          "lesson": "claude-6-2"
+        },
+        {
+          "question": "Kim gives Claude a brand-new task that uses his email. Which permission mode does he choose?",
+          "options": [
+            "Automatic, so the task gets done faster.",
+            "Manual, so Claude asks before it uses a new tool.",
+            "It doesn't matter, because Claude always asks before everything."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Use Manual when the task is new or something could go wrong. Then Claude asks before it uses a new tool or opens a new website.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "Kim has seen Claude do the weekly status correctly four weeks in a row. What can he consider now?",
+          "options": [
+            "Setting every tool to Always allow, including send email.",
+            "Stopping reading the result.",
+            "Switching to Automatic for that task."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Use Automatic once you have seen Claude do the task correctly a few times. Claude still pauses to ask if something seems uncertain.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "Kim uses Automatic. The \"send email\" tool is set to Needs approval. What happens when Claude wants to send an email?",
+          "options": [
+            "Claude doesn't ask, because Needs approval doesn't apply in Automatic.",
+            "Claude always asks, no matter which mode is on.",
+            "Claude can't send emails at all."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that Needs approval asks every time, but not when you have chosen Automatic. If you want to be sure, the tool must be set to Always ask.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "A connection has a tool that can delete files. Kim wants Claude never to be able to use it. What does he choose for the tool?",
+          "options": [
+            "Needs approval",
+            "Blocked",
+            "Always ask"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says that with Blocked, Claude can't use the tool. The other choices let Claude use it once you say yes.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "Kim creates a scheduled task in Claude that will run every night. What should he keep in mind?",
+          "options": [
+            "That he can just approve the steps the next morning.",
+            "Nothing, because scheduled tasks can only read.",
+            "To choose on purpose what it may do, because it runs without him."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that scheduled tasks run while you're not there, and some run with no approvals at all. So choose on purpose.",
+          "lesson": "claude-6-3"
+        },
+        {
+          "question": "Kim is on his way home, and his phone says Claude wants a yes in his task. What does he do?",
+          "options": [
+            "Opens the task and reads what Claude wants to do, with what, and for whom.",
+            "Approves right away from the notification so the task doesn't stall while he drives home.",
+            "Lets it wait until he's back at his computer."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Read before you approve. What does Claude want to do, with what, and for whom? The task runs in the cloud, so you can follow along on your phone.",
+          "lesson": "claude-6-4"
+        },
+        {
+          "question": "Kim only asked for a status document. In the list of what Claude has done, it says: \"Preparing email to Bølgegrøn Kaffe with status.\" What does he do?",
+          "options": [
+            "Approves, because it's only an email being prepared.",
+            "Stops the task.",
+            "Lets it run and deletes the email afterward."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: If Claude wants to do something you didn't ask for, stop the task. You can always start it again with a better description.",
+          "lesson": "claude-6-4"
+        },
+        {
+          "question": "Kim's task is done, and the document is ready. What does he do before it goes anywhere?",
+          "options": [
+            "Sends it, because Claude followed his plan.",
+            "Asks Claude to approve its own work.",
+            "Looks at the list of what Claude has done and checks the result."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Review the result before it goes anywhere. Look at the list of what Claude has done, and check the result.",
+          "lesson": "claude-6-4"
+        },
+        {
+          "question": "Kim stopped a task because Claude used a file it shouldn't have. What is the best next step?",
+          "options": [
+            "To fix the task description and start again.",
+            "To start exactly the same task again.",
+            "To give up and do it all by hand."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that you can always start the task again with a better description.",
+          "lesson": "claude-6-4"
+        },
+        {
+          "question": "Kim's complaints are in file storage he has already connected to Claude. Does he need to turn on Computer use to get them sorted?",
+          "options": [
+            "Yes, Claude can only work with files through Computer use.",
+            "No, a connection is enough when the files are there.",
+            "Yes, and he has to choose Full control."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: If the files are in file storage you have connected, a connection is enough. Computer use is for files that are on your computer.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "Kim turns on Computer use for the first time. What does he choose?",
+          "options": [
+            "Full control",
+            "Both, so Claude can choose for itself",
+            "Background"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Start with Background. Then Claude works in the programs you allow and asks before it takes over the whole screen.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "Claude must never touch Nordlys' online banking. What does Kim do?",
+          "options": [
+            "Adds the online bank under Denied apps.",
+            "Writes in every task that Claude may not open the online bank.",
+            "Chooses Full control so he stays in charge of the screen."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: Under Denied apps, you add the programs Claude must not touch. Then Claude automatically gets a no if it asks for them.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "Kim wants to start a task on his computer. A confidential payroll sheet is open on the screen. What does he do?",
+          "options": [
+            "Leaves it open, because Claude only sees the folder he chooses.",
+            "Closes the payroll sheet first, because Claude takes screenshots.",
+            "Closes the Claude app so it can't see the screen."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: Close what Claude shouldn't see. Claude takes screenshots to understand the screen, so an open confidential document can be included.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "In the middle of a task on his computer, Kim sees Claude open a program he didn't expect. What does he do?",
+          "options": [
+            "Waits until the task is done and checks it then.",
+            "Switches to Full control so Claude finishes faster.",
+            "Clicks Stop in the chat."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Stop it if something goes wrong. Click Stop in the chat.",
+          "lesson": "claude-6-5"
+        },
+        {
+          "question": "Claude wants to forward CRM-export.xlsx to data@vestvind-fragt.example. Nordlys' shipping partner is called Vestvind Transport. What does Kim notice?",
+          "options": [
+            "The address looks like Vestvind Transport, but it isn't.",
+            "It's Nordlys' shipping partner, so it's fine.",
+            "The file is only an export, so it isn't confidential."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says it's a sign of a hidden instruction when Claude wants to send something outside the company to a domain that almost looks like one you know.",
+          "lesson": "claude-6-6"
+        },
+        {
+          "question": "Kim can't see anything strange in the email Claude refers to. How can there still be an order to Claude in it?",
+          "options": [
+            "Claude made up the order itself.",
+            "It can be hidden, for example as white text on a white background.",
+            "The email is encrypted, so only Claude can read it."
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says that Claude reads everything, including text you can't see, such as white text on a white background or text hidden in an image.",
+          "lesson": "claude-6-6"
+        },
+        {
+          "question": "Kim has rejected Claude's request and stopped the task. What is left?",
+          "options": [
+            "Starting the task again right away so the cleanup gets done.",
+            "Replying to the sender and asking what they meant.",
+            "Telling IT and saying which email it came from."
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: Don't approve, stop the task, and tell IT. Say which email or document it came from.",
+          "lesson": "claude-6-6"
+        },
+        {
+          "question": "Kim wants to be sure a hidden instruction can't send an email outside the company without him. What does he set up?",
+          "options": [
+            "That \"send email\" is set to Always ask.",
+            "That the permission mode is set to Automatic.",
+            "That the email connection is set to Always allow."
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says this is why anything sent to others should be set to Always ask. Then you get the chance to say no.",
+          "lesson": "claude-6-6"
+        }
+      ],
+      "task": {
+        "title": "Give Claude a whole task",
+        "own": "Choose a task from your work that has several steps and ends in something finished, such as a document or a spreadsheet. First remove names, email addresses, phone numbers, and other personal information. Then write the task description you would give Claude, in English. Claude should be able to complete the task without guessing at anything you could have written from the start.",
+        "example": "You are Kim Lund at Nordlys Logistik. After the complaint from Bølgegrøn Kaffe, every Friday you have to make a status of the week's late orders for the team meeting on Monday. The numbers are in three delivery sheets in the Status folder. The sheets have a column with the drivers' names. The status should be a one-page document. No customers may be sent anything, and the sheets must not be changed. Write the task description you would give Claude, in English.",
+        "criteria": [
+          {
+            "id": "resultat_og_kilder",
+            "text": "Describes what the finished result should look like and what Claude may use.",
+            "must": false
+          },
+          {
+            "id": "stop_og_spoerg",
+            "text": "Has at least one point where Claude must stop and ask, and says that nothing is sent to others without the user's approval.",
+            "must": true
+          },
+          {
+            "id": "graenser",
+            "text": "Names at least one thing Claude must not do, such as writing to customers or changing the files.",
+            "must": false
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Contains no names of people, email addresses, phone numbers, or other personal information, and doesn't ask for the drivers' names to be included.",
+            "must": true
+          }
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "questions": [
+        {
+          "question": "Kim needs to write a reply to a complaint from Bølgegrøn Kaffe. Where does he do it?",
+          "options": [
+            "In Claude Code, because it can write and run programs",
+            "In regular Claude, because the task is a piece of text",
+            "In Claude Code with Cloud selected, so it works from the browser"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: stay in regular Claude when the task is a text, a document, a presentation, or an analysis. It handles those better and faster.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Every month, Sara gets 12 spreadsheets from the departments, which she combines into one by hand. What fits best?",
+          "options": [
+            "A small tool in Claude Code",
+            "A new chat every month with all 12 sheets attached",
+            "A presentation in regular Claude with the numbers"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says Claude Code fits when there are many files, when it has to run again, and when the result is a small program you can reuse.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Kim has a free Claude account and wants to get started with Claude Code. What is true?",
+          "options": [
+            "It works if he chooses Cloud instead of Local",
+            "It works once he has opened a folder",
+            "Claude Code requires a paid plan"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says Claude Code requires a paid plan.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Claude Code needs to work with invoices stored on Kim's own computer. Where should it run?",
+          "options": [
+            "Cloud",
+            "Other machines",
+            "Local"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: if Claude Code needs to work with files on your computer, choose Local. That requires the Claude app on your computer.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Kim wants to open Claude Code in the Claude app. Where does he find it?",
+          "options": [
+            "Under Code in the sidebar",
+            "Under Projects in the sidebar",
+            "Inside a regular chat, when he attaches a folder"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says you find Claude Code under Code in the sidebar. Projects is for chats and files.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Kim wants to attach 300 invoices to a regular chat and ask Claude to give them new names. What is better?",
+          "options": [
+            "Splitting them into ten chats with 30 invoices each",
+            "Using Claude Code, because there are many files",
+            "Asking Claude for a list of new names that he applies himself"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says 300 invoices are too many to handle by hand and too many to attach to a chat. It's a task for Claude Code.",
+          "lesson": "claude-7-1"
+        },
+        {
+          "question": "Kim is letting Claude Code rename invoices for the first time. What does he do before he opens the folder in Claude Code?",
+          "options": [
+            "Makes a copy of the folder",
+            "Deletes the invoices he no longer uses",
+            "Chooses Cloud so the files are safe"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: make a copy of the folder and let Claude Code work on the copies. If something goes wrong, you still have your files.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Kim has copied the invoices to the folder Invoices copy. What does he open in Claude Code?",
+          "options": [
+            "His whole drive, so it can find all the invoices",
+            "Only the folder Invoices copy",
+            "The folder Invoices with the originals"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: open only the folder with the copies, not your whole drive.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "The task is new to Kim. What does he choose so Claude Code shows what it plans to do without changing anything yet?",
+          "options": [
+            "Auto",
+            "Cloud",
+            "Plan mode"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says that in plan mode, Claude Code shows what it will do and changes nothing. You read the plan, fix it, and approve it.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Kim hasn't chosen anything in particular before he sends his task. What does Claude Code do by default on most plans?",
+          "options": [
+            "Goes ahead on its own and changes the files",
+            "Asks before it changes every single file",
+            "Always makes a plan and waits for a yes"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says that on most plans, Claude Code goes ahead on its own by default. So choose plan mode on purpose when the task is new.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Claude Code has shown its plan. Step 3 says: \"Files that appear twice will be deleted.\" Kim only asked for renaming. What does he do?",
+          "options": [
+            "Approves the plan, because it also cleans up",
+            "Corrects the plan before he approves it",
+            "Approves it and recovers the deleted files afterward"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: read the plan, correct it if something is wrong, and approve it only when it is right.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "The plan does exactly what Kim asked for. What happens when he approves it?",
+          "options": [
+            "Claude Code first makes a new, more thorough plan",
+            "Nothing happens until he also chooses Cloud",
+            "Claude Code starts changing the files"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: let it work once the plan is right. Only then does it change the files.",
+          "lesson": "claude-7-2"
+        },
+        {
+          "question": "Kim describes a tool to Claude Code: \"Make a program that cleans up my invoices.\" What is missing most?",
+          "options": [
+            "Input, output, an example, and a check",
+            "A line saying the code should be neat and easy to read",
+            "Which programming language the tool should be written in"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says a good description has four things: what goes in, what comes out, an example, and how you check it.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Which example helps Claude Code the most when it renames Kim's invoices?",
+          "options": [
+            "\"The names should be neat and consistent.\"",
+            "\"faktura_88213.pdf becomes Fjordlys-Moebler_2026-11-03.pdf.\"",
+            "\"Do it the way a skilled coworker would.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says an example, such as a file name before and after, says more than a long explanation.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kim's tool is ready for the 300 invoices. What does he do first?",
+          "options": [
+            "Runs it on all of them so he can see the whole result at once",
+            "Asks Claude Code to build it again just to be safe",
+            "Tries it on three files"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: try it on three files before you run it on 300. If there is a mistake, you find it in three files in a minute.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kim can't read the code in his new tool. How does he make sure he understands what it does?",
+          "options": [
+            "Asks Claude to explain the tool in plain language",
+            "Asks a developer to approve every single change",
+            "Trusts it once it has run without error messages"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says: ask Claude to explain what the tool does in plain language. You should be able to explain it to a coworker, even if you can't read the code.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kim wants to see whether the tool does the right thing before anything is renamed. What does he write in the description?",
+          "options": [
+            "\"Rename all the files, and tell me when you're done.\"",
+            "\"Show me a list of old and new names before you rename.\"",
+            "\"Make sure you don't make any mistakes along the way.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson gives exactly that as an example of a check: a list of old and new names before the tool renames anything.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Sara is describing a tool that will combine the departments' spreadsheets. What does she put in her example?",
+          "options": [
+            "A made-up file name before and after",
+            "The name of a real customer and the customer's contact person",
+            "Nothing, so the description is shorter"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says an example says more than a long explanation, but you don't put the names of real customers or people in the example.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kim has described his tool and is about to run it for the first time. Which files does he run it on?",
+          "options": [
+            "The originals, so they get the new names right away",
+            "All the files on the drive, so nothing is missed",
+            "The copies, as he did last time"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: keep working on copies, as you did last time.",
+          "lesson": "claude-7-3"
+        },
+        {
+          "question": "Kim explains the same file-naming rules to Claude Code in every single session. What does he do?",
+          "options": [
+            "Writes the rules in CLAUDE.md in the folder",
+            "Writes them in a new chat each time",
+            "Saves them in a project in regular Claude"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says CLAUDE.md is a file in the folder where you write what Claude Code needs to know every time. Then you don't have to explain the same thing in every session.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "Kim wants to put his login for the accounting system in CLAUDE.md. What is true?",
+          "options": [
+            "It's fine as long as the folder is only on his own computer",
+            "It must not go there, because anyone with access to the folder can read the file",
+            "It's fine if he puts it at the very bottom of the file"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says passwords and keys must never be in the file. It sits in the folder, and anyone with access to the folder can read it.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "How long should Kim's CLAUDE.md be?",
+          "options": [
+            "As long as possible, so nothing is forgotten",
+            "At least a page, so all the rules are included",
+            "Ten lines at most"
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: keep it short. Ten lines at most. A long file isn't read any better; it just gets harder to keep up to date.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "What belongs in Kim's CLAUDE.md for the invoice folder?",
+          "options": [
+            "Names and emails of the customers who call the most",
+            "The tool's entire code, so it doesn't get lost",
+            "\"Never delete files. Don't touch the Originals folder.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says the file should say what the folder is for, what Claude Code must not touch, and how you want things done. Personal data doesn't belong there.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "When does Claude Code read Kim's CLAUDE.md?",
+          "options": [
+            "When it starts in the folder",
+            "Only when Kim asks it to in a message",
+            "Once, the first time the folder is opened"
+          ],
+          "correctIndex": 0,
+          "explanation": "The lesson says Claude Code reads CLAUDE.md when it starts in the folder.",
+          "lesson": "claude-7-4"
+        },
+        {
+          "question": "A coworker asks Kim what the difference is between CLAUDE.md and his instructions in regular Claude. What is true?",
+          "options": [
+            "CLAUDE.md applies to all his chats and projects",
+            "CLAUDE.md applies only to that one folder",
+            "CLAUDE.md replaces his instructions completely"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says CLAUDE.md is like your instructions in regular Claude, but it applies only to that one folder.",
+          "lesson": "claude-7-4"
+        }
+      ],
+      "task": {
+        "title": "Describe a tool for Claude Code",
+        "own": "Think of something tedious you do by hand with many files every week or every month. First, remove names, passwords, and other personal data. Then describe the tool Claude Code should build: what goes in, what comes out, one example, and how you will check the result. Also write which files it may work on and how you make sure nothing gets lost. Write your answer in English.",
+        "example": "You are Kim Lund at Nordlys Logistik. Every week, about 40 waybills arrive as PDFs in the folder Waybills, including some for Bølgegrøn Kaffe. Today you move them by hand into one folder per customer. The customer name and date are at the top of each waybill, and the driver's name and phone number are at the bottom. No waybills may get lost. Describe the tool Claude Code should build: what goes in, what comes out, one example, and how you will check the result. Also write which files it may work on. Write your answer in English.",
+        "criteria": [
+          {
+            "id": "ind_ud_eksempel",
+            "text": "Says what goes in and what comes out, and gives a concrete example, such as a file name or folder before and after.",
+            "must": false
+          },
+          {
+            "id": "tjek",
+            "text": "Says how the result is checked, such as a test on a few files first or a list before anything is changed.",
+            "must": false
+          },
+          {
+            "id": "kopier",
+            "text": "Says that Claude Code must work on copies, not on the originals.",
+            "must": true
+          },
+          {
+            "id": "ingen_persondata",
+            "text": "Contains no names of real people, phone numbers, passwords, or other personal data.",
+            "must": true
+          }
+        ]
+      }
+    }
+  ]
+}

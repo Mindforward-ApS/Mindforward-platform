@@ -1,4 +1,4 @@
-import { billingRules, type PlanConfig } from "@/lib/config/plans";
+import { b2bDiscountPct, billingRules, type PlanConfig } from "@/lib/config/plans";
 
 // Danish VAT computed by the app (no Stripe Tax in MVP, docs/07-betaling.md § 5). All amounts in øre.
 
@@ -22,7 +22,9 @@ export function addVat(netOre: number, rate: number = billingRules.vatRate): Vat
 
 /** Price for a plan and number of seats, split per the plan's tax mode. */
 export function planPrice(plan: Pick<PlanConfig, "unitAmountOre" | "taxMode">, seats = 1, rate: number = billingRules.vatRate): VatBreakdown {
-  const amount = plan.unitAmountOre * seats;
+  // Companies (excl. VAT) get the volume discount for their number of licences; every licence gets the tier price.
+  const unit = plan.taxMode === "EXCLUSIVE" ? Math.round((plan.unitAmountOre * (100 - b2bDiscountPct(seats))) / 100) : plan.unitAmountOre;
+  const amount = unit * seats;
   if (plan.taxMode === "EXCLUSIVE") return addVat(amount, rate);
   if (plan.taxMode === "INCLUSIVE") return splitInclusive(amount, rate);
   return { netOre: 0, vatOre: 0, grossOre: 0 };

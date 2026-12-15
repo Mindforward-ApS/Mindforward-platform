@@ -1,3 +1,4 @@
+import { cache } from "react";
 import "server-only";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { badgeRules } from "./badge-rules";
@@ -43,8 +44,11 @@ export async function getBadgeCollection(db: PrismaClient, userId: string): Prom
   });
 }
 
-export async function getXpSummary(db: PrismaClient, userId: string) {
+async function getXpSummaryUncached(db: PrismaClient, userId: string) {
   const xp = (await db.xpEntry.aggregate({ where: { userId }, _sum: { amount: true } }))._sum.amount ?? 0;
   const { level, next, pct } = levelProgress(xp);
   return { xp, level: level.title, next: next ? { title: next.title, minXp: next.minXp } : null, pct };
 }
+
+/** Once per request (React cache): several parts of a page ask for the same thing (Marco 2026-12-09, speed). */
+export const getXpSummary = cache(getXpSummaryUncached);

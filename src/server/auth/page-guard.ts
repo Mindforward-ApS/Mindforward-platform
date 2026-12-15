@@ -11,10 +11,9 @@ export async function guardPage<T>(check: () => Promise<T>, loginReturnTo?: stri
     switch (err.code) {
       case "UNAUTHENTICATED":
         redirect(loginReturnTo ? `/log-ind?next=${encodeURIComponent(loginReturnTo)}` : "/log-ind");
+      // The owner console with two-factor lives in Mindforward Command, not in the platform (Marco 2026-12-11).
       case "TWO_FACTOR_SETUP_REQUIRED":
-        redirect("/admin/2fa/opsaet");
       case "TWO_FACTOR_REQUIRED":
-        redirect("/admin/2fa");
       case "FORBIDDEN":
         redirect("/konto?fejl=adgang");
     }

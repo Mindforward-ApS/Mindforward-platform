@@ -11,12 +11,14 @@ async function Load() {
   const ctx = await getAuthContext();
   if (!ctx) return null;
   const userId = ctx.user.id;
-  const [hud, prefs, unseen] = await Promise.all([
+  const orgId = ctx.session.activeOrganizationId;
+  const [hud, prefs, unseen, org] = await Promise.all([
     getHud(db(), userId),
     getPreferences(db(), userId),
     db().userBadge.findMany({ where: { userId, seenAt: null, badge: { active: true } }, orderBy: { unlockedAt: "asc" }, take: 10, select: { badge: { select: { id: true, name: true, description: true, icon: true, tier: true } } } }),
+    orgId ? db().organization.findUnique({ where: { id: orgId }, select: { type: true } }) : null,
   ]);
-  return <GamificationInit hud={hud} prefs={prefs} unseen={unseen.map((u) => u.badge)} levels={LEVELS.map((l) => ({ title: l.title, minXp: l.minXp }))} />;
+  return <GamificationInit hud={hud} prefs={prefs} unseen={unseen.map((u) => u.badge)} levels={LEVELS.map((l) => ({ title: l.title, minXp: l.minXp }))} noXp={org?.type === "BUSINESS"} />;
 }
 
 export function GamificationRoot() {

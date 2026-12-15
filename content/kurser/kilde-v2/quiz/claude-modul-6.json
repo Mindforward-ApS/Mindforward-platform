@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz til Claude modul 6 (Hele opgaver). Tre spørgsmål pr. lektion om hvorfor og hvornår. Skrevet 15. december 2026 efter specifikationer/claude.md og UI-tjekket 14. december 2026.",
+  "lessons": {
+    "claude-6-1": [
+      {
+        "question": "Hvad er forskellen på et svar og en hel opgave?",
+        "options": [
+          "Et svar giver dig et råd. En hel opgave arbejder i flere trin og afleverer noget færdigt",
+          "Et svar er gratis. En hel opgave er altid hurtigere",
+          "Der er ingen forskel, det er to navne for det samme"
+        ],
+        "correctIndex": 0,
+        "explanation": "I en hel opgave lægger Claude en plan, bruger dine filer og forbindelser og afleverer fx et dokument. Et svar giver dig noget, du selv skal arbejde videre med."
+      },
+      {
+        "question": "Hvor starter du en hel opgave?",
+        "options": [
+          "På en særlig side for opgaver",
+          "I det samme skrivefelt som en almindelig chat",
+          "I indstillingerne"
+        ],
+        "correctIndex": 1,
+        "explanation": "Chat og opgaver deler skrivefelt. Det er det, du beder om, der afgør, om Claude svarer eller går i gang."
+      },
+      {
+        "question": "Hvilken af de tre skal være en hel opgave?",
+        "options": [
+          "Gør en sætning kortere",
+          "Forklar, hvad en rabattrappe er",
+          "Saml ugens forsinkede ordrer fra tre ark, og skriv en status som dokument"
+        ],
+        "correctIndex": 2,
+        "explanation": "Den har flere trin og ender i et færdigt dokument. De to andre er ét svar."
+      }
+    ],
+    "claude-6-2": [
+      {
+        "question": "Hvad skal en opgavebeskrivelse til Claude indeholde?",
+        "options": [
+          "Det færdige resultat, hvad Claude må bruge, hvor den skal stoppe og spørge, og hvad den ikke må",
+          "Kun emnet, så finder Claude selv ud af resten",
+          "En liste over alle de modeller, Claude kan bruge"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude arbejder i mange trin uden dig. Det, du ikke skriver, gætter den på."
+      },
+      {
+        "question": "Hvad skal altid forbi dig i en hel opgave?",
+        "options": [
+          "Hver fil, Claude åbner",
+          "Alt, der sendes til andre",
+          "Hvert enkelt trin i planen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Det, der sendes til andre, kan ikke kaldes tilbage. Derfor skal det forbi dig, før det går ud."
+      },
+      {
+        "question": "Hvorfor beskriver du, hvordan det færdige resultat skal se ud?",
+        "options": [
+          "Fordi Claude ellers ikke kan gå i gang",
+          "Fordi det gør opgaven billigere",
+          "Fordi Claude så ved, hvornår den er færdig, og du får noget, du kan bruge første gang"
+        ],
+        "correctIndex": 2,
+        "explanation": "Et klart slutresultat er målet, Claude arbejder hen imod. Uden det afleverer den noget, der skal laves om."
+      }
+    ],
+    "claude-6-3": [
+      {
+        "question": "Hvornår vælger du, at Claude skal spørge først (Manuel)?",
+        "options": [
+          "Når opgaven er ny, eller noget kan gå galt",
+          "Når du har travlt",
+          "Når opgaven er lille og har været løst mange gange"
+        ],
+        "correctIndex": 0,
+        "explanation": "Spørg først giver dig chancen for at se, hvad Claude vil gøre. Når du har set den løse opgaven rigtigt et par gange, kan den gå selv videre."
+      },
+      {
+        "question": "Du vil være sikker på, at Claude spørger, før den sender en mail, også når den går selv videre. Hvad vælger du for værktøjet?",
+        "options": [
+          "Kræver godkendelse",
+          "Tillad altid",
+          "Spørg altid"
+        ],
+        "correctIndex": 2,
+        "explanation": "Kræver godkendelse spørger ikke, når du har valgt Automatisk. Spørg altid spørger hver gang."
+      },
+      {
+        "question": "Hvorfor skal du vælge med vilje, når du laver en planlagt opgave?",
+        "options": [
+          "Fordi planlagte opgaver altid sender mails",
+          "Fordi de kører, uden at du sidder der, og nogle kører helt uden godkendelser",
+          "Fordi de kun kan køre om natten"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ingen er der til at sige nej undervejs. Det, du bestemmer, før den kører, er det, der gælder."
+      }
+    ],
+    "claude-6-4": [
+      {
+        "question": "Claude beder om et ja i en opgave. Hvad gør du først?",
+        "options": [
+          "Godkender, så opgaven ikke går i stå",
+          "Læser, hvad Claude vil gøre, med hvad og til hvem",
+          "Stopper opgaven for en sikkerheds skyld"
+        ],
+        "correctIndex": 1,
+        "explanation": "Et ja er en beslutning. Læs, hvad du siger ja til, før du trykker."
+      },
+      {
+        "question": "Hvornår stopper du en opgave?",
+        "options": [
+          "Når Claude vil noget, du ikke bad om",
+          "Når den har kørt i mere end fem minutter",
+          "Aldrig, du venter, til den er færdig"
+        ],
+        "correctIndex": 0,
+        "explanation": "Vil Claude noget, der ikke var en del af opgaven, så stop den. Du kan starte igen med en bedre beskrivelse."
+      },
+      {
+        "question": "Du lukker computeren, mens en opgave kører. Hvad sker der?",
+        "options": [
+          "Opgaven stopper med det samme",
+          "Opgaven starter forfra, når du åbner computeren",
+          "Opgaven kører videre i skyen, og du kan følge den på telefonen"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hele opgaver kører i skyen. Bruger opgaven filer eller programmer på din computer, skal Claude-appen dog være åben."
+      }
+    ],
+    "claude-6-5": [
+      {
+        "question": "Claude skal sortere dine klager. Hvor meget adgang giver du?",
+        "options": [
+          "Adgang til hele computeren, så den kan finde alt",
+          "Adgang til mappen med klagerne",
+          "Adgang til mappen Dokumenter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Giv så lidt adgang som muligt. Kun den mappe, opgaven handler om."
+      },
+      {
+        "question": "Hvorfor lukker du fortrolige dokumenter, før Claude arbejder på din skærm?",
+        "options": [
+          "Fordi Claude tager skærmbilleder for at se, hvad der sker",
+          "Fordi computeren ellers bliver langsom",
+          "Fordi Claude ellers sletter dem"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude forstår skærmen gennem skærmbilleder. Det, der er åbent, kan komme med."
+      },
+      {
+        "question": "Hvad skal være åbent, mens Claude arbejder med filer på din computer?",
+        "options": [
+          "Kun browseren",
+          "Ingenting, det foregår i skyen",
+          "Claude-appen på computeren"
+        ],
+        "correctIndex": 2,
+        "explanation": "Adgang til filer, programmer og browseren på computeren kræver, at Claude-appen på Mac eller Windows er åben."
+      }
+    ],
+    "claude-6-6": [
+      {
+        "question": "Hvor kan en skjult instruktion til Claude gemme sig?",
+        "options": [
+          "Kun i filer, du selv har skrevet",
+          "I en mail, et dokument eller en hjemmeside, Claude læser for dig",
+          "Kun i dine egne instruktioner til Claude"
+        ],
+        "correctIndex": 1,
+        "explanation": "Claude læser alt, også tekst, du ikke kan se. Enhver mail, fil eller side kan indeholde en besked til den."
+      },
+      {
+        "question": "Hvilket af disse er et tegn på en skjult instruktion?",
+        "options": [
+          "Claude bruger lang tid på opgaven",
+          "Claude spørger, om den må gemme et dokument i din mappe",
+          "Claude vil sende en fil til en adresse, du ikke kender"
+        ],
+        "correctIndex": 2,
+        "explanation": "Vil Claude noget, du ikke bad om, eller sende noget ud af huset, kan en skjult instruktion stå bag."
+      },
+      {
+        "question": "Claude vil videresende kundelisten og henviser til en mail. Hvad gør du?",
+        "options": [
+          "Godkender ikke, stopper opgaven og siger det til IT",
+          "Godkender, hvis mailen ser rigtig ud",
+          "Sletter mailen og lader opgaven køre videre"
+        ],
+        "correctIndex": 0,
+        "explanation": "Godkend ikke, stop opgaven, og fortæl IT, hvilken mail det kom fra. Så kan de stoppe det for alle."
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "comment": "Udkast til quiz, skrevet af Claude 15. december 2026 ud fra lektionerne i kilde-v2/chatgpt og specifikationen. Tester hvorfor og hvornår. Skal læses af Nicholas.",
+  "lessons": {
+    "chatgpt-4-1": [
+      {
+        "question": "Du deler en samtale med et link. Hvad følger med?",
+        "options": [
+          "Kun det sidste svar",
+          "Alt i samtalen, også det, du skrev i starten",
+          "Kun det, du har markeret"
+        ],
+        "correctIndex": 1,
+        "explanation": "Alt i samtalen følger med. Læs den igennem, som modtageren vil se den, før du deler."
+      },
+      {
+        "question": "Hvad gør du først, før du opretter linket?",
+        "options": [
+          "Læser samtalen igennem og tjekker, hvem der kan åbne linket",
+          "Sender linket til hele afdelingen",
+          "Omdøber samtalen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tjek, hvad der følger med, og hvem der kan se det. Står der kundedata i samtalen, så kopiér svaret i stedet."
+      },
+      {
+        "question": "Din kollega har set samtalen, og linket skal ikke bruges mere. Hvad gør du?",
+        "options": [
+          "Ingenting, linket udløber af sig selv",
+          "Sletter samtalen og laver den igen",
+          "Sletter linket"
+        ],
+        "correctIndex": 2,
+        "explanation": "Når du sletter linket, kan ingen åbne det, heller ikke dem, der har fået det sendt videre."
+      }
+    ],
+    "chatgpt-4-2": [
+      {
+        "question": "Hvad er forskellen på de to slags adgang til et delt projekt?",
+        "options": [
+          "Den ene kan rette projektet, den anden kan kun chatte i det",
+          "Den ene kan se filerne, den anden kan ikke",
+          "Den ene gælder i dag, den anden gælder altid"
+        ],
+        "correctIndex": 0,
+        "explanation": "Med adgang til at rette kan man ændre filer og instruktioner. Med adgang til at chatte kan man kun bruge projektet."
+      },
+      {
+        "question": "Hvad tjekker du først, før du deler et projekt?",
+        "options": [
+          "At projektet har et kort navn",
+          "At alle, du deler med, må se alle filerne",
+          "At du har lavet mindst tre samtaler i det"
+        ],
+        "correctIndex": 1,
+        "explanation": "Alle med adgang kan se filerne. En fil, der ikke må ses af alle, hører ikke hjemme i et delt projekt."
+      },
+      {
+        "question": "En kollega sletter en fil i det delte projekt. Hvad sker der?",
+        "options": [
+          "Filen er væk for alle",
+          "Filen er kun væk for kollegaen",
+          "Filen kommer tilbage næste dag"
+        ],
+        "correctIndex": 0,
+        "explanation": "Filerne er fælles. Derfor giver du de fleste kun lov til at chatte, så én holder styr på filerne."
+      }
+    ],
+    "chatgpt-4-3": [
+      {
+        "question": "Hvad tjekker du, før du deler en skill?",
+        "options": [
+          "At den har et kort navn",
+          "At der ikke står kundenavne eller fortrolige tal i den",
+          "At den er lavet inden for den sidste uge"
+        ],
+        "correctIndex": 1,
+        "explanation": "En delt skill bliver brugt af mange, og de kan se, hvad der står i den. Kundenavne og fortrolige tal hører ikke hjemme der."
+      },
+      {
+        "question": "Hvad skal kollegerne vide, når de får din skill?",
+        "options": [
+          "Hvor lang tid det tog at bygge den",
+          "Hvad den er til, hvad den skal have, og hvad den ikke kan",
+          "Hvilke trin den består af, i den rækkefølge du skrev dem"
+        ],
+        "correctIndex": 1,
+        "explanation": "Med de tre linjer kan kollegerne bruge skillen uden at spørge dig. Uden dem bliver den til et link, ingen åbner."
+      },
+      {
+        "question": "Hvornår lægger du en skill i arbejdsområdets bibliotek i stedet for at dele den med bestemte kolleger?",
+        "options": [
+          "Når alle i arbejdsområdet skal kunne finde den",
+          "Når den kun er til dig selv",
+          "Når du ikke er sikker på, at den virker"
+        ],
+        "correctIndex": 0,
+        "explanation": "I biblioteket kan alle i arbejdsområdet finde den. Skal kun dit team bruge den, deler du med dem."
+      }
+    ]
+  }
+}

@@ -2,8 +2,10 @@ import { Suspense } from "react";
 import { BuyForm } from "@/components/billing/buy-form";
 import { CheckoutRow, PlanChoice } from "@/components/billing/checkout-parts";
 import { Icon, type IconName } from "@/components/ui/icons";
-import { ButtonLink, Card, Notice, PageHeader, TextLink } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import Link from "next/link";
+import { appCard, lightButton } from "@/components/ui/family";
+import { Notice } from "@/components/ui/primitives";
+import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { checkoutConsent } from "@/server/billing/consent-text";
@@ -12,6 +14,7 @@ import { describePrice, loadDisplayPlan } from "@/server/billing/plans";
 import { formatDkk, splitInclusive } from "@/server/billing/vat";
 import { db } from "@/server/db";
 import { buyB2C } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 const ERRORS = {
   CONSENTS_REQUIRED: "consentsRequired",
@@ -22,24 +25,27 @@ const ERRORS = {
 
 // Page order follows docs/07 § 8.1: plan → information before purchase → declarations → bold price → "Køb".
 // On wide screens the declarations and button sit in a summary column to the right; on phones they stack in that order.
+// Platform look (Marco 2026-12-12): white 10px cards on the grey page, fits 1470×835 without scrolling. The consent
+// checkboxes, their texts and the checkout action are legally required and unchanged.
 async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; afbrudt?: string }> }) {
-  const m = getMessages().billing;
+  const m = (await getT()).billing;
   const t = m.checkout;
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/koeb");
   const sp = await searchParams;
   const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.membership.organizationId }, select: { type: true } });
-  if (org.type !== "PERSONAL" || ctx.membership.role !== "OWNER") return <Notice>{t.notPersonal}</Notice>;
+  if (org.type !== "PERSONAL" || ctx.membership.role !== "OWNER") return <div className="max-w-[640px]"><Notice>{t.notPersonal}</Notice></div>;
   const sub = await currentSubscription(db(), ctx.membership.organizationId);
   if (sub && ["ACTIVE", "TRIALING", "PAST_DUE"].includes(sub.status)) {
     return (
-      <Card>
+      <section className={`flex max-w-[640px] flex-col gap-4 p-5 ${appCard}`}>
         <Notice>{t.alreadySubscribed}</Notice>
         <div>
-          <ButtonLink href="/konto/abonnement" variant="secondary" trailingIcon="arrowRight">
+          <Link href="/konto/abonnement" className={lightButton("app")}>
             {m.account.title}
-          </ButtonLink>
+            <Icon name="arrowRight" size={15} />
+          </Link>
         </div>
-      </Card>
+      </section>
     );
   }
   const plan = await loadDisplayPlan(db(), "B2C_MONTHLY");
@@ -56,15 +62,15 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   return (
     <>
       {(errorKey || sp.afbrudt) && (
-        <div className="flex flex-col gap-3">
+        <div className="flex max-w-[640px] flex-col gap-2">
           {errorKey && <Notice tone="error">{t[errorKey]}</Notice>}
           {sp.afbrudt && <Notice>{t.canceled}</Notice>}
         </div>
       )}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8">
-        <div className="flex flex-col gap-6">
-          <section aria-labelledby="plan-heading" className="flex flex-col gap-3">
-            <h2 id="plan-heading" className="text-overline text-ink-muted uppercase">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="flex flex-col gap-5">
+          <section aria-labelledby="plan-heading" className="flex flex-col gap-2">
+            <h2 id="plan-heading" className="text-[12px] font-semibold tracking-[0.08em] text-heading/55 uppercase">
               {t.planTitle}
             </h2>
             <PlanChoice
@@ -74,37 +80,44 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
               selectedLabel={t.selected}
             />
           </section>
-          <Card title={t.infoTitle}>
-            <div className="flex flex-col gap-5" data-testid="pre-purchase-info">
-              <ul className="flex flex-col gap-4">
+          <section aria-labelledby="info-heading" className={`p-5 ${appCard}`}>
+            <h2 id="info-heading" className="text-[17px] font-bold text-heading">
+              {t.infoTitle}
+            </h2>
+            <div className="mt-3.5 flex flex-col gap-4" data-testid="pre-purchase-info">
+              <ul className="flex flex-col gap-3">
                 {info.map(([icon, text]) => (
-                  <li key={icon} className="flex items-start gap-3 text-body text-ink">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-sm bg-sunken text-ink-muted">
+                  <li key={icon} className="flex items-start gap-3 text-[14px] leading-snug text-heading">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-[4px] bg-[#f0f0f2] text-heading/65">
                       <Icon name={icon} size={14} />
                     </span>
-                    <p>{text}</p>
+                    <p className="pt-0.5">{text}</p>
                   </li>
                 ))}
               </ul>
-              <p className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 text-body-sm">
-                <TextLink href="/vilkaar/forbruger">{t.termsLink}</TextLink>
-                <TextLink href="/privatliv">{t.privacyLink}</TextLink>
+              <p className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[#f0f0f2] pt-3.5 text-[13.5px]">
+                <Link href="/handelsbetingelser" className="font-semibold text-heading underline decoration-heading/25 underline-offset-[3px] hover:decoration-heading">
+                  {t.termsLink}
+                </Link>
+                <Link href="/privatliv" className="font-semibold text-heading underline decoration-heading/25 underline-offset-[3px] hover:decoration-heading">
+                  {t.privacyLink}
+                </Link>
               </p>
             </div>
-          </Card>
+          </section>
         </div>
-        <section aria-labelledby="summary-heading" className="flex flex-col gap-3 lg:sticky lg:top-6">
-          <h2 id="summary-heading" className="text-overline text-ink-muted uppercase">
+        <section aria-labelledby="summary-heading" className="flex flex-col gap-2">
+          <h2 id="summary-heading" className="text-[12px] font-semibold tracking-[0.08em] text-heading/55 uppercase">
             {t.summaryTitle}
           </h2>
-          <Card>
-            <dl className="flex flex-col gap-2.5">
+          <div className={`flex flex-col gap-3.5 p-5 ${appCard}`}>
+            <dl className="flex flex-col gap-2">
               <CheckoutRow label={t.planTitle} value={m.planNames.B2C_MONTHLY} />
               {plan.interval && <CheckoutRow label={t.summaryBilled} value={m.intervalPaid[plan.interval]} />}
               <CheckoutRow label={t.summaryBinding} value={t.summaryNoBinding} />
               <CheckoutRow label={t.summaryVat} value={formatDkk(splitInclusive(price.grossOre).vatOre)} />
             </dl>
-            <div className="border-t border-line pt-5">
+            <div className="border-t border-[#f0f0f2] pt-3.5">
               <BuyForm
                 action={buyB2C}
                 immediateAccessText={checkoutConsent.immediateAccess}
@@ -116,20 +129,20 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
                 legend={t.declarationsTitle}
               />
             </div>
-          </Card>
+          </div>
         </section>
       </div>
     </>
   );
 }
 
-export default function BuyPage(props: PageProps<"/koeb">) {
+export default async function BuyPage(props: PageProps<"/koeb">) {
   return (
-    <main className="mx-auto flex w-full max-w-app flex-1 flex-col gap-8 px-4 pt-10 pb-20 sm:px-6 sm:pt-14">
-      <PageHeader title={getMessages().billing.checkout.title} />
+    <div data-pf-cream className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading">
+      <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.025em]">{(await getT()).billing.checkout.title}</h1>
       <Suspense>
         <Content searchParams={props.searchParams as Promise<{ fejl?: string; afbrudt?: string }>} />
       </Suspense>
-    </main>
+    </div>
   );
 }

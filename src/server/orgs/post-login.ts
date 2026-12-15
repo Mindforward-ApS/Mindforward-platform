@@ -31,7 +31,7 @@ export async function resolvePostLogin(db: PrismaClient, args: PostLoginArgs): P
     } catch (err) {
       logger.error("placement.claim_failed", { err });
     }
-    if (claimed && target === "/konto") target = "/plan";
+    if (claimed && target === "/konto") target = "/hjem";
   }
   // Signed-in home is /hjem (Marco 14 Oct 2026); runStart keeps "/konto" as its generic "you're in" target.
   if (target === "/konto") target = "/hjem";

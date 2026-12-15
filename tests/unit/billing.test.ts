@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { billingRules, plans, type PlanConfig } from "@/lib/config/plans";
+import { b2bDiscountPct, billingRules, plans, type PlanConfig } from "@/lib/config/plans";
 import { computeEntitlements, type SubscriptionSnapshot } from "@/server/billing/entitlements";
 import { describePrice, getPlan, planKeyForPriceId, priceIdForPlan } from "@/server/billing/plans";
 import { decideSeat } from "@/server/billing/seats";
@@ -96,12 +96,22 @@ describe("entitlements (docs/07 § 3)", () => {
 describe("VAT (25 % from config)", () => {
   it("B2C price is incl. VAT: 4900 øre = 3920 net + 980 VAT", () => {
     expect(splitInclusive(4900)).toEqual({ netOre: 3920, vatOre: 980, grossOre: 4900 });
-    expect(planPrice(getPlan("B2C_MONTHLY"))).toEqual({ netOre: 5520, vatOre: 1380, grossOre: 6900 });
+    expect(planPrice(getPlan("B2C_MONTHLY"))).toEqual({ netOre: 7120, vatOre: 1780, grossOre: 8900 });
   });
 
   it("B2B price is ex. VAT: 5 seats × 4900 = 24500 net + 6125 VAT", () => {
     expect(addVat(4900)).toEqual({ netOre: 4900, vatOre: 1225, grossOre: 6125 });
-    expect(planPrice(getPlan("B2B_MONTHLY"), 5)).toEqual({ netOre: 34500, vatOre: 8625, grossOre: 43125 });
+    expect(planPrice(getPlan("B2B_MONTHLY"), 5)).toEqual({ netOre: 44500, vatOre: 11125, grossOre: 55625 });
+  });
+
+  it("B2B volume discount (Marco 2026-12-11): 5 full price, 10 −10 %, 15 −15 %, 20 −20 %, 25 −25 %", () => {
+    const b2b = getPlan("B2B_MONTHLY");
+    expect([5, 9, 10, 14, 15, 19, 20, 24, 25].map((n) => b2bDiscountPct(n))).toEqual([0, 0, 10, 10, 15, 15, 20, 20, 25]);
+    expect(planPrice(b2b, 10).netOre).toBe(8010 * 10);
+    expect(planPrice(b2b, 15).netOre).toBe(Math.round(8900 * 0.85) * 15);
+    expect(planPrice(b2b, 20).netOre).toBe(7120 * 20);
+    expect(planPrice(b2b, 25).netOre).toBe(6675 * 25);
+    expect(billingRules.b2bMaxSeats).toBe(25);
   });
 
   it("uses the configured rate", () => {

@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { Badge, Button, cx } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 import type { ConnectorId, Scope } from "@/server/sandbox/events";
 import type { SandboxState } from "@/server/sandbox/reducer";
 import { SbIcon } from "./sandbox-icons";
@@ -12,7 +13,6 @@ import type { CatalogItem, Intent } from "./types";
 // connect → (simulated) sign-in → a mode per tool (Tillad altid / Spørg først / Blokeret). Connector names come from
 // the catalog data as plain text. Nothing reaches a real service: a connector only opens Nordlys practice data.
 
-const t = getMessages().sandbox;
 type Emit = (intent: Intent) => void;
 type Mode = "always" | "approval" | "blocked";
 
@@ -43,6 +43,7 @@ function currentModes(state: SandboxState, item: CatalogItem): Record<string, Mo
 }
 
 function ModePicker({ scope, value, onChange }: { scope: Scope; value: Mode; onChange: (m: Mode) => void }) {
+  const t = useT().sandbox;
   const c = t.connectors.catalog;
   return (
     <div className="flex flex-col gap-2 border-t border-line py-3 first:border-t-0 sm:flex-row sm:items-center sm:justify-between" data-testid="tool-mode" data-scope={scope}>
@@ -66,6 +67,7 @@ function ModePicker({ scope, value, onChange }: { scope: Scope; value: Mode; onC
 }
 
 export function ConnectDialog({ item, state, emit, editing, onClose }: { item: CatalogItem; state: SandboxState; emit: Emit; editing: boolean; onClose: () => void }) {
+  const t = useT().sandbox;
   const c = t.connectors.catalog;
   const [step, setStep] = useState<"signin" | "perms">(editing ? "perms" : "signin");
   const [modes, setModes] = useState<Record<string, Mode>>(() => currentModes(state, item));
@@ -139,6 +141,7 @@ export function ConnectDialog({ item, state, emit, editing, onClose }: { item: C
 }
 
 function Row({ item, state, onConnect, onEdit, onDisconnect }: { item: CatalogItem; state: SandboxState; onConnect: () => void; onEdit: () => void; onDisconnect: () => void }) {
+  const t = useT().sandbox;
   const c = t.connectors.catalog;
   const linked = isLinked(state, item.id);
   return (
@@ -192,6 +195,7 @@ export function disconnectItem(item: CatalogItem, emit: Emit) {
 }
 
 export function ConnectorCatalog({ catalog, state, emit }: { catalog: CatalogItem[]; state: SandboxState; emit: Emit }) {
+  const t = useT().sandbox;
   const c = t.connectors.catalog;
   const linkedCount = (state.catalog?.linked ?? []).length;
   const [tab, setTab] = useState<"connected" | "discover">(linkedCount > 0 ? "connected" : "discover");

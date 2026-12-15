@@ -542,7 +542,8 @@
   --pf-ece5e0: #ece5e0;
   --pf-f3d9cf: #f3d9cf;
   --pf-f6c9b6: #f6c9b6;
-  background: #fff;
+  /* Light grey behind every page, like the dashboard (Marco 2026-12-10); cards stay white. */
+  background: #f4f4f6;
   color: var(--text);
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
@@ -605,16 +606,13 @@ html:has(.app) {
 .app :is(h1, h2, h3, h4):not(.mf-sandbox *) {
   font-weight: 600 !important;
 }
-/* Pages that want the website's cream page behind white cards, and pages that fill the window to the bottom. */
-.app:has([data-pf-cream]) {
-  background: #fff;
-}
-/* Dashboard background (Marco 2026-12-06, picked B of three): light grey behind the page and top bar; cards stay white. */
-.app:has([data-pf-cream][data-pf-dash]) { background: #f4f4f6; }
-.app:has([data-pf-dash]) .app-top { background: transparent; }
+/* The top bar sits on the same grey as the page on every page (Marco 2026-12-10, was the dashboard only). */
+.app .app-top { background: transparent; }
 [data-pf-page]:has([data-pf-fill]) {
   padding-bottom: 0;
 }
+/* Gamification off (profile menu, Marco 2026-12-07): XP, level, streak, badge toasts and the time saver are hidden. */
+html[data-gami="off"] [data-gami] { display: none !important; }
 .app-side {
   background: radial-gradient(120% 45% at 30% 0%, oklch(0.42 0.08 32 / 0.45), transparent 70%), linear-gradient(180deg, #2e1f1c 0%, #201613 45%, #1a0f0c 100%);
   color: #e7dcd7;
@@ -759,12 +757,9 @@ html:has(.app) {
 
 /* Folded sidebar (Marco 2026-11-30): icons only. */
 [data-slim="1"] .app-side { width: 4.5rem; }
-[data-slim="1"] .app-side nav a > span, [data-slim="1"] .app-side nav a > span + span, [data-slim="1"] .app-side > div:first-child > div, [data-slim="1"] .app-side .mt-auto { display: none; }
+[data-slim="1"] .app-side nav a > span, [data-slim="1"] .app-side nav a > span + span, [data-slim="1"] .app-side > div:first-child > div { display: none; }
 [data-slim="1"] .app-side nav a { justify-content: center; padding-inline: 0; }
 [data-slim="1"] .app-side { overflow-x: hidden; }
-[data-slim="1"] .app-side > div:first-child a { width: 28px; overflow: hidden; display: block; margin-inline: auto; }
-/* Folded: show only the first letter of the wordmark. */
-[data-slim="1"] .app-side > div:first-child a { width: 18px; }
 /* Top bar icons are hidden on the dashboard, where the profile panel has them (Marco 2026-11-30). */
 
 /* Indstillinger (Marco 2026-11-30): the older kit cards shown inside a settings section get the same look as the new
@@ -791,8 +786,8 @@ html:has(.app) {
 
 /* Preview role switch: on the dashboard it sits left of the fixed profile panel (340px). */
 
-/* New look everywhere in the platform (Marco 2026-12-01): cream page behind every app page, also the older ones. */
-.app:not(:has(.mf-sandbox)) { background: #fff; }
+/* Light grey behind every platform page, like the dashboard (Marco 2026-12-10); the practice room keeps its own look. */
+.app:not(:has(.mf-sandbox)) { background: #f4f4f6; }
 
 /* Older pages inside the platform (Marco 2026-12-01: "lav det hele hurtigt"): same heading, width and hero text as
    the new pages, without rewriting every page. */
@@ -814,6 +809,11 @@ html:has(.app) {
   .app-side > div.mt-auto > div:first-child > div:nth-child(3) { margin-top: clamp(6px, 1vh, 12px); }
   .app-side > div.mt-auto > div:first-child > a { margin-top: clamp(4px, 1vh, 12px); }
 }
+/* Very short windows (≤ 760 px): menu rows a little lower, so the AI-adoption card keeps its size (Marco 2026-12-10). */
+@media (max-height: 760px) {
+  .app-side nav a { height: 28px; }
+  .app-side nav[aria-label="Hovedmenu"] > div + div { margin-top: 1rem; }
+}
 
 
 /* Top bar (60px) instead of the sidebar (Marco 2026-12-02): full-height pages measure from below it. */
@@ -823,8 +823,8 @@ html:has(.app) {
 /* White page background (Marco 2026-12-03). White cards without a border get a light edge so they still read as cards. */
 [data-pf-main] .bg-pf-white:not([class*="border"]):not(button):not(a):not(input):not(span) { box-shadow: 0 0 0 1px var(--pf-ebe4e0); }
 
-/* White everywhere behind the app too (no warm body colour peeking through). */
-body:has(.app) { background: #fff; }
+/* The same grey behind the app too (no other colour peeking through). */
+body:has(.app) { background: #f4f4f6; }
 
 /* ─── Gamification v1 + lesson flow v2 (Marco 2026-12-06) ─────────────────────────────────────────────────────── */
 /* Accessibility panel (saved per user, applied on <html> by GamificationLayer). */
@@ -859,3 +859,8 @@ html[data-a11y-calm] *, html[data-a11y-calm] ::before, html[data-a11y-calm] ::af
   .gm-confetti { display: none; }
   .gm-fly { transition: none !important; }
 }
+
+/* Certifikat V7: silkebølgen i topfeltet (fra mindforward-platform globals.css). */
+@keyframes silk-drift { 0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); } 50% { transform: translate(-49%, -51.5%) rotate(-1.2deg) scale(1.03); } }
+.silk-drift { transform: translate(-50%, -50%); animation: silk-drift 22s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .silk-drift { animation: none; } }

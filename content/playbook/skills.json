@@ -1,0 +1,2853 @@
+[
+  {
+    "id": "s-leder-ugentligt-lederoverblik",
+    "kind": "Skill",
+    "t": "Ugentligt lederoverblik på 15 minutter",
+    "d": "Få styr på ugens tal, prioriteter og beskeder hver mandag.",
+    "area": "Ledelse",
+    "grundroller": [
+      "leder"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 15,
+    "steps": [
+      "Saml ugens nøgletal i afrundede tal og 3-5 stikord om, hvad der fylder.",
+      "Bed AI'en sortere opgaverne i 'selv', 'uddeleger' og 'vent', og vælge ugens tre vigtigste.",
+      "Lad den skrive en kort mandagsbesked til teamet ud fra prioriteterne.",
+      "Gem prompten som skabelon, så du kun skal skifte tallene ud næste uge."
+    ],
+    "tip": "Sæt en fast kalenderblok mandag morgen, så det bliver en vane.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Opret et projekt 'Lederoverblik' og skriv format og teamets mål i projektinstruktionerne.",
+          "Indsæt hver mandag ugens nøgletal i afrundede tal og 3-5 stikord om, hvad der fylder.",
+          "Bed ChatGPT sortere opgaverne i 'selv', 'uddeleger' og 'vent', og vælge ugens tre vigtigste.",
+          "Lad den skrive en kort mandagsbesked til teamet ud fra prioriteterne."
+        ],
+        "tip": "Lav en planlagt opgave, der hver mandag morgen minder dig om at starte overblikket."
+      },
+      "claude": {
+        "steps": [
+          "Opret et projekt 'Lederoverblik' og skriv format og teamets mål i projektinstruktionerne.",
+          "Start en ny chat i projektet hver mandag med afrundede nøgletal og 3-5 stikord.",
+          "Bed Claude sortere opgaverne i 'selv', 'uddeleger' og 'vent', og vælge ugens tre vigtigste.",
+          "Lad den skrive en kort mandagsbesked til teamet ud fra prioriteterne."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot i Outlook om et kort overblik over sidste uges vigtigste mails, møder og beslutninger.",
+          "Tilføj ugens nøgletal i afrundede tal, og bed Copilot sortere opgaverne i 'selv', 'uddeleger' og 'vent'.",
+          "Lad den vælge ugens tre vigtigste og skrive en kort mandagsbesked til teamet.",
+          "Gem prompten i Prompt Gallery, så du kan genbruge den næste mandag."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-leder-beslutning-paa-30-minutter",
+    "kind": "Skill",
+    "t": "Fra problem til beslutningsoplæg",
+    "d": "Gør en uklar sag til et klart beslutningsgrundlag.",
+    "area": "Ledelse",
+    "grundroller": [
+      "leder"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Beskriv problemet og mulighederne i stikord uden navne og fortrolige tal.",
+      "Bed AI'en lave en tabel med fordele, ulemper og risici for hver mulighed.",
+      "Bed den stille dig fem kritiske spørgsmål, og svar på dem.",
+      "Lad den skrive et oplæg på én side med anbefaling, som du retter til."
+    ],
+    "tip": "Brug de kritiske spørgsmål med din ledergruppe, før du beslutter.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Beskriv problemet og mulighederne i stikord uden navne og fortrolige tal.",
+          "Bed ChatGPT lave en tabel med fordele, ulemper og risici for hver mulighed.",
+          "Bed den stille dig fem kritiske spørgsmål, og svar på dem.",
+          "Lad den skrive et oplæg på én side i Canvas, som du retter direkte."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Beskriv problemet og mulighederne i stikord uden navne og fortrolige tal.",
+          "Bed Claude lave en tabel med fordele, ulemper og risici for hver mulighed.",
+          "Bed den stille dig fem kritiske spørgsmål, og svar på dem.",
+          "Lad den skrive oplægget på én side som et artefakt, som du retter til."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Beskriv problemet og mulighederne i Copilot Chat i stikord uden navne og fortrolige tal.",
+          "Bed Copilot lave en tabel med fordele, ulemper og risici for hver mulighed.",
+          "Bed den stille dig fem kritiske spørgsmål, og svar på dem.",
+          "Lad den skrive oplægget på én side, og åbn det som en Copilot Page, du retter i."
+        ],
+        "tip": "En Copilot Page kan deles, så ledergruppen kommenterer i samme oplæg."
+      }
+    }
+  },
+  {
+    "id": "s-saelger-moede-til-opfoelgning",
+    "kind": "Skill",
+    "t": "Fra kundemøde til opfølgning",
+    "d": "Gør dine mødenoter til CRM-notat og opfølgningsmail på 10 minutter.",
+    "area": "Salg",
+    "grundroller": [
+      "saelger"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 10,
+    "steps": [
+      "Skriv dine noter lige efter mødet, uden navne og priser.",
+      "Bed AI'en lave et CRM-notat med behov, beslutningstager (rolle), tidsplan og næste skridt.",
+      "Bed den skrive en opfølgningsmail på højst 150 ord med kundens tre vigtigste behov.",
+      "Indsæt navne og priser selv, og send samme dag."
+    ],
+    "tip": "Samme dag er vigtigere end den perfekte formulering.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv eller indtal dine noter lige efter mødet, uden navne og priser.",
+          "Bed ChatGPT lave et CRM-notat med behov, beslutningstager (rolle), tidsplan og næste skridt.",
+          "Bed den skrive en opfølgningsmail på højst 150 ord med kundens tre vigtigste behov.",
+          "Indsæt navne og priser selv i dit mailprogram, og send samme dag."
+        ],
+        "tip": "Læg jeres tone og en god opfølgningsmail i et projekt, så mailene altid lyder som jer."
+      },
+      "claude": {
+        "steps": [
+          "Opret et projekt med jeres tone, produktbeskrivelser og en god opfølgningsmail i projektviden.",
+          "Skriv dine noter i projektet lige efter mødet, uden navne og priser.",
+          "Bed Claude lave et CRM-notat med behov, beslutningstager (rolle), tidsplan og næste skridt.",
+          "Bed den skrive en mail på højst 150 ord, indsæt navne og priser selv, og send samme dag."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv dine noter i Copilot Chat lige efter mødet, uden navne og priser.",
+          "Bed Copilot lave et CRM-notat med behov, beslutningstager (rolle), tidsplan og næste skridt.",
+          "Brug Copilot i Outlook til et mailudkast på højst 150 ord med kundens tre vigtigste behov.",
+          "Indsæt navne og priser selv, og send samme dag."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-saelger-indvendings-traening",
+    "kind": "Skill",
+    "t": "Ugentlig træning i indvendinger",
+    "d": "Øv de svære spørgsmål med AI som kunde.",
+    "area": "Salg",
+    "grundroller": [
+      "saelger"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 15,
+    "steps": [
+      "Skriv de tre indvendinger, du har hørt mest i ugen.",
+      "Bed AI'en spille kunde og stille én indvending ad gangen.",
+      "Svar, som du ville i virkeligheden, og bed om feedback på dine svar.",
+      "Gem de bedste formuleringer i et fælles dokument til teamet."
+    ],
+    "tip": "Træn højt. Det, du har sagt én gang, siger du lettere igen.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv de tre indvendinger, du har hørt mest i ugen.",
+          "Start en stemmesamtale i ChatGPT, og bed den spille kunde med én indvending ad gangen.",
+          "Svar højt, som du ville i virkeligheden, og bed om feedback på dine svar.",
+          "Gem de bedste formuleringer i et fælles dokument til teamet."
+        ],
+        "tip": "Stemmetilstand gør træningen tæt på et rigtigt kundeopkald."
+      },
+      "claude": {
+        "steps": [
+          "Skriv de tre indvendinger, du har hørt mest i ugen.",
+          "Bed Claude spille kunde og stille én indvending ad gangen, gerne med stemme i appen.",
+          "Svar, som du ville i virkeligheden, og bed om feedback på dine svar.",
+          "Bed den samle de bedste formuleringer i et artefakt, du deler med teamet."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv de tre indvendinger, du har hørt mest i ugen, i Copilot Chat.",
+          "Bed Copilot spille kunde og stille én indvending ad gangen.",
+          "Svar, som du ville i virkeligheden, og bed om feedback på dine svar.",
+          "Saml de bedste formuleringer på en Copilot Page, som teamet kan bygge videre på."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-kundeservice-standardsvar-vedligehold",
+    "kind": "Skill",
+    "t": "Hold standardsvarene friske",
+    "d": "Opdatér jeres faste svar ud fra de spørgsmål, der faktisk kommer.",
+    "area": "Kundeservice",
+    "grundroller": [
+      "kundeservice"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Eksportér en liste med emner fra månedens henvendelser uden kundedata.",
+      "Bed AI'en gruppere dem og finde de spørgsmål, der mangler et godt standardsvar.",
+      "Lad den skrive udkast til nye svar ud fra jeres regler.",
+      "Få svarene godkendt af din leder og læg dem i jeres system."
+    ],
+    "tip": "Gør det én gang om måneden. Så følger svarene med virkeligheden.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Eksportér en liste med emner fra månedens henvendelser uden kundedata som regneark.",
+          "Upload filen og bed ChatGPT gruppere emnerne og finde spørgsmål uden et godt standardsvar.",
+          "Læg jeres regler og nuværende svar i et projekt, og lad den skrive udkast til nye svar.",
+          "Få svarene godkendt af din leder og læg dem i jeres system."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Eksportér en liste med emner fra månedens henvendelser uden kundedata som regneark.",
+          "Upload filen og bed Claude gruppere emnerne og finde spørgsmål uden et godt standardsvar.",
+          "Læg jeres regler og nuværende svar i projektviden, og lad den skrive udkast til nye svar.",
+          "Få svarene godkendt af din leder og læg dem i jeres system."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Eksportér emnerne fra månedens henvendelser uden kundedata til Excel.",
+          "Bed Copilot i Excel gruppere emnerne og vise de hyppigste spørgsmål.",
+          "Bed Copilot Chat skrive udkast til nye svar ud fra jeres regeldokument i OneDrive eller SharePoint.",
+          "Få svarene godkendt af din leder og læg dem i jeres system."
+        ],
+        "tip": "Copilot i Excel kræver en Microsoft 365 Copilot-licens. Uden licens kan du uploade filen i Copilot Chat."
+      }
+    }
+  },
+  {
+    "id": "s-kundeservice-klage-til-loesning",
+    "kind": "Skill",
+    "t": "Fra klage til løsning",
+    "d": "Svar roligt og ensartet på klager.",
+    "area": "Kundeservice",
+    "grundroller": [
+      "kundeservice"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 10,
+    "steps": [
+      "Fjern navn, adresse og ordrenummer fra klagen.",
+      "Bed AI'en finde kundens egentlige problem og ønske.",
+      "Skriv, hvad I kan tilbyde, og bed om et svar på højst 150 ord.",
+      "Læs svaret igennem, tilpas tonen og send fra jeres system."
+    ],
+    "tip": "Lad aldrig AI'en love noget, I ikke tilbyder.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Fjern navn, adresse og ordrenummer fra klagen.",
+          "Bed ChatGPT finde kundens egentlige problem og ønske.",
+          "Skriv, hvad I kan tilbyde, og bed om et svar på højst 150 ord.",
+          "Læs svaret igennem, tilpas tonen og send fra jeres system."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Fjern navn, adresse og ordrenummer fra klagen.",
+          "Bed Claude finde kundens egentlige problem og ønske.",
+          "Skriv, hvad I kan tilbyde, og bed om et svar på højst 150 ord.",
+          "Læs svaret igennem, tilpas tonen og send fra jeres system."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Fjern navn, adresse og ordrenummer fra klagen.",
+          "Bed Copilot Chat finde kundens egentlige problem og ønske.",
+          "Skriv, hvad I kan tilbyde, og bed om et svar på højst 150 ord.",
+          "Læs svaret igennem, tilpas tonen og send fra jeres system."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-oekonomi-maanedsafslutning",
+    "kind": "Skill",
+    "t": "Månedsafslutning med AI-hjælp",
+    "d": "Brug AI til tjeklister, kommentarer og forklaringer ved månedsafslutning.",
+    "area": "Økonomi",
+    "grundroller": [
+      "oekonomi"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Brug en fast tjekliste til afstemninger og periodiseringer.",
+      "Saml hovedtal i afrundede tal eller indeks mod budget og sidste år.",
+      "Bed AI'en skrive en kort kommentar til ledelsen om de største afvigelser.",
+      "Kontrollér alle tal og send rapporten."
+    ],
+    "tip": "Del aldrig kontoudtog eller lønoplysninger med AI.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Læg jeres faste tjekliste til afstemninger og periodiseringer i et projekt.",
+          "Upload et regneark med afrundede hovedtal eller indeks mod budget og sidste år.",
+          "Bed ChatGPT beregne afvigelserne, vise beregningen og skrive en kort kommentar til ledelsen.",
+          "Kontrollér alle tal og send rapporten."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Læg jeres faste tjekliste til afstemninger og periodiseringer i et projekt.",
+          "Upload et regneark med afrundede hovedtal eller indeks mod budget og sidste år.",
+          "Bed Claude beregne afvigelserne, vise beregningen og skrive en kort kommentar til ledelsen.",
+          "Kontrollér alle tal og send rapporten."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Brug en fast tjekliste til afstemninger og periodiseringer.",
+          "Saml afrundede hovedtal eller indeks mod budget og sidste år i Excel.",
+          "Bed Copilot i Excel finde de største afvigelser og vise, hvordan de er beregnet.",
+          "Bed Copilot skrive en kort kommentar til ledelsen, og kontrollér alle tal før afsendelse."
+        ],
+        "tip": "Copilot i Excel kræver licens. Del aldrig kontoudtog eller lønoplysninger med AI."
+      }
+    }
+  },
+  {
+    "id": "s-oekonomi-rykkerflow",
+    "kind": "Skill",
+    "t": "Fast rykkerflow",
+    "d": "Lav et ensartet flow fra påmindelse til inkasso.",
+    "area": "Økonomi",
+    "grundroller": [
+      "oekonomi"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 20,
+    "steps": [
+      "Bestem jeres frister og gebyrer efter renteloven.",
+      "Bed AI'en skrive tre rykkerskabeloner med pladsholdere.",
+      "Læg skabelonerne ind i jeres regnskabsprogram.",
+      "Gennemgå forfaldne poster på en fast ugedag."
+    ],
+    "tip": "Det venlige første brev løser de fleste sager.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Bestem jeres frister og gebyrer efter renteloven.",
+          "Bed ChatGPT skrive tre rykkerskabeloner med pladsholdere i Canvas, så du kan rette direkte.",
+          "Læg skabelonerne ind i jeres regnskabsprogram.",
+          "Gennemgå forfaldne poster på en fast ugedag."
+        ],
+        "tip": "En planlagt opgave i ChatGPT kan minde dig om den ugentlige gennemgang."
+      },
+      "claude": {
+        "steps": [
+          "Bestem jeres frister og gebyrer efter renteloven.",
+          "Bed Claude skrive tre rykkerskabeloner med pladsholdere som et artefakt.",
+          "Læg skabelonerne ind i jeres regnskabsprogram.",
+          "Gennemgå forfaldne poster på en fast ugedag."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bestem jeres frister og gebyrer efter renteloven.",
+          "Bed Copilot Chat skrive tre rykkerskabeloner med pladsholdere.",
+          "Læg skabelonerne ind i jeres regnskabsprogram eller som skabeloner i Outlook.",
+          "Gennemgå forfaldne poster på en fast ugedag med en gentagen aftale i kalenderen."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-administration-arbejdsgang-til-vejledning",
+    "kind": "Skill",
+    "t": "Fra arbejdsgang til vejledning",
+    "d": "Skriv jeres faste arbejdsgange ned, så andre kan overtage.",
+    "area": "Processer",
+    "grundroller": [
+      "administration"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Skriv stikord om, hvordan opgaven løses i dag.",
+      "Bed AI'en lave en trin-for-trin vejledning med typiske fejl.",
+      "Lad en kollega følge vejledningen én gang og notere uklarheder.",
+      "Ret vejledningen og gem den i jeres fælles mappe."
+    ],
+    "tip": "Start med den opgave, kun én person kan løse i dag.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv stikord om, hvordan opgaven løses i dag, eller fortæl det i stemmetilstand.",
+          "Bed ChatGPT lave en trin-for-trin vejledning med typiske fejl i Canvas.",
+          "Lad en kollega følge vejledningen én gang og notere uklarheder.",
+          "Ret vejledningen og gem den i jeres fælles mappe."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Skriv stikord om, hvordan opgaven løses i dag.",
+          "Bed Claude lave en trin-for-trin vejledning med typiske fejl som Word-dokument.",
+          "Lad en kollega følge vejledningen én gang og notere uklarheder.",
+          "Ret vejledningen og gem den i jeres fælles mappe."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv stikord om, hvordan opgaven løses i dag, i Copilot Chat.",
+          "Bed Copilot lave en trin-for-trin vejledning med typiske fejl, og åbn den som Copilot Page.",
+          "Del siden med en kollega, der følger vejledningen og noterer uklarheder direkte i den.",
+          "Ret vejledningen og gem den i jeres fælles SharePoint- eller Teams-mappe."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-administration-indbakke-rutine",
+    "kind": "Skill",
+    "t": "Indbakke-rutine på 20 minutter",
+    "d": "Få styr på mails med en fast daglig rutine.",
+    "area": "Mails",
+    "grundroller": [
+      "administration"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 20,
+    "steps": [
+      "Kopiér emnelinjer fra ulæste mails uden afsender.",
+      "Bed AI'en sortere dem i 'i dag', 'i denne uge', 'videresend' og 'orientering'.",
+      "Brug AI til at skrive udkast til de svære svar.",
+      "Lav 2-3 faste regler eller mapper ud fra mønstrene."
+    ],
+    "tip": "Kopier aldrig selve indholdet af mails med personoplysninger.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Kopiér emnelinjer fra ulæste mails uden afsender ind i ChatGPT.",
+          "Bed den sortere dem i 'i dag', 'i denne uge', 'videresend' og 'orientering'.",
+          "Brug ChatGPT til udkast til de svære svar, uden personoplysninger.",
+          "Bed den foreslå 2-3 faste regler eller mapper ud fra mønstrene."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Kopiér emnelinjer fra ulæste mails uden afsender ind i Claude.",
+          "Bed den sortere dem i 'i dag', 'i denne uge', 'videresend' og 'orientering'.",
+          "Brug Claude til udkast til de svære svar, uden personoplysninger.",
+          "Bed den foreslå 2-3 faste regler eller mapper ud fra mønstrene."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot i Outlook om et overblik over ulæste mails, der kræver svar i dag.",
+          "Sortér dem i 'i dag', 'i denne uge', 'videresend' og 'orientering'.",
+          "Brug Copilots opsummering på lange tråde og et Copilot-udkast til de svære svar.",
+          "Lav 2-3 faste Outlook-regler eller mapper ud fra mønstrene."
+        ],
+        "tip": "Copilot læser din indbakke inden for jeres Microsoft 365. Skriv stadig aldrig personoplysninger ind i dine prompts."
+      }
+    }
+  },
+  {
+    "id": "s-projektleder-ugentlig-projektstatus",
+    "kind": "Skill",
+    "t": "Ugentlig projektstatus",
+    "d": "Fra stikord til statusrapport og risikoopdatering hver fredag.",
+    "area": "Projekter",
+    "grundroller": [
+      "projektleder"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 20,
+    "steps": [
+      "Skriv stikord: lavet, forsinket, problemer, beslutninger.",
+      "Bed AI'en lave en statusrapport med grøn/gul/rød og beslutninger.",
+      "Bed den opdatere risikolisten ud fra ugens problemer.",
+      "Send rapporten i samme format hver uge."
+    ],
+    "tip": "Fast format gør det let for modtagerne at se ændringer.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Opret et projekt med jeres statusskabelon og risikoliste som filer.",
+          "Skriv ugens stikord: lavet, forsinket, problemer, beslutninger.",
+          "Bed ChatGPT lave en statusrapport med grøn/gul/rød og opdatere risikolisten.",
+          "Send rapporten i samme format hver uge."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Opret et projekt med jeres statusskabelon og risikoliste i projektviden.",
+          "Skriv ugens stikord: lavet, forsinket, problemer, beslutninger.",
+          "Bed Claude lave en statusrapport med grøn/gul/rød og opdatere risikolisten.",
+          "Send rapporten i samme format hver uge."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot Chat samle ugens mails, møder og filer om projektet i stikord.",
+          "Tilføj dine egne stikord: lavet, forsinket, problemer, beslutninger.",
+          "Bed Copilot lave en statusrapport med grøn/gul/rød og opdatere risikolisten.",
+          "Gem prompten i Prompt Gallery, og send rapporten i samme format hver uge."
+        ],
+        "tip": "Med licens kan en Copilot Notebook samle projektets filer, så Copilot kender konteksten hver uge."
+      }
+    }
+  },
+  {
+    "id": "s-projektleder-projektstart",
+    "kind": "Skill",
+    "t": "Projektstart på en dag",
+    "d": "Få plan, risici og interessenter på plads fra start.",
+    "area": "Projekter",
+    "grundroller": [
+      "projektleder"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 60,
+    "steps": [
+      "Beskriv mål, tidsramme, team (roller) og begrænsninger.",
+      "Bed AI'en lave faser, milepæle og en opgavetabel.",
+      "Bed den lave risikoliste og interessentanalyse.",
+      "Gennemgå det hele med teamet og ret til."
+    ],
+    "tip": "AI-planen er et udkast. Teamet gør den realistisk.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Opret et projekt og beskriv mål, tidsramme, team (roller) og begrænsninger.",
+          "Bed ChatGPT lave faser, milepæle og en opgavetabel, du kan downloade som regneark.",
+          "Bed den lave risikoliste og interessentanalyse.",
+          "Gennemgå det hele med teamet og ret til."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Opret et projekt og beskriv mål, tidsramme, team (roller) og begrænsninger.",
+          "Bed Claude lave faser, milepæle og en opgavetabel som Excel-fil.",
+          "Bed den lave risikoliste og interessentanalyse.",
+          "Gennemgå det hele med teamet og ret til."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Opret en Copilot Notebook til projektet og tilføj de første dokumenter.",
+          "Beskriv mål, tidsramme, team (roller) og begrænsninger, og bed om faser, milepæle og opgavetabel.",
+          "Bed Copilot lave risikoliste og interessentanalyse ud fra materialet.",
+          "Del resultatet som Copilot Page, og gennemgå det med teamet."
+        ],
+        "tip": "Notebooks kræver Microsoft 365 Copilot-licens. Uden licens bruger du Copilot Chat og en Page."
+      }
+    }
+  },
+  {
+    "id": "s-hr-rekrutteringsflow",
+    "kind": "Skill",
+    "t": "Rekrutteringsflow fra behov til onboarding",
+    "d": "Brug AI i hvert trin af en rekruttering.",
+    "area": "Rekruttering",
+    "grundroller": [
+      "hr"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 60,
+    "steps": [
+      "Skriv kravprofil og stillingsopslag med AI ud fra stikord.",
+      "Lav en interviewguide med samme spørgsmål til alle.",
+      "Brug skabeloner til afslag og invitationer.",
+      "Lav en onboardingplan for de første 30 dage."
+    ],
+    "tip": "Kandidaters ansøgninger og CV'er må aldrig ind i AI.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Opret et projekt med jeres værdier og et tidligere stillingsopslag som eksempel.",
+          "Bed ChatGPT skrive kravprofil og stillingsopslag ud fra dine stikord.",
+          "Lav en interviewguide med samme spørgsmål til alle, og skabeloner til afslag og invitationer.",
+          "Lav en onboardingplan for de første 30 dage."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Opret et projekt med jeres værdier og et tidligere stillingsopslag i projektviden.",
+          "Bed Claude skrive kravprofil og stillingsopslag ud fra dine stikord.",
+          "Lav en interviewguide med samme spørgsmål til alle, og skabeloner til afslag og invitationer.",
+          "Lav en onboardingplan for de første 30 dage."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot Chat skrive kravprofil og stillingsopslag ud fra stikord og et tidligere opslag i OneDrive.",
+          "Lav en interviewguide med samme spørgsmål til alle.",
+          "Lav skabeloner til afslag og invitationer, og gem dem i Outlook.",
+          "Lav en onboardingplan for de første 30 dage som Copilot Page, lederen kan følge."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-hr-politik-udkast",
+    "kind": "Skill",
+    "t": "Fra stikord til personalepolitik",
+    "d": "Lav en klar politik og en kort version til medarbejderne.",
+    "area": "Politikker",
+    "grundroller": [
+      "hr"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 45,
+    "steps": [
+      "Skriv formål og de vigtigste regler i stikord.",
+      "Bed AI'en lave et udkast i klart sprog med 'Hvad gør jeg hvis…'.",
+      "Få udkastet tjekket af jurist eller arbejdsgiverforening.",
+      "Bed AI'en lave en kort version til intranet og nyhedsbrev."
+    ],
+    "tip": "Husk overenskomst og samarbejdsudvalg, før politikken indføres.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv formål og de vigtigste regler i stikord.",
+          "Bed ChatGPT lave et udkast i klart sprog med 'Hvad gør jeg hvis…' i Canvas.",
+          "Få udkastet tjekket af jurist eller arbejdsgiverforening.",
+          "Bed den lave en kort version til intranet og nyhedsbrev."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Skriv formål og de vigtigste regler i stikord.",
+          "Bed Claude lave et udkast i klart sprog med 'Hvad gør jeg hvis…' som Word-dokument.",
+          "Få udkastet tjekket af jurist eller arbejdsgiverforening.",
+          "Bed den lave en kort version til intranet og nyhedsbrev."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv formål og de vigtigste regler i stikord.",
+          "Bed Copilot lave et udkast i klart sprog med 'Hvad gør jeg hvis…' ud fra jeres nuværende politikker.",
+          "Få udkastet tjekket af jurist eller arbejdsgiverforening.",
+          "Bed Copilot lave en kort version til intranet og nyhedsbrev."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-marketing-et-emne-fem-kanaler",
+    "kind": "Skill",
+    "t": "Ét emne, fem kanaler",
+    "d": "Gør én idé til indhold på flere kanaler.",
+    "area": "Indhold",
+    "grundroller": [
+      "marketing"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Beskriv emnet, målgruppen og ét budskab.",
+      "Bed AI'en lave en artikel eller et nyhedsbrev først.",
+      "Bed den lave LinkedIn-opslag, kort video-manus og annoncetekster ud fra samme tekst.",
+      "Tilpas tonen og planlæg udgivelserne i jeres kalender."
+    ],
+    "tip": "Start altid med den længste tekst. De korte bliver bedre af det.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Opret et projekt med jeres tone og gode eksempler, og beskriv emne, målgruppe og budskab.",
+          "Bed ChatGPT skrive artiklen eller nyhedsbrevet først i Canvas.",
+          "Bed den lave LinkedIn-opslag, kort video-manus og annoncetekster ud fra samme tekst.",
+          "Tilpas tonen og planlæg udgivelserne i jeres kalender."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Opret et projekt med jeres tone og gode eksempler, og beskriv emne, målgruppe og budskab.",
+          "Bed Claude skrive artiklen eller nyhedsbrevet først.",
+          "Bed den lave LinkedIn-opslag, kort video-manus og annoncetekster ud fra samme tekst.",
+          "Tilpas tonen og planlæg udgivelserne i jeres kalender."
+        ],
+        "tip": "Gem jeres tone og kanalformater som en Skill, så Claude bruger dem i alle samtaler."
+      },
+      "copilot": {
+        "steps": [
+          "Beskriv emnet, målgruppen og ét budskab i Copilot Chat.",
+          "Bed Copilot skrive artiklen eller nyhedsbrevet først.",
+          "Bed den lave LinkedIn-opslag, kort video-manus og annoncetekster ud fra samme tekst.",
+          "Tilpas tonen og planlæg udgivelserne i jeres kalender."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-marketing-maanedsrapport-marketing",
+    "kind": "Skill",
+    "t": "Månedlig marketingrapport",
+    "d": "Gør tal fra kanalerne til en kort rapport med næste skridt.",
+    "area": "Data",
+    "grundroller": [
+      "marketing"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Saml afrundede tal fra kanalerne i én tabel.",
+      "Bed AI'en beregne udvikling og pris pr. resultat og vise beregningen.",
+      "Bed den foreslå tre ting at teste næste måned.",
+      "Kontrollér tallene og del rapporten."
+    ],
+    "tip": "Tjek altid beregningerne. AI'en kan regne forkert.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Saml afrundede tal fra kanalerne i ét regneark.",
+          "Upload det og bed ChatGPT beregne udvikling og pris pr. resultat og vise beregningen.",
+          "Bed den lave en graf og foreslå tre ting at teste næste måned.",
+          "Kontrollér tallene og del rapporten."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Saml afrundede tal fra kanalerne i ét regneark.",
+          "Upload det og bed Claude beregne udvikling og pris pr. resultat og vise beregningen.",
+          "Bed den lave et overskueligt dashboard som artefakt og foreslå tre ting at teste.",
+          "Kontrollér tallene og del rapporten."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Saml afrundede tal fra kanalerne i én Excel-tabel.",
+          "Bed Copilot i Excel beregne udvikling og pris pr. resultat og vise formlerne.",
+          "Bed den lave et diagram og foreslå tre ting at teste næste måned.",
+          "Kontrollér tallene og del rapporten."
+        ],
+        "tip": "Copilot i Excel kræver licens. Tjek altid beregningerne."
+      }
+    }
+  },
+  {
+    "id": "s-kommunikation-fra-beslutning-til-nyhed",
+    "kind": "Skill",
+    "t": "Fra beslutning til nyhed",
+    "d": "Kommuniker en beslutning internt og eksternt på samme dag.",
+    "area": "Kommunikation",
+    "grundroller": [
+      "kommunikation"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Saml fakta og det vigtigste budskab.",
+      "Bed AI'en lave et budskabshus med tre støttebudskaber.",
+      "Lad den skrive intern nyhed, ekstern nyhed og 5 spørgsmål med svar.",
+      "Få godkendt citater og send ud."
+    ],
+    "tip": "Intern først. Medarbejderne skal ikke læse det i avisen.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Saml fakta og det vigtigste budskab.",
+          "Bed ChatGPT lave et budskabshus med tre støttebudskaber.",
+          "Lad den skrive intern nyhed, ekstern nyhed og 5 spørgsmål med svar i Canvas.",
+          "Få godkendt citater og send ud."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Saml fakta og det vigtigste budskab.",
+          "Bed Claude lave et budskabshus med tre støttebudskaber.",
+          "Lad den skrive intern nyhed, ekstern nyhed og 5 spørgsmål med svar.",
+          "Få godkendt citater og send ud."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Saml fakta og det vigtigste budskab, gerne fra beslutningsoplægget i SharePoint.",
+          "Bed Copilot lave et budskabshus med tre støttebudskaber.",
+          "Lad den skrive intern nyhed, ekstern nyhed og 5 spørgsmål med svar.",
+          "Få godkendt citater, og del den interne nyhed i Teams eller på intranettet først."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-kommunikation-klarsprogs-runde",
+    "kind": "Skill",
+    "t": "Klarsprogsrunde på en standardtekst",
+    "d": "Gør jeres mest brugte tekster lettere at læse.",
+    "area": "Skriv",
+    "grundroller": [
+      "kommunikation"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 20,
+    "steps": [
+      "Vælg en tekst, mange læser, fx et standardbrev.",
+      "Bed AI'en omskrive den efter klarsprogsregler og vise ændringerne.",
+      "Lad en fagperson tjekke, at betydningen er den samme.",
+      "Test teksten på en person uden for faget."
+    ],
+    "tip": "Én tekst om måneden giver mærkbar forskel på et år.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Vælg en tekst, mange læser, fx et standardbrev.",
+          "Bed ChatGPT omskrive den efter klarsprogsregler i Canvas og vise ændringerne.",
+          "Lad en fagperson tjekke, at betydningen er den samme.",
+          "Test teksten på en person uden for faget."
+        ],
+        "tip": "Læg jeres klarsprogsregler i en egen GPT, så hele afdelingen bruger de samme regler."
+      },
+      "claude": {
+        "steps": [
+          "Vælg en tekst, mange læser, fx et standardbrev.",
+          "Bed Claude omskrive den efter klarsprogsregler og vise ændringerne i en tabel.",
+          "Lad en fagperson tjekke, at betydningen er den samme.",
+          "Test teksten på en person uden for faget."
+        ],
+        "tip": "Gem jeres klarsprogsregler som en Skill, så Claude bruger dem hver gang."
+      },
+      "copilot": {
+        "steps": [
+          "Åbn en tekst, mange læser, i Word, fx et standardbrev.",
+          "Bed Copilot omskrive den efter klarsprogsregler, med Spor ændringer slået til.",
+          "Lad en fagperson tjekke, at betydningen er den samme.",
+          "Test teksten på en person uden for faget."
+        ],
+        "tip": "Copilot i Word kræver licens. Uden licens kan du bruge Copilot Chat og kopiere teksten tilbage."
+      }
+    }
+  },
+  {
+    "id": "s-it-fejl-til-loesning",
+    "kind": "Skill",
+    "t": "Fra fejl til løsning",
+    "d": "Find årsagen til en fejl hurtigere med en fast metode.",
+    "area": "Udvikling",
+    "grundroller": [
+      "it"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 20,
+    "steps": [
+      "Skriv forventet og faktisk adfærd og fejlbeskeden uden hemmeligheder.",
+      "Bed AI'en om sandsynlige årsager sorteret efter sandsynlighed.",
+      "Test årsagerne én ad gangen og fortæl AI'en resultatet.",
+      "Skriv løsningen ind i vidensbasen eller i commit-beskeden."
+    ],
+    "tip": "Fjern altid nøgler, adgangskoder og kundedata fra logs.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv forventet og faktisk adfærd og fejlbeskeden uden hemmeligheder.",
+          "Bed ChatGPT om sandsynlige årsager sorteret efter sandsynlighed.",
+          "Test årsagerne én ad gangen og fortæl den resultatet i samme chat.",
+          "Bed den formulere løsningen til vidensbasen eller commit-beskeden."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Skriv forventet og faktisk adfærd og fejlbeskeden uden hemmeligheder.",
+          "Bed Claude om sandsynlige årsager sorteret efter sandsynlighed.",
+          "Test årsagerne én ad gangen og fortæl den resultatet i samme chat.",
+          "Bed den formulere løsningen til vidensbasen eller commit-beskeden."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv forventet og faktisk adfærd og fejlbeskeden i Copilot Chat uden hemmeligheder.",
+          "Bed Copilot om sandsynlige årsager sorteret efter sandsynlighed.",
+          "Test årsagerne én ad gangen og fortæl den resultatet i samme chat.",
+          "Skriv løsningen ind i vidensbasen eller i commit-beskeden."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-it-supportsag-til-artikel",
+    "kind": "Skill",
+    "t": "Fra supportsag til vidensartikel",
+    "d": "Gør løste sager til artikler, så samme spørgsmål ikke kommer igen.",
+    "area": "Support",
+    "grundroller": [
+      "it"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 15,
+    "steps": [
+      "Vælg en sag, der er løst, og som kommer igen.",
+      "Bed AI'en lave en artikel med symptomer, årsag og løsning.",
+      "Tilføj skærmbilleder fra jeres egen opsætning.",
+      "Del linket i svaret næste gang spørgsmålet kommer."
+    ],
+    "tip": "Brug brugernes egne ord i titlen, så artiklen kan findes.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Vælg en sag, der er løst, og som kommer igen.",
+          "Bed ChatGPT lave en artikel med symptomer, årsag og løsning ud fra sagen uden brugerdata.",
+          "Tilføj skærmbilleder fra jeres egen opsætning.",
+          "Del linket i svaret næste gang spørgsmålet kommer."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Vælg en sag, der er løst, og som kommer igen.",
+          "Bed Claude lave en artikel med symptomer, årsag og løsning ud fra sagen uden brugerdata.",
+          "Tilføj skærmbilleder fra jeres egen opsætning.",
+          "Del linket i svaret næste gang spørgsmålet kommer."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Vælg en sag, der er løst, og som kommer igen.",
+          "Spørg Copilot Chat, om der allerede findes en artikel om emnet i jeres SharePoint.",
+          "Bed den lave en artikel med symptomer, årsag og løsning, og tilføj egne skærmbilleder.",
+          "Del linket i svaret næste gang spørgsmålet kommer."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-jura-kontraktgennemgang",
+    "kind": "Skill",
+    "t": "Struktureret kontraktgennemgang",
+    "d": "Brug AI til tjekliste og klarsprog, ikke til selve vurderingen.",
+    "area": "Kontrakter",
+    "grundroller": [
+      "jura"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 45,
+    "steps": [
+      "Bed AI'en lave en tjekliste til kontrakttypen.",
+      "Gennemgå kontrakten selv med tjeklisten.",
+      "Brug AI til at forklare uklare klausuler, uden parternes navne.",
+      "Skriv dine bemærkninger og få dem godkendt efter jeres procedure."
+    ],
+    "tip": "Indsæt aldrig hele fortrolige kontrakter i et offentligt AI-værktøj.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Bed ChatGPT lave en tjekliste til kontrakttypen, og gem den i et projekt til næste gang.",
+          "Gennemgå kontrakten selv med tjeklisten.",
+          "Indsæt kun uklare klausuler uden parternes navne, og bed om en forklaring.",
+          "Skriv dine bemærkninger og få dem godkendt efter jeres procedure."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Bed Claude lave en tjekliste til kontrakttypen, og gem den i et projekt til næste gang.",
+          "Gennemgå kontrakten selv med tjeklisten.",
+          "Indsæt kun uklare klausuler uden parternes navne, og bed om en forklaring.",
+          "Skriv dine bemærkninger og få dem godkendt efter jeres procedure."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot Chat lave en tjekliste til kontrakttypen, og gem den på en Copilot Page.",
+          "Gennemgå kontrakten selv med tjeklisten.",
+          "Indsæt kun uklare klausuler uden parternes navne, og bed om en forklaring.",
+          "Skriv dine bemærkninger og få dem godkendt efter jeres procedure."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-jura-regelaendring-overblik",
+    "kind": "Skill",
+    "t": "Overblik over en ny regel",
+    "d": "Fra ny lovtekst til handlingsliste.",
+    "area": "Compliance",
+    "grundroller": [
+      "jura"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 45,
+    "steps": [
+      "Hent den officielle tekst fra retsinformation.dk eller EUR-Lex.",
+      "Bed AI'en lave et resumé med hovedkrav og berørte processer.",
+      "Lav en gap-liste: hvad gør vi i dag, og hvad mangler.",
+      "Kontrollér fortolkningen og lav en tidsplan."
+    ],
+    "tip": "AI'en kan tage fejl. Kilden er altid den officielle tekst.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Hent den officielle tekst fra retsinformation.dk eller EUR-Lex, og upload den til ChatGPT.",
+          "Bed om et resumé med hovedkrav og berørte processer med henvisning til paragraffer.",
+          "Bed den lave en gap-liste som tabel: hvad gør vi i dag, og hvad mangler.",
+          "Kontrollér fortolkningen mod kilden og lav en tidsplan."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Hent den officielle tekst fra retsinformation.dk eller EUR-Lex, og upload den til Claude.",
+          "Bed om et resumé med hovedkrav og berørte processer med henvisning til paragraffer.",
+          "Bed den lave en gap-liste som tabel: hvad gør vi i dag, og hvad mangler.",
+          "Kontrollér fortolkningen mod kilden og lav en tidsplan."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Hent den officielle tekst fra retsinformation.dk eller EUR-Lex, og upload den i Copilot Chat.",
+          "Bed om et resumé med hovedkrav og berørte processer med henvisning til paragraffer.",
+          "Bed Copilot holde kravene op mod jeres nuværende procedure og lave en gap-liste.",
+          "Kontrollér fortolkningen mod kilden og lav en tidsplan."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-analyse-analyse-til-anbefaling",
+    "kind": "Skill",
+    "t": "Fra analyse til anbefaling",
+    "d": "Gør dine fund til en anbefaling, ledelsen kan handle på.",
+    "area": "Analyse",
+    "grundroller": [
+      "analyse"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 45,
+    "steps": [
+      "Skriv dine hovedfund i stikord med kilder.",
+      "Bed AI'en strukturere dem efter pyramideprincippet.",
+      "Bed den finde svage punkter og modargumenter.",
+      "Skriv en side med anbefaling og næste skridt."
+    ],
+    "tip": "Start med konklusionen. Ledere læser sjældent til bunden.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv dine hovedfund i stikord med kilder.",
+          "Bed ChatGPT strukturere dem efter pyramideprincippet.",
+          "Bed den finde svage punkter og modargumenter, evt. med dyb research i åbne kilder.",
+          "Skriv en side med anbefaling og næste skridt i Canvas."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Skriv dine hovedfund i stikord med kilder.",
+          "Bed Claude strukturere dem efter pyramideprincippet.",
+          "Bed den finde svage punkter og modargumenter, evt. med Research i åbne kilder.",
+          "Skriv en side med anbefaling og næste skridt."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv dine hovedfund i stikord med kilder i Copilot Chat.",
+          "Bed Copilot strukturere dem efter pyramideprincippet.",
+          "Bed den finde svage punkter og modargumenter.",
+          "Skriv en side med anbefaling og næste skridt, fx i Word med Copilot."
+        ],
+        "tip": "Med licens kan Researcher-agenten tjekke modargumenter i både åbne kilder og jeres egne filer."
+      }
+    }
+  },
+  {
+    "id": "s-analyse-interviews-til-temaer",
+    "kind": "Skill",
+    "t": "Fra interviews til temaer",
+    "d": "Find mønstre i kvalitative data hurtigt.",
+    "area": "Analyse",
+    "grundroller": [
+      "analyse"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 60,
+    "steps": [
+      "Anonymisér noterne grundigt.",
+      "Bed AI'en finde temaer og tælle, hvor mange der nævner hvert.",
+      "Tjek temaerne mod dine egne noter.",
+      "Skriv konklusioner og citater ind i rapporten."
+    ],
+    "tip": "Titler og arbejdssteder kan også afsløre personer. Fjern dem.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Anonymisér noterne grundigt.",
+          "Upload noterne og bed ChatGPT finde temaer og tælle, hvor mange der nævner hvert.",
+          "Bed om ét citat pr. tema, og tjek temaerne mod dine egne noter.",
+          "Skriv konklusioner og citater ind i rapporten."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Anonymisér noterne grundigt.",
+          "Upload noterne og bed Claude finde temaer og tælle, hvor mange der nævner hvert.",
+          "Bed om ét citat pr. tema, og tjek temaerne mod dine egne noter.",
+          "Skriv konklusioner og citater ind i rapporten."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Anonymisér noterne grundigt.",
+          "Upload noterne i Copilot Chat og bed den finde temaer og tælle, hvor mange der nævner hvert.",
+          "Bed om ét citat pr. tema, og tjek temaerne mod dine egne noter.",
+          "Skriv konklusioner og citater ind i rapporten."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-indkoeb-tilbudsrunde",
+    "kind": "Skill",
+    "t": "Tilbudsrunde fra forespørgsel til valg",
+    "d": "Kør en fair tilbudsrunde med færre fejl.",
+    "area": "Indkøb",
+    "grundroller": [
+      "indkoeb"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 60,
+    "steps": [
+      "Bed AI'en lave en forespørgsel med en tabel, leverandørerne udfylder.",
+      "Send samme forespørgsel til alle.",
+      "Anonymisér svarene og bed AI'en lave en vægtet sammenligning.",
+      "Kontrollér beregningen og forbered forhandlingen."
+    ],
+    "tip": "Ens forespørgsel gør det let at sammenligne æbler med æbler.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Bed ChatGPT lave en forespørgsel med en tabel, leverandørerne udfylder.",
+          "Send samme forespørgsel til alle.",
+          "Anonymisér svarene, upload dem og bed om en vægtet sammenligning.",
+          "Bed den vise beregningen, kontrollér den og forbered forhandlingen."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Bed Claude lave en forespørgsel med en tabel, leverandørerne udfylder.",
+          "Send samme forespørgsel til alle.",
+          "Anonymisér svarene, upload dem og bed om en vægtet sammenligning som Excel-fil.",
+          "Kontrollér beregningen og forbered forhandlingen."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot lave en forespørgsel med en tabel, leverandørerne udfylder.",
+          "Send samme forespørgsel til alle.",
+          "Saml de anonymiserede svar i Excel, og bed Copilot lave en vægtet sammenligning.",
+          "Kontrollér beregningen og forbered forhandlingen."
+        ],
+        "tip": "Copilot i Excel kræver licens. Ens forespørgsel gør det let at sammenligne æbler med æbler."
+      }
+    }
+  },
+  {
+    "id": "s-indkoeb-leverandoerforhandling",
+    "kind": "Skill",
+    "t": "Forberedelse af leverandørforhandling",
+    "d": "Gå til forhandling med mål, argumenter og plan B.",
+    "area": "Indkøb",
+    "grundroller": [
+      "indkoeb"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Skriv nuværende vilkår, mål og dit alternativ.",
+      "Bed AI'en lave argumenter, modargumenter og ting du kan give.",
+      "Øv åbningen med AI'en som leverandør.",
+      "Notér resultatet og næste skridt efter mødet."
+    ],
+    "tip": "Din smertegrænse er kun din.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv nuværende vilkår, mål og dit alternativ.",
+          "Bed ChatGPT lave argumenter, modargumenter og ting, du kan give.",
+          "Øv åbningen i stemmetilstand med ChatGPT som leverandør.",
+          "Notér resultatet og næste skridt efter mødet."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Skriv nuværende vilkår, mål og dit alternativ.",
+          "Bed Claude lave argumenter, modargumenter og ting, du kan give.",
+          "Øv åbningen med Claude som leverandør, gerne med stemme i appen.",
+          "Notér resultatet og næste skridt efter mødet."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv nuværende vilkår, mål og dit alternativ i Copilot Chat.",
+          "Bed Copilot lave argumenter, modargumenter og ting, du kan give.",
+          "Øv åbningen med Copilot som leverandør.",
+          "Notér resultatet og næste skridt efter mødet."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-logistik-daglig-plan",
+    "kind": "Skill",
+    "t": "Daglig planlægning med mange hensyn",
+    "d": "Brug AI til første udkast, når mange ting skal passe sammen.",
+    "area": "Planlægning",
+    "grundroller": [
+      "logistik"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 20,
+    "steps": [
+      "Skriv opgaver, ressourcer og faste regler i stikord.",
+      "Bed AI'en om et planforslag i tabel og hvad der ikke kan nås.",
+      "Tjek planen mod jeres system og regler.",
+      "Brug AI til at skrive beskeder om ændringer til kunder eller kolleger."
+    ],
+    "tip": "AI'en kan overse en regel. Du har det sidste ord.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Læg faste regler og ressourcer i projektinstruktionerne, så du kun skriver dagens opgaver.",
+          "Bed ChatGPT om et planforslag i tabel og hvad der ikke kan nås.",
+          "Tjek planen mod jeres system og regler.",
+          "Brug ChatGPT til at skrive beskeder om ændringer til kunder eller kolleger."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Læg faste regler og ressourcer i projektinstruktionerne, så du kun skriver dagens opgaver.",
+          "Bed Claude om et planforslag i tabel og hvad der ikke kan nås.",
+          "Tjek planen mod jeres system og regler.",
+          "Brug Claude til at skrive beskeder om ændringer til kunder eller kolleger."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv opgaver, ressourcer og faste regler i stikord i Copilot Chat.",
+          "Bed Copilot om et planforslag i tabel og hvad der ikke kan nås.",
+          "Tjek planen mod jeres system og regler.",
+          "Brug Copilot i Outlook eller Teams til beskeder om ændringer."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-logistik-afvigelse-til-forbedring",
+    "kind": "Skill",
+    "t": "Fra afvigelse til forbedring",
+    "d": "Lær af fejl i flowet med en fast metode.",
+    "area": "Kvalitet",
+    "grundroller": [
+      "logistik"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Beskriv hændelsen og fakta uden navne.",
+      "Brug '5 x hvorfor' med AI til at finde mulige grundårsager.",
+      "Tal med dem, der var med, og justér.",
+      "Vælg ét tiltag og et tal, I følger."
+    ],
+    "tip": "Fokus på arbejdsgangen, ikke på personen.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Beskriv hændelsen og fakta uden navne.",
+          "Brug '5 x hvorfor' med ChatGPT til at finde mulige grundårsager.",
+          "Tal med dem, der var med, og justér.",
+          "Vælg ét tiltag og et tal, I følger."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Beskriv hændelsen og fakta uden navne.",
+          "Brug '5 x hvorfor' med Claude til at finde mulige grundårsager.",
+          "Tal med dem, der var med, og justér.",
+          "Vælg ét tiltag og et tal, I følger."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Beskriv hændelsen og fakta uden navne i Copilot Chat.",
+          "Brug '5 x hvorfor' med Copilot til at finde mulige grundårsager.",
+          "Del analysen som Copilot Page, tal med dem, der var med, og justér.",
+          "Vælg ét tiltag og et tal, I følger."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-teknik-teknisk-dokumentation",
+    "kind": "Skill",
+    "t": "Teknisk dokumentation hurtigere",
+    "d": "Brug AI til struktur og formidling, ikke til beregninger.",
+    "area": "Dokumentation",
+    "grundroller": [
+      "teknik"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 45,
+    "steps": [
+      "Bed AI'en om en skabelon til notat eller rapport.",
+      "Udfyld faglige data og beregninger selv.",
+      "Bed AI'en stramme sproget og skrive et resumé til ikke-teknikere.",
+      "Kontrollér alle tal og normhenvisninger."
+    ],
+    "tip": "AI'en må ikke regne eller dimensionere for dig.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Bed ChatGPT om en skabelon til notat eller rapport, og gem den i et projekt.",
+          "Udfyld faglige data og beregninger selv.",
+          "Bed den stramme sproget i Canvas og skrive et resumé til ikke-teknikere.",
+          "Kontrollér alle tal og normhenvisninger."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Bed Claude om en skabelon til notat eller rapport, og gem den i et projekt.",
+          "Udfyld faglige data og beregninger selv.",
+          "Bed den stramme sproget og skrive et resumé til ikke-teknikere.",
+          "Kontrollér alle tal og normhenvisninger."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot i Word om en skabelon til notat eller rapport.",
+          "Udfyld faglige data og beregninger selv.",
+          "Markér teksten og bed Copilot stramme sproget og skrive et resumé til ikke-teknikere.",
+          "Kontrollér alle tal og normhenvisninger."
+        ],
+        "tip": "Copilot i Word kræver licens. Copilot må ikke regne eller dimensionere for dig."
+      }
+    }
+  },
+  {
+    "id": "s-teknik-afvigelseshaandtering",
+    "kind": "Skill",
+    "t": "Afvigelseshåndtering",
+    "d": "Fra fund til korrigerende handling.",
+    "area": "Kvalitet",
+    "grundroller": [
+      "teknik"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Beskriv afvigelsen og kravet, der ikke er opfyldt.",
+      "Bed AI'en lave en rapport og en fiskebensanalyse.",
+      "Vælg tiltag sammen med de berørte.",
+      "Følg op efter en aftalt periode."
+    ],
+    "tip": "Billeder og tegninger hører hjemme i jeres eget system.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Beskriv afvigelsen og kravet, der ikke er opfyldt.",
+          "Bed ChatGPT lave en rapport og en fiskebensanalyse.",
+          "Vælg tiltag sammen med de berørte.",
+          "Følg op efter en aftalt periode."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Beskriv afvigelsen og kravet, der ikke er opfyldt.",
+          "Bed Claude lave en rapport og en fiskebensanalyse som diagram.",
+          "Vælg tiltag sammen med de berørte.",
+          "Følg op efter en aftalt periode."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Beskriv afvigelsen og kravet, der ikke er opfyldt, i Copilot Chat.",
+          "Bed Copilot lave en rapport og en fiskebensanalyse.",
+          "Vælg tiltag sammen med de berørte.",
+          "Sæt en opfølgning i Outlook-kalenderen efter den aftalte periode."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-design-brief-til-levering",
+    "kind": "Skill",
+    "t": "Fra brief til levering",
+    "d": "Brug AI før og efter det kreative arbejde.",
+    "area": "Proces",
+    "grundroller": [
+      "design"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Bed AI'en lave et brief og stille spørgsmål til det, der mangler.",
+      "Få briefet godkendt af kunden eller lederen.",
+      "Brug AI til mange varianter af overskrifter eller idéer.",
+      "Brug AI til at sortere feedback til en rettelsesliste."
+    ],
+    "tip": "AI giver mængde. Udvælgelsen er dit fag.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Bed ChatGPT lave et brief og stille spørgsmål til det, der mangler.",
+          "Få briefet godkendt af kunden eller lederen.",
+          "Brug ChatGPT til mange varianter af overskrifter, idéer eller hurtige billedskitser.",
+          "Brug den til at sortere feedback til en rettelsesliste."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Bed Claude lave et brief og stille spørgsmål til det, der mangler.",
+          "Få briefet godkendt af kunden eller lederen.",
+          "Brug Claude til mange varianter af overskrifter eller idéer, evt. som klikbar skitse i et artefakt.",
+          "Brug den til at sortere feedback til en rettelsesliste."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot lave et brief og stille spørgsmål til det, der mangler.",
+          "Få briefet godkendt af kunden eller lederen.",
+          "Brug Copilot til mange varianter af overskrifter eller idéer.",
+          "Bed Copilot sortere feedback fra mails og kommentarer til en rettelsesliste."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-design-tilgaengeligt-indhold",
+    "kind": "Skill",
+    "t": "Tilgængeligt indhold",
+    "d": "Gør billeder, video og tekst tilgængelige som fast rutine.",
+    "area": "Tilgængelighed",
+    "grundroller": [
+      "design"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 15,
+    "steps": [
+      "Bed AI'en skrive alt-tekster ud fra din beskrivelse af billederne.",
+      "Lav undertekster og en tekstversion af videoen.",
+      "Tjek læsbarhed og kontrast.",
+      "Gem alt-tekster sammen med billederne."
+    ],
+    "tip": "Tilgængelighed er et krav på offentlige hjemmesider.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Upload billederne eller beskriv dem, og bed ChatGPT skrive alt-tekster.",
+          "Bed om undertekster og en tekstversion ud fra videoens manus eller udskrift.",
+          "Tjek læsbarhed og kontrast.",
+          "Gem alt-tekster sammen med billederne."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Upload billederne eller beskriv dem, og bed Claude skrive alt-tekster.",
+          "Bed om undertekster og en tekstversion ud fra videoens manus eller udskrift.",
+          "Tjek læsbarhed og kontrast.",
+          "Gem alt-tekster sammen med billederne."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Beskriv billederne i Copilot Chat, og bed om alt-tekster.",
+          "Læg videoen i Stream, så den får en udskrift, og bed Copilot om en tekstversion.",
+          "Tjek læsbarhed og kontrast.",
+          "Gem alt-tekster sammen med billederne."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-sundhed-skabelon-patientinformation",
+    "kind": "Skill",
+    "t": "Skabelon til patientinformation",
+    "d": "Lav generelle patienttekster i klart sprog, uden patientdata.",
+    "area": "Patientinformation",
+    "grundroller": [
+      "sundhed"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 45,
+    "steps": [
+      "Skriv faglige punkter fra jeres retningslinjer i stikord.",
+      "Bed AI'en lave en generel tekst med Før, Under, Efter og Kontakt os.",
+      "Få teksten fagligt godkendt.",
+      "Gem den som skabelon i klinikkens system."
+    ],
+    "tip": "Indsæt aldrig patientoplysninger i AI. Teksterne skal være generelle.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv faglige punkter fra jeres retningslinjer i stikord.",
+          "Bed ChatGPT lave en generel tekst med Før, Under, Efter og Kontakt os.",
+          "Få teksten fagligt godkendt.",
+          "Gem den som skabelon i klinikkens system."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Skriv faglige punkter fra jeres retningslinjer i stikord.",
+          "Bed Claude lave en generel tekst med Før, Under, Efter og Kontakt os.",
+          "Få teksten fagligt godkendt.",
+          "Gem den som skabelon i klinikkens system."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv faglige punkter fra jeres retningslinjer i stikord i Copilot Chat.",
+          "Bed Copilot lave en generel tekst med Før, Under, Efter og Kontakt os.",
+          "Få teksten fagligt godkendt.",
+          "Gem den som skabelon i klinikkens system."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-sundhed-instruks-opdatering",
+    "kind": "Skill",
+    "t": "Opdatering af instrukser",
+    "d": "Hold kliniske instrukser opdaterede og ensartede.",
+    "area": "Kvalitet",
+    "grundroller": [
+      "sundhed"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 45,
+    "steps": [
+      "Vælg den instruks, der skal revideres.",
+      "Bed AI'en om at sætte den op i fast struktur og markere uklarheder.",
+      "Gennemgå fagligt mod gældende retningslinjer.",
+      "Godkend og noter revisionsdato."
+    ],
+    "tip": "Ingen patientdata i AI. Faglig godkendelse er altid nødvendig.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Vælg den instruks, der skal revideres, og upload den uden patientdata.",
+          "Bed ChatGPT sætte den op i fast struktur og markere uklarheder.",
+          "Gennemgå fagligt mod gældende retningslinjer.",
+          "Godkend og noter revisionsdato."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Vælg den instruks, der skal revideres, og upload den uden patientdata.",
+          "Bed Claude sætte den op i fast struktur og markere uklarheder.",
+          "Gennemgå fagligt mod gældende retningslinjer.",
+          "Godkend og noter revisionsdato."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Åbn den instruks, der skal revideres, i Word.",
+          "Bed Copilot sætte den op i fast struktur og markere uklarheder.",
+          "Gennemgå fagligt mod gældende retningslinjer.",
+          "Godkend og noter revisionsdato."
+        ],
+        "tip": "Copilot i Word kræver licens. Ingen patientdata i AI, og faglig godkendelse er altid nødvendig."
+      }
+    }
+  },
+  {
+    "id": "s-undervisning-forloeb-paa-en-time",
+    "kind": "Skill",
+    "t": "Forløb på en time",
+    "d": "Planlæg et undervisningsforløb med mål, materialer og evaluering.",
+    "area": "Undervisning",
+    "grundroller": [
+      "undervisning"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 60,
+    "steps": [
+      "Skriv fag, klassetrin, mål og antal lektioner.",
+      "Bed AI'en om et forløb uge for uge.",
+      "Lav tekster i niveauer og en quiz til forløbet.",
+      "Tilpas til dit hold og tjek facit."
+    ],
+    "tip": "Skriv aldrig elevers navne eller oplysninger i AI.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv fag, klassetrin, mål og antal lektioner i et projekt for forløbet.",
+          "Bed ChatGPT om et forløb uge for uge.",
+          "Lav tekster i niveauer og en quiz til forløbet i Canvas.",
+          "Tilpas til dit hold og tjek facit."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Skriv fag, klassetrin, mål og antal lektioner i et projekt for forløbet.",
+          "Bed Claude om et forløb uge for uge.",
+          "Lav tekster i niveauer og en quiz, gerne som interaktivt artefakt.",
+          "Tilpas til dit hold og tjek facit."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv fag, klassetrin, mål og antal lektioner i Copilot Chat.",
+          "Bed Copilot om et forløb uge for uge.",
+          "Lav tekster i niveauer og en quiz, som du kan lægge i Microsoft Forms.",
+          "Tilpas til dit hold og tjek facit."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-undervisning-feedback-rutine",
+    "kind": "Skill",
+    "t": "Feedback-rutine",
+    "d": "Giv bedre skriftlig feedback på kortere tid.",
+    "area": "Evaluering",
+    "grundroller": [
+      "undervisning"
+    ],
+    "brancher": [],
+    "stillinger": [],
+    "min": 30,
+    "steps": [
+      "Lav kriterier og en feedbackskabelon med AI.",
+      "Brug formuleringsbanken, når du giver feedback.",
+      "Saml typiske fejl på holdet og bed AI'en om en fælles øvelse.",
+      "Gennemgå øvelsen i næste time."
+    ],
+    "tip": "Indsæt ikke elevernes opgaver med navn i AI.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Lav kriterier og en feedbackskabelon med ChatGPT, og gem dem i et projekt.",
+          "Brug formuleringsbanken, når du giver feedback.",
+          "Saml typiske fejl på holdet og bed ChatGPT om en fælles øvelse.",
+          "Gennemgå øvelsen i næste time."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Lav kriterier og en feedbackskabelon med Claude, og gem dem i et projekt.",
+          "Brug formuleringsbanken, når du giver feedback.",
+          "Saml typiske fejl på holdet og bed Claude om en fælles øvelse.",
+          "Gennemgå øvelsen i næste time."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Lav kriterier og en feedbackskabelon med Copilot, og gem dem på en Copilot Page.",
+          "Brug formuleringsbanken, når du giver feedback.",
+          "Saml typiske fejl på holdet og bed Copilot om en fælles øvelse.",
+          "Gennemgå øvelsen i næste time."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-engroshandel-ugentlig-ordrestatus",
+    "kind": "Skill",
+    "t": "Ugentlig ordrestatus til kunder",
+    "d": "Send faste kunder en kort status om restordrer og leveringer.",
+    "area": "Kunder",
+    "grundroller": [
+      "kundeservice",
+      "saelger"
+    ],
+    "brancher": [
+      "engroshandel"
+    ],
+    "stillinger": [
+      "engroshandel--kundeservice-ordrebehandler",
+      "engroshandel--key-account-manager",
+      "engroshandel--saelger-b2b"
+    ],
+    "min": 20,
+    "steps": [
+      "Træk en liste over åbne ordrer og restordrer pr. kunde fra ERP uden priser.",
+      "Erstat kundenavne med Kunde 1, 2 osv. og bed AI'en skrive en kort status pr. kunde.",
+      "Sæt navne og varenumre ind igen i jeres system.",
+      "Send på en fast ugedag."
+    ],
+    "tip": "Faste kunder sætter pris på status, før de selv skal spørge.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Træk en liste over åbne ordrer og restordrer pr. kunde fra ERP uden priser.",
+          "Erstat kundenavne med Kunde 1, 2 osv., upload listen og bed om en kort status pr. kunde.",
+          "Sæt navne og varenumre ind igen i jeres system.",
+          "Send på en fast ugedag."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Træk en liste over åbne ordrer og restordrer pr. kunde fra ERP uden priser.",
+          "Erstat kundenavne med Kunde 1, 2 osv., upload listen og bed om en kort status pr. kunde.",
+          "Sæt navne og varenumre ind igen i jeres system.",
+          "Send på en fast ugedag."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Træk en liste over åbne ordrer og restordrer pr. kunde fra ERP uden priser.",
+          "Erstat kundenavne med Kunde 1, 2 osv., og bed Copilot om en kort status pr. kunde.",
+          "Sæt navne og varenumre ind igen i jeres system.",
+          "Send på en fast ugedag."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-engroshandel-maanedlig-lagergennemgang",
+    "kind": "Skill",
+    "t": "Månedlig gennemgang af lager og genbestilling",
+    "d": "Find varer med for meget eller for lidt på lager.",
+    "area": "Lager",
+    "grundroller": [
+      "indkoeb",
+      "logistik"
+    ],
+    "brancher": [
+      "engroshandel"
+    ],
+    "stillinger": [
+      "engroshandel--indkoeber",
+      "engroshandel--logistik-og-lagerplanlaegger"
+    ],
+    "min": 45,
+    "steps": [
+      "Eksportér lagertal pr. varegruppe: salg, lager, leveringstid.",
+      "Bed AI'en finde varer med lav omsætningshastighed og risiko for udsolgt.",
+      "Justér genbestillingspunkter for de vigtigste varer.",
+      "Lav en kampagneidé til langsomme varer sammen med salg."
+    ],
+    "tip": "Brug varegrupper i AI. Leverandørpriser kan være fortrolige.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Eksportér lagertal pr. varegruppe: salg, lager, leveringstid.",
+          "Upload filen og bed ChatGPT finde varer med lav omsætningshastighed og risiko for udsolgt.",
+          "Justér genbestillingspunkter for de vigtigste varer.",
+          "Lav en kampagneidé til langsomme varer sammen med salg."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Eksportér lagertal pr. varegruppe: salg, lager, leveringstid.",
+          "Upload filen og bed Claude finde varer med lav omsætningshastighed og risiko for udsolgt.",
+          "Justér genbestillingspunkter for de vigtigste varer.",
+          "Lav en kampagneidé til langsomme varer sammen med salg."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Eksportér lagertal pr. varegruppe til Excel: salg, lager, leveringstid.",
+          "Bed Copilot i Excel finde varer med lav omsætningshastighed og risiko for udsolgt.",
+          "Justér genbestillingspunkter for de vigtigste varer.",
+          "Lav en kampagneidé til langsomme varer sammen med salg."
+        ],
+        "tip": "Copilot i Excel kræver licens. Brug varegrupper, da leverandørpriser kan være fortrolige."
+      }
+    }
+  },
+  {
+    "id": "s-it-software-release-noter",
+    "kind": "Skill",
+    "t": "Release-noter fra tickets",
+    "d": "Gør en liste med tickets til release-noter, kunderne forstår.",
+    "area": "Produkt",
+    "grundroller": [
+      "it",
+      "projektleder"
+    ],
+    "brancher": [
+      "it-software"
+    ],
+    "stillinger": [
+      "it-software--produktejer",
+      "it-software--projektleder",
+      "it-software--udvikler"
+    ],
+    "min": 20,
+    "steps": [
+      "Eksportér titlerne på lukkede tickets uden kundenavne.",
+      "Bed AI'en gruppere dem i Nyt, Forbedret og Rettet.",
+      "Bed den omskrive til brugerværdi i klart sprog.",
+      "Gennemgå og udgiv i produktet og nyhedsbrevet."
+    ],
+    "tip": "Skriv hvad brugeren kan nu, ikke hvad koden gør.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Eksportér titlerne på lukkede tickets uden kundenavne.",
+          "Upload listen og bed ChatGPT gruppere dem i Nyt, Forbedret og Rettet.",
+          "Bed den omskrive til brugerværdi i klart sprog.",
+          "Gennemgå og udgiv i produktet og nyhedsbrevet."
+        ],
+        "tip": "En egen GPT med jeres stil og tidligere release-noter giver ens resultat hver gang."
+      },
+      "claude": {
+        "steps": [
+          "Eksportér titlerne på lukkede tickets uden kundenavne.",
+          "Upload listen og bed Claude gruppere dem i Nyt, Forbedret og Rettet.",
+          "Bed den omskrive til brugerværdi i klart sprog.",
+          "Gennemgå og udgiv i produktet og nyhedsbrevet."
+        ],
+        "tip": "Gem jeres stil og et par tidligere release-noter som en Skill, så Claude skriver ens hver gang."
+      },
+      "copilot": {
+        "steps": [
+          "Eksportér titlerne på lukkede tickets uden kundenavne.",
+          "Upload listen i Copilot Chat og bed den gruppere dem i Nyt, Forbedret og Rettet.",
+          "Bed den omskrive til brugerværdi i klart sprog.",
+          "Gennemgå og udgiv i produktet og nyhedsbrevet."
+        ],
+        "tip": "En agent fra Agent Builder med jeres stil lader hele teamet skrive release-noter ens."
+      }
+    }
+  },
+  {
+    "id": "s-organisationer-hoeringssvar-flow",
+    "kind": "Skill",
+    "t": "Høringssvar fra udkast til afsendelse",
+    "d": "Lav høringssvar hurtigere med en fast proces.",
+    "area": "Politik",
+    "grundroller": [
+      "analyse",
+      "jura"
+    ],
+    "brancher": [
+      "organisationer"
+    ],
+    "stillinger": [
+      "organisationer--politisk-konsulent-analytiker",
+      "organisationer--konsulent-raadgiver",
+      "organisationer--jurist"
+    ],
+    "min": 90,
+    "steps": [
+      "Hent høringsmaterialet og bed AI'en om et resumé af hovedpunkterne.",
+      "Skriv jeres holdning og bekymringer i stikord.",
+      "Bed AI'en om en disposition og udkast til de overordnede bemærkninger.",
+      "Tjek paragrafhenvisninger og få politisk godkendelse."
+    ],
+    "tip": "Det faglige indhold og holdningen skal komme fra jer.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Opret et projekt med høringsmaterialet og et par tidligere høringssvar.",
+          "Bed ChatGPT om et resumé af hovedpunkterne.",
+          "Skriv jeres holdning og bekymringer i stikord, og bed om disposition og udkast.",
+          "Tjek paragrafhenvisninger og få politisk godkendelse."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Opret et projekt med høringsmaterialet og et par tidligere høringssvar i projektviden.",
+          "Bed Claude om et resumé af hovedpunkterne.",
+          "Skriv jeres holdning og bekymringer i stikord, og bed om disposition og udkast.",
+          "Tjek paragrafhenvisninger og få politisk godkendelse."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Upload høringsmaterialet i Copilot Chat og bed om et resumé af hovedpunkterne.",
+          "Skriv jeres holdning og bekymringer i stikord.",
+          "Bed Copilot om en disposition og udkast til de overordnede bemærkninger.",
+          "Tjek paragrafhenvisninger og få politisk godkendelse."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-ejendom-lejerkommunikation",
+    "kind": "Skill",
+    "t": "Klar kommunikation til lejere",
+    "d": "Faste skabeloner til varsler, fejlmeldinger og husorden.",
+    "area": "Lejere",
+    "grundroller": [
+      "administration",
+      "kundeservice",
+      "oekonomi"
+    ],
+    "brancher": [
+      "ejendom"
+    ],
+    "stillinger": [
+      "ejendom--ejendomsadministrator",
+      "ejendom--kundeservice-lejere",
+      "ejendom--bogholder"
+    ],
+    "min": 45,
+    "steps": [
+      "Lav en liste over de 6-8 beskeder, I sender oftest.",
+      "Bed AI'en om skabeloner i klart sprog med pladsholdere.",
+      "Få formelle varsler tjekket af jurist efter lejeloven.",
+      "Læg skabelonerne i jeres administrationssystem."
+    ],
+    "tip": "Følgetekster må aldrig erstatte de formelle varsler.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Lav en liste over de 6-8 beskeder, I sender oftest.",
+          "Bed ChatGPT om skabeloner i klart sprog med pladsholdere.",
+          "Få formelle varsler tjekket af jurist efter lejeloven.",
+          "Læg skabelonerne i jeres administrationssystem."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Lav en liste over de 6-8 beskeder, I sender oftest.",
+          "Bed Claude om skabeloner i klart sprog med pladsholdere.",
+          "Få formelle varsler tjekket af jurist efter lejeloven.",
+          "Læg skabelonerne i jeres administrationssystem."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Lav en liste over de 6-8 beskeder, I sender oftest.",
+          "Bed Copilot om skabeloner i klart sprog med pladsholdere.",
+          "Få formelle varsler tjekket af jurist efter lejeloven.",
+          "Læg skabelonerne i jeres administrationssystem eller som skabeloner i Outlook."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-finans-kundemoede-forberedelse-bank",
+    "kind": "Skill",
+    "t": "Forberedelse af kundemøde",
+    "d": "Brug AI til struktur og forklaringer, ikke til kundedata.",
+    "area": "Rådgivning",
+    "grundroller": [
+      "kundeservice",
+      "saelger"
+    ],
+    "brancher": [
+      "finans"
+    ],
+    "stillinger": [
+      "finans--raadgiver-privat",
+      "finans--erhvervsraadgiver",
+      "finans--kundeservice"
+    ],
+    "min": 20,
+    "steps": [
+      "Vælg mødetype og bed AI'en om en mødestruktur og spørgsmål.",
+      "Bed den forklare de relevante produkter i klart sprog.",
+      "Læg kundens tal ind i bankens egne systemer.",
+      "Brug forklaringerne i mødet og i opfølgningen."
+    ],
+    "tip": "Kundedata og CPR må aldrig ind i AI-værktøjer.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Vælg mødetype og bed ChatGPT om en mødestruktur og spørgsmål.",
+          "Upload bankens produktark, og bed den forklare de relevante produkter i klart sprog.",
+          "Læg kundens tal ind i bankens egne systemer.",
+          "Brug forklaringerne i mødet og i opfølgningen."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Vælg mødetype og bed Claude om en mødestruktur og spørgsmål.",
+          "Læg bankens produktark i et projekt, og bed Claude forklare produkterne i klart sprog.",
+          "Læg kundens tal ind i bankens egne systemer.",
+          "Brug forklaringerne i mødet og i opfølgningen."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Vælg mødetype og bed Copilot om en mødestruktur og spørgsmål.",
+          "Bed Copilot forklare de relevante produkter i klart sprog ud fra bankens egne produktark.",
+          "Læg kundens tal ind i bankens egne systemer.",
+          "Brug forklaringerne i mødet og i opfølgningen."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-arkitekt-ingenioer-byggemoede-flow",
+    "kind": "Skill",
+    "t": "Byggemøde: dagsorden, referat og opfølgning",
+    "d": "Fast proces fra noter til åbne punkter.",
+    "area": "Byggeplads",
+    "grundroller": [
+      "projektleder"
+    ],
+    "brancher": [
+      "arkitekt-ingenioer"
+    ],
+    "stillinger": [
+      "arkitekt-ingenioer--byggeleder",
+      "arkitekt-ingenioer--projektleder"
+    ],
+    "min": 30,
+    "steps": [
+      "Brug fast dagsorden: tid, økonomi, kvalitet, sikkerhed, ændringer.",
+      "Skriv noter med fag i stedet for navne.",
+      "Bed AI'en lave referat med nummererede åbne punkter.",
+      "Overfør åbne punkter til næste møde med samme numre."
+    ],
+    "tip": "Faste numre gør det let at følge op.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Gem den faste dagsorden i et projekt: tid, økonomi, kvalitet, sikkerhed, ændringer.",
+          "Skriv noter med fag i stedet for navne.",
+          "Bed ChatGPT lave referat med nummererede åbne punkter.",
+          "Læg referatet i projektet, så åbne punkter får samme numre næste gang."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Gem den faste dagsorden i et projekt: tid, økonomi, kvalitet, sikkerhed, ændringer.",
+          "Skriv noter med fag i stedet for navne.",
+          "Bed Claude lave referat med nummererede åbne punkter.",
+          "Læg referatet i projektviden, så åbne punkter får samme numre næste gang."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv den faste dagsorden i mødeindkaldelsen: tid, økonomi, kvalitet, sikkerhed, ændringer.",
+          "Hold mødet i Teams med transskription, eller skriv noter med fag i stedet for navne.",
+          "Bed Copilot lave referat med nummererede åbne punkter ud fra mødeopsummeringen.",
+          "Overfør åbne punkter til næste møde med samme numre."
+        ],
+        "tip": "Copilots mødeopsummering i Teams kræver licens og at transskription er slået til."
+      }
+    }
+  },
+  {
+    "id": "s-raadgivning-slutrapport-flow",
+    "kind": "Skill",
+    "t": "Fra fund til slutrapport",
+    "d": "Gør analyse og workshops til en rapport på kort tid.",
+    "area": "Rådgivning",
+    "grundroller": [
+      "analyse",
+      "leder"
+    ],
+    "brancher": [
+      "raadgivning"
+    ],
+    "stillinger": [
+      "raadgivning--konsulent",
+      "raadgivning--analytiker",
+      "raadgivning--partner-direktoer"
+    ],
+    "min": 120,
+    "steps": [
+      "Saml fund og citater anonymiseret.",
+      "Bed AI'en om slide-overskrifter, der fortæller historien.",
+      "Skriv ledelsesresumé efter pyramideprincippet.",
+      "Kvalitetssikr med en kollega, før kunden får den."
+    ],
+    "tip": "Kundens fortrolige oplysninger må ikke i offentlige AI-værktøjer.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Saml fund og citater anonymiseret.",
+          "Bed ChatGPT om slide-overskrifter, der fortæller historien.",
+          "Skriv ledelsesresumé efter pyramideprincippet med ChatGPT som sparringspartner.",
+          "Kvalitetssikr med en kollega, før kunden får den."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Saml fund og citater anonymiseret.",
+          "Bed Claude om slide-overskrifter og et første udkast som PowerPoint-fil.",
+          "Skriv ledelsesresumé efter pyramideprincippet.",
+          "Kvalitetssikr med en kollega, før kunden får den."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Saml anonymiserede fund og citater i et Word-dokument.",
+          "Bed Copilot i PowerPoint lave slides ud fra dokumentet med overskrifter, der fortæller historien.",
+          "Skriv ledelsesresumé efter pyramideprincippet.",
+          "Kvalitetssikr med en kollega, før kunden får den."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-medier-artikel-til-alle-kanaler",
+    "kind": "Skill",
+    "t": "Fra artikel til alle kanaler",
+    "d": "Gør én artikel til opslag, nyhedsbrev og korte klip.",
+    "area": "Distribution",
+    "grundroller": [
+      "kommunikation",
+      "marketing"
+    ],
+    "brancher": [
+      "medier"
+    ],
+    "stillinger": [
+      "medier--some-redaktoer",
+      "medier--redaktoer",
+      "medier--journalist"
+    ],
+    "min": 20,
+    "steps": [
+      "Indsæt rubrik og resumé af den udgivne artikel.",
+      "Bed AI'en om versioner til hver platform.",
+      "Tjek at vinklen ikke er skarpere end artiklen.",
+      "Planlæg udgivelserne."
+    ],
+    "tip": "Brug kun udgivet materiale, aldrig kildenoter.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Indsæt rubrik og resumé af den udgivne artikel, eller giv ChatGPT linket.",
+          "Bed om versioner til hver platform.",
+          "Tjek at vinklen ikke er skarpere end artiklen.",
+          "Planlæg udgivelserne."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Indsæt rubrik og resumé af den udgivne artikel, eller giv Claude linket.",
+          "Bed om versioner til hver platform.",
+          "Tjek at vinklen ikke er skarpere end artiklen.",
+          "Planlæg udgivelserne."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Indsæt rubrik og resumé af den udgivne artikel i Copilot Chat.",
+          "Bed om versioner til hver platform.",
+          "Tjek at vinklen ikke er skarpere end artiklen.",
+          "Planlæg udgivelserne."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-rekruttering-sourcing-flow",
+    "kind": "Skill",
+    "t": "Sourcing fra kravprofil til første kontakt",
+    "d": "Find og kontakt kandidater mere målrettet.",
+    "area": "Sourcing",
+    "grundroller": [
+      "hr"
+    ],
+    "brancher": [
+      "rekruttering"
+    ],
+    "stillinger": [
+      "rekruttering--rekrutteringskonsulent",
+      "rekruttering--researcher-sourcer"
+    ],
+    "min": 45,
+    "steps": [
+      "Bed AI'en om søgestrenge ud fra kravprofilen.",
+      "Søg i jeres kanaler og notér profiler i jeres system.",
+      "Bed AI'en om en personlig første besked i to varianter.",
+      "Følg op efter 5 dage."
+    ],
+    "tip": "Oplys kandidaten om, hvor I har deres data fra (GDPR).",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Bed ChatGPT om søgestrenge ud fra kravprofilen.",
+          "Søg i jeres kanaler og notér profiler i jeres system.",
+          "Bed om en første besked i to varianter, og tilføj selv det personlige.",
+          "Følg op efter 5 dage."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Bed Claude om søgestrenge ud fra kravprofilen.",
+          "Søg i jeres kanaler og notér profiler i jeres system.",
+          "Bed om en første besked i to varianter, og tilføj selv det personlige.",
+          "Følg op efter 5 dage."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot om søgestrenge ud fra kravprofilen.",
+          "Søg i jeres kanaler og notér profiler i jeres system.",
+          "Bed om en første besked i to varianter, og tilføj selv det personlige.",
+          "Følg op efter 5 dage med en påmindelse i Outlook."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-marketing-kunderapport-bureau",
+    "kind": "Skill",
+    "t": "Månedlig kunderapport",
+    "d": "Lav ensartede rapporter til bureauets kunder.",
+    "area": "Rapportering",
+    "grundroller": [
+      "marketing",
+      "projektleder"
+    ],
+    "brancher": [
+      "marketing"
+    ],
+    "stillinger": [
+      "marketing--projektleder-account-manager",
+      "marketing--performance-annonce-specialist",
+      "marketing--some-specialist"
+    ],
+    "min": 45,
+    "steps": [
+      "Saml tal fra platformene i én tabel.",
+      "Bed AI'en om udvikling, hvad der virkede og tre forslag.",
+      "Tilføj eksempler på de bedste annoncer.",
+      "Send rapporten og book et kort møde."
+    ],
+    "tip": "Tjek beregninger og brug kundens egne mål.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Saml tal fra platformene i ét regneark.",
+          "Upload det og bed ChatGPT om udvikling, hvad der virkede, tre forslag og grafer.",
+          "Tilføj eksempler på de bedste annoncer.",
+          "Send rapporten og book et kort møde."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Saml tal fra platformene i ét regneark.",
+          "Upload det og bed Claude om udvikling, hvad der virkede og tre forslag.",
+          "Bed den lave et overskueligt dashboard som artefakt, og tilføj de bedste annoncer.",
+          "Send rapporten og book et kort møde."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Saml tal fra platformene i én Excel-tabel.",
+          "Bed Copilot i Excel om udvikling, hvad der virkede og tre forslag.",
+          "Bed Copilot i PowerPoint lave rapporten, og tilføj eksempler på de bedste annoncer.",
+          "Send rapporten og book et kort møde."
+        ],
+        "tip": "Copilot i Excel og PowerPoint kræver licens. Tjek beregninger og brug kundens egne mål."
+      }
+    }
+  },
+  {
+    "id": "s-administration-kontor-ugeplan",
+    "kind": "Skill",
+    "t": "Ugeplan for kontoret",
+    "d": "Få styr på møder, frister og opgaver for hele kontoret.",
+    "area": "Planlægning",
+    "grundroller": [
+      "administration"
+    ],
+    "brancher": [
+      "administration"
+    ],
+    "stillinger": [
+      "administration--sekretaer-assistent",
+      "administration--kontorchef",
+      "administration--administrativ-medarbejder"
+    ],
+    "min": 20,
+    "steps": [
+      "Saml ugens faste aftaler, frister og opgaver.",
+      "Bed AI'en lave en plan pr. dag og markere konflikter.",
+      "Fordel opgaver efter roller.",
+      "Send planen mandag morgen."
+    ],
+    "tip": "Brug roller i stedet for navne i AI-værktøjet.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Saml ugens faste aftaler, frister og opgaver.",
+          "Bed ChatGPT lave en plan pr. dag og markere konflikter.",
+          "Fordel opgaver efter roller.",
+          "Send planen mandag morgen."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Saml ugens faste aftaler, frister og opgaver.",
+          "Bed Claude lave en plan pr. dag og markere konflikter.",
+          "Fordel opgaver efter roller.",
+          "Send planen mandag morgen."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Saml ugens faste aftaler, frister og opgaver, fx fra den fælles Outlook-kalender.",
+          "Bed Copilot lave en plan pr. dag og markere konflikter.",
+          "Fordel opgaver efter roller, fx i Planner.",
+          "Send planen mandag morgen."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-energi-afbrydelse-kommunikation",
+    "kind": "Skill",
+    "t": "Kommunikation ved driftsforstyrrelser",
+    "d": "Fast flow for beskeder før, under og efter en afbrydelse.",
+    "area": "Kommunikation",
+    "grundroller": [
+      "kommunikation",
+      "kundeservice",
+      "logistik"
+    ],
+    "brancher": [
+      "energi"
+    ],
+    "stillinger": [
+      "energi--kundeservice",
+      "energi--kommunikationsmedarbejder",
+      "energi--driftsplanlaegger"
+    ],
+    "min": 20,
+    "steps": [
+      "Lav skabeloner til sms, hjemmeside og sociale medier med AI.",
+      "Udfyld område, tid og årsag, når det sker.",
+      "Send opdateringer med faste mellemrum.",
+      "Send en afsluttende besked, når forsyningen er tilbage."
+    ],
+    "tip": "Forbered skabelonerne, før krisen opstår.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Lav skabeloner til sms, hjemmeside og sociale medier med ChatGPT, og gem dem i et projekt.",
+          "Når det sker, giv den område, tid og årsag, og få alle skabeloner udfyldt.",
+          "Send opdateringer med faste mellemrum.",
+          "Send en afsluttende besked, når forsyningen er tilbage."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Lav skabeloner til sms, hjemmeside og sociale medier med Claude, og gem dem i et projekt.",
+          "Når det sker, giv den område, tid og årsag, og få alle skabeloner udfyldt.",
+          "Send opdateringer med faste mellemrum.",
+          "Send en afsluttende besked, når forsyningen er tilbage."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Lav skabeloner til sms, hjemmeside og sociale medier med Copilot, og gem dem på en Copilot Page.",
+          "Når det sker, giv Copilot område, tid og årsag, og få alle skabeloner udfyldt.",
+          "Send opdateringer med faste mellemrum.",
+          "Send en afsluttende besked, når forsyningen er tilbage."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-revision-maanedlig-regnskabskommentar",
+    "kind": "Skill",
+    "t": "Månedlig kommentar til regnskabet",
+    "d": "Giv kunderne en kort forklaring på deres tal hver måned.",
+    "area": "Rapportering",
+    "grundroller": [
+      "leder",
+      "oekonomi"
+    ],
+    "brancher": [
+      "revision"
+    ],
+    "stillinger": [
+      "revision--revisor",
+      "revision--bogholder",
+      "revision--partner-revisor"
+    ],
+    "min": 30,
+    "steps": [
+      "Saml kundens hovedtal afrundet mod budget og sidste år.",
+      "Bed AI'en skrive en kommentar i klart sprog med tre opmærksomhedspunkter.",
+      "Kontrollér mod regnskabet og tilføj din faglige vurdering.",
+      "Send sammen med rapporten."
+    ],
+    "tip": "Kundenavne og præcise tal skal ikke i AI.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Saml kundens hovedtal afrundet mod budget og sidste år.",
+          "Bed ChatGPT skrive en kommentar i klart sprog med tre opmærksomhedspunkter.",
+          "Kontrollér mod regnskabet og tilføj din faglige vurdering.",
+          "Send sammen med rapporten."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Saml kundens hovedtal afrundet mod budget og sidste år.",
+          "Bed Claude skrive en kommentar i klart sprog med tre opmærksomhedspunkter.",
+          "Kontrollér mod regnskabet og tilføj din faglige vurdering.",
+          "Send sammen med rapporten."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Saml kundens hovedtal afrundet mod budget og sidste år.",
+          "Bed Copilot skrive en kommentar i klart sprog med tre opmærksomhedspunkter.",
+          "Kontrollér mod regnskabet og tilføj din faglige vurdering.",
+          "Send sammen med rapporten."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-advokat-research-til-memo",
+    "kind": "Skill",
+    "t": "Fra research til memo",
+    "d": "Struktureret juridisk research og formidling.",
+    "area": "Research",
+    "grundroller": [
+      "jura"
+    ],
+    "brancher": [
+      "advokat"
+    ],
+    "stillinger": [
+      "advokat--advokat",
+      "advokat--advokatfuldmaegtig",
+      "advokat--paralegal"
+    ],
+    "min": 120,
+    "steps": [
+      "Bed AI'en om en researchplan og søgeord.",
+      "Find og læs kilderne selv i Karnov, Schultz eller retsinformation.",
+      "Bed AI'en om en memo-struktur ud fra dine noter.",
+      "Skriv vurderingen og få den gennemgået af en kollega."
+    ],
+    "tip": "AI må aldrig være kilden til en domshenvisning.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Bed ChatGPT om en researchplan og søgeord.",
+          "Find og læs kilderne selv i Karnov, Schultz eller retsinformation.",
+          "Bed ChatGPT om en memo-struktur ud fra dine noter.",
+          "Skriv vurderingen og få den gennemgået af en kollega."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Bed Claude om en researchplan og søgeord.",
+          "Find og læs kilderne selv i Karnov, Schultz eller retsinformation.",
+          "Bed Claude om en memo-struktur ud fra dine noter.",
+          "Skriv vurderingen og få den gennemgået af en kollega."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Bed Copilot om en researchplan og søgeord.",
+          "Find og læs kilderne selv i Karnov, Schultz eller retsinformation.",
+          "Bed Copilot om en memo-struktur ud fra dine noter, fx direkte i Word.",
+          "Skriv vurderingen og få den gennemgået af en kollega."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-offentlig-klarsprog-afgoerelser",
+    "kind": "Skill",
+    "t": "Klarsprog i afgørelsesskabeloner",
+    "d": "Gør jeres standardafgørelser lettere at læse.",
+    "area": "Sagsbehandling",
+    "grundroller": [
+      "administration",
+      "jura"
+    ],
+    "brancher": [
+      "offentlig"
+    ],
+    "stillinger": [
+      "offentlig--sagsbehandler",
+      "offentlig--fuldmaegtig",
+      "offentlig--jurist"
+    ],
+    "min": 60,
+    "steps": [
+      "Vælg den skabelon, der sendes oftest.",
+      "Bed AI'en omskrive den til klart sprog og markere juridiske formuleringer.",
+      "Få juristen til at tjekke betydningen.",
+      "Opdatér skabelonen i fagsystemet."
+    ],
+    "tip": "Brug kun skabeloner. Borgerdata må aldrig i AI.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Vælg den skabelon, der sendes oftest.",
+          "Bed ChatGPT omskrive den til klart sprog i Canvas og markere juridiske formuleringer.",
+          "Få juristen til at tjekke betydningen.",
+          "Opdatér skabelonen i fagsystemet."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Vælg den skabelon, der sendes oftest.",
+          "Bed Claude omskrive den til klart sprog og markere juridiske formuleringer.",
+          "Få juristen til at tjekke betydningen.",
+          "Opdatér skabelonen i fagsystemet."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Åbn den skabelon, der sendes oftest, i Word.",
+          "Bed Copilot omskrive den til klart sprog og markere juridiske formuleringer.",
+          "Få juristen til at tjekke betydningen.",
+          "Opdatér skabelonen i fagsystemet."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-industri-reklamation-til-8d",
+    "kind": "Skill",
+    "t": "Fra reklamation til 8D",
+    "d": "Fast proces fra kundereklamation til forebyggelse.",
+    "area": "Kvalitet",
+    "grundroller": [
+      "logistik",
+      "teknik"
+    ],
+    "brancher": [
+      "industri"
+    ],
+    "stillinger": [
+      "industri--kvalitetsmedarbejder",
+      "industri--produktionsplanlaegger",
+      "industri--ingenioer-produktudvikler"
+    ],
+    "min": 60,
+    "steps": [
+      "Beskriv fejlen uden kundens navn.",
+      "Bed AI'en om et 8D-udkast og en fiskebensanalyse.",
+      "Undersøg årsagerne på gulvet med de berørte.",
+      "Opdatér FMEA og instruktioner."
+    ],
+    "tip": "Hold kundedata i jeres kvalitetssystem.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Beskriv fejlen uden kundens navn.",
+          "Bed ChatGPT om et 8D-udkast og en fiskebensanalyse.",
+          "Undersøg årsagerne på gulvet med de berørte.",
+          "Opdatér FMEA og instruktioner."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Beskriv fejlen uden kundens navn.",
+          "Bed Claude om et 8D-udkast og en fiskebensanalyse.",
+          "Undersøg årsagerne på gulvet med de berørte.",
+          "Opdatér FMEA og instruktioner."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Beskriv fejlen uden kundens navn i Copilot Chat.",
+          "Bed Copilot om et 8D-udkast og en fiskebensanalyse.",
+          "Undersøg årsagerne på gulvet med de berørte.",
+          "Opdatér FMEA og instruktioner."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-haandvaerk-tilbud-fra-opmaaling",
+    "kind": "Skill",
+    "t": "Tilbud fra opmåling",
+    "d": "Fra mål og noter på stedet til et overskueligt tilbud.",
+    "area": "Tilbud",
+    "grundroller": [
+      "leder",
+      "projektleder",
+      "saelger"
+    ],
+    "brancher": [
+      "haandvaerk"
+    ],
+    "stillinger": [
+      "haandvaerk--kalkulatoer-tilbudsgiver",
+      "haandvaerk--mester-ejer",
+      "haandvaerk--projektleder"
+    ],
+    "min": 45,
+    "steps": [
+      "Skriv mål og noter fra opmålingen.",
+      "Bed AI'en om en tilbudsstruktur med poster, mængder og forbehold.",
+      "Sæt priser og timer ind fra jeres kalkulationsprogram.",
+      "Bed AI'en om en kort følgemail til kunden."
+    ],
+    "tip": "Priser og kundens adresse skal ikke i AI.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Skriv eller indtal mål og noter fra opmålingen i ChatGPT-appen.",
+          "Bed ChatGPT om en tilbudsstruktur med poster, mængder og forbehold.",
+          "Sæt priser og timer ind fra jeres kalkulationsprogram.",
+          "Bed den om en kort følgemail til kunden."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Skriv eller indtal mål og noter fra opmålingen i Claude-appen.",
+          "Bed Claude om en tilbudsstruktur med poster, mængder og forbehold.",
+          "Sæt priser og timer ind fra jeres kalkulationsprogram.",
+          "Bed den om en kort følgemail til kunden."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Skriv mål og noter fra opmålingen i Microsoft 365 Copilot-appen.",
+          "Bed Copilot om en tilbudsstruktur med poster, mængder og forbehold.",
+          "Sæt priser og timer ind fra jeres kalkulationsprogram.",
+          "Brug Copilot i Outlook til en kort følgemail til kunden."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-transport-kundesvar-spedition",
+    "kind": "Skill",
+    "t": "Faste svar om fragt, told og skader",
+    "d": "Byg et bibliotek med forklaringer, kunderne forstår.",
+    "area": "Kundeservice",
+    "grundroller": [
+      "kundeservice",
+      "logistik",
+      "saelger"
+    ],
+    "brancher": [
+      "transport"
+    ],
+    "stillinger": [
+      "transport--speditoer",
+      "transport--kundeservice",
+      "transport--saelger"
+    ],
+    "min": 45,
+    "steps": [
+      "Lav en liste over de spørgsmål, kunderne oftest stiller.",
+      "Bed AI'en om korte forklaringer om fx Incoterms, told og transportskader.",
+      "Få en erfaren speditør til at tjekke svarene.",
+      "Brug dem i mails og på hjemmesiden."
+    ],
+    "tip": "Frister og satser ændrer sig. Tjek dem en gang om året.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Lav en liste over de spørgsmål, kunderne oftest stiller.",
+          "Bed ChatGPT om korte forklaringer om fx Incoterms, told og transportskader.",
+          "Få en erfaren speditør til at tjekke svarene.",
+          "Læg de godkendte svar i en egen GPT, så kolleger kan bruge dem i mails."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Lav en liste over de spørgsmål, kunderne oftest stiller.",
+          "Bed Claude om korte forklaringer om fx Incoterms, told og transportskader.",
+          "Få en erfaren speditør til at tjekke svarene.",
+          "Læg de godkendte svar i et delt projekt, så kolleger kan bruge dem i mails."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Lav en liste over de spørgsmål, kunderne oftest stiller.",
+          "Bed Copilot om korte forklaringer om fx Incoterms, told og transportskader.",
+          "Få en erfaren speditør til at tjekke svarene.",
+          "Gem svarene i SharePoint, og byg en agent i Agent Builder, som kolleger kan spørge."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-sundhed-klinik-skabelonbibliotek",
+    "kind": "Skill",
+    "t": "Skabelonbibliotek til klinikken",
+    "d": "Faste tekster til beskeder, vejledninger og telefonnotater.",
+    "area": "Administration",
+    "grundroller": [
+      "administration",
+      "kundeservice",
+      "sundhed"
+    ],
+    "brancher": [
+      "sundhed"
+    ],
+    "stillinger": [
+      "sundhed--laegesekretaer-klinikassistent",
+      "sundhed--receptionist",
+      "sundhed--praksiskoordinator",
+      "sundhed--laege",
+      "sundhed--sygeplejerske"
+    ],
+    "min": 60,
+    "steps": [
+      "Lav en liste over beskeder og tekster, I skriver igen og igen.",
+      "Bed AI'en om generelle skabeloner med pladsholdere.",
+      "Få dem godkendt fagligt og juridisk.",
+      "Læg dem i journal- eller bookingsystemet."
+    ],
+    "tip": "Indsæt aldrig patientoplysninger i AI. Skabelonerne udfyldes kun i jeres systemer.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Lav en liste over beskeder og tekster, I skriver igen og igen.",
+          "Bed ChatGPT om generelle skabeloner med pladsholdere.",
+          "Få dem godkendt fagligt og juridisk.",
+          "Læg dem i journal- eller bookingsystemet."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Lav en liste over beskeder og tekster, I skriver igen og igen.",
+          "Bed Claude om generelle skabeloner med pladsholdere.",
+          "Få dem godkendt fagligt og juridisk.",
+          "Læg dem i journal- eller bookingsystemet."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Lav en liste over beskeder og tekster, I skriver igen og igen.",
+          "Bed Copilot om generelle skabeloner med pladsholdere.",
+          "Få dem godkendt fagligt og juridisk.",
+          "Læg dem i journal- eller bookingsystemet."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s-undervisning-differentieret-materiale",
+    "kind": "Skill",
+    "t": "Differentieret materiale til holdet",
+    "d": "Lav samme indhold i flere niveauer på kort tid.",
+    "area": "Undervisning",
+    "grundroller": [
+      "projektleder",
+      "undervisning"
+    ],
+    "brancher": [
+      "undervisning"
+    ],
+    "stillinger": [
+      "undervisning--laerer-underviser",
+      "undervisning--studievejleder",
+      "undervisning--kursusplanlaegger"
+    ],
+    "min": 30,
+    "steps": [
+      "Vælg en tekst eller opgave til næste uge.",
+      "Bed AI'en lave tre niveauer og spørgsmål til hver.",
+      "Tjek fagligheden og tilpas til holdet.",
+      "Gem i jeres fælles materialebank."
+    ],
+    "tip": "Ingen elevoplysninger i AI.",
+    "tools": [],
+    "perTool": {
+      "chatgpt": {
+        "steps": [
+          "Vælg en tekst eller opgave til næste uge, og upload den.",
+          "Bed ChatGPT lave tre niveauer og spørgsmål til hver.",
+          "Tjek fagligheden og tilpas til holdet.",
+          "Gem i jeres fælles materialebank."
+        ]
+      },
+      "claude": {
+        "steps": [
+          "Vælg en tekst eller opgave til næste uge, og upload den.",
+          "Bed Claude lave tre niveauer og spørgsmål til hver.",
+          "Tjek fagligheden og tilpas til holdet.",
+          "Gem i jeres fælles materialebank."
+        ]
+      },
+      "copilot": {
+        "steps": [
+          "Vælg en tekst eller opgave til næste uge, og upload den i Copilot Chat.",
+          "Bed Copilot lave tre niveauer og spørgsmål til hver.",
+          "Tjek fagligheden og tilpas til holdet.",
+          "Gem i jeres fælles materialebank i OneDrive eller Teams."
+        ]
+      }
+    }
+  }
+]

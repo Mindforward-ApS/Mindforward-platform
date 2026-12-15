@@ -1,0 +1,165 @@
+{
+  "comment": "Quiz for Copilot module 5 (Agents), written by Claude on December 15, 2026, based on specifikationer/copilot.md. Tests why and when, not where the buttons are. To be reviewed by Nicholas.",
+  "lessons": {
+    "copilot-5-1": [
+      {
+        "question": "You need to find out what three competitors say about their delivery times, with sources. Which agent do you choose?",
+        "options": [
+          "Researcher",
+          "Analyst",
+          "Neither. This is a task for a regular chat"
+        ],
+        "correctIndex": 0,
+        "explanation": "Researcher is for research with sources, from the web and from your own data. Analyst is for numbers."
+      },
+      {
+        "question": "When are Researcher or Analyst better than a regular chat?",
+        "options": [
+          "When you need an answer right away",
+          "When the task is big enough to be worth waiting for",
+          "When you need a spelling mistake fixed"
+        ],
+        "correctIndex": 1,
+        "explanation": "Both work longer than a chat. If a skilled colleague could answer right away, the chat is faster."
+      },
+      {
+        "question": "Researcher has delivered a report with sources. What do you do before you use it?",
+        "options": [
+          "Nothing. The report has sources, after all",
+          "Ask Researcher to write it again",
+          "Open the sources and check that they say the same thing"
+        ],
+        "correctIndex": 2,
+        "explanation": "A source is only worth something if it says the same as the report. Open it, and check."
+      }
+    ],
+    "copilot-5-2": [
+      {
+        "question": "Which four things does a good agent description have?",
+        "options": [
+          "A name, a logo, a color and starter prompts",
+          "One task, instructions, knowledge and limits",
+          "Many tasks, long text, all files and no limits"
+        ],
+        "correctIndex": 1,
+        "explanation": "One task, instructions, knowledge and limits. With those, you have thought the agent through before you build."
+      },
+      {
+        "question": "Why is one clearly defined task better than an agent that helps with everything?",
+        "options": [
+          "Because a narrow agent gives better answers, and you can test it",
+          "Because Copilot doesn't allow agents with several tasks",
+          "Because an agent with many tasks costs more"
+        ],
+        "correctIndex": 0,
+        "explanation": "The narrower the task, the better the answers, and the easier it is to see whether the agent gets it right."
+      },
+      {
+        "question": "What should the agent do when it doesn't know the answer?",
+        "options": [
+          "Give its best guess",
+          "Not answer and say nothing",
+          "Say that the answer isn't in the source, and refer the person to the right place"
+        ],
+        "correctIndex": 2,
+        "explanation": "Write it in the instructions: If the answer isn't in the source, say so, and refer the person onward. Then the agent doesn't guess."
+      }
+    ],
+    "copilot-5-3": [
+      {
+        "question": "What do the instructions in an agent do?",
+        "options": [
+          "They decide which files the agent has access to",
+          "They tell the agent how to answer and what it must not do",
+          "They are the text your colleagues see when they choose the agent"
+        ],
+        "correctIndex": 1,
+        "explanation": "The agent reads the instructions before it answers. The files are the agent's knowledge, and the description is what your colleagues see."
+      },
+      {
+        "question": "What is a starter prompt?",
+        "options": [
+          "A question users can click so they know what they can ask about",
+          "The first message the agent sends to everyone in the company",
+          "A suggestion from Copilot for the agent's name"
+        ],
+        "correctIndex": 0,
+        "explanation": "Starter prompts show users what the agent can do. Your test questions make good starter prompts."
+      },
+      {
+        "question": "Why do you try the agent while you build it?",
+        "options": [
+          "Because otherwise it can't be saved",
+          "Because your colleagues can see your tests",
+          "So you can fix the instructions before your colleagues use it"
+        ],
+        "correctIndex": 2,
+        "explanation": "If the agent doesn't answer the way you want, you fix the instructions right away. That is easier than doing it afterward."
+      }
+    ],
+    "copilot-5-4": [
+      {
+        "question": "What is a knowledge source for an agent?",
+        "options": [
+          "The files the agent bases its answers on",
+          "The person who built the agent",
+          "The list of colleagues the agent is shared with"
+        ],
+        "correctIndex": 0,
+        "explanation": "The knowledge source is, for example, a folder or a list in SharePoint. The agent only answers well about what the source contains."
+      },
+      {
+        "question": "Why do you give the agent one folder and not the whole drive?",
+        "options": [
+          "Because the agent can only read one folder",
+          "Because the less it has access to, the less can go wrong",
+          "Because the whole drive makes the agent slower"
+        ],
+        "correctIndex": 1,
+        "explanation": "Give as little access as possible. With the whole drive, the agent can answer from files it was never meant to use."
+      },
+      {
+        "question": "You don't have a license, and your agent uses knowledge from SharePoint. What does that mean?",
+        "options": [
+          "The agent doesn't work",
+          "Only you can use the agent",
+          "The agent is billed pay-as-you-go"
+        ],
+        "correctIndex": 2,
+        "explanation": "Agent Builder is available without a license, but agents that use knowledge from SharePoint are billed pay-as-you-go for users without a license."
+      }
+    ],
+    "copilot-5-5": [
+      {
+        "question": "What do you test your agent with?",
+        "options": [
+          "The questions you built it from",
+          "New, real tasks and at least one question it should decline",
+          "As many questions as possible at once"
+        ],
+        "correctIndex": 1,
+        "explanation": "Of course it answers the questions you built it from well. New tasks show whether it holds up in real life."
+      },
+      {
+        "question": "Who do you share the agent with?",
+        "options": [
+          "The team that will use it",
+          "The whole company, so as many people as possible benefit",
+          "Only IT"
+        ],
+        "correctIndex": 0,
+        "explanation": "Share with the people who will use the agent, and write three lines about what it can and can't do."
+      },
+      {
+        "question": "When should the agent be checked again?",
+        "options": [
+          "Never, once it has been tested",
+          "Only if a colleague complains",
+          "When the source changes, for example when a new version of the contract comes out"
+        ],
+        "correctIndex": 2,
+        "explanation": "The agent answers from the source. If the source changes, test again that the answers still hold up."
+      }
+    ]
+  }
+}

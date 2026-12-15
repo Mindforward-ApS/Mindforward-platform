@@ -1,0 +1,229 @@
+{
+  "comment": "Quiz for the Claude course, module 1 (Understand Claude). Written by Claude on December 15, 2026, based on the specification (claude.md) and the lessons in kilde-v2/claude/claude-modul-1-forstaa-claude.md. Three questions per lesson about why and when. To be reviewed by Nicholas.",
+  "lessons": {
+    "claude-1-1": [
+      {
+        "question": "You got an answer to a question about an invoice. Now you want help with a completely different task: a newsletter. What do you do?",
+        "options": [
+          "Keep writing in the same chat, so Claude has everything",
+          "Start a new chat",
+          "Delete the old chat first"
+        ],
+        "correctIndex": 1,
+        "explanation": "New topic, new chat. That way the invoice does not get mixed into the newsletter, and you can find both again."
+      },
+      {
+        "question": "You need a chat from last month again. Where do you find it fastest?",
+        "options": [
+          "With Search in the sidebar",
+          "Under Plugins",
+          "In Settings"
+        ],
+        "correctIndex": 0,
+        "explanation": "Your old chats are in the sidebar, and Search looks through all of them. It is faster if you gave the chat a name that says what it is about."
+      },
+      {
+        "question": "A colleague says Claude can get appointments from the calendar. Where do you look for that kind of thing?",
+        "options": [
+          "Under Your library",
+          "Under Plugins, where skills and connectors are",
+          "In the model picker below the message box"
+        ],
+        "correctIndex": 1,
+        "explanation": "Skills and connectors to things like email and calendar are all in one place under Plugins."
+      }
+    ],
+    "claude-1-2": [
+      {
+        "question": "What is the most important difference between a personal account and a work account?",
+        "options": [
+          "The work account always has the newest models",
+          "On a work account, the company has the agreement, and an admin decides the settings",
+          "You cannot use a personal account for work"
+        ],
+        "correctIndex": 1,
+        "explanation": "On Team and Enterprise, the company has the agreement. An admin decides which features are turned on."
+      },
+      {
+        "question": "Why is it useful to know which plan you have?",
+        "options": [
+          "Because your plan decides how much you can use Claude and which features you have",
+          "Because the answers are more accurate on the expensive plans",
+          "Because Claude only answers in your language on the paid plans"
+        ],
+        "correctIndex": 0,
+        "explanation": "Your plan decides your usage and your features. Then you know what to expect."
+      },
+      {
+        "question": "You have used Claude a lot today and hit the limit. What happens?",
+        "options": [
+          "Your chats are deleted",
+          "You are moved to a more expensive plan automatically",
+          "You get a message and have to wait until the limit resets"
+        ],
+        "correctIndex": 2,
+        "explanation": "Every plan has a limit. If you hit it, you get a message and have to wait until it resets."
+      }
+    ],
+    "claude-1-3": [
+      {
+        "question": "You need three typos fixed in an email. Which kind of model do you choose?",
+        "options": [
+          "A small model",
+          "The largest model you have",
+          "It does not matter, they all use the same amount of your usage"
+        ],
+        "correctIndex": 0,
+        "explanation": "A small model is fast and handles simple tasks. The large ones use more of your usage on something the small one can do."
+      },
+      {
+        "question": "When do you switch up to a larger model?",
+        "options": [
+          "Always, because that gives the best answer",
+          "When the answer is too thin or the task is hard, for example a long contract",
+          "Only when you write in English"
+        ],
+        "correctIndex": 1,
+        "explanation": "Stay on the model that is selected, and switch up when the answer is too thin or the task needs more."
+      },
+      {
+        "question": "You cannot select one of the models in the menu. What is the most likely reason?",
+        "options": [
+          "It is broken",
+          "It needs you to write longer prompts",
+          "It is not included in your plan"
+        ],
+        "correctIndex": 2,
+        "explanation": "The models you can choose depend on your plan. For example, the largest one is not included on Free."
+      }
+    ],
+    "claude-1-4": [
+      {
+        "question": "Which file is hardest for Claude to read correctly?",
+        "options": [
+          "A contract written in Word",
+          "A blurry scanned page with handwriting",
+          "Meeting notes as a PDF with plain text"
+        ],
+        "correctIndex": 1,
+        "explanation": "Claude reads scanned pages, handwriting, and blurry images less well. It can miss something or read it wrong."
+      },
+      {
+        "question": "Why do you ask Claude to say where in the file the answer is?",
+        "options": [
+          "So you can look it up quickly and see if it is right",
+          "So the answer gets shorter",
+          "Because otherwise Claude does not read the whole file"
+        ],
+        "correctIndex": 0,
+        "explanation": "With a clause or a section to go on, you can check the answer in half a minute."
+      },
+      {
+        "question": "You want to attach a document with customer names and phone numbers. What do you do first?",
+        "options": [
+          "Attach it, because Claude does not save files",
+          "Attach it in a new chat, so it does not get mixed up with anything else",
+          "Stop and check whether you are allowed to share it, and remove personal data if the task can be done without it"
+        ],
+        "correctIndex": 2,
+        "explanation": "Personal data means you stop first. The Understand AI lessons on data and rules explain what you are allowed to share."
+      }
+    ],
+    "claude-1-5": [
+      {
+        "question": "What belongs in your instructions for Claude?",
+        "options": [
+          "Who you are and how Claude should answer",
+          "The name of the customer you work with most",
+          "All the rules from the employee handbook"
+        ],
+        "correctIndex": 0,
+        "explanation": "Your instructions apply to every new chat. Write what is always true: your role and how you want your answers."
+      },
+      {
+        "question": "Why should rules for one specific customer not be in your instructions?",
+        "options": [
+          "Because Claude cannot read customer names",
+          "Because your instructions apply in every chat, including the ones that are not about that customer",
+          "Because your instructions can be no longer than three lines"
+        ],
+        "correctIndex": 1,
+        "explanation": "Anything that applies to only one task or customer belongs in a project. Your instructions go with you everywhere."
+      },
+      {
+        "question": "You have saved your instructions. How do you see if they work?",
+        "options": [
+          "You open an old chat and ask again",
+          "You ask Claude if it has read them",
+          "You start a new chat and see if the answer sounds the way you asked"
+        ],
+        "correctIndex": 2,
+        "explanation": "Your instructions apply to new chats. Test them with an ordinary question, and change one line at a time."
+      }
+    ],
+    "claude-1-6": [
+      {
+        "question": "What is the difference between your instructions and what Claude remembers?",
+        "options": [
+          "There is no difference",
+          "You write your instructions yourself. Claude writes what it remembers itself",
+          "What Claude remembers only applies on your phone"
+        ],
+        "correctIndex": 1,
+        "explanation": "You write your instructions. Claude takes its own notes about you while you talk, and those notes can be wrong."
+      },
+      {
+        "question": "Claude thinks you work in sales, but you work in customer service. What do you do?",
+        "options": [
+          "Open the list of what Claude remembers and delete the wrong information",
+          "Write in every new chat that you do not work in sales",
+          "Leave it, it will fix itself"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fix or delete what is wrong. Then the answers are not written for the wrong person."
+      },
+      {
+        "question": "You want an answer that is not colored by what Claude knows about you. What do you do?",
+        "options": [
+          "Switch to a smaller model",
+          "Write in the prompt that Claude should forget everything",
+          "Start a new chat and turn off Memory in the + menu before you send your first message"
+        ],
+        "correctIndex": 2,
+        "explanation": "You can turn off memory for a single chat in the + menu before you send your first message."
+      }
+    ],
+    "claude-1-7": [
+      {
+        "question": "What changes when you turn off training?",
+        "options": [
+          "Your chats are not used to make Claude's models better",
+          "Your chats are deleted right away",
+          "You can share anything with Claude"
+        ],
+        "correctIndex": 0,
+        "explanation": "The setting decides whether your chats can be used for training. It does not delete anything."
+      },
+      {
+        "question": "When do you use an incognito chat?",
+        "options": [
+          "When you want to work in a project",
+          "When the chat should not stay in your history or be remembered",
+          "When you want to share the chat with a colleague"
+        ],
+        "correctIndex": 1,
+        "explanation": "An incognito chat is not saved in your list, is not remembered, and is not used for training. You cannot start one in a project."
+      },
+      {
+        "question": "You have turned off training and you use incognito. Can you paste in a customer list then?",
+        "options": [
+          "Yes, because then Anthropic saves nothing",
+          "Yes, if you delete the chat afterward",
+          "Only if your company's rules allow it. The settings do not change what you are allowed to share"
+        ],
+        "correctIndex": 2,
+        "explanation": "The settings control what Anthropic does with the text. Your company's rules decide what you are allowed to send."
+      }
+    ]
+  }
+}
