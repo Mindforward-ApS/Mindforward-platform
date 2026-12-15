@@ -7,7 +7,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
-import { CaretLeftIcon, CaretRightIcon, CheckIcon, ClockIcon, HeartIcon, ListChecksIcon, StarIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon, CheckIcon, ClockIcon, HeartIcon, ListChecksIcon, LockSimpleIcon, StarIcon } from "@phosphor-icons/react";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
 import { format, intlTag } from "@/lib/i18n";
 
@@ -58,7 +58,7 @@ export function MineKurserBoks({ courses, title: titleProp, tour = "mine-kurser"
                 <span className="flex shrink-0 flex-col gap-1.5 px-0.5">
                   <b className="truncate text-[15.5px] font-semibold">{k.t}</b>
                   <span className="block h-1.5 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
-                  <span className="flex items-center gap-2 text-[13px] text-heading/65"><span className="min-w-0 flex-1 truncate">{lessonsMin(k.total, k.min)}</span><b className="shrink-0 text-[13.5px] tabular-nums text-heading">{p}%</b></span>
+                  <span className="flex items-center gap-2 text-[13px] text-heading/65"><span className="min-w-0 flex-1 truncate">{lessonsMin(k.total, k.min)}</span>{k.locked ? <span className="inline-flex shrink-0 items-center gap-1 text-[12.5px] font-semibold text-heading/60"><LockSimpleIcon size={12} weight="fill" />{tm.locked}</span> : <b className="shrink-0 text-[13.5px] tabular-nums text-heading">{p}%</b>}</span>
                 </span>
               </Link>
             </li>
@@ -70,7 +70,7 @@ export function MineKurserBoks({ courses, title: titleProp, tour = "mine-kurser"
                 <span className="flex min-w-0 flex-1 flex-col gap-2 pr-1">
                   <b className="line-clamp-2 text-[clamp(15px,2vh,17px)] leading-snug font-semibold">{k.t}</b>
                   <span className="block h-1.5 overflow-hidden rounded-full bg-[#ebebee]"><span className="block h-full rounded-full" style={{ width: `${p}%`, background: BAR }} /></span>
-                  <span className="flex items-center gap-2 text-[13px] text-heading/65"><span className="min-w-0 flex-1 truncate">{lessonsMin(k.total, k.min)}</span><b className="shrink-0 text-[13.5px] tabular-nums text-heading">{p}%</b></span>
+                  <span className="flex items-center gap-2 text-[13px] text-heading/65"><span className="min-w-0 flex-1 truncate">{lessonsMin(k.total, k.min)}</span>{k.locked ? <span className="inline-flex shrink-0 items-center gap-1 text-[12.5px] font-semibold text-heading/60"><LockSimpleIcon size={12} weight="fill" />{tm.locked}</span> : <b className="shrink-0 text-[13.5px] tabular-nums text-heading">{p}%</b>}</span>
                 </span>
               </Link>
             </li>

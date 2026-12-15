@@ -62,7 +62,7 @@ function fallback(q: string, t: Messages): Reply {
 
 export function SofiaKort({ k, name = "" }: { k: SofiaKontekst; name?: string }) {
   // Welcome + Mød Sofia in one card (Marco 2026-12-12): the session's welcome line as the headline, Sofia under it.
-  const welcome = useVelkomst(name);
+  const welcome = useVelkomst(name, k.done > 0);
   const t = useT();
   const ts = t.app.sofia;
   const [draft, setDraft] = useState("");

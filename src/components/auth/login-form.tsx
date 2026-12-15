@@ -6,6 +6,7 @@ import { SubmitDark } from "./auth-buttons";
 import { AuthCard } from "./auth-shell";
 import { getT } from "@/server/i18n/locale";
 import { format } from "@/lib/i18n";
+import { configuredSsoProviders } from "@/server/auth/sso";
 
 const ERRORS = { email: "invalidEmail", rate: "rateLimited", generel: "generic", udbyder: "providerUnavailable", link: "linkExpired" } as const;
 
@@ -27,6 +28,8 @@ export async function LoginForm({ error, next }: { error?: string; next?: string
   const t = m.auth;
   const p = m.practice.login;
   const errorKey = error && error in ERRORS ? ERRORS[error as keyof typeof ERRORS] : undefined;
+  // Only providers that are set up; without any, no ELLER and no buttons.
+  const providers = configuredSsoProviders();
   return (
     <AuthCard
       title={p.title}
@@ -60,22 +63,24 @@ export async function LoginForm({ error, next }: { error?: string; next?: string
         <SubmitDark>{p.sendCode}</SubmitDark>
         <p className="-mt-1 text-[0.8125rem] text-web-muted">{p.codeNote}</p>
       </form>
-      <div className="flex items-center gap-4 text-[0.8125rem] font-medium tracking-[0.08em] text-web-muted uppercase">
-        <span className="h-px flex-1 bg-web-line-strong" />
-        {p.or}
-        <span className="h-px flex-1 bg-web-line-strong" />
-      </div>
-      <form action={signInWithProvider} className="grid gap-[clamp(8px,1.8vh,18px)]">
-        {next && <input type="hidden" name="next" value={next} />}
-        <button type="submit" name="provider" value="google" className={sso}>
-          <BrandIcon name="google" />
-          {format(p.continueWith, { provider: "Google" })}
-        </button>
-        <button type="submit" name="provider" value="microsoft" className={sso}>
-          <BrandIcon name="microsoft" />
-          {format(p.continueWith, { provider: "Microsoft" })}
-        </button>
-      </form>
+      {providers.length > 0 && (
+        <>
+          <div className="flex items-center gap-4 text-[0.8125rem] font-medium tracking-[0.08em] text-web-muted uppercase">
+            <span className="h-px flex-1 bg-web-line-strong" />
+            {p.or}
+            <span className="h-px flex-1 bg-web-line-strong" />
+          </div>
+          <form action={signInWithProvider} className="grid gap-[clamp(8px,1.8vh,18px)]">
+            {next && <input type="hidden" name="next" value={next} />}
+            {providers.map((b) => (
+              <button key={b} type="submit" name="provider" value={b} className={sso}>
+                <BrandIcon name={b} />
+                {format(p.continueWith, { provider: b === "google" ? "Google" : "Microsoft" })}
+              </button>
+            ))}
+          </form>
+        </>
+      )}
     </AuthCard>
   );
 }

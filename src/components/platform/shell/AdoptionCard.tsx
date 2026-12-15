@@ -80,8 +80,9 @@ export function AdoptionCard({ a }: { a: SideAdoption }) {
         </>
       ) : (
         <>
-          <span className="absolute top-2.5 right-3 text-[11.5px] font-semibold text-pf-white/45">{step + 1}/{TOTAL}</span>
-          <b className="block pr-7 text-[14px] font-bold leading-snug">{step === 3 ? ta.noteQ : ta.steps[step].q}</b>
+          {/* What the card is (FEJLLISTE 37): a short weekly check-in, the question number out of four. */}
+          <span className="flex items-center justify-between gap-2 text-[11.5px] font-semibold text-pf-white/50"><span>{ta.weekly}</span><span>{format(ta.questionOf, { n: step + 1, total: TOTAL })}</span></span>
+          <b className="mt-1 block text-[14px] font-bold leading-snug">{step === 3 ? ta.noteQ : ta.steps[step].q}</b>
           {step === 3 ? (
             <form onSubmit={(e) => { e.preventDefault(); if (note.trim().length >= 2) send(); }} className="mt-2 mb-1 flex items-end gap-1.5 rounded-[8px] border border-white/15 p-1.5 focus-within:border-white/35">
               <label htmlFor="adoption-note" className="sr-only">{ta.noteQ}</label>

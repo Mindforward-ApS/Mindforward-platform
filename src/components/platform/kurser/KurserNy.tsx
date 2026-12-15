@@ -5,7 +5,7 @@
 // sidder ved overskriften i samme grå skinne som Værktøjer-baren på dashboardet. Modulerne står efter niveau.
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { PlayIcon } from "@phosphor-icons/react";
+import { LockSimpleIcon, PlayIcon } from "@phosphor-icons/react";
 import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { modulerIRaekkefoelge } from "@/lib/kurser-raekkefoelge";
@@ -27,7 +27,8 @@ const STAGE =
 /** The "all" filter; the other filters are course titles. */
 const ALL = "Alle";
 
-export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; tool: Tool | null; learning: { days: Record<string, number>; today: string } }) {
+/** `maxOpen`: the highest level learners can open (KURSER_AABNE_NIVEAUER); modules above it show as locked. */
+export function KurserNy({ kurser, tool, learning, maxOpen = 99 }: { kurser: KursusSummary[]; tool: Tool | null; learning: { days: Record<string, number>; today: string }; maxOpen?: number }) {
   const done = useGennemfoert();
   const t = useT();
   const tc = t.learn.courses;
@@ -173,7 +174,8 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
                 />
                 <span className="min-w-0 flex-1 leading-snug">
                   <span className="block truncate text-[12px] font-semibold text-heading/55">
-                    {format(t.learn.course.moduleLevel, { nr: c.m.nr, level: c.m.level })}
+                    {/* On Alle two courses are mixed, so the course name goes first (FEJLLISTE 25: "Modul 1 · Niveau 1" twice). */}
+                    {filter === ALL && `${c.kursus.title} · `}{format(t.learn.course.moduleLevel, { nr: c.m.nr, level: c.m.level })}
                   </span>
                   <b className="block truncate text-[clamp(15px,2vh,18px)]">{c.m.title}</b>
                   <span className="mt-0.5 block truncate text-[13px] text-heading/65 max-lg:text-[14px] max-lg:whitespace-normal">{c.m.subtitle}</span>
@@ -185,6 +187,10 @@ export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; 
                   {c.soon ? (
                     <span className="rounded-full bg-[#141416]/[0.06] px-2.5 py-1 text-[12px] font-semibold text-heading/70">
                       {t.learn.common.comingSoon}
+                    </span>
+                  ) : c.m.level > maxOpen ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#141416]/[0.06] px-2.5 py-1 text-[12px] font-semibold text-heading/70">
+                      <LockSimpleIcon size={11} weight="fill" />{t.learn.course.locked}
                     </span>
                   ) : (
                     <>

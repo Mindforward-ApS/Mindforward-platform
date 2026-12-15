@@ -62,6 +62,7 @@ export function KlikSelv({
   onRestart,
   extra,
   line = "",
+  onProgress,
 }: {
   lesson: Lesson<object>;
   help: KlikHelp;
@@ -74,11 +75,14 @@ export function KlikSelv({
   onRestart: () => void;
   /** Shown under the tips after the exercise (fx the lesson's answer steps). */
   extra?: ReactNode;
+  /** Steps done out of all, so the lesson's "time left" moves while the simulation runs (FEJLLISTE 29). */
+  onProgress?: (done: number, total: number) => void;
   /** Sofia's current line; on phones it is shown inside the screen, on the side away from the target. */
   line?: string;
 }) {
   const steps = lesson.steps;
   const [step, setStep] = useState(0);
+  useEffect(() => { onProgress?.(Math.min(step, steps.length), steps.length); }, [step, steps.length, onProgress]);
   const stepRef = useRef(0);
   const [typed, setTyped] = useState("");
   const [typing, setTyping] = useState(false);
@@ -212,10 +216,13 @@ export function KlikSelv({
     say(plain);
   };
 
-  // Typing step: keystrokes go into the app field (search or chat input).
+  // Typing step: keystrokes go into the app field (search or chat input). On a computer a text field elsewhere on the
+  // page may still have focus (FEJLLISTE 24): it lets go, so the typing lands in the app. Phones type in their own field.
   useEffect(() => {
     const tp = cur.type;
     if (!typing || !tp) return;
+    const f = document.activeElement;
+    if (!narrow && f instanceof HTMLElement && (f.tagName === "INPUT" || f.tagName === "TEXTAREA" || f.isContentEditable)) f.blur();
     const judge = (v: string, enter: boolean) => {
       const r = tp.check(v, enter);
       if (r === "ok") window.setTimeout(() => next(stepRef.current), enter ? 200 : 900);
@@ -248,7 +255,7 @@ export function KlikSelv({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [typing, cur, next, onLine]);
+  }, [typing, cur, next, onLine, narrow]);
 
   // Phones: aim the camera at the current target (after the screen for the step has rendered).
   const markTarget = cur.markId ?? (Array.isArray(cur.target) ? cur.target[0] : cur.target);

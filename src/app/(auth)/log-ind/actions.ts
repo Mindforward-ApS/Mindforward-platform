@@ -1,6 +1,7 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
+import { configuredSsoProviders } from "@/server/auth/sso";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { serverEnv } from "@/lib/env";
@@ -65,6 +66,8 @@ export async function signInWithProvider(formData: FormData) {
     // From Opret konto the preview walks through the onboarding; from Log ind straight to the dashboard.
     redirect(formData.get("fra") === "opret" ? "/kom-i-gang?trin=tilgaengelighed" : (parsed.data.next ?? "/hjem"));
   }
+  // A provider without client id/secret is never offered; a stale form gets the friendly error, not a crash.
+  if (!configuredSsoProviders().includes(parsed.data.provider)) redirect("/log-ind?fejl=udbyder");
   let url: string | undefined;
   try {
     const res = await getAuth().api.signInSocial({ body: { provider: parsed.data.provider, callbackURL: callbackFor(parsed.data.next) }, headers: await headers() });

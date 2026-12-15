@@ -11,7 +11,7 @@
 // Marco 2026-12-15: lessons with a click simulation (klik/index.ts) show it instead of the checklist: the same screens
 // as the video, then "Åbn i din egen …" with the lesson's tips. Lessons without one keep the checklist.
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretRightIcon, CheckIcon, LightbulbIcon, XIcon } from "@phosphor-icons/react";
 import { useCalm } from "@/components/platform/gamification/store";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
@@ -123,7 +123,9 @@ function passes(criteria: ViewProev["criteria"], ticks: string[]) {
   return criteria.length >= 4 ? missing <= 1 : missing === 0;
 }
 
-export function LektionNy({ v }: { v: LektionView }) {
+/** `startText`: the learner chose "Læs" in onboarding or Indstillinger, so the lesson opens on the text (FEJLLISTE 16);
+ *  otherwise on the video (Marco 2026-12-12). */
+export function LektionNy({ v, startText = false }: { v: LektionView; startText?: boolean }) {
   const calm = useCalm();
   const t = useT();
   const tl = t.learn.lesson;
@@ -138,8 +140,13 @@ export function LektionNy({ v }: { v: LektionView }) {
     list.push({ kind: "done", label: tl.steps.done });
     return list;
   }, [v, tl]);
-  const [at, setAt] = useState(0);
-  const [learnMode, setLearnMode] = useState<"video" | "text">("video");
+  // Resume on the step level (FEJLLISTE 23, docs/01 § 6): with saved progress in Prøv (the click simulation or KLIK
+  // SELV answers) the lesson opens on Prøv instead of Lær.
+  const [at, setAt] = useState(() => {
+    const tryAt = steps.findIndex((s) => s.kind === "try");
+    return tryAt > 0 && (v.klikResult || Object.keys(v.choices).length > 0) ? tryAt : 0;
+  });
+  const [learnMode, setLearnMode] = useState<"video" | "text">(startText ? "text" : "video");
   const [proev, setProev] = useState<Record<number, ProevState>>({});
   // Answers saved earlier (fx the abonnement) count as done steps when the lesson opens again.
   const [klik, setKlik] = useState<Record<number, KlikState>>(() => {
@@ -166,9 +173,12 @@ export function LektionNy({ v }: { v: LektionView }) {
     return l ? localizeLesson(l, locale) : l;
   }, [v.id, locale]);
   const simBlock = sim ? v.blocks.findIndex((b) => b.kind === "klik") : -1;
-  const [simResult, setSimResult] = useState<KlikResult | null>(null);
+  const [simResult, setSimResult] = useState<KlikResult | null>(() => v.klikResult);
   const [simRun, setSimRun] = useState(0);
   const [simLine, setSimLine] = useState("");
+  // How far the click simulation is (0–1), for the time left (FEJLLISTE 29).
+  const [simFrac, setSimFrac] = useState(0);
+  const onSimProgress = useCallback((done: number, total: number) => setSimFrac(total ? done / total : 0), []);
   const card = useRef<HTMLElement>(null);
   const [sub, setSub] = useState(0);
   const step = steps[at]!;
@@ -232,7 +242,9 @@ export function LektionNy({ v }: { v: LektionView }) {
     if (step.kind === "quiz" && v.quiz.some((q, i) => !quiz.checked[i] || quiz.pick[i] !== q.correctIndex)) return tl.blocked.quizAll;
     return "";
   })();
-  const left = Math.max(1, Math.round(v.lesson.minutes * (1 - at / Math.max(1, steps.length - 1))));
+  // Time left moves within Prøv too: by task, and by step inside the click simulation (FEJLLISTE 29).
+  const within = step.kind === "try" ? (sub + (simHere ? (simResult ? 1 : simFrac) : 0)) / Math.max(1, step.is.length) : 0;
+  const left = Math.max(1, Math.round(v.lesson.minutes * (1 - (at + within) / Math.max(1, steps.length - 1))));
   const go = (d: number) => {
     // Inside Prøv, Fortsæt and Tilbage move between its tasks before leaving the step.
     if (step.kind === "try" && sub + d >= 0 && sub + d < step.is.length) return setSub(sub + d);
@@ -371,6 +383,7 @@ export function LektionNy({ v }: { v: LektionView }) {
                       toolName={v.tool.name}
                       result={simResult}
                       onLine={setSimLine}
+                      onProgress={onSimProgress}
                       line={line}
                       onRestart={() => {
                         setSimResult(null);

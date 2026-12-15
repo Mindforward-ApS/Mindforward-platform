@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LegalLinksCard } from "@/components/legal/legal-links-card";
@@ -16,6 +17,7 @@ import { avatarUrl, PREVIEW_DEMO_EMAIL } from "@/lib/avatar";
 import { subscriptionView } from "@/server/billing/view";
 import { paymentOverview } from "@/server/billing/payment-overview";
 import { billingEnabled } from "@/server/billing/enabled";
+import { getPreferences } from "@/server/lessonflow/service";
 import { Betaling } from "@/components/platform/indstillinger/Betaling";
 import { trainingRemindersEnabled } from "@/server/modules/monthly-queries";
 import { switchOrganization } from "./actions";
@@ -51,11 +53,12 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   // Saved card + recent payments (read-only from Stripe); never shown to learners in a company account.
   const canSeePayments = Boolean(active && (active.organization.type !== "BUSINESS" || active.role !== "LEARNER"));
   const billing = billingEnabled();
-  const [extra, reminders, sub, payments] = await Promise.all([
-    db().user.findUnique({ where: { id: ctx.user.id }, select: { image: true, createdAt: true, twoFactorEnabled: true } }),
+  const [extra, reminders, sub, payments, prefs] = await Promise.all([
+    db().user.findUnique({ where: { id: ctx.user.id }, select: { image: true, createdAt: true } }),
     trainingRemindersEnabled(db(), ctx.user.id),
     billing && canSeePayments && active ? subscriptionView(db(), active.organization.id).catch(() => null) : null,
     billing && canSeePayments && active ? paymentOverview(db(), active.organization.id) : null,
+    getPreferences(db(), ctx.user.id),
   ]);
   const demo = ctx.user.email === PREVIEW_DEMO_EMAIL;
   const isBusinessAdmin = Boolean(active && active.role !== "LEARNER" && active.organization.type === "BUSINESS");
@@ -74,7 +77,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
         photo={avatarUrl({ image: extra?.image, email: ctx.user.email })}
         initials={((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase()}
         memberSince={(extra?.createdAt ?? new Date()).toLocaleDateString(intlTag(await getLocale()), { month: "short", year: "numeric" })}
-        twoFactor={Boolean(extra?.twoFactorEnabled)}
+        prefs={{ learnFormat: prefs.learnFormat, readDepth: prefs.readDepth }}
+        initialDark={(await cookies()).get("mf-theme")?.value === "dark"}
         reminders={reminders}
         // Real data only (Marco 2026-12-16): no example plan or cards. While billing is off, a short note instead.
         abonnement={!billing ? { free: true } : sub ? { planName: sub.planName, statusName: sub.statusName, endDate: sub.endDate, business: sub.org.type === "BUSINESS" } : null}

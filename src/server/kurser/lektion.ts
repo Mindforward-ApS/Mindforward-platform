@@ -1,6 +1,6 @@
 import "server-only";
 import type { Help, KlikBlock, ProevBlock, QuizQuestion, SeBlock } from "@/lib/schemas/kurser";
-import { licenceOf, savedChoices, stepKey, type Licence } from "@/lib/kurser-valg";
+import { licenceOf, savedChoices, savedKlik, stepKey, type Licence } from "@/lib/kurser-valg";
 import { planLine } from "./plan-line";
 import type { Locale } from "@/lib/i18n";
 import { chosenTool, findLesson, lessonVideoFor, personal, TOOL_NAME, type Tool, type Who } from "./catalog";
@@ -52,6 +52,8 @@ export interface LektionView {
   tool: { name: string; url: string };
   /** Answers already picked in this lesson's KLIK SELV (step key → answer slug). */
   choices: Record<string, string>;
+  /** The click simulation's saved result, so it stays done after leaving the lesson (FEJLLISTE 23). */
+  klikResult: ReturnType<typeof savedKlik>;
   /** Copilot: what Sofia says without the licence, and the learner's licence answer from lesson 1.2. */
   noLicence: { text: string; licence: Licence } | null;
 }
@@ -110,6 +112,7 @@ export async function lektionView(
     videoInDanish: video.inDanish,
     tool: { name: TOOL_NAME[tool], url: TOOL_SITE[tool] },
     choices: savedChoices(l.id, items),
+    klikResult: savedKlik(l.id, items),
     noLicence: l.noLicence ? { text: l.noLicence, licence: licenceFrom(items) } : null,
   };
 }

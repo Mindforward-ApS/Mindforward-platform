@@ -29,6 +29,9 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
     const kTool = kursus(spor)!.tool;
     if (!canSeeKursus(kTool, chosen)) return <AndetForloeb chosen={chosen} other={kTool!} />;
     const done = await listFremdrift(db(), owner);
+    // The learner's own choice of format (a stored preference only; without one the video comes first).
+    const pref = await db().learnerPreference.findUnique({ where: { userId: c.user.id }, select: { learnFormat: true } });
+    const startText = pref?.learnFormat === "read";
     const locale = await getLocale();
     const tp = (await getT()).learn.pages;
     const v = await lektionView(db(), owner, { firstName: firstName(c.user.name, tp.noName), jobRole: c.membership.jobRole ?? null }, spor, lektion, done, locale);
@@ -51,7 +54,7 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
     if (exam && (nextLevel === undefined || nextLevel > exam.level) && tool) v.next = { href: exam.href, title: format(tp.examNext, { name: exam.name, tool: TOOL_NAME[tool] }), minutes: EXAM_MINUTES };
     return (
       <div data-pf-cream data-pf-dash>
-        <LektionNy key={v.id} v={v} />
+        <LektionNy key={v.id} v={v} startText={startText} />
       </div>
     );
   }
