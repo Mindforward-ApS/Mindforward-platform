@@ -3,7 +3,9 @@ import type { ReactElement } from "react";
 import type { EmailCategory } from "@/generated/prisma/enums";
 import * as billing from "./billing";
 import { InvitationEmail, invitationSubject, type InvitationVars } from "./invitation";
-import { LoginCodeEmail, loginCodeSubject, type LoginCodeVars } from "./login-code";
+import type { Locale } from "@/lib/i18n";
+import { LoginCodeEmail, loginCodeStoredSubject, loginCodeSubject, type LoginCodeVars } from "./login-code";
+import { WelcomeEmail, welcomeSubject, type WelcomeVars } from "./welcome";
 import * as orgAdmin from "./org-admin";
 import { MarketingConfirmEmail, marketingConfirmSubject, type MarketingConfirmVars } from "./marketing-confirm";
 import * as marketing from "./marketing";
@@ -15,12 +17,15 @@ interface TemplateDef<V> {
   category: EmailCategory;
   version: string;
   subject: (vars: V) => string;
+  /** Subject saved on EmailMessage when it must differ from the sent one (login code: never store the code). */
+  storedSubject?: (vars: V) => string;
   component: (vars: V) => ReactElement;
 }
 
 export const TEMPLATES = {
-  "login-code": { category: "SERVICE", version: "1", subject: loginCodeSubject, component: LoginCodeEmail } satisfies TemplateDef<LoginCodeVars>,
-  invitation: { category: "SERVICE", version: "1", subject: invitationSubject, component: InvitationEmail } satisfies TemplateDef<InvitationVars>,
+  "login-code": { category: "SERVICE", version: "2", subject: loginCodeSubject, storedSubject: loginCodeStoredSubject, component: LoginCodeEmail } satisfies TemplateDef<LoginCodeVars>,
+  invitation: { category: "SERVICE", version: "2", subject: invitationSubject, component: InvitationEmail } satisfies TemplateDef<InvitationVars>,
+  welcome: { category: "SERVICE", version: "1", subject: welcomeSubject, component: WelcomeEmail } satisfies TemplateDef<WelcomeVars>,
   // M6 — billing
   "order-confirmation": { category: "SERVICE", version: "1", subject: billing.orderConfirmationSubject, component: billing.OrderConfirmationEmail } satisfies TemplateDef<billing.OrderConfirmationVars>,
   "withdrawal-receipt": { category: "SERVICE", version: "1", subject: billing.withdrawalReceiptSubject, component: billing.WithdrawalReceiptEmail } satisfies TemplateDef<billing.WithdrawalReceiptVars>,
@@ -54,9 +59,15 @@ export type TemplateVars<K extends TemplateKey> = Parameters<(typeof TEMPLATES)[
 type CategoryOf<K extends TemplateKey> = (typeof TEMPLATES)[K]["category"];
 export type MarketingTemplateKey = { [K in TemplateKey]: CategoryOf<K> extends "MARKETING" ? K : never }[TemplateKey];
 
-export async function renderTemplate<K extends TemplateKey>(key: K, vars: TemplateVars<K>) {
+/**
+ * Renders a template in the recipient's language (templates that take `locale` use it; older ones stay Danish).
+ * `subject` is what is sent; `storedSubject` is what may be saved on EmailMessage.
+ */
+export async function renderTemplate<K extends TemplateKey>(key: K, vars: TemplateVars<K>, opts: { locale?: Locale } = {}) {
   const t = TEMPLATES[key] as unknown as TemplateDef<TemplateVars<K>>;
-  const element = t.component(vars);
+  const v = (opts.locale ? { ...vars, locale: opts.locale } : vars) as TemplateVars<K>;
+  const element = t.component(v);
   const [html, text] = await Promise.all([render(element), render(element, { plainText: true })]);
-  return { subject: t.subject(vars), html, text, category: t.category, version: t.version };
+  const subject = t.subject(v);
+  return { subject, storedSubject: t.storedSubject ? t.storedSubject(v) : subject, html, text, category: t.category, version: t.version };
 }

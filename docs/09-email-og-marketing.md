@@ -37,7 +37,7 @@ Kategori er **egenskab ved templaten** (`template.category`), ikke ved kaldet. C
 
 **Samtykketekst (v1, ikke forudafkrydset, ikke betingelse for testresultat/konto):**
 > ☐ Ja tak, Greb må sende mig tips om AI på arbejdet, nyheder om Greb og tilbud på Grebs abonnementer på email. Jeg kan altid afmelde mig med ét klik.
-(Specifik: virksomhed = Greb (Esther Gruppen ApS-selskab, navn fra config), kanal = email, kategorier = AI-læring + Grebs abonnementer. Endelig ordlyd `[JURA: verificeres]`.)
+(Specifik: virksomhed = Greb (Mindforward ApS, navn fra config), kanal = email, kategorier = AI-læring + Grebs abonnementer. Endelig ordlyd `[JURA: verificeres]`.)
 
 **Dobbelt opt-in:** `GRANTED` → SERVICE-agtig bekræftelsesmail `marketing-confirm` (ingen markedsføringsindhold; kun "Bekræft at du vil modtage mails fra Greb", knap, udløber 7 dage) → klik → `CONFIRMED`. Kun `CONFIRMED` = gyldigt. Ubekræftede GRANTED slettes efter 30 dage. Samtykke kan aldrig indhentes via email (vi sender kun bekræftelse af samtykke givet i UI).
 
@@ -75,7 +75,7 @@ Unit tests (krav): ingen MARKETING uden `CONFIRMED`; `WITHDRAWN` efter `CONFIRME
 | key | Kategori | Trigger |
 |---|---|---|
 | `magic-link` | SERVICE | login |
-| `welcome-account` | SERVICE | konto oprettet (ingen tilbud) |
+| `welcome` | SERVICE | onboarding gennemført ("Gå til dashboardet"), én gang pr. bruger via idempotensnøgle `welcome:{userId}` (ingen tilbud) |
 | `invitation` | SERVICE | admin inviterer |
 | `marketing-confirm` | SERVICE (bekræftelse) | samtykke givet |
 | `placement-result` | SERVICE | bruger beder om resultat på mail (ingen tilbud) |

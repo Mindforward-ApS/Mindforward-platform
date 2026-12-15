@@ -4,7 +4,7 @@
 > Ændres en beslutning, ændres den HER først.
 
 Arbejdstitel: **Greb** — "Få greb om AI". (Domæne ikke tjekket.) Kodenavn/repo: `greb`.
-Ejer: Marco (solo-founder). Selskab: under Esther Gruppen ApS.
+Ejer: Marco (solo-founder). Selskab: under Mindforward ApS.
 
 ## 1. Produkt
 - Webapp hvor medarbejdere lærer AI ved at **gøre ting** i en sandkasse — ingen webinarer, ingen lange videoer.

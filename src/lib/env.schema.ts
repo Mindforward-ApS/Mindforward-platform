@@ -73,7 +73,7 @@ export const serverEnvSchema = z
     // 1 = run Inngest-triggered billing jobs inline in the request (tests/e2e without the Inngest Dev Server).
     JOBS_INLINE: flag,
     SUPPORT_INBOX: optionalEmail,
-    COMPANY_LEGAL_NAME: z.preprocess((v) => (v === "" ? undefined : v), z.string().default("Mindforward (Esther Gruppen ApS)")),
+    COMPANY_LEGAL_NAME: z.preprocess((v) => (v === "" ? undefined : v), z.string().default("Mindforward ApS")),
     COMPANY_CVR: optionalString,
     COMPANY_ADDRESS: optionalString,
     // M3 — AI gateway (src/server/ai/). Model ids live ONLY here/in models.ts, never at call sites.

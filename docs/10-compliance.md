@@ -139,7 +139,7 @@ Vercel (hosting, `fra1`) · Neon (database, AWS Frankfurt) · Anthropic (LLM: sa
 | Ansvarlig brug / acceptabel brug | `/acceptabel-brug` | ingen rigtige persondata i sandkassen |
 | Om sandkassen / varemærker | `/om-sandkassen` | disclaimer, beskrivende brug af produktnavne |
 | Tilgængelighedserklæring | `/tilgaengelighed` | se §6 |
-| Kontakt + virksomhedsoplysninger | `/kontakt` | selskab (Esther Gruppen ApS-struktur), CVR, adresse, email |
+| Kontakt + virksomhedsoplysninger | `/kontakt` | selskab (Mindforward ApS), CVR, adresse, email |
 | Bot-info (indholdsmotor) | `/bot` | `docs/06-indholdsmotor.md` §2 |
 
 ## 9. Launch-gate (alle skal være ✅ før første betalende kunde)

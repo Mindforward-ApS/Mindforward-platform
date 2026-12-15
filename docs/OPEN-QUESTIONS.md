@@ -121,7 +121,7 @@
 - [ ] **WARN i assistent-/automationsformularer** viser serverens besked i stedet for modal (kun chatten har "Ret teksten"/"Det er fiktivt — fortsæt"-modalen i M3).
 
 ## M5 — Niveautest + læringsplan + leadmagnet (13. okt 2026)
-- [ ] **[JURA] Samtykketekst v1** (`content/legal/marketing-consent.v1.md`): 09 § 2-teksten er valgt som kanonisk (01 § 4.1 har en anden ordlyd); "Greb" → "Mindforward" jf. 10b. Afklar: skal selskabsnavn (Esther Gruppen ApS) stå i selve teksten, og er "tilbud på abonnementer" specifik nok? Ny ordlyd = ny versionsfil.
+- [ ] **[JURA] Samtykketekst v1** (`content/legal/marketing-consent.v1.md`): 09 § 2-teksten er valgt som kanonisk (01 § 4.1 har en anden ordlyd); "Greb" → "Mindforward" jf. 10b. Afklar: skal selskabsnavn (Mindforward ApS) stå i selve teksten, og er "tilbud på abonnementer" specifik nok? Ny ordlyd = ny versionsfil.
 - [ ] **[JURA] Juridiske sider** (`/privatliv`, `/cookies`, `/handelsbetingelser`, `/tilgaengelighed`) er pladsholdere mærket "Udkast — afventer advokatgennemgang"; teksten ligger i `src/lib/i18n/da-placement.ts`, ikke i `content/legal/` (10 § 8). Flyttes dertil med versionering, når advokaten har godkendt. Task-ruten `/handelsbetingelser` afviger fra 10 § 8 (`/vilkaar/forbruger` + `/vilkaar/virksomhed`) — én side med to afsnit indtil videre.
 - [ ] **[JURA] Cookiebanner:** kun nødvendige cookies i dag (session, cookievalg, niveautest-nøgle). Kræver det overhovedet et banner, når intet ikke-nødvendigt bruges? Banneret er bygget (10a) og gemmer valget 180 dage — bekræft varighed.
 - [ ] **[JURA] Opbevaring af anonym niveautest:** 03 siger 30 dage, 10 siger 90 dage; cookien lever 30 dage. Sletjobbet (`retention.purge-misc`) er M4/M10 — ikke bygget i M5.
