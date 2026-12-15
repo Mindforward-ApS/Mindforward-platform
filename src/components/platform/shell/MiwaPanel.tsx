@@ -77,7 +77,19 @@ export function MiwaButton() {
   // Other parts of the platform can open the chat (e.g. the dashboard): window.dispatchEvent(new Event("mf-miwa")).
   useEffect(() => {
     // An event with a question as detail (the dashboard chat card) also asks it right away.
-    const o = (e: Event) => { setOpen(true); const q = (e as CustomEvent<unknown>).detail; if (typeof q === "string" && q.trim()) sendRef.current(q); };
+    // Or the conversation so far (the dashboard's Sofia card, "Se hele svaret"): the chat continues where it left off.
+    const o = (e: Event) => {
+      setOpen(true);
+      const d = (e as CustomEvent<unknown>).detail;
+      if (typeof d === "string" && d.trim()) sendRef.current(d);
+      else if (d && typeof d === "object" && Array.isArray((d as { turns?: unknown }).turns)) {
+        const turns = (d as { turns: unknown[] }).turns.flatMap((x) => {
+          const m = x as { from?: unknown; text?: unknown };
+          return (m.from === "me" || m.from === "miwa") && typeof m.text === "string" ? [{ from: m.from, text: m.text } as Msg] : [];
+        });
+        if (turns.length) setMsgs(turns.slice(-20));
+      }
+    };
     const c = () => setOpen(false);
     window.addEventListener("mf-miwa", o); window.addEventListener("mf-miwa-close", c);
     return () => { window.removeEventListener("mf-miwa", o); window.removeEventListener("mf-miwa-close", c); };

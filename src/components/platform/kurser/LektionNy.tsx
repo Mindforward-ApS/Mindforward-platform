@@ -334,7 +334,8 @@ export function LektionNy({ v, startText = false }: { v: LektionView; startText?
               </span>
               <span className={`mt-1.5 flex items-center gap-1 truncate text-[12.5px] ${now ? "font-bold text-heading" : done ? "font-medium text-heading/75" : "text-heading/60"}`}>
                 {done && <CheckIcon size={12} weight="bold" aria-hidden />}
-                {i + 1}. {s.label}
+                {/* Phones: no number, so "Gennemført" fits at 375 px (mobile pass 2026-12-16). */}
+                <span className="max-lg:sr-only">{i + 1}. </span>{s.label}
                 <span className="sr-only">{done ? t.learn.common.stepDone : now ? t.learn.common.stepNow : ""}</span>
               </span>
             </li>

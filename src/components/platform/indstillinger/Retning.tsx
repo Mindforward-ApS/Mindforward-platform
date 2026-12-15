@@ -1,17 +1,19 @@
 "use client";
 
 // Indstillinger › Læringspræferencer › Dit forløb (Marco 2026-12-15): the tool you follow decides the only course you
-// see (plus Forstå AI). "Skift forløb" saves at once; progress in the other course is kept. Company admins also set
+// see (plus Forstå AI). Switching asks once more before it saves (FEJLLISTE 27); progress in the other course is kept. Company admins also set
 // the course new employees start with when they have not chosen one themselves.
 import { useState, useTransition } from "react";
 import { chooseOrgDefaultTrack, chooseTrack } from "@/app/(learner)/konto/actions";
 import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 
 type Track = { key: string; displayName: string };
 
 export function Retning({ tracks, current, orgDefault }: { tracks: Track[]; current: string | null; orgDefault?: { current: string | null } }) {
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
+  const [ask, setAsk] = useState<string | null>(null);
   const now = tracks.find((t) => t.key === current);
   const all = useT().pages;
   const tr = all.track;
@@ -22,8 +24,11 @@ export function Retning({ tracks, current, orgDefault }: { tracks: Track[]; curr
       const f = new FormData();
       f.set("track", key);
       await chooseTrack(f);
+      setAsk(null);
       setOpen(false);
     });
+  // The first choice saves at once; a switch from one course to another is confirmed first.
+  const choose = (key: string) => (current ? setAsk(key) : pick(key));
 
   return (
     <section className="border-t border-line" data-testid="retning" aria-labelledby="retning-heading">
@@ -48,8 +53,14 @@ export function Retning({ tracks, current, orgDefault }: { tracks: Track[]; curr
                 <span className="min-w-0 flex-1 text-[14px] font-bold text-ink">{t.displayName}</span>
                 {on ? (
                   <span className="text-[13px] font-semibold text-heading/60">{tr.now}</span>
+                ) : ask === t.key ? (
+                  <span className="flex flex-wrap items-center justify-end gap-2">
+                    <span className="text-[12.5px] text-heading/70">{format(tr.confirm, { tool: t.displayName })}</span>
+                    <button type="button" onClick={() => setAsk(null)} className="inline-flex h-9 items-center rounded-[10px] border border-[var(--pf-ebe4e0)] px-3 text-[13px] font-semibold text-heading hover:bg-[#f7f7f8]">{tr.cancel}</button>
+                    <button type="button" disabled={pending} onClick={() => pick(t.key)} data-testid={`retning-bekraeft-${t.key.toLowerCase()}`} className="inline-flex h-9 items-center rounded-[10px] px-3.5 text-[13px] font-semibold text-pf-white transition hover:brightness-105 disabled:opacity-60" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>{tr.confirmYes}</button>
+                  </span>
                 ) : (
-                  <button type="button" disabled={pending} onClick={() => pick(t.key)} data-testid={`retning-vaelg-${t.key.toLowerCase()}`} className="inline-flex h-9 items-center rounded-[10px] px-3.5 text-[13px] font-semibold text-pf-white transition hover:brightness-105 disabled:opacity-60" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>
+                  <button type="button" disabled={pending} onClick={() => choose(t.key)} data-testid={`retning-vaelg-${t.key.toLowerCase()}`} className="inline-flex h-9 items-center rounded-[10px] px-3.5 text-[13px] font-semibold text-pf-white transition hover:brightness-105 disabled:opacity-60" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>
                     {tr.pick}
                   </button>
                 )}

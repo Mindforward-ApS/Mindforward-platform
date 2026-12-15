@@ -118,7 +118,7 @@ export const en: Messages = {
     welcomeBack: "Hi, ready to get started?",
     valueTitle: "Learn AI by doing it.",
     valuePoints: [
-      "Short, practical tasks in a practice environment with a fictional company.",
+      "Short, practical exercises you do in your own AI tool.",
       "A personal plan based on a short level test.",
       "A score and feedback on every task, so you know where you stand.",
     ],
@@ -152,7 +152,7 @@ export const en: Messages = {
     // What a company admin can see about an employee (Marco 2026-11-11, docs/00 § 10i).
     adminSees: {
       title: "What your admin can see",
-      body: "Your name, how far you have come, your score and when you were last active. Never what you write in the practice environment. Your colleagues cannot see your results.",
+      body: "Your name, how far you have come, your score and when you were last active. Never what you write in the exercises. Your colleagues cannot see your results.",
     },
     roles: { OWNER: "Owner", ADMIN: "Administrator", LEARNER: "Employee" },
     switchOrg: "Switch to",
@@ -175,7 +175,7 @@ export const en: Messages = {
     },
     training: {
       title: "Training",
-      description: "Go to your modules, or practice freely in the practice environment.",
+      description: "Go to your courses, and choose the course you follow.",
       modulesHint: "Your assigned and recommended modules",
     },
     settings: {

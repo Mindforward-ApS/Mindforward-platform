@@ -32,7 +32,7 @@ export const enAdmin: Widen<typeof orgAdminMessages> = {
       dpa: "Accept the data processing agreement",
       track: "Choose a track for your employees",
       invite: "Invite your first employees",
-      tryModule: "Try a module yourself",
+      tryModule: "Try a lesson yourself",
       policy: "(Optional) Link to your own AI policy",
     },
     done: "Done",

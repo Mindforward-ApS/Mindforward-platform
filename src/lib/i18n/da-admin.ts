@@ -30,7 +30,7 @@ export const orgAdminMessages = {
       dpa: "Accepter databehandleraftalen",
       track: "Vælg spor for medarbejderne",
       invite: "Invitér de første medarbejdere",
-      tryModule: "Prøv selv et modul",
+      tryModule: "Prøv selv en lektion",
       policy: "(Valgfrit) Link til jeres egen AI-politik",
     },
     done: "Færdig",

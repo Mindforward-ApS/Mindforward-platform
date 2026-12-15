@@ -5,6 +5,7 @@ import type { LearnFormat, ReadDepth } from "@/lib/lesson-flow";
 import { levelProgress } from "@/server/gamification/config";
 import { prismaFacts } from "@/server/gamification/store";
 import { workdayStreak } from "@/server/gamification/badge-rules";
+import { SANDBOX_ONLY_BADGES } from "@/server/gamification/catalog";
 
 // The learner's preferences (how they like to learn, accessibility) and the gamification HUD numbers. The old four-step
 // lesson flow on the Greb courses in the database is gone (Marco 2026-12-16): lessons live in content/kurser now.
@@ -49,7 +50,7 @@ async function getHudUncached(db: PrismaClient, userId: string): Promise<HudData
     facts.totalXp(),
     facts.activityDays(),
     db.userBadge.count({ where: { userId, badge: { active: true } } }),
-    db.badge.count({ where: { active: true, hidden: false } }),
+    db.badge.count({ where: { active: true, hidden: false, id: { notIn: [...SANDBOX_ONLY_BADGES] } } }),
   ]);
   const { level, next, pct } = levelProgress(xp);
   return { xp, level: { nr: level.nr, title: level.title }, next: next ? { title: next.title, minXp: next.minXp } : null, pct, streak: workdayStreak(days, facts.today()), badges: { unlocked, total } };

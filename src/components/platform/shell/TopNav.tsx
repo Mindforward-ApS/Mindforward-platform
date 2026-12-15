@@ -132,7 +132,7 @@ function MenuPrefs({ initialDark, gami }: { initialDark: boolean; gami: boolean 
       <Seg label={t.theme} options={[{ t: t.light, on: !dark, onClick: () => setDark(false) }, { t: t.dark, on: dark, onClick: () => setDark(true) }]} />
       <Seg label={t.language} options={[{ t: "DA", on: lang.locale === "da", onClick: () => lang.choose("da") }, { t: "EN", on: lang.locale === "en", onClick: () => lang.choose("en") }]} />
       {gami && <button type="button" role="switch" aria-checked={!off} onClick={toggle} className="flex items-center justify-between gap-3 rounded-[10px] px-3 py-2 text-left hover:bg-[#141416]/[0.05]">
-        <span className="leading-tight"><span className="block text-[13.5px] font-medium text-[#141416]/85">{t.gamification}</span><span className="block text-[11.5px] text-[#141416]/50">{t.gamificationHint}</span></span>
+        <span className="leading-tight"><span className="block text-[13.5px] font-medium text-[#141416]/85">{t.gamification}</span><span className="block text-[11.5px] text-[#141416]/50 max-lg:text-[13px]">{t.gamificationHint}</span></span>
         <span className={`relative h-6 w-10 shrink-0 rounded-full transition ${off ? "bg-[#141416]/15" : ""}`} style={off ? undefined : { background: ORANGE }}><span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left] ${off ? "left-0.5" : "left-[18px]"}`} /></span>
       </button>}
     </div>
@@ -189,7 +189,7 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
               {user.photo ? <img src={user.photo} alt="" className="size-9 rounded-full object-cover ring-2 ring-[#e6e6e9]" /> : <span className="grid size-9 place-items-center rounded-full bg-[#141416]/[0.08] text-[12px] font-semibold">{user.initials}</span>}
             </button>
             <Menu open={me} onClose={() => setMe(false)} tour="profil-menu" className="right-0 w-[260px]">
-              <div className="px-3 pb-2 pt-1.5 leading-tight"><b className="block truncate text-[14px]">{user.name}</b><span className="text-[12px] text-[#141416]/55">{user.role}</span></div>
+              <div className="px-3 pb-2 pt-1.5 leading-tight"><b className="block truncate text-[14px] max-lg:text-[15px]">{user.name}</b><span className="text-[12px] text-[#141416]/55 max-lg:text-[13.5px]">{user.role}</span></div>
               <div className="my-1 h-px bg-[#141416]/[0.06]" />
               {/* Indstillinger lives in the sidebar now (Marco 2026-12-07); Hjælp stays here too. */}
               <MenuLink i={ACCOUNT[1]!} onClick={() => setMe(false)} />

@@ -57,3 +57,8 @@ export const BADGE_CATALOG: readonly CatalogBadge[] = [
   { id: "ambassadoer", name: "Ambassadør", description: "Inviter en kollega, der gennemfører sin første lektion.", icon: "Megaphone", tier: "RARE", active: false, isNew: true },
   { id: "miwas-hemmelighed", name: "Sofias hemmelighed", description: "Det er en hemmelighed.", icon: "Sparkle", tier: "RARE", hidden: true, active: false, isNew: true },
 ];
+
+/** Badges that could only be earned in the Øvemiljø (retired by Marco 14/12 2026, docs/00 § 10n). Their rules stay, but
+ *  every badge query in the app filters them out, so they are neither shown nor unlocked (no reseed needed). */
+export const SANDBOX_ONLY_BADGES: readonly string[] = ["foerste-forbindelse", "automatoer", "foerste-prompt"];
+

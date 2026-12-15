@@ -203,7 +203,8 @@ export async function orgOverview(db: PrismaClient, organizationId: string, acto
     db.certificate.count({ where: certificatesVisibleIn(organizationId) }),
     db.trackEnrollment.count({ where: { organizationId, active: true } }),
     db.invitation.count({ where: { organizationId } }),
-    db.attempt.count({ where: { organizationId, userId: actorUserId } }),
+    // "Prøv selv": a lesson in the new courses (the old module attempts are never made any more, 2026-12-16).
+    db.kursusFremdrift.count({ where: { organizationId, userId: actorUserId, NOT: [{ itemId: { startsWith: "skip:" } }, { itemId: { startsWith: "brugt:" } }] } }),
   ]);
   return assertAdminSafe({
     organization: { name: org.name, seatLimit: org.seatLimit, dpaAcceptedAt: org.dpaAcceptedAt, dpaVersion: org.dpaVersion, aiPolicyUrl: org.aiPolicyUrl, hasDefaultTrack: org.defaultTrackId !== null },
