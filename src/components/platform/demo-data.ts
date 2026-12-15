@@ -63,8 +63,3 @@ export const threads: Thread[] = [
     { me: true, text: "Selvfølgelig, del løs.", time: "Fre 11:50" },
   ] },
 ];
-
-
-/** Example streak (Marco 2026-12-01: Dashboard and Præstationer must show the same number). Used while the learner has
- *  no real activity yet: three days in a row, Monday to Wednesday of this week. */
-export const demoStreak = { streak: 3, week: [true, true, true, false, false, false, false] };

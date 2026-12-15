@@ -28,7 +28,7 @@ const STAGE =
 /** The "all" filter; the other filters are course titles. */
 const ALL = "Alle";
 
-export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool | null }) {
+export function KurserNy({ kurser, tool, learning }: { kurser: KursusSummary[]; tool: Tool | null; learning: { days: Record<string, number>; today: string } }) {
   const done = useGennemfoert();
   const t = useT();
   const tc = t.learn.courses;
@@ -130,7 +130,7 @@ export function KurserNy({ kurser, tool }: { kurser: KursusSummary[]; tool: Tool
           <div className="rounded-[10px]" style={{ background: STAGE }} />
         )}
         <div data-tour="ku-tid" className="min-h-0 min-w-0">
-          <Laeringstid />
+          <Laeringstid days={learning.days} today={learning.today} />
         </div>
       </section>
 

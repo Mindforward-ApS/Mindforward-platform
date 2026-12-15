@@ -5,16 +5,18 @@ import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { chosenTool, summary, visibleKurser } from "@/server/kurser/catalog";
 import { getLocale } from "@/server/i18n/locale";
+import { learningTime } from "@/server/kurser/oversigt";
 
 // Kurser (Marco 2026-12-09): de nye kurser fra Nicholas' lektionsskabelon. Forstå AI for alle, og kun kurset til det
 // værktøj, man har valgt (ChatGPT, Claude eller Copilot). Valget kan skiftes på siden.
 
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/forloeb");
-  const tool = await chosenTool(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId });
+  const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
+  const [tool, learning] = await Promise.all([chosenTool(db(), owner), learningTime(db(), owner)]);
   return (
     <div data-pf-cream>
-      <KurserNy key={tool ?? "ingen"} tool={tool} kurser={visibleKurser(tool, (await getLocale())).map(summary)} />
+      <KurserNy key={tool ?? "ingen"} tool={tool} learning={learning} kurser={visibleKurser(tool, (await getLocale())).map(summary)} />
     </div>
   );
 }

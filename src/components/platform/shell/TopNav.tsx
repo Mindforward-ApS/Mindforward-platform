@@ -45,16 +45,6 @@ const ACCOUNT: Item[] = [
   { href: "/hjaelp", label: "help", Icon: QuestionIcon },
 ];
 
-// Latest notifications (example content until there is a notifications backend). The text is t.app.notes[i].
-const NOTES = [
-  // Marco 2026-12-14: no links to the retired "Byg en app" course. Kurser always shows the learner's own next lesson.
-  { href: "/forloeb", nyt: true },
-  { href: "/forloeb/forstaa-ai/1-1", nyt: true },
-  { href: "/praestationer", nyt: true },
-  { href: "/playbook/prompts?vis=alle#klage", nyt: false },
-  { href: "/forloeb", nyt: false },
-];
-
 const hit = (path: string, i: Item) => [i.href, ...(i.also ?? [])].some((p) => path === p || path.startsWith(`${p}/`));
 
 function Menu({ open, onClose, children, className = "", tour }: { open: boolean; onClose: () => void; children: ReactNode; className?: string; tour?: string }) {
@@ -159,7 +149,6 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false); // search field focused: results drop down under it
   const [bell, setBell] = useState(false);
-  const [unread, setUnread] = useState(NOTES.filter((n) => n.nyt).length);
   // The guided tour opens the profile menu to show what is inside it.
   useEffect(() => { const f = (e: Event) => setMe((e as CustomEvent<boolean>).detail); window.addEventListener("mf-tour-menu", f); return () => window.removeEventListener("mf-tour-menu", f); }, []);
   // The tour shows the top bar in action: the search field and the notifications.
@@ -183,23 +172,15 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
       <div className="ml-auto flex shrink-0 items-center gap-3">
         <MiwaButton />
         {/* Streak moved to the dashboard as its own card (Marco 2026-12-07); not in the top bar any more. */}
-        {/* Notifications (Marco 2026-12-02): the bell drops down the latest ones right under it. Example content. */}
+        {/* Notifications (Marco 2026-12-02): the bell drops down under it. No notifications backend yet, so it is empty
+            and has no unread dot (Marco 2026-12-15: no example content for real users). */}
         <div className="relative">
-          <button type="button" data-tour="notif" onClick={() => { setBell((o) => !o); setUnread(0); }} aria-expanded={bell} aria-label={unread ? format(tn.notificationsNew, { n: unread }) : tn.notifications} className={`relative grid size-10 place-items-center rounded-full ${bell ? "bg-[#141416]/[0.06]" : "hover:bg-[#141416]/[0.06]"}`}>
-            <BellIcon size={27} />{unread > 0 && <span className="absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-pf-white" style={{ background: ORANGE }} />}
+          <button type="button" data-tour="notif" onClick={() => setBell((o) => !o)} aria-expanded={bell} aria-label={tn.notifications} className={`relative grid size-10 place-items-center rounded-full ${bell ? "bg-[#141416]/[0.06]" : "hover:bg-[#141416]/[0.06]"}`}>
+            <BellIcon size={27} />
           </button>
           <Menu open={bell} onClose={() => setBell(false)} tour="notif-menu" className="right-0 w-[360px]">
-            <div className="flex items-center justify-between px-3 pb-1.5 pt-1"><b className="text-[14px]">{tn.notifications}</b><span className="text-[12px] text-[#141416]/50">{tn.latest}</span></div>
-            <ul className="flex flex-col">
-              {NOTES.map((n, k) => (
-                <li key={k}>
-                  <Link href={n.href} onClick={() => setBell(false)} className="flex gap-3 rounded-[10px] px-3 py-2.5 hover:bg-[#141416]/[0.05]">
-                    <span className={`mt-1.5 size-2 shrink-0 rounded-full ${n.nyt ? "bg-[#141416]/70" : "bg-transparent"}`} />
-                    <span className="min-w-0 flex-1 leading-snug"><span className="block text-[13.5px] text-[#141416]">{t.app.notes[k as 0].text}</span><span className="mt-0.5 block text-[12px] text-[#141416]/50">{t.app.notes[k as 0].when}</span></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="px-3 pb-1.5 pt-1"><b className="text-[14px]">{tn.notifications}</b></div>
+            <p className="px-3 pb-3 pt-1 text-[13.5px] text-[#141416]/60">{tn.noNotifications}</p>
           </Menu>
         </div>
         {user && (

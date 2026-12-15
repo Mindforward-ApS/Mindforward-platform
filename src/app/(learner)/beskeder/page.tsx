@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import { Beskeder } from "@/components/platform/beskeder/Beskeder";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
@@ -10,8 +12,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Beskeder = the community's "Direkte beskeder" (Marco 2026-12-01). Example threads until there is a messages
-// backend. Signed-in members only, like every app page.
+// backend. Signed-in members only, like every app page. Hidden with the community, so real users never see the example
+// threads (Marco 2026-12-15).
 async function Content() {
+  if (!COMMUNITY_ENABLED) redirect("/hjem");
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/beskeder");
   return <Beskeder />;
 }

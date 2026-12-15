@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useT } from "@/components/i18n/I18nProvider";
 
-// "Til dig" on the dashboard (Marco 2026-12-10, replaces I dag): one card with a calm list of what needs you now, a
-// skub from the leader, the week's goal, a missed exercise. Text rows, no decorative icons; an orange dot marks what is
-// new. Example content until skub and the week goal run on real data. The bell in the top bar stays as it is.
-// The card takes the free height in the column and shows only the rows that fit whole (no row is cut in half); the spare height is shared out between the rows.
+// "Til dig" on the dashboard (Marco 2026-12-10, replaces I dag): one card with a calm list of what needs you now. Text
+// rows, no decorative icons; a dot marks what is new. Only real rows (Marco 2026-12-15): the next lesson and an exam
+// that is ready. With nothing to show, the card says you are up to date.
+// The card takes the free height in the column and shows only the rows that fit whole (no row is cut in half); with three
+// or more rows the spare height is shared out between them, fewer rows sit at the top.
 
 export interface TilDigRow {
   key: string;
@@ -20,7 +21,7 @@ export interface TilDigRow {
   isNew?: boolean;
 }
 
-export function TilDig({ rows: all, max = 4, children }: { rows: TilDigRow[]; max?: number; children?: ReactNode }) {
+export function TilDig({ rows: all, max = 4, empty, children }: { rows: TilDigRow[]; max?: number; empty?: ReactNode; children?: ReactNode }) {
   // At most `max` messages (Marco 2026-12-10: four).
   const rows = all.slice(0, max);
   const isNew = useT().app.forYou.isNew;
@@ -44,7 +45,8 @@ export function TilDig({ rows: all, max = 4, children }: { rows: TilDigRow[]; ma
   }, [rows.length]);
   return (
     <div data-tour="til-dig" className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white">
-      <ul ref={list} className="relative flex min-h-0 flex-1 flex-col overflow-hidden px-3.5">
+      {rows.length === 0 && empty && <div className="px-3.5 py-3">{empty}</div>}
+      {rows.length > 0 && <ul ref={list} className="relative flex min-h-0 flex-1 flex-col overflow-hidden px-3.5">
         {rows.map((r, i) => {
           const body = (
             <>
@@ -64,7 +66,7 @@ export function TilDig({ rows: all, max = 4, children }: { rows: TilDigRow[]; ma
             </>
           );
           return (
-            <li key={r.key} hidden={i >= fit} className="flex shrink-0 grow border-t border-[#141416]/[0.06] first:border-0 [&[hidden]]:hidden">
+            <li key={r.key} hidden={i >= fit} className={`flex shrink-0 border-t ${rows.length >= 3 ? "grow" : ""} border-[#141416]/[0.06] first:border-0 [&[hidden]]:hidden`}>
               {r.href ? (
                 <Link href={r.href} className="-mx-2 flex flex-1 items-center gap-3 rounded-[6px] px-2 py-3 transition hover:bg-[#f7f7f8]">{body}</Link>
               ) : (
@@ -73,7 +75,7 @@ export function TilDig({ rows: all, max = 4, children }: { rows: TilDigRow[]; ma
             </li>
           );
         })}
-      </ul>
+      </ul>}
       {children}
     </div>
   );
