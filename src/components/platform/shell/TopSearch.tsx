@@ -5,7 +5,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
-import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import { CATEGORIES, categoryText, playFor, PLAYS } from "@/components/platform/playbook/data";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
 import type { Locale, Messages } from "@/lib/i18n";
@@ -24,7 +23,7 @@ const PAGES: { key: keyof Messages["app"]["nav"]; href: string }[] = [
 ];
 const allHits = (t: Messages, locale: Locale): Hit[] => [
   ...PAGES.map((p) => ({ t: t.app.nav[p.key], sub: t.app.search.page, href: p.href })),
-  ...LAB_KURSER.map((k) => ({ t: t.learn.lab[k.slug as keyof Messages["learn"]["lab"]]?.t ?? k.t, sub: k.locked ? t.app.search.courseLocked : t.app.search.course, href: k.locked ? "/forloeb" : k.href })),
+  // No example courses (Marco 2026-12-15): the learner's own courses are found through Kurser.
   // Only kinds that still have a Playbook category (Kilder became AI-nyheder, Marco 2026-12-12).
   ...PLAYS.flatMap((p) => {
     const c = CATEGORIES.find((x) => x.kind === p.kind);

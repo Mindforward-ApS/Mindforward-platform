@@ -3,7 +3,7 @@
 // "Mød Sofia" on the dashboard (Marco 2026-12-06): dark card with the headline, Sofia waving on the right and a glass
 // input bar at the bottom. Sofia answers right in the card, in the space between the headline and the input bar. She is
 // a small helper: short questions, how far you are, and she sends you on to other pages with a button.
-// No AI yet: replies are picked by keywords from the learner's own course data (example courses for now).
+// No AI yet: replies are picked by keywords from the learner's own course data (real progress and learning time).
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -33,14 +33,14 @@ function reply(q: string, k: SofiaKontekst, t: Messages): Reply {
   const ts = t.app.sofia, nav = t.app.nav;
   const s = q.toLowerCase();
   const has = (src: string) => new RegExp(src).test(s);
-  const pct = Math.round((k.done / k.total) * 100);
+  const pct = k.total ? Math.round((k.done / k.total) * 100) : 0;
   // Progress only means something with a next step (Marco 2026-12-10: "Du er 0% inde" is useless).
   if (has(ts.match.progress))
     return k.done === 0
       ? { text: ts.ready, go: { label: t.app.common.start, href: k.nextHref } }
       : { text: format(ts.progress, { done: k.done, total: k.total, cheer: pct >= 50 ? ts.cheerHigh : ts.cheerLow }), go: { label: t.app.common.continue, href: k.nextHref } };
   if (has(ts.match.next)) return { text: k.nextTitle ? format(ts.next, { title: k.nextTitle }) : ts.nextFallback, go: { label: t.app.common.start, href: k.nextHref } };
-  if (has(ts.match.time)) return { text: format(ts.time, { time: formatDuration(t, k.weekMinutes) }) };
+  if (has(ts.match.time)) return { text: k.weekMinutes ? format(ts.time, { time: formatDuration(t, k.weekMinutes) }) : ts.timeNone };
   const page = PAGES.find((p) => ts.pages[p.key].words.split("|").some((w) => s.includes(w)));
   if (page) return { text: ts.pages[page.key].text, go: { label: nav[page.key], href: page.href } };
   if (has(ts.match.greeting)) return { text: ts.hello };

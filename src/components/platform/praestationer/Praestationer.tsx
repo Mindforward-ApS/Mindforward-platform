@@ -2,26 +2,23 @@
 
 // Præstationer (Marco 2026-11-30, his own design): a brown profile banner with level emblem and points, then three rows
 // of fixed cards: overall progress / numbers / next goal, your forløb and recent milestones on the left, all badges in one tall card on the right.
-// Real: streak and lessons done (when there are any). Example: points, place and badges match the rest of the platform
-// (sidebar level card, leaderboard, LAB_KURSER). The page never scrolls.
+// Everything is the learner's real data (Marco 2026-12-15): progress in their courses, the latest finished lessons and
+// passed exams, badges and XP level. The page never scrolls.
 import Link from "next/link";
 import { useId, type ComponentType } from "react";
 import { ArrowRightIcon, LockSimpleIcon, RocketLaunchIcon, type IconProps } from "@phosphor-icons/react";
-import { demoStreak } from "@/components/platform/demo-data";
-import { LAB_KURSER } from "@/components/platform/kurser/lab-kurser";
 import type { ReactNode } from "react";
 import { CertifikatBoks } from "@/components/platform/kurser/CertifikatBoks";
 import type { KursusSummary } from "@/server/kurser/catalog";
-import { BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
+import type { PraestationerKurser } from "@/server/kurser/oversigt";
 import { HexBadge as SharedHexBadge, toneFor } from "@/components/platform/gamification/HexBadge";
 import { badgeText, levelName } from "@/components/platform/gamification/names";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
 import { format, intlTag } from "@/lib/i18n";
 
 export interface PraestationerData {
-  streak: number;
-  week: boolean[];
-  lessonsDone: number;
+  /** Real progress in the visible courses and the latest finished lessons / passed exams (src/server/kurser/oversigt.ts). */
+  progress: PraestationerKurser;
   /** Gamification v1 (2026-12-06): the real badges (shared hex look) and XP level. */
   badges: { id: string; name: string; icon: string; tier: "COMMON" | "RARE"; unlocked: boolean }[];
   /** null in companies: no XP in B2B (00 § 10k). */
@@ -33,7 +30,6 @@ const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BOX = "rounded-[10px] border border-[#ececef] bg-pf-white";
 
 // Level and XP come from gamification v1 (src/server/gamification/config.ts); the badges from the badge table.
-const EXERCISES = { done: 9, total: 12 };
 type Icon = ComponentType<IconProps>;
 type Tone = "fire" | "ember" | "lock";
 
@@ -106,26 +102,20 @@ function Head({ t, more, href }: { t: string; more?: string; href?: string }) {
 export function Praestationer({ data, kurser, certs }: { data: PraestationerData; kurser: KursusSummary[]; certs: Record<string, ReactNode> }) {
   const t = useT();
   const ta = t.app.achievements;
-  const nf = new Intl.NumberFormat(intlTag(useLocale()));
-  const place = [...BOARD].sort((a, b) => b.points - a.points).findIndex((p) => p.name === ME) + 1;
-  const modulesTotal = LAB_KURSER.reduce((s, k) => s + k.total, 0);
-  const modulesDone = data.lessonsDone || LAB_KURSER.reduce((s, k) => s + k.done, 0);
-  const started = LAB_KURSER.filter((k) => k.done > 0).length;
-  // Real streak when there is one, otherwise the same example as the Dashboard.
-  const { streak } = data.streak ? data : demoStreak;
+  const locale = useLocale();
+  const nf = new Intl.NumberFormat(intlTag(locale));
+  const pr = data.progress;
+  const day = new Intl.DateTimeFormat(intlTag(locale), { day: "numeric", month: "short", timeZone: "Europe/Copenhagen" });
   const earned = data.badges.filter((b) => b.unlocked).length;
   const nextPct = data.xp?.pct ?? 0;
   const bars = [
-    { t: ta.started, v: started, of: LAB_KURSER.length },
-    { t: ta.modules, v: modulesDone, of: modulesTotal },
-    { t: ta.exercises, v: EXERCISES.done, of: EXERCISES.total },
+    { t: ta.started, v: pr.courses.started, of: pr.courses.of },
+    { t: ta.modules, v: pr.modules.done, of: pr.modules.of },
+    { t: ta.lessons, v: pr.lessons.done, of: pr.lessons.of },
   ];
-  const overall = Math.round(bars.reduce((s, b) => s + b.v / b.of, 0) / bars.length * 100);
-  const recent = [
-    { t: ta.recentBadge, s: format(ta.recentBadgeSub, { place }), when: ta.recentBadgeWhen },
-    { t: ta.recentModule, s: format(ta.recentModuleSub, { course: t.learn.lab[LAB_KURSER[0].slug as keyof typeof t.learn.lab]?.t ?? LAB_KURSER[0].t, n: LAB_KURSER[0].done }), when: ta.recentModuleWhen },
-    { t: ta.recentStreak, s: format(streak === 1 ? ta.recentStreakSubOne : ta.recentStreakSub, { n: streak }), when: ta.recentStreakWhen },
-  ];
+  const share = (v: number, of: number) => (of ? v / of : 0);
+  const overall = Math.round(bars.reduce((s, b) => s + share(b.v, b.of), 0) / bars.length * 100);
+  const recent = pr.recent.map((r) => ({ t: r.kind === "exam" ? ta.recentExam : ta.recentLesson, s: `${r.title} · ${r.sub}`, when: day.format(new Date(r.at)) }));
 
   // Same system as the dashboard (Marco 2026-12-06: "ustruktureret"): light grey page, every block a white card with
   // its heading above it in one size, and 20px between all blocks. Content is unchanged.
@@ -143,7 +133,7 @@ export function Praestationer({ data, kurser, certs }: { data: PraestationerData
           <ul className="flex min-w-0 flex-1 flex-col">
             {bars.map(({ t: label, v, of }) => (
               <li key={label} className="flex flex-1 items-center gap-3.5 border-t border-[#f0f0f2] first:border-0">
-                <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-semibold">{label}</b><span className="block truncate text-[12.5px] text-heading/65">{format(ta.pctDone, { p: Math.round((v / of) * 100) })}</span></span>
+                <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-semibold">{label}</b><span className="block truncate text-[12.5px] text-heading/65">{format(ta.pctDone, { p: Math.round(share(v, of) * 100) })}</span></span>
                 <span className="shrink-0 text-[13px] font-semibold tabular-nums">{format(ta.of, { v, total: of })}</span>
               </li>
             ))}
@@ -179,8 +169,9 @@ export function Praestationer({ data, kurser, certs }: { data: PraestationerData
         <section className="flex min-h-0 flex-1 flex-col">
           <Head t={ta.recentTitle} />
           <ul className={`${BOX} mt-[clamp(8px,1.4vh,14px)] flex min-h-0 flex-1 flex-col overflow-y-auto px-5 [scrollbar-width:none]`}>
-            {recent.map(({ t: label, s, when }) => (
-              <li key={label} className="flex min-h-[48px] flex-1 items-center gap-3.5 border-t border-[#f0f0f2] first:border-0">
+            {recent.length === 0 && <li className="flex flex-1 items-center py-4 text-[13.5px] text-heading/65">{ta.recentEmpty}</li>}
+            {recent.map(({ t: label, s, when }, i) => (
+              <li key={i} className={`flex min-h-[48px] items-center ${recent.length >= 3 ? "flex-1" : "py-3"} gap-3.5 border-t border-[#f0f0f2] first:border-0`}>
                 <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{label}</b><span className="block truncate text-[12.5px] text-heading/65">{s}</span></span>
                 <span className="shrink-0 text-[12px] text-heading/60">{when}</span>
               </li>
