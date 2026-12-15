@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRightIcon, CheckIcon, ClockIcon, LockSimpleIcon, ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
+import { getT } from "@/server/i18n/locale";
 
 // First-login information for B2B employees (docs/10 § 1.6): what the admin can see, cannot see, retention, links.
 // Platform look (Marco 2026-12-11).
@@ -14,7 +15,7 @@ const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/konto/data-info");
-  const t = getMessages().orgAdmin.firstLogin;
+  const t = (await getT()).orgAdmin.firstLogin;
   const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.membership.organizationId }, select: { name: true } });
   return (
     <div className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading">

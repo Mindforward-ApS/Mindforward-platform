@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { getMessages } from "@/lib/i18n";
+
 import { gateway, GatewayError } from "@/server/ai/gateway";
 import { requireUser } from "@/server/auth/authz";
 import { DemoError, prepareDemoRun } from "@/server/connectors/demo";
@@ -9,6 +9,7 @@ import { db } from "@/server/db";
 import { logger } from "@/server/observability/logger";
 import { errorResponse, json, ownerOf } from "@/server/sandbox/http";
 import { loadOwnSession } from "@/server/sandbox/service";
+import { getT } from "@/server/i18n/locale";
 
 // POST /api/sandbox/{sessionId}/connector-demo — a practice connector ("Prøv") inside the øvemiljø, on example data.
 // Same gates as /api/connectors/demo (paid/trial, 10/hour, prompt length, PII, budget); the connector is shown under
@@ -23,7 +24,7 @@ const bodySchema = z.strictObject({
 const sse = (event: string, data: unknown) => `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
 
 export async function POST(req: Request, ctx: RouteContext<"/api/sandbox/[sessionId]/connector-demo">) {
-  const t = getMessages().profile.demo.errors;
+  const t = (await getT()).profile.demo.errors;
   try {
     const auth = await requireUser();
     const owner = await ownerOf(auth);
@@ -41,7 +42,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/sandbox/[sessio
         demoId: parsed.data.demoId,
         prompt: parsed.data.prompt,
         platform,
-        connectorLabel: getMessages().sandbox.practice.kinds[parsed.data.kind],
+        connectorLabel: (await getT()).sandbox.practice.kinds[parsed.data.kind],
       });
     } catch (err) {
       if (err instanceof DemoError) return json({ error: err.code, message: t[err.code] }, err.status, err.retryAfter ? { "Retry-After": String(err.retryAfter) } : {});

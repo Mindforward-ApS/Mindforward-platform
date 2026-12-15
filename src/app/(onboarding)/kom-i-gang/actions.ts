@@ -6,7 +6,7 @@ import { z } from "zod";
 import type { FormState } from "@/components/admin/action-form";
 import { PERSONAL_PLAN_CHOICES, START_PATHS, TEAM_SIZE_BANDS } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
-import { getMessages } from "@/lib/i18n";
+
 import { orgAdminErrorMessage } from "@/server/admin/context";
 import { requireActiveMembership, requireUser } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
@@ -27,6 +27,7 @@ import {
 import { createJoinLink, inviteByEmail } from "@/server/orgs/invitations";
 import { savePreferences } from "@/server/lessonflow/service";
 import { findStilling } from "@/lib/stillinger";
+import { getT } from "@/server/i18n/locale";
 
 // Onboarding steps after sign-in (approved preview, Marco 11 Nov 2026). Every action authenticates first and
 // writes only to the caller's own membership (organization from the session, never from the form).
@@ -43,7 +44,7 @@ const membershipInput = z.object({ plan: z.enum(PERSONAL_PLAN_CHOICES), friendEm
 
 export async function saveMembership(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const { owner } = await member();
-  const t = getMessages().onboarding.membership.errors;
+  const t = (await getT()).onboarding.membership.errors;
   const parsed = membershipInput.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues.some((i) => i.path[0] === "plan") ? t.choose : formData.get("plan") === "FRIEND" ? t.friendEmail : t.studentEmail };
   const { plan, friendEmail, studentEmail } = parsed.data;
@@ -53,7 +54,7 @@ export async function saveMembership(_prev: FormState | null, formData: FormData
     // TODO(billing): FRIEND and STUDENT have no Stripe price yet — the choice is recorded only (see docs/OPEN-QUESTIONS.md).
     await savePersonalPlan(db(), owner, { plan, friendEmail: friendEmail ?? null, studentEmail: studentEmail ?? null });
   } catch (err) {
-    if (err instanceof OnboardingError) return { error: getMessages().onboarding.signup.errors.generic };
+    if (err instanceof OnboardingError) return { error: (await getT()).onboarding.signup.errors.generic };
     throw err;
   }
   redirect("/kom-i-gang?trin=job");
@@ -65,7 +66,7 @@ const companyInput = z.object({ name: z.string().trim().min(2).max(120), band: z
 export async function saveCompanyStep(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const ctx = await requireUser();
   const parsed = companyInput.safeParse({ name: formData.get("name"), band: formData.get("band") });
-  if (!parsed.success) return { error: getMessages().onboarding.company.errors.invalid };
+  if (!parsed.success) return { error: (await getT()).onboarding.company.errors.invalid };
   // TODO(billing): SIZE_10_PLUS (volume tiers) and ENTERPRISE (over 25, kontakt os) have no Stripe price/flow yet — recorded only.
   await saveCompany(db(), { userId: ctx.user.id, sessionId: ctx.session.id, activeOrganizationId: ctx.session.activeOrganizationId, name: parsed.data.name, band: parsed.data.band });
   redirect("/kom-i-gang?trin=inviter");
@@ -96,7 +97,7 @@ export async function inviteTeam(_prev: FormState | null, formData: FormData): P
     const message = orgAdminErrorMessage(err);
     if (message) return { error: message };
     logger.warn("onboarding.invite_failed", { err });
-    return { error: getMessages().orgAdmin.errors.generic };
+    return { error: (await getT()).orgAdmin.errors.generic };
   }
   redirect("/kom-i-gang?trin=job");
 }
@@ -106,9 +107,9 @@ export async function makeInviteLink(_prev: FormState | null): Promise<FormState
   const { scope } = await teamAdmin();
   try {
     const token = await createJoinLink(db(), scope);
-    return { ok: getMessages().orgAdmin.link.created, detail: `${serverEnv().APP_URL}/deltag/${token}` };
+    return { ok: (await getT()).orgAdmin.link.created, detail: `${serverEnv().APP_URL}/deltag/${token}` };
   } catch (err) {
-    return { error: orgAdminErrorMessage(err) ?? getMessages().orgAdmin.errors.generic };
+    return { error: orgAdminErrorMessage(err) ?? (await getT()).orgAdmin.errors.generic };
   }
 }
 
@@ -127,7 +128,7 @@ export async function saveAccessibility(_prev: FormState | null, formData: FormD
 export async function saveJob(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const { owner } = await member();
   const stilling = findStilling(z.string().max(120).catch("").parse(formData.get("stilling") ?? ""));
-  if (!stilling) return { error: "Vælg din branche og din stilling." };
+  if (!stilling) return { error: (await getT()).practice.onboardingPage.errors.job };
   await db().onboardingProfile.upsert({
     where: { organizationId_userId: owner },
     create: { ...owner, brancheSlug: stilling.branche.slug, stillingSlug: stilling.slug },
@@ -142,7 +143,7 @@ const learnInput = z.object({ format: z.enum(["read", "listen"]), depth: z.enum(
 export async function saveLearning(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const ctx = await requireUser();
   const parsed = learnInput.safeParse({ format: formData.get("format"), depth: formData.get("depth") });
-  if (!parsed.success) return { error: "Vælg, hvordan du vil lære, og hvor meget du vil læse ad gangen." };
+  if (!parsed.success) return { error: (await getT()).practice.onboardingPage.errors.learn };
   await savePreferences(db(), ctx.user.id, { learnFormat: parsed.data.format, readDepth: parsed.data.depth });
   redirect("/kom-i-gang?trin=plan");
 }
@@ -150,7 +151,7 @@ export async function saveLearning(_prev: FormState | null, formData: FormData):
 export async function saveStart(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const { owner } = await member();
   const path = z.enum(START_PATHS).safeParse(formData.get("path"));
-  if (!path.success) return { error: getMessages().onboarding.start.errors.choose };
+  if (!path.success) return { error: (await getT()).onboarding.start.errors.choose };
   await saveStartPath(db(), owner, path.data);
   redirect("/kom-i-gang?trin=vaerktoej");
 }
@@ -159,11 +160,11 @@ export async function saveStart(_prev: FormState | null, formData: FormData): Pr
 export async function saveTool(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const { owner } = await member();
   const slug = formData.get("track");
-  if (!isTrackSlug(slug)) return { error: getMessages().onboarding.tool.errors.choose };
+  if (!isTrackSlug(slug)) return { error: (await getT()).onboarding.tool.errors.choose };
   try {
     await saveTrack(db(), owner, TRACK_SLUGS[slug]);
   } catch (err) {
-    if (err instanceof OnboardingError) return { error: getMessages().onboarding.tool.errors.choose };
+    if (err instanceof OnboardingError) return { error: (await getT()).onboarding.tool.errors.choose };
     throw err;
   }
   const o = await loadOnboarding(db(), owner);

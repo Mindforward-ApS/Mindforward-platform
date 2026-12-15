@@ -1,0 +1,165 @@
+{
+  "comment": "Quiz til Copilot modul 5 (Agenter), skrevet af Claude 15. december 2026 efter specifikationer/copilot.md. Tester hvorfor og hvornår, ikke hvor knapperne er. Skal læses af Nicholas.",
+  "lessons": {
+    "copilot-5-1": [
+      {
+        "question": "Du skal finde ud af, hvad tre konkurrenter skriver om deres leveringstider, med kilder. Hvilken agent vælger du?",
+        "options": [
+          "Researcher",
+          "Analyst",
+          "Ingen af dem. Det er en opgave til en almindelig chat"
+        ],
+        "correctIndex": 0,
+        "explanation": "Researcher er til research med kilder, fra nettet og fra jeres egne data. Analyst er til tal."
+      },
+      {
+        "question": "Hvornår er Researcher eller Analyst bedre end en almindelig chat?",
+        "options": [
+          "Når du skal have svar med det samme",
+          "Når opgaven er så stor, at den er værd at vente på",
+          "Når du skal have rettet en stavefejl"
+        ],
+        "correctIndex": 1,
+        "explanation": "Begge arbejder længere end en chat. Kan en dygtig kollega svare med det samme, er chatten hurtigere."
+      },
+      {
+        "question": "Researcher har afleveret en rapport med kilder. Hvad gør du, før du bruger den?",
+        "options": [
+          "Ingenting. Rapporten har jo kilder",
+          "Beder Researcher skrive den igen",
+          "Åbner kilderne og tjekker, at der står det samme"
+        ],
+        "correctIndex": 2,
+        "explanation": "En kilde er kun noget værd, hvis den siger det samme som rapporten. Åbn den, og tjek."
+      }
+    ],
+    "copilot-5-2": [
+      {
+        "question": "Hvilke fire ting har en god agentbeskrivelse?",
+        "options": [
+          "Navn, logo, farve og startforslag",
+          "Én opgave, instruktioner, viden og grænser",
+          "Mange opgaver, lang tekst, alle filer og ingen grænser"
+        ],
+        "correctIndex": 1,
+        "explanation": "Én opgave, instruktioner, viden og grænser. Med dem er agenten tænkt færdig, før du bygger."
+      },
+      {
+        "question": "Hvorfor er én afgrænset opgave bedre end en agent, der hjælper med alt?",
+        "options": [
+          "Fordi en smal agent giver bedre svar, og du kan teste den",
+          "Fordi Copilot ikke tillader agenter med flere opgaver",
+          "Fordi en agent med mange opgaver koster mere"
+        ],
+        "correctIndex": 0,
+        "explanation": "Jo smallere opgaven er, jo bedre bliver svarene, og jo lettere er det at se, om agenten gør det rigtigt."
+      },
+      {
+        "question": "Hvad skal agenten gøre, når den ikke kender svaret?",
+        "options": [
+          "Give sit bedste gæt",
+          "Lade være med at svare og sige ingenting",
+          "Sige, at svaret ikke står i kilden, og henvise til den rette"
+        ],
+        "correctIndex": 2,
+        "explanation": "Skriv det i instruktionerne: Står svaret ikke i kilden, så sig det, og henvis videre. Så gætter agenten ikke."
+      }
+    ],
+    "copilot-5-3": [
+      {
+        "question": "Hvad gør instruktionerne i en agent?",
+        "options": [
+          "De bestemmer, hvilke filer agenten har adgang til",
+          "De fortæller agenten, hvordan den skal svare, og hvad den ikke må",
+          "De er den tekst, kollegerne ser, når de vælger agenten"
+        ],
+        "correctIndex": 1,
+        "explanation": "Agenten læser instruktionerne, før den svarer. Filerne er agentens viden, og beskrivelsen er det, kollegerne ser."
+      },
+      {
+        "question": "Hvad er et startforslag?",
+        "options": [
+          "Et spørgsmål, brugerne kan klikke på, så de ved, hvad de kan spørge om",
+          "Den første besked, agenten sender til alle i virksomheden",
+          "Et forslag fra Copilot til agentens navn"
+        ],
+        "correctIndex": 0,
+        "explanation": "Startforslag viser brugerne, hvad agenten kan. Dine testspørgsmål er gode startforslag."
+      },
+      {
+        "question": "Hvorfor prøver du agenten, mens du bygger den?",
+        "options": [
+          "Fordi den ellers ikke kan gemmes",
+          "Fordi kollegerne kan se dine prøver",
+          "Så du kan rette instruktionerne, før kollegerne bruger den"
+        ],
+        "correctIndex": 2,
+        "explanation": "Svarer agenten ikke, som du ville have det, retter du instruktionerne med det samme. Det er lettere end bagefter."
+      }
+    ],
+    "copilot-5-4": [
+      {
+        "question": "Hvad er en videnskilde for en agent?",
+        "options": [
+          "De filer, agenten bygger sine svar på",
+          "Den person, der har bygget agenten",
+          "Den liste over kolleger, agenten er delt med"
+        ],
+        "correctIndex": 0,
+        "explanation": "Videnskilden er fx en mappe eller en liste i SharePoint. Agenten svarer kun godt på det, kilden indeholder."
+      },
+      {
+        "question": "Hvorfor giver du agenten én mappe og ikke hele drevet?",
+        "options": [
+          "Fordi agenten kun kan læse én mappe",
+          "Fordi jo mindre den har adgang til, jo mindre kan gå galt",
+          "Fordi hele drevet gør agenten langsommere"
+        ],
+        "correctIndex": 1,
+        "explanation": "Giv mindst mulig adgang. Med hele drevet kan agenten svare ud fra filer, den slet ikke skulle bruge."
+      },
+      {
+        "question": "Du har ikke licens, og din agent bruger viden fra SharePoint. Hvad betyder det?",
+        "options": [
+          "At agenten ikke virker",
+          "At kun du kan bruge agenten",
+          "At agenten afregnes efter forbrug"
+        ],
+        "correctIndex": 2,
+        "explanation": "Agent Builder findes uden licens, men agenter, der bruger viden fra SharePoint, afregnes efter forbrug for brugere uden licens."
+      }
+    ],
+    "copilot-5-5": [
+      {
+        "question": "Hvad tester du din agent med?",
+        "options": [
+          "De spørgsmål, du byggede den ud fra",
+          "Nye, rigtige opgaver og mindst ét spørgsmål, den skal afvise",
+          "Så mange spørgsmål som muligt på én gang"
+        ],
+        "correctIndex": 1,
+        "explanation": "Dem, du byggede den ud fra, svarer den selvfølgelig godt på. Nye opgaver viser, om den holder i virkeligheden."
+      },
+      {
+        "question": "Hvem deler du agenten med?",
+        "options": [
+          "Det team, der skal bruge den",
+          "Hele virksomheden, så flest muligt får glæde af den",
+          "Kun IT"
+        ],
+        "correctIndex": 0,
+        "explanation": "Del med dem, der skal bruge agenten, og skriv tre linjer om, hvad den kan, og hvad den ikke kan."
+      },
+      {
+        "question": "Hvornår skal agenten tjekkes igen?",
+        "options": [
+          "Aldrig, når den først er testet",
+          "Kun hvis en kollega klager",
+          "Når kilden ændrer sig, fx når der kommer en ny udgave af kontrakten"
+        ],
+        "correctIndex": 2,
+        "explanation": "Agenten svarer ud fra kilden. Ændrer kilden sig, skal du teste igen, at svarene stadig holder."
+      }
+    ]
+  }
+}

@@ -6,12 +6,15 @@
 import { useActionState, useEffect, useState } from "react";
 import { CheckIcon, CopyIcon, PaperPlaneTiltIcon, UserPlusIcon, XIcon } from "@phosphor-icons/react";
 import { inviteMembers } from "@/app/(org-admin)/virksomhed/medarbejdere/actions";
+import { useT } from "@/components/i18n/I18nProvider";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const SHARE_URL = "https://mindforward.dk";
 
 /** `trigger`: a page's own button look (e.g. Inviter on Mit hold) instead of the sidebar button. */
 export function InviteButton({ isCompanyAdmin, trigger }: { isCompanyAdmin: boolean; trigger?: { className: string; style?: React.CSSProperties; label: string } }) {
+  const t = useT();
+  const ti = t.app.invite;
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [state, action, pending] = useActionState(inviteMembers, null);
@@ -39,7 +42,7 @@ export function InviteButton({ isCompanyAdmin, trigger }: { isCompanyAdmin: bool
         <button type="button" onClick={() => setOpen(true)} className={trigger.className} style={trigger.style}><UserPlusIcon size={14} />{trigger.label}</button>
       ) : (
         <button type="button" onClick={() => setOpen(true)} className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-pf-white/15 text-[0.8125rem] font-bold text-pf-white/85 transition hover:border-pf-white/35 hover:text-pf-white">
-          <UserPlusIcon size={16} weight="bold" />Inviter en kollega eller ven
+          <UserPlusIcon size={16} weight="bold" />{ti.title}
         </button>
       )}
       {open && (
@@ -48,37 +51,37 @@ export function InviteButton({ isCompanyAdmin, trigger }: { isCompanyAdmin: bool
             <div className="flex items-start gap-3.5">
               <span className="grid size-11 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: ORANGE }}><UserPlusIcon size={20} weight="bold" /></span>
               <span className="min-w-0 flex-1">
-                <h2 id="invite-title" className="text-[19px] font-extrabold tracking-[-0.01em]">Inviter en kollega eller ven</h2>
-                <p className="mt-0.5 text-[13.5px] text-heading/60">Lær AI sammen. Det er sjovere, når I er flere.</p>
+                <h2 id="invite-title" className="text-[19px] font-extrabold tracking-[-0.01em]">{ti.title}</h2>
+                <p className="mt-0.5 text-[13.5px] text-heading/60">{ti.sub}</p>
               </span>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Luk" className="grid size-8 place-items-center rounded-full hover:bg-[#f4f4f5]"><XIcon size={18} /></button>
+              <button type="button" onClick={() => setOpen(false)} aria-label={t.app.common.close} className="grid size-8 place-items-center rounded-full hover:bg-[#f4f4f5]"><XIcon size={18} /></button>
             </div>
 
             <section className="mt-5 rounded-[10px] border border-[var(--pf-ebe4e0)] p-4">
-              <h3 className="text-[14.5px] font-bold">En kollega</h3>
+              <h3 className="text-[14.5px] font-bold">{ti.colleague}</h3>
               {isCompanyAdmin ? (
                 <form action={action} className="mt-2">
                   <input type="hidden" name="role" value="LEARNER" />
-                  <label htmlFor="invite-emails" className="sr-only">E-mails</label>
-                  <textarea id="invite-emails" name="emails" rows={2} required placeholder="navn@firma.dk, navn2@firma.dk" className="w-full resize-none rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-3.5 py-2.5 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#141416]/35" />
+                  <label htmlFor="invite-emails" className="sr-only">{ti.emails}</label>
+                  <textarea id="invite-emails" name="emails" rows={2} required placeholder={ti.emailsPlaceholder} className="w-full resize-none rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] px-3.5 py-2.5 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#141416]/35" />
                   {state?.error && <p className="mt-1.5 text-[12.5px] font-semibold text-[#EC333B]">{state.error}</p>}
                   {state?.ok && <p className="mt-1.5 text-[12.5px] font-semibold text-[#2f9b67]">{state.ok}</p>}
                   <div className="mt-3 flex items-center justify-between gap-3">
-                    <button type="submit" disabled={pending} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white disabled:opacity-60" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={16} weight="fill" />{pending ? "Sender …" : "Send invitation"}</button>
+                    <button type="submit" disabled={pending} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white disabled:opacity-60" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={16} weight="fill" />{pending ? ti.sending : ti.send}</button>
                   </div>
                 </form>
               ) : (
-                <p className="mt-1.5 text-[13px] leading-relaxed text-heading/65">Kolleger inviteres af jeres administrator. Bed din leder om at tilføje dem, så følger I hinanden på holdet og i communityet.</p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-heading/65">{ti.notAdmin}</p>
               )}
             </section>
 
             <section className="mt-3 rounded-[10px] border border-[var(--pf-ebe4e0)] p-4">
-              <h3 className="text-[14.5px] font-bold">En ven</h3>
-              <p className="mt-0.5 text-[13px] text-heading/65">Del linket, så kan de selv komme i gang.</p>
+              <h3 className="text-[14.5px] font-bold">{ti.friend}</h3>
+              <p className="mt-0.5 text-[13px] text-heading/65">{ti.friendBody}</p>
               <div className="mt-3 flex items-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] p-1.5 pl-3.5">
                 <span className="min-w-0 flex-1 truncate text-[13.5px]">{SHARE_URL.replace("https://", "")}</span>
                 <button type="button" onClick={copy} className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-pf-white px-3.5 text-[13px] font-semibold shadow-[0_1px_2px_rgba(32,22,19,.08)] hover:bg-[#f4f4f6]">
-                  {copied ? <><CheckIcon size={15} weight="bold" className="text-[#2f9b67]" />Kopieret</> : <><CopyIcon size={15} />Kopiér link</>}
+                  {copied ? <><CheckIcon size={15} weight="bold" className="text-[#2f9b67]" />{ti.copied}</> : <><CopyIcon size={15} />{ti.copy}</>}
                 </button>
               </div>
             </section>

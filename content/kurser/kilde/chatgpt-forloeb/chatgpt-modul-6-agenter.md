@@ -148,7 +148,7 @@ Du ved nu, hvornår en opgave er til en agent, og hvornår den skal stoppe og sp
 - id: chatgpt-6-2
 - Modul: 6 · Agenter
 - Niveau: 4
-- Læringsmål (én sætning): Brugeren kan fortælle en agent, hvad den skal nå, hvad der skal komme tilbage, hvad den ikke må, og hvornår den skal spørge, følge med undervejs og rette kursen.
+- Læringsmål (én sætning): Brugeren kan fortælle en agent, hvad den skal nå, hvad der skal komme tilbage, hvad den ikke må, og hvornår den skal spørge, og kan følge med undervejs og rette kursen.
 - Rytme: standard
 - Plankrav hos OpenAI: Plus
 - Status hos OpenAI: Arbejde i filer på computeren foregår kun i desktopappen. Tjekket 20.–26. november 2026. Hvordan man følger med og stopper en opgave i dag: TJEK.
@@ -170,11 +170,11 @@ Du ved nu, hvornår en opgave er til en agent, og hvornår den skal stoppe og sp
   - **Hvad den ikke må.** "Brug kun leverandørernes egne sider. Kontakt ingen. Opret ingen konti."
   - **Hvornår den skal spørge dig.** "Vis mig sammenligningen, før du skriver anbefalingen."
 
-  Mens agenten arbejder, kan du se, hvad den laver. Er den på vej den forkerte vej, kan du afbryde eller skrive en rettelse uden at starte forfra: "Du mangler leveringstid til Fyn. Tag den med."
+  Mens agenten arbejder, kan du se, hvad den laver. Er den på vej i den forkerte retning, kan du afbryde eller skrive en rettelse uden at starte forfra: "Du mangler leveringstid til Fyn. Tag den med."
 
   Agenten kan arbejde to steder. I skyen kan den søge på nettet og bruge de programmer, du har forbundet. På din egen computer kan den arbejde i dine filer, og det kræver desktopappen.
 
-  Læs resultatet, som du ville læse en ny kollegas arbejde: Er kilderne rigtige? Er noget sprunget over? Det, du lærte om at tjekke kilder i Lav research med kilder, gælder også her.
+  Læs resultatet, som du ville læse en ny kollegas arbejde: Er kilderne rigtige? Er noget sprunget over? Det, du lærte om at tjekke kilder i lektionen "Lav research med kilder", gælder også her.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -186,7 +186,7 @@ Du ved nu, hvornår en opgave er til en agent, og hvornår den skal stoppe og sp
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys Logistik vil indhente tilbud fra tre fragtleverandører efter klagen fra Bølgegrøn Kaffe. Fortæl agenten, hvad den skal nå, hvad du vil have tilbage, hvad den ikke må, og hvornår den skal spørge dig. Følg med, og ret den mindst én gang.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): TJEK: om øvemiljøet kan simulere en agent, der arbejder i flere synlige trin og stopper og spørger. Kan det ikke det, bedømmes kun selve opgaveteksten, og kriterie 3 udgår.
 - Kriterier:
-  1. id: maal_aflevering | beskrivelse: Angiver både målet og hvordan det færdige resultat skal se ud.
+  1. id: maal_aflevering | beskrivelse: Angiver målet og beskriver, hvordan det færdige resultat skal se ud.
   2. id: graenser_godkendelse | beskrivelse: Angiver mindst én ting, agenten ikke må, og mindst ét sted, den skal stoppe og spørge.
   3. id: kursrettelse | beskrivelse: Retter eller præciserer opgaven mindst én gang undervejs eller efter første resultat.
   4. id: brugbart | beskrivelse: Det afleverede kan bruges uden større omskrivning.
@@ -211,7 +211,7 @@ Den opgave kan en agent arbejde med. Næste gang beder du om et færdigt dokumen
 - id: chatgpt-6-3
 - Modul: 6 · Agenter
 - Niveau: 4
-- Læringsmål (én sætning): Brugeren kan bestille et færdigt dokument, regneark eller en præsentation til et bestemt publikum og rette en bestemt del af det.
+- Læringsmål (én sætning): Brugeren kan bestille et færdigt dokument, et regneark eller en præsentation til et bestemt publikum og rette en bestemt del af det.
 - Rytme: standard
 - Plankrav hos OpenAI: Plus. Slides kræver Pro og er tilvalg. TJEK: plankrav for Sites.
 - Status hos OpenAI: Slides kom 16. oktober 2026. Tjekket 20.–26. november 2026. Hvilke filtyper resultatet kan hentes som: TJEK.
@@ -219,8 +219,8 @@ Den opgave kan en agent arbejde med. Næste gang beder du om et færdigt dokumen
 - Opdateret: 5. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, denne gang får du ikke en tekst, du selv skal sætte op. Du får et færdigt dokument, du kan sende videre, hvis du ellers beder om det rigtige.
-- Fallback: Denne gang får du ikke en tekst, du selv skal sætte op. Du får et færdigt dokument, du kan sende videre, hvis du ellers beder om det rigtige.
+- Med kontekst: {fornavn}, denne gang får du ikke en tekst, du selv skal sætte op. Du får et færdigt dokument, du kan sende videre, så længe du beder om det rigtige.
+- Fallback: Denne gang får du ikke en tekst, du selv skal sætte op. Du får et færdigt dokument, du kan sende videre, så længe du beder om det rigtige.
 
 ## SE
 - Type: tekst
@@ -232,9 +232,9 @@ Den opgave kan en agent arbejde med. Næste gang beder du om et færdigt dokumen
   - **Hvad det skal bygge på.** Giv filerne, eller peg på projektet. Ellers finder agenten selv på et grundlag.
   - **Hvordan det skal se ud.** Antal sider eller slides, rækkefølge, og hvad der skal stå først. "Fem slides: status, årsag, tre muligheder, anbefaling, næste skridt."
 
-  Ret i resultatet på samme måde som i Skriv og ret lange tekster. Peg på det sted, der halter: "Slide tre har for meget tekst. Skær ned til tre punkter, og behold resten."
+  Ret i resultatet på samme måde som i lektionen "Skriv og ret lange tekster". Peg på det sted, der halter: "Slide tre har for meget tekst. Skær ned til tre punkter, og behold resten."
 
-  Tjek tallene. En pæn graf kan godt vise et forkert tal. Hold mindst ét tal op mod kilden, som i Analysér et regneark.
+  Tjek tallene. En pæn graf kan godt vise et forkert tal. Hold mindst ét tal op mod kilden, som i lektionen "Analysér et regneark".
 
   Med nogle abonnementer kan du også få præsentationen som en færdig side, der kan deles med et link. Det er et tilvalg og ikke nødvendigt for lektionen.
 - Video, titel: ingen
@@ -291,7 +291,7 @@ Nu kan du gå fra tal til noget, der kan vises frem. Sidst i modulet sætter du 
   Den kan starte på to måder:
 
   - **På et tidspunkt.** "Hver mandag kl. 8."
-  - **På en hændelse.** "Når der kommer en mail med ordet klage i emnet." Det kræver, at programmet er forbundet, og et betalt abonnement.
+  - **På en hændelse.** "Når der kommer en mail med ordet klage i emnet." Det kræver et betalt abonnement, og at programmet er forbundet.
 
   En opgave, der kører uden dig, skal være mere præcis end en, du selv sidder ved. Fortæl fire ting:
 
@@ -302,7 +302,7 @@ Nu kan du gå fra tal til noget, der kan vises frem. Sidst i modulet sætter du 
 
   Du har et begrænset antal aktive opgaver, og antallet afhænger af dit abonnement. Brug dem på det, der faktisk gentager sig.
 
-  Kig på dine planlagte opgaver en gang om måneden. En opgave, ingen længere læser resultatet af, skal slettes. Og en opgave, der bygger på en fil, som ikke bliver opdateret, sender den samme status uge efter uge.
+  Kig på dine planlagte opgaver en gang om måneden. Slet en opgave, hvis ingen længere læser resultatet. Og en opgave, der bygger på en fil, som ikke bliver opdateret, sender den samme status uge efter uge.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -318,10 +318,10 @@ Nu kan du gå fra tal til noget, der kan vises frem. Sidst i modulet sætter du 
   2. id: indhold_format | beskrivelse: Angiver, hvad status skal indeholde, og i hvilket format.
   3. id: grundlag | beskrivelse: Angiver, hvad opgaven skal bygge på, fx en fil, et projekt eller et program.
   4. id: godkendelse | beskrivelse: Angiver, hvad der skal ske med resultatet, og at intet sendes til andre uden godkendelse.
-- Hint 1: Hvad ville en vikar spørge om, hvis de skulle lave den status for dig?
+- Hint 1: Hvad ville en vikar spørge om, hvis vikaren skulle lave den status for dig?
 - Hint 2: Tag de fire ting én ad gangen: hvornår, hvad, bygget på hvad, og hvad der skal ske med resultatet.
 - Hint 3 (eksempel på god løsning): "Hver mandag kl. 8: Lav en status på sidste uges leveringer til vores største kunde ud fra leveringsarket i projektet. Vis antal leveringer, antal forsinkede og den længste forsinkelse, i tre linjer og en lille tabel. Vis den til mig først. Send den ikke til kunden, før jeg har godkendt."
-- Facit (kun lette typer): En god rettelse har tidspunkt, indhold og fast format, grundlag og et godkendelsestrin før noget sendes videre.
+- Facit (kun lette typer): En god rettelse har tidspunkt, indhold og fast format, grundlag og et trin, hvor du godkender, før noget sendes videre.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Send mig en god status hver mandag."
 

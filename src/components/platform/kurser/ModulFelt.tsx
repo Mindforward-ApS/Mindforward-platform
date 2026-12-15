@@ -16,7 +16,8 @@ type Tool = "chatgpt" | "claude" | "copilot";
  *  Copilot have their own versions, Claude (and no tool yet) uses the orange ones. */
 function coverKey(kursus: string, tool: Tool | null, nr: number, colorTool: Tool | null | undefined) {
   if (tool) return `${tool}-${nr}`;
-  if (kursus !== "Forstå AI") return `-${nr}`;
+  // The course title arrives in the learner's language (Understand AI in English).
+  if (kursus !== "Forstå AI" && kursus !== "Understand AI") return `-${nr}`;
   const own = colorTool && colorTool !== "claude" ? `forstaa-ai-${colorTool}-${nr}` : "";
   return own && COVERS.has(own) ? own : `forstaa-ai-${nr}`;
 }

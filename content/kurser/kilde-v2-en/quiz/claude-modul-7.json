@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz for Claude module 7 (Claude Code). Three questions per lesson about why and when. Written on December 15, 2026, based on specifikationer/claude.md.",
+  "lessons": {
+    "claude-7-1": [
+      {
+        "question": "What is Claude Code?",
+        "options": [
+          "Claude working in a folder of files, where it can write and run small programs",
+          "A special model that only understands programming languages",
+          "A course where you learn to code"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude Code works with files in a folder and builds small programs. You need to be able to describe and check, not code."
+      },
+      {
+        "question": "Which task is a good fit for Claude Code?",
+        "options": [
+          "Writing a reply to a complaint",
+          "Renaming 300 invoices so each one is named with the customer name and date",
+          "Making a presentation for a customer meeting"
+        ],
+        "correctIndex": 1,
+        "explanation": "Many files and something that has to happen again. That is where a small tool saves time."
+      },
+      {
+        "question": "When do you stay in the regular Claude?",
+        "options": [
+          "When the task has more than ten files",
+          "When you need a tool every month",
+          "When the task is a text, a document, or an analysis"
+        ],
+        "correctIndex": 2,
+        "explanation": "The regular Claude handles texts, documents, and analyses better and faster."
+      }
+    ],
+    "claude-7-2": [
+      {
+        "question": "What does planning do in Claude Code?",
+        "options": [
+          "It shows what Claude Code wants to do and changes nothing",
+          "It schedules when the tool should run",
+          "It deletes old files before the work starts"
+        ],
+        "correctIndex": 0,
+        "explanation": "In planning, you see the plan first. You can change it before a single file is changed."
+      },
+      {
+        "question": "Why do you let Claude Code work on copies?",
+        "options": [
+          "Because Claude Code cannot open originals",
+          "Because copies are faster to work with",
+          "Because you still have your files if something goes wrong"
+        ],
+        "correctIndex": 2,
+        "explanation": "Claude Code can change and delete files. With copies, you can try things out without losing anything."
+      },
+      {
+        "question": "What can Claude Code do that the regular Claude cannot?",
+        "options": [
+          "Answer in your own language",
+          "Work directly in a folder with many files and run small programs on them",
+          "Make presentations"
+        ],
+        "correctIndex": 1,
+        "explanation": "Claude Code works in a folder and runs programs. That is why you also have to decide what it is allowed to do."
+      }
+    ],
+    "claude-7-3": [
+      {
+        "question": "What should a good description of a tool include?",
+        "options": [
+          "Which programming language Claude Code should use",
+          "What goes in, what comes out, an example, and how you check it",
+          "How long the task takes by hand"
+        ],
+        "correctIndex": 1,
+        "explanation": "In, out, and an example show what you want. The check shows whether you got it."
+      },
+      {
+        "question": "The tool is going to rename 300 files. What do you do first?",
+        "options": [
+          "Try it on three files",
+          "Run it on all 300 right away",
+          "Try it on the originals"
+        ],
+        "correctIndex": 0,
+        "explanation": "If there is a mistake, you find it in three files in a minute, and no other files are affected."
+      },
+      {
+        "question": "What do you ask Claude to explain when the tool is done?",
+        "options": [
+          "Every line of the code",
+          "How many tokens it used",
+          "What the tool does, in plain language"
+        ],
+        "correctIndex": 2,
+        "explanation": "You need to be able to explain the tool to a colleague and know what it does with your files, even if you cannot read the code."
+      }
+    ],
+    "claude-7-4": [
+      {
+        "question": "What is CLAUDE.md for?",
+        "options": [
+          "Keeping your passwords in one safe place",
+          "Writing down what Claude Code needs to know every time it works in the folder",
+          "Making a copy of all the files in the folder"
+        ],
+        "correctIndex": 1,
+        "explanation": "Claude Code reads the file when it starts in the folder. Then you do not have to explain the same thing every time."
+      },
+      {
+        "question": "What belongs in CLAUDE.md?",
+        "options": [
+          "What the folder is for, what Claude Code must not touch, and how you want things done",
+          "A long description of the whole company",
+          "A list of customers with email addresses"
+        ],
+        "correctIndex": 0,
+        "explanation": "Short and about the folder: purpose, limits, and standing rules. Ten lines at most."
+      },
+      {
+        "question": "What must never be in CLAUDE.md?",
+        "options": [
+          "Which files it must not delete",
+          "What the file names should look like",
+          "Passwords and personal data"
+        ],
+        "correctIndex": 2,
+        "explanation": "The file is in the folder, and everyone with access to the folder can read it. Secrets and personal data do not belong there."
+      }
+    ]
+  }
+}

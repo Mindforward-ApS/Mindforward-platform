@@ -2,8 +2,10 @@ import { requestLoginCode, signInWithProvider } from "@/app/(auth)/log-ind/actio
 import Link from "next/link";
 import { Notice } from "@/components/ui/primitives";
 import { SubmitDark } from "./auth-buttons";
-import { getMessages } from "@/lib/i18n";
+
 import { AuthCard } from "./auth-shell";
+import { getT } from "@/server/i18n/locale";
+import { format } from "@/lib/i18n";
 
 const ERRORS = { email: "invalidEmail", rate: "rateLimited", generel: "generic", udbyder: "providerUnavailable", link: "linkExpired" } as const;
 
@@ -20,18 +22,20 @@ function BrandIcon({ name }: { name: "google" | "microsoft" }) {
   return <img src={`/brands/${name}.svg`} alt="" width={20} height={20} aria-hidden="true" className="size-5" />;
 }
 
-export function LoginForm({ error, next }: { error?: string; next?: string }) {
-  const t = getMessages().auth;
+export async function LoginForm({ error, next }: { error?: string; next?: string }) {
+  const m = await getT();
+  const t = m.auth;
+  const p = m.practice.login;
   const errorKey = error && error in ERRORS ? ERRORS[error as keyof typeof ERRORS] : undefined;
   return (
     <AuthCard
-      title="Velkommen tilbage!"
-      lead="Log ind for at fortsætte dine kurser og se, hvor langt du er nået."
+      title={p.title}
+      lead={p.lead}
       footer={
         <>
-          Har du ikke en konto?{" "}
+          {p.noAccount}{" "}
           <Link href={next ? `/opret?next=${encodeURIComponent(next)}` : "/opret"} className="font-semibold text-web-ink hover:underline">
-            Opret konto
+            {p.createAccount}
           </Link>
         </>
       }
@@ -40,36 +44,36 @@ export function LoginForm({ error, next }: { error?: string; next?: string }) {
       <form action={requestLoginCode} className="grid gap-[clamp(10px,2vh,22px)]">
         {next && <input type="hidden" name="next" value={next} />}
         <label className="grid gap-[clamp(4px,1vh,8px)]">
-          <span className="text-[0.9375rem] font-medium text-web-ink">E-mail</span>
+          <span className="text-[0.9375rem] font-medium text-web-ink">{p.email}</span>
           <input
             className={field}
             name="email"
             type="email"
             autoComplete="email"
             inputMode="email"
-            placeholder="anne@firma.dk"
+            placeholder={p.emailPlaceholder}
             required
             autoFocus={!errorKey}
             aria-invalid={errorKey === "invalidEmail" ? true : undefined}
           />
         </label>
-        <SubmitDark>Send kode</SubmitDark>
-        <p className="-mt-1 text-[0.8125rem] text-web-muted">Vi sender en kode på 6 cifre til din mail. Du skal ikke huske en adgangskode.</p>
+        <SubmitDark>{p.sendCode}</SubmitDark>
+        <p className="-mt-1 text-[0.8125rem] text-web-muted">{p.codeNote}</p>
       </form>
       <div className="flex items-center gap-4 text-[0.8125rem] font-medium tracking-[0.08em] text-web-muted uppercase">
         <span className="h-px flex-1 bg-web-line-strong" />
-        Eller
+        {p.or}
         <span className="h-px flex-1 bg-web-line-strong" />
       </div>
       <form action={signInWithProvider} className="grid gap-[clamp(8px,1.8vh,18px)]">
         {next && <input type="hidden" name="next" value={next} />}
         <button type="submit" name="provider" value="google" className={sso}>
           <BrandIcon name="google" />
-          Fortsæt med Google
+          {format(p.continueWith, { provider: "Google" })}
         </button>
         <button type="submit" name="provider" value="microsoft" className={sso}>
           <BrandIcon name="microsoft" />
-          Fortsæt med Microsoft
+          {format(p.continueWith, { provider: "Microsoft" })}
         </button>
       </form>
     </AuthCard>

@@ -3,17 +3,18 @@ import Link from "next/link";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import { PfSubmit } from "@/components/admin/PfSubmit";
 import { AdminTabs } from "@/components/platform/shell/AdminTabs";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { guardPage } from "@/server/auth/page-guard";
 import { subscriptionView } from "@/server/billing/view";
 import { db } from "@/server/db";
 import { confirmCancellation } from "../../../../(learner)/konto/abonnement/actions";
+import { getT } from "@/server/i18n/locale";
 
 // B2B: same one-step confirmation as B2C, OWNER only.
 async function Content() {
-  const t = getMessages().billing.cancel;
+  const t = (await getT()).billing.cancel;
   const ctx = await guardPage(() => requireActiveMembership(ADMIN_ROLES), "/virksomhed/abonnement/opsig");
   const v = await subscriptionView(db(), ctx.membership.organizationId);
   const back = (

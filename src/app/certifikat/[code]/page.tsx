@@ -9,9 +9,10 @@ import { Icon } from "@/components/ui/icons";
 import { Notice } from "@/components/ui/primitives";
 import { CERTIFICATE_DISCLAIMER } from "@/lib/config/certificates";
 import { formatDateDa } from "@/lib/format-date";
-import { getMessages } from "@/lib/i18n";
+
 import { findPublicCertificate } from "@/server/certificates/service";
 import { db } from "@/server/db";
+import { getT } from "@/server/i18n/locale";
 
 // Public verification page (docs/05 § 8, § 10a): only when the holder opted in; shows name, track, level, date.
 // Not indexed by search engines; unknown and disabled codes look the same. No route-group layout: the cream split
@@ -30,7 +31,7 @@ function Row({ label, children, mono = false }: { label: string; children: React
 
 async function Content({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const m = getMessages();
+  const m = (await getT());
   const t = m.orgAdmin.certificatePublic;
   const v = m.certificateVerify;
   const lookup = safeDecode(code).slice(0, 32);

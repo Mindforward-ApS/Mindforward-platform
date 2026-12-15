@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz til Copilot modul 4 (Samarbejde), skrevet af Claude 15. december 2026 efter specifikationer/copilot.md. Tester hvorfor og hvornår, ikke hvor knapperne er. Skal læses af Nicholas.",
+  "lessons": {
+    "copilot-4-1": [
+      {
+        "question": "Hvad er en Copilot-side?",
+        "options": [
+          "Et svar, du har gemt, så det kan rettes og deles",
+          "En fast instruktion, der gælder i alle nye chats",
+          "En hjemmeside, Copilot laver om din virksomhed"
+        ],
+        "correctIndex": 0,
+        "explanation": "En side er et svar, du har gemt. Den lever videre, når chatten er slut, og du og dine kolleger kan rette i den."
+      },
+      {
+        "question": "Du skal bruge et svar fra Copilot én gang i en mail. Hvad gør du?",
+        "options": [
+          "Gør svaret til en side og deler den med modtageren",
+          "Kopierer teksten ind i mailen",
+          "Lægger svaret i en notesbog"
+        ],
+        "correctIndex": 1,
+        "explanation": "En side er til svar, der skal leve videre eller rettes af flere. Skal du bare bruge teksten én gang, kopierer du den."
+      },
+      {
+        "question": "Du har delt en side med Peter. Hvad kan han?",
+        "options": [
+          "Kun læse den, når du har gjort den færdig",
+          "Se hele din chat med Copilot",
+          "Skrive i siden samtidig med dig"
+        ],
+        "correctIndex": 2,
+        "explanation": "En delt side er til at arbejde i sammen. I kan skrive i den på samme tid."
+      }
+    ],
+    "copilot-4-2": [
+      {
+        "question": "Du har været væk en dag fra et dokument, flere skriver i. Hvad er det mest nyttige at spørge Copilot om?",
+        "options": [
+          "Hvad der er ændret, siden du var inde sidst",
+          "En opsummering af hele dokumentet",
+          "Om dokumentet er godt skrevet"
+        ],
+        "correctIndex": 0,
+        "explanation": "Du kender dokumentet i forvejen. Det, du mangler, er det nye. Så spørg om ændringerne siden sidst."
+      },
+      {
+        "question": "Hvorfor beder du kun Copilot rette dit eget afsnit i et fælles dokument?",
+        "options": [
+          "Fordi Copilot ikke kan rette mere end ét afsnit ad gangen",
+          "Fordi kollegernes tekst er deres, og de skal kunne stå inde for den",
+          "Fordi det er hurtigere for Copilot"
+        ],
+        "correctIndex": 1,
+        "explanation": "Retter Copilot i kollegernes tekst, ændrer du noget, de har skrevet og står inde for. Ret din egen del, og lad dem rette deres."
+      },
+      {
+        "question": "Copilot har skrevet et afsnit for dig i et fælles dokument. Hvad gør du?",
+        "options": [
+          "Ingenting. Teksten er god nok, når Copilot har skrevet den",
+          "Sletter afsnittet, før kollegerne ser det",
+          "Skriver en kommentar til kollegerne om, at Copilot har skrevet det"
+        ],
+        "correctIndex": 2,
+        "explanation": "Når kollegerne ved, at AI har skrevet afsnittet, ved de også, hvad de skal læse ekstra grundigt."
+      }
+    ],
+    "copilot-4-3": [
+      {
+        "question": "Hvad følger med, når du deler en notesbog?",
+        "options": [
+          "Kun navnet på notesbogen",
+          "Adgang til filerne i notesbogen",
+          "Alle dine samtaler med Copilot i notesbogen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Deling kan give kollegerne adgang til filerne i notesbogen, også filer, de ikke havde adgang til før."
+      },
+      {
+        "question": "Hvad forbliver privat, når du deler en notesbog?",
+        "options": [
+          "Dine egne samtaler med Copilot i notesbogen",
+          "Filerne i notesbogen",
+          "Notesbogens navn"
+        ],
+        "correctIndex": 0,
+        "explanation": "Filerne kan følge med, men det, du selv har spurgt Copilot om i notesbogen, forbliver privat."
+      },
+      {
+        "question": "Hvad gør du, før du deler en notesbog med teamet?",
+        "options": [
+          "Sletter dine samtaler i den",
+          "Giver den et nyt navn",
+          "Tjekker, at alle i teamet må se alle filerne i den"
+        ],
+        "correctIndex": 2,
+        "explanation": "Filerne følger med. Derfor går du listen igennem og fjerner de filer, teamet ikke må se."
+      }
+    ],
+    "copilot-4-4": [
+      {
+        "question": "En mappe er delt med hele virksomheden. Hvad kan Copilot finde for en kollega med licens?",
+        "options": [
+          "Intet, fordi mappen ikke er kollegaens",
+          "Indholdet i mappen, fordi kollegaen har adgang til den",
+          "Kun mappens navn"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot har adgang til det samme som den, der bruger den. Er mappen delt med alle, kan den dukke op i alles svar."
+      },
+      {
+        "question": "Du skal dele en fil med to kolleger. Hvem deler du den med?",
+        "options": [
+          "De to kolleger ved navn",
+          "Hele afdelingen, så ingen bliver glemt",
+          "Alle i virksomheden"
+        ],
+        "correctIndex": 0,
+        "explanation": "Del med navngivne personer, der skal bruge filen. Så ender den ikke i andres svar fra Copilot."
+      },
+      {
+        "question": "Du ved ikke, hvem en gammel mappe er delt med, og hvordan du ændrer det. Hvad gør du?",
+        "options": [
+          "Lader den være, for den er gammel",
+          "Sletter mappen",
+          "Spørger IT"
+        ],
+        "correctIndex": 2,
+        "explanation": "Er du i tvivl om en deling, så spørg IT. Sletter du mappen, kan du miste noget, andre har brug for."
+      }
+    ]
+  }
+}

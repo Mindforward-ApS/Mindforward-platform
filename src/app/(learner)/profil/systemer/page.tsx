@@ -4,12 +4,13 @@ import { Suspense } from "react";
 import { SparkleIcon } from "@phosphor-icons/react/dist/ssr";
 import { PF_BTN_WHITE, PF_CARD, ProfileShell } from "@/components/profile/profile-shell";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { systemsForProfile } from "@/server/connectors/service";
 import { db } from "@/server/db";
 import { chooseSystems } from "../actions";
+import { getT } from "@/server/i18n/locale";
 
 // Step 2: "Hvilke af disse bruger I?" — preselected from the industry, can be added and removed. Platform look: the
 // categories scroll inside their card, the buttons stay at the bottom.
@@ -18,7 +19,7 @@ async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/profil/systemer");
   const data = await systemsForProfile(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId });
   if (!data) redirect("/profil/virksomhed");
-  const t = getMessages().profile;
+  const t = (await getT()).profile;
   const industry = data.profile.industry?.name ?? "";
   // Categories with an industry suggestion first.
   const categories = [...data.categories].sort((a, b) => Number(b.systems.some((s) => data.suggestedIds.has(s.id))) - Number(a.systems.some((s) => data.suggestedIds.has(s.id))));

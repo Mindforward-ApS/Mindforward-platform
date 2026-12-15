@@ -40,7 +40,7 @@ Regel 5 og 6 er overholdt: ingen rytme står tre gange i træk, og fire af fem l
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): Du møder Copilot to steder: i Copilot-appen og inde i de programmer, du bruger hver dag.
 
-  - **Copilot-appen.** I siden ligger fanerne Chat, Søgning, Notesbøger, Agenter og Opret (TJEK: fanernes danske navne). Chat er der, du arbejder det meste af tiden. De andre faner kommer vi til senere i forløbet.
+  - **Copilot-appen.** I menuen i siden ligger fanerne Chat, Søgning, Notesbøger, Agenter og Opret (TJEK: fanernes danske navne). Chat er der, du arbejder det meste af tiden. De andre faner kommer vi til senere i forløbet.
   - **Arbejde og Web.** I chatten vælger du, hvad Copilot skal svare ud fra (TJEK: hvor valget sidder, og hvad det hedder i dag). Med Web svarer Copilot ud fra nettet og det, du selv lægger ind. Med Arbejde kan Copilot også bruge dine mails, møder, chats og filer. Det kræver en licens, og det ser vi på i næste lektion.
   - **Programmerne.** Copilot sidder også i Word, Excel, PowerPoint, Outlook og Teams, typisk som et panel ved siden af det, du arbejder på (TJEK: hvordan man åbner panelet efter det nye udseende fra oktober). Du finder den også i Edge, Windows, OneNote og på telefonen. Det er den samme Copilot.
 
@@ -163,7 +163,7 @@ Nu ved du, hvad din Copilot kan se. Næste gang handler det om, hvor en opgave s
 - Type: video + opsummering
 - Tekst eller opsummering (maks. 300 ord): En huskeregel med tre dele:
 
-  - **Tænk i chatten.** Idéer, spørgsmål, et første udkast, en ting du vil forstå. Chatten er hurtig, og du kan skrive frem og tilbage.
+  - **Tænk i chatten.** Idéer, spørgsmål, et første udkast eller noget, du vil forstå. Chatten er hurtig, og du kan skrive frem og tilbage.
   - **Byg i programmet.** Skal det ende som et dokument, et regneark, en præsentation eller en mail, så start i Word, Excel, PowerPoint eller Outlook. Så lander resultatet dér, hvor du skal bruge det.
   - **Giv det store til en agent.** En agent er til opgaver i flere trin, fx research på tværs af mange kilder. Den bruger længere tid. Agenter kommer senere i forløbet.
 
@@ -197,7 +197,7 @@ Nu ved du, hvad din Copilot kan se. Næste gang handler det om, hvor en opgave s
   - C. Emnelinjerne, svarbrevet og gennemgangen i chatten med et hurtigt svar.
 - Kriterier:
   1. id: valg | beskrivelse: Vælger en fordeling og siger tydeligt hvilken.
-  2. id: begrundelse | beskrivelse: Begrunder valget med opgavernes art, fx at det korte hører til i chatten, det færdige i programmet og det store hos en agent.
+  2. id: begrundelse | beskrivelse: Begrunder valget med, hvad slags opgaver det er, fx at det korte hører til i chatten, det færdige i programmet og det store hos en agent.
   3. id: eget_sted | beskrivelse: Angiver, hvor de selv vil starte med en af deres egne opgaver. (Gælder kun varianten med egen opgave.)
 - Hint 1: Hvilken af de tre opgaver ville du selv bruge længst tid på?
 - Hint 2: Brug huskereglen: tænk i chatten, byg i programmet, giv det store til en agent.
@@ -327,7 +327,7 @@ Kilden er det, der gør Copilot anderledes end en almindelig chat. Til sidst i m
 
   - **Brug det ikke.** Kopiér det ikke ind i mails eller dokumenter, og del det ikke videre.
   - **Sig det til ejeren eller IT.** Fortæl, hvilken fil eller mappe det var, så adgangen kan blive rettet. TJEK: hvem man kontakter, afhænger af jeres virksomhed.
-  - **Tjek dine egne delinger.** Har du selv delt noget med alle, så gør kredsen mindre.
+  - **Tjek dine egne delinger.** Har du selv delt noget med alle, så del det med færre.
 
   Nogle filer har en følsomhedsmærkat, som IT sætter op, og som kan begrænse, hvad Copilot må gøre med dem.
 

@@ -19,7 +19,7 @@ Bemærk: Alle tre lektioner handler om indstillinger, der ligger uden for selve 
 - id: chatgpt-4-1
 - Modul: 4 · Hukommelse og projekter
 - Niveau: 3
-- Læringsmål (én sætning): Brugeren kan skrive faste instruktioner, der beskriver deres rolle og ønsker til svarene, og afprøve, om de virker.
+- Læringsmål (én sætning): Brugeren kan skrive faste instruktioner, der beskriver brugerens rolle og ønsker til svarene, og afprøve, om de virker.
 - Rytme: standard
 - Plankrav hos OpenAI: Gratis
 - Status hos OpenAI: Aktuel. Tjekket 20.–26. november 2026. Feltets navn og placering under Personalisering: TJEK.
@@ -62,11 +62,11 @@ Bemærk: Alle tre lektioner handler om indstillinger, der ligger uden for selve 
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Skriv faste instruktioner til Kim Lund hos Nordlys Logistik, som svarer erhvervskunder som Bølgegrøn Kaffe. Stil bagefter et spørgsmål, Kim kunne stille, se på svaret, og ret mindst én linje.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): TJEK: om øvemiljøet har et felt til faste instruktioner, som gælder i en ny samtale. Har det ikke det, skriver brugeren instruktionerne som første besked, og Miwa beder ChatGPT følge dem i resten af samtalen.
 - Kriterier:
-  1. id: om_mig | beskrivelse: Beskriver rolle og hvem der typisk skrives til.
+  1. id: om_mig | beskrivelse: Beskriver rollen, og hvem brugeren typisk skriver til.
   2. id: svarform | beskrivelse: Angiver mindst to ønsker til svarene, fx sprog, tone, længde eller format.
   3. id: intet_fortroligt | beskrivelse: Instruktionerne indeholder ikke navne, kundeoplysninger eller noget, der kun gælder én opgave. | skal: ja
   4. id: afproevet | beskrivelse: Afprøver instruktionerne med et spørgsmål og retter mindst én linje bagefter.
-- Hint 1: Hvad retter du oftest i ChatGPT's svar? Det er din første linje.
+- Hint 1: Hvad retter du oftest i ChatGPTs svar? Det er din første linje.
 - Hint 2: Skriv to korte afsnit: ét om dig og dem, du skriver til, og ét om, hvordan svarene skal være. Test bagefter.
 - Hint 3 (eksempel på god løsning): "Om mig: Jeg arbejder i kundeservice i en logistikvirksomhed. Jeg skriver mest til erhvervskunder om leveringer, fakturaer og klager. Sådan skal du svare: På dansk. Kort og konkret, uden indledning. Høflig, men ikke stiv. Punktform, når der er mere end tre ting. Spørg, hvis du mangler noget for at svare ordentligt." Derefter: "Hvordan forklarer jeg en kunde, at en levering er forsinket?" Derefter: "Svaret var for langt. Jeg retter linjen til: Højst 100 ord, medmindre jeg beder om mere."
 - Facit (kun lette typer): ikke relevant
@@ -110,7 +110,7 @@ Nu kender ChatGPT dig, før du har skrevet et ord. Næste gang ser du, hvad den 
   - **Se, hvornår den bruger det.** Bygger et svar på noget, den husker, står det under svaret. Så kan du se, hvor en mærkelig antagelse kom fra.
   - **Ret eller slet.** Find oplysningen i oversigten, og ret eller slet den. Det er sikrere end at håbe, at den glemmer det af sig selv.
 
-  Vil du have et svar, der ikke er farvet af det, den husker, så brug en midlertidig chat. Den bruger ikke hukommelsen og lægger ikke noget til. Det lærte du i Hold dine data ude af træningen.
+  Vil du have et svar, der ikke er farvet af det, den husker, så brug en midlertidig chat. Den bruger ikke hukommelsen og lægger ikke noget til. Det lærte du i lektionen "Hold dine data ude af træningen".
 
   Hukommelsen gælder din konto. Sidder du på arbejdskontoen, kan en administrator have slået den fra.
 
@@ -130,8 +130,8 @@ Nu kender ChatGPT dig, før du har skrevet et ord. Næste gang ser du, hvad den 
   - C. Slet hele hukommelsen, og start forfra.
 - Kriterier:
   1. id: valg | beskrivelse: Vælger en mulighed og siger tydeligt hvilken.
-  2. id: begrundelse | beskrivelse: Begrunder valget med, at fejlen rettes ved kilden, og at resten af hukommelsen bevares.
-  3. id: eget_tjek | beskrivelse: Nævner én konkret ting, de vil tjekke i deres egen oversigt. (Gælder kun varianten med egen opgave.)
+  2. id: begrundelse | beskrivelse: Begrunder valget med, at fejlen bliver rettet, hvor den står, og at resten af hukommelsen bliver bevaret.
+  3. id: eget_tjek | beskrivelse: Nævner én konkret ting, brugeren vil tjekke i sin egen oversigt. (Gælder kun varianten med egen opgave.)
 - Hint 1: Hvilken af de tre løser problemet én gang for alle?
 - Hint 2: Én lapper på det hver gang. Én smider det hele væk, også det nyttige. Den sidste retter kun fejlen.
 - Hint 3 (eksempel på god løsning): "B, fordi fejlen bliver rettet dér, hvor den står, og jeg beholder resten af det, den har lært. Jeg vil selv tjekke, om den stadig tror, jeg arbejder på mit gamle projekt."
@@ -153,7 +153,7 @@ Nu er det dig, der bestemmer, hvad den husker. Til sidst på niveauet samler du 
 - id: chatgpt-4-3
 - Modul: 4 · Hukommelse og projekter
 - Niveau: 3
-- Læringsmål (én sætning): Brugeren kan sætte et projekt op med egne instruktioner og filer til en tilbagevendende opgave og afprøve, at det svarer rigtigt uden forklaring.
+- Læringsmål (én sætning): Brugeren kan sætte et projekt op med egne instruktioner og filer til en tilbagevendende opgave og afprøve, om det svarer rigtigt uden forklaring.
 - Rytme: standard
 - Plankrav hos OpenAI: Gratis (TJEK: grænser for filer og projekter på gratisudgaven)
 - Status hos OpenAI: Aktuel. Filområdet hedder Bibliotek på gratis, Go og Plus og Space på Pro, Business og Enterprise (fra 29. september 2026). Tjekket 20.–26. november 2026.
@@ -168,11 +168,11 @@ Nu er det dig, der bestemmer, hvad den husker. Til sidst på niveauet samler du 
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): Et projekt er en mappe til én opgave eller ét emne. Tre ting gælder kun inde i projektet:
 
-  - **Egne instruktioner.** De lægges oven på dine faste instruktioner. Skriv det, der er særligt for opgaven: "Vi svarer altid inden for 24 timer og tilbyder aldrig rabat uden godkendelse."
+  - **Egne instruktioner.** De gælder sammen med dine faste instruktioner. Skriv det, der er særligt for opgaven: "Vi svarer altid inden for 24 timer og tilbyder aldrig rabat uden godkendelse."
   - **Egne filer.** Læg kontrakten og jeres retningslinjer ind én gang, så kan alle samtaler i projektet bruge dem.
   - **Egne samtaler.** Alt om opgaven ligger samlet, og ChatGPT kan bygge videre på det, I tidligere har talt om i projektet.
 
-  Lav et projekt, når opgaven opfylder to af tre:
+  Lav et projekt, når to af de tre ting passer på opgaven:
 
   - Den kommer igen.
   - Den bruger de samme filer.
@@ -200,7 +200,7 @@ Nu er det dig, der bestemmer, hvad den husker. Til sidst på niveauet samler du 
   4. id: brugbart | beskrivelse: Svaret på testspørgsmålet kan bruges uden større omskrivning, eventuelt efter én rettelse af instruktionerne.
 - Hint 1: Hvad forklarer du ChatGPT hver eneste gang, du sidder med den her opgave? Det er projektets instruktioner.
 - Hint 2: Skriv, hvad projektet er til, hvilke regler og hvilken tone der gælder, og hvilke filer det skal have. Test med et kort spørgsmål.
-- Hint 3 (eksempel på god løsning): "Projekt: Klager fra faste kunder. Instruktioner: Svar altid høfligt og konkret. Start med at beklage, forklar kort hvad der skete, og slut med, hvad vi gør nu. Lov aldrig kompensation, før jeg har godkendt det. Højst 150 ord. Filer: kontrakten, vores retningslinjer for klager og oversigten over leveringer." Derefter: "Kunden spørger, hvornår de hører fra os igen. Skriv et svar." Derefter: "Svaret lovede en dato. Jeg tilføjer: Lov aldrig en dato, jeg ikke selv har nævnt."
+- Hint 3 (eksempel på god løsning): "Projekt: Klager fra faste kunder. Instruktioner: Svar altid høfligt og konkret. Start med at beklage, forklar kort, hvad der skete, og slut med, hvad vi gør nu. Lov aldrig kompensation, før jeg har godkendt det. Højst 150 ord. Filer: kontrakten, vores retningslinjer for klager og oversigten over leveringer." Derefter: "Kunden spørger, hvornår de hører fra os igen. Skriv et svar." Derefter: "Svaret lovede en dato. Jeg tilføjer: Lov aldrig en dato, jeg ikke selv har nævnt."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Lav et projekt om klager." Ingen instruktioner, ingen test.

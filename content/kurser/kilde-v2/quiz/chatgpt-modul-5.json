@@ -1,0 +1,133 @@
+{
+  "comment": "Udkast til quiz, skrevet af Claude 15. december 2026 ud fra lektionerne i kilde-v2/chatgpt og specifikationen. Tester hvorfor og hvornår. Skal læses af Nicholas.",
+  "lessons": {
+    "chatgpt-5-1": [
+      {
+        "question": "Hvad tester du en skill med?",
+        "options": [
+          "Den opgave, du byggede den ud fra",
+          "Tre nye opgaver og én, den ikke skal bruges til",
+          "Så mange opgaver som muligt på én gang"
+        ],
+        "correctIndex": 1,
+        "explanation": "Den opgave, du byggede den ud fra, virker altid. Nye opgaver viser fejlene, og en forkert opgave viser, om den siger fra."
+      },
+      {
+        "question": "En testopgave gik galt. Hvad retter du?",
+        "options": [
+          "Hele skillen, så den bliver bedre",
+          "Det ene trin, der gik galt",
+          "Navnet på skillen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Retter du ét trin, ved du, hvad der hjalp. Skriver du det hele om, kan du lave nye fejl."
+      },
+      {
+        "question": "Hvornår er en skill klar til at blive delt igen?",
+        "options": [
+          "Når den har klaret de nye opgaver og sagt fra til den forkerte",
+          "Når den har klaret én opgave",
+          "Når den har fået et nyt navn"
+        ],
+        "correctIndex": 0,
+        "explanation": "Test igen med den opgave, der fejlede. Virker den, og de andre stadig virker, er den klar."
+      }
+    ],
+    "chatgpt-5-2": [
+      {
+        "question": "Hvilket punkt i planen er det vigtigste?",
+        "options": [
+          "Hvem der bruger den",
+          "Hvor den skal stoppe og spørge",
+          "Hvad den skal hedde"
+        ],
+        "correctIndex": 1,
+        "explanation": "Uden et sted at stoppe vælger agenten selv, hvor grænsen går."
+      },
+      {
+        "question": "Hvornår er en skill nok, så du ikke behøver en agent?",
+        "options": [
+          "Når opgaven kan løses i én samtale uden andre programmer",
+          "Når opgaven skal løses af hele teamet",
+          "Når opgaven kører hver uge"
+        ],
+        "correctIndex": 0,
+        "explanation": "En agent er til opgaver med flere trin eller flere programmer. Kan det klares i én samtale, er en skill nok."
+      },
+      {
+        "question": "Hvorfor afgrænser du agentens opgave til én ting?",
+        "options": [
+          "Fordi agenter kun kan løse én ting",
+          "Fordi en smal opgave er lettere at teste og stole på",
+          "Fordi det gør agenten hurtigere"
+        ],
+        "correctIndex": 1,
+        "explanation": "En agent til alt kan ikke testes ordentligt. En smal opgave kan du teste og stole på."
+      }
+    ],
+    "chatgpt-5-3": [
+      {
+        "question": "Hvad skal agenten have fra dig, når du bygger den?",
+        "options": [
+          "Din plan med opgave, viden, hvad den må, og hvor den stopper",
+          "Adgang til alt, så den ikke går i stå",
+          "Et navn og et billede"
+        ],
+        "correctIndex": 0,
+        "explanation": "Planen fortæller agenten, hvad den skal, og hvor grænsen går. Uden den gætter den."
+      },
+      {
+        "question": "Hvor meget adgang giver du agenten?",
+        "options": [
+          "Adgang til alle programmer, så den kan hjælpe med mere",
+          "Kun til de programmer, opgaven kræver",
+          "Adgang til det samme som dig"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mindst mulig adgang. Det, agenten ikke kan nå, kan den ikke gøre forkert."
+      },
+      {
+        "question": "Hvad gør du, før du deler agenten med teamet?",
+        "options": [
+          "Tester den med tre opgaver, også én, den skal sige nej til",
+          "Beder en kollega bruge den på en rigtig kunde",
+          "Deler den og retter fejlene, når de dukker op"
+        ],
+        "correctIndex": 0,
+        "explanation": "Test med en almindelig opgave, en med manglende oplysninger og en, den ikke skal løse. Den sidste er den vigtigste."
+      }
+    ],
+    "chatgpt-5-4": [
+      {
+        "question": "Hvem ejer en delt skill?",
+        "options": [
+          "Alle, der bruger den",
+          "Én bestemt person, der retter og tester den",
+          "Administratoren af arbejdsområdet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Står der ingen ejer, gør ingen det. Én person retter, tester og svarer på spørgsmål."
+      },
+      {
+        "question": "Hvornår tjekker du en skill?",
+        "options": [
+          "Når priser, regler eller filer ændrer sig, og på en fast dato",
+          "Kun når en kunde klager",
+          "Én gang om året"
+        ],
+        "correctIndex": 0,
+        "explanation": "Skillen ændrer sig ikke af sig selv. Tjek den, når noget ændrer sig, og på en fast dato, så den også bliver tjekket, når ingen har sagt til."
+      },
+      {
+        "question": "Du bruger en kollegas skill og finder en fejl. Hvad gør du?",
+        "options": [
+          "Retter den selv i din kopi",
+          "Melder fejlen der, hvor I har aftalt",
+          "Holder op med at bruge den"
+        ],
+        "correctIndex": 1,
+        "explanation": "Retter hver kollega i sin egen kopi, har I snart fem udgaver. Meld fejlen, så ejeren kan rette den for alle."
+      }
+    ]
+  }
+}

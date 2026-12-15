@@ -5,15 +5,16 @@ import { darkButton } from "@/components/ui/family";
 import { DarkSubmit, LightSubmit } from "@/components/ui/family-buttons";
 import { Icon } from "@/components/ui/icons";
 import { Notice } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { acceptInvitation, rejectInvitation } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // The invitation id is an unguessable token from Better Auth; the page shows only org and inviter name.
 async function Content({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ fejl?: string }> }) {
-  const t = getMessages().invitation;
-  const brand = getMessages().brand;
+  const t = (await getT()).invitation;
+  const brand = (await getT()).brand;
   const [{ id }, sp, ctx] = await Promise.all([params, searchParams, getAuthContext()]);
   const invitation = await db().invitation.findUnique({
     where: { id },

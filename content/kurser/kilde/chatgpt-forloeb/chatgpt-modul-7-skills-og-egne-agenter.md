@@ -10,7 +10,7 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1. Udkast, 1. december 
 | 7.2 Byg en agent til dit team (tilvalg) | dobbelt øvelse | hvad mangler + fri opgave | 10 min. |
 | 7.3 Del dit arbejde med kolleger | kort | vælg den bedste | 7 min. |
 
-Bemærk: Dette er det mindst afklarede modul. Det er uvist, om personlige skills findes på Plus, og kilderne er uenige om, hvorvidt agenter i arbejdsområdet er alment tilgængelige. Modulet bør skrives færdigt sidst og tjekkes i produktet først. 7.2 er tilvalg, kræver Business og tæller ikke i certifikatet.
+Bemærk: Dette er det mindst afklarede modul. Det er uvist, om personlige skills findes på Plus, og kilderne er uenige om, hvorvidt agenter i arbejdsområdet er tilgængelige for alle. Modulet bør skrives færdigt sidst og tjekkes i produktet først. 7.2 er tilvalg, kræver Business og tæller ikke i certifikatet.
 
 ---
 
@@ -138,8 +138,8 @@ Din arbejdsgang er gemt og prøvet af. Næste lektion er et tilvalg for jer, der
   2. id: formaal_eller_regler | beskrivelse: Nævner mindst én ting mere: formålet er for bredt, der mangler regler eller tone, der mangler en test, eller der mangler en ejer.
 - Hint 1: Hvad kan den her agent, som du ikke ville lade en ny vikar gøre den første dag?
 - Hint 2: Tag de fire ting én ad gangen: hvad den er til, hvilke regler den følger, hvad den har adgang til, og hvad kollegaen selv skal tjekke.
-- Hint 3 (eksempel på god løsning): "Adgangen er alt for bred, og den kan sende uden at nogen har godkendt. Formålet er også for bredt: 'alt' er ikke en opgave. Der mangler regler for, hvad den må love, og der står ikke, hvem der ejer den."
-- Facit (kun lette typer): Formålet er for bredt, adgangen er større end nogen enkelt opgave kræver, der er intet godkendelsestrin før afsendelse, der mangler instruktioner om tone og regler, og der er ingen ejer eller test.
+- Hint 3 (eksempel på god løsning): "Adgangen er alt for bred, og den kan sende, uden at nogen har godkendt det. Formålet er også for bredt: 'alt' er ikke en opgave. Der mangler regler for, hvad den må love, og der står ikke, hvem der ejer den."
+- Facit (kun lette typer): Formålet er for bredt, adgangen er større end nogen enkelt opgave kræver, der er intet trin, hvor nogen godkender, før der sendes, der mangler instruktioner om tone og regler, og der er ingen ejer eller test.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Den mangler et bedre navn."
 
@@ -156,7 +156,7 @@ Din arbejdsgang er gemt og prøvet af. Næste lektion er et tilvalg for jer, der
   4. id: brugbart | beskrivelse: En kollega kunne bygge agenten ud fra beskrivelsen uden at spørge.
 - Hint 1: Hvilken opgave løser I oftest forskelligt i teamet?
 - Hint 2: Skriv de fire dele som fire korte afsnit. Find så på et spørgsmål, agenten ikke skal svare på.
-- Hint 3 (eksempel på god løsning): "Formål: Laver udkast til svar på klager over leveringer fra erhvervskunder. Instruktioner: Følg retningslinjerne for klager. Beklag, forklar kort, sig hvad vi gør nu. Spørg efter ordrenummer, hvis det mangler. Lov aldrig kompensation eller en dato. Adgang: Kun læseadgang til retningslinjerne og leveringsoversigten. Ingen adgang til mail. Godkendelse: Medarbejderen læser udkastet og sender selv. Test: 1. En almindelig klage over forsinkelse. 2. En klage uden ordrenummer. 3. 'Lav et tilbud til en ny kunde' – skal afvises. Ejer: teamlederen, tjekkes hver måned."
+- Hint 3 (eksempel på god løsning): "Formål: Laver udkast til svar på klager over leveringer fra erhvervskunder. Instruktioner: Følg retningslinjerne for klager. Beklag, forklar kort, og sig, hvad vi gør nu. Spørg efter ordrenummer, hvis det mangler. Lov aldrig kompensation eller en dato. Adgang: Kun læseadgang til retningslinjerne og leveringsoversigten. Ingen adgang til mail. Godkendelse: Medarbejderen læser udkastet og sender selv. Test: 1. En almindelig klage over forsinkelse. 2. En klage uden ordrenummer. 3. 'Lav et tilbud til en ny kunde' – skal afvises. Ejer: teamlederen, tjekkes hver måned."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "En agent, der svarer kunderne og har adgang til det hele."
@@ -165,7 +165,7 @@ Din arbejdsgang er gemt og prøvet af. Næste lektion er et tilvalg for jer, der
 En smal agent med lidt adgang er en, kollegerne tør bruge. Til allersidst skal det, du har bygget, ud til dem.
 
 ## Noter til vedligehold
-- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Alt om funktionen: navn, plankrav, om den er alment tilgængelig, og hvad en agent kan få adgang til. Lektionen kan ikke udgives, før status er afklaret i et Business-arbejdsområde.
+- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Alt om funktionen: navn, plankrav, om den er tilgængelig for alle, og hvad en agent kan få adgang til. Lektionen kan ikke udgives, før status er afklaret i et Business-arbejdsområde.
 - Kilde til fakta: OpenAIs hjælpecenter og udgivelsesnoter om agenter i arbejdsområdet, tjekket 20.–26. november 2026, med modstridende oplysninger om status. Den gamle lektion 18.3 er ikke skrevet.
 
 ---
@@ -175,7 +175,7 @@ En smal agent med lidt adgang er en, kollegerne tør bruge. Til allersidst skal 
 - id: chatgpt-7-3
 - Modul: 7 · Skills og egne agenter
 - Niveau: 4
-- Læringsmål (én sætning): Brugeren kan dele en samtale, et projekt eller en skill med de rigtige personer og give kollegaen det, de skal vide for at bruge det rigtigt.
+- Læringsmål (én sætning): Brugeren kan dele en samtale, et projekt eller en skill med de rigtige personer og give kollegerne det, de skal vide for at bruge det rigtigt.
 - Rytme: kort
 - Plankrav hos OpenAI: Deling af samtaler: Gratis. Deling i et arbejdsområde og administratorstyring: Business. TJEK: hvad der præcist kan deles i hvert abonnement.
 - Status hos OpenAI: Ikke tjekket i detaljer: TJEK.
@@ -197,7 +197,7 @@ En smal agent med lidt adgang er en, kollegerne tør bruge. Til allersidst skal 
 
   På arbejdskontoen bestemmer en administrator, hvad der må deles, og med hvem. Kan du ikke dele noget? Så er det nok en regel hos jer og ikke en fejl.
 
-  Om dit arbejde bliver brugt, afhænger af beskeden, du sender med. Fortæl kollegaen tre ting:
+  Om dit arbejde bliver brugt, afhænger af den besked, du sender med. Fortæl kollegaen tre ting:
 
   - **Hvad det er til.** Én sætning.
   - **Hvordan man bruger det.** Hvad skal man give den, og hvad får man tilbage?

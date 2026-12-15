@@ -1,15 +1,16 @@
 import { LogoMark } from "@/components/ui/brand";
 import { Icon } from "@/components/ui/icons";
 import { Badge, buttonClass, cx, ProgressBar, StepSegments } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { pct } from "./section";
+import { getT } from "@/server/i18n/locale";
 
 // Product cut-out for the landing hero: a PROMPT_TASK step from "Din første gode prompt" plus its score card,
 // drawn with the UI kit (no screenshots). Purely illustrative: the inner markup is aria-hidden and the figure
 // carries one label, so screen readers never meet fake form controls.
 
-export function PlayerMock() {
-  const t = getMessages().marketing.playerMock;
+export async function PlayerMock() {
+  const t = (await getT()).marketing.playerMock;
   const max = t.criteria.reduce((sum, c) => sum + 2 * c.weight, 0);
   const got = t.criteria.reduce((sum, c) => sum + c.score * c.weight, 0);
   const score = (got / max) * 100;

@@ -24,8 +24,8 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1, og Mindforward sprog
 - Opdateret: 8. december 2026
 
 ## Miwas indledning
-- Med kontekst: Du skriver til {modtagere} hver dag, {fornavn}. Det er her, AI sparer dig mest tid, og her, en fejl når hurtigst ud af huset.
-- Fallback: Mails er dér, AI sparer dig mest tid, og dér, en fejl når hurtigst ud af huset.
+- Med kontekst: Du skriver til {modtagere} hver dag, {fornavn}. Det er her, AI sparer dig mest tid, og her, en fejl hurtigst når ud af huset.
+- Fallback: I mails sparer AI dig mest tid, og det er også her, en fejl hurtigst når ud af huset.
 
 ## SE
 - Type: tekst
@@ -34,8 +34,8 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1, og Mindforward sprog
   Gør tre ting, før du beder om udkastet:
 
   - **Giv AI mailen, du svarer på.** Så skal den ikke gætte, hvad der blev spurgt om. Fjern navne og kontaktoplysninger, hvis værktøjet ikke er godkendt til kundedata.
-  - **Sig tonen og længden.** "Rolig og venlig, du-form, højst 100 ord." Uden det får du en lang og stiv mail.
-  - **Sig, hvad der ikke må stå.** "Lov ikke, at gebyret frafaldes."
+  - **Skriv tone og længde.** "Rolig og venlig, du-form, højst 100 ord." Uden det får du en lang og stiv mail.
+  - **Skriv, hvad der ikke må stå.** "Lov ikke, at gebyret frafaldes."
 
   AI er også god til at rydde op i din egen tekst. Sig præcist, hvad du vil have:
 
@@ -46,7 +46,7 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1, og Mindforward sprog
   Tjek tre ting, før du trykker send:
 
   - **Navne og titler.** AI blander dem sammen.
-  - **Datoer og tidspunkter.** "I næste uge kl. 10" i stedet for "i morgen kl. 14".
+  - **Datoer og tidspunkter.** AI kan skrive "i næste uge kl. 10", når det skulle være "i morgen kl. 14".
   - **Løfter.** Rabatter, frister og erstatninger, ingen har besluttet.
 - Video, titel: ingen
 - Video, længde: ingen
@@ -87,7 +87,7 @@ Tone, længde og grænser først, og tre tjek til sidst. Næste gang gør du det
 - id: forstaa-5-2
 - Modul: 5 · Hverdagsopgaver
 - Niveau: 1
-- Læringsmål (én sætning): Brugeren kan få AI til at lave beslutninger, opgaver med ansvarlig og frist og åbne spørgsmål ud fra rå noter, og opdage, når referatet finder på.
+- Læringsmål (én sætning): Brugeren kan få AI til at lave et referat med beslutninger, opgaver med ansvarlig og frist og åbne spørgsmål ud fra rå noter og opdage, når referatet finder på noget.
 - Rytme: standard
 - Plankrav: Ingen. Lektionen er uafhængig af værktøj.
 - Status: Bygger på `core-meeting-01`, som er godkendt i den gamle form. Tjekket 8. december 2026.
@@ -116,7 +116,7 @@ Tone, længde og grænser først, og tre tjek til sidst. Næste gang gør du det
 
   Hold referatet op mod noterne, før du sender det. Det tager to minutter, og det er dit navn, der står under.
 
-  Vil du optage mødet, så sig det til alle på forhånd, og optag kun, hvis de siger ja, og jeres regler tillader det. En optagelse er persondata om alle, der taler.
+  Vil du optage mødet, så sig det til alle på forhånd. Optag kun, hvis de siger ja, og jeres regler tillader det. En optagelse er persondata om alle, der taler.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen

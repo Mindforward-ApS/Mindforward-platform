@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { getMessages } from "@/lib/i18n";
+
 import { GatewayError } from "@/server/ai/gateway";
 import { AuthzError, requireUser } from "@/server/auth/authz";
 import { db } from "@/server/db";
@@ -7,6 +7,7 @@ import { logger } from "@/server/observability/logger";
 import { consumeRateLimit } from "@/server/security/rate-limit";
 import { runSupportTurn, SupportError } from "@/server/support/agent";
 import { supportDeps, supportIdentity } from "@/server/support/deps";
+import { getT } from "@/server/i18n/locale";
 
 // POST /api/support/chat — one support turn, answered as Server-Sent Events (docs/08 § 1).
 // requireUser → active membership → rate limit 6/min + 60/day per user (docs/02 § 7; applies to every message,
@@ -30,7 +31,7 @@ function json(body: unknown, status: number, headers: Record<string, string> = {
 }
 
 export async function POST(req: Request) {
-  const t = getMessages().support.widget.errors;
+  const t = (await getT()).support.widget.errors;
   try {
     const auth = await requireUser();
     const identity = await supportIdentity(auth.user, auth.session.activeOrganizationId);

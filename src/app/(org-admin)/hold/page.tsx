@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import { HoldListe, type P } from "@/components/platform/hold/HoldListe";
-import { getMessages } from "@/lib/i18n";
+
 import { assertBusinessOrg } from "@/server/admin/context";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { listTeam } from "@/server/platform/team";
+import { getT } from "@/server/i18n/locale";
 
 // Mit hold = the approved version H "Liste" (mindforward-platform /hold) on the company's real employees.
 // Company admins only (owner/admin of a business org); employees never see colleagues' progress.
@@ -24,7 +25,7 @@ async function Content() {
   }, "/hold");
   const orgId = ctx.membership.organizationId;
   const [org, team] = await Promise.all([assertBusinessOrg(orgId), listTeam(db(), orgId)]);
-  const t = getMessages().orgAdmin;
+  const t = (await getT()).orgAdmin;
   const people: P[] = team.map((m, i) => {
     const name = m.row.name || m.row.email;
     return {

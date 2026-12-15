@@ -57,10 +57,10 @@ Miwa stiller spørgsmålene ét ad gangen i chatten. Rolle, niveau, mål og tid 
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): ChatGPT har fire steder, du skal kende.
 
-  - **Skrivefeltet.** Her skriver du. Med plusknappen ved siden af lægger du filer og billeder ved.
+  - **Skrivefeltet.** Her skriver du. Med plusknappen ved siden af kan du vedhæfte filer og billeder.
   - **Samtalen.** ChatGPT kan se alt, hvad I har skrevet i den samme samtale. Skal svaret justeres, skriver du videre. Skifter du emne, starter du en ny.
   - **Sidemenuen.** Her ligger ny chat, søgning og dine gamle samtaler med den nyeste øverst. Søgningen leder i chats, projekter, billeder og dokumenter på én gang.
-  - **Indstillingerne.** De ligger under dit navn og styrer blandt andet hukommelse og datakontrol. Dem vender vi tilbage til i Hold dine data ude af træningen.
+  - **Indstillingerne.** De ligger under dit navn og styrer blandt andet hukommelse og datakontrol. Dem vender vi tilbage til i lektionen "Hold dine data ude af træningen".
 
   To vaner gør det nemt at finde tingene igen. Giv en samtale et navn, der siger, hvad den handler om. Og fastgør dem, du bruger tit, så de ligger øverst.
 
@@ -143,7 +143,7 @@ Nu ved du, hvor tingene ligger, og at du kan blive i samme samtale. Næste skrid
 
   Har I ingen fælles løsning, kan du stadig bruge din egen konto til opgaver, hvor der ikke står noget fortroligt.
 
-  Er du i tvivl om, hvad I har, så spørg din leder eller IT. Det er et spørgsmål, de gerne vil have.
+  Er du i tvivl om, hvad I har, så spørg din leder eller IT. Det spørgsmål hører de gerne.
 
 ## PRØV
 - Type: vælg den bedste
@@ -155,7 +155,7 @@ Nu ved du, hvor tingene ligger, og at du kan blive i samme samtale. Næste skrid
   - B. Sendt fra arbejdskontoen: "Opsummér dette interne notat i fem punkter: [hele notatet sat ind]"
   - C. Sendt fra din private gratiskonto: "Opsummér dette notat i fem punkter: [notatet sat ind, navne slettet, tal bevaret]"
 - Kriterier:
-  1. id: valg | beskrivelse: Vælger en mulighed og siger tydeligt hvilken.
+  1. id: valg | beskrivelse: Vælger en mulighed og siger tydeligt, hvilken.
   2. id: begrundelse | beskrivelse: Begrunder valget med, hvor internt materiale hører hjemme, eller hvordan data behandles på de to slags konti.
   3. id: egen_konto | beskrivelse: Angiver, hvilken konto de selv vil bruge til en arbejdsopgave. (Gælder kun varianten med egen opgave.)
 - Hint 1: Teksten er næsten ens i alle tre. Se på, hvor de er sendt fra.
@@ -222,8 +222,8 @@ TJEK i teksten: (1) hvad der præcist sker ved forbrugsgrænsen i hvert abonneme
   - B. "Her er tre tilbud fra fragtleverandører. Sammenlign pris, leveringstid og vilkår, peg på risici, og anbefal ét med begrundelse."
   - C. "Giv mig fem forslag til en emnelinje til en mail om en forsinket levering."
 - Kriterier:
-  1. id: valg | beskrivelse: Vælger en prompt og siger tydeligt hvilken.
-  2. id: begrundelse | beskrivelse: Begrunder valget med opgavens art, fx at den kræver sammenligning, afvejning eller flere trin.
+  1. id: valg | beskrivelse: Vælger en prompt og siger tydeligt, hvilken.
+  2. id: begrundelse | beskrivelse: Begrunder valget med, hvad opgaven kræver, fx sammenligning, afvejning eller flere trin.
 - Hint 1: Hvilken af de tre ville du selv bruge længst tid på?
 - Hint 2: To af dem kan en kollega svare på med det samme. Den tredje kræver, at man holder flere ting op mod hinanden.
 - Hint 3 (eksempel på god løsning): "B, fordi den skal sammenligne tre tilbud på flere punkter og veje dem mod hinanden. Mine månedsrapporter kræver også et grundigt svar."
@@ -262,7 +262,7 @@ Hurtigt til det enkle, grundigt til det svære. Nu sørger vi for, at det, du sk
 - id: chatgpt-1-4
 - Modul: 1 · Kom godt i gang
 - Niveau: 1
-- Læringsmål (én sætning): Brugeren kan slå træning fra på en privat konto, vælge midlertidig chat, når en samtale ikke skal gemmes, og gøre en prompt klar til at blive sendt.
+- Læringsmål (én sætning): Brugeren kan slå træning fra på en privat konto, vælge midlertidig chat, når en samtale ikke skal gemmes, og gøre en prompt klar, før den sendes.
 - Rytme: standard
 - Plankrav hos OpenAI: Gratis
 - Status hos OpenAI: Aktuel. Tjekket 20.–26. november 2026. Indstillingens præcise navn og opbevaringstiden for midlertidige chats: TJEK.
@@ -295,15 +295,15 @@ TJEK i teksten: (1) hvad kontakten under Datakontrol hedder på dansk i dag, (2)
 
 ## PRØV
 - Type: ret prompten
-- Opgave, egen opgave (med pladsholdere): Find en tekst, du har skrevet til {modtagere}, og som du gerne ville have hjælp til. Gør den klar til ChatGPT: fjern navne og tal, og skriv, hvilken konto og hvilken slags chat du vil sende den fra.
-- Opgave, egen opgave (fallback): Find en tekst fra dit arbejde, og som du gerne ville have hjælp til. Gør den klar til ChatGPT: fjern navne og tal, og skriv, hvilken konto og hvilken slags chat du vil sende den fra.
+- Opgave, egen opgave (med pladsholdere): Find en tekst, du har skrevet til {modtagere}, og som du gerne vil have hjælp til. Gør den klar til ChatGPT: fjern navne og tal, og skriv, hvilken konto og hvilken slags chat du vil sende den fra.
+- Opgave, egen opgave (fallback): Find en tekst fra dit arbejde, som du gerne vil have hjælp til. Gør den klar til ChatGPT: fjern navne og tal, og skriv, hvilken konto og hvilken slags chat du vil sende den fra.
 - Opgave, eksempel-case (Bølgegrøn Kaffe): En kollega hos Nordlys Logistik er ved at sende prompten herunder fra sin private gratiskonto i en almindelig chat. Ret den, så den kan sendes, og skriv, hvor den skal sendes fra.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Svag prompt (opdigtede oplysninger): "Skriv et svar til Mette Krogh fra Bølgegrøn Kaffe, mette.krogh@boelgegroen.example, tlf. 20 00 00 00. Hun klager over leverancen 12. november og truer med at opsige aftalen, som er på 480.000 kr. om året. Vi vil gerne tilbyde 15 % rabat i tre måneder."
 - Kriterier:
   1. id: fjernet | beskrivelse: Har fjernet eller erstattet navne, kontaktoplysninger og fortrolige tal.
   2. id: sted | beskrivelse: Angiver, hvilken konto eller hvilken slags chat prompten skal sendes fra.
   3. id: brugbart | beskrivelse: Prompten indeholder stadig nok til, at svaret kan bruges uden større omskrivning.
-- Hint 1: Hvad i teksten peger på en bestemt person, eller afslører noget, en konkurrent ikke skal vide?
+- Hint 1: Hvad i teksten peger på en bestemt person eller afslører noget, en konkurrent ikke skal vide?
 - Hint 2: Du behøver ikke slette det hele. Skriv bare "kunden" i stedet for navnet og "en større aftale" i stedet for beløbet. Og husk, hvor den skal sendes fra.
 - Hint 3 (eksempel på god løsning): "Skriv et svar til en fast kunde, der klager over en forsinket leverance og overvejer at opsige en større årsaftale. Vi vil gerne tilbyde en tidsbegrænset rabat. Høflig og konkret tone, højst 150 ord. Jeg sender den fra arbejdskontoen. Havde vi ikke sådan en, ville jeg bruge en midlertidig chat."
 - Facit (kun lette typer): Navn, mail, telefonnummer, aftalens beløb og rabatsatsen skal ud eller erstattes med neutrale ord. Kundens firmanavn bør også ud. Prompten skal sendes fra arbejdskontoen, hvis der er en, og ellers fra en konto med træning slået fra eller en midlertidig chat. Situationen (klage, forsinket leverance, ønske om at beholde kunden) skal blive stående.
@@ -311,7 +311,7 @@ TJEK i teksten: (1) hvad kontakten under Datakontrol hedder på dansk i dag, (2)
 - Testeksempel, svag besvarelse: "Skriv et svar til Mette fra Bølgegrøn Kaffe, der klager. Vi tilbyder 15 % rabat." Intet om, hvor den sendes fra.
 
 ## Miwas afrunding
-Det er den vigtigste vane i hele modulet. Til sidst skal selve kontoen beskyttes, så andre ikke kan komme ind.
+Det er den vigtigste vane i hele modulet. Til sidst beskytter du selve kontoen, så andre ikke kan komme ind.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Navn og placering af Datakontrol, hvad en midlertidig chat gemmer og ikke gemmer, og standarden for træning på Business og Enterprise.
@@ -324,7 +324,7 @@ Det er den vigtigste vane i hele modulet. Til sidst skal selve kontoen beskyttes
 - id: chatgpt-1-5
 - Modul: 1 · Kom godt i gang
 - Niveau: 1
-- Læringsmål (én sætning): Brugeren kan pege på, hvad der mangler for at en ChatGPT-konto er sikret, og ved, hvad de selv skal slå til først.
+- Læringsmål (én sætning): Brugeren kan pege på, hvad der mangler, for at en ChatGPT-konto er sikker, og ved, hvad de selv skal slå til først.
 - Rytme: kort
 - Plankrav hos OpenAI: Gratis for totrinsbekræftelse (TJEK). Låste samtaler: TJEK.
 - Status hos OpenAI: Låste samtaler kom 20. oktober 2026. Kontosikkerhed er ikke tjekket: TJEK.
@@ -340,9 +340,9 @@ Det er den vigtigste vane i hele modulet. Til sidst skal selve kontoen beskyttes
 - Tekst eller opsummering (maks. 300 ord): Alt, hvad du har skrevet til ChatGPT, ligger på din konto. Kommer en anden ind, kan de læse det hele. Fire ting lukker døren.
 
   - **Brug en adgangskode, du ikke bruger andre steder.** Bliver en anden tjeneste hacket, følger adgangskoden ellers med.
-  - **Slå totrinsbekræftelse til.** Så skal der både en adgangskode og en kode fra din telefon til for at logge ind. TJEK: hvor indstillingen ligger, og hvad den hedder.
+  - **Slå totrinsbekræftelse til.** Så skal du bruge både din adgangskode og en kode fra din telefon for at logge ind. TJEK: hvor indstillingen ligger, og hvad den hedder.
   - **Log ud på computere, du deler med andre.** Har du brugt ChatGPT på en fælles computer, så log ud bagefter. TJEK: om man kan logge ud af alle enheder på én gang, og hvor.
-  - **Lås de samtaler, andre ikke må se.** En låst samtale kræver en ekstra bekræftelse, før den kan åbnes. Brug det til de få samtaler, der ikke må kunne læses af en, der låner din skærm. TJEK: hvordan man låser en samtale, og hvilke abonnementer der har funktionen.
+  - **Lås de samtaler, andre ikke må se.** En låst samtale kræver en ekstra bekræftelse, før den kan åbnes. Brug det til de få samtaler, som andre ikke må læse, hvis de låner din skærm. TJEK: hvordan man låser en samtale, og hvilke abonnementer der har funktionen.
 
   Sidder du på arbejdskontoen, kan noget af det være styret af jeres administrator. Kan du ikke finde en indstilling, så spørg IT.
 - Video, titel: ingen

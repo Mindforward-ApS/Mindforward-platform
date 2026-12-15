@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz til Copilot modul 3 (Design), skrevet af Claude 15. december 2026 efter specifikationer/copilot.md. Tester hvorfor og hvornår, ikke hvor knapperne er. Skal læses af Nicholas.",
+  "lessons": {
+    "copilot-3-1": [
+      {
+        "question": "Hvad skal Copilot vide for at lave et godt første udkast til en præsentation?",
+        "options": [
+          "Hvem der skal se den, hvor lang den må være, og hvad den skal ende med",
+          "Hvilken skrifttype du kan lide",
+          "Hvor lang tid du har brugt på emnet"
+        ],
+        "correctIndex": 0,
+        "explanation": "Modtager, længde og slutning, og gerne et dokument at bygge på. Så rammer udkastet tættere på det, du skal bruge."
+      },
+      {
+        "question": "Copilot har lavet et udkast ud fra jeres salgspræsentation. Hvad tjekker du, før kunden ser det?",
+        "options": [
+          "At der er mange slides",
+          "Tal, navne og løfter mod dokumentet",
+          "Ingenting, den har jo bygget på dokumentet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Udkastet er et udkast. Copilot kan tage fejl af et tal eller love noget, I ikke kan holde."
+      },
+      {
+        "question": "Du har ikke licens til at lave præsentationer i Copilot. Hvad gør du?",
+        "options": [
+          "Opgiver at bruge Copilot til præsentationen",
+          "Bruger din private Copilot i stedet",
+          "Beder Copilot Chat om en disposition slide for slide og bygger selv i PowerPoint"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot Chat kan lave dispositionen. Så går det hurtigt at bygge resten selv. Den private Copilot hører ikke hjemme på arbejdet."
+      }
+    ],
+    "copilot-3-2": [
+      {
+        "question": "Hvorfor retter du én slide ad gangen?",
+        "options": [
+          "Fordi Copilot kun kan se én slide",
+          "Så du kan se, hvad der ændrer sig, og fortryde det, du ikke kan lide",
+          "Fordi det er hurtigere at rette hele præsentationen bagefter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Retter du én slide ad gangen, har du styr på, hvad Copilot har ændret."
+      },
+      {
+        "question": "Hvilken rettelse er præcis nok?",
+        "options": [
+          "Skær teksten ned til tre punkter",
+          "Gør den bedre",
+          "Ret præsentationen"
+        ],
+        "correctIndex": 0,
+        "explanation": "En præcis rettelse siger, hvad der skal ændres. Copilot ved ikke, hvad \"bedre\" betyder for dig."
+      },
+      {
+        "question": "Hvad er talenoter?",
+        "options": [
+          "Kommentarer fra dine kolleger",
+          "Teksten på selve sliden",
+          "Det, du vil sige til hver slide, som kun du kan se, når du præsenterer"
+        ],
+        "correctIndex": 2,
+        "explanation": "Talenoter står under sliden og hjælper dig, mens du præsenterer. Publikum ser dem ikke."
+      }
+    ],
+    "copilot-3-3": [
+      {
+        "question": "Hvad er CVI?",
+        "options": [
+          "Jeres visuelle identitet: logo, farver og skrifttyper",
+          "En funktion i Copilot",
+          "En type licens"
+        ],
+        "correctIndex": 0,
+        "explanation": "CVI er det, der får jeres materiale til at ligne jer: logo, farver og skrifttyper."
+      },
+      {
+        "question": "Hvorfor starter du fra jeres skabelon og ikke fra en tom præsentation?",
+        "options": [
+          "Fordi Copilot ikke kan lave slides i en tom præsentation",
+          "Fordi Copilot så bygger i jeres logo, farver og skrift fra første slide",
+          "Fordi skabelonen gør præsentationen kortere"
+        ],
+        "correctIndex": 1,
+        "explanation": "Starter du fra en tom præsentation, bruger Copilot sit eget udseende. Starter du fra skabelonen, ligner det jer med det samme."
+      },
+      {
+        "question": "Copilot har lavet tre slides i skabelonen. Hvad gør du bagefter?",
+        "options": [
+          "Sender dem, for skabelonen sørger for resten",
+          "Laver dem om i en tom præsentation",
+          "Tjekker logo, farver og skrift på hver slide"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot kan godt ramme forkert, også i en skabelon. Tjek logo, farver og skrift, og ret de slides, der er gået galt."
+      }
+    ],
+    "copilot-3-4": [
+      {
+        "question": "Hvilke tre ting skal en billedprompt have?",
+        "options": [
+          "Motiv, stil og format",
+          "Pris, frist og modtager",
+          "Kunstner, logo og person"
+        ],
+        "correctIndex": 0,
+        "explanation": "Motivet siger, hvad billedet viser. Stilen siger, hvordan det ser ud. Formatet siger, hvor det skal bruges."
+      },
+      {
+        "question": "Hvad er AI-billeder dårlige til?",
+        "options": [
+          "Ikoner til en slide",
+          "At vise noget, der faktisk er sket, fx jeres nye terminal",
+          "Stemningsbilleder"
+        ],
+        "correctIndex": 1,
+        "explanation": "Et AI-billede af jeres terminal er ikke jeres terminal. Brug et rigtigt foto, når billedet skal vise noget, der er sket."
+      },
+      {
+        "question": "Du er i tvivl, om du må bruge et AI-billede med en genkendelig person. Hvor finder du reglerne?",
+        "options": [
+          "I lektionen Lav billeder og grafik",
+          "I Copilots indstillinger",
+          "I Forstå AI-lektionen Brug AI-billeder uden at bryde ophavsretten"
+        ],
+        "correctIndex": 2,
+        "explanation": "Reglerne om ophavsret, genkendelige personer og mærkning gælder alle værktøjer, så de står i Forstå AI."
+      }
+    ]
+  }
+}

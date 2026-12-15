@@ -4,13 +4,14 @@ import { Suspense } from "react";
 import { PlacementForm, type ClientTest } from "@/components/placement/placement-form";
 import { sideSteps, type SideStep } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
-import { getMessages } from "@/lib/i18n";
+
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { loadOnboarding, OnboardingError } from "@/server/onboarding/service";
 import { getPlacementTest, trackFromSlug } from "@/server/placement/content";
 import { issueStartToken } from "@/server/placement/tokens";
 import { submitPlacementTest } from "./actions";
+import { getLocale, getT } from "@/server/i18n/locale";
 
 // One question per screen in the onboarding frame (Marco 2026-12-12). Inside the onboarding (?fra=kom-i-gang) the
 // brown panel shows the step list with "Niveautest" as the current step; the standalone test shows the frame alone.
@@ -22,7 +23,7 @@ async function Content({ params, searchParams }: { params: Promise<{ track: stri
   const track = trackFromSlug(slug);
   if (!track) notFound();
   await connection();
-  const t = getMessages().placement.test;
+  const t = (await getT()).placement.test;
   const test = getPlacementTest(track);
   // Never ship the answer key to the browser.
   const { areas: _areas, questions, ...rest } = test;
@@ -41,7 +42,7 @@ async function Content({ params, searchParams }: { params: Promise<{ track: stri
         if (!(err instanceof OnboardingError)) throw err;
       }
     }
-    steps = sideSteps(o?.role ?? "virksomhed", o?.profile?.startPath ?? null, "test");
+    steps = sideSteps(o?.role ?? "virksomhed", o?.profile?.startPath ?? null, "test", await getLocale());
   }
 
   return (

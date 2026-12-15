@@ -107,13 +107,30 @@ export const STEP_LABELS: Record<Exclude<StepId, "type" | "velkommen">, [string,
   plan: ["Du er klar!", "Din plan", "Din plan"],
 };
 
+/** English labels for the step list, same keys and shape as STEP_LABELS. */
+export const STEP_LABELS_EN: typeof STEP_LABELS = {
+  tilmeld: ["Sign up", "Create your account", "Account created"],
+  kode: ["Confirm email", "Enter the code from the email", "Email confirmed"],
+  tilgaengelighed: ["Accessibility", "What should we keep in mind?", "Settings saved"],
+  job: ["Your job", "Industry and role", "Job selected"],
+  medlemskab: ["Membership", "Choose your membership", "Membership selected"],
+  firma: ["About your company", "Company and number of licenses", "Company created"],
+  inviter: ["Invite colleagues", "By email or link", "Colleagues invited"],
+  start: ["Your starting point", "Choose a level or start from scratch", "Starting point selected"],
+  vaerktoej: ["Your tools", "ChatGPT, Copilot or Claude", "Tool selected"],
+  test: ["Level test", "12 questions · about 4 min.", "Level found"],
+  laering: ["How you learn best", "Read or listen", "Learning style selected"],
+  plan: ["You're all set", "Your plan", "Your plan"],
+};
+
 export type SideStep = { label: string; sub?: string; state: "done" | "current" | "next" };
 
 /** The step list for the brown panel, with the current step marked. */
-export function sideSteps(role: OnboardingRole, path: StartPathKey | null, current: StepId): SideStep[] {
+export function sideSteps(role: OnboardingRole, path: StartPathKey | null, current: StepId, locale: "da" | "en" = "da"): SideStep[] {
+  const L = locale === "en" ? STEP_LABELS_EN : STEP_LABELS;
   const steps = onboardingSteps(role, path).filter((s): s is keyof typeof STEP_LABELS => s in STEP_LABELS);
   const at = steps.indexOf(current as keyof typeof STEP_LABELS);
-  return steps.map((s, i) => ({ label: STEP_LABELS[s][0], sub: i < at ? STEP_LABELS[s][2] : STEP_LABELS[s][1], state: i < at ? "done" : i === at ? "current" : "next" }));
+  return steps.map((s, i) => ({ label: L[s][0], sub: i < at ? L[s][2] : L[s][1], state: i < at ? "done" : i === at ? "current" : "next" }));
 }
 
 /** Progress in percent for a step, like the preview: (index + 1) / count. "type" is 0. */

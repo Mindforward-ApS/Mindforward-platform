@@ -2,15 +2,14 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Badge, Button, cx, Notice } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format, intlTag, type Messages } from "@/lib/i18n";
 import { detectPii, type PiiKind } from "@/lib/pii";
 import { newOverlayId, streamChat } from "./api";
 import { SbIcon } from "./sandbox-icons";
 import type { ChatTurnView, FileItem, Intent } from "./types";
 
-const t = getMessages().sandbox;
 const MAX_CHARS = 4000;
-const nf = new Intl.NumberFormat("da-DK");
 const noSubscribe = () => () => undefined;
 
 /** Neutral avatar for Øvemodel's answers (no brand mark inside the øvemiljø). */
@@ -22,7 +21,7 @@ function ModelAvatar({ size }: { size: "sm" | "md" }) {
   );
 }
 /** Time-of-day greeting (client only; the server renders the neutral one). */
-function clientGreeting(): string {
+function clientGreeting(t: Messages["sandbox"]): string {
   const h = new Date().getHours();
   const key = h < 10 ? "morning" : h < 18 ? "afternoon" : "evening";
   return format(t.chat.greeting[key], { name: t.chat.persona });
@@ -65,12 +64,15 @@ interface Props {
   menuClassName?: string;
 }
 
-export function ChatPanel({ sessionId, stepId, turns, setTurns, conversationId, setConversationId, files, attachFromFiles, density, emit, wide = false, variant = "panel", connectors = [], practice = [], onOpenConnectors = () => undefined, onToggleConnector = () => undefined, initialText = "", placeholder = t.chat.placeholder, renderMenu, composerTools, belowComposer, hideSuggestions = false, heading, inline = false, menuClassName = "w-60" }: Props) {
+export function ChatPanel({ sessionId, stepId, turns, setTurns, conversationId, setConversationId, files, attachFromFiles, density, emit, wide = false, variant = "panel", connectors = [], practice = [], onOpenConnectors = () => undefined, onToggleConnector = () => undefined, initialText = "", placeholder: placeholderProp, renderMenu, composerTools, belowComposer, hideSuggestions = false, heading, inline = false, menuClassName = "w-60" }: Props) {
+  const t = useT().sandbox;
+  const nf = new Intl.NumberFormat(intlTag(useLocale()));
+  const placeholder = placeholderProp ?? t.chat.placeholder;
   const [text, setText] = useState(initialText);
   const [attachments, setAttachments] = useState<string[]>([]);
   const [picker, setPicker] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const greeting = useSyncExternalStore(noSubscribe, clientGreeting, () => format(t.chat.greeting.neutral, { name: t.chat.persona }));
+  const greeting = useSyncExternalStore(noSubscribe, () => clientGreeting(t), () => format(t.chat.greeting.neutral, { name: t.chat.persona }));
   const [busy, setBusy] = useState(false);
   const [blocked, setBlocked] = useState<PiiKind | null>(null);
   const [warn, setWarn] = useState<PiiKind[] | null>(null);

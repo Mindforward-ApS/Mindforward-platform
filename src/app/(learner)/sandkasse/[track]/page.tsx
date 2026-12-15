@@ -3,7 +3,7 @@ import { z } from "zod";
 import { Suspense } from "react";
 import { RealConnectorsStrip } from "@/components/profile/real-connectors-strip";
 import { SandboxApp } from "@/components/sandbox/sandbox-app";
-import { getMessages } from "@/lib/i18n";
+
 import { canRunDemo } from "@/server/connectors/demo";
 import { practiceConnectorsFor } from "@/server/connectors/practice";
 import { PLATFORM_BY_TRACK, recommendationsFor } from "@/server/connectors/service";
@@ -13,6 +13,7 @@ import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { buildSandboxProps } from "@/server/sandbox/projection";
 import { getOrCreateFreePlaySession, SandboxError } from "@/server/sandbox/service";
+import { getT } from "@/server/i18n/locale";
 
 // "Fri leg" sandbox per track (docs/04): /sandkasse/chatgpt, /sandkasse/copilot, /sandkasse/claude.
 const TRACK_KEYS: Record<string, TrackKey> = { chatgpt: "CHATGPT", copilot: "COPILOT", claude: "CLAUDE", gemini: "GEMINI" };
@@ -68,7 +69,7 @@ async function Sandbox({ params, searchParams }: { params: Promise<{ track: stri
         <SandboxApp key={session.id} {...props} tracks={trackLinks} practice={practice ? { ...practice, canDemo } : null} initialDraft={draft.success ? draft.data : undefined} />
       </div>
       {platform && real && (
-        <RealConnectorsStrip platformName={getMessages().profile.platforms[platform]} platformSlug={track} industry={real.profile.industry?.name ?? ""} names={real.recommended.map((r) => r.name)} />
+        <RealConnectorsStrip platformName={(await getT()).profile.platforms[platform]} platformSlug={track} industry={real.profile.industry?.name ?? ""} names={real.recommended.map((r) => r.name)} />
       )}
     </div>
   );

@@ -33,7 +33,7 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1, og Mindforward sprog
 
   Det sker især tre steder:
 
-  - **Tal.** Summer, procenter og priser. "14 kolli a 89 kr. er 1.146 kr." Det er 1.246 kr.
+  - **Tal.** Summer, procenter og priser. "14 kolli à 89 kr. er 1.146 kr." Det er 1.246 kr.
   - **Kilder.** Paragraffer, love og rapporter, der ikke findes. "Ifølge transportlovens § 14 ..."
   - **Løfter.** Rabatter, frister og aftaler, ingen har givet. "Vi giver 10 % rabat som kompensation."
 
@@ -58,9 +58,9 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1, og Mindforward sprog
 - Opgave, egen opgave (fallback): Stil et spørgsmål fra dit arbejde, hvor svaret indeholder tal eller fakta. Bed om kilder, udregning og markeret usikkerhed. Tjek én oplysning selv, og skriv til mig, om den holdt. Skriv ikke navne eller fortrolige tal.
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe skal have 14 kolli til Sjælland. Bed AI regne fragtprisen ud efter den vedhæftede prisliste, med kilde, udregning og markeret usikkerhed. Regn selv summen efter, og skriv, om den holdt.
 - Opgave, rollevariant salg: Før mødet med Fjordlys Møbler: Bed AI opsummere standardkontraktens regler om returgebyr og ansvar, med paragrafnummer for hver regel. Slå én paragraf op, og skriv, om den holdt.
-- Opgave, rollevariant marketing: Bed AI finde tre tal til et opslag om, hvor tilfredse Nordlys' kunder er, ud fra den vedhæftede tilfredshedsmåling, med angivelse af hvor hvert tal står. Tjek ét tal, og skriv, om det holdt.
+- Opgave, rollevariant marketing: Bed AI finde tre tal til et opslag om, hvor tilfredse Nordlys' kunder er, ud fra den vedhæftede tilfredshedsmåling, og skrive, hvor hvert tal står. Tjek ét tal, og skriv, om det holdt.
 - Opgave, rollevariant økonomi: Kragsø Vin mener, at september-fakturaen er for høj: Der er faktureret 14 paller i 4 uger, men de sidste to uger stod der kun 10. Bed AI regne forskellen ud efter prislisten, vise udregningen og markere, hvad der ikke er bekræftet. Regn selv efter.
-- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Nordlys' prisliste 2026, standardkontrakten og tilfredshedsmålingen for 3. kvartal som vedhæftede filer. Egen opgave: upload af brugerens egen fil er en fordel, men ikke et krav.
+- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Nordlys' prisliste 2026, standardkontrakten og tilfredshedsmålingen for 3. kvartal som vedhæftede filer. Egen opgave: Det er en fordel, men ikke et krav, at brugeren uploader sin egen fil.
 - Kriterier:
   1. id: kilde | beskrivelse: Beder om, at svaret viser, hvor oplysningerne kommer fra.
   2. id: usikkerhed | beskrivelse: Beder AI markere, hvad den er usikker på eller mangler.
@@ -108,7 +108,7 @@ Du bad om kilden og regnede selv efter, og det er hele forskellen. Næste gang f
   - **Fortroligt.** Står der noget, modtageren ikke må se?
   - **Tone.** Lyder det som jer, og passer det til modtageren?
 
-  AI kan hjælpe med tjekket, hvis du giver den kravene. "Gennemgå udkastet mod disse fire krav: 1) alle priser findes i prislisten, 2) der loves ikke kompensation, 3) højst 120 ord, 4) rolig tone. Skriv for hvert krav, om det er opfyldt, og citér det sted, der ikke er."
+  AI kan hjælpe med tjekket, hvis du giver den kravene. "Gennemgå udkastet mod disse fire krav: 1) alle priser findes i prislisten, 2) der loves ikke kompensation, 3) højst 120 ord, 4) rolig tone. Skriv for hvert krav, om det er opfyldt, og citér det sted, hvor kravet ikke er opfyldt."
 
   "Er det her godt?" virker ikke. Uden krav svarer AI næsten altid ja.
 
@@ -121,8 +121,8 @@ Du bad om kilden og regnede selv efter, og det er hele forskellen. Næste gang f
 
 ## PRØV
 - Type: hvad mangler
-- Opgave, egen opgave (med pladsholdere): Se på prompten nedenfor. Skriv, hvad der mangler, for at gennemgangen bliver noget værd. Skriv så de krav, du selv ville tjekke en tekst til {modtagere} imod.
-- Opgave, egen opgave (fallback): Se på prompten nedenfor. Skriv, hvad der mangler, for at gennemgangen bliver noget værd. Skriv så de krav, du selv ville tjekke en af dine egne tekster imod.
+- Opgave, egen opgave (med pladsholdere): Se på prompten nedenfor. Skriv, hvad der mangler, for at gennemgangen bliver brugbar. Skriv så de krav, du selv ville tjekke en tekst til {modtagere} imod.
+- Opgave, egen opgave (fallback): Se på prompten nedenfor. Skriv, hvad der mangler, for at gennemgangen bliver brugbar. Skriv så de krav, du selv ville tjekke en af dine egne tekster imod.
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Kim Lund vil have AI til at gennemgå sit svar til Bølgegrøn Kaffe, før det sendes. Se på prompten nedenfor, og skriv, hvad der mangler.
 - Opgave, rollevariant salg: Samme prompt, men udkastet er et tilbud på lagerplads til en ny kunde. Skriv, hvad der mangler.
 - Opgave, rollevariant marketing: Samme prompt, men udkastet er et nyhedsbrev til alle kunder. Skriv, hvad der mangler.

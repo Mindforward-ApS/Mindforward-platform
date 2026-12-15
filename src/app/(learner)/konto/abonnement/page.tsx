@@ -3,17 +3,18 @@ import { Suspense, type ReactNode } from "react";
 import { Badge, ButtonLink, Card, DescriptionList, Notice, Page, type Tone } from "@/components/ui/primitives";
 import type { IconName } from "@/components/ui/icons";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { subscriptionView } from "@/server/billing/view";
 import { db } from "@/server/db";
 import { openPortal, resume } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 type Search = { tak?: string; opsagt?: string; genoptaget?: string; fejl?: string };
 
 async function Content({ searchParams }: { searchParams: Promise<Search> }) {
-  const m = getMessages();
+  const m = (await getT());
   const t = m.billing;
   const a = m.account.subscription;
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/konto/abonnement");
@@ -154,8 +155,8 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   );
 }
 
-export default function SubscriptionPage(props: PageProps<"/konto/abonnement">) {
-  const m = getMessages();
+export default async function SubscriptionPage(props: PageProps<"/konto/abonnement">) {
+  const m = (await getT());
   return (
     <Page title={m.billing.account.title} lead={m.account.subscription.lead}>
       <Suspense>

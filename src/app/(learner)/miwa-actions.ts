@@ -5,6 +5,7 @@ import { AuthzError, requireActiveMembership } from "@/server/auth/authz";
 import { gateway, GatewayError } from "@/server/ai/gateway";
 import { db } from "@/server/db";
 import { chosenTool, TOOL_NAME } from "@/server/kurser/catalog";
+import { getLocale } from "@/server/i18n/locale";
 
 // Miwa in the top bar panel with real AI (Marco 2026-12-10). Authenticates first and goes through the AI gateway (rate
 // limit, PII gate, daily cap, usage log without prompt text). On any failure the panel falls back to the example
@@ -28,7 +29,7 @@ export async function miwaReply(rawTurns: unknown, rawPage: unknown): Promise<Mi
       promptKey: "miwa-chat",
       ...who,
       userText: t.data.at(-1)!.text,
-      dynamicContext: [`Brugerens AI-værktøj: ${tool ? TOOL_NAME[tool] : "ikke valgt endnu"}`, `Side lige nu: ${page.parse(rawPage)}`].join("\n"),
+      dynamicContext: [`Brugerens AI-værktøj: ${tool ? TOOL_NAME[tool] : "ikke valgt endnu"}`, `Side lige nu: ${page.parse(rawPage)}`, `Svarsprog: ${(await getLocale()) === "en" ? "engelsk" : "dansk"}`].join("\n"),
       dynamicContextLabel: "BRUGER",
       messages: t.data.map((m) => ({ role: m.from === "me" ? ("user" as const) : ("assistant" as const), content: m.text })),
     });

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { getMessages } from "@/lib/i18n";
+import { getT } from "@/server/i18n/locale";
 
 // Placeholder for menu items without a page yet (Leaderboard, Community, Spørg Miwa — Marco 2026-11-29).
-export function KommerSnart({ title }: { title: string }) {
-  const t = getMessages().platform.soon;
+export async function KommerSnart({ title }: { title: string }) {
+  const t = (await getT()).platform.soon;
   return (
     <section className="app-card flex flex-col items-start gap-3 p-8">
       <span className="rounded-full bg-[var(--hover-fill)] px-3 py-1 text-[0.75rem] font-semibold text-pf-muted">{t.title}</span>

@@ -17,7 +17,7 @@ import {
   type StepId,
 } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
-import { getMessages } from "@/lib/i18n";
+
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
@@ -25,12 +25,13 @@ import { loadOnboarding, nextStepFor, OnboardingError, slugOfTrack, type Onboard
 import { finishOnboarding, inviteTeam, makeInviteLink, saveAccessibility, saveCompanyStep, saveJob, saveLearning, saveMembership, saveStart, saveTool } from "./actions";
 import { getPreferences } from "@/server/lessonflow/service";
 import { kursus, TOOL_NAME, type Tool } from "@/server/kurser/catalog";
+import { getLocale, getT } from "@/server/i18n/locale";
+import { format } from "@/lib/i18n";
 
 // Onboarding after the code (approved preview, Marco 11 Nov 2026): one question per screen with a progress bar.
 // The step comes from ?trin= but never jumps past the first unanswered step; answers are prefilled when going back.
 
 type Search = { trin?: string; type?: string };
-
 
 function kindOf(role: OnboardingRole): OnboardingKind {
   return role === "privat" ? "privat" : "virksomhed";
@@ -51,7 +52,9 @@ function backFor(steps: StepId[], step: StepId, noOrg: boolean): string | null {
 async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const ctx = await guardPage(() => requireUser(), "/kom-i-gang");
   const sp = await searchParams;
-  const t = getMessages().onboarding;
+  const m = await getT();
+  const t = m.onboarding;
+  const pg = m.practice.onboardingPage;
 
   let o: OnboardingContext | null = null;
   if (ctx.session.activeOrganizationId) {
@@ -78,13 +81,13 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   if (step === "inviter" && (noOrg || role !== "virksomhed")) step = open;
   if (step === "test" && o?.trackKey) redirect(`/niveautest/${slugOfTrack(o.trackKey) ?? ""}?fra=kom-i-gang`);
 
-  const frame = { kind, pct: progressPct(role, step, path), backHref: backFor(steps, step, noOrg), steps: sideSteps(role, path, step) };
+  const frame = { kind, pct: progressPct(role, step, path), backHref: backFor(steps, step, noOrg), steps: sideSteps(role, path, step, await getLocale()) };
 
   switch (step) {
     case "tilgaengelighed": {
       const p = await getPreferences(db(), ctx.user.id);
       return (
-        <OnboardingFrame {...frame} title="Skal vi tage hensyn til noget?" lead="Vi tilpasser tekst og lyd, så platformen virker for dig. Du kan ændre det når som helst.">
+        <OnboardingFrame {...frame} title={pg.a11yTitle} lead={pg.a11yLead}>
           <A11yForm initial={{ largeText: p.largeText, highContrast: p.highContrast, dyslexia: p.dyslexia, calm: p.calm }} action={saveAccessibility} />
         </OnboardingFrame>
       );
@@ -93,7 +96,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
       const orgId = ctx.session.activeOrganizationId;
       const p = orgId ? await db().onboardingProfile.findUnique({ where: { organizationId_userId: { userId: ctx.user.id, organizationId: orgId } }, select: { brancheSlug: true, stillingSlug: true } }) : null;
       return (
-        <OnboardingFrame {...frame} title="Hvad er dit job?" lead="Så viser vi prompts, eksempler og værktøjer, der passer til netop dit arbejde.">
+        <OnboardingFrame {...frame} title={pg.jobTitle} lead={pg.jobLead}>
           <JobForm initial={{ branche: p?.brancheSlug ?? "", stilling: p?.stillingSlug ?? "" }} action={saveJob} />
         </OnboardingFrame>
       );
@@ -101,7 +104,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
     case "laering": {
       const p = await getPreferences(db(), ctx.user.id);
       return (
-        <OnboardingFrame {...frame} title="Hvordan lærer du bedst?" lead="Alt indhold findes i flere former. Vi viser dit valg først.">
+        <OnboardingFrame {...frame} title={pg.learnTitle} lead={pg.learnLead}>
           <LearnForm initial={{ format: p.learnFormat === "listen" ? "listen" : "read", depth: p.readDepth }} action={saveLearning} />
         </OnboardingFrame>
       );
@@ -146,7 +149,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             // The data processing agreement must be accepted before the first invitation (docs/10 § 1.2).
             dpaNotice={
               <SoftNote>
-                {getMessages().orgAdmin.invite.dpaRequired}{" "}
+                {(await getT()).orgAdmin.invite.dpaRequired}{" "}
                 {isOwner && (
                   <Link href="/virksomhed/databehandleraftale" className="font-semibold text-web-ink underline">
                     {t.invite.dpaLink}
@@ -187,13 +190,13 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
       const intro = tool ? kursus(tool) : null;
       const forstaa = kursus("forstaa-ai");
       const first = [
-        ...(intro?.modules[0] ? [{ title: intro.modules[0].title, label: `${TOOL_NAME[tool as Tool]} · modul 1` }] : []),
-        ...(forstaa?.modules.slice(0, 2).map((m, i) => ({ title: m.title, label: `Forstå AI · modul ${i + 1}` })) ?? []),
+        ...(intro?.modules[0] ? [{ title: intro.modules[0].title, label: format(pg.moduleLabel, { course: TOOL_NAME[tool as Tool], n: 1 }) }] : []),
+        ...(forstaa?.modules.slice(0, 2).map((m, i) => ({ title: m.title, label: format(pg.moduleLabel, { course: pg.understandAi, n: i + 1 }) })) ?? []),
       ];
       const name = (await db().user.findUnique({ where: { id: ctx.user.id }, select: { firstName: true, name: true } }));
       const who = name?.firstName || name?.name.split(" ")[0] || "";
       return (
-        <OnboardingFrame {...frame} title={who ? `Din plan er klar, ${who}` : "Din plan er klar"} lead={o.profile?.startPath === "PLACEMENT_TEST" ? "Vi har sat dit forløb sammen ud fra niveautesten." : "Du starter helt fra begyndelsen."}>
+        <OnboardingFrame {...frame} title={who ? format(pg.planReadyName, { name: who }) : pg.planReady} lead={o.profile?.startPath === "PLACEMENT_TEST" ? pg.fromTest : pg.fromScratch}>
           <div className="grid gap-[clamp(10px,1.8vh,16px)]">
             {tool && (
               <p className="flex items-center gap-3 text-[1rem] font-semibold text-web-ink">
@@ -212,10 +215,10 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
                 </li>
               ))}
             </ol>
-            {role === "virksomhed" && <SoftNote>Dine kolleger får deres egen korte opstart, når de åbner invitationen.</SoftNote>}
+            {role === "virksomhed" && <SoftNote>{pg.colleagues}</SoftNote>}
             <form action={finishOnboarding}>
               <button type="submit" className={PRIMARY_CLASS}>
-                Gå til dashboardet
+                {pg.toDashboard}
               </button>
             </form>
           </div>

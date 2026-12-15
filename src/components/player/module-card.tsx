@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icons";
 import { ModuleCover } from "@/components/ui/module-cover";
 import { Badge } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import type { CatalogEntry } from "@/server/modules/catalog";
 import { num } from "./kit";
+import { getLocale, getT } from "@/server/i18n/locale";
 
-const t = getMessages().player.list;
-
-export function StatusBadge({ status }: { status: CatalogEntry["status"] }) {
+export async function StatusBadge({ status }: { status: CatalogEntry["status"] }) {
+  const t = (await getT()).player.list;
   const label = t.status[status];
   if (status === "PASSED")
     return (
@@ -27,7 +27,9 @@ export function StatusBadge({ status }: { status: CatalogEntry["status"] }) {
 }
 
 /** ModuleCard: abstract cover on top, then overline, status, title, one line and a mono footer. The whole card is one link. */
-export function ModuleCard({ entry, number }: { entry: CatalogEntry; number: number }) {
+export async function ModuleCard({ entry, number }: { entry: CatalogEntry; number: number }) {
+  const t = (await getT()).player.list;
+  const locale = await getLocale();
   const level = t.level[entry.level as 1 | 2 | 3];
   return (
     <li className="flex">
@@ -46,11 +48,11 @@ export function ModuleCard({ entry, number }: { entry: CatalogEntry; number: num
           <div className="mt-auto flex items-center gap-4 border-t border-line pt-3 font-mono text-mono text-ink-muted">
             <span className="inline-flex items-center gap-1.5">
               <Icon name="clock" size={14} />
-              {format(t.minutes, { minutes: num(entry.minutes) })}
+              {format(t.minutes, { minutes: num(entry.minutes, locale) })}
             </span>
-            {entry.steps > 0 && <span>{format(t.steps, { count: num(entry.steps) })}</span>}
+            {entry.steps > 0 && <span>{format(t.steps, { count: num(entry.steps, locale) })}</span>}
             {entry.bestScorePct !== null ? (
-              <span className="ml-auto font-sans text-caption text-ink">{format(t.best, { pct: num(entry.bestScorePct) })}</span>
+              <span className="ml-auto font-sans text-caption text-ink">{format(t.best, { pct: num(entry.bestScorePct, locale) })}</span>
             ) : (
               <Icon name="arrowRight" className="ml-auto text-ink-subtle transition-[transform,color] duration-[120ms] group-hover:translate-x-0.5 group-hover:text-ink" />
             )}

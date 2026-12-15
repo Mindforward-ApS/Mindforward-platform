@@ -9,35 +9,24 @@ import { BellSlashIcon, DotsThreeIcon, LinkIcon, MagnifyingGlassIcon, PaperPlane
 import { CARD, CommunityTabs, MfLogo, ORANGE } from "@/components/platform/community/Community";
 import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import { Avatar, BOARD } from "@/components/platform/leaderboard/Leaderboard";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format, intlTag } from "@/lib/i18n";
 
 type Msg = { me: boolean; who?: string; text: string; time: string };
 type Thread = { id: string; name: string; kind: "person" | "group" | "mindforward"; sub: string; time: string; unread: boolean; members?: number; msgs: Msg[] };
 
-const THREADS: Thread[] = [
-  { id: "t1", name: "Sofie Larsen", kind: "person", sub: "HR", time: "09:42", unread: true, msgs: [
-    { me: false, text: "Hej Marco! Jeg så dit opslag om Claude Projects. Har du lyst til at vise mig, hvordan du har sat dit op?", time: "09:31" },
-    { me: true, text: "Ja, selvfølgelig. Jeg har samlet vores skabeloner og tone-guide i ét projekt, så svarene rammer rigtigt første gang.", time: "09:38" },
-    { me: false, text: "Det lyder smart. Har du 15 minutter i morgen formiddag?", time: "09:42" },
+// Example threads. Sub, time and each message's text and time come from t.pages.messages.threads (same order).
+const THREADS: (Omit<Thread, "sub" | "time" | "msgs"> & { msgs: Omit<Msg, "text" | "time">[] })[] = [
+  { id: "t1", name: "Sofie Larsen", kind: "person", unread: true, msgs: [{ me: false }, { me: true }, { me: false }] },
+  { id: "t2", name: "Study Group – AI", kind: "group", members: 12, unread: true, msgs: [
+    { me: false, who: "Daniel Madsen" }, { me: false, who: "Emma Christensen" }, { me: false, who: "Andreas Jensen" },
   ] },
-  { id: "t2", name: "Study Group – AI", kind: "group", sub: "12 medlemmer", members: 12, time: "08:15", unread: true, msgs: [
-    { me: false, who: "Daniel Madsen", text: "Ugens udfordring: lav en prompt, der opsummerer et langt møde-referat til 5 punkter.", time: "07:58" },
-    { me: false, who: "Emma Christensen", text: "Min bedste indtil nu: bed om beslutninger, ansvarlige og deadlines hver for sig.", time: "08:10" },
-    { me: false, who: "Andreas Jensen", text: "God idé. Jeg tilføjer \"skriv det, så en der ikke var med, forstår det\".", time: "08:15" },
-  ] },
-  { id: "t3", name: "Mindforward", kind: "mindforward", sub: "Nyt fra platformen", time: "I går", unread: false, msgs: [
-    { me: false, text: "Nyt forløb er live: AI-automatisering, fra idé til virkelighed. Du finder det under Forløb.", time: "I går 10:00" },
-  ] },
-  { id: "t4", name: "Thomas Pedersen", kind: "person", sub: "Økonomi", time: "Fre", unread: false, msgs: [
-    { me: false, text: "Tak for tippet om eksempler i prompten. Claude holder min tone meget bedre nu.", time: "Fre 14:20" },
-    { me: true, text: "Fedt at høre! Del gerne din skabelon i communityet.", time: "Fre 14:31" },
-  ] },
-  { id: "t5", name: "Emma Christensen", kind: "person", sub: "Kundeservice", time: "Tor", unread: false, msgs: [
-    { me: false, text: "Må jeg låne din mail-skabelon til klagesager?", time: "Tor 11:05" },
-    { me: true, text: "Selvfølgelig, den ligger i Study Group-kanalen.", time: "Tor 11:12" },
-  ] },
+  { id: "t3", name: "Mindforward", kind: "mindforward", unread: false, msgs: [{ me: false }] },
+  { id: "t4", name: "Thomas Pedersen", kind: "person", unread: false, msgs: [{ me: false }, { me: true }] },
+  { id: "t5", name: "Emma Christensen", kind: "person", unread: false, msgs: [{ me: false }, { me: true }] },
 ];
-const FILTERS = ["Alle", "Ulæste", "Grupper"] as const;
-const nf = new Intl.NumberFormat("da-DK");
+type Filter = "all" | "unread" | "groups";
+const FILTERS: Filter[] = ["all", "unread", "groups"];
 
 function Face({ t, size }: { t: Thread; size: number }) {
   if (t.kind === "mindforward") return <MfLogo size={size} />;
@@ -46,43 +35,59 @@ function Face({ t, size }: { t: Thread; size: number }) {
 }
 
 export function Beskeder() {
-  const [threads, setThreads] = useState(THREADS);
+  const pages = useT().pages;
+  const tm = pages.messages;
+  const nf = new Intl.NumberFormat(intlTag(useLocale()));
+  // Read state and sent messages live only in this page (no messages backend yet).
+  const [unread, setUnread] = useState(() => THREADS.filter((x) => x.unread).map((x) => x.id));
+  const [sent, setSent] = useState<Record<string, string[]>>({});
+  const threads: Thread[] = THREADS.map((x, i) => {
+    const d = tm.threads[i];
+    const mine = sent[x.id] ?? [];
+    return {
+      ...x,
+      unread: unread.includes(x.id),
+      sub: d.sub,
+      time: mine.length ? tm.now : d.time,
+      msgs: [...x.msgs.map((m, k) => ({ ...m, text: d.msgs[k]?.text ?? "", time: d.msgs[k]?.time ?? "" })), ...mine.map((text) => ({ me: true, text, time: tm.now }))],
+    };
+  });
   const [sel, setSel] = useState(THREADS[0].id);
   const [q, setQ] = useState("");
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("Alle");
+  const [filter, setFilter] = useState<Filter>("all");
   const [draft, setDraft] = useState("");
   const box = useRef<HTMLDivElement>(null);
   const t = threads.find((x) => x.id === sel) ?? threads[0];
-  const list = threads.filter((x) => (filter === "Alle" || (filter === "Ulæste" ? x.unread : x.kind === "group")) && (!q || `${x.name} ${x.msgs.at(-1)?.text}`.toLowerCase().includes(q.toLowerCase())));
+  const list = threads.filter((x) => (filter === "all" || (filter === "unread" ? x.unread : x.kind === "group")) && (!q || `${x.name} ${x.msgs.at(-1)?.text}`.toLowerCase().includes(q.toLowerCase())));
   const person = BOARD.find((p) => p.name === t.name);
 
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight }); }, [sel, t.msgs.length]);
 
-  const open = (id: string) => { setSel(id); setThreads((ts) => ts.map((x) => (x.id === id ? { ...x, unread: false } : x))); };
+  const open = (id: string) => { setSel(id); setUnread((u) => u.filter((x) => x !== id)); };
   const send = () => {
     const text = draft.trim();
     if (!text) return;
-    setThreads((ts) => ts.map((x) => (x.id === t.id ? { ...x, time: "Nu", msgs: [...x.msgs, { me: true, text, time: "Nu" }] } : x)));
+    setSent((s) => ({ ...s, [t.id]: [...(s[t.id] ?? []), text] }));
     setDraft("");
   };
 
   return (
     <div className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
-      <h1 className="sr-only">Beskeder</h1>
-      {COMMUNITY_ENABLED && <CommunityTabs active={3} action={<button type="button" onClick={() => document.getElementById("bk-search")?.focus()} className="ml-auto inline-flex h-11 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />Ny besked</button>} />}
+      <h1 className="sr-only">{tm.title}</h1>
+      {COMMUNITY_ENABLED && <CommunityTabs active={3} action={<button type="button" onClick={() => document.getElementById("bk-search")?.focus()} className="ml-auto inline-flex h-11 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PlusIcon size={16} weight="bold" />{tm.newMessage}</button>} />}
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[330px_minmax(0,1fr)_300px]">
         {/* Conversations */}
         <aside className={`${CARD} flex min-h-0 flex-col p-4`}>
-          <h2 className="text-[16px] font-bold">Samtaler</h2>
+          <h2 className="text-[16px] font-bold">{tm.conversations}</h2>
           <label className="relative mt-3 block">
-            <span className="sr-only">Søg i beskeder</span>
+            <span className="sr-only">{tm.searchLabel}</span>
             <MagnifyingGlassIcon size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-heading/50" />
-            <input id="bk-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søg i beskeder …" className="h-10 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#141416]/35" />
+            <input id="bk-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tm.searchPlaceholder} className="h-10 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-[#f7f7f8] pl-10 pr-3 text-[13.5px] outline-none placeholder:text-heading/45 focus:border-[#141416]/35" />
           </label>
           <div className="mt-3 flex gap-1.5">
             {FILTERS.map((f) => (
-              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`inline-flex h-8 items-center rounded-[8px] border px-3.5 text-[12.5px] font-semibold transition ${filter === f ? "border-transparent bg-[#ececef] text-heading" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>{f}</button>
+              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`inline-flex h-8 items-center rounded-[8px] border px-3.5 text-[12.5px] font-semibold transition ${filter === f ? "border-transparent bg-[#ececef] text-heading" : "border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"}`}>{tm.filters[f]}</button>
             ))}
           </div>
           <ul className="-mx-2 mt-2 min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
@@ -92,12 +97,12 @@ export function Beskeder() {
                   <Face t={x} size={42} />
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="flex items-baseline justify-between gap-2"><b className="truncate text-[14px] font-bold">{x.name}</b><small className="shrink-0 text-[11.5px] text-heading/50">{x.time}</small></span>
-                    <span className="mt-1 flex items-center gap-2"><span className={`truncate text-[12.5px] ${x.unread ? "font-semibold text-heading" : "text-heading/55"}`}>{x.msgs.at(-1)?.me ? "Dig: " : ""}{x.msgs.at(-1)?.text}</span>{x.unread && <i className="size-2 shrink-0 rounded-full bg-[#141416]/70" />}</span>
+                    <span className="mt-1 flex items-center gap-2"><span className={`truncate text-[12.5px] ${x.unread ? "font-semibold text-heading" : "text-heading/55"}`}>{x.msgs.at(-1)?.me ? tm.you : ""}{x.msgs.at(-1)?.text}</span>{x.unread && <i className="size-2 shrink-0 rounded-full bg-[#141416]/70" />}</span>
                   </span>
                 </button>
               </li>
             ))}
-            {list.length === 0 && <li className="px-2.5 py-6 text-center text-[13px] text-heading/55">Ingen samtaler matcher.</li>}
+            {list.length === 0 && <li className="px-2.5 py-6 text-center text-[13px] text-heading/55">{tm.none}</li>}
           </ul>
         </aside>
 
@@ -106,10 +111,10 @@ export function Beskeder() {
           <header className="flex items-center gap-3 border-b border-[#f0f0f2] px-5 py-3.5">
             <Face t={t} size={42} />
             <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[15.5px] font-semibold">{t.name}</b><span className="text-[12.5px] text-heading/55">{t.sub}</span></span>
-            <button type="button" aria-label="Flere handlinger" className="grid size-9 place-items-center rounded-full hover:bg-[#f4f4f5]"><DotsThreeIcon size={22} weight="bold" /></button>
+            <button type="button" aria-label={pages.common.moreActions} className="grid size-9 place-items-center rounded-full hover:bg-[#f4f4f5]"><DotsThreeIcon size={22} weight="bold" /></button>
           </header>
           <div ref={box} className="min-h-0 flex-1 overflow-y-auto px-6 py-5 [scrollbar-width:none]">
-            <p className="mb-4 text-center text-[11.5px] font-semibold uppercase tracking-[0.06em] text-heading/40">I dag</p>
+            <p className="mb-4 text-center text-[11.5px] font-semibold uppercase tracking-[0.06em] text-heading/40">{tm.today}</p>
             <div className="flex flex-col gap-3">
               {t.msgs.map((m, i) => (
                 <div key={i} className={`flex items-end gap-2.5 ${m.me ? "flex-row-reverse" : ""}`}>
@@ -125,9 +130,9 @@ export function Beskeder() {
           </div>
           <div className="p-4 pt-2">
             <div className="flex items-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-1.5 pl-2 shadow-[0_6px_18px_-12px_rgba(32,22,19,.35)]">
-              <button type="button" aria-label="Vedhæft" className="grid size-9 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"><PlusIcon size={16} /></button>
-              <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={`Skriv til ${t.kind === "person" ? t.name.split(" ")[0] : t.name} …`} className="h-10 min-w-0 flex-1 bg-transparent px-2 text-[14px] outline-none placeholder:text-heading/45" />
-              <button type="button" onClick={send} disabled={!draft.trim()} aria-label="Send" className="grid size-10 place-items-center rounded-full text-pf-white transition disabled:opacity-50" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={18} weight="fill" /></button>
+              <button type="button" aria-label={pages.common.attach} className="grid size-9 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"><PlusIcon size={16} /></button>
+              <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={format(tm.writeTo, { name: t.kind === "person" ? t.name.split(" ")[0] : t.name })} className="h-10 min-w-0 flex-1 bg-transparent px-2 text-[14px] outline-none placeholder:text-heading/45" />
+              <button type="button" onClick={send} disabled={!draft.trim()} aria-label={pages.common.send} className="grid size-10 place-items-center rounded-full text-pf-white transition disabled:opacity-50" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={18} weight="fill" /></button>
             </div>
           </div>
         </section>
@@ -139,19 +144,19 @@ export function Beskeder() {
           <span className="text-[13px] text-heading/55">{t.sub}</span>
           {person && (
             <div className="mt-4 grid w-full grid-cols-2 gap-2">
-              <span className="rounded-[10px] bg-[#f7f7f8] py-2.5"><b className="block bg-clip-text text-[16px] font-extrabold text-transparent" style={{ backgroundImage: ORANGE }}>{nf.format(person.points)}</b><span className="text-[11.5px] text-heading/55">point</span></span>
-              <span className="rounded-[10px] bg-[#f7f7f8] py-2.5"><b className="block text-[16px] font-extrabold">{person.done}</b><span className="text-[11.5px] text-heading/55">forløb gennemført</span></span>
+              <span className="rounded-[10px] bg-[#f7f7f8] py-2.5"><b className="block bg-clip-text text-[16px] font-extrabold text-transparent" style={{ backgroundImage: ORANGE }}>{nf.format(person.points)}</b><span className="text-[11.5px] text-heading/55">{tm.points}</span></span>
+              <span className="rounded-[10px] bg-[#f7f7f8] py-2.5"><b className="block text-[16px] font-extrabold">{person.done}</b><span className="text-[11.5px] text-heading/55">{tm.coursesDone}</span></span>
             </div>
           )}
           <div className="mt-4 flex w-full flex-col gap-2">
-            <Link href="/praestationer" className="inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#f7f7f8]"><UserIcon size={17} />{t.kind === "person" ? "Se på leaderboard" : "Åbn i community"}</Link>
-            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#f7f7f8]"><BellSlashIcon size={17} />Slå lyd fra</button>
+            <Link href="/praestationer" className="inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#f7f7f8]"><UserIcon size={17} />{t.kind === "person" ? tm.seeLeaderboard : tm.openCommunity}</Link>
+            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] text-[13.5px] font-semibold hover:bg-[#f7f7f8]"><BellSlashIcon size={17} />{tm.mute}</button>
           </div>
           <div className="mt-5 w-full border-t border-[#f0f0f2] pt-4 text-left">
-            <h3 className="text-[14px] font-bold">Fælles netværk</h3>
-            <div className="mt-2 flex items-center gap-2.5"><span className="grid size-8 place-items-center rounded-full bg-[var(--ink)] text-pf-white"><UsersThreeIcon size={16} /></span><span className="leading-tight"><b className="block text-[13px] font-bold">Study Group – AI</b><span className="text-[11.5px] text-heading/55">12 medlemmer</span></span></div>
-            <h3 className="mt-4 text-[14px] font-bold">Delte links</h3>
-            <a href="#" onClick={(e) => e.preventDefault()} className="mt-2 flex items-center gap-2.5 rounded-[10px] border border-[var(--pf-ebe4e0)] p-2.5 hover:bg-[#f7f7f8]"><LinkIcon size={17} className="text-heading" /><span className="min-w-0 leading-tight"><b className="block truncate text-[13px] font-bold">3 AI-workflows til hverdagen</b><span className="text-[11.5px] text-heading/55">Skabelon · Guide</span></span></a>
+            <h3 className="text-[14px] font-bold">{tm.sharedNetworks}</h3>
+            <div className="mt-2 flex items-center gap-2.5"><span className="grid size-8 place-items-center rounded-full bg-[var(--ink)] text-pf-white"><UsersThreeIcon size={16} /></span><span className="leading-tight"><b className="block text-[13px] font-bold">Study Group – AI</b><span className="text-[11.5px] text-heading/55">{format(pages.common.members, { n: 12 })}</span></span></div>
+            <h3 className="mt-4 text-[14px] font-bold">{tm.sharedLinks}</h3>
+            <a href="#" onClick={(e) => e.preventDefault()} className="mt-2 flex items-center gap-2.5 rounded-[10px] border border-[var(--pf-ebe4e0)] p-2.5 hover:bg-[#f7f7f8]"><LinkIcon size={17} className="text-heading" /><span className="min-w-0 leading-tight"><b className="block truncate text-[13px] font-bold">{pages.common.workflowsTitle}</b><span className="text-[11.5px] text-heading/55">{tm.linkMeta}</span></span></a>
           </div>
         </aside>
       </div>

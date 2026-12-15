@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { BackLink } from "@/components/legal/back-link";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
+import { getT } from "@/server/i18n/locale";
 
 // Legal pages in the new look (Marco 2026-12-01 reference): "Tilbage", big title, short intro
 // (full width like the other platform pages, Marco 2026-12-01), one white card with the content and "Senest opdateret" under it.
-export function LegalShell({ title, lead, updated, children }: { title: string; lead: string; updated?: string; draft?: string; children: ReactNode }) {
-  const t = getMessages().placement.legal;
+export async function LegalShell({ title, lead, updated, children }: { title: string; lead: string; updated?: string; draft?: string; children: ReactNode }) {
+  const t = (await getT()).placement.legal;
   return (
     <main className="flex w-full flex-1 flex-col pb-6 text-[#141416] [[data-legal-fill]_&]:lg:-mb-6 [[data-legal-fill]_&]:lg:h-[calc(100svh-5rem)] [[data-legal-fill]_&]:lg:pb-0">
       <BackLink label={t.back} />

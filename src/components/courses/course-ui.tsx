@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { cx } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+import { getT } from "@/server/i18n/locale";
 
 // Forløb in the new website look (mindforward.dk on :3400): chocolate "stage" with a coral glow, cream page,
 // white cards with large radii, coral as the one accent, Inter. Colours come from the --mf-web-* tokens.
@@ -75,8 +75,8 @@ export function WebCard({ title, children, className = "", ...rest }: { title?: 
   );
 }
 
-export function ToolPicker({ courses, current }: { courses: { slug: string; toolName: string }[]; current: string }) {
-  const t = getMessages().courses;
+export async function ToolPicker({ courses, current }: { courses: { slug: string; toolName: string }[]; current: string }) {
+  const t = (await getT()).courses;
   return (
     <nav aria-label={t.toolPicker} data-testid="tool-picker">
       <ul className="inline-flex flex-wrap gap-1 rounded-full border border-web-stage-line bg-web-stage-glass p-1">
@@ -116,11 +116,11 @@ export function LessonBadges({ badges, onStage = false }: { badges: string[]; on
   );
 }
 
-export function ComingSoon() {
+export async function ComingSoon() {
   return (
     <span className="inline-flex h-6 items-center gap-1 rounded-full bg-web-bg px-2.5 text-[0.75rem] font-medium text-web-muted ring-1 ring-inset ring-web-line">
       <Icon name="lock" size={12} />
-      {getMessages().courses.comingSoon}
+      {(await getT()).courses.comingSoon}
     </span>
   );
 }

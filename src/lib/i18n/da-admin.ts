@@ -1,3 +1,4 @@
+import type { Widen } from "./types";
 // Danish strings for M7: company admin (V2–V8), employee data info, GDPR, certificates, company report.
 // Registered in da.ts as `orgAdmin`. Scores are presented as learning, never surveillance (docs/01 § 7).
 
@@ -406,4 +407,4 @@ export const orgAdminMessages = {
   },
 } as const;
 
-export type OrgAdminMessages = typeof orgAdminMessages;
+export type OrgAdminMessages = Widen<typeof orgAdminMessages>;

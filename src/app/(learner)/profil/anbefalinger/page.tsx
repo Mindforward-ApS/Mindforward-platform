@@ -5,14 +5,20 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { PF_BTN, PF_BTN_WHITE, PF_CARD, PF_ORANGE, ProfileShell } from "@/components/profile/profile-shell";
 import type { DemoPanelData } from "@/components/profile/demo-panel";
 import { RecommendationList, type RecommendationCard } from "@/components/profile/recommendation-list";
-import { formatDateDa } from "@/lib/format-date";
-import { format, getMessages } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { canRunDemo } from "@/server/connectors/demo";
 import type { ConnectorPlatformKey } from "@/server/connectors/scoring";
 import { platformForUser, recommendationsFor } from "@/server/connectors/service";
 import { db } from "@/server/db";
+import { getLocale, getT } from "@/server/i18n/locale";
+
+/** A date in the UI language, Copenhagen time (Danish: 15.12.2026, English: 12/15/2026). */
+function dateIn(tag: string) {
+  const f = new Intl.DateTimeFormat(tag, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Copenhagen" });
+  return (d: Date | null | undefined) => (d ? f.format(d) : "");
+}
 
 // Step 3: ranked connectors for the learner's industry, systems and AI platform, with "Prøv den". Platform look; "Færdig"
 // goes to the dashboard.
@@ -27,7 +33,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ platform?: st
   const platform = asked ?? (await platformForUser(db(), scope)) ?? "CHATGPT";
   const [rec, canDemo] = await Promise.all([recommendationsFor(db(), scope, platform), canRunDemo(db(), scope.organizationId)]);
   if (!rec) redirect("/profil/virksomhed");
-  const t = getMessages().profile;
+  const t = (await getT()).profile;
+  const formatDate = dateIn(intlTag(await getLocale()));
   const platformName = t.platforms[platform];
   const industry = rec.profile.industry?.name ?? "";
 
@@ -92,7 +99,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ platform?: st
                   <li key={u.id} className="rounded-[6px] border border-[#e6e6e9] bg-pf-white px-2 py-0.5 text-[12.5px] font-medium">{u.name}</li>
                 ))}
               </ul>
-              {checked._max.lastVerifiedAt && <p className="text-[12px] text-heading/50">{format(t.results.checkedOn, { date: formatDateDa(checked._max.lastVerifiedAt) })}</p>}
+              {checked._max.lastVerifiedAt && <p className="text-[12px] text-heading/50">{format(t.results.checkedOn, { date: formatDate(checked._max.lastVerifiedAt) })}</p>}
             </section>
           )}
           <p className="mt-3 text-[12px] text-heading/50">{t.results.disclaimer}</p>

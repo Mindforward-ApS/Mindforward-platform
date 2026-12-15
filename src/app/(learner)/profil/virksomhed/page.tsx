@@ -9,6 +9,7 @@ import { guardPage } from "@/server/auth/page-guard";
 import { getWorkProfile } from "@/server/connectors/service";
 import { db } from "@/server/db";
 import { lookupCvr } from "../actions";
+import { getT } from "@/server/i18n/locale";
 
 // Step 1 of the work profile (platform look, Marco 2026-12-11): CVR → company + industry ("Er det jer?"), or pick the
 // industry by hand. One calm card.
@@ -18,7 +19,7 @@ type ErrorKey = keyof ReturnType<typeof getMessages>["profile"]["company"]["erro
 async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; cvr?: string; bekraeft?: string }> }) {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/profil/virksomhed");
   const sp = await searchParams;
-  const t = getMessages().profile;
+  const t = (await getT()).profile;
   const profile = sp.bekraeft ? await getWorkProfile(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }) : null;
   const found = profile?.industry && profile.companyName && profile.cvr ? { name: profile.companyName, cvr: profile.cvr, industry: profile.industry.name } : null;
   const error = sp.fejl && Object.hasOwn(t.company.errors, sp.fejl) ? t.company.errors[sp.fejl as ErrorKey] : undefined;

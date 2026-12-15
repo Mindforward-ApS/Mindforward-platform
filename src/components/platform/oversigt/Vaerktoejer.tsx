@@ -7,47 +7,55 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChartBarIcon, ChatTextIcon, ClipboardTextIcon, UsersThreeIcon, type Icon } from "@phosphor-icons/react";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format, type Messages } from "@/lib/i18n";
 
 type Tab = "Skills" | "Connectors" | "Prompts";
 type Tile = { n: string; d: string; href: string; logo?: string; Icon?: Icon };
 
-const TILES: Record<Tab, Tile[]> = {
+// Tile texts are t.app.tools (same order); connector names stay as they are.
+
+const tilesFor = (t: Messages["app"]["tools"]): Record<Tab, Tile[]> => ({
   // Connector names from the sandbox catalogue; they only connect to practice data in Øvemiljø.
   Connectors: [
-    { n: "Notion", d: "Noter, planer og dokumenter", href: "/playbook/connectors#c-notion", logo: "/img/logos/notion.png" },
-    { n: "Fireflies", d: "Referater af dine møder", href: "/playbook/connectors#c-fireflies", logo: "/img/logos/fireflies.png" },
-    { n: "Gamma", d: "Præsentationer på minutter", href: "/playbook/connectors#c-gamma", logo: "/img/logos/gamma.png" },
+    { n: "Notion", d: t.connectors[0], href: "/playbook/connectors#c-notion", logo: "/img/logos/notion.png" },
+    { n: "Fireflies", d: t.connectors[1], href: "/playbook/connectors#c-fireflies", logo: "/img/logos/fireflies.png" },
+    { n: "Gamma", d: t.connectors[2], href: "/playbook/connectors#c-gamma", logo: "/img/logos/gamma.png" },
   ],
   Skills: [
-    { n: "Mødereferat", d: "Beslutninger og ansvarlige på 1 minut", href: "/playbook/skills#skill-referat", Icon: ClipboardTextIcon },
-    { n: "Ugerapport", d: "Fra stikord til en klar rapport", href: "/playbook/skills#skill-ugerapport", Icon: ChartBarIcon },
-    { n: "Feedback til teamet", d: "Konkret, venlig og ligetil", href: "/playbook/skills#skill-feedback", Icon: UsersThreeIcon },
+    { n: t.skills[0].n, d: t.skills[0].d, href: "/playbook/skills#skill-referat", Icon: ClipboardTextIcon },
+    { n: t.skills[1].n, d: t.skills[1].d, href: "/playbook/skills#skill-ugerapport", Icon: ChartBarIcon },
+    { n: t.skills[2].n, d: t.skills[2].d, href: "/playbook/skills#skill-feedback", Icon: UsersThreeIcon },
   ],
   Prompts: [
-    { n: "Beslutningsoplæg på én side", d: "Prompt · 8 min", href: "/playbook/prompts#beslutning", Icon: ChartBarIcon },
-    { n: "Kommentér månedens tal", d: "Prompt · 5 min", href: "/playbook/prompts#tal", Icon: ClipboardTextIcon },
-    { n: "Besked til hele firmaet", d: "Prompt · 4 min", href: "/playbook/prompts#firmabesked", Icon: ChatTextIcon },
+    { n: t.prompts[0], d: format(t.promptMeta, { min: 8 }), href: "/playbook/prompts#beslutning", Icon: ChartBarIcon },
+    { n: t.prompts[1], d: format(t.promptMeta, { min: 5 }), href: "/playbook/prompts#tal", Icon: ClipboardTextIcon },
+    { n: t.prompts[2], d: format(t.promptMeta, { min: 4 }), href: "/playbook/prompts#firmabesked", Icon: ChatTextIcon },
   ],
-};
+});
+const TABS: Tab[] = ["Connectors", "Skills", "Prompts"];
 // "Se alle" opens that Playbook category (Playbook is the library of everything for your job title).
 const MORE: Record<Tab, string> = { Skills: "/playbook/skills", Connectors: "/playbook/connectors", Prompts: "/playbook/prompts" };
 
 export function Vaerktoejer() {
+  const all = useT();
+  const tt = all.app.tools;
+  const TILES = tilesFor(tt);
   const [tab, setTab] = useState<Tab>("Connectors"); // Connectors first (Marco 2026-12-06)
   return (
-    <section data-tour="vaerktoejer" aria-label="Værktøjer" className="min-w-0">
+    <section data-tour="vaerktoejer" aria-label={tt.title} className="min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Værktøjer</h2>
+        <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{tt.title}</h2>
         <div className="flex items-center gap-2">
-          <div role="tablist" aria-label="Vis" className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
-            {(Object.keys(TILES) as Tab[]).map((t) => (
-              <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-6 rounded-[6px] px-2 text-[12px] font-semibold transition ${tab === t ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>{t}</button>
+          <div role="tablist" aria-label={tt.show} className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
+            {TABS.map((t) => (
+              <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`h-6 rounded-[6px] px-2 text-[12px] font-semibold transition ${tab === t ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>{tt.tabs[t]}</button>
             ))}
           </div>
-          <Link href={MORE[tab]} className="ml-1 text-[13px] font-semibold text-heading/70 hover:text-heading hover:underline">Se alle</Link>
+          <Link href={MORE[tab]} className="ml-1 text-[13px] font-semibold text-heading/70 hover:text-heading hover:underline">{all.app.common.seeAll}</Link>
         </div>
       </div>
-      <ul role="tabpanel" aria-label={tab} className="mt-[clamp(8px,1.4vh,14px)] grid gap-3 sm:grid-cols-3">
+      <ul role="tabpanel" aria-label={tt.tabs[tab]} className="mt-[clamp(8px,1.4vh,14px)] grid gap-3 sm:grid-cols-3">
         {TILES[tab].map((x) => (
           <li key={x.n} className="min-w-0">
             <Link href={x.href} className="flex h-[clamp(62px,calc((100vh-720px)*0.2+62px),82px)] items-center gap-3.5 rounded-[10px] border border-[#ececef] bg-pf-white px-3 transition hover:border-[#141416]/25">

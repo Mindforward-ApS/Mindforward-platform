@@ -48,7 +48,7 @@
         "question": "Du skal sætte det endelige beløb i et tilbud til en kunde. Hvordan bruger du AI?",
         "options": [
           "AI regner beløbet ud, og du sender det direkte.",
-          "Du fastsætter beløbet selv, fordi en fejl koster penge og tillid.",
+          "Du sætter selv beløbet, fordi en fejl koster penge og tillid.",
           "AI finder beløbet, fordi den kender branchens priser."
         ],
         "correctIndex": 1,
@@ -62,7 +62,7 @@
           "At du selv fortæller AI om kunden i prompten."
         ],
         "correctIndex": 2,
-        "explanation": "Lektionen siger, at AI kender jeres kunde, kun hvis du fortæller den om kunden."
+        "explanation": "Lektionen siger, at AI kun kender jeres kunde, hvis du fortæller den om kunden."
       }
     ],
     "forstaa-1-3": [
@@ -145,7 +145,7 @@
         "options": [
           "Starter forfra med en ny prompt, der bruger det, du har lært.",
           "Bliver ved med at rette i samme samtale, til svaret sidder.",
-          "Skriver \"Gør det bedre\" igen, så AI forstår, det er vigtigt."
+          "Skriver \"Gør det bedre\" igen, så AI forstår, at det er vigtigt."
         ],
         "correctIndex": 0,
         "explanation": "Lektionen siger, at tre rettelser uden fremskridt betyder, at prompten var forkert. Skriv en ny med det, du har lært."
@@ -163,7 +163,7 @@
     ],
     "forstaa-2-3": [
       {
-        "question": "Du vil gøre din prompt til klagesvar til en skabelon. Hvad bliver til felter?",
+        "question": "Du vil lave en skabelon ud fra din prompt til klagesvar. Hvad bliver til felter?",
         "options": [
           "Tonen, længden og formatet, så kollegerne selv kan vælge.",
           "Det, der skifter fra gang til gang, fx kunde og dato.",
@@ -212,14 +212,14 @@
           "Runder tallet af, så små fejl ikke betyder noget."
         ],
         "correctIndex": 1,
-        "explanation": "Lektionen viser, at AI kan skrive 14 kolli a 89 kr. som 1.146 kr. Det rigtige er 1.246 kr. Regn efter, eller bed om udregningen."
+        "explanation": "Lektionen viser, at AI kan regne 14 kolli à 89 kr. til 1.146 kr., selvom det rigtige er 1.246 kr. Regn efter, eller bed om udregningen."
       },
       {
         "question": "Hvilken linje i prompten får AI til at gætte sjældnere?",
         "options": [
           "\"Svar så kort og præcist som overhovedet muligt.\"",
           "\"Vær helt sikker på dit svar, før du skriver det.\"",
-          "\"Skriv mangler, hvis oplysningen ikke findes.\""
+          "\"Skriv 'mangler', hvis oplysningen ikke findes.\""
         ],
         "correctIndex": 2,
         "explanation": "Lektionen siger, at du kan bede AI markere usikkerhed og skrive \"mangler\". Så gætter den sjældnere, og du kan se, hvor du skal kigge."
@@ -244,7 +244,7 @@
           "Beder AI tjekke en gang til og sender så."
         ],
         "correctIndex": 0,
-        "explanation": "Lektionen siger, at AI's gennemgang er en hjælp og ingen godkendelse. Fakta og løfter tjekker du selv mod kilden."
+        "explanation": "Lektionen siger, at AI's gennemgang er en hjælp, ikke en godkendelse. Fakta og løfter tjekker du selv mod kilden."
       },
       {
         "question": "Udkastet lover kunden en rabat, som ingen har besluttet. Hvilket punkt på tjeklisten fanger det?",
@@ -266,7 +266,7 @@
           "Interne salgstal for sidste kvartal."
         ],
         "correctIndex": 0,
-        "explanation": "Lektionen siger, at CPR-numre og helbredsoplysninger aldrig hører hjemme i en prompt. Interne tal er gule og må bruges i det godkendte værktøj."
+        "explanation": "Lektionen siger, at CPR-numre og helbredsoplysninger aldrig hører hjemme i en prompt. Interne tal er gule, så de må kun bruges i det godkendte værktøj."
       },
       {
         "question": "Du vil bruge en kundemail fra Hanne som udgangspunkt. Hvad gør du med hendes navn og mailadresse?",
@@ -298,7 +298,7 @@
           "Lader helt være med at bruge AI."
         ],
         "correctIndex": 1,
-        "explanation": "Lektionen siger: Står du med noget, politikken ikke nævner, så følg tanken bag. Ingen vildledning, pas på data, og du har ansvaret. Og spørg."
+        "explanation": "Lektionen siger, at du følger tanken bag politikken, når den ikke nævner opgaven: ingen vildledning, pas på data, og du har ansvaret. Er du i tvivl, så spørg."
       },
       {
         "question": "Du opdager, at du har sat en kundeliste ind i et værktøj, der ikke er godkendt. Hvad nu?",
@@ -330,12 +330,12 @@
           "At virksomheder ikke må bruge AI i kontakten med kunderne."
         ],
         "correctIndex": 0,
-        "explanation": "Lektionen siger, at artikel 4 handler om AI-kompetencer. Virksomheden skal tage tiltag, og reglen kræver ingen bestemt prøve."
+        "explanation": "Lektionen siger, at artikel 4 handler om AI-kompetencer. Virksomheden skal sætte tiltag i gang, der giver medarbejderne den viden, de har brug for, men reglen kræver ingen bestemt prøve."
       },
       {
         "question": "AI har sorteret 80 ansøgninger til et job. Hvad må den gøre nu?",
         "options": [
-          "Afvise de svageste ansøgere, så du sparer tid på det.",
+          "Afvise de svageste ansøgere, så du sparer tid.",
           "Opsummere og foreslå. Et menneske beslutter, hvem der går videre.",
           "Sende et høfligt afslag til dem, der scorer lavest."
         ],
@@ -362,7 +362,7 @@
           "En lagerhal med konkurrentens logo på væggen, som foto."
         ],
         "correctIndex": 0,
-        "explanation": "Lektionen siger, at en billedprompt fortæller motiv, stil og format. Billedet må ikke vise genkendelige personer, andres logoer eller en navngiven kunstners stil."
+        "explanation": "Lektionen siger, at en billedprompt beskriver motiv, stil og format. Billedet må ikke vise genkendelige personer, andres logoer eller en navngiven kunstners stil."
       },
       {
         "question": "Du vil lave et AI-billede af \"vores hold\" til hjemmesiden med mennesker, der ikke findes. Hvad gælder?",
@@ -414,26 +414,26 @@
           "Om mailen er længere end kundens."
         ],
         "correctIndex": 0,
-        "explanation": "Lektionen siger: Tjek navne og titler, datoer og tidspunkter og løfter, ingen har besluttet, før du trykker send."
+        "explanation": "Lektionen siger: Før du trykker send, så tjek navne og titler, datoer og tidspunkter og løfter, som ingen har besluttet."
       }
     ],
     "forstaa-5-2": [
       {
         "question": "Hvilken linje i din referat-prompt forhindrer, at AI gætter frister?",
         "options": [
-          "\"Skriv frist mangler, hvis fristen ikke står i noterne.\"",
+          "\"Skriv 'frist mangler', hvis fristen ikke står i noterne.\"",
           "\"Gør referatet kort og præcist, så alle kan læse det.\"",
           "\"Find selv passende frister til de opgaver, der mangler.\""
         ],
         "correctIndex": 0,
-        "explanation": "Lektionen siger, at AI fylder hullerne ud uden linjen \"Skriv frist mangler eller ansvarlig mangler i stedet for at gætte\"."
+        "explanation": "Lektionen siger, at AI selv fylder hullerne ud, hvis du ikke skriver: \"Skriv 'frist mangler' eller 'ansvarlig mangler' i stedet for at gætte.\""
       },
       {
         "question": "I noterne står \"Ali undersøger muligheden\". Referatet siger \"Det blev besluttet\". Hvad er der sket?",
         "options": [
           "AI har rettet en fejl i dine noter.",
           "AI har gjort en undersøgelse til en beslutning.",
-          "Referatet er korrekt, fordi Ali tog opgaven."
+          "Referatet er rigtigt, fordi Ali tog opgaven."
         ],
         "correctIndex": 1,
         "explanation": "Lektionen bruger netop det eksempel: \"Ali undersøger muligheden\" bliver let til \"Det blev besluttet\". Hold referatet op mod noterne."
@@ -446,7 +446,7 @@
           "Spørger alle på forhånd og optager kun, hvis de siger ja."
         ],
         "correctIndex": 2,
-        "explanation": "Lektionen siger, at en optagelse er persondata om alle, der taler. Sig det på forhånd, og optag kun, hvis de siger ja, og jeres regler tillader det."
+        "explanation": "Lektionen siger, at en optagelse er persondata om alle, der taler. Sig det på forhånd, og optag kun, hvis alle siger ja, og jeres regler tillader det."
       }
     ],
     "forstaa-6-1": [
@@ -468,7 +468,7 @@
           "Den kan ikke tage fejl, fordi den tjekker sig selv."
         ],
         "correctIndex": 0,
-        "explanation": "Lektionen siger, at en agent planlægger selv, handler med værktøjer som mail og filer og arbejder videre uden at vente efter hvert trin."
+        "explanation": "Lektionen siger, at en agent planlægger selv, handler med værktøjer som mail og filer og arbejder videre uden at vente på dig efter hvert trin."
       },
       {
         "question": "En agent, du satte i gang, sender en forkert mail til en kunde. Hvem har ansvaret?",
@@ -490,7 +490,7 @@
           "At skrive en enkelt mail til en kunde, som du skal bruge i dag."
         ],
         "correctIndex": 1,
-        "explanation": "Lektionen siger, at en agent giver mening ved opgaver med flere trin, som du kan tjekke. Klager kræver dømmekraft, og ét trin klarer en prompt."
+        "explanation": "Lektionen siger, at en agent giver mening ved opgaver med flere trin, som du kan tjekke. Klager kræver dømmekraft, og en opgave med ét trin klarer du med en prompt."
       },
       {
         "question": "Du giver en agent adgang til din mail. Hvad skal forbi dig først?",

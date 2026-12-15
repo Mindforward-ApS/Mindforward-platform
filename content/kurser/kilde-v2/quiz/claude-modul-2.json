@@ -1,0 +1,325 @@
+{
+  "comment": "Quiz til Claude-forløbet, modul 2 (Funktioner). Skrevet af Claude 15. december 2026 ud fra specifikationen (claude.md) og lektionerne i kilde-v2/claude/claude-modul-2-funktioner.md. Tre spørgsmål pr. lektion om hvorfor og hvornår. Skal læses af Nicholas.",
+  "lessons": {
+    "claude-2-1": [
+      {
+        "question": "Du skal have tre forslag til en emnelinje. Hvor meget skal Claude tænke?",
+        "options": [
+          "Lidt. Et hurtigt svar er nok til det enkle",
+          "Mest muligt, så forslagene bliver bedst",
+          "Det betyder ikke noget for et kort svar"
+        ],
+        "correctIndex": 0,
+        "explanation": "Kunne en dygtig kollega svare med det samme, er et hurtigt svar nok. Grundigt tager længere tid og bruger mere af dit forbrug."
+      },
+      {
+        "question": "Hvornår vælger du et grundigt svar?",
+        "options": [
+          "Når du har travlt",
+          "Når opgaven er noget, du selv ville bruge tid på, fx at sammenligne to tilbud",
+          "Når du skriver til en kollega"
+        ],
+        "correctIndex": 1,
+        "explanation": "Grundigt er til at sammenligne, finde fejl, regne igennem eller læse noget langt."
+      },
+      {
+        "question": "Hvad er forskellen på at vælge model og at vælge, hvor grundigt Claude svarer?",
+        "options": [
+          "Der er ingen forskel",
+          "Modellen bestemmer sproget, grundigheden bestemmer længden",
+          "Modellen er, hvem der svarer. Grundigheden er, hvor meget den tænker, før den svarer"
+        ],
+        "correctIndex": 2,
+        "explanation": "Du vælger begge dele i samme menu, men de styrer to forskellige ting."
+      }
+    ],
+    "claude-2-2": [
+      {
+        "question": "Du har skrevet instruktioner i et projekt om én kunde. Hvor gælder de?",
+        "options": [
+          "Kun i trådene i det projekt",
+          "I alle dine samtaler",
+          "Kun i den første tråd"
+        ],
+        "correctIndex": 0,
+        "explanation": "Projektets instruktioner gælder kun inde i projektet. Dine egne instruktioner gælder overalt."
+      },
+      {
+        "question": "Hvornår giver det mening at lave et projekt?",
+        "options": [
+          "Til hver ny mail",
+          "Når opgaven kommer igen, bruger de samme filer eller kræver bestemte regler. Mindst to af de tre",
+          "Kun når du arbejder sammen med andre"
+        ],
+        "correctIndex": 1,
+        "explanation": "To af tre: Den kommer igen, den bruger de samme filer, den kræver bestemte regler. En enkelt mail kræver ikke et projekt."
+      },
+      {
+        "question": "Du skal bruge en kundes FAQ i alle svar til kunden. Hvor lægger du den?",
+        "options": [
+          "Du vedhæfter den i hver ny samtale",
+          "I dine egne instruktioner",
+          "I kundens projekt, så alle tråde i projektet kan bruge den"
+        ],
+        "correctIndex": 2,
+        "explanation": "Filer i et projekt kan bruges i alle projektets tråde. Så skal du ikke vedhæfte dem hver gang."
+      }
+    ],
+    "claude-2-3": [
+      {
+        "question": "Hvad gør en forbindelse?",
+        "options": [
+          "Den giver Claude adgang til et andet program, fx din mail eller kalender",
+          "Den deler dine samtaler med kolleger",
+          "Den gør Claude hurtigere"
+        ],
+        "correctIndex": 0,
+        "explanation": "En forbindelse lader Claude finde og bruge det, du ellers skulle kopiere ind."
+      },
+      {
+        "question": "Hvilket værktøj i en mailforbindelse bør du sætte til at spørge altid?",
+        "options": [
+          "Søg i mails",
+          "Send mail",
+          "Læs mails"
+        ],
+        "correctIndex": 1,
+        "explanation": "Alt, der sender eller ændrer, skal forbi dig. En sendt mail kan ikke kaldes tilbage. Læse ændrer ikke noget."
+      },
+      {
+        "question": "Du er på en arbejdskonto og kan ikke finde forbindelsen til jeres fildrev. Hvorfor?",
+        "options": [
+          "Forbindelser findes kun på private konti",
+          "Du skal først slå træning fra",
+          "En administrator bestemmer, hvilke forbindelser der er tilladt"
+        ],
+        "correctIndex": 2,
+        "explanation": "På Team og Enterprise styrer en administrator forbindelserne. Spørg IT."
+      }
+    ],
+    "claude-2-4": [
+      {
+        "question": "Hvornår er en opgave klar til at blive en skill?",
+        "options": [
+          "Når du har løst den på samme måde mindst tre gange",
+          "Første gang du løser den",
+          "Når den er for svær til en almindelig prompt"
+        ],
+        "correctIndex": 0,
+        "explanation": "En skill gemmer en arbejdsgang. Den skal først have vist sig at virke et par gange."
+      },
+      {
+        "question": "Hvad er den hurtigste vej til en skill?",
+        "options": [
+          "At skrive den forfra i en tom fil",
+          "At løse opgaven godt i en samtale og bede Claude lave en skill ud fra den",
+          "At kopiere en kollegas prompt"
+        ],
+        "correctIndex": 1,
+        "explanation": "Når opgaven er løst godt, ved Claude allerede, hvordan den skal gøres. Så kan den skrive skillen."
+      },
+      {
+        "question": "Hvad må aldrig stå i en skill?",
+        "options": [
+          "Trinnene",
+          "Hvordan resultatet skal se ud",
+          "Kundenavne og fortrolige tal"
+        ],
+        "correctIndex": 2,
+        "explanation": "En skill bruges igen, til mange kunder og måske af mange kolleger. Navne og fortrolige tal hører ikke hjemme i den."
+      }
+    ],
+    "claude-2-5": [
+      {
+        "question": "Du vil være sikker på, at din skill bliver brugt. Hvad gør du?",
+        "options": [
+          "Vælger den selv med en skråstreg i skrivefeltet eller i plusmenuen",
+          "Skriver prompten forfra",
+          "Venter på, at Claude finder den"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude kan selv finde en skill, når opgaven passer. Vælger du den selv, ved du, at den bliver brugt."
+      },
+      {
+        "question": "Hvorfor skal du tjekke, at Claude faktisk har brugt skillen?",
+        "options": [
+          "Fordi skills kun virker én gang",
+          "Så du ved, at svaret følger din arbejdsgang og ikke bare er et almindeligt svar",
+          "Fordi Claude ellers sletter den"
+        ],
+        "correctIndex": 1,
+        "explanation": "Claude viser, når den bruger en skill. Tjek, at svaret følger trinnene."
+      },
+      {
+        "question": "En skill følger med et plugin mærket Community. Hvad betyder det?",
+        "options": [
+          "Anthropic har lavet den",
+          "Den er kun til jeres eget team",
+          "Andre brugere har lavet den, så du læser, hvad den gør, før du bruger den"
+        ],
+        "correctIndex": 2,
+        "explanation": "Verified er tjekket. Community er lavet af andre brugere. Tjek, hvem der står bag."
+      }
+    ],
+    "claude-2-6": [
+      {
+        "question": "Hvad er forskellen på en forbindelse, en skill og et plugin?",
+        "options": [
+          "En forbindelse giver adgang, en skill er en arbejdsgang, et plugin er en pakke med begge",
+          "Det er tre navne for det samme",
+          "Et plugin er en forbindelse til mail, en skill er en forbindelse til kalender"
+        ],
+        "correctIndex": 0,
+        "explanation": "Et plugin samler skills og forbindelser til ét formål, så du får hele opsætningen med én installation."
+      },
+      {
+        "question": "Hvad tjekker du, før du installerer et plugin?",
+        "options": [
+          "Kun om det er gratis",
+          "Hvem der står bag, hvad det indeholder, og hvad det får adgang til",
+          "Om det har mange skills"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mærke, indhold og adgang. Et plugin kan få adgang til din mail og jeres filer."
+      },
+      {
+        "question": "Du er på Team og kan ikke installere et plugin. Hvorfor?",
+        "options": [
+          "Plugins virker kun på Free",
+          "Du skal først bygge en skill",
+          "En ejer bestemmer, hvilke plugins medlemmerne må tilføje"
+        ],
+        "correctIndex": 2,
+        "explanation": "På Team og Enterprise styrer en ejer, hvilke plugins der må tilføjes. Spørg IT."
+      }
+    ],
+    "claude-2-7": [
+      {
+        "question": "Hvornår skal et svar være en artefakt?",
+        "options": [
+          "Når du skal bruge det igen eller sende det videre",
+          "Når svaret er længere end fem linjer",
+          "Altid, så du ikke mister noget"
+        ],
+        "correctIndex": 0,
+        "explanation": "En artefakt lever videre efter samtalen. Et svar, du læser én gang, skal bare stå i chatten."
+      },
+      {
+        "question": "Hvor finder du en artefakt, du lavede i sidste uge?",
+        "options": [
+          "Under Plugins",
+          "Under Dit bibliotek, hvor alt, Claude har lavet, ligger",
+          "Kun i den samtale, den blev lavet i"
+        ],
+        "correctIndex": 1,
+        "explanation": "Alt, du har lavet, er samlet under Dit bibliotek."
+      },
+      {
+        "question": "Hvem kan se en artefakt, du lige har lavet?",
+        "options": [
+          "Alle i virksomheden",
+          "Alle, der har et link til samtalen",
+          "Kun dig, til du deler den"
+        ],
+        "correctIndex": 2,
+        "explanation": "En ny artefakt er privat. Den bliver først synlig for andre, når du deler den."
+      }
+    ],
+    "claude-2-8": [
+      {
+        "question": "Hvornår er research bedre end et almindeligt svar?",
+        "options": [
+          "Når spørgsmålet kræver flere kilder, fx hvad andre firmaer gør ved et problem",
+          "Når du skal bruge en åbningstid",
+          "Når du har travlt"
+        ],
+        "correctIndex": 0,
+        "explanation": "Research søger mange steder i flere omgange. Det tager længere tid, så brug det, når én søgning ikke er nok."
+      },
+      {
+        "question": "Hvad gør du, når rapporten er færdig?",
+        "options": [
+          "Sender den videre, for kilderne står der",
+          "Åbner mindst én kilde selv og ser, om den siger det, Claude skriver",
+          "Beder Claude om at skrive den igen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Kilderne gør rapporten til at tjekke, men kun hvis du tjekker. Åbn mindst én."
+      },
+      {
+        "question": "Hvorfor afgrænser du emnet i en researchopgave?",
+        "options": [
+          "Fordi Claude ellers ikke vil søge",
+          "For at rapporten bliver længere",
+          "Så Claude leder de rigtige steder og ikke giver dig et bredt svar, du ikke kan bruge"
+        ],
+        "correctIndex": 2,
+        "explanation": "Land, periode og branche gør svaret præcist og brugbart til det, du skal bruge det til."
+      }
+    ],
+    "claude-2-9": [
+      {
+        "question": "Hvad beder du om ud over selve svaret, når Claude regner på et regneark?",
+        "options": [
+          "Beregningen bag, så du kan se, hvilke celler og formler svaret bygger på",
+          "Et kortere svar",
+          "At Claude er helt sikker"
+        ],
+        "correctIndex": 0,
+        "explanation": "Beregningen viser, hvad svaret bygger på. Så kan du fange en fejl, også en fejl i selve regnearket."
+      },
+      {
+        "question": "Overtiden steg samtidig med, at pakkerne blev flere. Hvad kan du sige?",
+        "options": [
+          "At overtiden skyldes de mange pakker",
+          "At de to ting hænger sammen, men ikke at det ene skyldes det andet",
+          "At tallene er forkerte"
+        ],
+        "correctIndex": 1,
+        "explanation": "At to ting sker samtidig, viser en sammenhæng. Om det ene skyldes det andet, skal du finde ud af på anden måde."
+      },
+      {
+        "question": "Hvor mange af Claudes tal tjekker du mindst selv i regnearket?",
+        "options": [
+          "Ingen, Claude regner i kode",
+          "Alle sammen",
+          "Mindst ét"
+        ],
+        "correctIndex": 2,
+        "explanation": "Tjek mindst ét tal selv. Det er sådan, du fanger en fejl, før den står i en rapport."
+      }
+    ],
+    "claude-2-10": [
+      {
+        "question": "Hvilke fire ting skal en planlagt opgave sige?",
+        "options": [
+          "Hvornår, hvad og i hvilket format, hvad den bygger på, og hvem der får resultatet",
+          "Hvilken model, hvilken farve, hvilket sprog og hvor lang",
+          "Hvem der har lavet den, hvornår den blev lavet, og hvor tit den er kørt"
+        ],
+        "correctIndex": 0,
+        "explanation": "Opgaven kører uden dig, så den skal kunne klare sig selv med de fire ting."
+      },
+      {
+        "question": "Din computer er slukket mandag morgen. Kører din planlagte opgave alligevel?",
+        "options": [
+          "Nej, Claude-appen skal være åben",
+          "Ja, den kører i skyen",
+          "Kun hvis du har valgt en lille model"
+        ],
+        "correctIndex": 1,
+        "explanation": "Planlagte opgaver kører i skyen, så computeren behøver ikke være tændt."
+      },
+      {
+        "question": "Hvorfor vælger du med vilje, om en planlagt opgave skal spørge først?",
+        "options": [
+          "Fordi den ellers ikke kan gemmes",
+          "Fordi den så kører hurtigere",
+          "Fordi den kører, uden at du sidder der. Kan den sende eller ændre noget, skal den spørge først"
+        ],
+        "correctIndex": 2,
+        "explanation": "Ingen ser med, når opgaven kører. Vælg spørg først, når den kan gøre noget, du ikke kan fortryde."
+      }
+    ]
+  }
+}

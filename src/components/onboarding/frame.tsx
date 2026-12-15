@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLeftIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import type { OnboardingKind, SideStep } from "@/lib/config/onboarding";
-import { getMessages } from "@/lib/i18n";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 import { LegalLine } from "./legal-line";
 
 // Sign-up, log-in and onboarding frame (Marco 2026-12-11, the approved onboarding): the brown brand panel on the left
@@ -13,8 +16,9 @@ const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CURRENT = "linear-gradient(160deg, #FF8A3D 0%, #F2602F 55%, #E2453A 100%)";
 
 function SideSteps({ steps }: { steps: SideStep[] }) {
+  const p = useT().practice.frame;
   return (
-    <ol aria-label="Trin" className="relative grid gap-[clamp(2px,0.8vh,16px)]">
+    <ol aria-label={p.steps} className="relative grid gap-[clamp(2px,0.8vh,16px)]">
       {steps.map((s, i) => (
         <li key={s.label} aria-current={s.state === "current" ? "step" : undefined} className="flex items-center gap-3.5">
           <span
@@ -30,7 +34,7 @@ function SideSteps({ steps }: { steps: SideStep[] }) {
             <span className={`block text-[0.9375rem] ${s.state === "current" ? "font-semibold text-web-white" : "text-web-white/85"}`}>{s.label}</span>
             {s.state === "current" && s.sub && <span className="mt-0.5 block text-[0.75rem] text-web-white/50">{s.sub}</span>}
           </span>
-          {s.state === "done" && <span className="sr-only">(færdig)</span>}
+          {s.state === "done" && <span className="sr-only">{p.done}</span>}
         </li>
       ))}
     </ol>
@@ -39,6 +43,8 @@ function SideSteps({ steps }: { steps: SideStep[] }) {
 
 /** The brown panel: logo, headline and (when given) the step list. Shared by sign-up, log-in and the onboarding. */
 export function BrandPanel({ steps = [] }: { steps?: SideStep[] }) {
+  const m = useT();
+  const p = m.practice.frame;
   return (
     <aside className="relative hidden flex-col gap-[clamp(14px,2.4vh,36px)] overflow-hidden bg-linear-160 from-web-stage-raised to-web-stage-deep px-12 py-[clamp(24px,4.4vh,56px)] lg:sticky lg:top-0 lg:flex lg:h-svh">
       <svg aria-hidden="true" viewBox="0 0 400 400" className="pointer-events-none absolute -right-16 -bottom-10 w-[70%] opacity-90">
@@ -53,16 +59,16 @@ export function BrandPanel({ steps = [] }: { steps?: SideStep[] }) {
         <path d="M90 400 C 170 270, 270 175, 400 140" fill="none" stroke="url(#bue)" strokeWidth="1.5" opacity="0.6" />
       </svg>
       <div aria-hidden="true" className="absolute -right-24 bottom-0 size-[24rem] rounded-full bg-[#FF7A2F] opacity-15 blur-3xl" />
-      <Link href="/" aria-label={getMessages().logoLabel} className="relative self-start text-[22px] leading-none font-extrabold tracking-[-0.03em] text-web-white">
+      <Link href="/" aria-label={m.logoLabel} className="relative self-start text-[22px] leading-none font-extrabold tracking-[-0.03em] text-web-white">
         Mindforward
       </Link>
       <div className="relative mt-[clamp(4px,3vh,40px)]">
         <p className="max-w-[30rem] text-[clamp(1.625rem,min(3.2vw,4.4vh),2.75rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-web-white">
-          Lær AI på en måde,
+          {p.headline1}
           <br />
-          der giver mening for dig.
+          {p.headline2}
         </p>
-        <p className="mt-3 max-w-[26rem] text-[clamp(0.9375rem,2vh,1.0625rem)] leading-relaxed text-web-white/65">Vi tilpasser dit læringsforløb til dit niveau, dine behov og den måde, du arbejder på.</p>
+        <p className="mt-3 max-w-[26rem] text-[clamp(0.9375rem,2vh,1.0625rem)] leading-relaxed text-web-white/65">{p.panelLead}</p>
       </div>
       {steps.length > 0 && (
         <>
@@ -93,7 +99,9 @@ export function OnboardingFrame({
   steps?: SideStep[];
   children: ReactNode;
 }) {
-  const t = getMessages().onboarding;
+  const m = useT();
+  const t = m.onboarding;
+  const p = m.practice.frame;
   const at = steps.findIndex((s) => s.state === "current");
   const n = at < 0 ? steps.length : at + 1;
   const shownPct = steps.length ? Math.round((n / steps.length) * 100) : pct;
@@ -110,14 +118,12 @@ export function OnboardingFrame({
                 </Link>
               )}
               {steps.length > 0 && (
-                <span>
-                  Trin {n} af {steps.length}
-                </span>
+                <span>{format(p.stepOf, { n, total: steps.length })}</span>
               )}
             </span>
-            <span className="tabular-nums">{shownPct} %</span>
+            <span className="tabular-nums">{format(p.pct, { pct: shownPct })}</span>
           </div>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#141416]/[0.07]" role="progressbar" aria-valuenow={shownPct} aria-valuemin={0} aria-valuemax={100} aria-label="Fremdrift">
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#141416]/[0.07]" role="progressbar" aria-valuenow={shownPct} aria-valuemin={0} aria-valuemax={100} aria-label={p.progress}>
             <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${shownPct}%`, background: BAR }} />
           </div>
         </div>

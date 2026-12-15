@@ -6,6 +6,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpIcon, CaretDownIcon, CrownSimpleIcon, DotsThreeIcon, StarIcon } from "@phosphor-icons/react";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format, intlTag } from "@/lib/i18n";
 
 export type Row = { name: string; dept: string; team: boolean; streak: number; done: number; points: number; trend: 1 | 0 | -1 };
 
@@ -20,34 +22,33 @@ export const ROWS: Row[] = [
   { name: "Emma Vang", dept: "Kundeservice", team: false, streak: 2, done: 61, points: 1290, trend: -1 },
 ];
 export const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-const nf = new Intl.NumberFormat("da-DK");
+const useNf = () => new Intl.NumberFormat(intlTag(useLocale()));
 export const ME = "Marco Nielsen";
 
 // Badges: filled icons in their own colours (the reference's purple is our orange).
 type Badge = "crown" | "rocket" | "star" | "fire" | "book" | "bolt" | "trophy";
-type Person = { name: string; dept: string; team: boolean; points: number; month: number; week: number; done: number; badges: Badge[] };
+// dept is a key into t.pages.leaderboard.depts.
+type Dept = "sales" | "customerService" | "hr" | "finance" | "management" | "operations" | "marketing";
+type Person = { name: string; dept: Dept; team: boolean; points: number; month: number; week: number; done: number; badges: Badge[] };
 export const BOARD: Person[] = [
-  { name: "Andreas Jensen", dept: "Salg", team: false, points: 4950, month: 1240, week: 310, done: 12, badges: ["crown", "rocket", "star"] },
-  { name: "Sofie Larsen", dept: "HR", team: true, points: 4320, month: 1380, week: 290, done: 11, badges: ["book", "fire", "star"] },
-  { name: "Thomas Pedersen", dept: "Økonomi", team: false, points: 3870, month: 990, week: 220, done: 10, badges: ["trophy", "bolt", "star"] },
-  { name: "Emma Christensen", dept: "Kundeservice", team: true, points: 3620, month: 1050, week: 340, done: 9, badges: ["book", "star"] },
-  { name: "Daniel Madsen", dept: "Drift", team: false, points: 3420, month: 870, week: 180, done: 8, badges: ["rocket", "fire"] },
-  { name: "Ida Hansen", dept: "Salg", team: true, points: 3210, month: 910, week: 260, done: 8, badges: ["book", "star"] },
-  { name: "Frederik Nielsen", dept: "Marketing", team: false, points: 3100, month: 760, week: 150, done: 7, badges: ["bolt", "trophy"] },
-  { name: "Maria Sørensen", dept: "HR", team: true, points: 2980, month: 820, week: 200, done: 7, badges: ["book", "star"] },
-  { name: ME, dept: "Ledelse", team: true, points: 2850, month: 940, week: 270, done: 6, badges: ["rocket", "star"] },
-  { name: "Mathias Kristensen", dept: "Drift", team: false, points: 2740, month: 690, week: 120, done: 6, badges: ["trophy", "fire"] },
-  { name: "Line Dahl", dept: "Salg", team: true, points: 2610, month: 640, week: 160, done: 5, badges: ["fire"] },
-  { name: "Peter Kjær", dept: "Drift", team: false, points: 2480, month: 580, week: 90, done: 5, badges: ["book"] },
+  { name: "Andreas Jensen", dept: "sales", team: false, points: 4950, month: 1240, week: 310, done: 12, badges: ["crown", "rocket", "star"] },
+  { name: "Sofie Larsen", dept: "hr", team: true, points: 4320, month: 1380, week: 290, done: 11, badges: ["book", "fire", "star"] },
+  { name: "Thomas Pedersen", dept: "finance", team: false, points: 3870, month: 990, week: 220, done: 10, badges: ["trophy", "bolt", "star"] },
+  { name: "Emma Christensen", dept: "customerService", team: true, points: 3620, month: 1050, week: 340, done: 9, badges: ["book", "star"] },
+  { name: "Daniel Madsen", dept: "operations", team: false, points: 3420, month: 870, week: 180, done: 8, badges: ["rocket", "fire"] },
+  { name: "Ida Hansen", dept: "sales", team: true, points: 3210, month: 910, week: 260, done: 8, badges: ["book", "star"] },
+  { name: "Frederik Nielsen", dept: "marketing", team: false, points: 3100, month: 760, week: 150, done: 7, badges: ["bolt", "trophy"] },
+  { name: "Maria Sørensen", dept: "hr", team: true, points: 2980, month: 820, week: 200, done: 7, badges: ["book", "star"] },
+  { name: ME, dept: "management", team: true, points: 2850, month: 940, week: 270, done: 6, badges: ["rocket", "star"] },
+  { name: "Mathias Kristensen", dept: "operations", team: false, points: 2740, month: 690, week: 120, done: 6, badges: ["trophy", "fire"] },
+  { name: "Line Dahl", dept: "sales", team: true, points: 2610, month: 640, week: 160, done: 5, badges: ["fire"] },
+  { name: "Peter Kjær", dept: "operations", team: false, points: 2480, month: 580, week: 90, done: 5, badges: ["book"] },
 ];
-const TABS = [
-  { key: "all", label: "Alle kolleger" },
-  { key: "month", label: "Denne måned" },
-  { key: "week", label: "Denne uge" },
-  { key: "team", label: "Mit hold" },
-] as const;
+// Tab labels: t.pages.leaderboard.tabs[key].
+const TABS = [{ key: "all" }, { key: "month" }, { key: "week" }, { key: "team" }] as const;
 type Tab = (typeof TABS)[number]["key"];
-const FORLOEB = ["Alle forløb", "ChatGPT", "Microsoft 365 Copilot", "Claude"];
+// The first option is "Alle forløb" (t.pages.leaderboard.allCourses); the rest are product names.
+const FORLOEB = ["", "ChatGPT", "Microsoft 365 Copilot", "Claude"];
 // Gold, silver, bronze: crowns, rank circles and podium blocks.
 export const PLACE = [
   { crown: "#f5b81c", ring: "#f5b81c", circle: "linear-gradient(180deg,#ffe27a,#f5b81c)", text: "#7a4d00" },
@@ -71,6 +72,7 @@ export function Avatar({ name, size, ring }: { name: string; size: number; ring?
 }
 
 function Points({ n, big }: { n: number; big?: boolean }) {
+  const nf = useNf();
   return <span className={`inline-flex items-center gap-1.5 font-bold ${big ? "text-[20px]" : "text-[16px]"}`}><StarIcon weight="fill" size={big ? 18 : 15} className="text-[#f5b81c]" />{nf.format(n)}</span>;
 }
 
@@ -139,6 +141,8 @@ const CONFETTI = [
 ] as const;
 
 export function Leaderboard() {
+  const t = useT().pages.leaderboard;
+  const nf = useNf();
   const [tab, setTab] = useState<Tab>("all");
   const [forloeb, setForloeb] = useState(FORLOEB[0]);
   const ranked = BOARD.filter((p) => tab !== "team" || p.team).sort((a, b) => score(b, tab) - score(a, tab));
@@ -160,17 +164,17 @@ export function Leaderboard() {
         {CONFETTI.map(([x, y, r, c], k) => <span key={k} aria-hidden className="absolute hidden h-[5px] w-[16px] md:block rounded-[2px]" style={{ left: `${x}%`, top: `${y}%`, transform: `rotate(${r}deg)`, background: c, opacity: 0.85 }} />)}
         <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row">
           <div className="max-w-[460px] -translate-y-6">
-                        <h1 className="mt-2 text-[32px] md:text-[42px] font-extrabold leading-[1.08] tracking-[-0.035em]">Se hvor du ligger<br />blandt alle kolleger</h1>
-            <p className="mt-3 max-w-[400px] text-[15px] leading-relaxed text-heading/85">Gennemfør forløb, optjen point og klatr op ad listen. Vis hvad du kan!</p>
+                        <h1 className="mt-2 text-[32px] md:text-[42px] font-extrabold leading-[1.08] tracking-[-0.035em]">{t.headline1}<br />{t.headline2}</h1>
+            <p className="mt-3 max-w-[400px] text-[15px] leading-relaxed text-heading/85">{t.lead}</p>
           </div>
           <div className="w-[244px] shrink-0 rounded-[10px] bg-pf-white/90 p-5 shadow-[0_12px_30px_-16px_rgba(32,22,19,.25)] ring-1 ring-[rgba(32,22,19,.05)]">
-            <span className="flex items-center gap-2 text-[14px] font-medium"><StarIcon weight="fill" size={20} className="text-[#f5b81c]" />Din score</span>
+            <span className="flex items-center gap-2 text-[14px] font-medium"><StarIcon weight="fill" size={20} className="text-[#f5b81c]" />{t.yourScore}</span>
             <div className="mt-1.5 flex items-baseline gap-3"><b className="text-[30px] font-extrabold tracking-[-0.02em]">{nf.format(me.points)}</b><span className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-[var(--pf-5cbf8f)]"><ArrowUpIcon size={12} weight="bold" />+120</span></div>
             {/* Your place instead of a curve (Marco 2026-11-30): where you are and whether you are climbing. */}
             <div className="mt-3 border-t border-[rgba(32,22,19,.07)] pt-3">
-              <p className="text-[13px] text-heading/60">Din placering</p>
-              <p className="mt-0.5 flex items-baseline gap-2"><b className="text-[22px] font-extrabold tracking-[-0.02em]">Nr. {myRank}</b><span className="text-[13px] text-heading/60">af {BOARD.length}</span></p>
-              <p className="mt-1 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[var(--pf-5cbf8f)]"><ArrowUpIcon size={12} weight="bold" />2 pladser op denne uge</p>
+              <p className="text-[13px] text-heading/60">{t.yourRank}</p>
+              <p className="mt-0.5 flex items-baseline gap-2"><b className="text-[22px] font-extrabold tracking-[-0.02em]">{format(t.rank, { n: myRank })}</b><span className="text-[13px] text-heading/60">{format(t.of, { n: BOARD.length })}</span></p>
+              <p className="mt-1 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[var(--pf-5cbf8f)]"><ArrowUpIcon size={12} weight="bold" />{t.climbed}</p>
             </div>
           </div>
         </div>
@@ -187,16 +191,16 @@ export function Leaderboard() {
       <section className="relative -mt-px border-t border-[var(--pf-ebe4e0)] bg-pf-white px-4 py-3 md:px-6 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
           <div className="inline-flex max-w-full overflow-x-auto rounded-[10px] border border-[var(--pf-ebe4e0)] p-[3px]">
-            {TABS.map(({ key, label }, k) => (
+            {TABS.map(({ key }, k) => (
               <button key={key} type="button" onClick={() => setTab(key)} aria-pressed={tab === key} className={`relative inline-flex h-8 shrink-0 items-center rounded-[9px] px-4 text-[14px] font-medium transition ${tab === key ? "text-pf-white shadow-[0_6px_14px_-6px_rgba(236,51,59,.55)]" : "text-heading hover:bg-[var(--pf-f7f2ee)]"} ${k && tab !== key && TABS[k - 1].key !== tab ? "before:absolute before:left-0 before:top-1/2 before:h-5 before:w-px before:-translate-y-1/2 before:bg-[var(--pf-ebe4e0)]" : ""}`} style={tab === key ? { background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" } : undefined}>
-                {label}
+                {t.tabs[key]}
               </button>
             ))}
           </div>
           <span className="flex items-center gap-3">
             <span className="relative">
-              <select value={forloeb} onChange={(e) => setForloeb(e.target.value)} aria-label="Forløb" className="h-9 appearance-none rounded-full border border-[var(--pf-ebe4e0)] bg-pf-white pl-5 pr-10 text-[14px] font-medium outline-none focus:border-[var(--ink)]">
-                {FORLOEB.map((o) => <option key={o}>{o}</option>)}
+              <select value={forloeb} onChange={(e) => setForloeb(e.target.value)} aria-label={t.courseLabel} className="h-9 appearance-none rounded-full border border-[var(--pf-ebe4e0)] bg-pf-white pl-5 pr-10 text-[14px] font-medium outline-none focus:border-[var(--ink)]">
+                {FORLOEB.map((o) => <option key={o} value={o}>{o || t.allCourses}</option>)}
               </select>
               <CaretDownIcon size={14} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
             </span>
@@ -205,7 +209,7 @@ export function Leaderboard() {
 
         <div role="table" aria-label="Leaderboard" className="mt-3 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
           <div role="row" className="grid grid-cols-[36px_minmax(0,1fr)_72px] md:grid-cols-[72px_minmax(0,441px)_120px_170px_minmax(190px,1fr)_48px] items-center px-2 pb-2 text-[13px] font-medium text-pf-muted lg:overflow-y-hidden lg:[scrollbar-gutter:stable]">
-            <span role="columnheader" className="text-center">#</span><span role="columnheader" className="md:pl-16">Kollega</span><span role="columnheader" className="text-center">Point</span><span role="columnheader" className="hidden text-center md:block">Gennemførte forløb</span><span role="columnheader" className="hidden md:block">Badges</span><span className="hidden md:block" />
+            <span role="columnheader" className="text-center">#</span><span role="columnheader" className="md:pl-16">{t.colleague}</span><span role="columnheader" className="text-center">{t.points}</span><span role="columnheader" className="hidden text-center md:block">{t.completed}</span><span role="columnheader" className="hidden md:block">{t.badges}</span><span className="hidden md:block" />
           </div>
           {/* Both the header and the list reserve the scrollbar's space, so the columns line up (Marco 2026-11-30). */}
           <div className="flex flex-col gap-1 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-gutter:stable]">
@@ -215,7 +219,7 @@ export function Leaderboard() {
                 <div role="row" key={p.name} className={`grid grid-cols-[36px_minmax(0,1fr)_72px] md:grid-cols-[72px_minmax(0,441px)_120px_170px_minmax(190px,1fr)_48px] items-center rounded-[10px] px-2 py-1.5 ${mine ? "bg-[#fde3d3]" : rank % 2 ? "bg-[#f7f7f8]" : "bg-pf-white"}`}>
                   <span role="cell" className="grid place-items-center">
                     {rank <= 3
-                      ? <span className="relative grid size-9 place-items-center" aria-label={`Nr. ${rank}`}>
+                      ? <span className="relative grid size-9 place-items-center" aria-label={format(t.rank, { n: rank })}>
                           {/* Top 3 get a crown in gold, silver or bronze instead of a circle (Marco 2026-11-30). */}
                           <CrownSimpleIcon weight="fill" size={34} style={{ color: PLACE[rank - 1].crown, filter: "drop-shadow(0 2px 2px rgba(0,0,0,.18))" }} />
                           <span className="absolute inset-x-0 bottom-[7px] text-center text-[11px] font-extrabold" style={{ color: PLACE[rank - 1].text }}>{rank}</span>
@@ -224,21 +228,21 @@ export function Leaderboard() {
                   </span>
                   <span role="cell" className="flex min-w-0 items-center gap-3 md:gap-4">
                     <Avatar name={p.name} size={36} />
-                    <span className="min-w-0 leading-tight"><b className="block truncate text-[15px] font-semibold">{p.name}</b><span className="text-[13px] text-pf-muted">{p.dept}</span></span>
+                    <span className="min-w-0 leading-tight"><b className="block truncate text-[15px] font-semibold">{p.name}</b><span className="text-[13px] text-pf-muted">{t.depts[p.dept]}</span></span>
                   </span>
                   <b role="cell" className={`text-center text-[16px] md:text-[18px] font-bold ${mine ? "bg-[linear-gradient(180deg,#FFC542_0%,#FF7A2F_50%,#EC333B_100%)] bg-clip-text text-transparent" : ""}`}>{nf.format(score(p, tab))}</b>
                   <span role="cell" className={`hidden text-center text-[17px] font-bold md:block ${mine ? "bg-[linear-gradient(180deg,#FFC542_0%,#FF7A2F_50%,#EC333B_100%)] bg-clip-text text-transparent" : ""}`}>{p.done}</span>
                   <span role="cell" className="hidden items-center gap-2 md:flex">
                   </span>
                   <span role="cell" className="hidden place-items-center md:grid">
-                    <button type="button" aria-label={`Mere om ${p.name}`} className="grid size-9 place-items-center rounded-full text-pf-muted hover:bg-[var(--pf-f7f2ee)]"><DotsThreeIcon size={22} weight="bold" /></button>
+                    <button type="button" aria-label={format(t.moreAbout, { name: p.name })} className="grid size-9 place-items-center rounded-full text-pf-muted hover:bg-[var(--pf-f7f2ee)]"><DotsThreeIcon size={22} weight="bold" /></button>
                   </span>
                 </div>
               );
             })}
           </div>
         </div>
-        <p className="px-2 pt-4 text-[12px] text-pf-muted">Kun kolleger, der selv har slået leaderboard til, bliver vist.</p>
+        <p className="px-2 pt-4 text-[12px] text-pf-muted">{t.optIn}</p>
       </section>
     </div>
   );

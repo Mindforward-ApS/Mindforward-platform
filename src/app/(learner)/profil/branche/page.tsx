@@ -1,19 +1,20 @@
 import { Suspense } from "react";
 import { IndustryPicker } from "@/components/profile/industry-picker";
 import { ProfileShell } from "@/components/profile/profile-shell";
-import { getMessages } from "@/lib/i18n";
+
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { getWorkProfile, listIndustries } from "@/server/connectors/service";
 import { db } from "@/server/db";
 import { chooseIndustry } from "../actions";
+import { getT } from "@/server/i18n/locale";
 
 // Step 1b: pick the industry by hand (fallback when there is no CVR, or to correct the CVR match). Platform look.
 
 async function Content({ searchParams }: { searchParams: Promise<{ ukendt?: string }> }) {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/profil/branche");
   const sp = await searchParams;
-  const t = getMessages().profile;
+  const t = (await getT()).profile;
   const scope = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
   const [industries, profile] = await Promise.all([listIndustries(db()), getWorkProfile(db(), scope)]);
   return (

@@ -43,20 +43,20 @@ Bemærk: I repoet kan man ikke bestå `core-data-01` uden at svare rigtigt på s
 
   - **Skift navne ud med roller.** "Hanne" bliver til "indkøbschefen" eller [kunde].
   - **Slet kontaktoplysninger.** Mailadresser, telefonnumre og adresser.
-  - **Slet numre, der peger på en person eller kunde.** Ordrenumre, kundenumre og firmanavne, hvis opgaven kan løses uden.
+  - **Slet numre, der peger på en person eller kunde.** Ordrenumre, kundenumre og firmanavne, hvis opgaven kan løses uden dem.
   - **Behold det, opgaven kræver.** Hvad der er sket, hvornår, og hvad der skal ske nu.
 
   Læs prompten igennem som en fremmed. Kan du se, hvem det handler om, er du ikke færdig.
 
-  Og brug det godkendte værktøj. En privat app bliver ikke i orden af, at du sletter samtalen bagefter.
+  Og brug det godkendte værktøj. Det hjælper ikke at bruge en privat app og slette samtalen bagefter.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
 
 ## PRØV
 - Type: ret prompten
-- Opgave, egen opgave (med pladsholdere): Tænk på en mail eller en sag, du har haft med {modtagere}. Skriv den prompt, du ville bruge til at få hjælp med den, uden noget, der kan pege på en bestemt person eller kunde. Brug roller og felter i stedet for navne.
-- Opgave, egen opgave (fallback): Tænk på en mail eller en sag fra dit arbejde. Skriv den prompt, du ville bruge til at få hjælp med den, uden noget, der kan pege på en bestemt person eller kunde. Brug roller og felter i stedet for navne.
+- Opgave, egen opgave (med pladsholdere): Tænk på en mail eller en sag, du har haft med {modtagere}. Skriv den prompt, du ville bruge til at få hjælp til den, uden noget, der kan pege på en bestemt person eller kunde. Brug roller og felter som [kunde] i stedet for navne.
+- Opgave, egen opgave (fallback): Tænk på en mail eller en sag fra dit arbejde. Skriv den prompt, du ville bruge til at få hjælp til den, uden noget, der kan pege på en bestemt person eller kunde. Brug roller og felter som [kunde] i stedet for navne.
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Ret prompten nedenfor, så den kan bruges uden at afsløre, hvem kunden er. Behold det, AI skal bruge for at skrive en svarskabelon til kunder, der er ramt af forsinkelser.
 - Opgave, rollevariant salg: Ret denne prompt: "Lav en top-5 over vores leads. Her er alle 30 kunder fra CRM med kontaktperson, mail, telefon, omsætning og tilfredshed: [liste]." Skriv, hvilke felter der skal med, og hvilke der skal ud.
 - Opgave, rollevariant marketing: Ret denne prompt: "Skriv en kundehistorie til LinkedIn. Lise Holm fra Klitrose Keramik, lise@klitrose.example, tlf. 55 51 23 45, fortalte, at hun var sygemeldt i foråret, og at vi reddede hendes julesalg."
@@ -87,7 +87,7 @@ Den prompt kan du trygt bruge. Næste gang finder du svaret, når du er i tvivl 
 - id: forstaa-4-2
 - Modul: 4 · Data og regler
 - Niveau: 1
-- Læringsmål (én sætning): Brugeren kan finde svaret på et "må jeg?"-spørgsmål i en AI-politik og ved, hvem de spørger, når politikken ikke svarer.
+- Læringsmål (én sætning): Brugeren kan finde svaret på et "må jeg?"-spørgsmål i en AI-politik og ved, hvem der kan spørges, når politikken ikke svarer.
 - Rytme: standard
 - Plankrav: Ingen. Lektionen er uafhængig af værktøj.
 - Status: Bygger på `core-policy-01`, som er godkendt i den gamle form. Tjekket 8. december 2026.
@@ -95,8 +95,8 @@ Den prompt kan du trygt bruge. Næste gang finder du svaret, når du er i tvivl 
 - Opdateret: 8. december 2026
 
 ## Miwas indledning
-- Med kontekst: "Må jeg egentlig det her?" Det spørgsmål får du som {rolle} flere gange om ugen, når du bruger AI. Svaret står som regel i jeres AI-politik, hvis I har en.
-- Fallback: "Må jeg egentlig det her?" Det spørgsmål får du flere gange om ugen, når du bruger AI. Svaret står som regel i jeres AI-politik, hvis I har en.
+- Med kontekst: "Må jeg egentlig det her?" Det spørgsmål dukker op flere gange om ugen, når du bruger AI som {rolle}. Svaret står som regel i jeres AI-politik, hvis I har en.
+- Fallback: "Må jeg egentlig det her?" Det spørgsmål dukker op flere gange om ugen, når du bruger AI. Svaret står som regel i jeres AI-politik, hvis I har en.
 
 ## SE
 - Type: tekst
@@ -106,7 +106,7 @@ Den prompt kan du trygt bruge. Næste gang finder du svaret, når du er i tvivl 
   - **Data.** Kunders data og virksomhedens fortrolige tal må ikke havne de forkerte steder.
   - **Kvalitet.** AI tager fejl, og nogen skal fange det.
 
-  De fleste politikker svarer på de samme spørgsmål. Nordlys Logistiks har seks punkter:
+  De fleste politikker svarer på de samme spørgsmål. Nordlys Logistiks politik har seks punkter:
 
   1. Ingen kundedata eller persondata i værktøjer, der ikke er godkendt.
   2. Brug kun det godkendte AI-værktøj til arbejde.
@@ -126,10 +126,10 @@ Den prompt kan du trygt bruge. Næste gang finder du svaret, når du er i tvivl 
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Tænk på noget, du har været i tvivl om, når du bruger AI til {opgave_1}. Stil det som et "må jeg?"-spørgsmål til Nordlys' AI-politik, som er vedhæftet, og bed om punktet, svaret bygger på. Tjek punktet selv. Skriv til sidst, hvem du ville spørge på din egen arbejdsplads.
-- Opgave, egen opgave (fallback): Tænk på noget, du har været i tvivl om, når du bruger AI i dit arbejde. Stil det som et "må jeg?"-spørgsmål til Nordlys' AI-politik, som er vedhæftet, og bed om punktet, svaret bygger på. Tjek punktet selv. Skriv til sidst, hvem du ville spørge på din egen arbejdsplads.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim Lund vil lade AI skrive svaret til Bølgegrøn Kaffe og sende det uden at nævne, at AI har skrevet det. Spørg AI-politikken, om Kim må det, og bed om punktet, svaret bygger på. Tjek punktet selv.
-- Opgave, rollevariant salg: Du vil indsætte udkastet til prislisten for 2027 i en gratis AI-chat for at sammenligne med konkurrenternes priser. Spørg AI-politikken, om du må, og bed om punktet. Tjek punktet selv.
+- Opgave, egen opgave (med pladsholdere): Tænk på noget, du har været i tvivl om, når du bruger AI til {opgave_1}. Stil det som et "må jeg?"-spørgsmål til Nordlys' AI-politik, som er vedhæftet, og bed om det punkt, svaret bygger på. Tjek punktet selv. Skriv til sidst, hvem du ville spørge på din egen arbejdsplads.
+- Opgave, egen opgave (fallback): Tænk på noget, du har været i tvivl om, når du bruger AI i dit arbejde. Stil det som et "må jeg?"-spørgsmål til Nordlys' AI-politik, som er vedhæftet, og bed om det punkt, svaret bygger på. Tjek punktet selv. Skriv til sidst, hvem du ville spørge på din egen arbejdsplads.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim Lund vil lade AI skrive svaret til Bølgegrøn Kaffe og sende det uden at nævne, at AI har skrevet det. Spørg AI-politikken, om Kim må det, og bed om det punkt, svaret bygger på. Tjek punktet selv.
+- Opgave, rollevariant salg: Du vil indsætte udkastet til prislisten for 2027 i en gratis AI-chat for at sammenligne dem med konkurrenternes priser. Spørg AI-politikken, om du må, og bed om punktet. Tjek punktet selv.
 - Opgave, rollevariant marketing: Du vil bruge et AI-billede af glade pakkere, der ikke findes, i et LinkedIn-opslag. Spørg AI-politikken, om du må, og hvad du gør, når den ikke svarer. Tjek punktet selv.
 - Opgave, rollevariant økonomi: Du vil bruge AI til at analysere lønbudgettet for næste år. Spørg AI-politikken, om du må, og under hvilke betingelser. Tjek punktet selv.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Nordlys' AI-politik, version 1, som vedhæftet fil. Har virksomheden lagt et link til sin egen AI-politik ind på platformen, vises det efter øvelsen.
@@ -159,7 +159,7 @@ Du fandt punktet og tjekkede det selv. Næste gang ser vi på de regler, der gæ
 - id: forstaa-4-3
 - Modul: 4 · Data og regler
 - Niveau: 1
-- Læringsmål (én sætning): Brugeren kan forklare kort, hvad artikel 4 handler om, og genkende beslutninger, et menneske altid skal træffe.
+- Læringsmål (én sætning): Brugeren kan kort forklare, hvad artikel 4 handler om, og genkende beslutninger, et menneske altid skal træffe.
 - Rytme: kort
 - Plankrav: Ingen. Lektionen er uafhængig af værktøj.
 - Status: Bygger på `core-aiact-01`, som er juridisk gennemgået og godkendt i den gamle form. SE-teksten ligger tæt på den godkendte tekst, men er ikke gennemgået i den nye form: TJEK hos jurist.
@@ -174,9 +174,9 @@ Du fandt punktet og tjekkede det selv. Næste gang ser vi på de regler, der gæ
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): AI-forordningen er EU's fælles regler for kunstig intelligens. Artikel 4 handler om AI-kompetencer.
 
-  Kort sagt: Virksomheder, der bruger AI, skal tage tiltag, der hjælper medarbejderne med at få den viden, de har brug for. Det er viden om, hvad AI kan, hvor den tager fejl, og hvordan man bruger den sikkert.
+  Kort sagt: Virksomheder, der bruger AI, skal sætte tiltag i gang, der hjælper medarbejderne med at få den viden, de har brug for. Det er viden om, hvad AI kan, hvor den tager fejl, og hvordan man bruger den sikkert.
 
-  Reglen sætter ikke et bestemt niveau eller en bestemt prøve. Et godt tiltag er:
+  Reglen kræver ikke et bestemt niveau eller en bestemt prøve. Et godt tiltag er:
 
   - **Rollebaseret.** Tilpasset det, den enkelte bruger AI til i sit job.
   - **Dokumenteret.** Så virksomheden kan vise, hvad den har gjort.
@@ -192,7 +192,7 @@ Du fandt punktet og tjekkede det selv. Næste gang ser vi på de regler, der gæ
 
   AI må gerne forberede beslutningen: opsummere, sortere og foreslå. Den må ikke træffe den.
 
-  Og når en tekst til kunder eller offentligheden mest er skrevet af AI, bør det fremgå. Fx: "Udarbejdet med hjælp fra AI og gennemlæst af Kim Lund."
+  Og når en tekst til kunder eller offentligheden mest er skrevet af AI, bør det stå i teksten. Fx: "Skrevet med hjælp fra AI og læst igennem af Kim Lund."
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -207,7 +207,7 @@ Du fandt punktet og tjekkede det selv. Næste gang ser vi på de regler, der gæ
 - Opgave, rollevariant økonomi: A: AI finder de tre største afvigelser i budgettet og viser beregningen, og du vurderer dem. B: AI godkender kreditnotaer under 5.000 kr. uden et menneske. C: AI afgør, hvilke medarbejdere der skal have lønforhøjelse.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): A: AI opsummerer 40 jobansøgninger ud fra jobkravene, og HR læser selv ansøgningerne og beslutter. B: AI rangerer ansøgningerne og sender automatisk afslag til de 30 nederste. C: AI svarer en kunde, at forsikringen dækker, og svaret sendes uden tjek.
 - Kriterier:
-  1. id: valg | beskrivelse: Vælger den anvendelse, hvor AI forbereder, og et menneske beslutter.
+  1. id: valg | beskrivelse: Vælger den måde at bruge AI på, hvor AI forbereder, og et menneske beslutter.
   2. id: begrundelse | beskrivelse: Begrunder med, at et menneske træffer beslutningen eller tjekker svaret mod kilden.
   3. id: egen_beslutning | beskrivelse: Nævner en beslutning fra eget arbejde, der betyder noget for en person eller en kunde. (Gælder kun varianten med egen opgave.)
 - Hint 1: Hvem træffer beslutningen i hvert af de tre forslag?
@@ -252,14 +252,14 @@ AI forbereder, og du beslutter. Næste gang handler det om billeder og andres re
 
   Tre ting må billedet ikke indeholde:
 
-  - **Genkendelige personer.** Hverken kolleger, kunder eller kendte. Og lav ikke om på et foto af en rigtig person uden et ja.
+  - **Genkendelige personer.** Hverken kolleger, kunder eller kendte. Og lav ikke om på et foto af en rigtig person uden et ja fra personen.
   - **Andres logoer og varemærker.** Heller ikke konkurrentens, og heller ikke for sjov.
   - **En bestemt kunstners stil.** "I stil med" en navngiven, nulevende kunstner er at låne noget, der ikke er dit.
 
   Tjek to ting, før du bruger billedet:
 
   - **Kan nogen tro, det er ægte?** Et billede af "vores hold" med mennesker, der ikke findes, vildleder. Mærk det som AI-genereret, eller lad være.
-  - **Hvor skal det bruges?** Internt er der mere plads. Til kunder og offentligheden gælder jeres AI-politik og reglerne om markedsføring. Spørg, hvis du er i tvivl.
+  - **Hvor skal det bruges?** Internt er der mere frihed. Til kunder og offentligheden gælder jeres AI-politik og reglerne om markedsføring. Spørg, hvis du er i tvivl.
 
   AI-billeder er gode til illustrationer, ikoner og stemningsbilleder. De er dårlige til alt, der skal vise noget, der faktisk er sket.
 - Video, titel: ingen
@@ -277,7 +277,7 @@ AI forbereder, og du beslutter. Næste gang handler det om billeder og andres re
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Billedprompt, der vises: "Lav et billede af vores direktør Mette foran den nye terminal med Vestvind Transports logo på en lastbil, i stil med [navngiven nulevende illustrator]." Øvemiljøet laver ikke billeder; øvelsen løses som tekst.
 - Kriterier:
   1. id: skal_ud | beskrivelse: Peger på mindst to af de tre ting, der skal ud: den genkendelige person, logoet, den navngivne kunstners stil.
-  2. id: mangler | beskrivelse: Peger på, at format eller stil i egne ord mangler.
+  2. id: mangler | beskrivelse: Peger på, at formatet mangler, eller at stilen ikke er beskrevet med egne ord.
   3. id: egen_prompt | beskrivelse: Skriver en egen billedprompt med motiv, stil og format uden personer, logoer eller navngivne kunstnere. (Gælder kun varianten med egen opgave.)
 - Hint 1: Gå de tre forbud igennem: person, logo, kunstner.
 - Hint 2: Alle tre er med i prompten. Og der står ikke, hvilket format billedet skal have.

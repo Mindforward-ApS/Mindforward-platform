@@ -180,7 +180,7 @@ Repoets nuværende Copilot-forløb har 19 moduler og 76 lektioner. De er ikke sa
 ## Forbehold
 
 - Licenskravene er læst på Microsofts sider 8. december 2026, men ikke prøvet i produktet. Microsoft har forskellige regler for virksomheder over og under 2.000 brugere.
-- Microsofts nyhedsoversigt for november 2026 er læst gennem omtaler og ikke i original.
+- Microsofts nyhedsoversigt for november 2026 er læst gennem omtaler og ikke i originalen.
 - Syv af de ti kurser er læst med hele modullisten. De tre største Udemy-kurser kunne ikke åbnes og er kun læst gennem søgeresultater og en uafhængig anmeldelse.
 - Flere af kursussiderne er hentet som gemte kopier fra oktober og november 2026.
 - Titlerne følger sprogguiden, men er ikke læst højt og godkendt endnu.

@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cx } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format, type Messages } from "@/lib/i18n";
 import type { Concept } from "@/server/sandbox/events";
 import type { SandboxState } from "@/server/sandbox/reducer";
 import type { NavId, SkinConfig } from "@/server/sandbox/skin-schema";
@@ -16,8 +17,6 @@ import { PracticeConnectors } from "./views";
 // and "Tilpasning" with Skills / Forbindelser / Plugins in the main area. Everything stays in this page (no new tabs).
 // Look and feel come from Mindforward's tokens; the model is always called Øvemodel.
 
-const t = getMessages().sandbox;
-const s = t.shell;
 type Emit = (intent: Intent) => void;
 export type CustomizeTab = "skills" | "connectors" | "plugins";
 const TAB_CONCEPT: Record<CustomizeTab, Concept> = { skills: "SKILLS", connectors: "CONNECTORS", plugins: "PLUGINS" };
@@ -61,6 +60,8 @@ export function WorkpaneSidebar({
   onNav: (id: NavId, concept: Concept) => void;
   onReset: () => void;
 }) {
+  const t = useT().sandbox;
+  const s = t.shell;
   const { open: moreOpen, setOpen: setMoreOpen, ref: moreRef } = usePopover();
   const [recentOpen, setRecentOpen] = useState(true);
   const systems = ["MAIL", "CALENDAR", "FILES", "CRM", "SHEET"] as Concept[];
@@ -165,7 +166,7 @@ export function WorkpaneSidebar({
 export interface ComposerSettings {
   research: boolean;
   memory: boolean;
-  effort: keyof typeof s.efforts;
+  effort: keyof Messages["sandbox"]["shell"]["efforts"];
 }
 
 function Flyout({ label, icon, children }: { label: string; icon: Parameters<typeof SbIcon>[0]["name"]; children: ReactNode }) {
@@ -216,6 +217,8 @@ export function ComposerMenu({
   onOpenCustomize: (tab: CustomizeTab) => void;
   emit: Emit;
 }) {
+  const t = useT().sandbox;
+  const s = t.shell;
   const list = (items: CustomizeItem[], none: string, manage: string, tab: CustomizeTab) => (
     <>
       {items.length === 0 && <p className="px-2.5 py-1.5 text-caption text-ink-subtle">{none}</p>}
@@ -304,6 +307,8 @@ export function ComposerMenu({
 
 /** Microphone and voice next to send (practice only: nothing is recorded). */
 export function ComposerTools() {
+  const t = useT().sandbox;
+  const s = t.shell;
   return (
     <>
       <span className="grid size-8 place-items-center rounded-md text-ink-subtle" title={s.voice} aria-hidden="true">
@@ -318,6 +323,8 @@ export function ComposerTools() {
 
 /** The row under the composer: Projekt ▾ on the left, the model with its effort and the mode on the right. */
 export function ComposerRow({ projects, settings, onSettings, onNewProject, emit }: { projects: number; settings: ComposerSettings; onSettings: (next: Partial<ComposerSettings>) => void; onNewProject: () => void; emit: Emit }) {
+  const t = useT().sandbox;
+  const s = t.shell;
   const { open: projectOpen, setOpen: setProjectOpen, ref: projectRef } = usePopover();
   const { open: modelOpen, setOpen: setModelOpen, ref: modelRef } = usePopover();
   const [chosen, setChosen] = useState<number | null>(null);
@@ -441,6 +448,8 @@ function Tile({ children }: { children: ReactNode }) {
 }
 
 function SectionHead({ title, count, onAll }: { title: string; count?: number; onAll?: () => void }) {
+  const t = useT().sandbox;
+  const s = t.shell;
   return (
     <div className="flex items-center gap-2 pt-2">
       <h3 className="text-label text-ink">{title}</h3>
@@ -456,6 +465,8 @@ function SectionHead({ title, count, onAll }: { title: string; count?: number; o
 }
 
 function ItemCard({ item, added, onTry, onToggle }: { item: CustomizeItem; added: boolean; onTry: () => void; onToggle: () => void }) {
+  const t = useT().sandbox;
+  const s = t.shell;
   const c = s.customize;
   return (
     <li className={card} data-testid="customize-item" data-id={item.id}>
@@ -481,6 +492,8 @@ function ItemCard({ item, added, onTry, onToggle }: { item: CustomizeItem; added
 }
 
 function ConnectorCard({ item, state, onConnect, onEdit, onDisconnect }: { item: CatalogItem; state: SandboxState; onConnect: () => void; onEdit: () => void; onDisconnect: () => void }) {
+  const t = useT().sandbox;
+  const s = t.shell;
   const c = t.connectors.catalog;
   const linked = isLinked(state, item.id);
   const { open: menuOpen, setOpen: setMenuOpen, ref: menuRef } = usePopover();
@@ -552,7 +565,7 @@ export function CustomizeView({
   practice,
   sessionId,
   onTry,
-  title = s.customize.title,
+  title: titleProp,
 }: {
   title?: string;
   tab: CustomizeTab;
@@ -565,7 +578,12 @@ export function CustomizeView({
   sessionId: string;
   onTry: (text: string) => void;
 }) {
+  const messages = useT();
+  const t = messages.sandbox;
+  const s = t.shell;
+  const title = titleProp ?? s.customize.title;
   const c = s.customize;
+  const sortAz = messages.practice.sandbox.sortAz;
   const [scope, setScope] = useState<"yours" | "explore">("explore");
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<string | null>(null);
@@ -769,7 +787,7 @@ export function CustomizeView({
                       setSortMenuOpen(false);
                     }}
                   >
-                    <span className="flex-1">{v ? "A–Å" : c.featured}</span>
+                    <span className="flex-1">{v ? sortAz : c.featured}</span>
                     {az === v && <SbIcon name="check" size={14} className="text-accent" />}
                   </button>
                 ))}
@@ -837,6 +855,8 @@ function Banner({ label, title, text, icon = "bag", action }: { label: string; t
 }
 
 export function SearchView({ conversations, activeConversation, onOpen }: { conversations: number; activeConversation: boolean; onOpen: () => void }) {
+  const t = useT().sandbox;
+  const s = t.shell;
   const c = s.search;
   const [q, setQ] = useState("");
   const all = Array.from({ length: conversations }, (_, i) => conversations - i);
@@ -876,6 +896,8 @@ export function SearchView({ conversations, activeConversation, onOpen }: { conv
 }
 
 export function ArtifactsView({ created, onMake }: { created: number; onMake: (text: string) => void }) {
+  const t = useT().sandbox;
+  const s = t.shell;
   const c = s.artifacts;
   const [tab, setTab] = useState<"all" | "yours" | "shared">("all");
   const kinds = ["docs", "slides", "design", "dashboard"] as const;

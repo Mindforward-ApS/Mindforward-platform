@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { skipProfileStep } from "@/app/(learner)/profil/actions";
+import { getT } from "@/server/i18n/locale";
 
 // Frame for the work-profile steps in the platform look (Marco 2026-12-11): step bar and "Spring over" on top, then the
 // heading, then the step's own content, which takes the rest of the window (it scrolls inside, the page never does).
@@ -13,8 +14,8 @@ export const PF_INPUT = "h-10 w-full rounded-[8px] border border-[#e6e6e9] bg-pf
 export const PF_BTN = "inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[8px] px-4 text-[13.5px] font-semibold transition";
 export const PF_BTN_WHITE = `${PF_BTN} border border-[#e6e6e9] bg-pf-white text-heading hover:border-[#141416]/30`;
 
-export function ProfileShell({ step, eyebrow, title, lead, children }: { step: number; eyebrow?: string; title: string; lead?: ReactNode; children: ReactNode }) {
-  const t = getMessages().profile;
+export async function ProfileShell({ step, eyebrow, title, lead, children }: { step: number; eyebrow?: string; title: string; lead?: ReactNode; children: ReactNode }) {
+  const t = (await getT()).profile;
   const label = format(t.progress, { step, total: PROFILE_STEPS });
   return (
     <div data-pf-cream>
@@ -41,11 +42,11 @@ export function ProfileShell({ step, eyebrow, title, lead, children }: { step: n
   );
 }
 
-export function SkipButton() {
+export async function SkipButton() {
   return (
     <form action={skipProfileStep}>
       <button type="submit" className="shrink-0 text-[13px] font-semibold text-heading/60 underline decoration-heading/25 underline-offset-2 hover:text-heading hover:decoration-heading">
-        {getMessages().profile.skip}
+        {(await getT()).profile.skip}
       </button>
     </form>
   );

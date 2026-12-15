@@ -39,7 +39,7 @@ Bemærk: Modulet bør tages lige før agentmodulet i brugerens værktøjsforløb
   - **Planlagt opgave.** En prompt, der kører af sig selv på et fast tidspunkt. God til den ugentlige oversigt.
   - **Agent.** Du giver et mål. AI lægger selv en plan, bruger værktøjer som mail, filer og nettet og arbejder i flere trin, til opgaven er løst.
 
-  En agent adskiller sig på tre måder:
+  En agent er anderledes på tre måder:
 
   - **Den planlægger selv.** Du siger hvad, ikke hvordan.
   - **Den handler.** Den kan sende, gemme, flytte og bestille, ikke kun skrive.
@@ -47,7 +47,7 @@ Bemærk: Modulet bør tages lige før agentmodulet i brugerens værktøjsforløb
 
   Det er også derfor, den kan gøre skade. En chat, der tager fejl, giver et dårligt udkast. En agent, der tager fejl, har sendt mailen.
 
-  Ansvaret flytter ikke med. Det er dig, der satte den i gang, og dig, der står med resultatet.
+  Ansvaret flytter ikke over til agenten. Det er dig, der satte den i gang, og dig, der står med resultatet.
 
   Vælg det laveste trin, der løser opgaven.
 - Video, titel: ingen
@@ -65,12 +65,12 @@ Bemærk: Modulet bør tages lige før agentmodulet i brugerens værktøjsforløb
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): A: En agent, der hver mandag finder forsinkede ordrer og selv skriver til kunderne. B: En planlagt opgave, der hver mandag kl. 7 sender oversigten til Kim. C: Kim åbner en chat hver mandag og skriver prompten igen.
 - Kriterier:
   1. id: valg | beskrivelse: Vælger den planlagte opgave, der sender resultatet til brugeren selv.
-  2. id: begrundelse | beskrivelse: Begrunder med, at opgaven gentager sig på et fast tidspunkt, og at intet sendes til andre uden et menneske.
+  2. id: begrundelse | beskrivelse: Begrunder med, at opgaven gentager sig på et fast tidspunkt, og at intet sendes til andre, uden at et menneske har set det.
   3. id: egen_opgave | beskrivelse: Placerer en egen opgave på et af de fire trin. (Gælder kun varianten med egen opgave.)
 - Hint 1: Hvad er det laveste trin, der løser opgaven?
 - Hint 2: Opgaven er den samme hver uge, og ingen har bedt AI skrive til kunderne.
 - Hint 3 (eksempel på god løsning): "B. Opgaven er den samme hver mandag, så den kan planlægges, og oversigten går kun til Kim. A skriver til kunder, uden at nogen har set det. C virker, men bliver glemt. Hos mig er det ugentlige statusmøde en planlagt opgave, og kundesvar bliver i chatten."
-- Facit (kun lette typer): B i alle fire udgaver. A handler over for andre uden godkendelse. C er en chat, hvor en planlagt opgave er nok.
+- Facit (kun lette typer): B i alle fire udgaver. A sender eller udgiver noget til andre uden godkendelse. C er en chat, hvor en planlagt opgave er nok.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "A, for agenter er det nyeste."
 
@@ -112,16 +112,16 @@ Det laveste trin, der løser opgaven. Næste gang ser du, hvornår det faktisk s
   Lad være med at bygge en agent, når:
 
   - **Opgaven sker sjældent.** Det tager længere tid at sætte op, end det sparer.
-  - **Den kræver dømmekraft hver gang.** Klager, forhandlinger og alt med mennesker.
+  - **Den kræver dømmekraft hver gang.** Klager, forhandlinger og alt, der handler om mennesker.
   - **Du ikke kan forklare trinnene.** Kan du ikke beskrive opgaven for en vikar, kan du ikke beskrive den for en agent.
 
   Giv altid agenten tre ting:
 
   - **Et mål og en slutning.** Hvad skal være færdigt, og hvornår stopper den?
-  - **Grænser.** Hvad må den læse, og hvad må den ændre? Giv mindst mulig adgang: læse før skrive, én mappe før hele drevet.
+  - **Grænser.** Hvad må den læse, og hvad må den ændre? Giv så lidt adgang som muligt: læseadgang før skriveadgang, én mappe før hele drevet.
   - **Et sted, hvor den spørger.** Alt, der sendes til andre, koster penge eller ikke kan fortrydes, skal forbi dig først.
 
-  Start med, at agenten kun laver udkast. Giv den mere lov, når du har set den arbejde.
+  Start med, at agenten kun laver udkast. Giv den mere frihed, når du har set den arbejde.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -136,8 +136,8 @@ Det laveste trin, der løser opgaven. Næste gang ser du, hvornår det faktisk s
 - Opgave, rollevariant økonomi: Opgaven til agenten er: "Gennemgå alle forfaldne fakturaer, og send rykkere med gebyr til kunderne." Skriv, hvad der mangler.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Opgave, der vises: "Læs alle klager i indbakken, og svar kunderne. Du har adgang til mail, CRM og prislisten. Giv kompensation, hvis det er rimeligt."
 - Kriterier:
-  1. id: godkendelse | beskrivelse: Peger på, at intet må sendes til kunder, og ingen kompensation gives, uden at et menneske har godkendt det.
-  2. id: graenser | beskrivelse: Peger på, at adgangen er for bred, eller at det mangler, hvad agenten må ændre.
+  1. id: godkendelse | beskrivelse: Peger på, at intet må sendes til kunder, og at ingen kompensation må gives, uden at et menneske har godkendt det.
+  2. id: graenser | beskrivelse: Peger på, at adgangen er for bred, eller at der ikke står, hvad agenten må ændre.
   3. id: slutning_eller_egnethed | beskrivelse: Peger på, at mål og slutning mangler, eller at klager kræver dømmekraft og ikke egner sig til en agent, der handler selv.
   4. id: egen_vurdering | beskrivelse: Svarer på de tre spørgsmål for en egen opgave. (Gælder kun varianten med egen opgave.)
 - Hint 1: Hvad kan agenten gøre, som ikke kan fortrydes?
@@ -161,7 +161,7 @@ Mål, grænser og et sted, hvor den spørger. Næste gang tegner du din egen arb
 - id: forstaa-6-3
 - Modul: 6 · Agenter og arbejdsgange
 - Niveau: 3
-- Læringsmål (én sætning): Brugeren kan dele en opgave, de selv gentager, op i trin, vælge det rette greb til hvert trin og sætte et kontrolpunkt.
+- Læringsmål (én sætning): Brugeren kan dele en opgave, de selv gentager, op i trin, vælge det rigtige greb til hvert trin og sætte et kontrolpunkt.
 - Rytme: standard
 - Plankrav: Ingen. Lektionen er uafhængig af værktøj.
 - Status: Bygger på `core-workflow-01`, som er planlagt i repoet, men ikke skrevet. Ny tekst.
@@ -179,10 +179,10 @@ Mål, grænser og et sted, hvor den spørger. Næste gang tegner du din egen arb
   Gør tre ting:
 
   - **Skriv trinnene ned.** Fra opgaven lander hos dig, til den er afleveret. Fire til syv trin er nok.
-  - **Vælg greb til hvert trin.** Se listen nedenfor.
+  - **Vælg et greb til hvert trin.** Se listen nedenfor.
   - **Sæt et kontrolpunkt.** Hvor ser du resultatet, før det går videre?
 
-  Seks greb at vælge imellem:
+  Du kan vælge mellem seks greb:
 
   - **Ingen AI.** Beslutninger, samtaler og alt, du ikke kan tjekke.
   - **Prompt.** Et udkast eller et svar, du skal bruge én gang.
@@ -191,7 +191,7 @@ Mål, grænser og et sted, hvor den spørger. Næste gang tegner du din egen arb
   - **Planlagt opgave.** Det, der skal ske på et fast tidspunkt.
   - **Agent.** Flere trin i træk, med grænser og godkendelse.
 
-  Et eksempel, ugens kundestatus: 1) Hent tallene: planlagt opgave. 2) Find afvigelser: prompt med vist beregning. 3) Vurdér, hvad der skal gøres: ingen AI. 4) Skriv statusmailen: skabelon. 5) Læs igennem og send: ingen AI. Kontrolpunktet ligger før trin 5.
+  Et eksempel, ugens kundestatus: 1) Hent tallene: planlagt opgave. 2) Find afvigelser: prompt, der viser beregningen. 3) Vurdér, hvad der skal gøres: ingen AI. 4) Skriv statusmailen: skabelon. 5) Læs igennem og send: ingen AI. Kontrolpunktet ligger før trin 5.
 
   Start med ét trin. Når det virker tre uger i træk, tager du det næste.
 - Video, titel: ingen

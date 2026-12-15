@@ -1,0 +1,229 @@
+{
+  "comment": "Quiz for Copilot module 1 (Understand Copilot), written by Claude on December 15, 2026, based on specifikationer/copilot.md. Tests why and when, not where the buttons are. To be reviewed by Nicholas.",
+  "lessons": {
+    "copilot-1-1": [
+      {
+        "question": "You've been talking to Copilot about a complaint, and now you need to write a weekly plan. What do you do?",
+        "options": [
+          "Keep writing in the chat about the complaint",
+          "Start a new chat",
+          "Delete the chat about the complaint first"
+        ],
+        "correctIndex": 1,
+        "explanation": "When the topic changes, start a new chat. That way, the old topic doesn't get mixed into the answer."
+      },
+      {
+        "question": "You need something Copilot wrote for you two weeks ago. Where do you look?",
+        "options": [
+          "In your chat history, where you can search for a word from the chat",
+          "In the settings",
+          "Nowhere, because old chats are deleted"
+        ],
+        "correctIndex": 0,
+        "explanation": "Your old chats are in your chat history. If you can't see the one you need, search for a word you know is in it."
+      },
+      {
+        "question": "Why do you pin a chat you use every week?",
+        "options": [
+          "So Copilot remembers it better",
+          "So it stays at the top and you don't have to look for it",
+          "So others can see it"
+        ],
+        "correctIndex": 1,
+        "explanation": "A pinned chat stays at the top. That saves you from looking for it when you use it often."
+      }
+    ],
+    "copilot-1-2": [
+      {
+        "question": "What is the most important difference between Copilot Chat and Copilot with a license?",
+        "options": [
+          "Only the one with a license can write and summarize",
+          "The one with a license can also find things in your emails, meetings and files",
+          "Copilot Chat only works on your phone"
+        ],
+        "correctIndex": 1,
+        "explanation": "Both can write, summarize and explain. With a license, Copilot can also find things in your emails, meetings, chats and files."
+      },
+      {
+        "question": "You're signed in to Copilot with your personal Microsoft account. Is that your work account?",
+        "options": [
+          "Yes, when you're at work",
+          "Yes, if you use it for work tasks",
+          "No, your work account is the one your company gave you"
+        ],
+        "correctIndex": 2,
+        "explanation": "A personal account isn't a work account, no matter where you are. For work, you use the account your company gave you."
+      },
+      {
+        "question": "Which of these three needs a license?",
+        "options": [
+          "Having Copilot summarize a file you attach yourself",
+          "Using Researcher for a task",
+          "Getting ideas for a subject line"
+        ],
+        "correctIndex": 1,
+        "explanation": "Researcher, Analyst, Cowork, Copilot in Teams meetings and scheduled tasks need a license. Copilot Chat can handle an attached file and a subject line."
+      }
+    ],
+    "copilot-1-3": [
+      {
+        "question": "Which file does Copilot read the worst?",
+        "options": [
+          "A Word document with plain text",
+          "A spreadsheet with clear headings",
+          "A scanned contract"
+        ],
+        "correctIndex": 2,
+        "explanation": "Scanned pages and messy spreadsheets are hard for Copilot. It reads text and spreadsheets with headings well."
+      },
+      {
+        "question": "Why do you ask Copilot to say where in the file the answer is?",
+        "options": [
+          "So you can look it up yourself and check the answer",
+          "So the answer gets longer",
+          "So Copilot remembers the file next time"
+        ],
+        "correctIndex": 0,
+        "explanation": "When you know where it says so, you can check the answer in the file in a moment."
+      },
+      {
+        "question": "You attached a contract yesterday. Today you start a new chat and ask about it. What do you do?",
+        "options": [
+          "Assume Copilot still has the contract",
+          "Attach the contract again in the new chat",
+          "Ask Copilot to find yesterday's chat"
+        ],
+        "correctIndex": 1,
+        "explanation": "Expect an attached file to belong to the chat you attached it in. In a new chat, give it the file again."
+      }
+    ],
+    "copilot-1-4": [
+      {
+        "question": "What is the difference between attaching a file and referring to it with a slash?",
+        "options": [
+          "When you attach, you fetch the file yourself. When you refer, Copilot finds it where it's stored",
+          "There is no difference",
+          "When you refer, Copilot can edit the file"
+        ],
+        "correctIndex": 0,
+        "explanation": "When you attach, you give Copilot a copy you fetched yourself. When you refer, Copilot finds the file where it's stored."
+      },
+      {
+        "question": "You type a slash, but a file from finance doesn't show up on the list. Why?",
+        "options": [
+          "Copilot has frozen",
+          "You don't have access to the file",
+          "The file is too large"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot only finds what you have access to yourself. If you don't have access, the file won't be on the list."
+      },
+      {
+        "question": "When is it best to refer to a file instead of attaching it?",
+        "options": [
+          "When the file is on your desktop",
+          "When the file is a scanned page",
+          "When the file gets updated, such as a budget"
+        ],
+        "correctIndex": 2,
+        "explanation": "When you refer to a file, Copilot uses the version that's there now. That matters for files that change."
+      }
+    ],
+    "copilot-1-5": [
+      {
+        "question": "What belongs in your custom instructions for Copilot?",
+        "options": [
+          "Your role and how you want the answer",
+          "The name of the customer you're working with today",
+          "Your company's entire employee handbook"
+        ],
+        "correctIndex": 0,
+        "explanation": "The instructions apply to all new chats. Write who you are and how Copilot should answer."
+      },
+      {
+        "question": "Why don't you write customer names in the instructions?",
+        "options": [
+          "Because Copilot can't read names",
+          "Because the instructions apply to all your chats, including the ones that aren't about that customer",
+          "Because the box only allows ten words"
+        ],
+        "correctIndex": 1,
+        "explanation": "The instructions come along in every new chat. Write names and things that only apply to one task in the chat."
+      },
+      {
+        "question": "You've saved your instructions. How do you see if they work?",
+        "options": [
+          "You ask Copilot if it has read them",
+          "You type them again in the chat you have open",
+          "You start a new chat and see if the answer sounds the way you asked"
+        ],
+        "correctIndex": 2,
+        "explanation": "The instructions apply to new chats. Start one, ask an ordinary question, and see if the answer follows them."
+      }
+    ],
+    "copilot-1-6": [
+      {
+        "question": "What is the difference between your custom instructions and what Copilot remembers?",
+        "options": [
+          "There is no difference",
+          "You write the instructions yourself. Copilot builds up what it remembers on its own",
+          "Only IT can see what Copilot remembers"
+        ],
+        "correctIndex": 1,
+        "explanation": "You decide every word in the instructions. Copilot saves what it remembers on its own while you work together."
+      },
+      {
+        "question": "Copilot answers as if you work in sales, but you work in customer service. What do you do?",
+        "options": [
+          "Find the detail in the list of what Copilot remembers, and delete it",
+          "Start a new chat and hope it goes away",
+          "Write in every chat that you don't work in sales"
+        ],
+        "correctIndex": 0,
+        "explanation": "Copilot has remembered something wrong. Delete the detail in the list, and it disappears from new chats."
+      },
+      {
+        "question": "You can't find the list of what Copilot remembers. What could be the reason?",
+        "options": [
+          "You have too many chats",
+          "You have written custom instructions",
+          "IT has turned off the feature"
+        ],
+        "correctIndex": 2,
+        "explanation": "The feature is on by default, but IT can turn it off. Ask IT if you can't find it."
+      }
+    ],
+    "copilot-1-7": [
+      {
+        "question": "What can Copilot access?",
+        "options": [
+          "All files in the company",
+          "The same things you have access to yourself",
+          "Only the files you've opened today"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot can access the same things you can and nothing more. If you can't open a file, Copilot can't use it either."
+      },
+      {
+        "question": "Why shouldn't you give your personal Copilot a work file?",
+        "options": [
+          "Because the data protection only applies to the work account",
+          "Because the personal Copilot can't read files",
+          "Because the personal Copilot is slower"
+        ],
+        "correctIndex": 0,
+        "explanation": "On your work account, your data stays within your company. That protection doesn't apply to the personal Copilot."
+      },
+      {
+        "question": "Who decides what you may share with Copilot on your work account?",
+        "options": [
+          "Microsoft",
+          "You",
+          "Your company, in your AI policy"
+        ],
+        "correctIndex": 2,
+        "explanation": "Data being protected doesn't mean everything is allowed. Your AI policy says what you may share."
+      }
+    ]
+  }
+}

@@ -2,7 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import { cx } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format, type Messages } from "@/lib/i18n";
 import { detectPii } from "@/lib/pii";
 import type { Concept } from "@/server/sandbox/events";
 import type { SandboxState } from "@/server/sandbox/reducer";
@@ -20,12 +21,11 @@ import type { IconName } from "@/components/ui/icons";
 // Work box, and the Planlagt, Bibliotek, Plugins | Skills and GPT'er pages in the main area. Nothing opens a new tab.
 // Look and feel come from Mindforward's tokens; the model is always called Øvemodel.
 
-const t = getMessages().sandbox;
-const c = t.chatShell;
+type ChatShell = Messages["sandbox"]["chatShell"];
 type Emit = (intent: Intent) => void;
 type Icon = LocalIconName | IconName;
 export type ChatMode = "chat" | "work";
-export type Effort = keyof typeof c.efforts;
+export type Effort = keyof ChatShell["efforts"];
 
 const row = (active: boolean) => cx("flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-body-sm transition-colors", active ? "bg-sunken text-ink" : "text-ink hover:bg-sunken/70");
 const darkButton = "inline-flex h-8 items-center gap-1.5 rounded-full bg-ink px-3.5 text-body-sm font-medium text-surface hover:opacity-90";
@@ -55,6 +55,8 @@ export function ChatSidebar({
   onReset: () => void;
   onSearch: () => void;
 }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const { open: exploreOpen, setOpen: setExploreOpen, ref: exploreRef } = usePopover();
   const primary = skin.nav.filter((n) => !SYSTEMS.includes(n.concept) && n.concept !== "ASSISTANTS");
   const gpts = skin.nav.find((n) => n.concept === "ASSISTANTS");
@@ -170,6 +172,8 @@ export function ChatSidebar({
 
 /** "Søg …" in a dialog over the page, with the recent chats. */
 export function SearchDialog({ conversations, activeConversation, onOpen, onClose }: { conversations: number; activeConversation: boolean; onOpen: () => void; onClose: () => void }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const [q, setQ] = useState("");
   const all = Array.from({ length: conversations }, (_, i) => conversations - i);
   const needle = q.trim().toLocaleLowerCase("da");
@@ -213,6 +217,8 @@ export function SearchDialog({ conversations, activeConversation, onOpen, onClos
 
 /** Chat | Work, centered at the top of the start screen. */
 export function ModeToggle({ mode, onMode }: { mode: ChatMode; onMode: (m: ChatMode) => void }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   return (
     <div role="group" aria-label={c.modeLabel} className="flex rounded-full bg-sunken p-0.5" data-testid="mode-toggle">
       {(["chat", "work"] as const).map((m) => (
@@ -226,6 +232,8 @@ export function ModeToggle({ mode, onMode }: { mode: ChatMode; onMode: (m: ChatM
 
 /** The effort button by send ("Mellem ▾" in Chat, "Øvemodel Maks ▾" in Work) and its menu. */
 export function EffortButton({ mode, effort, onEffort, emit }: { mode: ChatMode; effort: Effort; onEffort: (e: Effort) => void; emit: Emit }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const { open, setOpen, ref } = usePopover();
   const keys = Object.keys(c.efforts) as Effort[];
   return (
@@ -304,6 +312,8 @@ export function ChatMenu({
   onManagePlugins: () => void;
   emit: Emit;
 }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const m = c.menu;
   const item = (icon: Icon, label: { label: string; hint: string }, onClick: (() => void) | null, checked?: boolean) => (
     <button key={label.label} type="button" role={checked === undefined ? "menuitem" : "menuitemcheckbox"} aria-checked={checked} disabled={!onClick} title={onClick ? undefined : m.soon} className={cx(menuItem, "disabled:cursor-not-allowed disabled:opacity-50")} onClick={onClick ?? undefined}>
@@ -363,6 +373,8 @@ export function ChatMenu({
 
 /** Chat mode: suggestions as quiet rows under the composer. */
 export function ChatSuggestions({ setText }: { setText: (s: string) => void }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   return (
     <ul className="mt-4 flex flex-col gap-1" data-testid="chat-suggestions">
       {c.suggestions.map((s) => (
@@ -379,6 +391,8 @@ export function ChatSuggestions({ setText }: { setText: (s: string) => void }) {
 
 /** Work mode: the bar under the box (Vælg projekt · Filer · Plugins) and "Se, hvad Work kan". */
 export function WorkExtras({ setText, onFiles, onPlugins }: { setText: (s: string) => void; onFiles: () => void; onPlugins: () => void }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const w = c.work;
   const bar = "inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-caption text-ink-muted hover:bg-sunken hover:text-ink";
   return (
@@ -452,6 +466,8 @@ function SearchField({ value, onChange, label, testId }: { value: string; onChan
 
 /** Planlagt: ask for a scheduled task, pick when, or start from a recommended one. */
 export function PlannedView({ state, emit }: { state: SandboxState; emit: Emit }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const p = c.planned;
   const [text, setText] = useState("");
   const [weekday, setWeekday] = useState(1);
@@ -579,10 +595,12 @@ export function PlannedView({ state, emit }: { state: SandboxState; emit: Emit }
   );
 }
 
-type LibTab = keyof typeof c.library.tabs;
+type LibTab = keyof ChatShell["library"]["tabs"];
 
 /** Bibliotek: Nordlys' files as a library with Foreslået / Favoritter / Mapper / Billeder / Alle. */
 export function LibraryView({ files, emit, onOpenSheet }: { files: FileItem[]; emit: Emit; onOpenSheet: () => void }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const l = c.library;
   const [tab, setTab] = useState<LibTab>("suggested");
   const [q, setQ] = useState("");
@@ -707,6 +725,8 @@ export function LibraryView({ files, emit, onOpenSheet }: { files: FileItem[]; e
 
 /** Plugins: search, Installerede, Offentlige / Personlige and the directory sections, then Nordlys' industry ones. */
 export function PluginsView({ catalog, sections, state, emit, practice, sessionId }: { catalog: CatalogItem[]; sections: { title: string; ids: string[] }[]; state: SandboxState; emit: Emit; practice: PracticeView | null; sessionId: string }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const p = c.plugins;
   const [q, setQ] = useState("");
   const [scope, setScope] = useState<"public" | "personal">("public");
@@ -789,6 +809,8 @@ export function PluginsView({ catalog, sections, state, emit, practice, sessionI
 }
 
 function PluginRow({ item, state, onConnect, onEdit, onDisconnect }: { item: CatalogItem; state: SandboxState; onConnect: () => void; onEdit: () => void; onDisconnect: () => void }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const p = c.plugins;
   const linked = isLinked(state, item.id);
   const { open, setOpen, ref } = usePopover();
@@ -831,6 +853,8 @@ function PluginRow({ item, state, onConnect, onEdit, onDisconnect }: { item: Cat
 
 /** Skills: search, Installerede, a few suggested ones, and "Tilføj ▾". */
 export function SkillsView({ state, emit, onChat }: { state: SandboxState; emit: Emit; onChat: (text: string) => void }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   const s = c.skills;
   const [q, setQ] = useState("");
   const { open, setOpen, ref } = usePopover();
@@ -901,6 +925,8 @@ export function SkillsView({ state, emit, onChat }: { state: SandboxState; emit:
 
 /** Plugins | Skills at the top left of those two pages. */
 export function PluginTabs({ concept, onTab }: { concept: Concept; onTab: (to: "CONNECTORS" | "SKILLS") => void }) {
+  const t = useT().sandbox;
+  const c = t.chatShell;
   return (
     <div role="group" aria-label={t.terms.plugins} className="flex gap-1">
       {(["CONNECTORS", "SKILLS"] as const).map((k) => (

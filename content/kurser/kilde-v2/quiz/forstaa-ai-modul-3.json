@@ -1,0 +1,69 @@
+{
+  "comment": "Quiz til Forstå AI, modul 3. Genbrugt og forbedret fra kilde/quiz/forstaa-ai.json (9. december 2026), skrevet om 15. december 2026: spørgsmål om hvorfor og hvornår, forklaringer uden 'Lektionen siger'. Skal læses af Nicholas.",
+  "lessons": {
+    "forstaa-ai-3-1": [
+      {
+        "question": "AI skriver: \"Ifølge transportlovens § 14 skal I betale erstatning.\" Hvad gør du?",
+        "options": [
+          "Finder paragraffen selv. Kan du ikke finde den, bruger du den ikke.",
+          "Bruger den, fordi AI sjældent finder på love.",
+          "Beder AI bekræfte, at paragraffen findes, og bruger den så."
+        ],
+        "correctIndex": 0,
+        "explanation": "AI finder ofte på kilder som paragraffer og love, og den bekræfter gerne sine egne fejl. Find kilden selv."
+      },
+      {
+        "question": "AI har regnet en ordresum ud til dig. Hvad er det bedste næste skridt?",
+        "options": [
+          "Stoler på tallet, fordi computere regner rigtigt.",
+          "Regner efter, eller beder AI vise udregningen trin for trin.",
+          "Runder tallet af, så små fejl ikke betyder noget."
+        ],
+        "correctIndex": 1,
+        "explanation": "En sprogmodel regner, som den skriver. 14 kolli à 89 kr. kan blive til 1.146 kr., selvom det rigtige er 1.246 kr."
+      },
+      {
+        "question": "Hvilken linje i prompten får AI til at gætte sjældnere?",
+        "options": [
+          "\"Svar så kort og præcist som overhovedet muligt.\"",
+          "\"Vær helt sikker på dit svar, før du skriver det.\"",
+          "\"Skriv 'mangler', hvis oplysningen ikke findes.\""
+        ],
+        "correctIndex": 2,
+        "explanation": "Når AI må skrive \"mangler\", behøver den ikke fylde hullet ud. Så gætter den sjældnere, og du kan se, hvor du skal kigge."
+      }
+    ],
+    "forstaa-ai-3-2": [
+      {
+        "question": "Du beder AI tjekke sit eget udkast. Hvilken prompt virker bedst?",
+        "options": [
+          "\"Er det her godt nok til at sende til kunden?\"",
+          "\"Tjek udkastet mod disse fire krav, og citér hvert brud.\"",
+          "\"Ret alle de fejl, du kan finde i udkastet.\""
+        ],
+        "correctIndex": 1,
+        "explanation": "Uden krav svarer AI næsten altid ja. Giv den bestemte krav, og bed den citere det sted, der ikke er opfyldt."
+      },
+      {
+        "question": "AI har gennemgået dit tilbud og skriver, at alle priser er korrekte. Hvad gør du?",
+        "options": [
+          "Tjekker selv priserne mod prislisten, før du sender.",
+          "Sender tilbuddet, fordi AI har godkendt det.",
+          "Beder AI tjekke en gang til og sender så."
+        ],
+        "correctIndex": 0,
+        "explanation": "AI's gennemgang er en hjælp, ikke en godkendelse. Fakta og løfter tjekker du selv mod kilden, fordi det er dit navn, der står på."
+      },
+      {
+        "question": "Udkastet lover kunden en rabat, som ingen har besluttet. Hvilket punkt på tjeklisten fanger det?",
+        "options": [
+          "Tone.",
+          "Fortroligt.",
+          "Løfter."
+        ],
+        "correctIndex": 2,
+        "explanation": "Under \"Løfter\" tjekker du, om teksten lover noget, ingen har besluttet: rabat, frist eller erstatning."
+      }
+    ]
+  }
+}

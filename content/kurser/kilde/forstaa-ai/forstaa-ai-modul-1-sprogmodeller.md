@@ -32,7 +32,7 @@ Bemærk: Hver øvelse har tre ekstra felter, "Opgave, rollevariant", for salg, m
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Bag ChatGPT, Claude og Copilot ligger en sprogmodel. Den er trænet på enorme mængder tekst, og når du skriver til den, gætter den, hvilket ord der passer bedst som det næste. Ord for ord.
+- Tekst eller opsummering (maks. 300 ord): Bag ChatGPT, Claude og Copilot ligger en sprogmodel. Den er trænet på enorme mængder tekst. Når du skriver til den, gætter den, hvilket ord der passer bedst som det næste. Ord for ord.
 
   Den slår altså ikke op i en database. Den skriver det, der lyder rigtigt.
 
@@ -74,7 +74,7 @@ Bemærk: Hver øvelse har tre ekstra felter, "Opgave, rollevariant", for salg, m
 - Testeksempel, svag besvarelse: Stiller ét spørgsmål og skriver: "Svaret var fint."
 
 ## Miwas afrunding
-Nu ved du, hvorfor et svar kan lyde rigtigt og være forkert, og næste gang finder du de opgaver, hvor det ikke gør noget.
+Nu ved du, hvorfor et svar kan lyde rigtigt og alligevel være forkert. Næste gang finder du de opgaver, hvor det ikke gør noget.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Intet om knapper. Hvis værktøjerne begynder at søge på nettet som standard, skal afsnittet om "kun modellen" skrives om.
@@ -104,7 +104,7 @@ Nu ved du, hvorfor et svar kan lyde rigtigt og være forkert, og næste gang fin
 
   - **Kan du tjekke svaret?** Et udkast til en mail kan du læse igennem på et minut. En juridisk vurdering kan du ikke tjekke, hvis du ikke selv er jurist.
   - **Hvad koster en fejl?** En kedelig emnelinje koster ingenting. Et forkert beløb i et tilbud koster penge og tillid.
-  - **Har AI det, opgaven kræver?** Den kan skrive om logistik i almindelighed. Den kender ikke jeres kunde, medmindre du fortæller den om kunden.
+  - **Har AI det, opgaven kræver?** Den kan skrive om logistik generelt. Den kender ikke jeres kunde, medmindre du fortæller den om kunden.
 
   Svarene giver tre slags opgaver:
 
@@ -122,7 +122,7 @@ Nu ved du, hvorfor et svar kan lyde rigtigt og være forkert, og næste gang fin
 - Opgave, egen opgave (med pladsholdere): Her er tre opgaver fra en arbejdsuge. Vælg den, AI skal have først, og skriv én sætning om hvorfor. Skriv så, hvilken af dine egne opgaver, {opgave_1}, {opgave_2} eller {opgave_3}, der ligner den mest.
 - Opgave, egen opgave (fallback): Her er tre opgaver fra en arbejdsuge. Vælg den, AI skal have først, og skriv én sætning om hvorfor. Skriv så én opgave fra din egen uge, der ligner den.
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Her er tre opgaver fra Kim Lunds uge hos Nordlys Logistik. Vælg den, AI skal have først, og skriv én sætning om hvorfor.
-- Opgave, rollevariant salg: Samme materiale. Opgaverne er i forvejen fra salg og kundekontakt.
+- Opgave, rollevariant salg: Samme materiale. Opgaverne handler allerede om salg og kundekontakt.
 - Opgave, rollevariant marketing: A: Skriv ti forslag til emnelinjer til nyhedsbrevet. B: Afgør, om et kundecitat må bruges i en annonce. C: Beslut, hvilken af to kampagner der skal have hele budgettet.
 - Opgave, rollevariant økonomi: A: Skriv en forklaring i almindeligt sprog på en afvigelse, du selv har regnet ud. B: Afgør, om en udgift er fradragsberettiget. C: Godkend en kreditnota til en kunde.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): A: Skriv et udkast til svar på en klage over tre forsinkede leverancer, ud fra de fakta, du selv giver. B: Afgør, om kunden skal have kompensation. C: Vurdér, om en klausul i kontrakten kan holde i retten.
@@ -164,13 +164,13 @@ Godt valgt. Næste gang ser du, hvilket værktøj der passer til dig og din arbe
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): De tre værktøjer kan det samme i grundtræk: skrive, opsummere, analysere filer, søge på nettet og løse opgaver i flere trin. Forskellen i kvalitet skifter fra måned til måned. Vælg derfor ikke efter, hvem der er bedst i dag.
+- Tekst eller opsummering (maks. 300 ord): De tre værktøjer kan stort set det samme: skrive, opsummere, analysere filer, søge på nettet og løse opgaver i flere trin. Forskellen i kvalitet skifter fra måned til måned. Vælg derfor ikke efter, hvem der er bedst i dag.
 
   Tjek tre ting:
 
   - **Hvad har jeres virksomhed godkendt?** Det er det vigtigste. Arbejdsdata hører kun hjemme i det værktøj, virksomheden har en aftale om. Står det ikke i jeres AI-politik, så spørg din leder eller IT.
   - **Hvor ligger dine filer og mails?** Arbejder I i Word, Excel, Outlook og Teams, sidder Copilot allerede dér. ChatGPT og Claude kan forbindes til mail, kalender og filer, men det skal sættes op.
-  - **Hvad skal du mest bruge det til?** Det meste kan alle tre. Se i forløbet for hvert værktøj, hvad det er særlig godt til.
+  - **Hvad skal du mest bruge det til?** Det meste kan alle tre. Se i hvert værktøjs forløb, hvad det er særlig godt til.
 
   En privat konto er ikke en arbejdskonto. Med en privat konto gælder dine egne indstillinger, og virksomheden har ingen aftale med leverandøren om jeres data. Med en arbejdskonto har virksomheden aftalen, og IT bestemmer indstillingerne. Kundedata og fortrolige tal hører kun hjemme på arbejdskontoen.
 
@@ -194,7 +194,7 @@ Godt valgt. Næste gang ser du, hvilket værktøj der passer til dig og din arbe
   3. id: egen_arbejdsplads | beskrivelse: Nævner arbejdspladsens godkendte værktøj eller hvem der skal spørges. (Gælder kun varianten med egen opgave.)
 - Hint 1: To af de tre bruger en privat konto til arbejdsdata.
 - Hint 2: Hvem begynder med at finde ud af, hvad de må?
-- Hint 3 (eksempel på god løsning): "B. Hun bruger det værktøj, virksomheden har godkendt, på arbejdskontoen, og dér hvor filerne ligger. Hos os er det ChatGPT, vi har fået. Jeg spørger min leder, om det gælder kundedata."
+- Hint 3 (eksempel på god løsning): "B. Hun bruger det værktøj, virksomheden har godkendt, på arbejdskontoen og der, hvor filerne ligger. Hos os er det ChatGPT, vi har fået. Jeg spørger min leder, om det gælder kundedata."
 - Facit (kun lette typer): B. A og C bruger private konti til arbejdsdata. At slette samtalen eller betale selv ændrer ikke på det.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "C, for hun bruger den bedste model."

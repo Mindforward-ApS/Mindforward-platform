@@ -2,16 +2,17 @@ import { Suspense } from "react";
 import { AuthCard, AuthMain } from "@/components/auth/auth-shell";
 import { DarkSubmit } from "@/components/ui/family-buttons";
 import { Notice } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { serverEnv } from "@/lib/env";
 import { verifyUnsubscribeToken } from "@/server/email/consent";
 import { unsubscribe } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // /afmeld?t=<HMAC token>: one button "Afmeld". GET shows the address only; the POST withdraws (WITHDRAWN + suppression).
 // Cream split screen like log ind (Marco 2026-12-12).
 
 async function Content({ searchParams }: { searchParams: Promise<{ t?: string; status?: string }> }) {
-  const t = getMessages().placement.unsubscribe;
+  const t = (await getT()).placement.unsubscribe;
   const sp = await searchParams;
   if (sp.status === "afmeldt") return <Notice tone="success">{t.done}</Notice>;
   if (sp.status === "fejl") return <Notice tone="error">{t.unavailable}</Notice>;
@@ -30,10 +31,10 @@ async function Content({ searchParams }: { searchParams: Promise<{ t?: string; s
   );
 }
 
-export default function UnsubscribePage(props: PageProps<"/afmeld">) {
+export default async function UnsubscribePage(props: PageProps<"/afmeld">) {
   return (
     <AuthMain>
-      <AuthCard title={getMessages().placement.unsubscribe.title}>
+      <AuthCard title={(await getT()).placement.unsubscribe.title}>
         <Suspense>
           <Content searchParams={props.searchParams as Promise<{ t?: string; status?: string }>} />
         </Suspense>

@@ -1,11 +1,12 @@
 import { z } from "zod";
-import { getMessages } from "@/lib/i18n";
+
 import { gateway, GatewayError } from "@/server/ai/gateway";
 import { AuthzError, requireActiveMembership } from "@/server/auth/authz";
 import { DemoError, prepareDemoRun } from "@/server/connectors/demo";
 import { demoTestRunner } from "@/server/connectors/test-runner";
 import { db } from "@/server/db";
 import { logger } from "@/server/observability/logger";
+import { getT } from "@/server/i18n/locale";
 
 // POST /api/connectors/demo/{demoId} — "Prøv den": streams a demo answer on fictional data as Server-Sent Events.
 // Gating errors (login, plan, rate limit, prompt, PII, budget) are JSON responses before the stream opens.
@@ -19,7 +20,7 @@ const sse = (event: string, data: unknown) => `event: ${event}\ndata: ${JSON.str
 const json = (body: unknown, status: number, headers: Record<string, string> = {}) => Response.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
 export async function POST(req: Request, ctx: RouteContext<"/api/connectors/demo/[demoId]">) {
-  const t = getMessages().profile.demo.errors;
+  const t = (await getT()).profile.demo.errors;
   try {
     // Active membership of the session's org (deactivated members are refused).
     const auth = await requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]);

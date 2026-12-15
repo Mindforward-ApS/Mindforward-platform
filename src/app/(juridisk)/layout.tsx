@@ -3,17 +3,18 @@ import { SiteFooter } from "@/components/legal/site-footer";
 import { AppFrame } from "@/components/shell/app-sidebar";
 import { SiteLogo } from "@/components/ui/brand";
 import { SITE_URL } from "@/lib/config/site";
-import { getMessages } from "@/lib/i18n";
+
 import { getAuthContext } from "@/server/auth/authz";
+import { getT } from "@/server/i18n/locale";
 
 // Legal pages (Marco 2026-12-01: "hvor er sidebaren og topbaren?"): signed in, they open inside the platform with the
 // sidebar and top bar like every other page; not signed in, a clean cream page with the plain "Mindforward" word
 // mark at the top and the legal footer (Marco 2026-12-12: no old header or brain logo). Long documents may scroll.
-function Public({ children }: { children: ReactNode }) {
+async function Public({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col bg-web-bg font-site text-web-ink">
       <header className="mx-auto w-full max-w-[920px] px-4 pt-6 sm:px-6 sm:pt-8">
-        <a href={SITE_URL} className="inline-flex rounded-[8px]" aria-label={getMessages().logoLabel}>
+        <a href={SITE_URL} className="inline-flex rounded-[8px]" aria-label={(await getT()).logoLabel}>
           <SiteLogo />
         </a>
       </header>

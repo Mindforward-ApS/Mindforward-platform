@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
-import { getMessages } from "@/lib/i18n";
+import { getT } from "@/server/i18n/locale";
 
-export const metadata: Metadata = { title: getMessages().placement.legal.pages.terms.title };
+export const metadata: Metadata = { title: (await getT()).placement.legal.pages.terms.title };
 
 export default function Page() {
   return <LegalPage page="terms" />;

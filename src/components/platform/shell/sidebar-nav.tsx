@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { usePathname } from "next/navigation";
+import { useT } from "@/components/i18n/I18nProvider";
 import {
   ArrowRightIcon,
   BookOpenIcon,
@@ -112,16 +113,17 @@ export function StaticNavList({ items, label }: { items: NavItem[]; label: strin
 // Bottom card in the sidebar (Marco 2026-11-30): your level and the way to the next one, in the sidebar's own style.
 export function PromoCard({ href }: { title?: string; body?: string; cta?: string; href: string }) {
   const pct = 62;
+  const t = useT().app.levelPromo;
   return (
     <div className="rounded-[10px] border-[0.5px] border-pf-white/45 p-4">
-      <div className="text-[0.6875rem] font-medium text-pf-white/60">Dit niveau</div>
-      <div className="mt-0.5 text-[1.125rem] font-bold leading-tight text-pf-white">Begynder</div>
+      <div className="text-[0.6875rem] font-medium text-pf-white/60">{t.yourLevel}</div>
+      <div className="mt-0.5 text-[1.125rem] font-bold leading-tight text-pf-white">{t.level}</div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-pf-white/10">
         <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }} />
       </div>
-      <div className="mt-1.5 text-[0.6875rem] text-pf-white/60">160 point til Øvet</div>
+      <div className="mt-1.5 text-[0.6875rem] text-pf-white/60">{t.toNext}</div>
       <Link href={href} className="mt-3 inline-flex items-center gap-1 text-[0.75rem] font-bold text-pf-white/75 hover:text-pf-white">
-        Se dine præstationer <ArrowRightIcon size={11} weight="bold" />
+        {t.cta} <ArrowRightIcon size={11} weight="bold" />
       </Link>
     </div>
   );

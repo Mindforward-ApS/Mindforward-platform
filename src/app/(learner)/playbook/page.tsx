@@ -6,8 +6,11 @@ import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { alleIndhold, iVaerktoej, medEksempler, minMaalgruppe, tilMig, type IndholdItem } from "@/server/playbook/indhold";
+import { getT } from "@/server/i18n/locale";
 
-export const metadata: Metadata = { title: "Playbook" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT()).pages.meta.playbook };
+}
 
 // Playbook (Marco 2026-12-02/12): prompts, skills, connectors, AI news, GitHub and YouTube, tailored to the user's
 // branche and stilling and to the tool picked in the onboarding (content/playbook/*.json).

@@ -5,8 +5,11 @@ import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { getBadgeCollection, getXpSummary } from "@/server/gamification/collection";
+import { getT } from "@/server/i18n/locale";
 
-export const metadata: Metadata = { title: "Badges" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT()).app.badgePage.title };
+}
 
 // The badge collection (gamification v1, spec 5.4), reached from Præstationer and the badge counter.
 async function Content() {

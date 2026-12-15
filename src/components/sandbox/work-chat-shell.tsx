@@ -3,7 +3,8 @@
 import { useState, type ReactNode } from "react";
 import type { IconName } from "@/components/ui/icons";
 import { cx } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format, type Messages } from "@/lib/i18n";
 import type { Concept } from "@/server/sandbox/events";
 import type { SandboxState } from "@/server/sandbox/reducer";
 import type { NavId, SkinConfig } from "@/server/sandbox/skin-schema";
@@ -16,13 +17,12 @@ import { menuBox, menuItem, Switch, usePopover } from "./workpane-shell";
 // Chats and the user; the app launcher at the top; "Arbejds-IQ" and "Automatisk" over the start screen; Agenter,
 // Notesbøger, Søg and Bibliotek in the main area; Kollega with Automatiseringer and Tilpas. Nothing opens a new tab.
 
-const t = getMessages().sandbox;
-const w = t.workShell;
+type WorkShell = Messages["sandbox"]["workShell"];
 type Emit = (intent: Intent) => void;
 type Icon = LocalIconName | IconName;
 export type SidebarMode = "chat" | "cowork";
-export type ModelMode = keyof typeof w.models;
-export type Agent = (typeof w.builtInAgents)[number];
+export type ModelMode = keyof WorkShell["models"];
+export type Agent = WorkShell["builtInAgents"][number];
 
 const row = (active: boolean) => cx("flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-body-sm transition-colors", active ? "bg-surface text-ink shadow-xs ring-1 ring-line" : "text-ink hover:bg-surface/70");
 const iconButton = "grid size-8 place-items-center rounded-lg text-ink-muted hover:bg-sunken hover:text-ink";
@@ -60,6 +60,8 @@ export function WorkSidebar({
   onAgent: (a: Agent) => void;
   onReset: () => void;
 }) {
+  const t = useT().sandbox;
+  const w = t.workShell;
   const { open: appsOpen, setOpen: setAppsOpen, ref: appsRef } = usePopover();
   const { open: gearOpen, setOpen: setGearOpen, ref: gearRef } = usePopover();
   const [agentsOpen, setAgentsOpen] = useState(true);
@@ -220,6 +222,8 @@ export function WorkSidebar({
 
 /** "Arbejds-IQ" and "Automatisk ▾" on the left, protection and new chat on the right. */
 export function WorkTopBar({ workIq, onWorkIq, model, onModel, onNewChat, emit }: { workIq: boolean; onWorkIq: (on: boolean) => void; model: ModelMode; onModel: (m: ModelMode) => void; onNewChat: () => void; emit: Emit }) {
+  const t = useT().sandbox;
+  const w = t.workShell;
   const { open, setOpen, ref } = usePopover();
   return (
     <div className="flex h-12 shrink-0 items-center gap-1.5 px-4" data-testid="work-topbar">
@@ -296,6 +300,8 @@ export function WorkMenu({
   onManage: () => void;
   emit: Emit;
 }) {
+  const t = useT().sandbox;
+  const w = t.workShell;
   const m = w.menu;
   const attach = () => {
     openPicker();
@@ -356,6 +362,8 @@ export function WorkMenu({
 
 /** Prompt chips under the composer: Foreslået ▾ · Lær … · Forbered … · ⋯ (Chat), task starters (Kollega). */
 export function WorkChips({ mode, setText }: { mode: SidebarMode; setText: (s: string) => void }) {
+  const t = useT().sandbox;
+  const w = t.workShell;
   const { open, setOpen, ref } = usePopover();
   const chip = "inline-flex h-8 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-caption text-ink hover:bg-sunken";
   if (mode === "cowork")
@@ -449,6 +457,8 @@ function Tabs<K extends string>({ value, onChange, items, label }: { value: K; o
 }
 
 function Detail({ title, meta, body, onBack }: { title: string; meta?: string; body: string; onBack: () => void }) {
+  const t = useT().sandbox;
+  const w = t.workShell;
   return (
     <div className="flex flex-col gap-3">
       <button type="button" onClick={onBack} className="inline-flex items-center gap-1 self-start text-body-sm text-ink-muted hover:text-ink">
@@ -466,6 +476,8 @@ type Hit = { kind: "mail" | "meetings" | "files" | "people"; id: string; title: 
 
 /** Søg: one box over Nordlys' mails, meetings, files and customers, with Alle / Mails / Møder / Filer / Personer. */
 export function WorkSearch({ mail, calendar, files, crm, emit }: { mail: MailItem[]; calendar: CalendarItem[]; files: FileItem[]; crm: CustomerItem[]; emit: Emit }) {
+  const t = useT().sandbox;
+  const w = t.workShell;
   const s = w.search;
   const [q, setQ] = useState("");
   const [tab, setTab] = useState<keyof typeof s.tabs>("all");
@@ -533,6 +545,8 @@ export function WorkSearch({ mail, calendar, files, crm, emit }: { mail: MailIte
 
 /** Bibliotek: Nordlys' files as a list (name, type) with Alle / Dokumenter / Regneark / Sider / Billeder. */
 export function WorkLibrary({ files, emit, onOpenSheet }: { files: FileItem[]; emit: Emit; onOpenSheet: () => void }) {
+  const t = useT().sandbox;
+  const w = t.workShell;
   const l = w.library;
   const [tab, setTab] = useState<keyof typeof l.tabs>("all");
   const [q, setQ] = useState("");
@@ -577,10 +591,12 @@ export function WorkLibrary({ files, emit, onOpenSheet }: { files: FileItem[]; e
   );
 }
 
-type AgentCategory = keyof typeof w.agents.categories;
+type AgentCategory = keyof WorkShell["agents"]["categories"];
 
 /** Agenter: the store with categories on the left, search, cards with Tilføj / Åbn, and Opret agent. */
 export function AgentsStore({ state, emit, onOpen, builder }: { state: SandboxState; emit: Emit; onOpen: (a: Agent) => void; builder: ReactNode }) {
+  const t = useT().sandbox;
+  const w = t.workShell;
   const a = w.agents;
   const [cat, setCat] = useState<AgentCategory>("all");
   const [q, setQ] = useState("");
@@ -678,6 +694,8 @@ type RefKind = "files" | "meetings" | "mail";
 
 /** Notesbøger: collect files, meetings and mails as references and chat with them together. */
 export function NotebooksPage({ files, calendar, mail, onChat }: { files: FileItem[]; calendar: CalendarItem[]; mail: MailItem[]; onChat: (text: string) => void }) {
+  const t = useT().sandbox;
+  const w = t.workShell;
   const n = w.notebooks;
   const [books, setBooks] = useState<{ id: number; refs: string[] }[]>([]);
   const [creating, setCreating] = useState(false);

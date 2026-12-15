@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { lightButton } from "@/components/ui/family";
 import { Icon } from "@/components/ui/icons";
-import { getMessages } from "@/lib/i18n";
+import { getT } from "@/server/i18n/locale";
 
 // Help center presentation helpers (docs/08 § 5). Display only — search and content live in src/server/support/help.ts.
 
@@ -24,8 +24,8 @@ export function ArticleCard({ href, title, excerpt }: { href: string; title: str
   );
 }
 
-export function SupportCard() {
-  const t = getMessages().marketing.help;
+export async function SupportCard() {
+  const t = (await getT()).marketing.help;
   return (
     <section className="flex flex-col gap-3 rounded-[10px] border border-[#e6e6e9] bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
       <div className="flex flex-col gap-0.5">

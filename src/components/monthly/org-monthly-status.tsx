@@ -2,11 +2,12 @@ import { Avatar } from "@/components/ui/cards";
 import { Icon } from "@/components/ui/icons";
 import { Badge, Card, ProgressBar, Table, type Tone } from "@/components/ui/primitives";
 import type { IconName } from "@/components/ui/icons";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { requireOrgAdmin } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { monthRange } from "@/server/modules/monthly-clock";
 import { orgMonthlyStatus } from "@/server/modules/monthly-queries";
+import { getT } from "@/server/i18n/locale";
 
 // Self-contained server component for the customer admin dashboard (M7 mounts it on /virksomhed).
 // Authorizes itself (OWNER/ADMIN of this org) and shows status per employee — never prompt texts or answers.
@@ -23,7 +24,7 @@ const statusLook: Record<"PENDING" | "IN_PROGRESS" | "COMPLETED" | "NONE", { ton
 
 export async function OrgMonthlyStatus({ organizationId, month }: { organizationId: string; month?: string }) {
   await requireOrgAdmin(organizationId);
-  const t = getMessages().monthly.orgStatus;
+  const t = (await getT()).monthly.orgStatus;
   const status = await orgMonthlyStatus(db(), organizationId, { month });
   const label = monthFmt.format(monthRange(status.month).start);
 

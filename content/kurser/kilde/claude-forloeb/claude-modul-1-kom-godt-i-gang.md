@@ -61,7 +61,7 @@ Miwa stiller spørgsmålene ét ad gangen i chatten, og kun hvis brugeren ikke a
   - **Skrivefeltet.** Her skriver du. Med plusknappen lægger du filer og billeder ved. Du kan også tale i stedet for at skrive. TJEK: hvor mikrofonen sidder på web, computer og telefon.
   - **Samtalen.** Claude kan se alt, hvad I har skrevet i den samme samtale. Skal svaret justeres, skriver du videre. Skifter du emne, starter du en ny.
   - **Sidemenuen.** Her starter du en ny samtale og finder dine gamle samtaler og dine projekter. Et projekt samler samtaler og filer om det samme emne. Det kommer vi til i modul 4.
-  - **Artifacts.** Laver Claude noget, du skal bruge bagefter, fx et dokument, en tabel eller en lille side, åbner det ofte ved siden af samtalen. Så kan du rette i det uden at lede i chatten. TJEK: om artifacts har deres eget punkt i sidemenuen.
+  - **Artifacts.** Når Claude laver noget, du skal bruge bagefter, åbner det ofte ved siden af samtalen. Det kan fx være et dokument, en tabel eller en lille side. Så kan du rette i det uden at lede i chatten. TJEK: om artifacts har deres eget punkt i sidemenuen.
   - **Plugins-siden.** Her finder du skills og forbindelser til fx mail og kalender. Den vender vi tilbage til i modul 5.
 
   Claude findes i browseren på claude.ai, som app til computeren og som app til telefonen. Logger du ind med den samme konto, følger samtalerne med.
@@ -119,7 +119,7 @@ Nu ved du, hvor tingene ligger, og at du kan blive i samme samtale. Næste skrid
 - Type: video + opsummering
 - Tekst eller opsummering (maks. 300 ord): Claude findes som privat konto og som arbejdskonto. De ser næsten ens ud, men aftalen bagved er forskellig.
 
-  - **Privat konto.** Abonnementerne hedder Free, Pro, Max og Ultra. Du bestemmer selv, om dine samtaler må bruges til at forbedre Claude. Det lærer du at styre i Hold dine data ude af træningen.
+  - **Privat konto.** Abonnementerne hedder Free, Pro, Max og Ultra. Du bestemmer selv, om dine samtaler må bruges til at forbedre Claude. Det lærer du at styre i lektionen "Hold dine data ude af træningen".
   - **Arbejdskonto.** Abonnementerne hedder Team og Enterprise. Her bruger Anthropic som standard ikke jeres samtaler til træning, og en administrator hos jer bestemmer, hvad der er slået til.
 
   Free er nok til at komme i gang. Pro giver dig mere brug, flere modeller og flere funktioner, fx Research og Claude i Word og Excel. Max og Ultra er til dem, der bruger Claude rigtig meget. TJEK: hvad Ultra giver ud over Max.
@@ -145,7 +145,7 @@ Nu ved du, hvor tingene ligger, og at du kan blive i samme samtale. Næste skrid
 
   Har I ingen fælles løsning, kan du stadig bruge din egen konto til opgaver, hvor der ikke står noget fortroligt.
 
-  Er du i tvivl om, hvad I har, så spørg din leder eller IT. Det er et spørgsmål, de gerne vil have.
+  Er du i tvivl om, hvad I har, så spørg din leder eller IT. Det spørgsmål får de gerne.
 
 ## PRØV
 - Type: vælg den bedste
@@ -163,7 +163,7 @@ Nu ved du, hvor tingene ligger, og at du kan blive i samme samtale. Næste skrid
 - Hint 1: Teksten er næsten ens i alle tre. Se på, hvor de er sendt fra.
 - Hint 2: At kontoen er betalt, ændrer ikke, at den er privat. Hvor hører internt materiale hjemme, når I har en fælles løsning?
 - Hint 3 (eksempel på god løsning): "C. Notatet er internt, og vi har en fælles løsning, så det hører hjemme på arbejdskontoen. Mine tilbudsmails skriver jeg også dér."
-- Facit (kun lette typer): C. A er en privat konto, selv om den er betalt. B er bedre end A, fordi navnene er væk, men de interne tal står der stadig, og arbejdspladsen har en løsning, der er lavet til formålet.
+- Facit (kun lette typer): C. A er en privat konto, selv om den er betalt. B er bedre end A, fordi navnene er væk, men de interne tal står der stadig, og arbejdspladsen har en løsning, der er lavet til det.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "A, fordi Pro er bedre end Free."
 
@@ -221,7 +221,7 @@ Arbejdskontoen til arbejdet, så enkelt er det. Nu skal du se, hvilken model og 
   - C. "Gør denne sætning mere venlig: Vi kan ikke gøre mere ved sagen."
 - Kriterier:
   1. id: valg | beskrivelse: Vælger en prompt og siger tydeligt hvilken.
-  2. id: begrundelse | beskrivelse: Begrunder valget med opgavens art, fx at den kræver gennemgang af et langt dokument, afvejning eller flere trin.
+  2. id: begrundelse | beskrivelse: Begrunder valget med, hvad opgaven kræver, fx at læse et langt dokument, veje flere ting op mod hinanden eller tage flere trin.
 - Hint 1: Hvilken af de tre ville du selv bruge længst tid på?
 - Hint 2: To af dem kan en kollega svare på med det samme. Den tredje kræver, at man læser noget langt og vejer flere ting op mod hinanden.
 - Hint 3 (eksempel på god løsning): "B, fordi den skal læse en aftale og en klage og vurdere, hvor vi står svagt. Mine månedsrapporter kræver også et grundigt svar."
@@ -260,7 +260,7 @@ Hurtig til det enkle, stor og grundig til det svære. Nu sørger vi for, at det,
 - id: claude-1-4
 - Modul: 1 · Kom godt i gang
 - Niveau: 1
-- Læringsmål (én sætning): Brugeren kan slå træning fra på en privat konto, vælge en inkognito-chat, når en samtale ikke skal gemmes, og gøre en prompt klar til at blive sendt.
+- Læringsmål (én sætning): Brugeren kan slå træning fra på en privat konto, vælge en inkognito-chat, når en samtale ikke skal gemmes, og gøre en prompt klar, før den bliver sendt.
 - Rytme: standard
 - Plankrav hos Anthropic: Free
 - Status hos Anthropic: TJEK: hvad indstillingen hedder på dansk. Hvor længe en inkognito-chat opbevares: TJEK.
@@ -294,15 +294,15 @@ Hurtig til det enkle, stor og grundig til det svære. Nu sørger vi for, at det,
 - Opgave, egen opgave (med pladsholdere): Find en tekst, du har skrevet til {modtagere}, og som du gerne ville have hjælp til. Gør den klar til Claude: fjern navne og tal, og skriv, hvilken konto og hvilken slags chat du vil sende den fra.
 - Opgave, egen opgave (fallback): Find en tekst fra dit arbejde, som du gerne ville have hjælp til. Gør den klar til Claude: fjern navne og tal, og skriv, hvilken konto og hvilken slags chat du vil sende den fra.
 - Opgave, eksempel-case (Bølgegrøn Kaffe): En kollega hos Nordlys Logistik er ved at sende prompten herunder fra sin private Free-konto i en almindelig chat. Ret den, så den kan sendes, og skriv, hvor den skal sendes fra.
-- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Svag prompt (opdigtede oplysninger): "Skriv et svar til Mette Krogh fra Bølgegrøn Kaffe, mette.krogh@boelgegroen.example, tlf. 20 00 00 00. Hun klager over leverancen 12. november og truer med at opsige aftalen, som er på 480.000 kr. om året. Vi vil gerne tilbyde 15 % rabat i tre måneder."
+- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Svag prompt (opdigtede oplysninger): "Skriv et svar til Mette Krogh fra Bølgegrøn Kaffe, mette.krogh@boelgegroen.example, tlf. 20 00 00 00. Hun klager over leveringen 12. november og truer med at opsige aftalen, som er på 480.000 kr. om året. Vi vil gerne tilbyde 15 % rabat i tre måneder."
 - Kriterier:
   1. id: fjernet | beskrivelse: Har fjernet eller erstattet navne, kontaktoplysninger og fortrolige tal. | skal: ja
   2. id: sted | beskrivelse: Angiver, hvilken konto eller hvilken slags chat prompten skal sendes fra.
   3. id: brugbart | beskrivelse: Prompten indeholder stadig nok til, at svaret kan bruges uden større omskrivning.
-- Hint 1: Hvad i teksten peger på en bestemt person, eller afslører noget, en konkurrent ikke skal vide?
+- Hint 1: Hvad i teksten peger på en bestemt person eller afslører noget, en konkurrent ikke skal vide?
 - Hint 2: Du behøver ikke slette det hele. Skriv "kunden" i stedet for navnet og "en større aftale" i stedet for beløbet. Og husk, hvor den skal sendes fra.
-- Hint 3 (eksempel på god løsning): "Skriv et svar til en fast kunde, der klager over en forsinket leverance og overvejer at opsige en større årsaftale. Vi vil gerne tilbyde en tidsbegrænset rabat. Høflig og konkret tone, højst 150 ord. Jeg sender den fra arbejdskontoen. Havde vi ikke sådan en, ville jeg slå træning fra eller bruge en inkognito-chat."
-- Facit (kun lette typer): Navn, mail, telefonnummer, aftalens beløb og rabatsatsen skal ud eller erstattes med neutrale ord. Kundens firmanavn bør også ud. Prompten skal sendes fra arbejdskontoen, hvis der er en, og ellers fra en konto med træning slået fra eller en inkognito-chat. Situationen (klage, forsinket leverance, ønske om at beholde kunden) skal blive stående.
+- Hint 3 (eksempel på god løsning): "Skriv et svar til en fast kunde, der klager over en forsinket levering og overvejer at opsige en større årsaftale. Vi vil gerne tilbyde en tidsbegrænset rabat. Høflig og konkret tone, højst 150 ord. Jeg sender den fra arbejdskontoen. Havde vi ikke sådan en, ville jeg slå træning fra eller bruge en inkognito-chat."
+- Facit (kun lette typer): Navn, mail, telefonnummer, aftalens beløb og rabatsatsen skal ud eller erstattes med neutrale ord. Kundens firmanavn bør også ud. Prompten skal sendes fra arbejdskontoen, hvis der er en, og ellers fra en konto med træning slået fra eller en inkognito-chat. Situationen (klage, forsinket levering, ønske om at beholde kunden) skal blive stående.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Skriv et svar til Mette fra Bølgegrøn Kaffe, der klager. Vi tilbyder 15 % rabat." Intet om, hvor den sendes fra.
 
@@ -354,12 +354,12 @@ Det er den vigtigste vane i hele modulet. Til sidst skal selve kontoen beskyttes
   Bemærk: Her vises en opsætning og ikke en prompt, fordi lektionen ikke handler om at prompte.
 - Kriterier:
   1. id: login_mail | beskrivelse: Nævner, at mailen, der bruges til login, er dårligt beskyttet: genbrugt adgangskode eller manglende totrinsbekræftelse.
-  2. id: flere_huller | beskrivelse: Nævner mindst ét hul mere: ikke logget ud på delt computer eller et delt link, der stadig virker.
+  2. id: flere_huller | beskrivelse: Nævner mindst ét hul mere: ikke logget ud på en fælles computer eller et delt link, der stadig virker.
   3. id: egen_handling | beskrivelse: Angiver én konkret ting, de vil gøre eller ændre på deres egen konto. (Gælder kun varianten med egen opgave.)
 - Hint 1: Tag de tre ting fra teksten én ad gangen. Hvilke har Kim styr på?
 - Hint 2: Se på, hvordan Kim logger ind, hvad der skete i mødelokalet, og hvem der stadig kan åbne samtalen om klagen.
 - Hint 3 (eksempel på god løsning): "Kims login-mail har en genbrugt adgangskode og ingen totrinsbekræftelse. Kim loggede ikke ud på den fælles computer, og linket til samtalen om klagen virker stadig. Jeg vil selv slå totrinsbekræftelse til på den mail, jeg logger ind med."
-- Facit (kun lette typer): Fire huller: genbrugt adgangskode på login-mailen, ingen totrinsbekræftelse på login-mailen, ikke logget ud på delt computer, delt link til en følsom samtale, der stadig virker.
+- Facit (kun lette typer): Fire huller: genbrugt adgangskode på login-mailen, ingen totrinsbekræftelse på login-mailen, ikke logget ud på en fælles computer, delt link til en følsom samtale, der stadig virker.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Kim skal have en bedre adgangskode."
 

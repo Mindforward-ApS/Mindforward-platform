@@ -2,10 +2,11 @@ import { Suspense } from "react";
 import { AuthCard, AuthMain } from "@/components/auth/auth-shell";
 import { DarkSubmit } from "@/components/ui/family-buttons";
 import { Notice } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+
 import { db } from "@/server/db";
 import { confirmationState } from "@/server/email/consent";
 import { confirmConsent } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // Double opt-in landing (docs/09 § 2). GET only shows state; consent turns CONFIRMED on the button click (POST),
 // so link scanners in mail clients cannot confirm on the user's behalf. Cream split screen like log ind (2026-12-12).
@@ -13,7 +14,7 @@ import { confirmConsent } from "./actions";
 const MESSAGE = { bekraeftet: "confirmed", udloebet: "expired", afmeldt: "withdrawn", ugyldig: "invalid" } as const;
 
 async function Content({ searchParams }: { searchParams: Promise<{ t?: string; status?: string }> }) {
-  const t = getMessages().placement.confirm;
+  const t = (await getT()).placement.confirm;
   const sp = await searchParams;
   if (sp.status && sp.status in MESSAGE) {
     const key = MESSAGE[sp.status as keyof typeof MESSAGE];
@@ -33,10 +34,10 @@ async function Content({ searchParams }: { searchParams: Promise<{ t?: string; s
   );
 }
 
-export default function ConfirmConsentPage(props: PageProps<"/samtykke/bekraeft">) {
+export default async function ConfirmConsentPage(props: PageProps<"/samtykke/bekraeft">) {
   return (
     <AuthMain>
-      <AuthCard title={getMessages().placement.confirm.title}>
+      <AuthCard title={(await getT()).placement.confirm.title}>
         <Suspense>
           <Content searchParams={props.searchParams as Promise<{ t?: string; status?: string }>} />
         </Suspense>

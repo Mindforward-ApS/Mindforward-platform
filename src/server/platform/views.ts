@@ -1,6 +1,8 @@
 import "server-only";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { COURSE_SLUGS, getCourseOverview, type CourseOverview, type Owner } from "@/server/courses/service";
+import { getT } from "@/server/i18n/locale";
+import { format } from "@/lib/i18n";
 
 // Read models for the approved platform screens (Oversigt, Mine kurser, Kursusbeviser), computed from greb's real
 // forløb data. Only the signed-in learner's own data in their active organization; nothing is compared with colleagues.
@@ -265,8 +267,9 @@ export async function todayActivity(db: PrismaClient, owner: Owner, now = new Da
       take: 6,
     }),
   ]);
+  const practice = (await getT()).app.todayPractice;
   const items: TodayItem[] = [
-    ...sessions.map((s) => ({ title: `Øvemiljø: ${toolName(s.track.displayName)}`, start: s.createdAt, end: s.lastActivityAt, href: "/sandkasse", kind: "practice" as const })),
+    ...sessions.map((s) => ({ title: format(practice, { tool: toolName(s.track.displayName) }), start: s.createdAt, end: s.lastActivityAt, href: "/sandkasse", kind: "practice" as const })),
     ...attempts.map((a) => ({ title: a.moduleVersion.title, start: a.startedAt, end: a.completedAt ?? a.updatedAt, href: `/modul/${a.moduleVersion.module.slug}`, kind: "task" as const })),
   ];
   return items.filter((i) => cphDay(i.end) === cphDay(now)).sort((a, b) => a.start.getTime() - b.start.getTime()).slice(0, 4);

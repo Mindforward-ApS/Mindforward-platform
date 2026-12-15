@@ -1,0 +1,101 @@
+{
+  "comment": "Draft quiz, written by Claude on December 15, 2026 from the lessons in kilde-v2/chatgpt and the specification. Tests why and when. To be reviewed by Nicholas.",
+  "lessons": {
+    "chatgpt-4-1": [
+      {
+        "question": "You share a chat with a link. What comes with it?",
+        "options": [
+          "Only the last answer",
+          "Everything in the chat, including what you wrote at the start",
+          "Only what you have selected"
+        ],
+        "correctIndex": 1,
+        "explanation": "Everything in the chat comes with it. Read it through the way the recipient will see it before you share."
+      },
+      {
+        "question": "What do you do first, before you create the link?",
+        "options": [
+          "Read the chat through and check who can open the link",
+          "Send the link to the whole department",
+          "Rename the chat"
+        ],
+        "correctIndex": 0,
+        "explanation": "Check what comes with it and who can see it. If the chat contains customer data, copy the answer instead."
+      },
+      {
+        "question": "Your colleague has seen the chat, and the link is no longer needed. What do you do?",
+        "options": [
+          "Nothing. The link expires on its own",
+          "Delete the chat and make it again",
+          "Delete the link"
+        ],
+        "correctIndex": 2,
+        "explanation": "When you delete the link, no one can open it, not even people it was forwarded to."
+      }
+    ],
+    "chatgpt-4-2": [
+      {
+        "question": "What's the difference between the two kinds of access to a shared project?",
+        "options": [
+          "One can edit the project, the other can only chat in it",
+          "One can see the files, the other can't",
+          "One applies today, the other applies always"
+        ],
+        "correctIndex": 0,
+        "explanation": "With edit access, people can change files and instructions. With chat access, they can only use the project."
+      },
+      {
+        "question": "What do you check first, before you share a project?",
+        "options": [
+          "That the project has a short name",
+          "That everyone you share with is allowed to see all the files",
+          "That you have had at least three chats in it"
+        ],
+        "correctIndex": 1,
+        "explanation": "Everyone with access can see the files. A file that not everyone is allowed to see doesn't belong in a shared project."
+      },
+      {
+        "question": "A colleague deletes a file in the shared project. What happens?",
+        "options": [
+          "The file is gone for everyone",
+          "The file is gone only for that colleague",
+          "The file comes back the next day"
+        ],
+        "correctIndex": 0,
+        "explanation": "The files are shared. That's why you let most people only chat, so one person keeps track of the files."
+      }
+    ],
+    "chatgpt-4-3": [
+      {
+        "question": "What do you check before you share a skill?",
+        "options": [
+          "That it has a short name",
+          "That it contains no customer names or confidential numbers",
+          "That it was made within the last week"
+        ],
+        "correctIndex": 1,
+        "explanation": "Many people use a shared skill, and they can see what it says. Customer names and confidential numbers don't belong there."
+      },
+      {
+        "question": "What do your colleagues need to know when they get your skill?",
+        "options": [
+          "How long it took to build",
+          "What it's for, what it needs, and what it can't do",
+          "Which steps it has, in the order you wrote them"
+        ],
+        "correctIndex": 1,
+        "explanation": "With the three lines, your colleagues can use the skill without asking you. Without them, it becomes a link nobody opens."
+      },
+      {
+        "question": "When do you add a skill to the workspace library instead of sharing it with specific colleagues?",
+        "options": [
+          "When everyone in the workspace should be able to find it",
+          "When it's only for you",
+          "When you're not sure it works"
+        ],
+        "correctIndex": 0,
+        "explanation": "In the library, everyone in the workspace can find it. If only your team needs it, share it with them."
+      }
+    ]
+  }
+}

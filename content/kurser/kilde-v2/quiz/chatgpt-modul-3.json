@@ -1,0 +1,229 @@
+{
+  "comment": "Udkast til quiz, skrevet af Claude 15. december 2026 ud fra lektionerne i kilde-v2/chatgpt og specifikationen. Tester hvorfor og hvornår. Skal læses af Nicholas.",
+  "lessons": {
+    "chatgpt-3-1": [
+      {
+        "question": "Hvilken del mangler oftest i en designbestilling?",
+        "options": [
+          "Formatet",
+          "Budskabet",
+          "Udtrykket"
+        ],
+        "correctIndex": 1,
+        "explanation": "Budskabet er den ene ting, modtageren skal huske. Det er den del, der oftest mangler, og uden den gætter ChatGPT."
+      },
+      {
+        "question": "Hvorfor skriver du tre ord om udtrykket i stedet for \"flot\"?",
+        "options": [
+          "Fordi alle vil have det flot, så ordet siger ikke noget",
+          "Fordi ChatGPT ikke forstår ordet flot",
+          "Fordi tre ord gør bestillingen kortere"
+        ],
+        "correctIndex": 0,
+        "explanation": "\"Flot\" passer på alt. Tre konkrete ord som roligt, præcist og nordisk giver ChatGPT en retning."
+      },
+      {
+        "question": "Du skal bede ChatGPT om en one-pager til nye kunder. Hvad skriver du først?",
+        "options": [
+          "Hvilke farver og skrifttyper det skal have",
+          "Hvad modtageren skal gøre, når de har læst det",
+          "Hvor mange ord det højst må fylde"
+        ],
+        "correctIndex": 1,
+        "explanation": "Formålet styrer resten. Ved du, at kunden skal booke et møde, kan ChatGPT bygge hele siden op om det."
+      }
+    ],
+    "chatgpt-3-2": [
+      {
+        "question": "Hvorfor virker en referencefil ofte bedre end en beskrivelse af stilen?",
+        "options": [
+          "Fordi ChatGPT ikke kan læse lange beskrivelser",
+          "Fordi en stil er svær at beskrive med ord, men let at vise",
+          "Fordi en reference altid giver et pænere resultat"
+        ],
+        "correctIndex": 1,
+        "explanation": "Det er svært at sætte ord på en stil. Når du viser en fil, kan ChatGPT se den."
+      },
+      {
+        "question": "Hvilke to ting siger du, når du giver ChatGPT en reference?",
+        "options": [
+          "Hvad den skal beholde, og hvad den skal skifte ud",
+          "Hvem der har lavet filen, og hvornår",
+          "Hvor stor filen er, og hvilket format den har"
+        ],
+        "correctIndex": 0,
+        "explanation": "Siger du ikke, hvad der skal beholdes, og hvad der skal skiftes ud, gætter ChatGPT. Måske kopierer den den gamle tekst med."
+      },
+      {
+        "question": "Hvilken fil bruger du ikke som reference?",
+        "options": [
+          "Et gammelt one-pager, I selv har lavet",
+          "Jeres eget slidesæt fra sidste år",
+          "En brochure fra en konkurrent"
+        ],
+        "correctIndex": 2,
+        "explanation": "Brug noget, I selv har lavet og er glade for. Andres design må du ikke efterligne."
+      }
+    ],
+    "chatgpt-3-3": [
+      {
+        "question": "Hvad er forskellen på en reference og en skabelon?",
+        "options": [
+          "En reference er til én opgave, en skabelon gemmer du og bruger igen",
+          "En reference er et billede, en skabelon er et dokument",
+          "Der er ingen forskel, det er to navne for det samme"
+        ],
+        "correctIndex": 0,
+        "explanation": "En reference viser du til én opgave. En skabelon gemmer du, så CVI'en følger med hver gang."
+      },
+      {
+        "question": "Hvem bør vælge den fil, der bliver gemt som skabelon?",
+        "options": [
+          "Den, der skal bruge skabelonen først",
+          "En, der kender jeres CVI",
+          "Den nyeste medarbejder, fordi de ser med friske øjne"
+        ],
+        "correctIndex": 1,
+        "explanation": "En, der kender CVI'en, ved, hvilken fil der har det rigtige logo, de rigtige farver og den rigtige skrifttype."
+      },
+      {
+        "question": "Du har lavet en præsentation i skabelonen. Hvad tjekker du, før du deler den?",
+        "options": [
+          "At den har mindst fem slides",
+          "At logoet er det rigtige, at farverne passer, og at skrifttypen er jeres",
+          "At ChatGPT har skrevet sit navn på forsiden"
+        ],
+        "correctIndex": 1,
+        "explanation": "Også en skabelon kan give fejl. Tjek logo, farver og skrifttype hver gang."
+      }
+    ],
+    "chatgpt-3-4": [
+      {
+        "question": "Du skal bruge tre billeder til samme materiale. Hvordan får du dem til at hænge sammen?",
+        "options": [
+          "Du bestiller dem i samme samtale",
+          "Du bruger den samme stilbeskrivelse ordret til alle tre",
+          "Du beder ChatGPT gøre dem ens"
+        ],
+        "correctIndex": 1,
+        "explanation": "En fælles stilbeskrivelse, brugt ordret, giver samme stil, lys og format på alle billederne."
+      },
+      {
+        "question": "Himlen i et billede er for blå. Hvad skriver du?",
+        "options": [
+          "\"Lav billedet igen, men bedre\"",
+          "\"Gør himlen grå. Behold resten, som det er\"",
+          "\"Prøv en helt anden stil\""
+        ],
+        "correctIndex": 1,
+        "explanation": "Ret ét sted ad gangen, og sig, hvad der skal blive. Så laver ChatGPT ikke det om, der var godt."
+      },
+      {
+        "question": "Hvorfor lader du ikke ChatGPT tegne jeres logo i billedet?",
+        "options": [
+          "Fordi den tegner det om, så det ikke længere er jeres logo",
+          "Fordi logoer gør billedet for stort",
+          "Fordi ChatGPT ikke kan lave tekst i billeder"
+        ],
+        "correctIndex": 0,
+        "explanation": "ChatGPT tegner logoet om. Sæt det rigtige logo på bagefter."
+      }
+    ],
+    "chatgpt-3-5": [
+      {
+        "question": "Hvad beder du om først, når ChatGPT skal lave en præsentation?",
+        "options": [
+          "Alle slides på én gang, så du kan rette bagefter",
+          "En disposition med én linje pr. slide",
+          "Et billede til forsiden"
+        ],
+        "correctIndex": 1,
+        "explanation": "Det er lettere at flytte en linje end en færdig slide. Godkend dispositionen, før der bliver lavet slides."
+      },
+      {
+        "question": "Hvilken slideoverskrift er bedst?",
+        "options": [
+          "Levering",
+          "Om levering og fragt",
+          "Ordrer før kl. 14 bliver sendt samme dag"
+        ],
+        "correctIndex": 2,
+        "explanation": "En god overskrift er et budskab. Læser man kun overskrifterne, skal man forstå hele præsentationen."
+      },
+      {
+        "question": "Præsentationen er færdig og ser pæn ud. Hvad gør du, før du viser den?",
+        "options": [
+          "Tjekker tal og navne mod kilden",
+          "Beder ChatGPT gøre den endnu pænere",
+          "Sender den, fordi den ser rigtig ud"
+        ],
+        "correctIndex": 0,
+        "explanation": "En pæn slide kan godt vise et forkert tal. Hold mindst ét tal op mod filen."
+      }
+    ],
+    "chatgpt-3-6": [
+      {
+        "question": "Hvad kigger du efter først, når du vurderer et udkast?",
+        "options": [
+          "Om farverne er pæne",
+          "Om du kan se budskabet på tre sekunder",
+          "Om der er luft omkring tingene"
+        ],
+        "correctIndex": 1,
+        "explanation": "Budskabet kommer først. Kan man ikke se det med det samme, hjælper det ikke, at resten er pænt."
+      },
+      {
+        "question": "Hvilken rettelse virker bedst?",
+        "options": [
+          "\"Det ser rodet ud\"",
+          "\"Gør det pænere og mere professionelt\"",
+          "\"Tre ting kæmper om opmærksomheden. Gør overskriften størst, og flyt prislisten ned\""
+        ],
+        "correctIndex": 2,
+        "explanation": "En god rettelse peger på et sted, siger, hvad der er galt, og hvorfor, og siger, hvad der skal ske."
+      },
+      {
+        "question": "Hvornår beder du ChatGPT om tre varianter?",
+        "options": [
+          "Når du ikke selv ved, hvad du vil have",
+          "Hver gang, for at få flere valg",
+          "Når udkastet næsten er færdigt"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ved du ikke, hvad du vil have, er det lettere at pege på den variant, der er tættest på."
+      }
+    ],
+    "chatgpt-3-7": [
+      {
+        "question": "Hvordan beskriver du bedst en side, ChatGPT skal bygge med Sites?",
+        "options": [
+          "Med et navn og tre ord om stilen",
+          "Skærm for skærm: hvad brugeren skal kunne",
+          "Med en liste over alle de farver, den skal have"
+        ],
+        "correctIndex": 1,
+        "explanation": "Når du beskriver, hvad brugeren skal kunne på hver skærm, kan ChatGPT bygge siden, så den virker."
+      },
+      {
+        "question": "Siden er bygget. Hvad gør du, før du udgiver den?",
+        "options": [
+          "Ser den privat og klikker rundt i den",
+          "Deler linket med alle, så de kan give feedback",
+          "Beder ChatGPT udgive den med det samme"
+        ],
+        "correctIndex": 0,
+        "explanation": "Se den privat først, ret det, der mangler, og udgiv kun, når du ved, hvem der kan se den."
+      },
+      {
+        "question": "Hvad må aldrig ligge på en side, du laver med Sites?",
+        "options": [
+          "Jeres priser fra prislisten",
+          "Persondata og fortrolige tal",
+          "Billeder af jeres lager"
+        ],
+        "correctIndex": 1,
+        "explanation": "En side kan blive set af flere, end du regner med. Persondata og fortrolige tal hører ikke hjemme på den."
+      }
+    ]
+  }
+}

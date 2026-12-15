@@ -4,6 +4,7 @@
 // with her face; same colours and buttons as the rest of the platform.
 import Image from "next/image";
 import { CheckIcon } from "@phosphor-icons/react";
+import { useT } from "@/components/i18n/I18nProvider";
 import type { Outcome } from "./indhold";
 
 export const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
@@ -39,10 +40,12 @@ export function SofiaCard({ children, title }: { children: React.ReactNode; titl
 }
 
 export function Steps({ phase, assessed }: { phase: Phase; assessed: boolean }) {
-  const steps = [["Se", phase !== "se"], ["Prøv", assessed || phase === "videre"], ["Feedback", phase === "videre"], ["Videre", false]] as const;
+  const t = useT().learn;
+  const n = t.old.steps;
+  const steps = [[n.se, phase !== "se"], [n.proev, assessed || phase === "videre"], [n.feedback, phase === "videre"], [n.videre, false]] as const;
   const at = phase === "se" ? 0 : phase === "videre" ? 3 : assessed ? 2 : 1;
   return (
-    <ol aria-label="Lektionens trin" className="flex items-center gap-1.5">
+    <ol aria-label={t.lesson.stepsAria} className="flex items-center gap-1.5">
       {steps.map(([t, done], i) => (
         <li key={t} className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold ${i === at ? "text-pf-white" : done ? "bg-pf-white text-heading" : "bg-pf-white/60 text-heading/45"}`} style={i === at ? { background: ORANGE } : undefined}>
           {done && i !== at && <CheckIcon size={12} weight="bold" className="text-heading" />}{t}

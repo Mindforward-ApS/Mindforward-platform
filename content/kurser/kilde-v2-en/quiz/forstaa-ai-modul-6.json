@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz for Understand AI, module 6. Reused and improved from kilde/quiz/forstaa-ai.json (December 9, 2026), rewritten December 15, 2026: questions about why and when, explanations without 'The lesson says'. Lesson 6.2 is new, and its three questions were written December 15, 2026. The old ids forstaa-6-2 and forstaa-6-3 are now forstaa-ai-6-3 and forstaa-ai-6-4. To be read by Nicholas.",
+  "lessons": {
+    "forstaa-ai-6-1": [
+      {
+        "question": "Every Monday you want an overview of last week's orders without doing anything yourself. What fits?",
+        "options": [
+          "An agent that makes its own plan.",
+          "A scheduled task.",
+          "A chat you open every Monday."
+        ],
+        "correctIndex": 1,
+        "explanation": "A scheduled task runs on its own at a set time. It is the lowest step that solves the task, and nothing is sent to others."
+      },
+      {
+        "question": "Why can an agent do more harm than a chat?",
+        "options": [
+          "It takes action on its own: it sends, saves and orders without waiting for you.",
+          "It writes worse texts than a chat.",
+          "It uses an older language model than a chat."
+        ],
+        "correctIndex": 0,
+        "explanation": "A chat that gets something wrong gives you a bad draft. An agent that gets something wrong has already sent the email."
+      },
+      {
+        "question": "An agent you started sends a wrong email to a customer. Who is responsible?",
+        "options": [
+          "The vendor of the AI tool.",
+          "Nobody, because the agent acted on its own.",
+          "You, because you started it."
+        ],
+        "correctIndex": 2,
+        "explanation": "The responsibility does not move to the agent. You started it, and you are left with the result."
+      }
+    ],
+    "forstaa-ai-6-2": [
+      {
+        "question": "When does it make sense to make a skill?",
+        "options": [
+          "When you have done the task the same way three times.",
+          "The first time you do a new kind of task.",
+          "When the task only needs to be done once."
+        ],
+        "correctIndex": 0,
+        "explanation": "A skill is a saved workflow. It only pays off when you know how the task should be done, the task comes back, and the result should look the same every time."
+      },
+      {
+        "question": "The whole team needs to reply to complaints in the same way. Why is a shared skill better than adding the rules to each employee's fixed instructions?",
+        "options": [
+          "Because fixed instructions only work in Copilot.",
+          "Because the skill applies to one kind of task, and everyone gets the same version.",
+          "Because a skill sends the replies to the customers on its own."
+        ],
+        "correctIndex": 1,
+        "explanation": "Fixed instructions apply to everything you do, and each employee gets their own version. A skill applies to one kind of task and can be shared. It does not send anything on its own."
+      },
+      {
+        "question": "You want to make a skill for complaint replies. What must not be in it?",
+        "options": [
+          "Which steps the reply should follow.",
+          "What the result should look like.",
+          "Customer names and other confidential information."
+        ],
+        "correctIndex": 2,
+        "explanation": "A skill may be shared with others. That is why it should describe the workflow and not contain customer names or anything else confidential."
+      }
+    ],
+    "forstaa-ai-6-3": [
+      {
+        "question": "Which task is the best fit for an agent?",
+        "options": [
+          "Replying to an angry customer's complaint about a late delivery.",
+          "Every week, finding new orders, comparing them with the inventory and saving an overview.",
+          "Writing a single email to a customer that you need today."
+        ],
+        "correctIndex": 1,
+        "explanation": "An agent makes sense for tasks with several steps that you can check and where a mistake is cheap. Complaints require judgment, and you can handle one email with a prompt."
+      },
+      {
+        "question": "You give an agent access to your email. What must go past you first?",
+        "options": [
+          "Nothing, if you have given it a clear goal and an end point.",
+          "Only emails to new customers it has not written to before.",
+          "Anything that is sent to others, costs money or cannot be undone."
+        ],
+        "correctIndex": 2,
+        "explanation": "Anything that cannot be called back must be approved by a human. A wrong email to 200 customers cannot be undone."
+      },
+      {
+        "question": "Why do you give a new agent as little access as possible?",
+        "options": [
+          "So a mistake can only affect what it has access to.",
+          "So it works faster.",
+          "So it uses less of your subscription."
+        ],
+        "correctIndex": 0,
+        "explanation": "The less access it has, the less a mistake can affect. Give read access before write access and one folder before the whole drive, and let it start with drafts."
+      }
+    ],
+    "forstaa-ai-6-4": [
+      {
+        "question": "You split \"the weekly customer status\" into steps. Which approach fits \"Decide what needs to be done\"?",
+        "options": [
+          "Agent.",
+          "No AI.",
+          "Scheduled task."
+        ],
+        "correctIndex": 1,
+        "explanation": "Decisions and anything you cannot check belong under \"No AI\". Deciding what needs to be done is your decision."
+      },
+      {
+        "question": "Where do you place the checkpoint in your workflow?",
+        "options": [
+          "Before the result moves on, for example before the email is sent.",
+          "At the very end, after the email has been sent.",
+          "Nowhere, if you use a template or a skill."
+        ],
+        "correctIndex": 0,
+        "explanation": "The checkpoint is where you look at the result before it moves on. After it is sent, it is too late, and a template can also produce mistakes."
+      },
+      {
+        "question": "You have mapped out a workflow with five steps. How do you get started?",
+        "options": [
+          "Automate all five steps at once, so you save the most time.",
+          "Build an agent that handles the whole task from start to finish.",
+          "Start with one step and take the next one when it works."
+        ],
+        "correctIndex": 2,
+        "explanation": "One step at a time makes it easy to see what goes wrong. When it has worked for three weeks in a row, you take the next one."
+      }
+    ]
+  }
+}

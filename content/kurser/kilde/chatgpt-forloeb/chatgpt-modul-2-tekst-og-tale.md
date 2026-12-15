@@ -45,7 +45,7 @@ Bemærk: 2.2 bør først udgives efter 11. december 2026, hvor OpenAI skifter st
 
   To ting, der sparer tid:
 
-  - **Stop efter tre rettelser.** Skal du rette mere end det, var udkastet forkert bestilt. Så er det hurtigere at begynde forfra med en bedre beskrivelse.
+  - **Stop efter tre rettelser.** Skal du rette mere end det, var bestillingen ikke god nok. Så er det hurtigere at begynde forfra med en bedre beskrivelse.
   - **Ret selv de små ting.** Du kan skrive direkte i blokken. Det er tit hurtigere at rette et ord end at forklare ChatGPT, hvilket ord der skal rettes.
 
   TJEK: om man kan markere et stykke tekst i blokken og bede om en ændring kun for det markerede, og om blokken gemmer tidligere versioner.
@@ -65,14 +65,14 @@ Bemærk: 2.2 bør først udgives efter 11. december 2026, hvor OpenAI skifter st
   3. id: bevar_resten | beskrivelse: Siger mindst én gang, hvad der skal blive, som det er.
   4. id: brugbart | beskrivelse: Den endelige tekst kan bruges uden større omskrivning.
 - Hint 1: Læs lige udkastet igennem. Hvor ville du selv rette først?
-- Hint 2: Peg på stedet, og sig, hvad der skal ske: "Gør indledningen kortere". Skriv også "behold resten".
-- Hint 3 (eksempel på god løsning): Første besked: "Skriv et svar til en fast kunde, der klager over en forsinket levering. Vi beklager, forklarer kort hvad der gik galt, og tilbyder en løsning. Høflig tone, højst 200 ord." Anden: "Gør første afsnit kortere, og behold resten uændret." Tredje: "Afsnittet om løsningen er for vagt. Skriv, at vi leverer næste ordre uden fragt."
+- Hint 2: Peg på stedet, og sig, hvad der skal ske: "Gør indledningen kortere." Skriv også "behold resten".
+- Hint 3 (eksempel på god løsning): Første besked: "Skriv et svar til en fast kunde, der klager over en forsinket levering. Vi beklager, forklarer kort, hvad der gik galt, og tilbyder en løsning. Høflig tone, højst 200 ord." Anden: "Gør første afsnit kortere, og behold resten uændret." Tredje: "Afsnittet om løsningen er for vagt. Skriv, at vi leverer næste ordre uden fragt."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Skriv et svar på en klage." Derefter: "Lav en ny version." Derefter: "Prøv igen."
 
 ## Miwas afrunding
-Du rettede i teksten i stedet for at slå plat og krone om en ny. Næste gang skal du tale til ChatGPT i stedet for at skrive.
+Du rettede i teksten i stedet for at satse på en helt ny. Næste gang skal du tale til ChatGPT i stedet for at skrive.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Skriveblokkens udseende og funktioner, fuldskærmseditoren. Arbejdsgangen med at rette ét sted ad gangen forælder ikke.
@@ -197,7 +197,7 @@ Der kan du se, hvad en lang besked gør. Næste gang lytter ChatGPT til et helt 
 
   Spørg ind, når noget er uklart: "Hvor i optagelsen blev det besluttet?" Kan den ikke pege på stedet, skal det ud.
 
-  Optag kun møder, hvor deltagerne ved det og har sagt ja. En optagelse af et kundemøde er fortroligt materiale og hører hjemme på arbejdskontoen. Det lærte du i Vælg den rigtige konto og Hold dine data ude af træningen.
+  Optag kun møder, hvor deltagerne ved det og har sagt ja. En optagelse af et kundemøde er fortroligt materiale og hører hjemme på arbejdskontoen. Det lærte du i lektionerne "Vælg den rigtige konto" og "Hold dine data ude af træningen".
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -212,8 +212,8 @@ Der kan du se, hvad en lang besked gør. Næste gang lytter ChatGPT til et helt 
   1. id: beslutninger_opgaver | beskrivelse: Nævner, at prompten skal bede om beslutninger og opgaver med ansvarlig og frist.
   2. id: modtager_format | beskrivelse: Nævner mindst én ting mere: hvem referatet er til, længde eller format.
 - Hint 1: Hvad leder du selv efter først i et referat?
-- Hint 2: Tænk på de tre spørgsmål fra teksten, og på hvem der skal læse referatet.
-- Hint 3 (eksempel på god løsning): "Der mangler, at den skal liste beslutninger og opgaver med ansvarlig og frist. Der mangler også, hvem referatet er til, og at det skal være kort."
+- Hint 2: Tænk på de tre ting fra teksten og på, hvem der skal læse referatet.
+- Hint 3 (eksempel på god løsning): "Der mangler, at referatet skal vise beslutninger og opgaver med ansvarlig og frist. Der mangler også, hvem referatet er til, og at det skal være kort."
 - Facit (kun lette typer): Prompten mangler: beslutninger, opgaver med ansvarlig og frist, modtager, og længde eller format. Det er også godt at bede ChatGPT markere det, den er i tvivl om.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Den skal være mere høflig."
@@ -229,7 +229,7 @@ Der kan du se, hvad en lang besked gør. Næste gang lytter ChatGPT til et helt 
   2. id: tjek | beskrivelse: Spørger ind til mindst én beslutning, et navn, et tal eller en frist i stedet for at tage første udkast for gode varer.
   3. id: brugbart | beskrivelse: Det endelige referat kan sendes uden større omskrivning.
 - Hint 1: Start med, hvem referatet er til, og hvad der skal stå i det.
-- Hint 2: Vælg én frist eller beslutning i udkastet, og spørg: "Hvor fremgår det?"
+- Hint 2: Vælg én frist eller beslutning i udkastet, og spørg: "Hvor står det?"
 - Hint 3 (eksempel på god løsning): Første besked: "Her er mine noter fra et kundemøde. Lav et referat til kunden og mit team: beslutninger først, derefter opgaver med ansvarlig og frist. Højst 150 ord. Markér det, du er i tvivl om." Anden besked: "Du skriver, at vi leverer en ny plan senest fredag. Hvor står det i noterne?" Tredje: "Det blev kun foreslået. Flyt det ned under åbne punkter."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3

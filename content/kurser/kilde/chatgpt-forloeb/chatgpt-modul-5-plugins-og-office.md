@@ -27,8 +27,8 @@ Bemærk: Modulet er det, der afhænger mest af øvemiljøet. 5.1 og 5.2 kræver 
 - Opdateret: 5. december 2026
 
 ## Miwas indledning
-- Med kontekst: Indtil nu har du selv båret tingene ind til ChatGPT. {fornavn}, nu får den lov til selv at kigge i din kalender, din mail og dine filer, og du bestemmer hvor meget.
-- Fallback: Indtil nu har du selv båret tingene ind til ChatGPT. Nu får den lov til selv at kigge i din kalender, din mail og dine filer, og du bestemmer hvor meget.
+- Med kontekst: Indtil nu har du selv båret tingene ind til ChatGPT. {fornavn}, nu får den lov til selv at kigge i din kalender, din mail og dine filer, og du bestemmer, hvor meget.
+- Fallback: Indtil nu har du selv båret tingene ind til ChatGPT. Nu får den lov til selv at kigge i din kalender, din mail og dine filer, og du bestemmer, hvor meget.
 
 ## SE
 - Type: tekst
@@ -37,7 +37,7 @@ Bemærk: Modulet er det, der afhænger mest af øvemiljøet. 5.1 og 5.2 kræver 
   Et plugin kan indeholde to ting:
 
   - **En app,** som giver adgang til programmet og dine data i det.
-  - **En skill,** som er en fast måde at løse en opgave på. Skills lærer du om i modulet Skills og egne agenter.
+  - **En skill,** som er en fast måde at løse en opgave på. Skills lærer du om i modulet "Skills og egne agenter".
 
   Når du forbinder, vælger du, hvad ChatGPT må:
 
@@ -48,7 +48,7 @@ Bemærk: Modulet er det, der afhænger mest af øvemiljøet. 5.1 og 5.2 kræver 
 
   Har du givet skriveadgang, så behold indstillingen, hvor ChatGPT spørger dig, før den gør noget. Det handler næste lektion om.
 
-  Plugins bygger på en fælles standard, så jeres IT-afdeling kan også koble jeres egne systemer på.
+  Plugins bygger på en fælles standard, så jeres IT-afdeling også kan koble jeres egne systemer på.
 
   På arbejdskontoen bestemmer en administrator, hvilke plugins der er tilladt. Kan du ikke se et plugin? Så er det slået fra hos jer. Spørg IT.
 - Video, titel: ingen
@@ -69,11 +69,11 @@ Bemærk: Modulet er det, der afhænger mest af øvemiljøet. 5.1 og 5.2 kræver 
 - Kriterier:
   1. id: valg | beskrivelse: Vælger en prompt og siger tydeligt hvilken.
   2. id: begrundelse | beskrivelse: Begrunder valget med, at opgaven passer til læseadgang, eller at de andre kræver, at ChatGPT ændrer noget.
-  3. id: egen_forbindelse | beskrivelse: Angiver et program og et adgangsniveau for deres egen brug. (Gælder kun varianten med egen opgave.)
+  3. id: egen_forbindelse | beskrivelse: Angiver et program og et adgangsniveau til eget brug. (Gælder kun varianten med egen opgave.)
 - Hint 1: Hvad må ChatGPT med læseadgang, og hvad må den ikke?
 - Hint 2: To af de tre beder den oprette, sende eller slette noget. Den tredje beder kun om at kigge.
 - Hint 3 (eksempel på god løsning): "B, fordi den kun kræver, at ChatGPT læser kalenderen, og den siger præcist, hvad jeg vil have tilbage. Jeg ville selv forbinde min mail med læseadgang først, så den kan finde gamle svar til kunder."
-- Facit (kun lette typer): B. A kræver skriveadgang og sender noget til en kunde som det første. C lader ChatGPT slette ud fra sit eget skøn, hvilket du ikke bør bede om, heller ikke med skriveadgang.
+- Facit (kun lette typer): B. A kræver skriveadgang og sender noget til en kunde som det første. C lader ChatGPT selv vælge, hvad der skal slettes. Det bør du ikke bede om, heller ikke med skriveadgang.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "A, fordi det er hurtigst."
 
@@ -91,7 +91,7 @@ Du lod den kigge først, og det er den rigtige rækkefølge. Næste gang får de
 - id: chatgpt-5-2
 - Modul: 5 · Plugins og Office
 - Niveau: 3
-- Læringsmål (én sætning): Brugeren kan få ChatGPT til at lave et udkast i et forbundet program, kontrollere det og først derefter godkende, at det sendes.
+- Læringsmål (én sætning): Brugeren kan få ChatGPT til at lave et udkast i et forbundet program, tjekke det og først derefter godkende, at det sendes.
 - Rytme: standard
 - Plankrav hos OpenAI: TJEK (om ChatGPT kan sende mail på gratisudgaven eller først fra Plus, er ikke tjekket)
 - Status hos OpenAI: Ikke tjekket i detaljer: TJEK.
@@ -99,8 +99,8 @@ Du lod den kigge først, og det er den rigtige rækkefølge. Næste gang får de
 - Opdateret: 5. december 2026
 
 ## Miwas indledning
-- Med kontekst: Du skriver ofte til {modtagere}, {fornavn}. Nu laver ChatGPT arbejdet helt til dørs, og du lærer de tre ting, du tjekker, før du siger ja.
-- Fallback: En sendt mail er sendt. Nu laver ChatGPT arbejdet helt til dørs, og du lærer de tre ting, du tjekker, før du siger ja.
+- Med kontekst: Du skriver ofte til {modtagere}, {fornavn}. Nu gør ChatGPT arbejdet helt færdigt, og du lærer de tre ting, du tjekker, før du siger ja.
+- Fallback: En sendt mail er sendt. Nu gør ChatGPT arbejdet helt færdigt, og du lærer de tre ting, du tjekker, før du siger ja.
 
 ## SE
 - Type: tekst
@@ -114,13 +114,13 @@ Du lod den kigge først, og det er den rigtige rækkefølge. Næste gang får de
 
   Tjek tre ting:
 
-  - **Hvem der får den.** Er det den rigtige person, og står der nogen på kopi, som ikke skal?
+  - **Hvem der får den.** Er det den rigtige person, og står der nogen på kopi, som ikke skal have den?
   - **Hvad den lover.** Lover mailen noget, du ikke kan holde? Er datoer og tal rigtige?
   - **Hvad der er vedhæftet.** Er det den rigtige fil?
 
   ChatGPT spørger dig som regel, før den sender. Stol ikke på det alene. Skriv det selv i prompten, så der ikke er tvivl.
 
-  Jo større konsekvens, jo mere skal du selv læse. En mødeindkaldelse til en kollega kan du godkende hurtigt. Et svar på en klage fra en vigtig kunde læser du, som om du selv havde skrevet det. Det er dit navn, der står under.
+  Jo større konsekvenser, jo grundigere skal du selv læse. En mødeindkaldelse til en kollega kan du godkende hurtigt. Et svar på en klage fra en vigtig kunde læser du, som om du selv havde skrevet det. Det er dit navn, der står under.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -132,9 +132,9 @@ Du lod den kigge først, og det er den rigtige rækkefølge. Næste gang får de
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Kim har fundet en mødetid med Bølgegrøn Kaffe. Få et udkast til invitationen uden at sende. Tjek modtager, indhold og vedhæftninger, ret mindst én ting, og skriv så, at du godkender.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Simuleret forbindelse til Nordlys' mail og kalender. Udkastet i øvemiljøet bør indeholde én indbygget fejl, fx en forkert dato eller en kollega på kopi, som ikke skal med. TJEK: om øvemiljøet har et godkendelsestrin, hvor intet sendes, før brugeren siger ja.
 - Kriterier:
-  1. id: udkast_foerst | beskrivelse: Beder udtrykkeligt om et udkast og om, at intet sendes før godkendelse.
+  1. id: udkast_foerst | beskrivelse: Beder tydeligt om et udkast og om, at intet bliver sendt før godkendelse.
   2. id: tjek | beskrivelse: Kommenterer mindst én af de tre ting: modtager, indhold eller vedhæftning.
-  3. id: rettelse | beskrivelse: Retter mindst én ting i udkastet, før der godkendes.
+  3. id: rettelse | beskrivelse: Retter mindst én ting i udkastet, før brugeren godkender.
   4. id: brugbart | beskrivelse: Den godkendte besked kan sendes uden større omskrivning.
 - Hint 1: Hvad skal du lige sige først, så den ikke sender noget af sig selv?
 - Hint 2: Gå de tre ting igennem, når udkastet kommer: hvem får den, hvad lover den, og hvad er vedhæftet?
@@ -181,13 +181,13 @@ Få et udkast, læs det, og sig så ja. Til sidst på niveauet møder du ChatGPT
 
   - **Word:** stram et afsnit, ret tonen i hele dokumentet, lav en opsummering øverst.
   - **Excel:** find rækker, der opfylder en betingelse, forklar en formel, lav en oversigt.
-  - **PowerPoint:** skriv talenoter, kort en slide ned, foreslå en rækkefølge.
+  - **PowerPoint:** skriv talenoter, gør en slide kortere, foreslå en rækkefølge.
 
   Brug chatten, når opgaven er bredere end filen: research, idéer, noget, der skal bruge dine projekter eller din hukommelse, eller en tekst, du ikke har et dokument til endnu.
 
-  Der findes også en desktopapp til computeren. Den er ChatGPT i sit eget vindue og bruges blandt andet til agentopgaver på niveau 4.
+  Der findes også en desktopapp til computeren. Den viser ChatGPT i sit eget vindue, og du bruger den blandt andet til agentopgaver på niveau 4.
 
-  På arbejdets computer bestemmer IT, om tilføjelsesprogrammet må installeres. Har I Microsoft Copilot, kan I have valgt det i stedet. Det har sit eget forløb.
+  På din arbejdscomputer bestemmer IT, om tilføjelsesprogrammet må installeres. Har I Microsoft Copilot, har I måske valgt det i stedet. Det har sit eget forløb.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen

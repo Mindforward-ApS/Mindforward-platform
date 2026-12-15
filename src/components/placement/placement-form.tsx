@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { useT } from "@/components/i18n/I18nProvider";
 import { OnboardingFrame } from "@/components/onboarding/frame";
+import { format } from "@/lib/i18n";
 import { Choice, ErrorNote, Primary } from "@/components/onboarding/parts";
 import type { SideStep } from "@/lib/config/onboarding";
 import type { PlacementTest } from "@/lib/schemas/placement";
@@ -52,6 +54,7 @@ export function PlacementForm({
   error?: string;
   note?: string;
 }) {
+  const pf = useT().practice.placementForm;
   const total = test.questions.length;
   const screens: Screen[] = [
     ...test.profileQuestions.map((p): Screen => ({ kind: "profile", id: p.id, title: p.question, help: p.help, required: p.required, options: p.options })),
@@ -97,7 +100,7 @@ export function PlacementForm({
   }
 
   const lead =
-    screen.kind === "question" ? `Spørgsmål ${screen.n} af ${total} · vælg det svar, du mener er rigtigt.` : ["Om dig", screen.help].filter(Boolean).join(" · ");
+    screen.kind === "question" ? format(pf.questionLead, { n: screen.n, total }) : [pf.aboutYou, screen.help].filter(Boolean).join(" · ");
   const contextText = screen.kind === "question" && screen.context ? screen.context.replace(new RegExp(`^${t.aiAnswerLabel}:\\s*`), "") : null;
 
   return (
@@ -142,7 +145,7 @@ export function PlacementForm({
             </div>
           </fieldset>
 
-          <Primary disabled={!canGo}>{last ? t.submit : chosen || screen.kind === "question" ? "Næste" : "Spring over"}</Primary>
+          <Primary disabled={!canGo}>{last ? t.submit : chosen || screen.kind === "question" ? pf.next : pf.skip}</Primary>
         </form>
       </OnboardingFrame>
     </div>

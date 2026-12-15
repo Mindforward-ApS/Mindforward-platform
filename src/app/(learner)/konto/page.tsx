@@ -7,7 +7,7 @@ import { PfSubmit } from "@/components/admin/PfSubmit";
 import { AccountDataLinks } from "@/components/admin/account-data-links";
 import { needsFirstLoginInfo } from "@/server/admin/first-login";
 import { Card, Notice } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
@@ -21,10 +21,13 @@ import { switchOrganization } from "./actions";
 import { minMaalgruppe } from "@/server/playbook/indhold";
 import { Retning } from "@/components/platform/indstillinger/Retning";
 import { currentTrackKey } from "@/server/platform/tracks";
+import { getLocale, getT } from "@/server/i18n/locale";
+import { intlTag } from "@/lib/i18n";
 
 async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; fane?: string; kort?: string }> }) {
-  const m = getMessages();
+  const m = (await getT());
   const t = m.account;
+  const ts = m.pages.settings;
   const ctx = await guardPage(() => requireUser(), "/konto");
   const sp = await searchParams;
   const memberships = await db().membership.findMany({
@@ -66,13 +69,13 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
         email={ctx.user.email}
         photo={avatarUrl({ image: extra?.image, email: ctx.user.email })}
         initials={((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase()}
-        memberSince={(extra?.createdAt ?? new Date()).toLocaleDateString("da-DK", { month: "short", year: "numeric" })}
+        memberSince={(extra?.createdAt ?? new Date()).toLocaleDateString(intlTag(await getLocale()), { month: "short", year: "numeric" })}
         twoFactor={Boolean(extra?.twoFactorEnabled)}
         reminders={reminders}
         abonnement={sub && (sub.live || process.env.PREVIEW_AUTO_LOGIN !== "1"
           ? { planName: sub.planName, statusName: sub.statusName, endDate: sub.endDate, business: sub.org.type === "BUSINESS" }
           // Preview without a real subscription: example values, marked Eksempeldata like the payment cards (Marco 2026-12-01).
-          : { planName: "Pro", statusName: "Aktiv", endDate: "Alle funktioner", business: sub.org.type === "BUSINESS", demo: true })}
+          : { planName: "Pro", statusName: ts.subscription.demoStatus, endDate: ts.subscription.demoAccess, business: sub.org.type === "BUSINESS", demo: true })}
         start={sp.fane}
         sektioner={{
           betaling: canSeePayments ? <Betaling notice={sp.kort === "tilfoejet" ? "tilfoejet" : sp.fejl === "kort" ? "fejl" : null} data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} manageHref={active?.organization.type === "BUSINESS" ? "/virksomhed/abonnement" : "/konto/abonnement"} /> : null,
@@ -112,7 +115,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
               </div>
             )}
             <div className="mt-auto flex flex-wrap justify-end gap-2.5 border-t border-[#141416]/[0.06] px-5 py-4">
-              {isBusinessAdmin && <Link href="/virksomhed" className="inline-flex h-10 items-center rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">Admin-dashboard</Link>}
+              {isBusinessAdmin && <Link href="/virksomhed" className="inline-flex h-10 items-center rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">{ts.adminDashboard}</Link>}
               <Link href="/virksomhed/opret" className="inline-flex h-10 items-center gap-1.5 rounded-[8px] px-4 text-[13.5px] font-semibold text-pf-white" style={{ background: "var(--pf-201613)" }}>+ {t.createBusiness}</Link>
             </div>
           </section>
@@ -120,8 +123,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
           traening: (
           <Card title={t.training.title} description={t.training.description} padded={false}>
             <SettingsList label={t.training.title}>
-              <SettingsRow id="row-modules" href="/forloeb" label="Se kurser" hint="Dine kurser og lektioner" />
-              <SettingsRow id="row-a11y" href="/konto/tilgaengelighed" label="Tilgængelighed" hint="Større tekst, høj kontrast, ordblindevenlig og rolig tilstand" />
+              <SettingsRow id="row-modules" href="/forloeb" label={ts.training.courses} hint={ts.training.coursesHint} />
+              <SettingsRow id="row-a11y" href="/konto/tilgaengelighed" label={ts.training.accessibility} hint={ts.training.accessibilityHint} />
             </SettingsList>
             {active && <Retning tracks={tracks} current={currentTrack} />}
           </Card>

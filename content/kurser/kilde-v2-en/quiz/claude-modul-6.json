@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz for Claude module 6 (Whole tasks). Three questions per lesson about why and when. Written on December 15, 2026, based on specifikationer/claude.md and the UI check on December 14, 2026.",
+  "lessons": {
+    "claude-6-1": [
+      {
+        "question": "What is the difference between an answer and a whole task?",
+        "options": [
+          "An answer gives you advice. A whole task works in several steps and delivers something finished",
+          "An answer is free. A whole task is always faster",
+          "There is no difference, they are two names for the same thing"
+        ],
+        "correctIndex": 0,
+        "explanation": "In a whole task, Claude makes a plan, uses your files and connectors, and delivers something like a document. An answer gives you something you have to keep working on yourself."
+      },
+      {
+        "question": "Where do you start a whole task?",
+        "options": [
+          "On a special page for tasks",
+          "In the same message box as an ordinary chat",
+          "In Settings"
+        ],
+        "correctIndex": 1,
+        "explanation": "Chats and tasks share the message box. What you ask for decides whether Claude answers or gets to work."
+      },
+      {
+        "question": "Which of these three should be a whole task?",
+        "options": [
+          "Make a sentence shorter",
+          "Explain what a volume discount is",
+          "Collect this week's delayed orders from three sheets and write a status update as a document"
+        ],
+        "correctIndex": 2,
+        "explanation": "It has several steps and ends in a finished document. The other two are a single answer."
+      }
+    ],
+    "claude-6-2": [
+      {
+        "question": "What should a task description for Claude include?",
+        "options": [
+          "The finished result, what Claude can use, where it should stop and ask, and what it must not do",
+          "Only the topic, then Claude works out the rest",
+          "A list of all the models Claude can use"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude works through many steps without you. Anything you do not write, it guesses."
+      },
+      {
+        "question": "What should always go through you in a whole task?",
+        "options": [
+          "Every file Claude opens",
+          "Anything that is sent to other people",
+          "Every single step in the plan"
+        ],
+        "correctIndex": 1,
+        "explanation": "What is sent to other people cannot be taken back. That is why it has to go through you before it goes out."
+      },
+      {
+        "question": "Why do you describe what the finished result should look like?",
+        "options": [
+          "Because otherwise Claude cannot get started",
+          "Because it makes the task cheaper",
+          "Because then Claude knows when it is done, and you get something you can use the first time"
+        ],
+        "correctIndex": 2,
+        "explanation": "A clear end result is the goal Claude works toward. Without it, Claude delivers something that has to be redone."
+      }
+    ],
+    "claude-6-3": [
+      {
+        "question": "When do you choose that Claude should ask first (Manual)?",
+        "options": [
+          "When the task is new or something could go wrong",
+          "When you are in a hurry",
+          "When the task is small and has been done many times"
+        ],
+        "correctIndex": 0,
+        "explanation": "Asking first gives you the chance to see what Claude wants to do. Once you have seen it do the task right a few times, it can carry on by itself."
+      },
+      {
+        "question": "You want to be sure Claude asks before it sends an email, even when it carries on by itself. What do you choose for the tool?",
+        "options": [
+          "Needs approval",
+          "Always allow",
+          "Always ask"
+        ],
+        "correctIndex": 2,
+        "explanation": "Needs approval does not ask when you have chosen Auto. Always ask asks every time."
+      },
+      {
+        "question": "Why should you choose deliberately when you create a scheduled task?",
+        "options": [
+          "Because scheduled tasks always send emails",
+          "Because they run while you are not there, and some run without any approvals at all",
+          "Because they can only run at night"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nobody is there to say no along the way. What you decide before it runs is what applies."
+      }
+    ],
+    "claude-6-4": [
+      {
+        "question": "Claude asks for a yes during a task. What do you do first?",
+        "options": [
+          "Approve it, so the task does not get stuck",
+          "Read what Claude wants to do, with what, and to whom",
+          "Stop the task just to be safe"
+        ],
+        "correctIndex": 1,
+        "explanation": "A yes is a decision. Read what you are saying yes to before you click."
+      },
+      {
+        "question": "When do you stop a task?",
+        "options": [
+          "When Claude wants to do something you did not ask for",
+          "When it has run for more than five minutes",
+          "Never, you wait until it is done"
+        ],
+        "correctIndex": 0,
+        "explanation": "If Claude wants to do something that was not part of the task, stop it. You can start again with a better description."
+      },
+      {
+        "question": "You close your computer while a task is running. What happens?",
+        "options": [
+          "The task stops right away",
+          "The task starts over when you open your computer",
+          "The task keeps running in the cloud, and you can follow it on your phone"
+        ],
+        "correctIndex": 2,
+        "explanation": "Whole tasks run in the cloud. But if the task uses files or apps on your computer, the Claude app has to be open."
+      }
+    ],
+    "claude-6-5": [
+      {
+        "question": "Claude is going to sort your complaints. How much access do you give it?",
+        "options": [
+          "Access to the whole computer, so it can find everything",
+          "Access to the folder with the complaints",
+          "Access to the Documents folder"
+        ],
+        "correctIndex": 1,
+        "explanation": "Give as little access as possible. Only the folder the task is about."
+      },
+      {
+        "question": "Why do you close confidential documents before Claude works on your screen?",
+        "options": [
+          "Because Claude takes screenshots to see what is happening",
+          "Because otherwise the computer gets slow",
+          "Because otherwise Claude deletes them"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude understands the screen through screenshots. Anything that is open can end up in them."
+      },
+      {
+        "question": "What needs to be open while Claude works with files on your computer?",
+        "options": [
+          "Only the browser",
+          "Nothing, it all happens in the cloud",
+          "The Claude app on your computer"
+        ],
+        "correctIndex": 2,
+        "explanation": "Access to files, apps, and the browser on your computer requires the Claude app on Mac or Windows to be open."
+      }
+    ],
+    "claude-6-6": [
+      {
+        "question": "Where can a hidden instruction to Claude be hiding?",
+        "options": [
+          "Only in files you wrote yourself",
+          "In an email, a document, or a website Claude reads for you",
+          "Only in your own instructions for Claude"
+        ],
+        "correctIndex": 1,
+        "explanation": "Claude reads everything, including text you cannot see. Any email, file, or page can contain a message to it."
+      },
+      {
+        "question": "Which of these is a sign of a hidden instruction?",
+        "options": [
+          "Claude spends a long time on the task",
+          "Claude asks if it can save a document in your folder",
+          "Claude wants to send a file to an address you do not know"
+        ],
+        "correctIndex": 2,
+        "explanation": "If Claude wants to do something you did not ask for, or send something outside the company, a hidden instruction could be behind it."
+      },
+      {
+        "question": "Claude wants to forward the customer list and refers to an email. What do you do?",
+        "options": [
+          "Do not approve, stop the task, and tell IT",
+          "Approve it if the email looks real",
+          "Delete the email and let the task keep running"
+        ],
+        "correctIndex": 0,
+        "explanation": "Do not approve, stop the task, and tell IT which email it came from. Then they can stop it for everyone."
+      }
+    ]
+  }
+}

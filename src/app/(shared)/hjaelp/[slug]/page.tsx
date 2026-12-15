@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import { ArticleCard, SupportCard } from "@/components/marketing/help";
 import { Markdown } from "@/components/player/markdown";
 import { Icon } from "@/components/ui/icons";
-import { format, getMessages } from "@/lib/i18n";
+import { format, intlTag, type Locale } from "@/lib/i18n";
 import { helpArticleUrl, helpIndex } from "@/server/support/help";
+import { getLocale, getT } from "@/server/i18n/locale";
 
 // One help article (docs/08 § 5). Static: articles are repo content, prerendered at build.
 
@@ -19,11 +20,11 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/hjaelp/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const a = helpIndex().get(slug);
-  return { title: a ? `${a.title} · ${getMessages().support.help.title}` : getMessages().support.help.title };
+  return { title: a ? `${a.title} · ${(await getT()).support.help.title}` : (await getT()).support.help.title };
 }
 
-function formatDay(iso: string): string {
-  return new Intl.DateTimeFormat("da-DK", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Copenhagen" }).format(new Date(`${iso}T12:00:00Z`));
+function formatDay(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(intlTag(locale), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Copenhagen" }).format(new Date(`${iso}T12:00:00Z`));
 }
 
 export default function HelpArticlePage(props: PageProps<"/hjaelp/[slug]">) {
@@ -35,8 +36,8 @@ export default function HelpArticlePage(props: PageProps<"/hjaelp/[slug]">) {
 }
 
 async function Content({ params }: { params: PageProps<"/hjaelp/[slug]">["params"] }) {
-  const t = getMessages().support.help;
-  const m = getMessages().marketing.help;
+  const t = (await getT()).support.help;
+  const m = (await getT()).marketing.help;
   const { slug } = await params;
   const index = helpIndex();
   const article = index.get(slug);
@@ -61,7 +62,7 @@ async function Content({ params }: { params: PageProps<"/hjaelp/[slug]">["params
             <header className="flex flex-col gap-1.5 border-b border-[#f0f0f2] pb-5">
               <p className="text-[12px] font-semibold tracking-[0.08em] text-[#141416]/50 uppercase">{m.breadcrumb}</p>
               <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.025em]">{article.title}</h1>
-              <p className="text-[13px] text-[#141416]/55">{format(t.updated, { date: formatDay(article.updatedAt) })}</p>
+              <p className="text-[13px] text-[#141416]/55">{format(t.updated, { date: formatDay(article.updatedAt, await getLocale()) })}</p>
             </header>
             <div className="text-[15.5px] leading-relaxed text-[#141416]/85 [&_li+li]:mt-1 [&_ol]:marker:text-[#141416]/45 [&_strong]:font-semibold [&_strong]:text-[#141416] [&_ul]:marker:text-[#141416]/45">
               <Markdown text={article.body} />

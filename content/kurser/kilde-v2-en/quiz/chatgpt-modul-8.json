@@ -1,0 +1,37 @@
+{
+  "comment": "Quiz for ChatGPT module 8 (Final project), written by Claude on December 15, 2026. The specification says 'no quiz', the curriculum map has a quiz. Written so it can be used or deleted. To be reviewed by Nicholas.",
+  "lessons": {
+    "chatgpt-8-1": [
+      {
+        "question": "Which task is best suited for your final project?",
+        "options": [
+          "A task that comes back every week and takes at least half an hour",
+          "A big task you only need to do once",
+          "A task with a lot of personal data, because it takes the longest"
+        ],
+        "correctIndex": 0,
+        "explanation": "A task that comes back gives you something you use every week. Personal data doesn't belong in the project."
+      },
+      {
+        "question": "When do you make a GPT or a skill on top of the project?",
+        "options": [
+          "Always, it's part of the project",
+          "When the task is the same every time",
+          "Only when the project has more than five files"
+        ],
+        "correctIndex": 1,
+        "explanation": "A project brings files and instructions together. If the task is the same every time, a GPT or a skill can make it faster."
+      },
+      {
+        "question": "Why do you try the workflow on three real tasks?",
+        "options": [
+          "Because the platform requires three tries",
+          "To see whether ChatGPT gives the same answer every time",
+          "To find what you need to fix before you trust it"
+        ],
+        "correctIndex": 2,
+        "explanation": "The first try is rarely perfect. Three real tasks show what's missing, and each fix makes the workflow better."
+      }
+    ]
+  }
+}

@@ -5,13 +5,14 @@ import { CodeForm } from "@/components/onboarding/forms";
 import Link from "next/link";
 import { inkLink } from "@/components/ui/family";
 import { serverEnv } from "@/lib/env";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { openPendingLogin, PENDING_LOGIN_COOKIE } from "@/server/auth/login-code";
 import { resendCode, verifyCode } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // "Log ind" step 2: type the 6-digit code from the mail (Better Auth emailOTP; replaced the magic link 11 Nov 2026).
 async function Content() {
-  const m = getMessages();
+  const m = (await getT());
   const t = m.auth;
   const pending = openPendingLogin((await cookies()).get(PENDING_LOGIN_COOKIE)?.value, serverEnv().BETTER_AUTH_SECRET);
   const back = pending?.next ? `/log-ind?next=${encodeURIComponent(pending.next)}` : "/log-ind";

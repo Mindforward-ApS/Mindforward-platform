@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore, useTransition } from "react";
 import { Icon } from "@/components/ui/icons";
 import { cx } from "@/components/ui/primitives";
 import { shuffledOrder } from "@/lib/course-quiz";
-import { getMessages } from "@/lib/i18n";
+import { useT } from "@/components/i18n/I18nProvider";
 
 // "Tjek dig selv": three options, shuffled on the client after the first render (no hydration mismatch) and kept in
 // that order after a wrong answer. The server checks the answer; the client never knows which option is right.
@@ -14,7 +14,7 @@ type Answer = (chosenIndex: number) => Promise<{ ok: true; correct: boolean } | 
 const subscribe = () => () => {};
 
 export function LessonQuiz({ question, options, initiallyCompleted, answer }: { question: string; options: string[]; initiallyCompleted: boolean; answer: Answer }) {
-  const t = getMessages().courses.lesson;
+  const t = useT().courses.lesson;
   // Shuffled once per mount; only rendered once hydrated, so server and first client render agree.
   const [order] = useState(() => shuffledOrder(options.length));
   const hydrated = useSyncExternalStore(subscribe, () => true, () => false);

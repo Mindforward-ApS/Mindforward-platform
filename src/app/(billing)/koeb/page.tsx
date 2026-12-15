@@ -5,7 +5,7 @@ import { Icon, type IconName } from "@/components/ui/icons";
 import Link from "next/link";
 import { appCard, lightButton } from "@/components/ui/family";
 import { Notice } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { checkoutConsent } from "@/server/billing/consent-text";
@@ -14,6 +14,7 @@ import { describePrice, loadDisplayPlan } from "@/server/billing/plans";
 import { formatDkk, splitInclusive } from "@/server/billing/vat";
 import { db } from "@/server/db";
 import { buyB2C } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 const ERRORS = {
   CONSENTS_REQUIRED: "consentsRequired",
@@ -27,7 +28,7 @@ const ERRORS = {
 // Platform look (Marco 2026-12-12): white 10px cards on the grey page, fits 1470×835 without scrolling. The consent
 // checkboxes, their texts and the checkout action are legally required and unchanged.
 async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string; afbrudt?: string }> }) {
-  const m = getMessages().billing;
+  const m = (await getT()).billing;
   const t = m.checkout;
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/koeb");
   const sp = await searchParams;
@@ -135,10 +136,10 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   );
 }
 
-export default function BuyPage(props: PageProps<"/koeb">) {
+export default async function BuyPage(props: PageProps<"/koeb">) {
   return (
     <div data-pf-cream className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading">
-      <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.025em]">{getMessages().billing.checkout.title}</h1>
+      <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.025em]">{(await getT()).billing.checkout.title}</h1>
       <Suspense>
         <Content searchParams={props.searchParams as Promise<{ fejl?: string; afbrudt?: string }>} />
       </Suspense>

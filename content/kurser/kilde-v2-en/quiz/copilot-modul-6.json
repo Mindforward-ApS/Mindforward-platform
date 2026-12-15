@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz for Copilot module 6 (Copilot in your apps), written by Claude on December 15, 2026, based on specifikationer/copilot.md. Tests why and when, not where the buttons are. To be reviewed by Nicholas.",
+  "lessons": {
+    "copilot-6-1": [
+      {
+        "question": "Copilot has written a draft reply to a complaint. Who presses Send?",
+        "options": [
+          "Copilot, when the draft is good enough",
+          "You, once you have checked the draft",
+          "The person who sent the complaint"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot writes the draft. You are the one who checks it and sends it, and your name is at the bottom."
+      },
+      {
+        "question": "What do you check in the draft before you send it?",
+        "options": [
+          "Names, dates, and promises",
+          "Only typos",
+          "Whether it is long enough"
+        ],
+        "correctIndex": 0,
+        "explanation": "Names, dates, and promises cost the most if they are wrong. Compare them with the email and your files."
+      },
+      {
+        "question": "You don't have a license. Can you use Copilot in Outlook?",
+        "options": [
+          "No, Copilot in Outlook always requires a license",
+          "Only on your phone",
+          "Yes, Copilot Chat is available in the side pane in Outlook, even without a license"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot Chat is in the side pane in Outlook, even without a license. What else works without a license isn't fully settled yet."
+      }
+    ],
+    "copilot-6-2": [
+      {
+        "question": "What should a good summary of a long email thread include?",
+        "options": [
+          "What the thread is about, and who is waiting for what",
+          "All the emails in the thread, just shorter",
+          "A finished reply to everyone in the thread"
+        ],
+        "correctIndex": 0,
+        "explanation": "You need to know what the matter is about and who is waiting for a reply. Then you know what to do."
+      },
+      {
+        "question": "When do you ask Copilot instead of searching?",
+        "options": [
+          "When you know the exact subject line",
+          "When you can't remember the sender or the words in the email",
+          "Never. Searching is always better"
+        ],
+        "correctIndex": 1,
+        "explanation": "Searching requires you to know the words. Copilot can find the email based on what it is about."
+      },
+      {
+        "question": "Copilot has summarized a thread you need to reply to. What do you still need to read yourself?",
+        "options": [
+          "Nothing. The summary is enough",
+          "Only the first email in the thread",
+          "Whatever you need to reply to, decide, or promise something about"
+        ],
+        "correctIndex": 2,
+        "explanation": "The summary is an overview. If you need to reply, decide, or promise something, read the email itself."
+      }
+    ],
+    "copilot-6-3": [
+      {
+        "question": "What needs to be turned on for Copilot to write a summary of a Teams meeting?",
+        "options": [
+          "Every attendee's camera",
+          "Recording or transcription",
+          "The meeting chat"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot can only write a summary when the meeting is recorded or transcribed."
+      },
+      {
+        "question": "What do you do before the meeting is recorded?",
+        "options": [
+          "Tell the attendees",
+          "Nothing. Teams tells them",
+          "Ask IT for permission"
+        ],
+        "correctIndex": 0,
+        "explanation": "Everyone needs to know that the meeting is being recorded before you start."
+      },
+      {
+        "question": "You don't have a license, but you need the decisions and tasks from a meeting. What do you do?",
+        "options": [
+          "Wait until you get a license",
+          "Ask a coworker with a license to send you the summary",
+          "Attach the meeting notes in Copilot Chat and ask for the same thing"
+        ],
+        "correctIndex": 2,
+        "explanation": "Copilot in Teams requires a license. Without a license, you can attach the meeting notes in Copilot Chat and ask for the decisions and tasks there."
+      }
+    ],
+    "copilot-6-4": [
+      {
+        "question": "What does Copilot need to write a good draft in Word?",
+        "options": [
+          "The purpose, the reader, an outline, and the file it should be based on",
+          "Only a title",
+          "A finished document it can copy"
+        ],
+        "correctIndex": 0,
+        "explanation": "With the purpose, reader, outline, and source, Copilot knows what the draft is for and what to base it on."
+      },
+      {
+        "question": "Why do you edit one paragraph at a time?",
+        "options": [
+          "Because Copilot can only edit short texts",
+          "So you can see exactly what has changed",
+          "Because it is cheaper"
+        ],
+        "correctIndex": 1,
+        "explanation": "If you edit everything at once, Copilot also changes what was fine, and you can't see what is new."
+      },
+      {
+        "question": "Your company has more than 2,000 users, and you don't have a license. How do you get help with a document?",
+        "options": [
+          "You can't",
+          "You copy the whole document into an email to yourself",
+          "You attach the document in Copilot Chat"
+        ],
+        "correctIndex": 2,
+        "explanation": "Without a license, you can attach the document in Copilot Chat and ask for the same thing there."
+      }
+    ],
+    "copilot-6-5": [
+      {
+        "question": "Why do you ask Copilot for a formula instead of a number?",
+        "options": [
+          "Because you can check a formula, and you can't check a number",
+          "Because Copilot can't do math",
+          "Because formulas look more professional"
+        ],
+        "correctIndex": 0,
+        "explanation": "A number comes without an explanation. A formula shows which cells are used in the calculation, and you can test it."
+      },
+      {
+        "question": "How do you check a new formula?",
+        "options": [
+          "You ask Copilot to check it",
+          "You test it on three rows you can calculate in your head",
+          "You see whether the result looks reasonable"
+        ],
+        "correctIndex": 1,
+        "explanation": "If the formula is right on three rows you can calculate yourself, it is very likely right for the rest too."
+      },
+      {
+        "question": "Copilot has written a formula you don't understand. What do you do?",
+        "options": [
+          "Use it, because Copilot knows best",
+          "Delete it and calculate by hand",
+          "Ask for an explanation until you can say in your own words what it does"
+        ],
+        "correctIndex": 2,
+        "explanation": "Don't use a formula you don't understand. If you can explain it, you can also see whether it is wrong."
+      }
+    ],
+    "copilot-6-6": [
+      {
+        "question": "You ask Copilot for the biggest variances in a spreadsheet. What do you ask for in addition to the answer?",
+        "options": [
+          "A longer explanation",
+          "The calculation behind the numbers",
+          "A nicer table"
+        ],
+        "correctIndex": 1,
+        "explanation": "The calculation shows how Copilot worked it out. In Budget 2026, it revealed that the biggest variance was an error in a formula."
+      },
+      {
+        "question": "Overtime went up in the same quarter that the warehouse was short two packers. What can you say based on the spreadsheet?",
+        "options": [
+          "That the overtime was caused by the missing packers",
+          "That the missing packers have nothing to do with it",
+          "That the two things are linked in time, but not that one caused the other"
+        ],
+        "correctIndex": 2,
+        "explanation": "The spreadsheet shows that two things happened at the same time. It doesn't show that one caused the other."
+      },
+      {
+        "question": "What is the minimum number of figures you check yourself before you use an analysis from Copilot?",
+        "options": [
+          "One, ideally the one you will rely on most",
+          "None, if the calculation is shown",
+          "All of them"
+        ],
+        "correctIndex": 0,
+        "explanation": "Check at least one figure yourself, and pick the one that would be most costly to get wrong."
+      }
+    ]
+  }
+}

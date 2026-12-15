@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { cx, Notice } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 import type { Concept } from "@/server/sandbox/events";
 import type { SandboxState } from "@/server/sandbox/reducer";
 import type { NavId } from "@/server/sandbox/skin-schema";
@@ -18,9 +19,8 @@ import { AssistantsView, AutomationsView, CalendarView, ConnectorsView, CrmView,
 // Sandbox shell. The skin (data) decides the shell, regions and nav order; look and feel always comes from
 // Mindforward's own tokens. Every user action is sent as an intent and becomes a SandboxEvent on the server.
 
-const t = getMessages().sandbox;
-
 export function DisclaimerBar() {
+  const t = useT().sandbox;
   return (
     <div role="note" className="flex w-full items-center justify-center gap-2 border-b border-line bg-sunken px-4 py-2 text-center text-caption text-ink-muted" data-testid="sandbox-disclaimer">
       <SbIcon name="info" size={14} className="hidden text-ink-subtle sm:block" />
@@ -32,6 +32,7 @@ export function DisclaimerBar() {
 type Pane = "nav" | "content" | "chat";
 
 export function SandboxApp(props: SandboxProps) {
+  const t = useT().sandbox;
   const { skin, sessionId, world, stepId, variant = "page" } = props;
   const [state, setState] = useState<SandboxState>(props.initialState);
   const [concept, setConcept] = useState<Concept>("CHAT");

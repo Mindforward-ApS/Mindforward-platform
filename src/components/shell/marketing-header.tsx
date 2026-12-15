@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { SiteLogo } from "@/components/ui/brand";
 import { SITE_URL } from "@/lib/config/site";
-import { getMessages } from "@/lib/i18n";
+
 import { NavLink } from "./nav-link";
+import { getT } from "@/server/i18n/locale";
 
 /** Public top bar (niveautest, hjælp): a white bar with the plain "Mindforward" word mark, which leads back to
  *  mindforward.dk, and the family's buttons (Marco 2026-12-12). `tone` is kept for callers; there is no dark variant. */
-export function MarketingHeader(_props: { tone?: "default" | "night" }) {
-  const t = getMessages();
+export async function MarketingHeader(_props: { tone?: "default" | "night" }) {
+  const t = (await getT());
   const m = t.shell.marketing;
   return (
     <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4">

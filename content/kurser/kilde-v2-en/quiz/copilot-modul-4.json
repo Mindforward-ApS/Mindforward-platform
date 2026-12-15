@@ -1,0 +1,133 @@
+{
+  "comment": "Quiz for Copilot module 4 (Collaboration), written by Claude on December 15, 2026, based on specifikationer/copilot.md. Tests why and when, not where the buttons are. To be reviewed by Nicholas.",
+  "lessons": {
+    "copilot-4-1": [
+      {
+        "question": "What is a Copilot page?",
+        "options": [
+          "An answer you have saved so it can be edited and shared",
+          "A fixed instruction that applies to all new chats",
+          "A website Copilot makes about your company"
+        ],
+        "correctIndex": 0,
+        "explanation": "A page is an answer you have saved. It lives on after the chat ends, and you and your colleagues can edit it."
+      },
+      {
+        "question": "You need an answer from Copilot once, in an email. What do you do?",
+        "options": [
+          "Turn the answer into a page and share it with the recipient",
+          "Copy the text into the email",
+          "Put the answer in a notebook"
+        ],
+        "correctIndex": 1,
+        "explanation": "A page is for answers that need to live on or be edited by several people. If you only need the text once, copy it."
+      },
+      {
+        "question": "You have shared a page with Peter. What can he do?",
+        "options": [
+          "Only read it once you have finished it",
+          "See your whole chat with Copilot",
+          "Write in the page at the same time as you"
+        ],
+        "correctIndex": 2,
+        "explanation": "A shared page is for working together. You can both write in it at the same time."
+      }
+    ],
+    "copilot-4-2": [
+      {
+        "question": "You have been away for a day from a document that several people write in. What is the most useful thing to ask Copilot?",
+        "options": [
+          "What has changed since you were last in the document",
+          "A summary of the whole document",
+          "Whether the document is well written"
+        ],
+        "correctIndex": 0,
+        "explanation": "You already know the document. What you are missing is what is new. So ask about the changes since last time."
+      },
+      {
+        "question": "Why do you ask Copilot to edit only your own section in a shared document?",
+        "options": [
+          "Because Copilot can't edit more than one section at a time",
+          "Because your colleagues' text belongs to them, and they need to be able to stand behind it",
+          "Because it is faster for Copilot"
+        ],
+        "correctIndex": 1,
+        "explanation": "If Copilot edits your colleagues' text, you change something they wrote and stand behind. Edit your own part, and let them edit theirs."
+      },
+      {
+        "question": "Copilot has written a section for you in a shared document. What do you do?",
+        "options": [
+          "Nothing. The text is good enough when Copilot has written it",
+          "Delete the section before your colleagues see it",
+          "Leave a comment telling your colleagues that Copilot wrote it"
+        ],
+        "correctIndex": 2,
+        "explanation": "When your colleagues know that AI wrote the section, they also know what to read extra carefully."
+      }
+    ],
+    "copilot-4-3": [
+      {
+        "question": "What comes along when you share a notebook?",
+        "options": [
+          "Only the name of the notebook",
+          "Access to the files in the notebook",
+          "All your conversations with Copilot in the notebook"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sharing can give your colleagues access to the files in the notebook, including files they didn't have access to before."
+      },
+      {
+        "question": "What stays private when you share a notebook?",
+        "options": [
+          "Your own conversations with Copilot in the notebook",
+          "The files in the notebook",
+          "The notebook's name"
+        ],
+        "correctIndex": 0,
+        "explanation": "The files can come along, but what you have asked Copilot in the notebook stays private."
+      },
+      {
+        "question": "What do you do before you share a notebook with your team?",
+        "options": [
+          "Delete your conversations in it",
+          "Give it a new name",
+          "Check that everyone on the team is allowed to see all the files in it"
+        ],
+        "correctIndex": 2,
+        "explanation": "The files come along. That is why you go through the list and remove the files the team isn't allowed to see."
+      }
+    ],
+    "copilot-4-4": [
+      {
+        "question": "A folder is shared with the whole company. What can Copilot find for a colleague with a license?",
+        "options": [
+          "Nothing, because the folder isn't the colleague's",
+          "The content of the folder, because the colleague has access to it",
+          "Only the folder's name"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot has access to the same things as the person using it. If the folder is shared with everyone, it can show up in everyone's answers."
+      },
+      {
+        "question": "You need to share a file with two colleagues. Who do you share it with?",
+        "options": [
+          "The two colleagues by name",
+          "The whole department, so no one is forgotten",
+          "Everyone in the company"
+        ],
+        "correctIndex": 0,
+        "explanation": "Share with the named people who need the file. Then it doesn't end up in other people's answers from Copilot."
+      },
+      {
+        "question": "You don't know who an old folder is shared with or how to change it. What do you do?",
+        "options": [
+          "Leave it alone, because it is old",
+          "Delete the folder",
+          "Ask IT"
+        ],
+        "correctIndex": 2,
+        "explanation": "If you are unsure about a share, ask IT. If you delete the folder, you might lose something others need."
+      }
+    ]
+  }
+}

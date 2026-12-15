@@ -1,0 +1,229 @@
+{
+  "comment": "Quiz til Copilot modul 1 (Forstå Copilot), skrevet af Claude 15. december 2026 efter specifikationer/copilot.md. Tester hvorfor og hvornår, ikke hvor knapperne er. Skal læses af Nicholas.",
+  "lessons": {
+    "copilot-1-1": [
+      {
+        "question": "Du har talt med Copilot om en klage, og nu skal du skrive en ugeplan. Hvad gør du?",
+        "options": [
+          "Skriver videre i chatten om klagen",
+          "Starter en ny chat",
+          "Sletter chatten om klagen først"
+        ],
+        "correctIndex": 1,
+        "explanation": "Skifter emnet, starter du en ny chat. Så blander det gamle emne sig ikke i svaret."
+      },
+      {
+        "question": "Du skal bruge noget, Copilot skrev til dig for to uger siden. Hvor leder du?",
+        "options": [
+          "I historikken, hvor du kan søge efter et ord fra chatten",
+          "I indstillingerne",
+          "Ingen steder, for gamle chats bliver slettet"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dine gamle chats ligger i historikken. Kan du ikke se den, så søg efter et ord, du ved, står i den."
+      },
+      {
+        "question": "Hvorfor fastgør du en chat, du bruger hver uge?",
+        "options": [
+          "Så Copilot husker den bedre",
+          "Så den ligger øverst, og du ikke skal lede",
+          "Så andre kan se den"
+        ],
+        "correctIndex": 1,
+        "explanation": "En fastgjort chat ligger øverst. Det sparer dig for at lede, når du bruger den tit."
+      }
+    ],
+    "copilot-1-2": [
+      {
+        "question": "Hvad er den vigtigste forskel på Copilot Chat og Copilot med licens?",
+        "options": [
+          "Kun den med licens kan skrive og opsummere",
+          "Den med licens kan også finde ting i dine mails, møder og filer",
+          "Copilot Chat virker kun på telefonen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Begge kan skrive, opsummere og forklare. Med licens kan Copilot også finde ting i dine mails, møder, chats og filer."
+      },
+      {
+        "question": "Du er logget ind i Copilot med din private Microsoft-konto. Er det din arbejdskonto?",
+        "options": [
+          "Ja, når du sidder på arbejdet",
+          "Ja, hvis du bruger den til arbejdsopgaver",
+          "Nej, arbejdskontoen er den, din virksomhed har givet dig"
+        ],
+        "correctIndex": 2,
+        "explanation": "En privat konto er ikke en arbejdskonto, uanset hvor du sidder. Til arbejdet bruger du den konto, virksomheden har givet dig."
+      },
+      {
+        "question": "Hvilken af de tre kræver licens?",
+        "options": [
+          "At få Copilot til at opsummere en fil, du selv vedhæfter",
+          "At bruge Researcher til en opgave",
+          "At få forslag til en emnelinje"
+        ],
+        "correctIndex": 1,
+        "explanation": "Researcher, Analyst, Cowork, Copilot i Teams-møder og planlagte opgaver kræver licens. En vedhæftet fil og en emnelinje klarer Copilot Chat."
+      }
+    ],
+    "copilot-1-3": [
+      {
+        "question": "Hvilken fil læser Copilot dårligst?",
+        "options": [
+          "Et Word-dokument med almindelig tekst",
+          "Et regneark med tydelige overskrifter",
+          "En scannet kontrakt"
+        ],
+        "correctIndex": 2,
+        "explanation": "Scannede sider og rodede regneark er svære for Copilot. Tekst og regneark med overskrifter læser den godt."
+      },
+      {
+        "question": "Hvorfor beder du Copilot om at sige, hvor i filen svaret står?",
+        "options": [
+          "Så du selv kan slå op og tjekke svaret",
+          "Så svaret bliver længere",
+          "Så Copilot husker filen næste gang"
+        ],
+        "correctIndex": 0,
+        "explanation": "Når du ved, hvor det står, kan du tjekke svaret i filen på et øjeblik."
+      },
+      {
+        "question": "Du vedhæftede en kontrakt i går. I dag starter du en ny chat og spørger til den. Hvad gør du?",
+        "options": [
+          "Går ud fra, at Copilot stadig har kontrakten",
+          "Vedhæfter kontrakten igen i den nye chat",
+          "Beder Copilot finde gårsdagens chat"
+        ],
+        "correctIndex": 1,
+        "explanation": "Regn med, at en vedhæftet fil hører til den chat, du vedhæftede den i. I en ny chat giver du den filen igen."
+      }
+    ],
+    "copilot-1-4": [
+      {
+        "question": "Hvad er forskellen på at vedhæfte en fil og at henvise til den med skråstreg?",
+        "options": [
+          "Når du vedhæfter, henter du selv filen. Når du henviser, finder Copilot den, hvor den ligger",
+          "Der er ingen forskel",
+          "Når du henviser, kan Copilot rette i filen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Vedhæfter du, giver du Copilot en kopi, du selv har hentet. Henviser du, finder Copilot filen, hvor den ligger."
+      },
+      {
+        "question": "Du skriver en skråstreg, men en fil fra økonomi kommer ikke på listen. Hvorfor?",
+        "options": [
+          "Copilot er gået i stå",
+          "Du har ikke adgang til filen",
+          "Filen er for stor"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot finder kun det, du selv har adgang til. Har du ikke adgang, kommer filen ikke på listen."
+      },
+      {
+        "question": "Hvornår er det bedst at henvise til en fil i stedet for at vedhæfte den?",
+        "options": [
+          "Når filen ligger på dit skrivebord",
+          "Når filen er en scannet side",
+          "Når filen bliver opdateret, fx et budget"
+        ],
+        "correctIndex": 2,
+        "explanation": "Henviser du, bruger Copilot den udgave, der ligger nu. Det er vigtigt for filer, der ændrer sig."
+      }
+    ],
+    "copilot-1-5": [
+      {
+        "question": "Hvad hører hjemme i dine instruktioner til Copilot?",
+        "options": [
+          "Din rolle, og hvordan du vil have svaret",
+          "Navnet på den kunde, du arbejder med i dag",
+          "Hele virksomhedens personalehåndbog"
+        ],
+        "correctIndex": 0,
+        "explanation": "Instruktionerne gælder alle nye chats. Skriv hvem du er, og hvordan Copilot skal svare."
+      },
+      {
+        "question": "Hvorfor skriver du ikke kundenavne i instruktionerne?",
+        "options": [
+          "Fordi Copilot ikke kan læse navne",
+          "Fordi instruktionerne gælder alle dine chats, også dem, der ikke handler om kunden",
+          "Fordi feltet kun må have ti ord"
+        ],
+        "correctIndex": 1,
+        "explanation": "Instruktionerne følger med i hver ny chat. Navne og ting, der kun gælder én opgave, skriver du i chatten."
+      },
+      {
+        "question": "Du har gemt dine instruktioner. Hvordan ser du, om de virker?",
+        "options": [
+          "Du spørger Copilot, om den har læst dem",
+          "Du skriver dem ind igen i den chat, du har åben",
+          "Du starter en ny chat og ser, om svaret lyder, som du bad om"
+        ],
+        "correctIndex": 2,
+        "explanation": "Instruktionerne gælder nye chats. Start en, stil et almindeligt spørgsmål, og se, om svaret følger dem."
+      }
+    ],
+    "copilot-1-6": [
+      {
+        "question": "Hvad er forskellen på dine instruktioner og det, Copilot husker?",
+        "options": [
+          "Der er ingen forskel",
+          "Instruktionerne skriver du selv. Det, Copilot husker, bygger den selv op",
+          "Det, Copilot husker, kan kun IT se"
+        ],
+        "correctIndex": 1,
+        "explanation": "Du bestemmer hvert ord i instruktionerne. Det, Copilot husker, gemmer den selv, mens I arbejder."
+      },
+      {
+        "question": "Copilot svarer, som om du arbejder i salg, men du arbejder i kundeservice. Hvad gør du?",
+        "options": [
+          "Finder oplysningen i oversigten over det, Copilot husker, og sletter den",
+          "Starter en ny chat og håber, det går over",
+          "Skriver i hver chat, at du ikke er i salg"
+        ],
+        "correctIndex": 0,
+        "explanation": "Copilot har husket noget forkert. Slet oplysningen i oversigten, så forsvinder den fra nye chats."
+      },
+      {
+        "question": "Du kan ikke finde oversigten over det, Copilot husker. Hvad kan det skyldes?",
+        "options": [
+          "At du har for mange chats",
+          "At du har skrevet instruktioner",
+          "At IT har slået funktionen fra"
+        ],
+        "correctIndex": 2,
+        "explanation": "Funktionen er slået til som standard, men IT kan slå den fra. Spørg IT, hvis du ikke kan finde den."
+      }
+    ],
+    "copilot-1-7": [
+      {
+        "question": "Hvad har Copilot adgang til?",
+        "options": [
+          "Alle filer i virksomheden",
+          "Det samme, som du selv har adgang til",
+          "Kun de filer, du har åbnet i dag"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot har adgang til det samme som dig og ikke mere. Kan du ikke åbne en fil, kan Copilot heller ikke bruge den."
+      },
+      {
+        "question": "Hvorfor må du ikke give din private Copilot en arbejdsfil?",
+        "options": [
+          "Fordi beskyttelsen af data kun gælder arbejdskontoen",
+          "Fordi den private Copilot ikke kan læse filer",
+          "Fordi den private Copilot er langsommere"
+        ],
+        "correctIndex": 0,
+        "explanation": "På arbejdskontoen bliver dine data i virksomheden. Den beskyttelse gælder ikke den private Copilot."
+      },
+      {
+        "question": "Hvem bestemmer, hvad du må dele med Copilot på arbejdskontoen?",
+        "options": [
+          "Microsoft",
+          "Du selv",
+          "Din virksomhed, i jeres AI-politik"
+        ],
+        "correctIndex": 2,
+        "explanation": "At data er beskyttet, betyder ikke, at alt er tilladt. Jeres AI-politik siger, hvad du må dele."
+      }
+    ]
+  }
+}

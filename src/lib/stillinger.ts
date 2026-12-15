@@ -1,4 +1,6 @@
 import data from "../../content/stillinger/brancher.json";
+import en from "../../content/stillinger/brancher.en.json";
+import type { Locale } from "@/lib/i18n/locale";
 
 // Brancher, stillinger and grundroller (Marco 2026-12-12): the 20 most common office industries in Denmark with 8 jobs
 // each. Every stilling has a grundrolle, so content can be shared across industries. Pure data, client and server.
@@ -23,6 +25,13 @@ export function findStilling(slug: string | null | undefined): (Stilling & { bra
     if (s) return { ...s, branche: b };
   }
   return null;
+}
+
+const EN_NAMES: Readonly<Record<string, string>> = en.names;
+
+/** A branche, stilling or grundrolle name in the UI language (English lookup, Danish fallback). */
+export function stillingName(name: string, locale: Locale): string {
+  return locale === "en" ? (EN_NAMES[name] ?? name) : name;
 }
 
 /** The industry for a DB07 code (CVR), longest prefix wins. */

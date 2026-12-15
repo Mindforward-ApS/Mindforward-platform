@@ -5,12 +5,13 @@ import { OnboardingFrame } from "@/components/onboarding/frame";
 import { ErrorNote, Field, PRIMARY_CLASS, SoftNote } from "@/components/onboarding/parts";
 import { placementConfig } from "@/lib/config/placement";
 import { MARKETING_CONSENT } from "@/lib/legal/marketing-consent";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { findAnonymousResult, latestUserResult, resultView, type ResultView } from "@/server/placement/service";
 import { PLACEMENT_COOKIE } from "@/server/placement/tokens";
 import { giveMarketingConsent } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // P5: the result is shown WITHOUT email or consent, in the onboarding frame like "Din plan er klar" (Marco
 // 2026-12-12): white rows, one black button. Below it: the voluntary, UNTICKED consent checkbox (MFL § 10) and
@@ -34,8 +35,8 @@ function Section({ title, sub, children }: { title: string; sub?: string; childr
   );
 }
 
-function SaveButton({ saved }: { saved: boolean }) {
-  const t = getMessages().placement.result;
+async function SaveButton({ saved }: { saved: boolean }) {
+  const t = (await getT()).placement.result;
   return (
     <div className="grid gap-[clamp(6px,1vh,10px)]">
       <p className="text-[0.875rem] text-web-muted">
@@ -48,8 +49,8 @@ function SaveButton({ saved }: { saved: boolean }) {
   );
 }
 
-function ResultBody({ view, saved }: { view: ResultView; saved: boolean }) {
-  const t = getMessages().placement.result;
+async function ResultBody({ view, saved }: { view: ResultView; saved: boolean }) {
+  const t = (await getT()).placement.result;
   const { score } = view.plan;
   const preview = view.plan.items.slice(0, placementConfig.planPreviewCount);
   const more = view.plan.items.length - preview.length;
@@ -107,8 +108,8 @@ function ResultBody({ view, saved }: { view: ResultView; saved: boolean }) {
   );
 }
 
-function ConsentForm({ status, email }: { status?: string; email?: string }) {
-  const t = getMessages().placement.consent;
+async function ConsentForm({ status, email }: { status?: string; email?: string }) {
+  const t = (await getT()).placement.consent;
   const errorKey = status && status in CONSENT_ERRORS ? CONSENT_ERRORS[status as keyof typeof CONSENT_ERRORS] : undefined;
   return (
     <section id="samtykke" className="grid scroll-mt-6 gap-[clamp(8px,1.4vh,14px)] rounded-[10px] bg-web-white p-[clamp(14px,2.2vh,20px)] ring-1 ring-web-line">
@@ -143,7 +144,7 @@ function ConsentForm({ status, email }: { status?: string; email?: string }) {
 }
 
 async function Content({ searchParams }: { searchParams: Promise<{ samtykke?: string }> }) {
-  const t = getMessages().placement.result;
+  const t = (await getT()).placement.result;
   const [sp, jar, ctx] = await Promise.all([searchParams, cookies(), getAuthContext()]);
   const token = jar.get(PLACEMENT_COOKIE)?.value;
   const result = (token ? await findAnonymousResult(db(), token) : null) ?? (ctx ? await latestUserResult(db(), ctx.user.id, ctx.session.activeOrganizationId) : null);

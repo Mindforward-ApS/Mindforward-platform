@@ -13,35 +13,25 @@ import { answer } from "@/components/platform/oversigt/MiniMiwa";
 import { Avatar, ME } from "@/components/platform/leaderboard/Leaderboard";
 import { recordClientEvent } from "@/app/(learner)/gamification-actions";
 import { gamification } from "@/components/platform/gamification/store";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format, intlTag } from "@/lib/i18n";
+import type { Messages } from "@/lib/i18n";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 
-const PROMISES = ["Få svar på spørgsmål, døgnet rundt", "Hjælp til forløb, opgaver og øvelser", "Personlige læringsplaner", "Forklaringer i et enkelt sprog"];
-const ACTIONS = ["Opsummér et modul", "Lav en quiz", "Forklar et begreb", "Giv eksempler", "Lav en læringsplan"];
-const WEEKS = [
-  ["Uge 1 – Fundamentet", "Lær de vigtigste funktioner og skriv bedre prompts."],
-  ["Uge 2 – Effektivitet i hverdagen", "Brug Claude til research, skrivning og planlægning."],
-  ["Uge 3 – Avancerede workflows", "Automatiser opgaver og kombinér med andre værktøjer."],
-  ["Uge 4 – Dit eget system", "Byg dine faste workflows og skab resultater i dit arbejde."],
-];
+// Promises, actions, the plan weeks and the example chats: t.pages.miwa.
 
 type Msg = { from: "miwa" | "me"; text: string; plan?: boolean; follow?: string };
 type Chat = { id: number; title: string; msgs: Msg[] };
-const CHATS: Chat[] = [
-  { id: 1, title: "Læringsplan: Claude", msgs: [
-    { from: "me", text: "Kan du lave en læringsplan, så jeg bliver bedre til at bruge Claude i mit arbejde?" },
-    { from: "miwa", text: "Klart! Her er en personlig 4-ugers læringsplan, der gør dig markant bedre til at bruge Claude i dit arbejde:", plan: true, follow: "Skal jeg gøre planen mere specifik for din branche eller dine arbejdsopgaver?" },
-  ] },
-  { id: 2, title: "Forklaring af AI-agenter", msgs: [
-    { from: "me", text: "Hvad er en AI-agent?" },
-    { from: "miwa", text: "En AI-agent er en AI, der selv kan tage flere skridt for at løse en opgave: den planlægger, bruger værktøjer og tjekker sit eget arbejde. Vil du se et eksempel fra din hverdag?" },
-  ] },
-  { id: 3, title: "Ideer til automatisering", msgs: [
-    { from: "me", text: "Har du ideer til, hvad jeg kan automatisere?" },
-    { from: "miwa", text: "Start med det, du gør hver uge: mødereferater, svar på faste mails og ugerapporter. Fortæl mig, hvad der fylder mest, så laver vi en plan." },
-  ] },
-];
+type MiwaT = Messages["pages"]["miwa"];
+/** The three example conversations, in the UI language. The first one carries the learning plan. */
+const exampleChats = (t: MiwaT): Chat[] =>
+  t.chats.map((c, i) => ({
+    id: i + 1,
+    title: c.title,
+    msgs: [{ from: "me", text: c.q }, { from: "miwa", text: c.a, plan: i === 0 || undefined, follow: c.follow || undefined }],
+  }));
 type Rec = { lang: string; interimResults: boolean; start(): void; stop(): void; onend: () => void; onresult: (e: { results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void };
 
 function MiwaFace({ size }: { size: number }) {
@@ -83,15 +73,16 @@ function PlanArt() {
 }
 
 function Plan() {
+  const t = useT().pages.miwa;
   return (
     <div className={`${CARD} mt-2.5 flex items-center gap-4 px-4 py-3.5 pr-5`}>
       <div className="min-w-0 flex-1">
-        <b className="flex items-center gap-2.5 text-[15px] font-semibold"><CalendarBlankIcon size={20} />4-ugers læringsplan: Claude i praksis</b>
+        <b className="flex items-center gap-2.5 text-[15px] font-semibold"><CalendarBlankIcon size={20} />{t.planTitle}</b>
         <ol className="mt-2.5 space-y-1.5">
-          {WEEKS.map(([t, d], i) => (
-            <li key={t} className="flex items-center gap-3">
+          {t.weeks.map(([w, d], i) => (
+            <li key={w} className="flex items-center gap-3">
               <span className="grid size-7 shrink-0 place-items-center rounded-full text-[12.5px] font-bold text-pf-white" style={{ background: ORANGE }}>{i + 1}</span>
-              <span className="leading-tight"><b className="block text-[14px] font-semibold">{t}</b><span className="text-[13px] text-heading/70">{d}</span></span>
+              <span className="leading-tight"><b className="block text-[14px] font-semibold">{w}</b><span className="text-[13px] text-heading/70">{d}</span></span>
             </li>
           ))}
         </ol>
@@ -102,7 +93,9 @@ function Plan() {
 }
 
 export function SpoergMiwa() {
-  const [chats, setChats] = useState(CHATS);
+  const { miwa: t, common } = useT().pages;
+  const locale = useLocale();
+  const [chats, setChats] = useState(() => exampleChats(t));
   const [active, setActive] = useState(1);
   const [draft, setDraft] = useState("");
   const [listening, setListening] = useState(false);
@@ -121,7 +114,7 @@ export function SpoergMiwa() {
     const text = q.trim();
     if (!text) return;
     grew.current = true;
-    setChats((cs) => cs.map((c) => (c.id === chat.id ? { ...c, msgs: [...c.msgs, { from: "me", text }, { from: "miwa", text: answer(text) }] } : c)));
+    setChats((cs) => cs.map((c) => (c.id === chat.id ? { ...c, msgs: [...c.msgs, { from: "me", text }, { from: "miwa", text: answer(text, locale) }] } : c)));
     setDraft("");
     // Gamification v1: "Hej Miwa" and "Spørgelysten" count questions to the tutor.
     void recordClientEvent({ type: "TUTOR_QUESTION" }).then((r) => r.ok && gamification.announce(r.gamification));
@@ -137,23 +130,23 @@ export function SpoergMiwa() {
     const SR = w.SpeechRecognition ?? w.webkitSpeechRecognition;
     if (!SR) return;
     const r = new SR();
-    r.lang = "da-DK"; r.interimResults = true;
-    r.onresult = (e) => { const t = Array.from(e.results).map((x) => x[0].transcript).join(""); setDraft(t); if (e.results[e.results.length - 1].isFinal) send(t); };
+    r.lang = intlTag(locale); r.interimResults = true;
+    r.onresult = (e) => { const said = Array.from(e.results).map((x) => x[0].transcript).join(""); setDraft(said); if (e.results[e.results.length - 1].isFinal) send(said); };
     r.onend = () => setListening(false);
     rec.current = r; r.start(); setListening(true);
   }
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-4 text-heading lg:-mb-6 lg:grid-rows-[minmax(0,1fr)] lg:h-[calc(100svh-5rem)]">
-      <h1 className="sr-only">Spørg Miwa</h1>
+      <h1 className="sr-only">{t.title}</h1>
       {/* The chat is one big card from the top to the bottom (Marco 2026-12-01: banner and the four help cards removed). */}
       <div className={`${CARD} flex min-h-0 flex-col overflow-hidden`}>
         {/* Miwa says hello at the top of the chat (Marco 2026-12-01). */}
         <header className="flex shrink-0 items-center gap-3.5 border-b border-[#f0f0f2] px-6 py-4">
           <MiwaFace size={48} />
           <div className="leading-tight">
-            <p className="text-[18px] font-semibold tracking-[-0.01em]">Hej {ME.split(" ")[0]}!</p>
-            <p className="mt-0.5 text-[14px] text-heading/65">Hvordan kan jeg hjælpe dig i dag?</p>
+            <p className="text-[18px] font-semibold tracking-[-0.01em]">{format(t.hello, { name: ME.split(" ")[0] })}</p>
+            <p className="mt-0.5 text-[14px] text-heading/65">{t.helpToday}</p>
           </div>
         </header>
 
@@ -173,7 +166,7 @@ export function SpoergMiwa() {
                   {m.plan && <Plan />}
                   <div className="mt-2 flex items-center gap-1 text-heading/60">
                     {m.follow && <p className="mr-auto px-1 text-[14.5px] text-heading">{m.follow}</p>}
-                    {[[ThumbsUpIcon, "Godt svar"], [ThumbsDownIcon, "Dårligt svar"], [CopyIcon, "Kopiér"], [DotsThreeIcon, "Flere handlinger"]].map(([I, l]) => { const Icon = I as typeof CopyIcon; return <button key={l as string} type="button" aria-label={l as string} className="grid size-8 place-items-center rounded-full hover:bg-pf-white hover:text-heading"><Icon size={18} weight={Icon === DotsThreeIcon ? "bold" : "regular"} /></button>; })}
+                    {[[ThumbsUpIcon, t.good], [ThumbsDownIcon, t.bad], [CopyIcon, common.copy], [DotsThreeIcon, common.moreActions]].map(([I, l]) => { const Icon = I as typeof CopyIcon; return <button key={l as string} type="button" aria-label={l as string} className="grid size-8 place-items-center rounded-full hover:bg-pf-white hover:text-heading"><Icon size={18} weight={Icon === DotsThreeIcon ? "bold" : "regular"} /></button>; })}
                   </div>
                 </div>
               </div>
@@ -183,41 +176,41 @@ export function SpoergMiwa() {
 
         {/* Composer */}
         <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="m-4 mt-0 flex h-[64px] shrink-0 items-center gap-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 shadow-[0_10px_24px_-18px_rgba(32,22,19,.4)] focus-within:border-[#141416]/35">
-          <button type="button" aria-label="Vedhæft" className="grid size-10 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"><PlusIcon size={18} /></button>
-          <label htmlFor="miwa-draft" className="sr-only">Skriv til Miwa</label>
-          <input id="miwa-draft" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={listening ? "Miwa lytter …" : "Skriv dit spørgsmål her …"} className="h-full min-w-0 flex-1 bg-transparent px-2 text-[15px] outline-none placeholder:text-heading/45" />
-          <button type="button" onClick={mic} aria-label={listening ? "Stop optagelse" : "Tal med Miwa"} aria-pressed={listening} className="grid size-10 place-items-center rounded-full hover:bg-[#f7f7f8]">{listening ? <StopIcon size={20} weight="fill" className="text-[#EC333B]" /> : <MicrophoneIcon size={21} />}</button>
-          <button type="submit" aria-label="Send" className="grid size-11 place-items-center rounded-full text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={19} weight="fill" /></button>
+          <button type="button" aria-label={common.attach} className="grid size-10 place-items-center rounded-full border border-[var(--pf-ebe4e0)] hover:bg-[#f7f7f8]"><PlusIcon size={18} /></button>
+          <label htmlFor="miwa-draft" className="sr-only">{t.writeLabel}</label>
+          <input id="miwa-draft" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={listening ? t.listening : t.placeholder} className="h-full min-w-0 flex-1 bg-transparent px-2 text-[15px] outline-none placeholder:text-heading/45" />
+          <button type="button" onClick={mic} aria-label={listening ? t.stop : t.talk} aria-pressed={listening} className="grid size-10 place-items-center rounded-full hover:bg-[#f7f7f8]">{listening ? <StopIcon size={20} weight="fill" className="text-[#EC333B]" /> : <MicrophoneIcon size={21} />}</button>
+          <button type="submit" aria-label={common.send} className="grid size-11 place-items-center rounded-full text-pf-white shadow-[0_8px_18px_-8px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><PaperPlaneTiltIcon size={19} weight="fill" /></button>
         </form>
       </div>
 
       {/* Right */}
       <aside className="flex min-h-0 flex-col gap-3.5 overflow-y-auto [scrollbar-width:none]">
         <div className={`${CARD} shrink-0 p-4`}>
-          <h2 className="flex items-center gap-3 text-[17px] font-bold tracking-[-0.01em]"><MiwaFace size={40} />Din AI-læringspartner</h2>
+          <h2 className="flex items-center gap-3 text-[17px] font-bold tracking-[-0.01em]"><MiwaFace size={40} />{t.partner}</h2>
           <ul className="mt-3 space-y-2">
-            {PROMISES.map((t) => <li key={t} className="flex items-center gap-2.5 text-[13.5px]"><CheckIcon size={16} weight="bold" className="shrink-0 text-heading" />{t}</li>)}
+            {t.promises.map((x) => <li key={x} className="flex items-center gap-2.5 text-[13.5px]"><CheckIcon size={16} weight="bold" className="shrink-0 text-heading" />{x}</li>)}
           </ul>
         </div>
 
         <div className={`${CARD} shrink-0 p-4`}>
-          <h2 className="text-[16px] font-bold">Populære handlinger</h2>
+          <h2 className="text-[16px] font-bold">{t.popular}</h2>
           <ul className="mt-2.5 space-y-2">
-            {ACTIONS.map((t) => (
-              <li key={t}>
-                <button type="button" onClick={() => send(t)} className="flex h-[46px] w-full items-center rounded-[10px] border border-[var(--pf-ebe4e0)] px-4 text-left text-[14px] font-medium transition hover:bg-[#f7f7f8]">{t}</button>
+            {t.actions.map((x) => (
+              <li key={x}>
+                <button type="button" onClick={() => send(x)} className="flex h-[46px] w-full items-center rounded-[10px] border border-[var(--pf-ebe4e0)] px-4 text-left text-[14px] font-medium transition hover:bg-[#f7f7f8]">{x}</button>
               </li>
             ))}
           </ul>
         </div>
 
         <div className={`${CARD} flex-1 shrink-0 p-4`}>
-          <div className="flex items-center justify-between"><h2 className="text-[16px] font-bold">Dine seneste samtaler</h2><button type="button" className="inline-flex items-center gap-1 text-[12.5px] font-semibold hover:underline">Se alle<ArrowRightIcon size={12} weight="bold" /></button></div>
+          <div className="flex items-center justify-between"><h2 className="text-[16px] font-bold">{t.recent}</h2><button type="button" className="inline-flex items-center gap-1 text-[12.5px] font-semibold hover:underline">{common.seeAll}<ArrowRightIcon size={12} weight="bold" /></button></div>
           <ul className="mt-2 space-y-0.5">
             {chats.map((c) => (
               <li key={c.id} className={`flex items-center gap-1 rounded-[10px] ${c.id === chat.id ? "bg-[#fff4ec]" : "hover:bg-[#f7f7f8]"}`}>
                 <button type="button" onClick={() => open(c.id)} aria-current={c.id === chat.id ? "true" : undefined} className="flex h-10 min-w-0 flex-1 items-center gap-3 px-2 text-left text-[13.5px]"><ChatCircleIcon size={19} className="shrink-0" /><span className="truncate">{c.title}</span></button>
-                <button type="button" aria-label="Flere handlinger" className="grid size-8 place-items-center rounded-full text-heading/60 hover:text-heading"><DotsThreeIcon size={18} weight="bold" /></button>
+                <button type="button" aria-label={common.moreActions} className="grid size-8 place-items-center rounded-full text-heading/60 hover:text-heading"><DotsThreeIcon size={18} weight="bold" /></button>
               </li>
             ))}
           </ul>

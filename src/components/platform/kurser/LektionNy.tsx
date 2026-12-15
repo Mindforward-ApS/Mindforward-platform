@@ -6,25 +6,45 @@
 // Prøv: egen opgave eller eksempel, et svarfelt, kriterierne, hint 1–2, og efter to forsøg hint 3 (løsningen).
 // Vælg den bedste tjekkes mod facit i koden. Fri opgave tjekker brugeren selv mod kriterierne, indtil Sofias
 // bedømmelse er bygget: alle skal-kriterier, og ved fire kriterier må ét af de øvrige mangle.
+// Ny opbygning (15. december 2026): Hjælp styrer hints (Vist: fra start, Støttet: efter 2 forsøg, Selv: ingen), og
+// KLIK SELV er en tjekliste, man gør i sit eget værktøj (Marco 2026-12-14: ingen sandkasse til klik selv).
+// Marco 2026-12-15: lessons with a click simulation (klik/index.ts) show it instead of the checklist: the same screens
+// as the video, then "Åbn i din egen …" with the lesson's tips. Lessons without one keep the checklist.
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretRightIcon, CheckIcon, LightbulbIcon, XIcon } from "@phosphor-icons/react";
 import { useCalm } from "@/components/platform/gamification/store";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format, type Messages } from "@/lib/i18n";
 import { SofiaFigur, type SofiaMoment } from "@/components/platform/lektionsflow/SofiaFigur";
 import { TutorBubble } from "@/components/platform/lektionsflow/parts";
 import type { LektionView, ViewProev } from "@/server/kurser/lektion";
-import { gradeAnswer } from "@/app/(learner)/forloeb/kurser-actions";
+import type { KlikBlock } from "@/lib/schemas/kurser";
+import { choiceSlug, stepKey } from "@/lib/kurser-valg";
+import { gradeAnswer, saveChoice, saveKlikResult } from "@/app/(learner)/forloeb/kurser-actions";
 import { markerGennemfoert } from "./kursus-fremdrift";
+import { klikLesson } from "./klik";
+import { localizeLesson } from "./klik/localize";
+import { KlikSelv, type KlikResult } from "./klik/KlikSelv";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const LINE = "var(--pf-ebe4e0)";
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
 type Step = { kind: "learn" | "try"; is: number[]; label: string } | { kind: "quiz"; label: string } | { kind: "done"; label: string };
-type Outcome = "selv" | "hint" | "loesning";
+/** "videre": a Selv exercise the learner left after two tries, without hints or a solution. */
+type Outcome = "selv" | "hint" | "loesning" | "videre";
 type Grade = { feedback: string; criteria: { id: string; met: boolean; note: string }[] };
 type ProevState = { variant: "own" | "example"; text: string; pick: string | null; checked: boolean; attempts: number; hints: number; ticks: string[]; outcome: Outcome | null; wrong: boolean; grade: Grade | null; grading: boolean; notice: string };
 const freshProev = (): ProevState => ({ variant: "own", text: "", pick: null, checked: false, attempts: 0, hints: 0, ticks: [], outcome: null, wrong: false, grade: null, grading: false, notice: "" });
+/** KLIK SELV: which steps are done, and the answer picked in a step with choices (step index → answer). */
+type KlikState = { done: number[]; picked: Record<number, string>; open: number[] };
+const freshKlik = (): KlikState => ({ done: [], picked: {}, open: [] });
+/** Hints may be shown now: Vist from the start, Støttet after two failed attempts, Selv never. */
+const hintsAllowed = (help: ViewProev["help"], attempts: number) => help === "vist" || (help === "stoettet" && attempts >= 2);
+/** The exercise type and KLIK SELV answers arrive as Danish keywords in both languages; shown in the learner's language. */
+const typeLabel = (t: Messages, type: string) => (t.learn.lesson.types as Record<string, string>)[type] ?? type;
+export const choiceLabel = (t: Messages, choice: string) => (t.learn.lesson.choices as Record<string, string>)[choice] ?? choice;
 
 // ── Tekst: afsnit, punktlister og **fed** ──────────────────────────────────────────────────────────────────────
 function Inline({ s }: { s: string }) {
@@ -35,7 +55,9 @@ function Rich({ text }: { text: string }) {
   return (
     <div className="flex flex-col gap-[clamp(6px,1.2vh,12px)] text-[clamp(14px,1.85vh,15.5px)] leading-[1.55] text-heading/90">
       {blocks.map((lines, i) =>
-        lines.every((l) => /^\s*[-*] /.test(l)) ? (
+        lines.length > 1 && lines.every((l) => l.trim().startsWith("|")) ? (
+          <Table key={i} lines={lines} />
+        ) : lines.every((l) => /^\s*[-*] /.test(l)) ? (
           <ul key={i} className="flex flex-col gap-[clamp(2px,0.6vh,6px)] pl-1">
             {lines.map((l, j) => (
               <li key={j} className="flex gap-2.5">
@@ -56,6 +78,38 @@ function Rich({ text }: { text: string }) {
   );
 }
 
+/** A Markdown table: first row is the header, the |---| row is skipped. */
+function Table({ lines }: { lines: string[] }) {
+  const rows = lines
+    .filter((l) => !/^\s*\|[\s:|-]+\|\s*$/.test(l))
+    .map((l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+  const [head, ...body] = rows;
+  return (
+    <table className="w-full border-collapse text-left">
+      <thead>
+        <tr className="border-b border-heading/15">
+          {head.map((c, j) => (
+            <th key={j} className="py-[clamp(1px,0.35vh,4px)] pr-4 font-semibold">
+              <Inline s={c} />
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {body.map((r, k) => (
+          <tr key={k} className="border-b border-heading/10 last:border-0">
+            {r.map((c, j) => (
+              <td key={j} className={`py-[clamp(1px,0.35vh,4px)] pr-4 align-top ${j === 0 ? "font-semibold whitespace-nowrap" : ""}`}>
+                <Inline s={c} />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function Kicker({ children }: { children: ReactNode }) {
   return <span className="block text-[12px] font-bold tracking-[0.06em] text-heading/55 uppercase">{children}</span>;
 }
@@ -69,21 +123,50 @@ function passes(criteria: ViewProev["criteria"], ticks: string[]) {
 
 export function LektionNy({ v }: { v: LektionView }) {
   const calm = useCalm();
+  const t = useT();
+  const tl = t.learn.lesson;
   const steps = useMemo<Step[]>(() => {
     // Every lesson has the same four steps (Marco 2026-12-11): Lær (all reading), Prøv (the tasks, one after the other), Quiz, Gennemført.
-    const of = (k: "se" | "proev") => v.blocks.flatMap((b, i) => (b.kind === k ? [i] : []));
+    const of = (...k: ("se" | "proev" | "klik")[]) => v.blocks.flatMap((b, i) => (k.includes(b.kind) ? [i] : []));
     const list: Step[] = [];
-    if (of("se").length || v.video) list.push({ kind: "learn", is: of("se"), label: "Lær" });
-    if (of("proev").length) list.push({ kind: "try", is: of("proev"), label: "Prøv" });
-    if (v.quiz.length) list.push({ kind: "quiz", label: "Quiz" });
-    list.push({ kind: "done", label: "Gennemført" });
+    if (of("se").length || v.video) list.push({ kind: "learn", is: of("se"), label: tl.steps.learn });
+    // KLIK SELV and the exercises, in the lesson's own order.
+    if (of("proev", "klik").length) list.push({ kind: "try", is: of("proev", "klik"), label: tl.steps.try });
+    if (v.quiz.length) list.push({ kind: "quiz", label: tl.steps.quiz });
+    list.push({ kind: "done", label: tl.steps.done });
     return list;
-  }, [v]);
+  }, [v, tl]);
   const [at, setAt] = useState(0);
   const [learnMode, setLearnMode] = useState<"video" | "text">("video");
   const [proev, setProev] = useState<Record<number, ProevState>>({});
+  // Answers saved earlier (fx the abonnement) count as done steps when the lesson opens again.
+  const [klik, setKlik] = useState<Record<number, KlikState>>(() => {
+    const init: Record<number, KlikState> = {};
+    v.blocks.forEach((b, bi) => {
+      if (b.kind !== "klik") return;
+      const picked: Record<number, string> = {};
+      b.steps.forEach((st, si) => {
+        const saved = v.choices[stepKey(bi, si)];
+        const hit = st.choices?.find((c) => choiceSlug(c) === saved);
+        if (hit) picked[si] = hit;
+      });
+      const keys = Object.keys(picked).map(Number);
+      if (keys.length) init[bi] = { done: keys, picked, open: [] };
+    });
+    return init;
+  });
   const [quiz, setQuiz] = useState<{ pick: (number | null)[]; checked: boolean[] }>(() => ({ pick: v.quiz.map(() => null), checked: v.quiz.map(() => false) }));
   const [nudge, setNudge] = useState(0);
+  // The click simulation replaces the lesson's first KLIK SELV block.
+  const locale = useLocale();
+  const sim = useMemo(() => {
+    const l = klikLesson(v.id);
+    return l ? localizeLesson(l, locale) : l;
+  }, [v.id, locale]);
+  const simBlock = sim ? v.blocks.findIndex((b) => b.kind === "klik") : -1;
+  const [simResult, setSimResult] = useState<KlikResult | null>(null);
+  const [simRun, setSimRun] = useState(0);
+  const [simLine, setSimLine] = useState("");
   const card = useRef<HTMLElement>(null);
   const [sub, setSub] = useState(0);
   const step = steps[at]!;
@@ -91,6 +174,9 @@ export function LektionNy({ v }: { v: LektionView }) {
   // The block on screen: the current task in Prøv, the first text in Lær.
   const bi = step.kind === "try" ? step.is[sub]! : step.kind === "learn" ? step.is[0]! : -1;
   const moreTasks = step.kind === "try" && sub < step.is.length - 1;
+  const simHere = step.kind === "try" && bi === simBlock && simBlock >= 0;
+  /** The simulation is running: the card has no scroll and the app screen takes the space that is left. */
+  const simRunning = simHere && !simResult;
 
   useEffect(() => {
     card.current?.scrollTo({ top: 0 });
@@ -100,21 +186,30 @@ export function LektionNy({ v }: { v: LektionView }) {
 
   const ps = (i: number) => proev[i] ?? freshProev();
   const setPs = (i: number, patch: Partial<ProevState>) => setProev((p) => ({ ...p, [i]: { ...(p[i] ?? freshProev()), ...patch } }));
+  const ks = (i: number) => klik[i] ?? freshKlik();
+  const setKs = (i: number, patch: Partial<KlikState>) => setKlik((k) => ({ ...k, [i]: { ...(k[i] ?? freshKlik()), ...patch } }));
+  const klikDone = (b: KlikBlock, s: KlikState) => b.steps.every((_, i) => s.done.includes(i));
 
   // Hvad Sofia siger, og hvornår hun bevæger sig.
   const line = (() => {
-    if (step.kind === "done") return v.outro || "Godt klaret.";
-    if (step.kind === "quiz") return "Tre hurtige spørgsmål, så du er sikker på det vigtigste.";
-    if (step.kind === "learn") return at === 0 && v.intro ? v.intro : watching ? "Se videoen. Den viser dig vejen, trin for trin." : "Læs det her. Det tager et par minutter.";
+    if (step.kind === "done") return v.outro || tl.sofia.done;
+    if (step.kind === "quiz") return tl.sofia.quiz;
+    if (step.kind === "learn") return at === 0 && v.intro ? v.intro : watching ? tl.sofia.watch : tl.sofia.read;
     const b = v.blocks[bi]!;
     if (b.kind === "se") return "";
+    if (b.kind === "klik" && bi === simBlock) return simLine || b.intro;
+    if (b.kind === "klik") {
+      if (klikDone(b, ks(bi))) return b.outro || tl.sofia.klikAllDone;
+      return at === 0 && sub === 0 && v.intro ? v.intro : b.intro || format(tl.sofia.klikDo, { tool: v.tool.name });
+    }
     const s = ps(bi);
-    if (s.grading) return "Jeg læser dit svar …";
+    if (s.grading) return tl.sofia.grading;
     if (s.grade) return s.grade.feedback;
     if (at === 0 && sub === 0) return v.intro;
-    if (s.outcome) return s.outcome === "selv" ? "Flot. Det klarede du selv." : "Godt. Nu ved du, hvordan det skal se ud.";
-    if (s.wrong) return b.hints[Math.min(s.hints, 1)] ? `Ikke helt. ${b.hints[Math.min(s.hints, 1)]}` : "Ikke helt. Prøv igen.";
-    return "Nu er det din tur.";
+    if (s.outcome) return s.outcome === "selv" ? tl.sofia.outcomeSelf : s.outcome === "videre" ? tl.sofia.outcomeOn : tl.sofia.outcomeShown;
+    const hint = hintsAllowed(b.help, s.attempts) ? b.hints[Math.min(s.hints, 1)] : "";
+    if (s.wrong) return hint ? format(tl.sofia.notQuiteHint, { hint }) : tl.sofia.notQuite;
+    return tl.sofia.yourTurn;
   })();
   const moment: { kind: SofiaMoment; key: string | number } | null = step.kind === "done" ? { kind: "celebrate", key: "done" } : at === 0 ? { kind: "wave", key: "open" } : { kind: "talk", key: line };
 
@@ -122,9 +217,13 @@ export function LektionNy({ v }: { v: LektionView }) {
   const blocked = (() => {
     if (step.kind === "try") {
       const b = v.blocks[bi]!;
-      if (b.kind === "proev" && !ps(bi).outcome) return b.options.length ? "Vælg et svar, og tjek det" : "Skriv dit svar, og tjek det mod kriterierne";
+      if (b.kind === "proev" && !ps(bi).outcome) return b.options.length ? tl.blocked.pickCheck : tl.blocked.writeCheck;
+      if (b.kind === "klik" && bi === simBlock) {
+        if (!simResult) return tl.blocked.finishExercise;
+        if (b.steps.some((st, i) => st.choices && !ks(bi).picked[i])) return tl.blocked.pickAnswer;
+      } else if (b.kind === "klik" && !klikDone(b, ks(bi))) return tl.blocked.tickAll;
     }
-    if (step.kind === "quiz" && v.quiz.some((q, i) => !quiz.checked[i] || quiz.pick[i] !== q.correctIndex)) return "Svar rigtigt på alle spørgsmål";
+    if (step.kind === "quiz" && v.quiz.some((q, i) => !quiz.checked[i] || quiz.pick[i] !== q.correctIndex)) return tl.blocked.quizAll;
     return "";
   })();
   const left = Math.max(1, Math.round(v.lesson.minutes * (1 - at / Math.max(1, steps.length - 1))));
@@ -142,19 +241,20 @@ export function LektionNy({ v }: { v: LektionView }) {
         <>{at > 0 && step.kind !== "done" ? (
           <button type="button" onClick={() => go(-1)} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
             <ArrowLeftIcon size={15} weight="bold" aria-hidden />
-            Tilbage
+            {t.learn.common.back}
           </button>
         ) : (
-          <Link href={v.course.href} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
-            <ArrowLeftIcon size={15} weight="bold" aria-hidden />
-            {v.course.title}
+          <Link href={v.course.href} className="inline-flex h-10 min-w-0 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+            <ArrowLeftIcon size={15} weight="bold" aria-hidden className="shrink-0" />
+            {/* One line: longer English course names ("Understand AI") are cut with … instead of wrapping. */}
+            <span className="truncate">{v.course.title}</span>
           </Link>
         )}</>
   );
   const nextBtn = (
         <>{step.kind === "done" ? (
           <Link href={v.next?.href ?? v.course.href} className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white hover:brightness-105" style={{ background: ORANGE }}>
-            {v.next ? "Næste lektion" : "Til kurset"}
+            {v.next ? (v.next.href.includes("/eksamen/") ? t.learn.common.toExam : t.learn.common.nextLesson) : t.learn.common.toCourse}
             <ArrowRightIcon size={15} weight="bold" aria-hidden />
           </Link>
         ) : (
@@ -166,7 +266,7 @@ export function LektionNy({ v }: { v: LektionView }) {
             className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-105"}`}
             style={{ background: ORANGE }}
           >
-            {moreTasks ? "Næste opgave" : steps[at + 1]?.kind === "done" ? "Afslut lektionen" : "Fortsæt"}
+            {moreTasks ? tl.nextTask : steps[at + 1]?.kind === "done" ? tl.finish : t.learn.common.continue}
             <ArrowRightIcon size={15} weight="bold" aria-hidden />
           </button>
         )}</>
@@ -174,7 +274,7 @@ export function LektionNy({ v }: { v: LektionView }) {
   const statusLine = (stacked: boolean) => (
         <div className={stacked ? "text-center text-[13.5px]" : "min-w-0 flex-1 text-center text-[13.5px]"}>
           <p id={stacked ? "ln-reason" : undefined} role="status" key={nudge} className={`font-semibold ${blocked && nudge ? "text-heading" : "text-heading/70"} ${nudge && !calm ? "gm-hop" : ""}`}>
-            {step.kind === "done" ? "Godt gået!" : blocked && nudge ? blocked : `Ca. ${left} min tilbage`}
+            {step.kind === "done" ? tl.wellDone : blocked && nudge ? blocked : format(tl.minutesLeft, { n: left })}
           </p>
         </div>
   );
@@ -191,22 +291,22 @@ export function LektionNy({ v }: { v: LektionView }) {
   return (
     <div className="flex flex-col gap-3 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
       <div className="flex shrink-0 flex-wrap items-center gap-3">
-        <nav aria-label="Brødkrummer" className="min-w-0 flex-1">
+        <nav aria-label={t.learn.common.breadcrumbs} className="min-w-0 flex-1">
           <ol className="flex min-w-0 items-center gap-2 text-[14px] font-medium">
             <li className="truncate">
               <Link href={v.course.href} className="hover:underline">{v.course.title}</Link>
             </li>
             <li aria-hidden><CaretRightIcon size={12} weight="bold" className="text-heading/55" /></li>
             <li className="truncate">
-              <Link href={`${v.course.href}#modul-${v.module.nr}`} className="hover:underline">Modul {v.module.nr}: {v.module.title}</Link>
+              <Link href={`${v.course.href}#modul-${v.module.nr}`} className="hover:underline">{format(tl.crumbModule, { nr: v.module.nr, title: v.module.title })}</Link>
             </li>
             <li aria-hidden><CaretRightIcon size={12} weight="bold" className="text-heading/55" /></li>
-            <li aria-current="page" className="shrink-0 font-semibold">Lektion {v.lesson.nr}</li>
+            <li aria-current="page" className="shrink-0 font-semibold">{format(tl.crumbLesson, { nr: v.lesson.nr })}</li>
           </ol>
         </nav>
       </div>
 
-      <ol aria-label="Lektionens trin" className="grid shrink-0 gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+      <ol aria-label={tl.stepsAria} className="grid shrink-0 gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
         {steps.map((s, i) => {
           const done = i < at, now = i === at;
           return (
@@ -217,7 +317,7 @@ export function LektionNy({ v }: { v: LektionView }) {
               <span className={`mt-1.5 flex items-center gap-1 truncate text-[12.5px] ${now ? "font-bold text-heading" : done ? "font-medium text-heading/75" : "text-heading/60"}`}>
                 {done && <CheckIcon size={12} weight="bold" aria-hidden />}
                 {i + 1}. {s.label}
-                <span className="sr-only">{done ? " (færdig)" : now ? " (nu)" : ""}</span>
+                <span className="sr-only">{done ? t.learn.common.stepDone : now ? t.learn.common.stepNow : ""}</span>
               </span>
             </li>
           );
@@ -225,9 +325,9 @@ export function LektionNy({ v }: { v: LektionView }) {
       </ol>
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
-        <section ref={card} tabIndex={-1} aria-label={`Trin ${at + 1} af ${steps.length}: ${step.label}`} className={`relative min-h-0 outline-none ${watching ? "overflow-hidden" : "overflow-y-auto"} ${step.kind === "learn" ? "pt-9 pb-1 lg:pr-4" : "rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]"}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
+        <section ref={card} tabIndex={-1} aria-label={format(tl.stepAria, { n: at + 1, total: steps.length, label: step.label })} className={`relative min-h-0 outline-none ${watching || simRunning ? "overflow-hidden" : "overflow-y-auto"} ${step.kind === "learn" ? "pt-9 pb-1 lg:pr-4" : "rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]"}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
           {/* Lær has no card (Marco 2026-12-11): the text sits straight on the grey page. */}
-          <div className={`max-w-[920px] ${watching ? "flex h-full flex-col" : step.kind === "learn" ? "flex min-h-full flex-col" : "mx-auto"}`}>
+          <div className={`${simRunning ? "h-full" : "max-w-[920px]"} ${watching || simRunning ? "flex h-full flex-col" : step.kind === "learn" ? "flex min-h-full flex-col" : "mx-auto"}`}>
             {at === 0 && (
               <div className="mb-[clamp(10px,2vh,20px)]">
                 <div className="flex items-start justify-between gap-4">
@@ -240,7 +340,7 @@ export function LektionNy({ v }: { v: LektionView }) {
             )}
             {step.kind === "learn" && (
               <div className="flex min-h-0 flex-1 flex-col gap-[clamp(14px,2.4vh,24px)]">
-                <Laer video={v.video} title={v.lesson.title} mode={learnMode}>
+                <Laer video={v.video} title={v.lesson.title} mode={learnMode} inDanish={v.videoInDanish ?? false}>
                   {step.is.map((i) => {
                     const b = v.blocks[i]!;
                     return b.kind === "se" ? <Se key={i} b={b} /> : null;
@@ -252,7 +352,47 @@ export function LektionNy({ v }: { v: LektionView }) {
             )}
             {step.kind === "try" && (() => {
               const b = v.blocks[bi]!;
-              return b.kind === "se" ? null : <Proev key={bi} b={b} nr={step.is.length > 1 ? `Opgave ${sub + 1} af ${step.is.length}` : ""} s={ps(bi)} set={(p) => setPs(bi, p)} sandboxHref={v.sandboxHref} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, variant, answer })} />;
+              const licence = sub === 0 && v.noLicence && v.noLicence.licence !== "med" ? <UdenLicens text={v.noLicence.text} known={v.noLicence.licence !== null} /> : null;
+              if (b.kind === "klik" && sim && bi === simBlock) {
+                const save = (si: number, answer: string) => void saveChoice({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, step: si, answer });
+                return (
+                  <div key={bi} className={simRunning ? "flex min-h-0 flex-1 flex-col gap-3" : "flex flex-col gap-5"}>
+                    {!simRunning && licence}
+                    <KlikSelv
+                      key={simRun}
+                      lesson={sim}
+                      help={b.help}
+                      toolName={v.tool.name}
+                      result={simResult}
+                      onLine={setSimLine}
+                      onRestart={() => {
+                        setSimResult(null);
+                        setSimRun((n) => n + 1);
+                      }}
+                      onFinish={(r) => {
+                        setSimResult(r);
+                        void saveKlikResult({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), ...r });
+                      }}
+                      extra={<Valg b={b} s={ks(bi)} set={(p) => setKs(bi, p)} save={save} />}
+                    />
+                  </div>
+                );
+              }
+              if (b.kind === "klik")
+                return (
+                  <div key={bi} className="flex flex-col gap-5">
+                    {licence}
+                    <Klik
+                      b={b}
+                      nr={step.is.length > 1 ? format(tl.taskOf, { n: sub + 1, total: step.is.length }) : ""}
+                      tool={v.tool}
+                      s={ks(bi)}
+                      set={(p) => setKs(bi, p)}
+                      save={(si, answer) => void saveChoice({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, step: si, answer })}
+                    />
+                  </div>
+                );
+              return b.kind === "se" ? null : <div key={bi} className="flex flex-col gap-5">{licence}<Proev key={bi} b={b} nr={step.is.length > 1 ? format(tl.taskOf, { n: sub + 1, total: step.is.length }) : ""} s={ps(bi)} set={(p) => setPs(bi, p)} sandboxHref={v.sandboxHref} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, variant, answer })} /></div>;
             })()}
             {step.kind === "quiz" && <Quiz v={v} state={quiz} setState={setQuiz} />}
             {step.kind === "done" && <Done v={v} proev={proev} />}
@@ -306,23 +446,27 @@ function GoalLine({ text }: { text: string }) {
 // ── Lær (SE) ────────────────────────────────────────────────────────────────────────────────────────────────
 // Lessons with an explainer video let the user choose "Se video" or "Læs"; the video is the default (Marco 2026-12-12).
 function LearnToggle({ mode, set }: { mode: "video" | "text"; set: (m: "video" | "text") => void }) {
+  const tl = useT().learn.lesson;
   return (
-    <div role="tablist" aria-label="Vælg hvordan du vil lære" className="inline-flex shrink-0 gap-1 rounded-[8px] bg-[#141416]/[0.06] p-1">
+    <div role="tablist" aria-label={tl.learnAria} className="inline-flex shrink-0 gap-1 rounded-[8px] bg-[#141416]/[0.06] p-1">
       {(["video", "text"] as const).map((m) => (
         <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => set(m)} className={`h-8 rounded-[6px] px-3.5 text-[13.5px] font-semibold transition ${mode === m ? "bg-pf-white text-heading shadow-sm" : "text-heading/60 hover:text-heading"}`}>
-          {m === "video" ? "Se video" : "Læs"}
+          {m === "video" ? tl.watchVideo : tl.readText}
         </button>
       ))}
     </div>
   );
 }
 
-function Laer({ video, title, mode, children }: { video: string | null; title: string; mode: "video" | "text"; children: ReactNode }) {
+function Laer({ video, title, mode, inDanish, children }: { video: string | null; title: string; mode: "video" | "text"; inDanish: boolean; children: ReactNode }) {
+  const tl = useT().learn.lesson;
   if (!video || mode === "text") return <>{children}</>;
   // The video takes exactly the height that is left, so the Lær step never scrolls (Marco 2026-12-12).
   return (
-    <div className="min-h-0 flex-1">
-      <video key={video} src={video} controls playsInline preload="metadata" aria-label={`Video: ${title}`} className="aspect-video h-full max-h-[506px] w-auto max-w-full rounded-[10px] bg-black" />
+    <div className={inDanish ? "flex min-h-0 flex-1 flex-col items-start gap-1.5" : "min-h-0 flex-1"}>
+      <video key={video} src={video} controls playsInline preload="metadata" aria-label={format(tl.videoAria, { title })} className={`aspect-video ${inDanish ? "min-h-0 flex-1" : "h-full"} max-h-[506px] w-auto max-w-full rounded-[10px] bg-black`} />
+      {/* English learners: the explainer videos are recorded in Danish (one muted line, only when the flag is set). */}
+      {inDanish && <p className="shrink-0 text-[12.5px] text-heading/55">{tl.videoInDanish}</p>}
     </div>
   );
 }
@@ -330,8 +474,8 @@ function Laer({ video, title, mode, children }: { video: string | null; title: s
 function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }) {
   return (
     <div className="flex flex-col gap-5">
-      {/* No videos in the courses (Marco 2026-12-11): a block with only a video script shows the script as text. */}
-      {b.text ? <Rich text={b.text} /> : b.video?.script ? <Rich text={b.video.script} /> : null}
+      {/* The video manuscript is never shown to learners (Marco 2026-12-14): without a video, the lesson text is Lær. */}
+      {b.text ? <Rich text={b.text} /> : null}
     </div>
   );
 }
@@ -341,8 +485,11 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
   const choose = b.options.length > 0 && b.answer !== null;
   const task = s.variant === "own" ? b.tasks.own : b.tasks.example;
   const criteria = b.criteria.filter((c) => !(c.onlyOwn && s.variant === "example"));
-  const canSolution = s.attempts >= 2;
+  const canSolution = s.attempts >= 2 && b.help !== "selv";
+  const canHint = hintsAllowed(b.help, s.attempts) && b.hints.slice(0, 2).some(Boolean);
   const freeForm = b.type === "fri opgave" || b.type === "ret prompten";
+  const t = useT();
+  const tp = t.learn.lesson.proev;
 
   const check = () => {
     if (choose) {
@@ -358,9 +505,9 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
         if (r.ok) {
           set({ grading: false, grade: { feedback: r.feedback, criteria: r.criteria }, ...(r.passed ? { outcome: s.hints ? "hint" : "selv", wrong: false } : { wrong: true, attempts: s.attempts + 1, hints: Math.min(2, s.hints + 1) }) });
         } else if (r.error === "PII") {
-          set({ grading: false, notice: "Fjern navne, CPR-numre og kontaktoplysninger på rigtige personer, og prøv igen." });
+          set({ grading: false, notice: tp.pii });
         } else {
-          set({ grading: false, checked: true, notice: "Sofia kan ikke svare lige nu. Tjek selv dit svar mod kriterierne." });
+          set({ grading: false, checked: true, notice: tp.unavailable });
         }
       });
       return;
@@ -372,12 +519,12 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Kicker>Prøv · {b.type}{nr ? ` · ${nr}` : ""}</Kicker>
+        <Kicker>{tp.kicker} · {typeLabel(t, b.type)}{nr ? ` · ${nr}` : ""}</Kicker>
         {b.tasks.example && (
-          <div role="group" aria-label="Opgave" className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
+          <div role="group" aria-label={tp.taskGroup} className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
             {(["own", "example"] as const).map((x) => (
               <button key={x} type="button" aria-pressed={s.variant === x} onClick={() => set({ variant: x, ticks: [] })} disabled={Boolean(s.outcome)} className={`h-6 rounded-[6px] px-2 text-[12px] font-semibold transition ${s.variant === x ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>
-                {x === "own" ? "Din egen opgave" : b.tasks.exampleIsRole ? "Eksempel fra din rolle" : "Eksempel"}
+                {x === "own" ? tp.own : b.tasks.exampleIsRole ? tp.exampleRole : tp.example}
               </button>
             ))}
           </div>
@@ -386,14 +533,14 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
       <p className="text-[16px] leading-relaxed font-medium">{task}</p>
       {b.material && !choose && (
         <div className="rounded-[10px] border border-[#e6e6e9] bg-[#fafafa] px-4 py-3 text-[14.5px] leading-relaxed text-heading/85">
-          <span className="mb-1 block text-[12px] font-semibold text-heading/55">Materiale</span>
+          <span className="mb-1 block text-[12px] font-semibold text-heading/55">{tp.material}</span>
           <Rich text={b.material} />
         </div>
       )}
 
       {choose && (
         <fieldset className="flex flex-col gap-2" disabled={Boolean(s.outcome)}>
-          <legend className="sr-only">Vælg den bedste</legend>
+          <legend className="sr-only">{tp.pickBest}</legend>
           {b.options.map((o) => {
             const on = s.pick === o.letter;
             const right = s.outcome && o.letter === b.answer;
@@ -409,12 +556,12 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
       )}
 
       <label className="flex flex-col gap-1.5">
-        <span className="text-[13px] font-semibold text-heading/75">{choose ? "Din begrundelse (én sætning)" : "Dit svar"}</span>
-        <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? "Jeg vælger …, fordi …" : "Skriv her, eller prøv det i øvemiljøet og indsæt resultatet."} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#141416]/35 focus:ring-2 focus:ring-[#141416]/10" />
+        <span className="text-[13px] font-semibold text-heading/75">{choose ? tp.reason : tp.answer}</span>
+        <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? tp.reasonPlaceholder : tp.answerPlaceholder} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#141416]/35 focus:ring-2 focus:ring-[#141416]/10" />
       </label>
       {freeForm && !s.outcome && (
         <a href={`${sandboxHref}?tekst=${encodeURIComponent(s.text.trim() || task).slice(0, 900)}`} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
-          Prøv det i øvemiljøet <ArrowUpRightIcon size={13} weight="bold" />
+          {tp.tryPractice} <ArrowUpRightIcon size={13} weight="bold" />
         </a>
       )}
 
@@ -430,7 +577,7 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
                   <span aria-hidden className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${g.met ? "text-white" : "border-2 border-[#d4d4d8]"}`} style={g.met ? { background: "#2f9b67" } : undefined}>{g.met && <CheckIcon size={12} weight="bold" />}</span>
                   <span>
                     <span className="font-semibold">{c?.text ?? g.id}</span>
-                    <span className="sr-only">{g.met ? " (opfyldt)" : " (mangler)"}</span>
+                    <span className="sr-only">{g.met ? t.learn.common.met : t.learn.common.missing}</span>
                     {g.note && <span className="block text-heading/65">{g.note}</span>}
                   </span>
                 </li>
@@ -442,7 +589,7 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
 
       {!choose && s.checked && (
         <fieldset className="rounded-[10px] border border-[#e6e6e9] p-4" disabled={Boolean(s.outcome)}>
-          <legend className="px-1 text-[13px] font-semibold">Tjek dit svar: Hvad er med?</legend>
+          <legend className="px-1 text-[13px] font-semibold">{tp.checkLegend}</legend>
           <ul className="mt-1 flex flex-col gap-2">
             {criteria.map((c) => {
               const on = s.ticks.includes(c.id);
@@ -453,7 +600,7 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
                     <span aria-hidden className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-[6px] border-2 ${on ? "border-transparent text-white" : "border-[#d4d4d8]"}`} style={on ? { background: BAR } : undefined}>{on && <CheckIcon size={12} weight="bold" />}</span>
                     <span>
                       {c.text}
-                      {c.must && <span className="ml-1.5 rounded-[4px] bg-[#f4f4f6] px-1.5 py-0.5 text-[11px] font-semibold text-heading/70">Skal være opfyldt</span>}
+                      {c.must && <span className="ml-1.5 rounded-[4px] bg-[#f4f4f6] px-1.5 py-0.5 text-[11px] font-semibold text-heading/70">{tp.must}</span>}
                     </span>
                   </label>
                 </li>
@@ -466,26 +613,32 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
       {!s.outcome && (
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#141416] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
-            {choose ? "Tjek mit svar" : s.checked ? "Det er med" : s.grading ? "Sofia læser dit svar …" : s.grade ? "Få ny feedback" : "Få feedback fra Sofia"}
+            {choose ? tp.checkMine : s.checked ? tp.itsThere : s.grading ? tp.sofiaReading : s.grade ? tp.newFeedback : tp.getFeedback}
           </button>
-          {s.hints < 2 && (
+          {canHint && s.hints < 2 && (
             <button type="button" onClick={() => set({ hints: s.hints + 1 })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
-              <LightbulbIcon size={15} /> Få et hint
+              <LightbulbIcon size={15} /> {tp.hint}
             </button>
           )}
           {canSolution && (
             <button type="button" onClick={() => set({ outcome: "loesning", hints: 3, pick: b.answer ?? s.pick })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
-              Vis et eksempel på en god løsning
+              {tp.showSolution}
+            </button>
+          )}
+          {/* Selv has no hints and no solution, but never a dead end: after two tries the learner may go on. */}
+          {b.help === "selv" && s.attempts >= 2 && (
+            <button type="button" onClick={() => set({ outcome: "videre" })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+              {tp.goOn}
             </button>
           )}
         </div>
       )}
 
-      {s.hints > 0 && (
+      {s.hints > 0 && (s.outcome === "loesning" || hintsAllowed(b.help, s.attempts)) && (
         <ol className="flex flex-col gap-2">
           {b.hints.slice(0, s.outcome === "loesning" ? 3 : Math.min(2, s.hints)).map((h, i) => h && (
             <li key={i} className="rounded-[10px] bg-[#fff7f0] px-4 py-3 text-[14.5px] leading-relaxed">
-              <b className="mr-1.5 text-[12.5px] text-heading">{i === 2 ? "Eksempel på en god løsning" : `Hint ${i + 1}`}</b>
+              <b className="mr-1.5 text-[12.5px] text-heading">{i === 2 ? tp.solution : format(tp.hintN, { n: i + 1 })}</b>
               {h}
             </li>
           ))}
@@ -493,7 +646,7 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
       )}
       {s.outcome && b.facit && (
         <div className="rounded-[10px] border border-[#cfe9da] bg-[#eef8f2] px-4 py-3 text-[14.5px] leading-relaxed">
-          <b className="mr-1.5 text-[12.5px] text-[#2f7a4f]">Facit</b>
+          <b className="mr-1.5 text-[12.5px] text-[#2f7a4f]">{tp.facit}</b>
           {b.facit}
         </div>
       )}
@@ -501,11 +654,140 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
   );
 }
 
+// ── Klik selv ───────────────────────────────────────────────────────────────────────────────────────────────
+// Marco 2026-12-14: learners practise in their own tool. Each step: the instruction, a check button and the receipt
+// when ticked. A step with choices (fx "Hvilket abonnement har du?") is answered with a button and saved.
+/** The part of a receipt that belongs to the picked answer ("Med licens: … Uden licens: …"), or the whole receipt. */
+function receiptFor(receipt: string, choices: string[] | null, picked: string | undefined) {
+  if (!choices || !picked) return receipt;
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = new RegExp(`${esc(picked)}:\\s*(.+?)(?=\\s(?:${choices.map(esc).join("|")}):|$)`).exec(receipt);
+  return m ? m[1]!.trim() : receipt;
+}
+
+function Klik({ b, nr, tool, s, set, save }: { b: KlikBlock; nr: string; tool: LektionView["tool"]; s: KlikState; set: (p: Partial<KlikState>) => void; save: (step: number, answer: string) => void }) {
+  const tick = (i: number) => set({ done: s.done.includes(i) ? s.done.filter((x) => x !== i) : [...s.done, i] });
+  const t = useT();
+  const tk = t.learn.lesson.klik;
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Kicker>{t.learn.lesson.proev.kicker} · {tk.kicker}{nr ? ` · ${nr}` : ""}</Kicker>
+        <a href={tool.url} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3.5 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+          {format(tk.open, { tool: tool.name })} <ArrowUpRightIcon size={13} weight="bold" aria-hidden />
+          <span className="sr-only">{t.learn.common.newTab}</span>
+        </a>
+      </div>
+      <div>
+        <h2 className="text-[18px] leading-snug font-semibold">{format(tk.doItTitle, { tool: tool.name })}</h2>
+        <p className="mt-1 text-[14px] leading-relaxed text-heading/65">{tk.doItBody}</p>
+      </div>
+      <ol className="flex flex-col gap-2.5">
+        {b.steps.map((st, i) => {
+          const on = s.done.includes(i);
+          const picked = s.picked[i];
+          const showWhere = s.open.includes(i);
+          return (
+            <li key={i} className={`rounded-[10px] border px-4 py-3 transition ${on ? "border-[#cfe9da] bg-[#f6fbf8]" : "border-[#e6e6e9] bg-pf-white"}`}>
+              <div className="flex items-start gap-3">
+                <span aria-hidden className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-[12px] font-bold ${on ? "text-white" : "bg-[#f4f4f6] text-heading/70"}`} style={on ? { background: "#2f9b67" } : undefined}>
+                  {on ? <CheckIcon size={12} weight="bold" /> : i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[15px] leading-snug font-medium">{st.instruction}</p>
+                  {st.choices ? (
+                    <div role="group" aria-label={format(tk.stepPick, { n: i + 1 })} className="mt-2.5 flex flex-wrap gap-2">
+                      {st.choices.map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          aria-pressed={picked === c}
+                          onClick={() => {
+                            set({ picked: { ...s.picked, [i]: c }, done: s.done.includes(i) ? s.done : [...s.done, i] });
+                            save(i, c);
+                          }}
+                          className={`h-8 rounded-[8px] border px-3 text-[13px] font-semibold transition ${picked === c ? "border-[#141416] bg-[#141416] text-white" : "border-[#e6e6e9] bg-pf-white hover:border-[#141416]/30"}`}
+                        >
+                          {choiceLabel(t, c)}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    b.help === "vist" &&
+                    st.goal &&
+                    !on && (
+                      <button type="button" onClick={() => set({ open: showWhere ? s.open.filter((x) => x !== i) : [...s.open, i] })} aria-expanded={showWhere} className="mt-1 text-[13px] font-semibold text-heading/60 underline-offset-2 hover:text-heading hover:underline">
+                        {showWhere ? tk.hide : tk.where}
+                      </button>
+                    )
+                  )}
+                  {showWhere && !on && !st.choices && <p className="mt-1 text-[13.5px] text-heading/70">{format(tk.lookFor, { goal: st.goal.replace(/\bKim Lund\b/g, tk.yourName) })}</p>}
+                  {on && st.receipt && <p role="status" className="mt-1.5 text-[14px] leading-relaxed text-[#2f7a4f]">{receiptFor(st.receipt, st.choices, picked)}</p>}
+                </div>
+                {!st.choices && (
+                  <button type="button" onClick={() => tick(i)} aria-pressed={on} className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-semibold transition ${on ? "border border-[#cfe9da] bg-pf-white text-[#2f7a4f]" : "bg-[#141416] text-white hover:bg-[#2a2a2e]"}`}>
+                    {on ? <><CheckIcon size={13} weight="bold" aria-hidden /> {tk.done}</> : tk.didIt}
+                  </button>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+/** The answer steps of a KLIK SELV block (fx "Hvilket abonnement har du?") under a click simulation. */
+function Valg({ b, s, set, save }: { b: KlikBlock; s: KlikState; set: (p: Partial<KlikState>) => void; save: (step: number, answer: string) => void }) {
+  const asks = b.steps.flatMap((st, i) => (st.choices ? [{ st, i, choices: st.choices }] : []));
+  const t = useT();
+  if (!asks.length) return null;
+  return (
+    <div className="flex flex-col gap-2.5">
+      {asks.map(({ st, i, choices }) => (
+        <div key={i} className="rounded-[10px] border border-[#e6e6e9] px-4 py-[clamp(8px,1.5vh,12px)]">
+          <p className="text-[15px] leading-snug font-medium">{st.instruction}</p>
+          <div role="group" aria-label={t.learn.lesson.klik.pickAnswer} className="mt-2.5 flex flex-wrap gap-2">
+            {choices.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={s.picked[i] === c}
+                onClick={() => {
+                  set({ picked: { ...s.picked, [i]: c }, done: s.done.includes(i) ? s.done : [...s.done, i] });
+                  save(i, c);
+                }}
+                className={`h-8 rounded-[8px] border px-3 text-[13px] font-semibold transition ${s.picked[i] === c ? "border-[#141416] bg-[#141416] text-white" : "border-[#e6e6e9] bg-pf-white hover:border-[#141416]/30"}`}
+              >
+                {choiceLabel(t, c)}
+              </button>
+            ))}
+          </div>
+          {s.picked[i] && st.receipt && <p role="status" className="mt-1.5 text-[14px] leading-relaxed text-[#2f7a4f]">{receiptFor(st.receipt, choices, s.picked[i])}</p>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Copilot lessons that need the licence: what to do without it. Hidden when the learner said "Med licens" in 1.2. */
+function UdenLicens({ text, known }: { text: string; known: boolean }) {
+  const tl = useT().learn.lesson;
+  return (
+    <div className="rounded-[10px] border border-[#e6e6e9] bg-[#fafafa] px-4 py-3 text-[14.5px] leading-relaxed">
+      <span className="mb-1 block text-[12px] font-semibold text-heading/55">{known ? tl.noLicenceKnown : tl.noLicenceUnknown}</span>
+      {text}
+    </div>
+  );
+}
+
 // ── Quiz ────────────────────────────────────────────────────────────────────────────────────────────────────
 function Quiz({ v, state, setState }: { v: LektionView; state: { pick: (number | null)[]; checked: boolean[] }; setState: (s: { pick: (number | null)[]; checked: boolean[] }) => void }) {
+  const tl = useT().learn.lesson;
   return (
     <div className="flex flex-col gap-6">
-      <Kicker>Quiz</Kicker>
+      <Kicker>{tl.steps.quiz}</Kicker>
       {v.quiz.map((q, qi) => {
         const pick = state.pick[qi] ?? null;
         const checked = state.checked[qi] ?? false;
@@ -527,7 +809,7 @@ function Quiz({ v, state, setState }: { v: LektionView; state: { pick: (number |
                 </label>
               );
             })}
-            {checked && !right && <p role="status" className="rounded-[10px] bg-[#f4f4f6] px-3.5 py-2.5 text-[14px] leading-relaxed">{q.explanation} Prøv igen.</p>}
+            {checked && !right && <p role="status" className="rounded-[10px] bg-[#f4f4f6] px-3.5 py-2.5 text-[14px] leading-relaxed">{q.explanation} {tl.quizTryAgain}</p>}
           </fieldset>
         );
       })}
@@ -538,18 +820,20 @@ function Quiz({ v, state, setState }: { v: LektionView; state: { pick: (number |
 // ── Gennemført ──────────────────────────────────────────────────────────────────────────────────────────────
 function Done({ v, proev }: { v: LektionView; proev: Record<number, ProevState> }) {
   const outcomes = Object.values(proev).map((p) => p.outcome);
-  const how = outcomes.includes("loesning") ? "med et eksempel på løsningen" : outcomes.includes("hint") ? "med hjælp fra et hint" : "helt selv";
+  const t = useT();
+  const td = t.learn.lesson.done;
+  const how = outcomes.includes("videre") ? "" : outcomes.includes("loesning") ? td.howSolution : outcomes.includes("hint") ? td.howHint : td.howSelf;
   return (
     <div className="flex flex-col items-start gap-4 py-4">
       <span className="grid size-14 place-items-center rounded-full text-white" style={{ background: BAR }}>
         <CheckIcon size={26} weight="bold" />
       </span>
-      <h2 className="text-[26px] leading-tight font-semibold tracking-[-0.02em]">Lektion {v.lesson.nr} er gennemført</h2>
+      <h2 className="text-[26px] leading-tight font-semibold tracking-[-0.02em]">{format(td.title, { nr: v.lesson.nr })}</h2>
       <p className="text-[15.5px] leading-relaxed text-heading/80">{v.outro}</p>
-      <p className="text-[14px] text-heading/60">Du klarede øvelserne {how}.</p>
+      {how && outcomes.length > 0 && <p className="text-[14px] text-heading/60">{format(td.how, { how })}</p>}
       {v.next && (
         <div className="mt-2 w-full rounded-[10px] border border-[#e6e6e9] px-4 py-3">
-          <span className="block text-[12px] font-semibold text-heading/55">Næste lektion · {v.next.minutes} min</span>
+          <span className="block text-[12px] font-semibold text-heading/55">{v.next.href.includes("/eksamen/") ? td.exam : t.learn.common.nextLesson} · {format(t.learn.common.minutes, { n: v.next.minutes })}</span>
           <b className="text-[16px]">{v.next.title}</b>
         </div>
       )}

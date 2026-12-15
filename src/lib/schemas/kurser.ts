@@ -1,7 +1,13 @@
 import { z } from "zod";
 
-// Kurserne fra Nicholas' lektionsskabelon (content/kurser/kurser.json, lavet af scripts/kurser/importer.ts).
+// Kurserne fra lektionsskabelonen (content/kurser/kurser.json, lavet af scripts/kurser/importer.ts fra kilde-v2).
 // Forstå AI er fælles; ChatGPT, Claude og Copilot ser man kun, hvis man har valgt værktøjet (Marco 2026-12-09).
+// Ny opbygning 15. december 2026: niveau 1–5, Måltype, Hjælp (Vist, Støttet, Selv), Kæde og KLIK SELV.
+
+/** How much help a lesson or exercise gives (formatregler, Marco 2026-12-14): vist = hints from the start,
+ *  stoettet = hints only after two failed attempts, selv = no hints. */
+export const helpSchema = z.enum(["vist", "stoettet", "selv"]);
+export type Help = z.infer<typeof helpSchema>;
 
 export const criterionSchema = z.object({ id: z.string().min(1), text: z.string().min(1), must: z.boolean(), onlyOwn: z.boolean() }).strict();
 export type Criterion = z.infer<typeof criterionSchema>;
@@ -13,6 +19,8 @@ const seSchema = z
     type: z.string(),
     text: z.string(),
     video: z.object({ title: z.string(), length: z.string(), script: z.string() }).strict().nullable(),
+    /** "Teaser til næste lektion": a note for the video maker (what the last 5–10 seconds show). Not shown as text. */
+    teaser: z.string(),
   })
   .strict();
 
@@ -36,13 +44,35 @@ const proevSchema = z
     criteria: z.array(criterionSchema),
     hints: z.array(z.string()).length(3),
     facit: z.string().nullable(),
+    /** The help in this exercise ("Hints vises" / "Hjælp i øvelsen", else the lesson's Hjælp). */
+    help: helpSchema,
   })
   .strict();
 
-export const blockSchema = z.discriminatedUnion("kind", [seSchema, proevSchema]);
+/** One step of KLIK SELV: "instruktion | mål | kvittering | fejlklik | hint". `choices` when the step is an answer the
+ *  learner picks (fx "Hvilket abonnement har du?"): every choice is right and the answer is saved. */
+export const klikStepSchema = z
+  .object({ instruction: z.string().min(1), goal: z.string(), receipt: z.string(), wrong: z.string(), hint: z.string(), choices: z.array(z.string().min(1)).nullable() })
+  .strict();
+export type KlikStep = z.infer<typeof klikStepSchema>;
+
+/** KLIK SELV. Marco 2026-12-14: learners do it in their own tool, so it is shown as a checklist. */
+const klikSchema = z
+  .object({
+    kind: z.literal("klik"),
+    label: z.string(),
+    intro: z.string(),
+    outro: z.string(),
+    help: helpSchema,
+    steps: z.array(klikStepSchema).min(1),
+  })
+  .strict();
+
+export const blockSchema = z.discriminatedUnion("kind", [seSchema, proevSchema, klikSchema]);
 export type Block = z.infer<typeof blockSchema>;
 export type ProevBlock = z.infer<typeof proevSchema>;
 export type SeBlock = z.infer<typeof seSchema>;
+export type KlikBlock = z.infer<typeof klikSchema>;
 
 /** Quiz efter lektionen (Marco 2026-12-09: quizzen bliver). Udkast i content/kurser/kilde/quiz/*.json. */
 export const quizQuestionSchema = z
@@ -57,7 +87,18 @@ export const lessonSchema = z
     nr: z.string().regex(/^\d+\.\d+$/),
     title: z.string().min(1),
     goal: z.string(),
-    level: z.number().int().min(1).max(4),
+    level: z.number().int().min(1).max(5),
+    /** Måltype: Betjening, Formulering, Dømmekraft, Viden, Tilsyn (or "Betjening + skrivning"). */
+    goalType: z.string(),
+    help: helpSchema,
+    /** Kæde: lessons on the same function, help stepped down along the chain. Null = ingen. */
+    chain: z.string().nullable(),
+    /** "Stillbillede" under Sofia's intro in a Støttet/Selv lesson: a note on which still from the earlier video to show. */
+    still: z.string(),
+    /** Status says "Venter": the lesson is only a skeleton until the feature has been seen in a real account. */
+    pending: z.boolean(),
+    /** "Alternativ uden licens" (Copilot): what Sofia says to learners without the licence. */
+    noLicence: z.string().nullable(),
     rhythm: z.string(),
     minutes: z.number().int().positive(),
     plan: z.string(),
@@ -78,7 +119,7 @@ export const lessonSchema = z
 export type LessonJson = z.infer<typeof lessonSchema>;
 
 export const moduleSchema = z
-  .object({ nr: z.number().int().positive(), title: z.string().min(1), subtitle: z.string(), level: z.number().int().min(1).max(4), lessons: z.array(lessonSchema).min(1) })
+  .object({ nr: z.number().int().positive(), title: z.string().min(1), subtitle: z.string(), level: z.number().int().min(1).max(5), lessons: z.array(lessonSchema).min(1) })
   .strict();
 export type ModuleJson = z.infer<typeof moduleSchema>;
 

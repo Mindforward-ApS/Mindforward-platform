@@ -2,7 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import { Badge, Button, Check, cx, EmptyState, Field, Notice, Select, TextArea, type Tone } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format, intlTag } from "@/lib/i18n";
 import { detectPii } from "@/lib/pii";
 import type { SandboxState } from "@/server/sandbox/reducer";
 import { newOverlayId, streamConnectorDemo } from "./api";
@@ -17,9 +18,7 @@ import type { IconName } from "@/components/ui/icons";
 // Views for the simulated Nordlys surfaces: a pane header, then list + detail (or a form column).
 // Only token classes (src/styles/tokens.css) and Mindforward's own kit — never a vendor's look.
 
-const t = getMessages().sandbox;
 type Emit = (intent: Intent) => void;
-const nf = new Intl.NumberFormat("da-DK");
 
 /* ───────────────────────── Local layout helpers ───────────────────────── */
 
@@ -45,6 +44,7 @@ function PaneHeader({ title, meta, children }: { title: ReactNode; meta?: ReactN
  * list, and the detail with a back button once something is open.
  */
 function ListDetail({ list, detail, empty, onBack, listWidth = "@3xl:w-[340px]" }: { list: ReactNode; detail: ReactNode | null; empty: ReactNode; onBack: () => void; listWidth?: string }) {
+  const t = useT().sandbox;
   return (
     <div className="@container flex min-h-0 flex-1">
       <div className="flex min-h-0 flex-1">
@@ -133,6 +133,7 @@ const fileIcon = (kind: FileItem["kind"]): LocalIconName | IconName => (kind ===
 /* ───────────────────────── Mail ───────────────────────── */
 
 export function MailView({ mail, emit }: { mail: MailItem[]; emit: Emit }) {
+  const t = useT().sandbox;
   const [open, setOpen] = useState<MailItem | null>(null);
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="sandbox-mail">
@@ -212,6 +213,7 @@ export function MailView({ mail, emit }: { mail: MailItem[]; emit: Emit }) {
 /* ───────────────────────── Calendar ───────────────────────── */
 
 export function CalendarView({ calendar, emit }: { calendar: CalendarItem[]; emit: Emit }) {
+  const t = useT().sandbox;
   const [open, setOpen] = useState<string | null>(null);
   const days = groupByDay(calendar, (c) => (c.dayOffset === 0 ? `${t.calendar.today} · ${c.dateLabel}` : c.dateLabel));
   const sel = calendar.find((c) => c.id === open) ?? null;
@@ -285,6 +287,7 @@ export function CalendarView({ calendar, emit }: { calendar: CalendarItem[]; emi
 /* ───────────────────────── Files ───────────────────────── */
 
 export function FilesView({ files, emit, onOpenSheet }: { files: FileItem[]; emit: Emit; onOpenSheet: () => void }) {
+  const t = useT().sandbox;
   const [open, setOpen] = useState<FileItem | null>(null);
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="sandbox-files">
@@ -380,6 +383,8 @@ function ToolbarSelect({ label, value, onChange, children }: { label: string; va
 }
 
 export function CrmView({ crm, emit }: { crm: CustomerItem[]; emit: Emit }) {
+  const nf = new Intl.NumberFormat(intlTag(useLocale()));
+  const t = useT().sandbox;
   const [segment, setSegment] = useState("");
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState<string | null>(null);
@@ -519,7 +524,9 @@ export function CrmView({ crm, emit }: { crm: CustomerItem[]; emit: Emit }) {
 /* ───────────────────────── Sheet ───────────────────────── */
 
 export function SheetView({ cells }: { cells: Record<string, SheetCellView> }) {
+  const nf = new Intl.NumberFormat(intlTag(useLocale()));
   const cols = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  const t = useT().sandbox;
   const rows = Array.from(new Set(Object.keys(cells).map((c) => Number(c.slice(1))))).sort((a, b) => a - b);
   const [selected, setSelected] = useState<string | null>(null);
   const sel = selected ? cells[selected] : undefined;
@@ -618,6 +625,7 @@ const KIND_ICON: Record<PracticeKind, { icon: IconName; tone: IconTone }> = {
 
 /** "Til jeres branche": the industry's connectors under neutral names; the layout follows the skin (grid, list, panel). */
 export function PracticeConnectors({ practice, layout, sessionId }: { practice: PracticeView | null; layout: ConnectorsLayout; sessionId: string }) {
+  const t = useT().sandbox;
   const p = t.practice;
   const [open, setOpen] = useState<PracticeKind | null>(null);
   const [tried, setTried] = useState<PracticeKind[]>([]);
@@ -710,6 +718,7 @@ export function PracticeConnectors({ practice, layout, sessionId }: { practice: 
 }
 
 export function ConnectorsView({ state, emit, practice = null, layout = "LIST", sessionId, catalog }: { state: SandboxState; emit: Emit; practice?: PracticeView | null; layout?: ConnectorsLayout; sessionId: string; catalog: CatalogItem[] }) {
+  const t = useT().sandbox;
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="sandbox-connectors">
       <PaneHeader title={t.connectors.heading} />
@@ -726,12 +735,15 @@ export function ConnectorsView({ state, emit, practice = null, layout = "LIST", 
 /* ───────────────────────── Assistants ───────────────────────── */
 
 function TextGate({ text }: { text: string }) {
+  const t = useT().sandbox;
   const r = detectPii(text);
   const kind = r.findings.find((f) => f.severity === "BLOCK")?.kind;
   return kind ? <Notice tone="danger">{t.pii.blocked[kind]}</Notice> : null;
 }
 
-export function AssistantsView({ state, files, emit, title = t.assistants.heading }: { state: SandboxState; files: FileItem[]; emit: Emit; title?: string }) {
+export function AssistantsView({ state, files, emit, title: titleProp }: { state: SandboxState; files: FileItem[]; emit: Emit; title?: string }) {
+  const t = useT().sandbox;
+  const title = titleProp ?? t.assistants.heading;
   const [instructions, setInstructions] = useState("");
   const [knowledge, setKnowledge] = useState<string[]>([]);
   const blocked = detectPii(instructions).action === "BLOCK";
@@ -800,7 +812,9 @@ export function AssistantsView({ state, files, emit, title = t.assistants.headin
 
 /* ───────────────────────── Automations ───────────────────────── */
 
-export function AutomationsView({ state, emit, title = t.automations.heading }: { state: SandboxState; emit: Emit; title?: string }) {
+export function AutomationsView({ state, emit, title: titleProp }: { state: SandboxState; emit: Emit; title?: string }) {
+  const t = useT().sandbox;
+  const title = titleProp ?? t.automations.heading;
   const [prompt, setPrompt] = useState("");
   const [weekday, setWeekday] = useState(5);
   const [time, setTime] = useState("08:00");

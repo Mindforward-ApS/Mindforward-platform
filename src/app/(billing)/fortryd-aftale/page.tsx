@@ -4,12 +4,13 @@ import { appCard, appField, authField } from "@/components/ui/family";
 import { DarkSubmit } from "@/components/ui/family-buttons";
 import { Icon } from "@/components/ui/icons";
 import { Notice } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+
 import { getAuthContext } from "@/server/auth/authz";
 import { currentSubscription } from "@/server/billing/entitlements";
 import { agreementLabel, isWithdrawalOpen } from "@/server/billing/withdrawal";
 import { db } from "@/server/db";
 import { submitWithdrawalForm } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // Fortryd aftale (forbrugeraftaleloven § 20 a): every field and text is legally required and kept as is. Logged out it
 // is the cream split screen from log ind; logged in it sits in the platform as white cards (Marco 2026-12-12).
@@ -42,8 +43,8 @@ function Label({ look, label, help, children }: { look: Look; label: string; hel
   );
 }
 
-function Form({ look, known, error }: { look: Look; known: Known; error?: string }) {
-  const t = getMessages().billing.withdrawal;
+async function Form({ look, known, error }: { look: Look; known: Known; error?: string }) {
+  const t = (await getT()).billing.withdrawal;
   const field = look === "auth" ? authField : appField;
   return (
     <>
@@ -78,8 +79,8 @@ function Form({ look, known, error }: { look: Look; known: Known; error?: string
   );
 }
 
-function Steps({ look }: { look: Look }) {
-  const t = getMessages().billing.withdrawal;
+async function Steps({ look }: { look: Look }) {
+  const t = (await getT()).billing.withdrawal;
   return (
     <ol className={look === "auth" ? "grid gap-[clamp(4px,1vh,10px)]" : "grid gap-3"}>
       {t.steps.map((step, i) => (
@@ -93,7 +94,7 @@ function Steps({ look }: { look: Look }) {
 }
 
 async function Gate({ searchParams }: { searchParams: Promise<{ fejl?: string }> }) {
-  const t = getMessages().billing.withdrawal;
+  const t = (await getT()).billing.withdrawal;
   const [sp, ctx, known] = await Promise.all([searchParams, getAuthContext().catch(() => null), prefill().catch(() => null)]);
   if (!ctx) {
     return (

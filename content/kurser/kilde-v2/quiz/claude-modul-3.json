@@ -1,0 +1,197 @@
+{
+  "comment": "Quiz til Claude modul 3 (Design). Tre spørgsmål pr. lektion om hvorfor og hvornår. Skrevet 15. december 2026 efter specifikationer/claude.md.",
+  "lessons": {
+    "claude-3-1": [
+      {
+        "question": "Du skal bruge en one-pager til nye kunder. Hvilken bestilling giver det bedste første udkast?",
+        "options": [
+          "En, der siger, hvad det er, hvem det er til, hvad der skal stå, og hvor det skal bruges",
+          "En, der siger, at det skal være flot og moderne",
+          "En, der beder Claude om at finde på indholdet selv"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude kan ikke gætte modtager, indhold og brug. Med de fire ting rammer det første udkast meget tættere."
+      },
+      {
+        "question": "Hvorfor beder du om to retninger i stedet for én?",
+        "options": [
+          "Fordi Claude ellers kun laver halvdelen af designet",
+          "Fordi det er lettere at sige, hvad du vil have, når du kan sammenligne",
+          "Fordi det ene udkast altid er forkert"
+        ],
+        "correctIndex": 1,
+        "explanation": "To udkast side om side gør det lettere at se, hvad du kan lide, og hvad du ikke kan lide."
+      },
+      {
+        "question": "Du skal bruge designet igen i næste uge. Hvad gør du?",
+        "options": [
+          "Tager et skærmbillede, før du lukker chatten",
+          "Beder Claude lave det forfra med samme bestilling",
+          "Finder det under Artefakter i Dit bibliotek"
+        ],
+        "correctIndex": 2,
+        "explanation": "Alt, du laver, bliver gemt som en artefakt. Du finder det igen i Dit bibliotek og kan rette videre i det."
+      }
+    ],
+    "claude-3-2": [
+      {
+        "question": "Der er en stavefejl i overskriften. Hvad er hurtigst?",
+        "options": [
+          "At rette den selv direkte på lærredet",
+          "At beskrive fejlen i samtalen",
+          "At bede Claude lave designet forfra"
+        ],
+        "correctIndex": 0,
+        "explanation": "Små ting retter du selv. Det tager længere tid at beskrive et ord end at rette det."
+      },
+      {
+        "question": "Billedet øverst skal flyttes. Hvorfor sætter du en kommentar på selve billedet?",
+        "options": [
+          "Fordi kommentarer er gratis, og beskeder i samtalen ikke er",
+          "Fordi Claude så ved præcis, hvilket sted du mener",
+          "Fordi billeder ikke kan ændres fra samtalen"
+        ],
+        "correctIndex": 1,
+        "explanation": "En kommentar sidder på stedet. Så skal Claude ikke gætte, hvilket billede du mener."
+      },
+      {
+        "question": "Du vil have fem ting ændret i designet. Hvad gør du?",
+        "options": [
+          "Skriver alle fem i én besked, så det går hurtigere",
+          "Starter et nyt design",
+          "Beder om én rettelse ad gangen"
+        ],
+        "correctIndex": 2,
+        "explanation": "Én rettelse ad gangen gør det let at se, hvad der ændrede sig, og hvad der gik galt, hvis noget gør."
+      }
+    ],
+    "claude-3-3": [
+      {
+        "question": "Hvad skal Claude vide for at lave en brugbar præsentation?",
+        "options": [
+          "Hvilken skrifttype du bedst kan lide",
+          "Modtager, antal slides, kilde og hvad den skal ende med",
+          "Hvor lang tid du har brugt på emnet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Modtager, længde, kilde og slutning bestemmer, hvad der skal med, og hvad der skal stå til sidst."
+      },
+      {
+        "question": "Præsentationen er bygget ud fra et referat. Hvad tjekker du, før du viser den?",
+        "options": [
+          "Tal og navne mod referatet",
+          "At der er billeder på alle slides",
+          "At den har præcis fem slides"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude kan runde af eller bytte om på tal og navne. Kilden er facit."
+      },
+      {
+        "question": "Du skal vise præsentationen på et møde uden for Claude. Hvad gør du?",
+        "options": [
+          "Kopierer teksten ind i en mail",
+          "Tager et skærmbillede af hver slide",
+          "Henter den som fil, fx PowerPoint eller PDF"
+        ],
+        "correctIndex": 2,
+        "explanation": "Du kan hente præsentationen som fil og vise den, hvor du vil. Hvilke formater der findes, kan ændre sig."
+      }
+    ],
+    "claude-3-4": [
+      {
+        "question": "Hvad er et designsystem i Claude?",
+        "options": [
+          "En skabelon til én bestemt præsentation",
+          "Jeres logo, farver, skrifttyper og faste elementer samlet ét sted, så Claude kan bruge dem",
+          "En liste over de designs, I har lavet"
+        ],
+        "correctIndex": 1,
+        "explanation": "Designsystemet samler jeres CVI. Så ligner alt, Claude laver, jer fra start."
+      },
+      {
+        "question": "Hvad giver du Claude for at bygge systemet?",
+        "options": [
+          "Logo, farver, skrifttyper og et par ting, I er glade for",
+          "Jeres hjemmesideadresse og intet andet",
+          "En beskrivelse af, hvad I sælger"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude bygger systemet ud fra det materiale, den får. Et godt eksempel viser, hvordan det hele ser ud sammen."
+      },
+      {
+        "question": "Hvem bør bygge virksomhedens designsystem?",
+        "options": [
+          "Den første, der har brug for et design",
+          "Alle medarbejdere, hver for sig",
+          "En, der kender jeres CVI, fx marketing"
+        ],
+        "correctIndex": 2,
+        "explanation": "Fejl i systemet går igen i alt, der laves. Derfor skal det bygges og tjekkes af en, der kender CVI'en, og på en arbejdskonto kun én gang."
+      }
+    ],
+    "claude-3-5": [
+      {
+        "question": "Hvad sker der, når du har valgt jeres designsystem?",
+        "options": [
+          "Claude bygger designet med jeres logo, farver og skrifttyper fra start",
+          "Claude deler designet med hele virksomheden",
+          "Claude låser designet, så ingen kan rette i det"
+        ],
+        "correctIndex": 0,
+        "explanation": "Systemet giver Claude jeres CVI, så du slipper for at rette farver og skrifttyper bagefter."
+      },
+      {
+        "question": "Designet er lavet i jeres designsystem. Hvad tjekker du stadig, før du deler det?",
+        "options": [
+          "Intet, systemet har tjekket det",
+          "Logoet og farverne",
+          "Kun stavningen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Systemet bruger de filer, det fik. Er logoet gammelt, kommer det gamle logo med. Det er dig, der sender designet."
+      },
+      {
+        "question": "Hvem kan låse et team til ét godkendt designsystem?",
+        "options": [
+          "Den, der byggede systemet",
+          "Hver medarbejder for sig selv",
+          "En administrator på arbejdskontoen"
+        ],
+        "correctIndex": 2,
+        "explanation": "På Team og Enterprise kan en administrator låse et team til ét system, så alle bruger det godkendte."
+      }
+    ],
+    "claude-3-6": [
+      {
+        "question": "Hvad er en prototype til?",
+        "options": [
+          "At vise en idé, man kan klikke i, før nogen bygger den rigtigt",
+          "At tage imod rigtige bestillinger fra kunder",
+          "At erstatte jeres hjemmeside"
+        ],
+        "correctIndex": 0,
+        "explanation": "En prototype ser færdig ud, men den er kun til at prøve og vise. Den hænger ikke sammen med jeres systemer."
+      },
+      {
+        "question": "Hvordan beskriver du bedst en prototype til Claude?",
+        "options": [
+          "Med ét ord, fx bestillingsside",
+          "Skærm for skærm: hvad brugeren skal kunne, og hvor knapperne fører hen",
+          "Med en lang liste over alt, siden måske skal kunne senere"
+        ],
+        "correctIndex": 1,
+        "explanation": "Når du beskriver skærm for skærm, bygger Claude det, du mener, og du kan rette én skærm ad gangen."
+      },
+      {
+        "question": "En kollega vil bruge prototypen til at tage imod kunders bestillinger. Hvad svarer du?",
+        "options": [
+          "At det går fint, hvis knapperne virker",
+          "At den først skal deles med et link",
+          "At den ikke kan det, fordi den ikke gemmer eller sender noget"
+        ],
+        "correctIndex": 2,
+        "explanation": "En prototype viser idéen. Den skal bygges rigtigt, før kunder kan bruge den."
+      }
+    ]
+  }
+}

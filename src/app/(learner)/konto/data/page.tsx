@@ -2,14 +2,20 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ClockIcon, DownloadSimpleIcon, LockSimpleIcon, ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { ActionForm } from "@/components/admin/action-form";
-import { formatDateDa } from "@/lib/format-date";
-import { format, getMessages } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n";
 import { employeeDetail } from "@/server/admin/queries";
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { requestDeletion } from "./actions";
 import { DeleteSubmit } from "./knapper";
+import { getLocale, getT } from "@/server/i18n/locale";
+
+/** A date in the UI language, Copenhagen time (Danish: 15.12.2026, English: 12/15/2026). */
+function dateIn(tag: string) {
+  const f = new Intl.DateTimeFormat(tag, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Copenhagen" });
+  return (d: Date | null | undefined) => (d ? f.format(d) : "");
+}
 
 // L10 Mine data: exactly what the admin sees (same query module as the admin screens), export, delete account.
 // Platform look (Marco 2026-12-11): two columns that fit the window; a long list scrolls inside its own card.
@@ -18,7 +24,8 @@ const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 
 async function Content() {
   const ctx = await guardPage(() => requireUser(), "/konto/data");
-  const m = getMessages();
+  const m = (await getT());
+  const formatDate = dateIn(intlTag(await getLocale()));
   const t = m.orgAdmin;
   const a = m.account.data;
   const orgId = ctx.session.activeOrganizationId;
@@ -33,7 +40,7 @@ async function Content() {
         [t.members.columns.track, detail.row.tracks.map((x) => x.name).join(", ") || none],
         [t.members.columns.status, t.members.status[detail.row.status]],
         [t.members.columns.score, detail.row.avgBestScorePct === null ? none : <span key="s" className="tabular-nums">{`${detail.row.avgBestScorePct} %`}</span>],
-        [t.members.columns.lastActivity, formatDateDa(detail.row.lastActivityAt) || none],
+        [t.members.columns.lastActivity, formatDate(detail.row.lastActivityAt) || none],
       ]
     : [];
 
@@ -63,7 +70,7 @@ async function Content() {
                         <span className="flex shrink-0 gap-3 text-[12.5px] text-heading/55">
                           <span>{t.detail.assignmentStatus[mod.status as keyof typeof t.detail.assignmentStatus] ?? mod.status}</span>
                           {mod.bestScorePct !== null && <span>{`${mod.bestScorePct} %`}</span>}
-                          {mod.passedAt && <span>{formatDateDa(mod.passedAt)}</span>}
+                          {mod.passedAt && <span>{formatDate(mod.passedAt)}</span>}
                         </span>
                       </li>
                     ))}
@@ -77,7 +84,7 @@ async function Content() {
                     {detail.row.certificates.map((c) => (
                       <li key={`${c.trackName}-${c.level}`} className="flex items-center justify-between gap-4 border-t border-[#141416]/[0.06] py-2 text-[13.5px] first:border-0">
                         <span>{t.members.columns.certificates}: {c.trackName} · {c.levelLabel}</span>
-                        <span className="shrink-0 text-[12.5px] text-heading/55">{formatDateDa(c.issuedAt)}</span>
+                        <span className="shrink-0 text-[12.5px] text-heading/55">{formatDate(c.issuedAt)}</span>
                       </li>
                     ))}
                   </ul>
@@ -125,13 +132,13 @@ async function Content() {
   );
 }
 
-export default function MyDataPage() {
-  const m = getMessages();
+export default async function MyDataPage() {
+  const m = (await getT());
   return (
     <div data-pf-cream>
       <div className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
         <div>
-          <Link href="/konto?fane=privatliv" className="text-[13.5px] font-semibold hover:underline">← Indstillinger</Link>
+          <Link href="/konto?fane=privatliv" className="text-[13.5px] font-semibold hover:underline">← {m.pages.common.backToSettings}</Link>
           <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-[-0.025em]">{m.orgAdmin.myData.title}</h1>
           <p className="mt-1 text-[14px] text-heading/65">{m.account.data.lead}</p>
         </div>

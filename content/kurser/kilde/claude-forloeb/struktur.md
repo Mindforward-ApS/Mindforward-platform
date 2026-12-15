@@ -2,7 +2,7 @@
 
 Godkendt af Nicholas 8. december 2026 med to ændringer: Claude Code er en del af forløbet, og Forstå AI får et nyt fællesmodul om agenter. Ingen lektioner er skrevet endnu.
 
-Forløbet har samme skelet som ChatGPT-forløbet: fire niveauer, korte modulnavne, lektioner på ca. 10 minutter efter lektionsskabelonen og sproget fra Mindforward sprogguide. Indholdet er Claudes eget.
+Forløbet har samme skelet som ChatGPT-forløbet: fire niveauer, korte modulnavne, lektioner på ca. 10 minutter efter lektionsskabelonen og sproget fra Mindforwards sprogguide. Indholdet er Claudes eget.
 
 ## Overblik
 

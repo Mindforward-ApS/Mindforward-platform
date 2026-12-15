@@ -5,11 +5,11 @@ import Link from "next/link";
 import { HeroCard, HeroChips, HeroTitle, Panel } from "@/components/ui/cards";
 import { Icon } from "@/components/ui/icons";
 import { Button, ButtonLink, Notice } from "@/components/ui/primitives";
-import { format, getMessages } from "@/lib/i18n";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 import type { PlayerResult, PlayerState } from "@/server/modules/player-types";
 import { MarkRow, num, PassBadge, ScoreBar } from "./kit";
 
-const t = getMessages().player;
 const CRITERION = { 2: "ok", 1: "partial", 0: "miss" } as const;
 
 /** The module's end screen, design v3: blue hero with the score and pass badge, then cards for per-step points and criteria. */
@@ -28,10 +28,12 @@ export function ModuleResult({
   pending: boolean;
   onRetry: () => void;
 }) {
+  const t = useT().player;
+  const locale = useLocale();
   const prompts = state.steps.flatMap((s) => (s.type === "PROMPT_TASK" && s.criteria ? [s] : []));
   const typeOf = new Map(state.steps.map((s) => [s.id, s.type]));
   const verdict = r.passed ? t.result.passed : t.result.notPassed;
-  const scoreLine = format(t.result.scoreLine, { pct: num(r.scorePct), threshold: num(r.passThresholdPct) });
+  const scoreLine = format(t.result.scoreLine, { pct: num(r.scorePct, locale), threshold: num(r.passThresholdPct, locale) });
   return (
     <div className="flex w-full flex-1 flex-col gap-6 px-4 pt-6 pb-20 sm:px-6 lg:px-11">
       <Link href="/moduler" className="inline-flex items-center gap-1.5 self-start rounded-xs text-label text-ink-muted transition-colors hover:text-ink">
@@ -42,7 +44,7 @@ export function ModuleResult({
         <HeroCard
           aside={
             <p className="flex items-baseline self-center text-on-hero tabular-nums md:pr-4" aria-hidden="true">
-              <span className="text-display-xl font-bold">{num(r.scorePct)}</span>
+              <span className="text-display-xl font-bold">{num(r.scorePct, locale)}</span>
               <span className="ml-1.5 text-title-1 font-medium">%</span>
             </p>
           }
@@ -82,7 +84,7 @@ export function ModuleResult({
                   title={s.title}
                   reason={type ? t.nav.stepType[type] : undefined}
                   word={s.passed ? t.status.passed : t.status.notPassed}
-                  points={format(t.status.pointsShort, { points: num(s.points), max: num(s.maxPoints) })}
+                  points={format(t.status.pointsShort, { points: num(s.points, locale), max: num(s.maxPoints, locale) })}
                 />
               );
             })}

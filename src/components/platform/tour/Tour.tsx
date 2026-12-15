@@ -8,31 +8,34 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, XIcon } from "@phosphor-icons/react";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const DONE = "mf-tour-done";
 const STEP = "mf-tour-step";
 type Who = "sofia" | "miwa";
-/** target = a data-tour value, or "css:<selector>"; path = the page the step is on. */
-interface Step { who: Who; path: string; target?: string; title: string; text: string; ui?: { days?: boolean; search?: boolean; bell?: boolean; miwa?: boolean }; click?: string }
+/** target = a data-tour value, or "css:<selector>"; path = the page the step is on. Title and text: t.app.tour.steps[i]. */
+interface Step { who: Who; path: string; target?: string; ui?: { days?: boolean; search?: boolean; bell?: boolean; miwa?: boolean }; click?: string }
 
 // The most important things, shown in action and quickly (Marco 2026-12-02: "vis hvad tingene gør … hurtigere …
 // gå processen af indholdet hurtigt igennem"): the dashboard, a lesson from Se to Prøv, Kurser, Playbook, Øvemiljø,
 // Præstationer, and the top bar opening up (the week, search, notifications) and Miwa's chat sliding in.
-const steps = (name: string): Step[] => [
-  { who: "sofia", path: "/hjem", title: `Hej ${name}, jeg er Sofia`, text: "Din tutor. Miwa og jeg viser dig hurtigt det vigtigste." },
-  { who: "sofia", path: "/hjem", target: "mine-kurser", title: "Her starter du hver dag", text: "Dine kurser står her. Tryk på det, du er i gang med, for at fortsætte." },
-  { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:[aria-label='Lektionens trin']", title: "Sådan er en lektion", text: "Lær, Prøv, Quiz og Gennemført. Cirka fem minutter." },
-  { who: "sofia", path: "/forloeb/byg-en-app/4", target: "css:aside[aria-label='Sofia']", title: "Jeg er med hele vejen", text: "Jeg står ved siden af lektionen og hjælper dig i hvert trin." },
-  { who: "sofia", path: "/forloeb", target: "ku-alle", title: "Dine kurser", text: "De åbner ét ad gangen." },
-  { who: "miwa", path: "/playbook", target: "pb-valgt", title: "Playbook", text: "Færdige prompts. Kopiér eller prøv dem." },
-  { who: "miwa", path: "/sandkasse", target: "/sandkasse", title: "Øvemiljø", text: "Øv med øvedata. Du kan ikke gøre noget forkert." },
-  { who: "sofia", path: "/praestationer", target: "pr-fremgang", title: "Din fremgang", text: "Point, niveau og badges." },
-  { who: "sofia", path: "/hjem", target: "streak", title: "Dage i træk", text: "Her ser du, hvor mange dage i træk du har lært, og din uge." },
-  { who: "miwa", path: "/praestationer", target: "soeg-aaben", ui: { search: true }, title: "Søg", text: "Find kurser, skabeloner og sider på et øjeblik." },
-  { who: "sofia", path: "/praestationer", target: "notif-menu", ui: { bell: true }, title: "Notifikationer", text: "Det seneste fra mig og din leder." },
-  { who: "miwa", path: "/praestationer", target: "css:#miwa-panel", ui: { miwa: true }, title: "Og her er jeg", text: "Spørg Miwa åbner mig fra alle sider. Spørg om alt." },
-  { who: "sofia", path: "/hjem", title: "Klar?", text: "Lad os tage din første lektion sammen." },
+// The lesson steps are found by their Danish or English accessible name.
+const STEPS: Step[] = [
+  { who: "sofia", path: "/hjem" },
+  { who: "sofia", path: "/hjem", target: "mine-kurser" },
+  { who: "sofia", path: "/forloeb/forstaa-ai/1-1", target: "css:[aria-label='Lektionens trin'], [aria-label='Lesson steps']" },
+  { who: "sofia", path: "/forloeb/forstaa-ai/1-1", target: "css:aside[aria-label='Sofia']" },
+  { who: "sofia", path: "/forloeb", target: "ku-alle" },
+  { who: "miwa", path: "/playbook", target: "pb-valgt" },
+  { who: "miwa", path: "/sandkasse", target: "/sandkasse" },
+  { who: "sofia", path: "/praestationer", target: "pr-fremgang" },
+  { who: "sofia", path: "/hjem", target: "streak" },
+  { who: "miwa", path: "/praestationer", target: "soeg-aaben", ui: { search: true } },
+  { who: "sofia", path: "/praestationer", target: "notif-menu", ui: { bell: true } },
+  { who: "miwa", path: "/praestationer", target: "css:#miwa-panel", ui: { miwa: true } },
+  { who: "sofia", path: "/hjem" },
 ];
 const AUTO_MS = 3800; // each step plays by itself; hover the bubble or press pause to stop
 
@@ -56,8 +59,12 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   const [lost, setLost] = useState(false);
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
-  const all = steps(name || "der");
+  const t = useT();
+  const tt = t.app.tour;
+  const all = STEPS;
   const s = i === null ? undefined : all[i];
+  const words = i === null ? undefined : tt.steps[i as 0];
+  const title = i === 0 ? format(tt.steps[0].title, { name: name || tt.fallbackName }) : words?.title;
 
   // Start on the dashboard the first time (or with ?tur=1); continue on other pages from sessionStorage.
   useEffect(() => {
@@ -135,37 +142,37 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
     : { top: "50%", left: "50%", transform: "translate(-50%, -50%)" };
 
   return (
-    <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label="Rundvisning">
+    <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label={tt.dialog} data-mf-tour>
       {rect ? (
         <div className="pointer-events-none fixed rounded-[10px] transition-all duration-200" style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #141416, 0 0 28px 6px rgba(20,20,22,.18), 0 0 0 9999px rgba(26,15,12,.62)" }} />
       ) : (
         <div className="fixed inset-0 bg-[#1a0f0c]/62" />
       )}
       {/* Always a way out, also while a page is loading (never lock the platform). */}
-      {arriving && <button type="button" onClick={close} className="fixed bottom-6 left-1/2 -translate-x-1/2 rounded-[8px] bg-white px-5 py-2.5 text-[14px] font-semibold text-[#141416] shadow-lg">Spring turen over</button>}
+      {arriving && <button type="button" onClick={close} className="fixed bottom-6 left-1/2 -translate-x-1/2 rounded-[8px] bg-white px-5 py-2.5 text-[14px] font-semibold text-[#141416] shadow-lg">{tt.skipTour}</button>}
       {!arriving && (
         <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="fixed w-[360px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[10px] bg-white p-4 text-[#141416] shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300" style={bubble}>
           <div className="flex items-start gap-3">
             <Face who={s.who} size={48} />
             <div className="min-w-0 flex-1">
               <p className="text-[12.5px] font-semibold text-heading/60">{s.who === "sofia" ? "Sofia" : "Miwa"}</p>
-              <h2 className="text-[18px] font-extrabold leading-tight tracking-[-0.01em]">{s.title}</h2>
+              <h2 className="text-[18px] font-extrabold leading-tight tracking-[-0.01em]">{title}</h2>
             </div>
-            <button type="button" onClick={close} aria-label="Spring turen over" className="grid size-8 shrink-0 place-items-center rounded-full text-[#141416]/60 hover:bg-[#f0f0f2]"><XIcon size={16} weight="bold" /></button>
+            <button type="button" onClick={close} aria-label={tt.skipTour} className="grid size-8 shrink-0 place-items-center rounded-full text-[#141416]/60 hover:bg-[#f0f0f2]"><XIcon size={16} weight="bold" /></button>
           </div>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-[#141416]/80">{s.text}</p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-[#141416]/80">{words?.text}</p>
           <div className="mt-4 flex items-center gap-2">
-            <span className="text-[12px] font-semibold tabular-nums text-[#141416]/50">{i + 1} af {all.length}</span>
-            {i > 0 && !last && <button type="button" onClick={() => setPaused((x) => !x)} className="text-[12px] font-semibold text-[#141416]/55 hover:underline">{paused ? "Afspil" : "Pause"}</button>}
+            <span className="text-[12px] font-semibold tabular-nums text-[#141416]/50">{format(tt.stepOf, { n: i + 1, total: all.length })}</span>
+            {i > 0 && !last && <button type="button" onClick={() => setPaused((x) => !x)} className="text-[12px] font-semibold text-[#141416]/55 hover:underline">{paused ? tt.play : tt.pause}</button>}
             <span className="ml-auto flex gap-2">
-              {i > 0 && <button type="button" onClick={() => go(i - 1)} aria-label="Tilbage" className="grid size-10 place-items-center rounded-full border border-[#141416]/15 hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" /></button>}
+              {i > 0 && <button type="button" onClick={() => go(i - 1)} aria-label={tt.back} className="grid size-10 place-items-center rounded-full border border-[#141416]/15 hover:bg-[#f7f7f8]"><ArrowLeftIcon size={15} weight="bold" /></button>}
               {last
-                ? <a href={nextHref} onClick={close} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>Start første lektion<ArrowRightIcon size={14} weight="bold" /></a>
-                : <button type="button" onClick={() => go(i + 1)} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>{i === 0 ? "Vis mig rundt" : "Næste"}<ArrowRightIcon size={14} weight="bold" /></button>}
+                ? <a href={nextHref} onClick={close} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>{tt.startFirst}<ArrowRightIcon size={14} weight="bold" /></a>
+                : <button type="button" onClick={() => go(i + 1)} className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold text-white" style={{ background: ORANGE }}>{i === 0 ? tt.showMe : t.app.common.next}<ArrowRightIcon size={14} weight="bold" /></button>}
             </span>
           </div>
           {i > 0 && !last && !paused && !hover && <span key={i} aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#141416]/40 [animation:tourbar_linear_forwards]" style={{ animationDuration: `${AUTO_MS}ms` }} />}
-          {i === 0 && <button type="button" onClick={close} className="mt-3 text-[12.5px] font-semibold text-[#141416]/55 hover:underline">Spring over</button>}
+          {i === 0 && <button type="button" onClick={close} className="mt-3 text-[12.5px] font-semibold text-[#141416]/55 hover:underline">{tt.skip}</button>}
         </div>
       )}
     </div>

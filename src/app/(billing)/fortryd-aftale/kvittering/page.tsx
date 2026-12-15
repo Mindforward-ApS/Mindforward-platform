@@ -4,16 +4,17 @@ import { CheckoutRow } from "@/components/billing/checkout-parts";
 import { appCard } from "@/components/ui/family";
 import { Notice } from "@/components/ui/primitives";
 import { serverEnv } from "@/lib/env";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
 import { formatDate, formatTime } from "@/server/billing/time";
 import { verifyReceiptToken } from "@/server/billing/withdrawal";
 import { db } from "@/server/db";
+import { getT } from "@/server/i18n/locale";
 
 // Receipt with date and time (§ 20 a). Reachable without login through a signed link (HMAC of the id). Logged out: the
 // cream split screen; logged in: a white platform card (Marco 2026-12-12). Every line of the receipt is kept.
 async function Content({ searchParams }: { searchParams: Promise<{ id?: string; t?: string }> }) {
-  const t = getMessages().billing.withdrawal;
+  const t = (await getT()).billing.withdrawal;
   const [{ id, t: token }, ctx] = await Promise.all([searchParams, getAuthContext().catch(() => null)]);
   const request = id && token && verifyReceiptToken(serverEnv().BETTER_AUTH_SECRET, id, token) ? await db().withdrawalRequest.findUnique({ where: { id } }) : null;
 

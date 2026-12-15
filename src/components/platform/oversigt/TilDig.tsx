@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useT } from "@/components/i18n/I18nProvider";
 
 // "Til dig" on the dashboard (Marco 2026-12-10, replaces I dag): one card with a calm list of what needs you now, a
 // skub from the leader, the week's goal, a missed exercise. Text rows, no decorative icons; an orange dot marks what is
@@ -22,6 +23,7 @@ export interface TilDigRow {
 export function TilDig({ rows: all, max = 4, children }: { rows: TilDigRow[]; max?: number; children?: ReactNode }) {
   // At most `max` messages (Marco 2026-12-10: four).
   const rows = all.slice(0, max);
+  const isNew = useT().app.forYou.isNew;
   const list = useRef<HTMLUListElement>(null);
   const [fit, setFit] = useState(rows.length);
   useLayoutEffect(() => {
@@ -55,7 +57,7 @@ export function TilDig({ rows: all, max = 4, children }: { rows: TilDigRow[]; ma
                 <span className="flex items-baseline gap-2">
                   <b className="min-w-0 flex-1 truncate text-[13.5px] font-semibold">{r.title}</b>
                   <span className="shrink-0 text-[12px] text-heading/50">{r.when}</span>
-                  {r.isNew && <span aria-label="Ny" className="size-1.5 shrink-0 self-center rounded-full bg-[#141416]/70" />}
+                  {r.isNew && <span aria-label={isNew} className="size-1.5 shrink-0 self-center rounded-full bg-[#141416]/70" />}
                 </span>
                 {r.detail && <span className="mt-0.5 line-clamp-2 block text-[13px] text-heading/65">{r.detail}</span>}
               </span>

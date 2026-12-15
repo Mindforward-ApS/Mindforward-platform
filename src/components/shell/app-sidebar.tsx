@@ -5,7 +5,7 @@ import { SideNav, TopNav } from "@/components/platform/shell/TopNav";
 import { Tour } from "@/components/platform/tour/Tour";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { avatarUrl, MARCO_PHOTO } from "@/lib/avatar";
-import { getMessages } from "@/lib/i18n";
+
 import { minStilling } from "@/lib/profil/stilling";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
@@ -13,6 +13,7 @@ import { getXpSummary } from "@/server/gamification/collection";
 import { getAdoption } from "@/server/adoption/service";
 import { FremdriftSync } from "@/components/platform/kurser/kursus-fremdrift";
 import { listFremdrift } from "@/server/kurser/fremdrift";
+import { getT } from "@/server/i18n/locale";
 
 // Signed-in app frame (Marco 2026-12-06): on desktop a sidebar with the logo and menu (SideNav), and a top bar with search,
 // Miwa, notifications and profile (TopNav); the page sits below the top bar. Menu items live in TopNav.tsx.
@@ -38,14 +39,14 @@ const frameUser = cache(async () => {
         .catch(() => null)
     : null;
   const isCompanyAdmin = membership?.organization.type === "BUSINESS" && (membership.role === "OWNER" || membership.role === "ADMIN");
-  const t = getMessages();
+  const t = (await getT());
   return {
     // Marco's preview login shows his own name and photo (src/lib/avatar.ts).
     name: avatarUrl(ctx.user) === MARCO_PHOTO ? "Marco Nielsen" : ctx.user.name?.trim() || ctx.user.email,
     photo: avatarUrl(ctx.user),
     initials: initials(ctx.user.name, ctx.user.email),
     // Job title first, then the access level in the platform's three roles (owners have admin rights): Direktør · Admin.
-    role: `${minStilling()} · ${membership ? (membership.role === "LEARNER" ? "Medarbejder" : "Admin") : t.platform.shell.privateRole}`,
+    role: `${t.app.jobTitles[minStilling()]} · ${membership ? (membership.role === "LEARNER" ? t.app.topNav.roleEmployee : t.app.topNav.roleAdmin) : t.app.topNav.rolePrivate}`,
     isCompanyAdmin,
     isPersonal: membership?.organization.type !== "BUSINESS",
   };
@@ -56,7 +57,7 @@ async function Top() {
   const preview = process.env.PREVIEW_AUTO_LOGIN === "1" && process.env.VERCEL_ENV !== "production";
   // First-login tour by Sofia and Miwa; in the frame so it can walk across pages.
   const first = user?.name.split(/\s+/)[0] ?? "";
-  // Rundvisningen slutter i første lektion i Forstå AI (de nye kurser, Marco 2026-12-09).
+  // The tour ends in the first lesson of Forstå AI (the new courses, Marco 2026-12-09).
   const next = { href: "/forloeb/forstaa-ai/1-1" };
   // Course progress from the database to the browser's copy (Marco 2026-12-11).
   const ctx = await getAuthContext().catch(() => null);
@@ -99,8 +100,8 @@ async function Side() {
 }
 
 /** The whole signed-in frame (Marco 2026-12-06: sidebar + top bar). `data-pf-main` is the page area. */
-export function AppFrame({ children }: { children: ReactNode }) {
-  const t = getMessages();
+export async function AppFrame({ children }: { children: ReactNode }) {
+  const t = (await getT());
   return (
     <div className="app flex min-h-svh flex-1">
       <a

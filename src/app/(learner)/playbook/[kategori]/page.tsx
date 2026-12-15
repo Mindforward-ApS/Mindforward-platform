@@ -7,8 +7,11 @@ import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { alleIndhold, iVaerktoej, medEksempler, minMaalgruppe, tilMig, tilVisning } from "@/server/playbook/indhold";
+import { getT } from "@/server/i18n/locale";
 
-export const metadata: Metadata = { title: "Playbook" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT()).pages.meta.playbook };
+}
 
 // A Playbook category with all its content, for the user's job by default and always for the user's tool (Marco 2026-12-06/12).
 async function Content({ params }: { params: Promise<{ kategori: string }> }) {

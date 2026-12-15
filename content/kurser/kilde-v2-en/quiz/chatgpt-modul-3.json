@@ -1,0 +1,229 @@
+{
+  "comment": "Draft quiz, written by Claude on December 15, 2026 from the lessons in kilde-v2/chatgpt and the specification. Tests why and when. To be reviewed by Nicholas.",
+  "lessons": {
+    "chatgpt-3-1": [
+      {
+        "question": "Which part is most often missing from a design brief?",
+        "options": [
+          "The format",
+          "The message",
+          "The look"
+        ],
+        "correctIndex": 1,
+        "explanation": "The message is the one thing the recipient should remember. It's the part that's most often missing, and without it, ChatGPT guesses."
+      },
+      {
+        "question": "Why do you write three words about the look instead of \"nice\"?",
+        "options": [
+          "Because everyone wants it nice, so the word doesn't say anything",
+          "Because ChatGPT doesn't understand the word nice",
+          "Because three words make the brief shorter"
+        ],
+        "correctIndex": 0,
+        "explanation": "\"Nice\" fits anything. Three concrete words like calm, precise and Nordic give ChatGPT a direction."
+      },
+      {
+        "question": "You're asking ChatGPT for a one-pager for new customers. What do you write first?",
+        "options": [
+          "Which colors and fonts it should have",
+          "What the recipient should do after reading it",
+          "The maximum number of words"
+        ],
+        "correctIndex": 1,
+        "explanation": "The purpose drives the rest. If ChatGPT knows the customer should book a meeting, it can build the whole page around that."
+      }
+    ],
+    "chatgpt-3-2": [
+      {
+        "question": "Why does a reference file often work better than a description of the style?",
+        "options": [
+          "Because ChatGPT can't read long descriptions",
+          "Because a style is hard to describe in words, but easy to show",
+          "Because a reference always gives a nicer result"
+        ],
+        "correctIndex": 1,
+        "explanation": "It's hard to put a style into words. When you show a file, ChatGPT can see it."
+      },
+      {
+        "question": "Which two things do you say when you give ChatGPT a reference?",
+        "options": [
+          "What it should keep, and what it should replace",
+          "Who made the file, and when",
+          "How big the file is, and what format it has"
+        ],
+        "correctIndex": 0,
+        "explanation": "If you don't say what to keep and what to replace, ChatGPT guesses. It may copy the old text along with it."
+      },
+      {
+        "question": "Which file do you not use as a reference?",
+        "options": [
+          "An old one-pager your company made",
+          "Your own slide deck from last year",
+          "A brochure from a competitor"
+        ],
+        "correctIndex": 2,
+        "explanation": "Use something your company made and likes. You must not imitate other people's designs."
+      }
+    ],
+    "chatgpt-3-3": [
+      {
+        "question": "What's the difference between a reference and a template?",
+        "options": [
+          "A reference is for one task. A template is something you save and use again",
+          "A reference is an image. A template is a document",
+          "There's no difference. They're two names for the same thing"
+        ],
+        "correctIndex": 0,
+        "explanation": "You show a reference for one task. You save a template, so your visual identity comes along every time."
+      },
+      {
+        "question": "Who should choose the file that gets saved as a template?",
+        "options": [
+          "The person who will use the template first",
+          "Someone who knows your visual identity",
+          "The newest employee, because they see things with fresh eyes"
+        ],
+        "correctIndex": 1,
+        "explanation": "Someone who knows your visual identity knows which file has the right logo, the right colors and the right font."
+      },
+      {
+        "question": "You've made a presentation in the template. What do you check before you share it?",
+        "options": [
+          "That it has at least five slides",
+          "That the logo is the right one, the colors are right, and the font is yours",
+          "That ChatGPT has written its name on the title slide"
+        ],
+        "correctIndex": 1,
+        "explanation": "A template can also produce mistakes. Check the logo, colors and font every time."
+      }
+    ],
+    "chatgpt-3-4": [
+      {
+        "question": "You need three images for the same material. How do you make them look consistent?",
+        "options": [
+          "You order them in the same chat",
+          "You use the same style description word for word for all three",
+          "You ask ChatGPT to make them look the same"
+        ],
+        "correctIndex": 1,
+        "explanation": "A shared style description, used word for word, gives the same style, light and format in all the images."
+      },
+      {
+        "question": "The sky in an image is too blue. What do you write?",
+        "options": [
+          "\"Make the image again, but better\"",
+          "\"Make the sky gray. Keep the rest as it is\"",
+          "\"Try a completely different style\""
+        ],
+        "correctIndex": 1,
+        "explanation": "Change one thing at a time, and say what should stay. Then ChatGPT doesn't redo what was good."
+      },
+      {
+        "question": "Why don't you let ChatGPT draw your logo in the image?",
+        "options": [
+          "Because it redraws it, so it's no longer your logo",
+          "Because logos make the image too big",
+          "Because ChatGPT can't put text in images"
+        ],
+        "correctIndex": 0,
+        "explanation": "ChatGPT redraws the logo. Add the real logo afterward."
+      }
+    ],
+    "chatgpt-3-5": [
+      {
+        "question": "What do you ask for first when ChatGPT is going to make a presentation?",
+        "options": [
+          "All the slides at once, so you can revise afterward",
+          "An outline with one line per slide",
+          "An image for the title slide"
+        ],
+        "correctIndex": 1,
+        "explanation": "It's easier to move a line than a finished slide. Approve the outline before any slides are made."
+      },
+      {
+        "question": "Which slide heading is best?",
+        "options": [
+          "Delivery",
+          "About delivery and shipping",
+          "Orders placed before 2 p.m. ship the same day"
+        ],
+        "correctIndex": 2,
+        "explanation": "A good heading is a message. Someone who reads only the headings should understand the whole presentation."
+      },
+      {
+        "question": "The presentation is finished and looks nice. What do you do before you show it?",
+        "options": [
+          "Check numbers and names against the source",
+          "Ask ChatGPT to make it even nicer",
+          "Send it, because it looks right"
+        ],
+        "correctIndex": 0,
+        "explanation": "A nice slide can still show a wrong number. Check at least one number against the file."
+      }
+    ],
+    "chatgpt-3-6": [
+      {
+        "question": "What do you look for first when you judge a draft?",
+        "options": [
+          "Whether the colors are nice",
+          "Whether you can see the message in three seconds",
+          "Whether there's space around things"
+        ],
+        "correctIndex": 1,
+        "explanation": "The message comes first. If you can't see it right away, it doesn't help that the rest looks nice."
+      },
+      {
+        "question": "Which revision works best?",
+        "options": [
+          "\"It looks messy\"",
+          "\"Make it nicer and more professional\"",
+          "\"Three things are competing for attention. Make the heading the biggest, and move the price list down\""
+        ],
+        "correctIndex": 2,
+        "explanation": "A good revision points to a place, says what's wrong and why, and says what should happen."
+      },
+      {
+        "question": "When do you ask ChatGPT for three variants?",
+        "options": [
+          "When you don't know what you want",
+          "Every time, to get more choices",
+          "When the draft is almost finished"
+        ],
+        "correctIndex": 0,
+        "explanation": "If you don't know what you want, it's easier to point to the variant that's closest."
+      }
+    ],
+    "chatgpt-3-7": [
+      {
+        "question": "What's the best way to describe a page ChatGPT should build with Sites?",
+        "options": [
+          "With a name and three words about the style",
+          "Screen by screen: what the user should be able to do",
+          "With a list of all the colors it should have"
+        ],
+        "correctIndex": 1,
+        "explanation": "When you describe what the user should be able to do on each screen, ChatGPT can build a page that works."
+      },
+      {
+        "question": "The page is built. What do you do before you publish it?",
+        "options": [
+          "Look at it privately and click around in it",
+          "Share the link with everyone, so they can give feedback",
+          "Ask ChatGPT to publish it right away"
+        ],
+        "correctIndex": 0,
+        "explanation": "Look at it privately first, fix what's missing, and publish only when you know who can see it."
+      },
+      {
+        "question": "What must never be on a page you make with Sites?",
+        "options": [
+          "Your prices from the price list",
+          "Personal data and confidential numbers",
+          "Images of your warehouse"
+        ],
+        "correctIndex": 1,
+        "explanation": "A page can be seen by more people than you expect. Personal data and confidential numbers don't belong on it."
+      }
+    ]
+  }
+}

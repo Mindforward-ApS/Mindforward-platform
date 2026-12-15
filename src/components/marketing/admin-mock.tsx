@@ -1,7 +1,8 @@
 import { Icon } from "@/components/ui/icons";
 import { Badge, type Tone } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+
 import { pct } from "./section";
+import { getT } from "@/server/i18n/locale";
 
 // Illustration of the company admin overview with fictional Nordlys staff (clearly labelled as sample data).
 // Mirrors the privacy rule: status, score and certificates only — never prompt texts.
@@ -14,8 +15,8 @@ const STATUS: Record<string, { tone: Tone; icon: "check" | "clock" | "dash" }> =
 
 const FALLBACK = { tone: "neutral" as Tone, icon: "dash" as const };
 
-export function AdminMock() {
-  const all = getMessages();
+export async function AdminMock() {
+  const all = (await getT());
   const t = all.marketing.business.mock;
   const status = all.placement.plan.status;
   const tracks = all.placement.tracks;

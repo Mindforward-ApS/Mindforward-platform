@@ -15,6 +15,8 @@ import {
 } from "@phosphor-icons/react";
 import { signOut, updateName } from "@/app/(learner)/konto/actions";
 import { setTrainingReminders } from "@/app/(learner)/konto/paamindelser/actions";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
@@ -24,24 +26,20 @@ const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border
 export interface IndstillingerSektioner { betaling: ReactNode; organisation: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
 export interface Abonnement { planName: string; statusName: string; endDate: string | null; business: boolean; demo?: boolean }
 
+// Titles and subtitles come from t.pages.settings.menu[k].
 const MENU = [
-  { k: "konto", t: "Konto", s: "Profil, login og sikkerhed", Icon: UserIcon },
-  { k: "laering", t: "Læringspræferencer", s: "Tilpas din læring og anbefalinger", Icon: GraduationCapIcon },
+  { k: "konto", Icon: UserIcon },
+  { k: "laering", Icon: GraduationCapIcon },
   // Sprog & region and Udseende are one tab (Marco 2026-12-01).
-  { k: "udseende", t: "Sprog & udseende", s: "Sprog, tidszone og visning", Icon: GlobeIcon },
-  { k: "privatliv", t: "Privatliv & data", s: "Dine data og samtykker", Icon: ShieldCheckIcon },
-  { k: "abonnement", t: "Abonnement", s: "Plan, betaling og fakturaer", Icon: CreditCardIcon },
-  { k: "teams", t: "Teams & organisationer", s: "Administrér dine teams", Icon: UsersThreeIcon },
-  { k: "integrationer", t: "Integrationer", s: "Forbind eksterne værktøjer", Icon: LinkIcon },
+  { k: "udseende", Icon: GlobeIcon },
+  { k: "privatliv", Icon: ShieldCheckIcon },
+  { k: "abonnement", Icon: CreditCardIcon },
+  { k: "teams", Icon: UsersThreeIcon },
+  { k: "integrationer", Icon: LinkIcon },
 ] as const;
 type Sektion = (typeof MENU)[number]["k"];
 // Old ?fane= keys still open the matching section.
 const OLD: Record<string, Sektion> = { notifikationer: "konto", sprog: "udseende", profil: "konto", organisation: "teams", traening: "laering", data: "privatliv", juridisk: "privatliv" };
-
-const LEVELS = ["Begynder", "Øvet", "Erfaren", "Ekspert"];
-const GOALS = ["AI & automatisering", "Produktivitet", "Karriereudvikling", "Skrivning og kommunikation", "Ledelse med AI"];
-const HOURS = ["Under 1 time", "1–2 timer", "3–5 timer", "Over 5 timer"];
-const STYLES = ["Praktisk (hands-on)", "Korte videoer", "Læsning og guides", "Blandet"];
 
 function Toggle({ on, onClick, label }: { on: boolean; onClick: () => void; label: string }) {
   return (
@@ -91,38 +89,41 @@ function Photo({ src, initials, size, ring }: { src: string | null; initials: st
   );
 }
 
-// Learning preferences: local to this page for now (no backend field yet).
+// Learning preferences: local to this page for now (no backend field yet). Indexes into the option lists in
+// t.pages.settings.learning, so the choice survives a language switch.
 function useLearning() {
-  const [level, setLevel] = useState("Begynder");
-  const [goals, setGoals] = useState(["AI & automatisering", "Produktivitet", "Karriereudvikling"]);
-  const [hours, setHours] = useState("3–5 timer");
-  const [style, setStyle] = useState("Praktisk (hands-on)");
+  const [level, setLevel] = useState(0);
+  const [goals, setGoals] = useState([0, 1, 2]);
+  const [hours, setHours] = useState(2);
+  const [style, setStyle] = useState(0);
   return { level, setLevel, goals, setGoals, hours, setHours, style, setStyle };
 }
 type Learning = ReturnType<typeof useLearning>;
 
 function ForetrukkenLaering({ l }: { l: Learning }) {
-  const next = GOALS.find((g) => !l.goals.includes(g));
+  const t = useT().pages.settings.learning;
+  const next = t.goals.findIndex((_, i) => !l.goals.includes(i));
+  const pickIn = (opts: readonly string[], set: (i: number) => void) => (v: string) => set(Math.max(0, opts.indexOf(v)));
   return (
     <section className={`${CARD} flex flex-col px-5 py-4`}>
-      <CardHead Icon={GraduationCapIcon} title="Foretrukken læring" />
+      <CardHead Icon={GraduationCapIcon} title={t.title} />
       <div className="mt-2 grid grid-cols-[128px_minmax(0,1fr)] gap-x-4">
-        <Select label="Dit niveau" value={l.level} options={LEVELS} onChange={l.setLevel} />
+        <Select label={t.level} value={t.levels[l.level]} options={t.levels} onChange={pickIn(t.levels, l.setLevel)} />
         <div className="min-w-0">
-          <span className="mb-1 block text-[13px] font-semibold">Læringsmål</span>
+          <span className="mb-1 block text-[13px] font-semibold">{t.goalsLabel}</span>
           <div className="flex flex-wrap gap-1.5">
             {l.goals.map((g) => (
               <span key={g} className="inline-flex h-7 items-center gap-1 rounded-full border border-[#e6e6e9] bg-pf-white pl-2.5 pr-1.5 text-[12.5px] font-medium text-heading">
-                {g}<button type="button" aria-label={`Fjern ${g}`} onClick={() => l.setGoals(l.goals.filter((x) => x !== g))} className="grid size-4 place-items-center rounded-full hover:bg-[#141416]/[0.06]"><XIcon size={11} weight="bold" /></button>
+                {t.goals[g]}<button type="button" aria-label={format(t.removeGoal, { goal: t.goals[g] })} onClick={() => l.setGoals(l.goals.filter((x) => x !== g))} className="grid size-4 place-items-center rounded-full hover:bg-[#141416]/[0.06]"><XIcon size={11} weight="bold" /></button>
               </span>
             ))}
-            {next && <button type="button" onClick={() => l.setGoals([...l.goals, next])} className="inline-flex h-7 items-center gap-1 rounded-[8px] border border-dashed border-heading/25 px-2.5 text-[12.5px] font-medium hover:bg-[#f7f7f8]"><PlusIcon size={11} weight="bold" />Tilføj</button>}
+            {next >= 0 && <button type="button" onClick={() => l.setGoals([...l.goals, next])} className="inline-flex h-7 items-center gap-1 rounded-[8px] border border-dashed border-heading/25 px-2.5 text-[12.5px] font-medium hover:bg-[#f7f7f8]"><PlusIcon size={11} weight="bold" />{t.add}</button>}
           </div>
         </div>
       </div>
       <div className="mt-auto grid grid-cols-2 gap-4 pt-2">
-        <Select label="Tidsforbrug pr. uge" value={l.hours} options={HOURS} onChange={l.setHours} />
-        <Select label="Læringsstil" value={l.style} options={STYLES} onChange={l.setStyle} />
+        <Select label={t.hoursLabel} value={t.hours[l.hours]} options={t.hours} onChange={pickIn(t.hours, l.setHours)} />
+        <Select label={t.styleLabel} value={t.styles[l.style]} options={t.styles} onChange={pickIn(t.styles, l.setStyle)} />
       </div>
     </section>
   );
@@ -134,18 +135,19 @@ function NotifikationsIndstillinger({ reminders }: { reminders: boolean }) {
   // "Påmindelser om læring" is the real monthly reminder setting.
   const flipReminders = () => start(async () => { const fd = new FormData(); fd.set("enabled", reminders ? "0" : "1"); await setTrainingReminders(fd); });
   const flip = (k: keyof typeof on) => setOn((o) => ({ ...o, [k]: !o[k] }));
+  const t = useT().pages.settings.notifications;
   return (
     <section className={`${CARD} flex flex-col px-5 py-4`}>
-      <CardHead Icon={BellIcon} title="Notifikationsindstillinger" />
+      <CardHead Icon={BellIcon} title={t.title} />
       <div className="mt-3 flex flex-col gap-2.5">
-        <Check on={on.nye} onClick={() => flip("nye")}>Nye forløb og indhold</Check>
+        <Check on={on.nye} onClick={() => flip("nye")}>{t.newContent}</Check>
         {/* Træningspåmindelser live here now (Marco 2026-12-01: no separate Notifikationer tab). The real setting. */}
         <Check on={reminders} onClick={flipReminders} disabled={pending}>
-          <span className="leading-tight">Træningspåmindelser<span className="mt-0.5 block text-[12px] text-heading/55">Mail når månedspakken er klar (den 1.) og påmindelse den 14. og 25., hvis du ikke er færdig</span></span>
+          <span className="leading-tight">{t.reminders}<span className="mt-0.5 block text-[12px] text-heading/55">{t.remindersHint}</span></span>
         </Check>
-        <Check on={on.community} onClick={() => flip("community")}>Aktivitet i community (omtaler, svar osv.)</Check>
-        <Check on={on.team} onClick={() => flip("team")}>Team- og organisationsopdateringer</Check>
-        <Check on={on.produkt} onClick={() => flip("produkt")}>Produktnyheder og opdateringer</Check>
+        <Check on={on.community} onClick={() => flip("community")}>{t.community}</Check>
+        <Check on={on.team} onClick={() => flip("team")}>{t.team}</Check>
+        <Check on={on.produkt} onClick={() => flip("produkt")}>{t.product}</Check>
       </div>
     </section>
   );
@@ -162,6 +164,7 @@ function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l
   const [pending, start] = useTransition();
   const file = useRef<HTMLInputElement>(null);
   const v = edit ? draft : saved;
+  const t = useT().pages.settings.account;
 
   function save() {
     const next = { ...draft, name: draft.name.trim() || saved.name };
@@ -182,52 +185,52 @@ function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l
 
       {/* Account details */}
       <section className={`${CARD} flex flex-col px-5 py-4`}>
-        <CardHead Icon={UserIcon} title="Kontooplysninger">
+        <CardHead Icon={UserIcon} title={t.title}>
           {edit ? (
             <span className="flex gap-2">
-              <button type="button" onClick={() => { setDraft(saved); setEdit(false); }} className={GHOST}>Annullér</button>
-              <button type="button" onClick={save} disabled={pending} className="inline-flex h-8 items-center gap-1.5 rounded-[10px] px-3.5 text-[13px] font-semibold text-pf-white disabled:opacity-60" style={{ background: ORANGE }}><CheckIcon size={14} weight="bold" />Gem</button>
+              <button type="button" onClick={() => { setDraft(saved); setEdit(false); }} className={GHOST}>{t.cancel}</button>
+              <button type="button" onClick={save} disabled={pending} className="inline-flex h-8 items-center gap-1.5 rounded-[10px] px-3.5 text-[13px] font-semibold text-pf-white disabled:opacity-60" style={{ background: ORANGE }}><CheckIcon size={14} weight="bold" />{t.save}</button>
             </span>
           ) : (
-            <button type="button" onClick={() => setEdit(true)} className={GHOST}><PencilSimpleIcon size={14} />Redigér</button>
+            <button type="button" onClick={() => setEdit(true)} className={GHOST}><PencilSimpleIcon size={14} />{t.edit}</button>
           )}
         </CardHead>
         <div className="mt-2 grid flex-1 grid-cols-2 grid-rows-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5">
-          <label className="block"><span className="mb-1 block text-[13px] font-semibold">Fulde navn</span><input value={v.name} readOnly={!edit} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className={FIELD} /></label>
-          <label className="block"><span className="mb-1 block text-[13px] font-semibold">E-mail</span><input value={email} readOnly className={FIELD} /></label>
-          <label className="block"><span className="mb-1 block text-[13px] font-semibold">Titel (valgfri)</span><input value={v.title} readOnly={!edit} placeholder={edit ? "Fx AI Builder & Learner" : "Ingen titel"} onChange={(e) => setDraft({ ...draft, title: e.target.value })} className={FIELD} /></label>
-          <label className="flex flex-col"><span className="mb-1 block text-[13px] font-semibold">Om mig (valgfri)</span><textarea value={v.about} readOnly={!edit} placeholder={edit ? "Skriv et par linjer om dig selv" : "Ikke udfyldt"} onChange={(e) => setDraft({ ...draft, about: e.target.value })} rows={2} className={`${FIELD} h-auto min-h-[52px] flex-1 resize-none py-2 leading-snug`} /></label>
+          <label className="block"><span className="mb-1 block text-[13px] font-semibold">{t.fullName}</span><input value={v.name} readOnly={!edit} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className={FIELD} /></label>
+          <label className="block"><span className="mb-1 block text-[13px] font-semibold">{t.email}</span><input value={email} readOnly className={FIELD} /></label>
+          <label className="block"><span className="mb-1 block text-[13px] font-semibold">{t.jobTitle}</span><input value={v.title} readOnly={!edit} placeholder={edit ? t.jobTitlePlaceholder : t.noJobTitle} onChange={(e) => setDraft({ ...draft, title: e.target.value })} className={FIELD} /></label>
+          <label className="flex flex-col"><span className="mb-1 block text-[13px] font-semibold">{t.about}</span><textarea value={v.about} readOnly={!edit} placeholder={edit ? t.aboutPlaceholder : t.notFilled} onChange={(e) => setDraft({ ...draft, about: e.target.value })} rows={2} className={`${FIELD} h-auto min-h-[52px] flex-1 resize-none py-2 leading-snug`} /></label>
         </div>
       </section>
 
       {/* Photo + security */}
       <div className="grid grid-cols-2 gap-3">
         <section className={`${CARD} flex flex-col px-5 py-4`}>
-          <CardHead Icon={ImageIcon} title="Profilbillede" />
+          <CardHead Icon={ImageIcon} title={t.photo} />
           <div className="mt-2 flex flex-1 items-center gap-5">
             <Photo src={photo} initials={initials} size={80} />
             <div className="min-w-0">
-              <p className="text-[13px] leading-snug text-heading/60">Brug et personligt billede, så andre nemt kan genkende dig i community og teams.</p>
+              <p className="text-[13px] leading-snug text-heading/60">{t.photoHint}</p>
               <div className="mt-3 flex gap-2">
-                <button type="button" onClick={() => file.current?.click()} className="inline-flex h-9 items-center gap-1.5 rounded-[10px] px-4 text-[13.5px] font-semibold text-pf-white shadow-[0_8px_18px_-10px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><UploadSimpleIcon size={15} weight="bold" />Upload nyt</button>
-                <button type="button" onClick={() => setPhoto(null)} disabled={!photo} className={`${GHOST} h-9 disabled:opacity-50`}><TrashIcon size={15} />Fjern</button>
+                <button type="button" onClick={() => file.current?.click()} className="inline-flex h-9 items-center gap-1.5 rounded-[10px] px-4 text-[13.5px] font-semibold text-pf-white shadow-[0_8px_18px_-10px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><UploadSimpleIcon size={15} weight="bold" />{t.upload}</button>
+                <button type="button" onClick={() => setPhoto(null)} disabled={!photo} className={`${GHOST} h-9 disabled:opacity-50`}><TrashIcon size={15} />{t.remove}</button>
               </div>
             </div>
           </div>
         </section>
         <section className={`${CARD} flex flex-col px-5 py-4`}>
-          <CardHead Icon={ShieldCheckIcon} title="Sikkerhed">
-            <form action={signOut}><button type="submit" className={GHOST}><SignOutIcon size={14} />Log ud</button></form>
+          <CardHead Icon={ShieldCheckIcon} title={t.security}>
+            <form action={signOut}><button type="submit" className={GHOST}><SignOutIcon size={14} />{t.signOut}</button></form>
           </CardHead>
           <div className="mt-2 flex flex-1 flex-col justify-center divide-y divide-[#f0f0f2]">
             <div className="flex items-center gap-3.5 py-2">
               <EnvelopeSimpleIcon size={22} className="shrink-0" />
-              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">Login med link på mail</b><span className="text-[12.5px] text-heading/60">Du logger ind uden adgangskode</span></span>
+              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{t.magicLink}</b><span className="text-[12.5px] text-heading/60">{t.magicLinkHint}</span></span>
             </div>
             <div className="flex items-center gap-3.5 py-2">
               <ShieldCheckIcon size={22} className="shrink-0" />
-              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">To-faktor-godkendelse (2FA)</b><span className="text-[12.5px] text-heading/60">Ekstra sikkerhed til din konto</span></span>
-              <Toggle on={tfa} onClick={() => setTfa(!tfa)} label="To-faktor-godkendelse" />
+              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{t.twoFactor}</b><span className="text-[12.5px] text-heading/60">{t.twoFactorHint}</span></span>
+              <Toggle on={tfa} onClick={() => setTfa(!tfa)} label={t.twoFactorLabel} />
             </div>
           </div>
         </section>
@@ -245,32 +248,34 @@ function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l
 function Udseende() {
   const [figs, setFigs] = useState(() => { try { return localStorage.getItem("figurer") !== "fra"; } catch { return true; } });
   const toggle = () => { const v = !figs; setFigs(v); try { localStorage.setItem("figurer", v ? "til" : "fra"); } catch {} };
+  const t = useT().pages.settings.appearance;
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={MoonIcon} title="Udseende" />
-      <p className="mt-1 text-[13px] text-heading/60">Vælg, hvordan platformen ser ud for dig.</p>
+      <CardHead Icon={MoonIcon} title={t.title} />
+      <p className="mt-1 text-[13px] text-heading/60">{t.lead}</p>
       <div className="mt-4 flex items-center justify-between gap-4 rounded-[10px] bg-[#f7f7f8] px-4 py-3.5">
-        <span className="leading-tight"><b className="block text-[14px]">Vis Sofia og Miwa</b><span className="text-[12.5px] text-heading/60">Slå figurerne fra for et mere professionelt look. Miwa kan du stadig chatte med.</span></span>
-        <Toggle on={figs} onClick={toggle} label="Vis Sofia og Miwa" />
+        <span className="leading-tight"><b className="block text-[14px]">{t.figures}</b><span className="text-[12.5px] text-heading/60">{t.figuresHint}</span></span>
+        <Toggle on={figs} onClick={toggle} label={t.figures} />
       </div>
     </section>
   );
 }
 
 function AbonnementKort({ a }: { a: Abonnement | null }) {
+  const t = useT().pages.settings.subscription;
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={CreditCardIcon} title="Abonnement">{a?.demo && <Demo />}</CardHead>
+      <CardHead Icon={CreditCardIcon} title={t.title}>{a?.demo && <Demo />}</CardHead>
       {a ? (
         <dl className="mt-4 grid grid-cols-3 gap-3">
-          {[["Plan", a.planName], ["Status", a.statusName], ["Adgang til", a.endDate ?? "–"]].map(([k, val]) => (
+          {[[t.plan, a.planName], [t.status, a.statusName], [t.access, a.endDate ?? "–"]].map(([k, val]) => (
             <div key={k} className="rounded-[10px] bg-[#f7f7f8] px-4 py-3"><dt className="text-[12.5px] text-heading/60">{k}</dt><dd className="mt-0.5 text-[15px] font-bold">{val}</dd></div>
           ))}
         </dl>
       ) : (
-        <p className="mt-2 text-[13px] text-heading/60">Du er ikke tilknyttet en konto med abonnement.</p>
+        <p className="mt-2 text-[13px] text-heading/60">{t.none}</p>
       )}
-      <Link href={a?.business ? "/virksomhed/abonnement" : "/konto/abonnement"} className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[var(--pf-201613)] px-4 text-[13.5px] font-semibold text-pf-white transition hover:bg-[#141416]">Se plan, betaling og fakturaer<CaretRightIcon size={14} weight="bold" /></Link>
+      <Link href={a?.business ? "/virksomhed/abonnement" : "/konto/abonnement"} className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[var(--pf-201613)] px-4 text-[13.5px] font-semibold text-pf-white transition hover:bg-[#141416]">{t.manage}<CaretRightIcon size={14} weight="bold" /></Link>
     </section>
   );
 }
@@ -278,15 +283,18 @@ function AbonnementKort({ a }: { a: Abonnement | null }) {
 // Integrationer (Marco 2026-12-12): tools the learner can connect, so Mindforward works where they already work —
 // learning time in the calendar, reminders and skub in chat, files for the exercises. The connections themselves are
 // not built yet: "Forbind" puts you on the list (saved in this browser) and the card says so honestly.
-const INTEGRATIONER: { id: string; n: string; d: string; logo: string; group: string }[] = [
-  { id: "google-kalender", n: "Google Kalender", d: "Læg læringstid og påmindelser i din kalender", logo: "/img/integrationer/google-kalender.svg", group: "Kalender" },
-  { id: "outlook", n: "Outlook-kalender", d: "Læg læringstid og påmindelser i din kalender", logo: "/img/integrationer/outlook.svg", group: "Kalender" },
-  { id: "slack", n: "Slack", d: "Få påmindelser og skub fra din leder i Slack", logo: "/img/integrationer/slack.svg", group: "Beskeder" },
-  { id: "teams", n: "Microsoft Teams", d: "Få påmindelser og skub fra din leder i Teams", logo: "/img/integrationer/teams.svg", group: "Beskeder" },
-  { id: "google-drive", n: "Google Drive", d: "Brug dine egne filer i øvelserne", logo: "/img/integrationer/google-drive.svg", group: "Filer" },
-  { id: "onedrive", n: "OneDrive", d: "Brug dine egne filer i øvelserne", logo: "/img/integrationer/onedrive.svg", group: "Filer" },
-  { id: "zoom", n: "Zoom", d: "Øv mødereferater på dine egne møder", logo: "/img/integrationer/zoom.svg", group: "Møder" },
-  { id: "notion", n: "Notion", d: "Gem prompts og noter fra kurserne", logo: "/img/integrationer/notion.svg", group: "Noter" },
+// Names and descriptions: t.pages.settings.integrations.items[id]; group labels: ….groups[group].
+type IntegId = "google-kalender" | "outlook" | "slack" | "teams" | "google-drive" | "onedrive" | "zoom" | "notion";
+type IntegGroup = "kalender" | "beskeder" | "filer" | "moeder" | "noter";
+const INTEGRATIONER: { id: IntegId; logo: string; group: IntegGroup }[] = [
+  { id: "google-kalender", logo: "/img/integrationer/google-kalender.svg", group: "kalender" },
+  { id: "outlook", logo: "/img/integrationer/outlook.svg", group: "kalender" },
+  { id: "slack", logo: "/img/integrationer/slack.svg", group: "beskeder" },
+  { id: "teams", logo: "/img/integrationer/teams.svg", group: "beskeder" },
+  { id: "google-drive", logo: "/img/integrationer/google-drive.svg", group: "filer" },
+  { id: "onedrive", logo: "/img/integrationer/onedrive.svg", group: "filer" },
+  { id: "zoom", logo: "/img/integrationer/zoom.svg", group: "moeder" },
+  { id: "notion", logo: "/img/integrationer/notion.svg", group: "noter" },
 ];
 const INTEG_KEY = "mf-integrationer-v1";
 const integRead = () => {
@@ -306,6 +314,7 @@ const integSubscribe = (cb: () => void) => {
 };
 
 function Integrationer() {
+  const t = useT().pages.settings.integrations;
   const raw = useSyncExternalStore(integSubscribe, integRead, () => "[]");
   const valgt: string[] = (() => {
     try {
@@ -326,8 +335,8 @@ function Integrationer() {
   };
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={LinkIcon} title="Integrationer" />
-      <p className="mt-1 text-[13px] text-heading/60">Forbind de værktøjer, du allerede bruger. Forbindelserne åbner løbende; vælg dem, du vil have, så giver vi dig besked, når de er klar.</p>
+      <CardHead Icon={LinkIcon} title={t.title} />
+      <p className="mt-1 text-[13px] text-heading/60">{t.lead}</p>
       <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {INTEGRATIONER.map((x) => {
           const on = valgt.includes(x.id);
@@ -337,10 +346,10 @@ function Integrationer() {
               <img src={x.logo} alt="" className="size-9 shrink-0 object-contain" />
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="flex items-center gap-2 text-[14px] font-semibold">
-                  {x.n}
-                  <span className="rounded-[4px] bg-[#141416]/[0.06] px-1.5 py-0.5 text-[10.5px] font-semibold text-heading/60">{x.group}</span>
+                  {t.items[x.id].n}
+                  <span className="rounded-[4px] bg-[#141416]/[0.06] px-1.5 py-0.5 text-[10.5px] font-semibold text-heading/60">{t.groups[x.group]}</span>
                 </span>
-                <span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{on ? "Du får besked, når forbindelsen er klar" : x.d}</span>
+                <span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{on ? t.pending : t.items[x.id].d}</span>
               </span>
               <button
                 type="button"
@@ -348,45 +357,48 @@ function Integrationer() {
                 aria-pressed={on}
                 className={`inline-flex h-8 shrink-0 items-center rounded-[8px] px-3 text-[12.5px] font-semibold transition ${on ? "border border-[#e6e6e9] bg-pf-white text-heading hover:border-[#141416]/30" : "bg-[var(--pf-201613)] text-pf-white hover:bg-[#141416]"}`}
               >
-                {on ? "Fortryd" : "Forbind"}
+                {on ? t.undo : t.connect}
               </button>
             </li>
           );
         })}
       </ul>
       <Link href="/playbook/connectors" className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-heading hover:underline">
-        Forbindelser i dine AI-værktøjer findes i Playbook
+        {t.playbookLink}
       </Link>
     </section>
   );
 }
 
 function DitJob({ job }: { job?: { stilling: string | null; branche: string | null } }) {
+  const t = useT().pages.settings.job;
   return (
     <section className={`${CARD} flex items-center justify-between gap-4 p-5`}>
       <div className="min-w-0">
-        <CardHead Icon={UserIcon} title="Dit job" />
+        <CardHead Icon={UserIcon} title={t.title} />
         <p className="mt-1 text-[13px] text-heading/60">
-          {job?.stilling ? `${job.stilling} · ${job.branche}. Playbook og eksempler er tilpasset dit job.` : "Vælg din branche og stilling, så tilpasser vi Playbook og eksempler til dit arbejde."}
+          {job?.stilling ? format(t.set, { role: job.stilling, industry: job.branche ?? "" }) : t.unset}
         </p>
       </div>
       <Link href="/konto/job" className="inline-flex h-9 shrink-0 items-center rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3.5 text-[13px] font-semibold transition hover:border-[#141416]/30">
-        {job?.stilling ? "Skift" : "Vælg"}
+        {job?.stilling ? t.change : t.choose}
       </Link>
     </section>
   );
 }
 
 function Sprog() {
-  const [s, setS] = useState({ sprog: "Dansk", zone: "Europa/København", dato: "30.11.2026", uge: "Mandag" });
+  const t = useT().pages.settings.language;
+  // Language and time zone have one option each (the language itself is switched in the profile menu).
+  const [s, setS] = useState({ dato: "30.11.2026", uge: 0 });
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={GlobeIcon} title="Sprog & region" />
+      <CardHead Icon={GlobeIcon} title={t.title} />
       <div className="mt-4 grid grid-cols-2 gap-4">
-        <Select label="Sprog" value={s.sprog} options={["Dansk"]} onChange={(v) => setS({ ...s, sprog: v })} />
-        <Select label="Tidszone" value={s.zone} options={["Europa/København"]} onChange={(v) => setS({ ...s, zone: v })} />
-        <Select label="Datoformat" value={s.dato} options={["30.11.2026", "30-11-2026", "2026-11-30"]} onChange={(v) => setS({ ...s, dato: v })} />
-        <Select label="Ugen starter" value={s.uge} options={["Mandag", "Søndag"]} onChange={(v) => setS({ ...s, uge: v })} />
+        <Select label={t.language} value={t.languageName} options={[t.languageName]} onChange={() => {}} />
+        <Select label={t.timeZone} value={t.timeZoneName} options={[t.timeZoneName]} onChange={() => {}} />
+        <Select label={t.dateFormat} value={s.dato} options={["30.11.2026", "30-11-2026", "2026-11-30"]} onChange={(v) => setS({ ...s, dato: v })} />
+        <Select label={t.weekStarts} value={t.weekdays[s.uge]} options={t.weekdays} onChange={(v) => setS({ ...s, uge: Math.max(0, t.weekdays.indexOf(v)) })} />
       </div>
     </section>
   );
@@ -410,6 +422,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
   if (start !== prevStart) { setPrevStart(start); setTab(pick(start)); }
   const [photo, setPhoto] = useState(initialPhoto);
   const l = useLearning();
+  const ts = useT().pages.settings;
   const stack = "flex flex-col gap-3";
   const body: Record<Sektion, ReactNode> = {
     konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} twoFactor={twoFactor} reminders={reminders} l={l} />,
@@ -423,10 +436,11 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
 
   return (
     <div className="flex flex-col text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
-      <h1 className="sr-only">Indstillinger</h1>
+      <h1 className="sr-only">{ts.title}</h1>
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[288px_minmax(0,1fr)]">
-        <nav aria-label="Indstillinger" className={`${CARD} flex min-h-0 flex-col p-2.5`}>
-          {menu.map(({ k, t, s, Icon }, i) => {
+        <nav aria-label={ts.title} className={`${CARD} flex min-h-0 flex-col p-2.5`}>
+          {menu.map(({ k, Icon }, i) => {
+            const { t, s } = ts.menu[k];
             const on = tab === k;
             const line = i > 0 && !on && menu[i - 1]!.k !== tab;
             return (

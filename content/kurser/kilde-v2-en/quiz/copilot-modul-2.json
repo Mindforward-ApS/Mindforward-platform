@@ -1,0 +1,165 @@
+{
+  "comment": "Quiz for Copilot module 2 (Features), written by Claude on December 15, 2026, based on specifikationer/copilot.md. Tests why and when, not where the buttons are. 2.4 is waiting for skills to be seen in an account; the questions here do not depend on the buttons. To be reviewed by Nicholas.",
+  "lessons": {
+    "copilot-2-1": [
+      {
+        "question": "You need three suggestions for a subject line. Which kind of answer do you choose?",
+        "options": [
+          "Quick response",
+          "Think deeper",
+          "It does not matter"
+        ],
+        "correctIndex": 0,
+        "explanation": "A skilled colleague could answer right away. Then a quick answer is enough."
+      },
+      {
+        "question": "When do you choose Think deeper?",
+        "options": [
+          "When you are busy",
+          "When you need to fix a typo",
+          "When the task is something you would spend time on yourself, for example comparing two quotes"
+        ],
+        "correctIndex": 2,
+        "explanation": "Think deeper is for tasks a colleague would ask for ten minutes to do: comparing, finding flaws, working through numbers."
+      },
+      {
+        "question": "You get a thin answer to a hard task. What do you try first?",
+        "options": [
+          "Rewrite the whole prompt from scratch",
+          "Try again with Think deeper",
+          "Give up and do it yourself"
+        ],
+        "correctIndex": 1,
+        "explanation": "A thin answer to a hard task often happens because Copilot answered quickly. Try Think deeper before you rewrite the prompt."
+      }
+    ],
+    "copilot-2-2": [
+      {
+        "question": "Which prompt is most worth saving?",
+        "options": [
+          "One you wrote once for a task that will not come back",
+          "One you use every week that gives a good answer",
+          "One that gave a bad answer, so you remember it"
+        ],
+        "correctIndex": 1,
+        "explanation": "Save the prompts that work and that you will use again. Then you do not have to write them from scratch."
+      },
+      {
+        "question": "What do you remove from a prompt before you share it with your team?",
+        "options": [
+          "Customer names and numbers",
+          "The format",
+          "Nothing, it should be shared as it is"
+        ],
+        "correctIndex": 0,
+        "explanation": "Others may read a shared prompt. Write \"[customer]\" or \"[amount]\" instead of names and numbers."
+      },
+      {
+        "question": "You bring up a saved prompt for the weekly status. What do you do before you send it?",
+        "options": [
+          "Send it unchanged, since it worked last time",
+          "Rewrite it from scratch so it fits",
+          "Change what is different today, for example the week number"
+        ],
+        "correctIndex": 2,
+        "explanation": "A saved prompt is a good starting point. Change what is different, and send it."
+      }
+    ],
+    "copilot-2-3": [
+      {
+        "question": "What does Copilot base its answers on in a notebook?",
+        "options": [
+          "What you have added to the notebook",
+          "The whole web",
+          "All the files in the company"
+        ],
+        "correctIndex": 0,
+        "explanation": "A notebook is a folder for one project. Copilot answers only from the references you have added."
+      },
+      {
+        "question": "When is a notebook better than a regular chat?",
+        "options": [
+          "When you have a single question that is done today",
+          "When the task comes back and uses the same files",
+          "When you want a quick answer"
+        ],
+        "correctIndex": 1,
+        "explanation": "If the task comes back with the same files, they are ready in the notebook, and you do not have to attach them every time."
+      },
+      {
+        "question": "What can you not do in a notebook without a license?",
+        "options": [
+          "Create a notebook",
+          "Add files as references",
+          "Use emails, Teams meetings and SharePoint pages as references"
+        ],
+        "correctIndex": 2,
+        "explanation": "Notebooks are also available without a license, with up to 50 references. Using emails, Teams meetings and SharePoint pages as references needs a license."
+      }
+    ],
+    "copilot-2-4": [
+      {
+        "question": "When is a skill useful?",
+        "options": [
+          "When a task should be done the same way every time",
+          "When you want a quick answer to a single question",
+          "When you want Copilot to remember your name"
+        ],
+        "correctIndex": 0,
+        "explanation": "A skill makes Copilot solve the task in fixed steps. Then the result does not depend on how you happened to write the prompt."
+      },
+      {
+        "question": "How do you know that Copilot is actually using the skill?",
+        "options": [
+          "You cannot see it",
+          "Copilot shows it when it uses a skill",
+          "The answer is always longer"
+        ],
+        "correctIndex": 1,
+        "explanation": "Copilot shows when it uses a skill. Check it, so you know the task was done the fixed way."
+      },
+      {
+        "question": "You want to know what a skill is and when it pays to make one. Where do you learn that?",
+        "options": [
+          "In the lesson Use a skill",
+          "From IT",
+          "In the Understand AI lesson Understand what a skill is"
+        ],
+        "correctIndex": 2,
+        "explanation": "It is in Understand AI because it applies to all tools. Copilot, ChatGPT and Claude all call it a skill."
+      }
+    ],
+    "copilot-2-5": [
+      {
+        "question": "Which four things does a scheduled task need?",
+        "options": [
+          "When, what and in which format, what it builds on, and who gets the result",
+          "A name, a color, a priority and a deadline",
+          "When, how long it can be, which model and which license"
+        ],
+        "correctIndex": 0,
+        "explanation": "When, what and how, what it builds on, and who gets it. If one of them is missing, Copilot guesses."
+      },
+      {
+        "question": "You set up a new scheduled task. Who should get the result the first few times?",
+        "options": [
+          "The whole team",
+          "You",
+          "Your manager"
+        ],
+        "correctIndex": 1,
+        "explanation": "Send the result to yourself first. Then you can see whether it is good enough before others get it."
+      },
+      {
+        "question": "Why do you go through your scheduled tasks once a month?",
+        "options": [
+          "Because they stop working after a month",
+          "Because Microsoft requires it",
+          "To delete the ones nobody uses so they do not run for nothing"
+        ],
+        "correctIndex": 2,
+        "explanation": "A task nobody reads is a waste. Clean up so only what you use keeps running."
+      }
+    ]
+  }
+}

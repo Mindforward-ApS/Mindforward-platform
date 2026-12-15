@@ -17,7 +17,7 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1, og Mindforward sprog
 - id: forstaa-2-1
 - Modul: 2 · Prompts
 - Niveau: 1
-- Læringsmål (én sætning): Brugeren kan skrive en prompt, der fortæller opgave, kontekst, modtager, format og grænser.
+- Læringsmål (én sætning): Brugeren kan skrive en prompt, der beskriver opgave, kontekst, modtager, format og grænser.
 - Rytme: prøv først
 - Plankrav: Ingen. Lektionen er uafhængig af værktøj.
 - Status: Bygger på `core-prompt-01`, som er godkendt i den gamle form. Tjekket 8. december 2026.
@@ -63,7 +63,7 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1, og Mindforward sprog
 
   Bruger du Copilot, kender du måske Microsofts fire led: mål, kontekst, kilde og forventning. Det er den samme tanke med andre ord. "Kilde" er den fil eller mail, svaret skal bygge på, og den hører til under konteksten.
 
-  Skriv prompten som til en dygtig vikar på første dag: Vedkommende kan sit fag, men kender hverken jer eller kunden.
+  Skriv prompten som til en dygtig vikar på første dag: Personen kan sit fag, men kender hverken jer eller kunden.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -75,7 +75,7 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1, og Mindforward sprog
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Skriv prompten til svaret på Bølgegrøn Kaffes klage om, så den har de fem ting med. Du ved: Fragtpartneren er en dag forsinket, næste levering kommer fredag kl. 7–10, og du må ikke love kompensation. Sammenlign de to svar.
 - Opgave, rollevariant salg: Skriv prompten til Fjordlys Møbler om. Du ved: 34 returer i september, 8 skyldes transportskader, der er møde i morgen kl. 14, og du må ikke love, at gebyret frafaldes. Sammenlign de to svar.
 - Opgave, rollevariant marketing: Skriv prompten til LinkedIn-opslaget om. Du ved: Sidste frist for ordrer flyttes til kl. 13 i uge 47–51, opslaget skal følge toneguiden, og det må ikke love levering til jul. Sammenlign de to svar.
-- Opgave, rollevariant økonomi: Skriv prompten til forklaringen om. Du ved: Omsætning lager ender på 17,93 mio. kr. mod et budget på 17,5 mio. kr., fjerde kvartal er en prognose, og direktøren vil have højst 100 ord. Sammenlign de to svar.
+- Opgave, rollevariant økonomi: Skriv prompten til forklaringen om. Du ved: Posten 'Omsætning lager' ender på 17,93 mio. kr. mod et budget på 17,5 mio. kr., fjerde kvartal er en prognose, og direktøren vil have højst 100 ord. Sammenlign de to svar.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Brugerens egen prompt fra PRØV 1 vises over skrivefeltet. Til rollevarianterne: toneguiden og Budget 2026 fra Nordlys' filer.
 - Kriterier:
   1. id: opgave_kontekst | beskrivelse: Siger, hvad AI skal lave, og beskriver situationen.
@@ -90,7 +90,7 @@ Skrevet efter `mindforward-lektionsskabelon.md`, version 1, og Mindforward sprog
 - Testeksempel, svag besvarelse: "Skriv et bedre svar til kunden, og gør det professionelt."
 
 ## Miwas afrunding
-Det var forskellen på et svar til hvem som helst og et svar til din modtager, og næste gang gør du et halvgodt svar færdigt uden at starte forfra.
+Det var forskellen på et svar til hvem som helst og et svar til din modtager. Næste gang gør du et halvgodt svar færdigt uden at starte forfra.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Microsofts fire led, hvis Microsoft ændrer sin promptmodel. Resten er uafhængigt af værktøj.
@@ -125,13 +125,13 @@ Det var forskellen på et svar til hvem som helst og et svar til din modtager, o
   - **Indhold.** "Fjern afsnittet om rabat. Det har vi ikke lovet." "Tilføj, at næste levering kommer fredag."
   - **Alternativer.** "Giv mig tre udgaver af første sætning."
 
-  "Gør det bedre" virker ikke. AI ved ikke, hvad du synes er galt, og ændrer det forkerte.
+  "Gør det bedre" virker ikke. AI ved ikke, hvad du synes er galt, så den ændrer det forkerte.
 
   Peg på stedet. "I andet afsnit" eller "sætningen, der begynder med Vi forstår" er bedre end "et sted i midten".
 
   Start en ny samtale, når:
 
-  - **Emnet skifter.** Det gamle emne farver de nye svar.
+  - **Emnet skifter.** Det gamle emne påvirker de nye svar.
   - **Samtalen er blevet lang.** AI begynder at glemme det, I aftalte i starten.
   - **Du har rettet tre gange uden at komme nærmere.** Så var prompten forkert. Skriv en ny med det, du har lært.
 - Video, titel: ingen
@@ -159,7 +159,7 @@ Det var forskellen på et svar til hvem som helst og et svar til din modtager, o
 - Testeksempel, svag besvarelse: Ét udkast og derefter: "Gør det bedre."
 
 ## Miwas afrunding
-Sådan retter man et udkast, og næste gang gemmer du de prompts, der virker, så du ikke skal skrive dem igen.
+Sådan retter du et udkast. Næste gang gemmer du de prompts, der virker, så du ikke skal skrive dem igen.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Hvor lange samtaler værktøjerne kan holde styr på. Rådet om at starte forfra efter tre forsøg holder uanset.
@@ -185,7 +185,7 @@ Sådan retter man et udkast, og næste gang gemmer du de prompts, der virker, s�
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): En skabelon er en prompt, hvor det, der skifter fra gang til gang, er skiftet ud med felter i kantede parenteser.
+- Tekst eller opsummering (maks. 300 ord): En skabelon er en prompt, hvor det, der skifter fra gang til gang, står som felter i kantede parenteser.
 
   Gør tre ting:
 
@@ -199,7 +199,7 @@ Sådan retter man et udkast, og næste gang gemmer du de prompts, der virker, s�
 
   Gem skabelonerne ét sted, hvor du kan finde dem: et dokument, en note eller et projekt i dit AI-værktøj. Giv hver skabelon et navn, der siger, hvad den er til.
 
-  Tre til fem skabeloner dækker det meste af en arbejdsuge. Ret skabelonen, hver gang du retter det samme i svaret to gange.
+  Tre til fem skabeloner dækker det meste af en arbejdsuge. Retter du det samme i svaret to gange, så ret skabelonen.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -211,7 +211,7 @@ Sådan retter man et udkast, og næste gang gemmer du de prompts, der virker, s�
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Gør prompten nedenfor til en skabelon, som alle hos Nordlys kan bruge, når en kunde klager over en forsinkelse.
 - Opgave, rollevariant salg: Gør denne prompt til en skabelon: "Skriv en opfølgning til Rasmus hos Fjordlys Møbler efter mødet i går. Vi aftalte 8 % rabat på returgebyret og nyt møde 14. november. Kort og venlig."
 - Opgave, rollevariant marketing: Gør denne prompt til en skabelon: "Skriv et LinkedIn-opslag om, at Bølgegrøn Kaffe har valgt Nordlys som lager. Nævn, at de sparer 12 % på fragten. Højst 80 ord, i vores tone."
-- Opgave, rollevariant økonomi: Gør denne prompt til en skabelon: "Forklar Mette, hvorfor omsætning lager endte på 17,93 mio. kr. mod budget 17,5 mio. kr. i 2026. Højst 100 ord, uden fagsprog."
+- Opgave, rollevariant økonomi: Gør denne prompt til en skabelon: "Forklar Mette, hvorfor posten 'Omsætning lager' endte på 17,93 mio. kr. mod budget 17,5 mio. kr. i 2026. Højst 100 ord, uden fagsprog."
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Prompt, der skal rettes: "Skriv et svar til Hanne hos Bølgegrøn Kaffe om, at ordre 40118, 40127 og 40133 er forsinket, fordi Vestvind Transport er en dag bagud. Næste levering er fredag kl. 7–10. Rolig og venlig tone, højst 120 ord. Lov ikke kompensation."
 - Kriterier:
   1. id: felter | beskrivelse: Det, der skifter fra gang til gang, er skrevet som felter.

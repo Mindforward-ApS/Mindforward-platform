@@ -9,6 +9,8 @@ import { useState, useTransition } from "react";
 import { ArrowUpIcon } from "@phosphor-icons/react";
 import { answerAdoption, answerFollowUp } from "@/app/(learner)/adoption-actions";
 import { formatMinutes } from "@/components/platform/gamification/TimeSaver";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 
 export interface SideAdoption {
   thisWeek: "OFTEN" | "ONCE" | "NOT_YET" | null;
@@ -20,33 +22,8 @@ export interface SideAdoption {
   minutesSaved: number;
 }
 
-const CHOICE_STEPS = [
-  {
-    q: "Har du brugt AI i dit arbejde denne uge?",
-    choices: [
-      { v: "OFTEN", t: "Ja, flere gange" },
-      { v: "ONCE", t: "Ja, én gang" },
-      { v: "NOT_YET", t: "Ikke endnu" },
-    ],
-  },
-  {
-    q: "Har du brugt noget af det, du har lært her?",
-    choices: [
-      { v: "YES", t: "Ja" },
-      { v: "SOME", t: "Lidt" },
-      { v: "NO", t: "Nej, ikke endnu" },
-    ],
-  },
-  {
-    q: "Har du lært en ny skill eller funktion, du ikke kendte?",
-    choices: [
-      { v: "MANY", t: "Ja, flere" },
-      { v: "ONE", t: "Ja, én" },
-      { v: "NONE", t: "Nej, ikke denne uge" },
-    ],
-  },
-] as const;
-const NOTE_Q = "Hvordan har du implementeret det i dit arbejde?";
+// The answer values per step; the questions and choice texts are t.app.adoption.steps (same order).
+const CHOICE_STEPS = [["OFTEN", "ONCE", "NOT_YET"], ["YES", "SOME", "NO"], ["MANY", "ONE", "NONE"]] as const;
 const TOTAL = 4;
 
 type Step = 0 | 1 | 2 | 3 | "done";
@@ -61,6 +38,8 @@ function firstStep(a: SideAdoption): Step {
 }
 
 export function AdoptionCard({ a }: { a: SideAdoption }) {
+  const t = useT();
+  const ta = t.app.adoption;
   const [step, setStep] = useState<Step>(() => firstStep(a));
   const [note, setNote] = useState("");
   const [pending, start] = useTransition();
@@ -91,20 +70,20 @@ export function AdoptionCard({ a }: { a: SideAdoption }) {
     <div data-tour="ai-adoption" className="relative mb-5 overflow-hidden rounded-[10px] border border-white/15 px-3.5 py-2.5 text-pf-white/75">
       {step === "done" ? (
         <>
-          <span className="block text-[12.5px] font-semibold">AI i dit arbejde</span>
-          <b className="mt-0.5 block text-[17px] font-bold leading-tight">{a.used} af {a.of} uger</b>
-          <span className="mt-1 block text-[12.5px] leading-snug">Sparet {formatMinutes(a.minutesSaved)} denne måned</span>
+          <span className="block text-[12.5px] font-semibold">{ta.title}</span>
+          <b className="mt-0.5 block text-[17px] font-bold leading-tight">{format(ta.weeks, { used: a.used, of: a.of })}</b>
+          <span className="mt-1 block text-[12.5px] leading-snug">{format(ta.saved, { time: formatMinutes(a.minutesSaved, t) })}</span>
           <button type="button" onClick={() => setStep(0)} className="mt-2 text-[12.5px] font-semibold underline decoration-pf-white/40 underline-offset-2 hover:text-pf-white hover:decoration-pf-white">
-            Skift ugens svar
+            {ta.change}
           </button>
         </>
       ) : (
         <>
           <span className="absolute top-2.5 right-3 text-[11.5px] font-semibold text-pf-white/45">{step + 1}/{TOTAL}</span>
-          <b className="block pr-7 text-[14px] font-bold leading-snug">{step === 3 ? NOTE_Q : CHOICE_STEPS[step].q}</b>
+          <b className="block pr-7 text-[14px] font-bold leading-snug">{step === 3 ? ta.noteQ : ta.steps[step].q}</b>
           {step === 3 ? (
             <form onSubmit={(e) => { e.preventDefault(); if (note.trim().length >= 2) send(); }} className="mt-2 mb-1 flex items-end gap-1.5 rounded-[8px] border border-white/15 p-1.5 focus-within:border-white/35">
-              <label htmlFor="adoption-note" className="sr-only">{NOTE_Q}</label>
+              <label htmlFor="adoption-note" className="sr-only">{ta.noteQ}</label>
               <textarea
                 id="adoption-note"
                 rows={3}
@@ -112,18 +91,18 @@ export function AdoptionCard({ a }: { a: SideAdoption }) {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (note.trim().length >= 2) send(); } }}
-                placeholder="Skriv kort …"
+                placeholder={ta.placeholder}
                 className="min-w-0 flex-1 resize-none bg-transparent text-[13px] leading-snug text-pf-white outline-none placeholder:text-pf-white/40"
               />
-              <button type="submit" aria-label="Send" disabled={pending || note.trim().length < 2} className="grid size-6 shrink-0 place-items-center rounded-[4px] bg-pf-white/90 text-[#201613] transition hover:bg-pf-white disabled:opacity-35">
+              <button type="submit" aria-label={t.app.common.send} disabled={pending || note.trim().length < 2} className="grid size-6 shrink-0 place-items-center rounded-[4px] bg-pf-white/90 text-[#201613] transition hover:bg-pf-white disabled:opacity-35">
                 <ArrowUpIcon size={12} weight="bold" />
               </button>
             </form>
           ) : (
-            <div role="group" aria-label="Dit svar" aria-busy={pending} className="-mx-2 mt-1.5 flex flex-col">
-              {CHOICE_STEPS[step].choices.map((c) => (
-                <button key={c.v} type="button" disabled={pending} onClick={() => pick(c.v)} className="flex h-8 items-center rounded-[10px] px-2 text-left text-[13.5px] font-semibold text-pf-white/75 transition-colors hover:bg-pf-white/[0.06] hover:text-pf-white disabled:opacity-60">
-                  {c.t}
+            <div role="group" aria-label={ta.answer} aria-busy={pending} className="-mx-2 mt-1.5 flex flex-col">
+              {CHOICE_STEPS[step].map((v, k) => (
+                <button key={v} type="button" disabled={pending} onClick={() => pick(v)} className="flex h-8 items-center rounded-[10px] px-2 text-left text-[13.5px] font-semibold text-pf-white/75 transition-colors hover:bg-pf-white/[0.06] hover:text-pf-white disabled:opacity-60">
+                  {ta.steps[step].choices[k as 0]}
                 </button>
               ))}
             </div>

@@ -17,7 +17,7 @@
         "options": [
           "Arbejde",
           "Web",
-          "Det er lige meget, Copilot bruger altid begge dele"
+          "Det er lige meget, for Copilot bruger altid begge dele"
         ],
         "correctIndex": 0,
         "explanation": "Med Arbejde kan Copilot også bruge dine mails, møder, chats og filer. Med Web svarer den ud fra nettet og det, du selv lægger ind."
@@ -62,7 +62,7 @@
           "Din arbejdskonto"
         ],
         "correctIndex": 2,
-        "explanation": "Den private Copilot er noget tredje og hører ikke hjemme på arbejdet. Log altid ind med din arbejdskonto til arbejdsopgaver."
+        "explanation": "Den private Copilot er en helt anden løsning og hører ikke hjemme på arbejdet. Log altid ind med din arbejdskonto til arbejdsopgaver."
       }
     ],
     "copilot-1-3": [
@@ -84,7 +84,7 @@
           "I chatten, og så kopierer du det over bagefter"
         ],
         "correctIndex": 1,
-        "explanation": "Skal det ende som et dokument, et regneark eller en mail, så start i programmet. Så lander resultatet dér, hvor du skal bruge det."
+        "explanation": "Skal det ende som et dokument, et regneark eller en mail, så start i programmet. Så lander resultatet der, hvor du skal bruge det."
       },
       {
         "question": "Hvornår giver det mest mening at bede om et grundigt svar?",

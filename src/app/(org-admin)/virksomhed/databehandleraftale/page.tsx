@@ -4,8 +4,7 @@ import { ActionForm } from "@/components/admin/action-form";
 import { LegalText } from "@/components/admin/legal-text";
 import { PfSubmitBare as PfSubmit } from "@/components/admin/PfSubmit";
 import { AdminTabs } from "@/components/platform/shell/AdminTabs";
-import { formatDateDa } from "@/lib/format-date";
-import { format, getMessages } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n";
 import { assertBusinessOrg } from "@/server/admin/context";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
@@ -13,6 +12,13 @@ import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { DPA_VERSION, dpaText } from "@/server/orgs/dpa";
 import { acceptDataProcessingAgreement } from "./actions";
+import { getLocale, getT } from "@/server/i18n/locale";
+
+/** A date in the UI language, Copenhagen time (Danish: 15.12.2026, English: 12/15/2026). */
+function dateIn(tag: string) {
+  const f = new Intl.DateTimeFormat(tag, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Copenhagen" });
+  return (d: Date | null | undefined) => (d ? f.format(d) : "");
+}
 
 // V8 Databehandleraftale: text (placeholder pending legal review) + OWNER acceptance before the first invitation.
 // Platform look (Marco 2026-12-11): the agreement scrolls inside its own card, so the page itself never does.
@@ -27,8 +33,9 @@ async function Content() {
     await assertBusinessOrg(c.membership.organizationId);
     return c;
   }, "/virksomhed/databehandleraftale");
-  const t = getMessages().orgAdmin.dpa;
-  const o = getMessages().orgAdmin.overview;
+  const t = (await getT()).orgAdmin.dpa;
+  const formatDate = dateIn(intlTag(await getLocale()));
+  const o = (await getT()).orgAdmin.overview;
   const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.membership.organizationId }, select: { dpaAcceptedAt: true, dpaVersion: true, cvr: true } });
   const showForm = !org.dpaAcceptedAt && ctx.membership.role === "OWNER";
   return (
@@ -42,7 +49,7 @@ async function Content() {
       {org.dpaAcceptedAt && (
         <p className={`${CARD} flex items-center gap-2.5 px-5 py-3 text-[13.5px]`}>
           <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: ORANGE }}><CheckIcon size={11} weight="bold" /></span>
-          <span data-testid="dpa-accepted">{format(t.accepted, { version: org.dpaVersion ?? DPA_VERSION, date: formatDateDa(org.dpaAcceptedAt) })}</span>
+          <span data-testid="dpa-accepted">{format(t.accepted, { version: org.dpaVersion ?? DPA_VERSION, date: formatDate(org.dpaAcceptedAt) })}</span>
         </p>
       )}
 

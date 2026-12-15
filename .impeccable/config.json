@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tests/fixtures/release-notes/chatgpt-rn.html"
+        ],
+        "createdAt": "2026-12-09T09:18:09.536Z",
+        "reason": "Test fixture: copied vendor release notes used by content-engine tests, not Mindforward UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tests/fixtures/release-notes/chatgpt-rn-v2.html"
+        ],
+        "createdAt": "2026-12-09T09:18:09.555Z",
+        "reason": "Test fixture: copied vendor release notes used by content-engine tests, not Mindforward UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tests/fixtures/release-notes/chatgpt-rn-v3.html"
+        ],
+        "createdAt": "2026-12-09T09:18:09.574Z",
+        "reason": "Test fixture: copied vendor release notes used by content-engine tests, not Mindforward UI"
+      }
+    ]
+  }
+}

@@ -4,8 +4,9 @@ import { signOut } from "@/app/(learner)/konto/actions";
 import { SiteLogo } from "@/components/ui/brand";
 import { Icon } from "@/components/ui/icons";
 import { cx } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+
 import { NavLink } from "./nav-link";
+import { getT } from "@/server/i18n/locale";
 
 export interface NavItem {
   href: string;
@@ -13,8 +14,8 @@ export interface NavItem {
   exact?: boolean;
 }
 
-export function learnerNav(): NavItem[] {
-  const t = getMessages().shell.learner;
+export async function learnerNav(): Promise<NavItem[]> {
+  const t = (await getT()).shell.learner;
   return [
     { href: "/moduler", label: t.modules },
     { href: "/hjem", label: t.plan },
@@ -24,8 +25,9 @@ export function learnerNav(): NavItem[] {
 }
 
 /** Signed-in top bar: wordmark, main nav, help, account and sign-out. Sticky, on surface with a hairline. */
-export function AppHeader({ items = learnerNav(), home = "/moduler", badge }: { items?: NavItem[]; home?: string; badge?: ReactNode }) {
-  const t = getMessages();
+export async function AppHeader({ items: itemsProp, home = "/moduler", badge }: { items?: NavItem[]; home?: string; badge?: ReactNode }) {
+  const t = (await getT());
+  const items = itemsProp ?? (await learnerNav());
   return (
     <>
       <a href="#indhold" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-3 focus:py-2 focus:shadow-md">
@@ -75,11 +77,11 @@ export function AppHeader({ items = learnerNav(), home = "/moduler", badge }: { 
 }
 
 /** Minimal bar for auth and checkout flows: wordmark only, nothing to wander off to. */
-export function FocusHeader({ right }: { right?: ReactNode }) {
+export async function FocusHeader({ right }: { right?: ReactNode }) {
   return (
     <header className="border-b border-line bg-surface">
       <div className={cx("mx-auto flex h-16 max-w-app items-center justify-between gap-4 px-4 sm:px-6")}>
-        <Link href="/" className="rounded-sm" aria-label={getMessages().logoLabel}>
+        <Link href="/" className="rounded-sm" aria-label={(await getT()).logoLabel}>
           <SiteLogo />
         </Link>
         {right}

@@ -6,7 +6,7 @@ import { DownloadSimpleIcon, FileTextIcon } from "@phosphor-icons/react/dist/ssr
 import { splitLine } from "@/components/admin/admin-ui";
 import { Badge } from "@/components/ui/primitives";
 import { isoDay } from "@/lib/format-date";
-import { getMessages } from "@/lib/i18n";
+
 import { assertBusinessOrg } from "@/server/admin/context";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
@@ -15,6 +15,7 @@ import { db } from "@/server/db";
 import { buildReportDocument, type ReportDocument } from "@/server/reports/render";
 import { loadReportData } from "@/server/reports/report";
 import { saveAiPolicyUrl } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // V7 Rapport: "Dokumentation af AI-kompetencetiltag" — period, filters, own notes, CSV + PDF export, preview.
 
@@ -25,8 +26,8 @@ const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const INK = "var(--pf-201613)";
 
-function ReportPreview({ doc }: { doc: ReportDocument }) {
-  const t = getMessages().orgAdmin.report;
+async function ReportPreview({ doc }: { doc: ReportDocument }) {
+  const t = (await getT()).orgAdmin.report;
   return (
     <article className="flex flex-col gap-8 rounded-[10px] border border-line bg-surface px-6 py-8 sm:px-10 sm:py-12 print:border-0 print:p-0">
       <header className="flex flex-col gap-4 border-b border-line pb-8">
@@ -122,7 +123,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
     return c;
   }, "/virksomhed/rapport");
   const sp = await searchParams;
-  const t = getMessages().orgAdmin.report;
+  const t = (await getT()).orgAdmin.report;
+  const jobRoleNames = (await getT()).orgAdmin.jobRoles;
   const orgId = ctx.membership.organizationId;
   const now = new Date();
   const [org, tracks] = await Promise.all([
@@ -137,10 +139,10 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
     <div className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
       <AdminTabs />
       <div>
-        <h1 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">Rapport</h1>
+        <h1 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">{(await getT()).pages.report.title}</h1>
         <p className="mt-1 text-[14px] text-heading/65">{t.lead}</p>
       </div>
-      {sp.fejl === "noter" && <p role="alert" className="rounded-[8px] border border-[#EC333B]/30 bg-pf-white px-4 py-2.5 text-[13.5px] text-[#b42318]">{getMessages().orgAdmin.errors.reportNotesBanned}</p>}
+      {sp.fejl === "noter" && <p role="alert" className="rounded-[8px] border border-[#EC333B]/30 bg-pf-white px-4 py-2.5 text-[13.5px] text-[#b42318]">{(await getT()).orgAdmin.errors.reportNotesBanned}</p>}
       {sp.fejl === "input" && <p role="alert" className="rounded-[8px] border border-[#EC333B]/30 bg-pf-white px-4 py-2.5 text-[13.5px] text-[#b42318]">{t.inputError}</p>}
       {sp.ko && <p role="status" className="rounded-[8px] border border-[#2f9b67]/30 bg-pf-white px-4 py-2.5 text-[13.5px] text-[#1f6f49]">{t.queued}</p>}
 
@@ -162,7 +164,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
                 <label><span className={label}>{t.jobRole}</span>
                   <select name="jobRole" defaultValue="" className={input}>
                     <option value="">{t.all}</option>
-                    {JOB_ROLES.map((r) => <option key={r} value={r}>{getMessages().orgAdmin.jobRoles[r]}</option>)}
+                    {JOB_ROLES.map((r) => <option key={r} value={r}>{jobRoleNames[r]}</option>)}
                   </select>
                 </label>
               </div>

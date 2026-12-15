@@ -4,17 +4,18 @@ import { ArticleCard, SupportCard, teaser } from "@/components/marketing/help";
 import { Icon } from "@/components/ui/icons";
 import { Hjaelp } from "@/components/platform/hjaelp/Hjaelp";
 import { lightButton } from "@/components/ui/family";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { helpArticleUrl, helpIndex } from "@/server/support/help";
+import { getT } from "@/server/i18n/locale";
 
 // Help center (docs/08 § 5). Signed out: the public article list + full-text search (?q=), no personal data.
 // Signed in: the platform Hjælpecenter (Marco 2026-11-30) inside the app frame, fed by the same articles; the top
 // bar's search lands here with ?q= as the starting query.
 
 async function Results({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
-  const t = getMessages().support.help;
+  const t = (await getT()).support.help;
   const raw = (await searchParams).q;
   const q = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 200) ?? "";
   if (!q) return null;
@@ -34,8 +35,8 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string | 
   );
 }
 
-function SearchForm({ defaultValue }: { defaultValue?: string }) {
-  const t = getMessages().support.help;
+async function SearchForm({ defaultValue }: { defaultValue?: string }) {
+  const t = (await getT()).support.help;
   return (
     <form action="/hjaelp" method="get" role="search" className="flex flex-col gap-2">
       <label htmlFor="help-q" className="text-label text-web-white">
@@ -83,7 +84,7 @@ async function Gate({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
   );
 }
 
-export default function HelpCenterPage(props: PageProps<"/hjaelp">) {
+export default async function HelpCenterPage(props: PageProps<"/hjaelp">) {
   const sp = props.searchParams as Promise<{ q?: string | string[] }>;
   return (
     <Suspense>
@@ -92,9 +93,9 @@ export default function HelpCenterPage(props: PageProps<"/hjaelp">) {
   );
 }
 
-function PublicHelp({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
-  const t = getMessages().support.help;
-  const m = getMessages().marketing.help;
+async function PublicHelp({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
+  const t = (await getT()).support.help;
+  const m = (await getT()).marketing.help;
   const articles = helpIndex().all();
   return (
     <main className="flex flex-1 flex-col">

@@ -7,6 +7,8 @@ import { useRef, useState } from "react";
 import { CheckCircleIcon, XCircleIcon } from "@phosphor-icons/react";
 import { checkQuizAnswer } from "@/app/(learner)/forloeb/flow-actions";
 import type { FlowView, LessonRef } from "@/server/lessonflow/service";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 
 export interface QuizState {
   q: number;
@@ -26,6 +28,7 @@ export function Quiz({ v, lesson, state, onState, onMiwa }: { v: FlowView; lesso
   const q = v.quiz[state.q]!;
   const right = state.answers[state.q];
   const wrong = state.wrong[state.q] ?? [];
+  const tq = useT().learn.flow.quiz;
 
   const pick = async (i: number) => {
     if (pending !== null || right !== null || wrong.includes(i)) return;
@@ -34,7 +37,7 @@ export function Quiz({ v, lesson, state, onState, onMiwa }: { v: FlowView; lesso
     const r = await checkQuizAnswer(lesson, state.q, i);
     setPending(null);
     if (!r.ok) {
-      setError("Svaret kunne ikke tjekkes. Prøv igen.");
+      setError(tq.checkFailed);
       return;
     }
     if (r.correct) {
@@ -48,7 +51,7 @@ export function Quiz({ v, lesson, state, onState, onMiwa }: { v: FlowView; lesso
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-[13.5px] font-semibold text-heading/70">Spørgsmål {state.q + 1} af {v.quiz.length}</p>
+      <p className="text-[13.5px] font-semibold text-heading/70">{format(tq.questionOf, { n: state.q + 1, total: v.quiz.length })}</p>
       <h1 id="lf-q" className="text-[22px] font-extrabold leading-snug tracking-[-0.02em]">{q.question}</h1>
       <ul aria-labelledby="lf-q" className="flex max-w-[720px] flex-col gap-2.5">
         {q.options.map((o, i) => {
@@ -68,9 +71,9 @@ export function Quiz({ v, lesson, state, onState, onMiwa }: { v: FlowView; lesso
                 className={`flex w-full items-center gap-4 rounded-[10px] border-2 px-4 py-4 text-left text-[15.5px] transition-colors ${tone} ${pending === i ? "opacity-70" : ""}`}
               >
                 <b className={`grid size-9 shrink-0 place-items-center rounded-full text-[14px] ${isRight ? "bg-[#1F7A4D] text-pf-white" : isWrong ? "bg-[#B42318] text-pf-white" : "border-2 border-[#141416]/20"}`} aria-hidden>{"ABCD"[i]}</b>
-                <span className="min-w-0 flex-1"><span className="sr-only">Svar {"ABCD"[i]}: </span>{o}</span>
-                {isRight && <span className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#1F7A4D]"><CheckCircleIcon size={20} weight="fill" aria-hidden />Rigtigt</span>}
-                {isWrong && <span className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#B42318]"><XCircleIcon size={20} weight="fill" aria-hidden />Forkert</span>}
+                <span className="min-w-0 flex-1"><span className="sr-only">{format(tq.answer, { letter: "ABCD"[i] ?? "" })}</span>{o}</span>
+                {isRight && <span className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#1F7A4D]"><CheckCircleIcon size={20} weight="fill" aria-hidden />{tq.right}</span>}
+                {isWrong && <span className="inline-flex items-center gap-1 text-[13.5px] font-bold text-[#B42318]"><XCircleIcon size={20} weight="fill" aria-hidden />{tq.wrong}</span>}
               </button>
             </li>
           );
@@ -79,10 +82,10 @@ export function Quiz({ v, lesson, state, onState, onMiwa }: { v: FlowView; lesso
       <div aria-live="polite" className="max-w-[720px]">
         {state.explanation && right === null && (
           <p id="lf-expl" className="rounded-[10px] border border-[#B42318]/30 bg-[#fdeeed] px-4 py-3 text-[14.5px] leading-relaxed">
-            <b>Ikke helt.</b> {state.explanation} Prøv igen.
+            <b>{tq.notQuite}</b> {state.explanation} {tq.tryAgain}
           </p>
         )}
-        {right !== null && <p className="text-[14.5px] font-semibold text-[#1F7A4D]">Rigtigt svar.</p>}
+        {right !== null && <p className="text-[14.5px] font-semibold text-[#1F7A4D]">{tq.rightAnswer}</p>}
         {error && <p role="alert" className="text-[14px] font-semibold text-[#B42318]">{error}</p>}
       </div>
     </div>

@@ -18,12 +18,12 @@ export function Mark({ x, size = 40 }: { x: Item; size?: number }) {
   return <KindMark kind={x.kind} size={size} />;
 }
 
-/** Small segmented tabs, the same look as Værktøjer on the dashboard. */
-export function Tabs<T extends string>({ items, value, onChange, label }: { items: readonly T[]; value: T; onChange: (v: T) => void; label: string }) {
+/** Small segmented tabs, the same look as Værktøjer on the dashboard. `labels` gives the visible text per item. */
+export function Tabs<T extends string>({ items, value, onChange, label, labels }: { items: readonly T[]; value: T; onChange: (v: T) => void; label: string; labels?: Record<T, string> }) {
   return (
     <div role="tablist" aria-label={label} className="flex max-w-full overflow-x-auto rounded-[8px] bg-[#141416]/[0.05] p-0.5 [scrollbar-width:none]">
       {items.map((t) => (
-        <button key={t} type="button" role="tab" aria-selected={value === t} onClick={() => onChange(t)} className={`h-7 shrink-0 rounded-[6px] px-2.5 text-[12.5px] font-semibold transition ${value === t ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>{t}</button>
+        <button key={t} type="button" role="tab" aria-selected={value === t} onClick={() => onChange(t)} className={`h-7 shrink-0 rounded-[6px] px-2.5 text-[12.5px] font-semibold transition ${value === t ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>{labels?.[t] ?? t}</button>
       ))}
     </div>
   );

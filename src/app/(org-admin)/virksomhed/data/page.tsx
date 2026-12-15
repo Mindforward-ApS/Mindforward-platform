@@ -3,13 +3,14 @@ import { ClockIcon, DownloadSimpleIcon, TrashIcon } from "@phosphor-icons/react/
 import { ActionForm } from "@/components/admin/action-form";
 import { PfSubmitBare as PfSubmit } from "@/components/admin/PfSubmit";
 import { AdminTabs } from "@/components/platform/shell/AdminTabs";
-import { getMessages } from "@/lib/i18n";
+
 import { assertBusinessOrg } from "@/server/admin/context";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { eraseEmployeeData } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 // /virksomhed/data (§ 10a): export the org's training data and delete an employee's data, as the controller's
 // instruction to Mindforward (processor). Exports go through the same allow-listed report data (no free text).
@@ -25,7 +26,7 @@ async function Content() {
     await assertBusinessOrg(c.membership.organizationId);
     return c;
   }, "/virksomhed/data");
-  const t = getMessages().orgAdmin.orgData;
+  const t = (await getT()).orgAdmin.orgData;
   const members = await db().membership.findMany({
     where: { organizationId: ctx.membership.organizationId, role: { not: "OWNER" } },
     orderBy: { createdAt: "asc" },

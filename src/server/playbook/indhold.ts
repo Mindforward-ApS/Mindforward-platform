@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import type { PrismaClient } from "@/generated/prisma/client";
-import { findStilling, fit, type Maalgruppe } from "@/lib/stillinger";
+import { findStilling, fit, stillingName, type Maalgruppe } from "@/lib/stillinger";
+import { getLocale } from "@/server/i18n/locale";
 
 // Playbook content per branche and stilling (Marco 2026-12-12): prompts, skills, connectors, GitHub, YouTube and AI news
 // in content/playbook/*.json, tagged with grundroller/brancher/stillinger (see content/playbook/SCHEMA.md).
@@ -39,7 +40,7 @@ export const alleIndhold = cache((): IndholdItem[] => {
   return out;
 });
 
-/** The user's target group from the onboarding profile. */
+/** The user's target group from the onboarding profile (job names in the request locale). */
 export async function minMaalgruppe(
   db: PrismaClient,
   owner: { userId: string; organizationId: string },
@@ -47,8 +48,9 @@ export async function minMaalgruppe(
   const p = await db.onboardingProfile.findUnique({ where: { organizationId_userId: owner }, select: { brancheSlug: true, stillingSlug: true, track: { select: { key: true } } } });
   const s = findStilling(p?.stillingSlug);
   const v = p?.track ? (p.track.key.toLowerCase() as Vaerktoej) : null;
+  const locale = await getLocale();
   return {
-    branche: s?.branche.slug ?? p?.brancheSlug ?? null, stilling: s?.slug ?? null, grundrolle: s?.grundrolle ?? null, stillingNavn: s?.name ?? null, brancheNavn: s?.branche.name ?? null,
+    branche: s?.branche.slug ?? p?.brancheSlug ?? null, stilling: s?.slug ?? null, grundrolle: s?.grundrolle ?? null, stillingNavn: s ? stillingName(s.name, locale) : null, brancheNavn: s ? stillingName(s.branche.name, locale) : null,
     vaerktoej: v, vaerktoejNavn: v ? VAERKTOEJ_NAVN[v] : null,
   };
 }

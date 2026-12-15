@@ -7,6 +7,8 @@ import type { ReactNode } from "react";
 import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { useGennemfoert } from "./kursus-fremdrift";
+import { useT } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n";
 
 /** Det godkendte certifikat (V7 "Bevis") i kortets billedfelt; nedtonet, indtil kurset er gennemført (som Samling). */
 function Bevis({ cert, done }: { cert: ReactNode; done: boolean }) {
@@ -19,6 +21,7 @@ function Bevis({ cert, done }: { cert: ReactNode; done: boolean }) {
 
 export function CertifikatBoks({ kurser, certs }: { kurser: KursusSummary[]; certs: Record<string, ReactNode> }) {
   const done = useGennemfoert();
+  const t = useT().learn.certBox;
   const cards = kurser.map((k) => {
     const lessons = k.modules.flatMap((m) => m.lessons);
     const counted = lessons.filter((l) => l.ready && !l.optional);
@@ -26,7 +29,7 @@ export function CertifikatBoks({ kurser, certs }: { kurser: KursusSummary[]; cer
     const finished = counted.length > 0 && n >= counted.length;
     return {
       slug: `certifikat-${k.slug}`,
-      t: `Certifikat: ${k.title}`,
+      t: format(t.card, { course: k.title }),
       img: "",
       done: n,
       total: counted.length || lessons.length,
@@ -37,5 +40,5 @@ export function CertifikatBoks({ kurser, certs }: { kurser: KursusSummary[]; cer
       felt: <Bevis cert={certs[k.slug]} done={finished} />,
     };
   });
-  return <MineKurserBoks title="Certifikater" tour="pr-forloeb" fit moreHref="/certifikater" courses={cards} />;
+  return <MineKurserBoks title={t.title} tour="pr-forloeb" fit moreHref="/certifikater" courses={cards} />;
 }

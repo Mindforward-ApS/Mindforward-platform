@@ -1,25 +1,25 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icons";
 import { Card } from "@/components/ui/primitives";
-import { getMessages } from "@/lib/i18n";
+import { getT } from "@/server/i18n/locale";
 
 // Signed-in app pages have no legal footer (Marco 16 Oct 2026); the legal pages and cookie settings live here on
 // /konto instead, so consent stays as easy to withdraw as to give (docs/10 § 4).
-export function LegalLinksCard() {
-  const f = getMessages().placement.footer;
+export async function LegalLinksCard() {
+  const f = (await getT()).placement.footer;
   const links = [
     ["/privatliv", f.privacy],
     ["/handelsbetingelser", f.terms],
     ["/cookies", f.cookies],
     ["/tilgaengelighed", f.accessibility],
     ["/underdatabehandlere", f.subprocessors],
-    ["/databehandleraftale", getMessages().placement.legal.dpaTitle],
+    ["/databehandleraftale", (await getT()).placement.legal.dpaTitle],
     ["/cookieindstillinger", f.cookieSettings],
   ] as const;
   const row = "group flex w-full items-center gap-4 px-6 py-3.5 text-label text-ink transition-colors hover:bg-sunken focus-visible:-outline-offset-2 sm:px-7";
   return (
-    <Card title={getMessages().account.legalTitle} padded={false} data-testid="legal-links">
-      <nav aria-label={getMessages().account.legalTitle}>
+    <Card title={(await getT()).account.legalTitle} padded={false} data-testid="legal-links">
+      <nav aria-label={(await getT()).account.legalTitle}>
         <ul className="divide-y divide-line">
           {links.map(([href, label]) => (
             <li key={href}>

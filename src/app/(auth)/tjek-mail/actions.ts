@@ -4,7 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/components/admin/action-form";
 import { serverEnv } from "@/lib/env";
-import { getMessages } from "@/lib/i18n";
+
 import { loginCodeSchema } from "@/lib/login-code";
 import { getAuth } from "@/server/auth/better-auth";
 import { openPendingLogin, PENDING_LOGIN_COOKIE, sendLoginCode, verifyLoginCode } from "@/server/auth/login-code";
@@ -14,6 +14,7 @@ import { applySignupProfile } from "@/server/onboarding/service";
 import { resolvePostLogin } from "@/server/orgs/post-login";
 import { PLACEMENT_COOKIE } from "@/server/placement/tokens";
 import { requestMeta } from "@/server/security/request-meta";
+import { getT } from "@/server/i18n/locale";
 
 // Public (pre-login) actions — allowlisted in tests/unit/authz-scan.test.ts: they ARE the login. The email comes
 // from the sealed pending cookie set when the code was sent, never from the form. Rate limits in login-code.ts.
@@ -24,7 +25,7 @@ async function pending() {
 
 /** Type the 6-digit code → signed in (a new email creates the user) → onboarding or /start. */
 export async function verifyCode(_prev: FormState | null, formData: FormData): Promise<FormState> {
-  const t = getMessages().onboarding.code.errors;
+  const t = (await getT()).onboarding.code.errors;
   const p = await pending();
   if (!p) return { error: t.missing };
   const code = loginCodeSchema.safeParse(formData.get("code") ?? "");
@@ -75,7 +76,7 @@ export async function verifyCode(_prev: FormState | null, formData: FormData): P
 
 /** "Send igen": a fresh code to the pending address. */
 export async function resendCode(_prev: FormState | null): Promise<FormState> {
-  const m = getMessages().onboarding.code;
+  const m = (await getT()).onboarding.code;
   const p = await pending();
   if (!p) return { error: m.errors.missing };
   const h = await headers();

@@ -19,7 +19,7 @@ Bemærk: Alle tre lektioner kræver, at øvemiljøet kan arbejde med de faste No
 - id: chatgpt-3-1
 - Modul: 3 · Filer og research
 - Niveau: 2
-- Læringsmål (én sætning): Brugeren kan uploade et dokument, spørge efter det, der er vigtigt for en bestemt beslutning, og få ChatGPT til at vise, hvor i dokumentet svaret står.
+- Læringsmål (én sætning): Brugeren kan uploade et dokument, spørge til det, der er vigtigt for en bestemt beslutning, og få ChatGPT til at vise, hvor i dokumentet svaret står.
 - Rytme: standard
 - Plankrav hos OpenAI: Gratis (med lavere grænser for filer end med et betalt abonnement)
 - Status hos OpenAI: Aktuel. Tjekket 20.–26. november 2026. Scanning af papir med kamera: TJEK.
@@ -32,7 +32,7 @@ Bemærk: Alle tre lektioner kræver, at øvemiljøet kan arbejde med de faste No
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Du lægger en fil ved med plusknappen ved skrivefeltet. Bagefter kan du spørge til den, som du ville spørge en kollega, der havde læst den.
+- Tekst eller opsummering (maks. 300 ord): Du vedhæfter en fil med plusknappen ved skrivefeltet. Bagefter kan du spørge til den, som du ville spørge en kollega, der havde læst den.
 
   "Opsummér dokumentet" giver et svar, men sjældent det, du skal bruge. Fortæl i stedet, hvad du skal beslutte:
 
@@ -43,9 +43,9 @@ Bemærk: Alle tre lektioner kræver, at øvemiljøet kan arbejde med de faste No
 
   - **Spørg videre.** Det er i opfølgningen, du finder det, der betyder noget: "Hvad sker der, hvis vi leverer for sent to gange?"
   - **Bed om at se, hvor det står.** "Citér afsnittet, og sig, hvilken side det er på."
-  - **Slå selv op.** Lange dokumenter kan blive læst upræcist. Et svar uden henvisning er et gæt, indtil du har set stedet.
+  - **Slå selv op.** ChatGPT kan læse lange dokumenter upræcist. Et svar uden henvisning er et gæt, indtil du har set stedet.
 
-  Brug kun dokumenter, du må dele. En kontrakt med en kunde er fortrolig og hører hjemme på arbejdskontoen. Det lærte du i Vælg den rigtige konto.
+  Brug kun dokumenter, du må dele. En kontrakt med en kunde er fortrolig og hører hjemme på arbejdskontoen. Det lærte du i lektionen "Vælg den rigtige konto".
 
   Du kan også tage et billede af et papir med telefonen og spørge til det på samme måde. TJEK: hvordan scanning fungerer i appen i dag.
 - Video, titel: ingen
@@ -84,7 +84,7 @@ Du bad om at se, hvor det stod. Nu gør du det samme med tal i et regneark.
 - id: chatgpt-3-2
 - Modul: 3 · Filer og research
 - Niveau: 2
-- Læringsmål (én sætning): Brugeren kan bede om en bestemt analyse af et regneark, få den vist som graf og kontrollere mindst ét tal.
+- Læringsmål (én sætning): Brugeren kan bede om en bestemt analyse af et regneark, få den vist som graf og tjekke mindst ét tal.
 - Rytme: dobbelt øvelse
 - Plankrav hos OpenAI: Gratis (med lavere grænser for filer og analyse end med et betalt abonnement)
 - Status hos OpenAI: Aktuel. Tjekket 20.–26. november 2026.
@@ -107,7 +107,7 @@ Du bad om at se, hvor det stod. Nu gør du det samme med tal i et regneark.
 
   Tjek mindst ét tal selv. Spørg, hvordan den regnede: "Hvilke rækker indgår, og hvad er formlen?" Find så en af rækkerne i dit eget ark, og se, om det passer.
 
-  Fejl opstår typisk, når arket har tomme rækker, sammenlagte celler eller tal, der er gemt som tekst.
+  Fejl opstår typisk, når arket har tomme rækker, flettede celler eller tal, der er gemt som tekst.
 
   Stemmer ét tal, er det ikke bevis for, at alt er rigtigt. Men stemmer det ikke, ved du, at du skal stoppe.
 
@@ -142,20 +142,20 @@ Du bad om at se, hvor det stod. Nu gør du det samme med tal i et regneark.
 - Kriterier:
   1. id: bestemt_analyse | beskrivelse: Beder om en bestemt analyse og ikke en generel gennemgang.
   2. id: vis_beregning | beskrivelse: Beder ChatGPT vise, hvilke rækker eller hvilken beregning svaret bygger på.
-  3. id: kontrol | beskrivelse: Skriver, hvilket tal de selv har kontrolleret, og om det stemte.
+  3. id: kontrol | beskrivelse: Skriver, hvilket tal brugeren selv har tjekket, og om det stemte.
   4. id: brugbart | beskrivelse: Resultatet kan bruges eller vises til andre uden større omskrivning.
 - Hint 1: Brug prompten fra før. Den har allerede det meste.
-- Hint 2: Spørg, når du har svaret: "Hvilke rækker indgår i det største tal, og hvordan regnede du?"
+- Hint 2: Spørg, når du har fået svaret: "Hvilke rækker indgår i det største tal, og hvordan regnede du?"
 - Hint 3 (eksempel på god løsning): Første besked: som hint 3 i forrige øvelse. Anden: "Vis de tre uger med flest forsinkelser, og skriv, hvilke rækker der indgår i hver." Tredje: "Jeg har talt uge 46 efter i arket. Der er syv forsinkelser, som du skriver. Lav grafen med uger på den vandrette akse."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Find afvigelser." Derefter: "Tak."
 
 ## Miwas afrunding
-Du talte efter. Nu skal du ud at hente viden på nettet og lære at tjekke kilderne.
+Du talte efter. Nu skal du ud og hente viden på nettet og lære at tjekke kilderne.
 
 ## Noter til vedligehold
-- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Grænser for filstørrelse og analyse pr. abonnement. Rådene om at forklare kolonner og kontrollere et tal forælder ikke.
+- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Grænser for filstørrelse og analyse pr. abonnement. Rådene om at forklare kolonner og tjekke et tal bliver ikke forældede.
 - Kilde til fakta: OpenAIs hjælpecenter om filer og dataanalyse, tjekket 20.–26. november 2026. De gamle lektioner 8.3 og 16.4 er ikke skrevet.
 
 ---
@@ -194,9 +194,9 @@ Du talte efter. Nu skal du ud at hente viden på nettet og lære at tjekke kilde
   - **Se, om der står det, ChatGPT skriver.** Det gør der ikke altid.
   - **Se på datoen.** En prisliste fra sidste år er ikke en pris.
 
-  Skriv til sidst, hvad du selv har tjekket, og hvad du ikke har. Så ved den, der læser din rapport, hvad de kan stole på.
+  Skriv til sidst, hvad du selv har tjekket, og hvad du ikke har. Så ved den, der læser din rapport, hvad der er til at stole på.
 
-  Hvordan du vurderer, om en kilde er troværdig, lærer du mere om i Forstå AI.
+  Du lærer mere om at vurdere, om en kilde er troværdig, i Forstå AI.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -213,7 +213,7 @@ Du talte efter. Nu skal du ud at hente viden på nettet og lære at tjekke kilde
   3. id: kildetjek | beskrivelse: Spørger ind til eller kommenterer mindst én kilde, fx dato, afsender, eller om der står det, svaret påstår.
   4. id: tjekket_ikke_tjekket | beskrivelse: Slutter med at skrive, hvad der er tjekket, og hvad der ikke er.
 - Hint 1: Hvad skal du kunne beslutte, når researchen er færdig?
-- Hint 2: Skriv beslutningen, de to-tre ting du vil sammenligne, og hvilke kilder du vil have. Åbn så den kilde, det vigtigste tal kommer fra.
+- Hint 2: Skriv beslutningen, de to eller tre ting, du vil sammenligne, og hvilke kilder du vil have. Åbn så den kilde, det vigtigste tal kommer fra.
 - Hint 3 (eksempel på god løsning): Første besked: "Vi skal vælge en fragtleverandør til pakker i Jylland. Sammenlign tre leverandører på pris, leveringstid og vilkår ved forsinkelse. Brug deres egne sider og officielle prislister, og skriv dato på hver kilde." Anden: "Prisen for den første er fra en side uden dato. Find den aktuelle prisliste." Tredje: "Jeg har åbnet kilderne for pris og leveringstid hos to af dem, og de stemmer. Vilkår ved forsinkelse har jeg ikke tjekket."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3

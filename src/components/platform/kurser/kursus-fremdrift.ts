@@ -84,3 +84,9 @@ export function markerGennemfoert(id: string) {
 export function springOver(key: string) {
   markerGennemfoert(`skip:${key}`);
 }
+
+/** A passed exam: the server has saved it already, so only the browser copy is updated (the general save refuses exam items). */
+export function markerEksamenLokalt(item: string) {
+  const ids = read();
+  if (!ids.includes(item)) write([...ids, item]);
+}

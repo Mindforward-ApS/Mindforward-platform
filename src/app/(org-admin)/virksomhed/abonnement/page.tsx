@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { PfSubmit } from "@/components/admin/PfSubmit";
 import { AdminTabs } from "@/components/platform/shell/AdminTabs";
-import { format, getMessages } from "@/lib/i18n";
+import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { guardPage } from "@/server/auth/page-guard";
@@ -14,6 +14,7 @@ import { subscriptionView } from "@/server/billing/view";
 import { db } from "@/server/db";
 import { openPortal, resume } from "../../../(learner)/konto/abonnement/actions";
 import { buyB2B, startTrial, updateSeats } from "./actions";
+import { getT } from "@/server/i18n/locale";
 
 type Search = { fejl?: string; proeve?: string; pladser?: string; opsagt?: string; genoptaget?: string; tak?: string };
 
@@ -29,9 +30,9 @@ const ERRORS = {
 } as const;
 
 async function Content({ searchParams }: { searchParams: Promise<Search> }) {
-  const t = getMessages().billing;
+  const t = (await getT()).billing;
   const b = t.business;
-  const s = getMessages().orgAdmin.subscription;
+  const s = (await getT()).orgAdmin.subscription;
   const ctx = await guardPage(() => requireActiveMembership(ADMIN_ROLES), "/virksomhed/abonnement");
   const orgId = ctx.membership.organizationId;
   const sp = await searchParams;

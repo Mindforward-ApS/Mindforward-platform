@@ -1,6 +1,9 @@
 // The badge catalogue (seeded into `badge`, idempotent). Approved mapping 2026-12-06: our existing badges keep their
 // name and hex look (Phosphor icon in HexBadge); the v1 list's new badges use the same style. Inactive badges are seeded
 // so they can be switched on later by setting `active` (and adding a rule in badge-rules.ts).
+// The names and descriptions here are the stored Danish values. The UI shows them in the viewer's language from
+// t.app.badges[id] (src/lib/i18n/da-app.ts / en-app.ts) via badgeText() in src/components/platform/gamification/names.ts,
+// so a new badge needs an entry there too.
 
 export type BadgeTierKey = "COMMON" | "RARE";
 

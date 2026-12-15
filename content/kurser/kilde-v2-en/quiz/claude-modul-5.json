@@ -1,0 +1,101 @@
+{
+  "comment": "Quiz for Claude module 5 (Skills and plugins). Three questions per lesson about why and when. Written on December 15, 2026, based on specifikationer/claude.md.",
+  "lessons": {
+    "claude-5-1": [
+      {
+        "question": "What do you test your skill with?",
+        "options": [
+          "The task you built it from, five times",
+          "Three new tasks and one it should not be used for",
+          "Only the tasks your colleagues have complained about"
+        ],
+        "correctIndex": 1,
+        "explanation": "The first task always works. New tasks show whether it holds up, and the wrong task shows whether it knows when to say no."
+      },
+      {
+        "question": "One test went wrong because the skill promised a discount. What do you fix?",
+        "options": [
+          "The step that writes the reply, so it says it must not promise compensation",
+          "The whole skill, so it is completely new",
+          "Nothing, it was only one test"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fix the one step that went wrong. If you fix everything, you do not know what helped."
+      },
+      {
+        "question": "When is your skill ready to be shared?",
+        "options": [
+          "When it has worked once",
+          "When it has a long description",
+          "When it has handled new test tasks and said no to a task it should not do"
+        ],
+        "correctIndex": 2,
+        "explanation": "Your colleagues use it for all kinds of tasks. It has to hold up on more than the first one and know its limits."
+      }
+    ],
+    "claude-5-2": [
+      {
+        "question": "What does a plugin for the team contain?",
+        "options": [
+          "The team's emails and files",
+          "The skills and connectors the team uses",
+          "A list of the team's members"
+        ],
+        "correctIndex": 1,
+        "explanation": "A plugin is a package of skills and connectors. A new colleague gets everything with one install."
+      },
+      {
+        "question": "Customer service needs to read emails in their plugin. How do you set up the email connector?",
+        "options": [
+          "So it can do everything, and nobody has to ask for permission",
+          "So it cannot be used at all",
+          "So it can read, and anything that sends has to ask first"
+        ],
+        "correctIndex": 2,
+        "explanation": "Give as little access as possible. Anything that sends something to other people should go through a person."
+      },
+      {
+        "question": "You built a plugin and want to give it to the whole department. What does it take?",
+        "options": [
+          "A work account on Team or Enterprise",
+          "Sending a screenshot of it",
+          "Everyone building the same plugin themselves"
+        ],
+        "correctIndex": 0,
+        "explanation": "The plugin is on your own account. Sharing with specific people or the whole organization requires Team or Enterprise."
+      }
+    ],
+    "claude-5-3": [
+      {
+        "question": "Who should own a skill that the whole team uses?",
+        "options": [
+          "Everyone on the team together",
+          "One specific person",
+          "Whoever used it last"
+        ],
+        "correctIndex": 1,
+        "explanation": "If everyone owns it, nobody does. One owner makes sure it gets fixed."
+      },
+      {
+        "question": "When should a skill for quotes be checked?",
+        "options": [
+          "When there is a new price list, and on a fixed date, for example every quarter",
+          "Only when a customer complains",
+          "Never, once it works"
+        ],
+        "correctIndex": 0,
+        "explanation": "The skill is based on the price list. If the price list changes, the skill is out of date until someone fixes it."
+      },
+      {
+        "question": "A colleague finds a mistake in a shared skill. What is best?",
+        "options": [
+          "The colleague fixes their own copy",
+          "The colleague stops using it",
+          "The colleague reports it in the usual place, so the owner fixes it for everyone"
+        ],
+        "correctIndex": 2,
+        "explanation": "When mistakes are reported in one place, they get fixed once for everyone, instead of each person having their own version."
+      }
+    ]
+  }
+}

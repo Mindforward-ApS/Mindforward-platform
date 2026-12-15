@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { gateway, GatewayError } from "@/server/ai/gateway";
 import { klaret, medBevis, omFravaer } from "@/lib/kurser-bedoemmelse";
+import type { Locale } from "@/lib/i18n";
 import { findLesson } from "./catalog";
 
 // Sofia bedømmer en fri opgave (fri opgave, ret prompten, hvad mangler) i de nye kurser. Kriterierne hentes fra
@@ -20,8 +21,10 @@ export type Bedoemmelse =
 export async function bedoemSvar(
   who: { userId: string; organizationId: string },
   input: { slug: string; key: string; block: number; variant: "own" | "example"; answer: string },
+  locale: Locale = "da",
 ): Promise<Bedoemmelse> {
-  const found = findLesson(input.slug, input.key);
+  // Criteria and task text in the learner's language (the English lesson has the same blocks and criterion ids).
+  const found = findLesson(input.slug, input.key, locale);
   const b = found?.lesson.blocks[input.block];
   if (!found || !b || b.kind !== "proev") return { ok: false, error: "NOT_FOUND" };
   const criteria = b.criteria.filter((c) => !(c.onlyOwn && input.variant === "example"));
@@ -29,6 +32,7 @@ export async function bedoemSvar(
   const context = [
     `Lektion: ${found.lesson.nr} ${found.lesson.title}`,
     `Øvelsestype: ${b.type}`,
+    `Svarsprog: ${locale === "en" ? "engelsk" : "dansk"}`,
     `Opgaven: ${task}`,
     b.material ? `Materiale, eleven så: ${b.material}` : null,
     `Kriterier (id: beskrivelse):\n${criteria.map((c) => `- ${c.id}: ${c.text}`).join("\n")}`,

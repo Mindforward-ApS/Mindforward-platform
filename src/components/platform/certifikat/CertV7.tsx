@@ -6,6 +6,8 @@
 import QRCode from "qrcode";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { SilkWave } from "./SilkWave";
+import { getT } from "@/server/i18n/locale";
+import { format } from "@/lib/i18n";
 
 export type CertData = {
   name: string;
@@ -44,7 +46,7 @@ function Check({ size = "5.5mm" }: { size?: string }) {
 
 
 // Dark seal on the ribbon: scalloped glowing coral rim, dark centre, a text ring and the brain mark.
-function GlowSeal({ size }: { size: string }) {
+function GlowSeal({ size, ring }: { size: string; ring: string }) {
   const teeth = 30;
   let rim = "";
   for (let i = 0; i <= teeth * 2; i++) {
@@ -62,7 +64,7 @@ function GlowSeal({ size }: { size: string }) {
         <path d={rim + "Z"} fill="url(#gs-rim)" />
         <circle cx="50" cy="50" r="41" fill="#1a0f0c" />
         <circle cx="50" cy="50" r="41" fill="none" stroke="#f6a07e" strokeOpacity="0.5" strokeWidth="0.6" />
-        <text fontSize="7.4" fontWeight="500" letterSpacing="0.9" fill="#fff"><textPath href="#gs-ring">AI i praksis · Mindforward · AI i praksis ·</textPath></text>
+        <text fontSize="7.4" fontWeight="500" letterSpacing="0.9" fill="#fff"><textPath href="#gs-ring">{ring}</textPath></text>
       </svg>
       {/* our AI tile from the hero, exactly as made (brown gradient, inner highlight, light ring, gradient "AI" + spark), just round (Marco 2026-10-23) */}
       <div className="relative grid size-[20mm] place-items-center rounded-full bg-[linear-gradient(145deg,#4a2f27_0%,#33201b_100%)] shadow-[inset_0_0.3mm_0_rgba(255,220,200,.18),0_4mm_9mm_-3mm_rgba(14,8,6,.7)] ring-[1.1mm] ring-white/30">
@@ -77,7 +79,7 @@ function GlowSeal({ size }: { size: string }) {
 
 // Hand-drawn "Marco Nielsen" pen signature (own drawing, quick scrawl like a real ballpoint signature).
 // Drawn twice: a fuller stroke and a thin offset one, so the line weight varies like ink.
-function PenSignature({ width = "70mm", color = "#1d2340" }: { width?: string; color?: string }) {
+function PenSignature({ width = "70mm", color = "#1d2340", label }: { width?: string; color?: string; label: string }) {
   const d = [
     "M18 74 C21 46 29 18 34 20 C39 22 35 58 38 71 C41 50 50 22 55 25 C60 28 54 62 58 69",
     "C62 52 67 50 71 57 C75 64 79 55 83 53 C87 51 90 62 96 59 C102 56 103 48 110 52 C114 55 116 60 121 58",
@@ -86,7 +88,7 @@ function PenSignature({ width = "70mm", color = "#1d2340" }: { width?: string; c
     "M36 86 C96 77 178 75 266 64 C246 71 236 77 257 80",
   ].join(" ");
   return (
-    <svg viewBox="0 0 280 100" style={{ width, height: "auto" }} fill="none" aria-label="Underskrift" role="img">
+    <svg viewBox="0 0 280 100" style={{ width, height: "auto" }} fill="none" aria-label={label} role="img">
       <path d={d} stroke={color} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.92" />
       <path d={d} stroke={color} strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" transform="translate(0.8 -0.6)" opacity="0.55" />
       <circle cx="172" cy="9" r="1.8" fill={color} />
@@ -97,6 +99,7 @@ function PenSignature({ width = "70mm", color = "#1d2340" }: { width?: string; c
 // V7 · Bevis: a dark top band (title + seal on its edge), a light lower part that reads like proof: stats, checks, verification box.
 export async function CertV7({ d }: { d: CertData }) {
   const qr = await qrSvg(d.verifyUrl, ink);
+  const t = (await getT()).app.certificates;
   return (
     <div className="relative overflow-hidden" style={{ ...page, background: "#fffdfa", color: ink }}>
       {/* top band */}
@@ -104,15 +107,15 @@ export async function CertV7({ d }: { d: CertData }) {
         {/* the hero's flowing line ribbon in the dark band (Marco 2026-10-23: no brain, no orange glow) */}
         <SilkWave />
         <div className="absolute left-[18mm] top-[14mm]"><MindforwardLogo size={26} /></div>
-        <p className="absolute left-[18mm] top-[32mm] text-[11pt] text-white/70">Mindforward bekræfter, at</p>
+        <p className="absolute left-[18mm] top-[32mm] text-[11pt] text-white/70">{t.confirms}</p>
         <p className="absolute left-[18mm] top-[40mm] text-[40pt] font-semibold leading-none tracking-[-0.03em]">{d.name}</p>
       </div>
-      <div className="absolute right-[24mm] top-[70mm] -translate-y-1/2"><GlowSeal size="50mm" /></div>
+      <div className="absolute right-[24mm] top-[70mm] -translate-y-1/2"><GlowSeal size="50mm" ring={t.seal} /></div>
 
       <div className="absolute inset-x-[18mm] bottom-[14mm] top-[82mm] flex flex-col">
-        <p className="text-[16pt] leading-snug">har bestået <b className="font-semibold">{d.course} · {d.level}</b> den {d.date}</p>
+        <p className="text-[16pt] leading-snug">{t.passed}<b className="font-semibold">{d.course} · {d.level}</b>{format(t.on, { date: d.date })}</p>
         <div className="mt-[7mm] grid grid-cols-3 border-y" style={{ borderColor: "#eadfd6" }}>
-          {[[d.score ?? "—", "Score"], [d.tasks ?? "—", "Opgaver løst i øvemiljøet"], [d.hours, "Praktisk træning"]].map(([v, l], i) => (
+          {[[d.score ?? "—", t.score], [d.tasks ?? "—", t.tasks], [d.hours, t.training]].map(([v, l], i) => (
             <div key={l} className={`py-[4mm] ${i ? "border-l pl-[8mm]" : ""}`} style={{ borderColor: "#eadfd6" }}>
               <p className="text-[24pt] font-semibold leading-none tracking-[-0.03em]" style={{ color: i === 0 ? coral : ink }}>{v}</p>
               <p className="mt-[1.5mm] text-[9pt]" style={{ color: muted }}>{l}</p>
@@ -124,14 +127,14 @@ export async function CertV7({ d }: { d: CertData }) {
         </ul>
         <div className="mt-auto flex items-end justify-between">
           <div>
-            <div className="-mb-[3mm] -rotate-2"><PenSignature width="64mm" /></div>
+            <div className="-mb-[3mm] -rotate-2"><PenSignature width="64mm" label={t.signature} /></div>
             <div className="mt-[2mm] h-px w-[60mm]" style={{ background: ink }} />
             <p className="mt-[1.5mm] text-[9pt]" style={{ color: muted }}>{d.signerTitle}</p>
           </div>
           <div className="flex items-center gap-[4mm] rounded-[3mm] border px-[4mm] py-[3mm]" style={{ borderColor: "#eadfd6" }}>
             <div className="size-[14mm]" dangerouslySetInnerHTML={{ __html: qr }} />
             <div>
-              <p className="text-[8.5pt] uppercase tracking-[0.14em]" style={{ color: muted }}>Tjek certifikatet</p>
+              <p className="text-[8.5pt] uppercase tracking-[0.14em]" style={{ color: muted }}>{t.verify}</p>
               <p className="mt-[1mm] text-[11pt] font-semibold">{d.id}</p>
               <p className="text-[8.5pt]" style={{ color: muted }}>{d.verifyUrl.replace("https://", "")}</p>
             </div>

@@ -13,14 +13,21 @@ import { activityStreak } from "@/server/platform/views";
 import { DashboardExtras } from "@/components/platform/gamification/DashboardExtras";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
+import { getT } from "@/server/i18n/locale";
+import { format } from "@/lib/i18n";
+import { getLocale } from "@/server/i18n/locale";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT()).app.nav.dashboard };
+}
 
 
 // Dashboard (Marco 2026-12-02 reference; 2026-12-06: no greeting, the Fortsæt lektion card replaced by the Miwa chat
 // card): Miwa chat card, then Din læringsplan and Til dig side by side. "Til dig" is example content.
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
+  const t = (await getT()).app;
+  const ty = t.forYou;
   // Real streak when there is one, otherwise the shared example (same as the top bar and Præstationer).
   const real = await activityStreak(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }).catch(() => null);
   const { streak, week } = real?.streak ? real : demoStreak;
@@ -30,7 +37,7 @@ async function Content() {
   const isBusiness = org?.type === "BUSINESS";
   const firstName = ctx.user.name.split(/\s+/)[0] ?? "";
   // Sofia-kortet peger på første lektion i det første kursus (fremdriften i de nye kurser ligger i browseren indtil videre).
-  const k0 = visibleKurser(tool)[0]!;
+  const k0 = visibleKurser(tool, (await getLocale()))[0]!;
   const l0 = k0.modules[0]!.lessons[0]!;
   const first = { course: k0.title, title: l0.title, nr: l0.nr, total: k0.modules.reduce((s, m) => s + m.lessons.length, 0), href: `/forloeb/${k0.slug}/${l0.nr.replace(".", "-")}` };
 
@@ -46,7 +53,7 @@ async function Content() {
           {/* Mine kurser: low cards with the picture on the left (Marco 2026-12-10). */}
           {/* Mine kurser: whole 16:9 pictures (nothing cut off); Mød Sofia takes the spare height, so there are no gaps. */}
           <div className="flex min-w-0 shrink-0">
-            <MineKurserNy slim fit title="Din læringsplan" kurser={visibleKurser(tool).map(summary)} />
+            <MineKurserNy slim fit title={t.dashboard.learningPlan} kurser={visibleKurser(tool, (await getLocale())).map(summary)} />
           </div>
           <div className="min-w-0 shrink-0">
             <Vaerktoejer />
@@ -59,18 +66,18 @@ async function Content() {
           <div className="mb-[clamp(10px,2.2vh,20px)] hidden h-[clamp(140px,calc(100svh-600px),280px)] min-w-0 shrink-0 lg:block"><Laeringstid /></div>
           {/* Streak in full size under Læringstid; I dag moves down under it (Marco 2026-12-07). */}
           <div className="mb-[clamp(10px,2vh,20px)] hidden lg:block"><StreakKort streak={streak} week={week} /></div>
-          <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">Til dig</h2>
+          <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">{ty.title}</h2>
           <div className="mt-[clamp(6px,1.3vh,12px)] flex min-h-0 flex-1 flex-col gap-[clamp(6px,1.3vh,12px)]">
             {/* Til dig (Marco 2026-12-10, replaces Dagens øvelse, Fra din leder and the time saver card): one list of
                 what needs you now. Example rows until skub and the week goal run on real data. */}
             <TilDig max={4}
               rows={[
-                { key: "skub", title: "Mette Holm skubbede dig", when: "i går", isNew: true, detail: `Hej ${firstName}. Du er godt i gang med dit kursus. Næste lektion tager 10 minutter. Tag den, før ugen er gået.` },
-                { key: "uge", title: "Du mangler 10 % af ugens mål", when: "2 dage tilbage", detail: "Én lektion mere, så er du i mål.", href: first.href },
-                { key: "oevelse", title: "Du nåede ikke Dagens øvelse i går", when: "10 min", detail: "Forbedr en kundemail med AI", href: "/sandkasse" },
-                { key: "tildelt", title: "Mette Holm har tildelt dig et modul", when: "2 dage siden", detail: "Forstå AI, modul 2. Frist fredag.", href: "/forloeb/forstaa-ai" },
-                { key: "sofia", title: "Sofia har et spørgsmål til dig", when: "30 sek", detail: "Ét spørgsmål fra det modul, du sluttede i mandags." },
-                { key: "playbook", title: "Ny i Playbook: Mødereferat på 2 minutter", when: "i dag", detail: "En færdig prompt, du kan bruge med det samme.", href: "/playbook" },
+                { key: "skub", ...ty.nudge, isNew: true, detail: format(ty.nudge.detail, { name: firstName }) },
+                { key: "uge", ...ty.week, href: first.href },
+                { key: "oevelse", ...ty.exercise, href: "/sandkasse" },
+                { key: "tildelt", ...ty.assigned, href: "/forloeb/forstaa-ai" },
+                { key: "sofia", ...ty.sofia },
+                { key: "playbook", ...ty.playbook, href: "/playbook" },
               ]}
             />
             {/* Gamification v1: Sofia's review question (when due); the time saver only for personal accounts. */}
