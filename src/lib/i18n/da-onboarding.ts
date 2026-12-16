@@ -18,6 +18,9 @@ export const daOnboarding = {
     privatSub: "Privat medlemskab",
     virksomhed: "Til min virksomhed",
     virksomhedSub: "Til dig og dine kolleger",
+    // Only company accounts (PRIVAT_TILMELDING off).
+    titleBusinessOnly: "Opret jeres virksomhedskonto",
+    leadBusinessOnly: "Mindforward er lige nu kun til virksomheder. Du opretter kontoen, og bagefter kan du invitere dine kolleger.",
   },
   // Account type and the employee's short onboarding (Marco 2026-12-16: start with exactly what you chose).
   account: {
@@ -39,6 +42,7 @@ export const daOnboarding = {
     titlePrivat: "Opret din konto",
     titleVirksomhed: "Opret jeres konto",
     lead: "Det tager under to minutter.",
+    leadBusinessOnly: "Til dig og dine kolleger. Det tager under to minutter.",
     firstName: "Fornavn",
     lastName: "Efternavn",
     phone: "Telefonnummer",

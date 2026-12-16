@@ -21,6 +21,9 @@ export const enOnboarding: Widen<typeof daOnboarding> = {
     privatSub: "Personal membership",
     virksomhed: "For my company",
     virksomhedSub: "For you and your colleagues",
+    // Only company accounts (PRIVAT_TILMELDING off).
+    titleBusinessOnly: "Create your company account",
+    leadBusinessOnly: "Mindforward is only for companies right now. You create the account, and then you can invite your colleagues.",
   },
   // Account type and the employee's short onboarding (Marco 2026-12-16: start with exactly what you chose).
   account: {
@@ -42,6 +45,7 @@ export const enOnboarding: Widen<typeof daOnboarding> = {
     titlePrivat: "Create your account",
     titleVirksomhed: "Create your company account",
     lead: "It takes less than two minutes.",
+    leadBusinessOnly: "For you and your colleagues. It takes less than two minutes.",
     firstName: "First name",
     lastName: "Last name",
     phone: "Phone number",

@@ -41,6 +41,8 @@ export default defineConfig({
           JOBS_INLINE: "1",
           // The billing flows are hidden while testers have free access (Marco 2026-12-16); e2e switches them on.
           BILLING_ENABLED: "1",
+          // Only company accounts by default (PRIVAT_TILMELDING, Marco 2026-12-16); e2e keeps testing the private flows too.
+          PRIVAT_TILMELDING: "1",
           // M3: all LLM calls are mocked.
           AI_MOCK: "1",
           // M8: /afmeld + one-click unsubscribe, suppression list.

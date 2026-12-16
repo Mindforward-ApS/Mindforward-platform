@@ -15,6 +15,8 @@ export interface StartInput {
   chosen: AccountType | null;
   /** The user is on the way to an invitation or a join link (?next=/invitation/… or /deltag/…). */
   joining: boolean;
+  /** PRIVAT_TILMELDING: new private accounts may be created. Off = only company accounts (existing ones keep working). */
+  privateSignup?: boolean;
 }
 
 export type StartDecision =
@@ -44,14 +46,29 @@ export function decideStart(input: StartInput): StartDecision {
   const invitation = input.pendingInvitationIds[0];
   if (invitation) return { kind: "open-invitation", invitationId: invitation };
   if (input.joining) return { kind: "follow-next" };
-  if (input.chosen === "PERSONAL") return { kind: "create-personal-org" };
-  if (input.chosen === "BUSINESS") return { kind: "business-onboarding" };
+  const chosen = allowedAccountType(input.chosen, input.privateSignup ?? true);
+  if (chosen === "PERSONAL") return { kind: "create-personal-org" };
+  if (chosen === "BUSINESS") return { kind: "business-onboarding" };
   return { kind: "choose-type" };
 }
 
 /** Paths that bring the user into a company (invitation by mail, shared join link). */
 export function isJoinPath(next: string | null | undefined): boolean {
   return typeof next === "string" && /^\/(invitation|deltag)\/[^/?#]+/.test(next);
+}
+
+/**
+ * The account type a new user may start with. While private sign-up is off (PRIVAT_TILMELDING=0, Marco 2026-12-16:
+ * "Vi skal kun have erhverv indtil videre") a Privat choice — from a form, an old link or a choice stored before the
+ * switch — becomes Virksomhed. Users who already have a private organization are not affected.
+ */
+export function allowedAccountType(type: AccountType | null, privateSignup: boolean): AccountType | null {
+  return type === "PERSONAL" && !privateSignup ? "BUSINESS" : type;
+}
+
+/** A sign-up kind from a form or URL, with "privat" turned into "virksomhed" while private sign-up is off. */
+export function allowedKind<K extends "privat" | "virksomhed" | null | undefined>(kind: K, privateSignup: boolean): K | "virksomhed" {
+  return kind === "privat" && !privateSignup ? "virksomhed" : kind;
 }
 
 /** "privat" / "virksomhed" (forms, URLs) → the stored account type. */

@@ -6,6 +6,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { onboardingKind, type OnboardingKind } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
+import { privateSignupEnabled } from "@/server/orgs/private-signup";
+import { allowedKind } from "@/server/orgs/start";
 import { safeNextPath } from "@/lib/safe-next";
 import { getAuth } from "@/server/auth/better-auth";
 import { createPreviewSession, previewAccessAllowed } from "@/server/auth/preview-access";
@@ -64,6 +66,8 @@ const providerInput = z.object({ provider: z.enum(["microsoft", "google"]), next
 export async function signInWithProvider(formData: FormData) {
   const parsed = providerInput.safeParse({ provider: formData.get("provider"), next: formData.get("next") ?? undefined, kind: formData.get("kind") ?? undefined });
   if (!parsed.success) redirect("/log-ind?fejl=generel");
+  // Privat only while private sign-up is on (PRIVAT_TILMELDING); /start stores the allowed type either way.
+  const kind = allowedKind(parsed.data.kind, privateSignupEnabled());
   // Preview only (Marco 2026-12-11): Microsoft and Google go straight in as the demo user, so the whole way from the
   // sign-in page to the dashboard can be clicked through locally. Same two locks as /api/dev/adgang.
   if (previewAccessAllowed(serverEnv())) {
@@ -76,7 +80,7 @@ export async function signInWithProvider(formData: FormData) {
   if (!configuredSsoProviders().includes(parsed.data.provider)) redirect("/log-ind?fejl=udbyder");
   let url: string | undefined;
   try {
-    const res = await getAuth().api.signInSocial({ body: { provider: parsed.data.provider, callbackURL: callbackFor(parsed.data.next, parsed.data.kind) }, headers: await headers() });
+    const res = await getAuth().api.signInSocial({ body: { provider: parsed.data.provider, callbackURL: callbackFor(parsed.data.next, kind) }, headers: await headers() });
     url = res.url;
   } catch (err) {
     logger.warn("auth.social_unavailable", { provider: parsed.data.provider, err });

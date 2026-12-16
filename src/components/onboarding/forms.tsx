@@ -33,6 +33,7 @@ export function SignupForm({
   action,
   sso,
   ssoFormId,
+  businessOnly = false,
 }: {
   t: T["signup"];
   kind: "privat" | "virksomhed" | null;
@@ -42,12 +43,14 @@ export function SignupForm({
   sso?: ReactNode;
   /** The id of the SSO <form>: the Privat/Virksomhed choice is sent with it too (Marco 2026-12-16). */
   ssoFormId?: string;
+  /** Only company accounts (PRIVAT_TILMELDING off): no Virksomhed/Privat switch, the form is for a company. */
+  businessOnly?: boolean;
 }) {
   const p = useT().practice.forms.signup;
   const [state, formAction] = useActionState(action, null);
   const [form, setForm] = useState(state?.values ?? { firstName: "", lastName: "", phone: "", email: "" });
   // Virksomhed is chosen from the start (Marco 2026-12-11); a link with ?type=privat chooses Privat.
-  const [kind, setKind] = useState<"privat" | "virksomhed">(initialKind ?? "virksomhed");
+  const [kind, setKind] = useState<"privat" | "virksomhed">(businessOnly ? "virksomhed" : (initialKind ?? "virksomhed"));
   const ok = form.firstName.trim() && form.lastName.trim() && form.phone.trim() && /\S+@\S+\.\S+/.test(form.email);
   const business = kind === "virksomhed";
   const loginHref = next ? `/log-ind?next=${encodeURIComponent(next)}` : "/log-ind";
@@ -56,7 +59,10 @@ export function SignupForm({
     <form action={formAction} className="grid gap-[clamp(10px,1.8vh,16px)]" noValidate>
       {next && <input type="hidden" name="next" value={next} />}
       {state?.error && <ErrorNote>{state.error}</ErrorNote>}
-      {/* Same switch as the Værktøjer bar on the dashboard (grey rail, white tile). */}
+      {/* Same switch as the Værktøjer bar on the dashboard (grey rail, white tile). Not shown when only companies sign up. */}
+      {businessOnly ? (
+        <input type="hidden" name="kind" value="virksomhed" />
+      ) : (
       <fieldset className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <legend className="float-left text-[0.875rem] font-medium text-web-ink">{p.who}</legend>
         <div className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
@@ -71,6 +77,7 @@ export function SignupForm({
           ))}
         </div>
       </fieldset>
+      )}
       <div className="grid grid-cols-2 gap-3">
         <Field label={t.firstName} name="firstName" placeholder={p.firstNamePlaceholder} value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} autoComplete="given-name" required maxLength={60} />
         <Field label={t.lastName} name="lastName" placeholder={p.lastNamePlaceholder} value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} autoComplete="family-name" required maxLength={60} />

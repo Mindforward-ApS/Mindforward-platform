@@ -18,6 +18,8 @@ import {
 } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
 import { billingEnabled } from "@/server/billing/enabled";
+import { privateSignupEnabled } from "@/server/orgs/private-signup";
+import { allowedAccountType } from "@/server/orgs/start";
 
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
@@ -75,14 +77,18 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   // No organization yet. The choice made at sign-up is stored on the user (not in a cookie or the URL), so a reload,
   // leaving and logging in again later all continue the same way: Virksomhed → the company is created on "Om jeres
   // virksomhed"; Privat → /start creates the private account; nothing chosen → ask first (never a private account).
+  // PRIVAT_TILMELDING off (Marco 2026-12-16: "Vi skal kun have erhverv indtil videre"): only the company path, and a
+  // Privat stored before the switch continues as a company too.
+  const privateSignup = privateSignupEnabled();
   const noOrg = !o;
   if (noOrg) {
     const u = await db().user.findUnique({ where: { id: ctx.user.id }, select: { signupAccountType: true, firstName: true, name: true } });
-    if (u?.signupAccountType === "PERSONAL") redirect("/start");
-    if (!u?.signupAccountType) {
+    const chosen = allowedAccountType(u?.signupAccountType ?? null, privateSignup);
+    if (chosen === "PERSONAL") redirect("/start");
+    if (!chosen) {
       return (
-        <OnboardingFrame kind={null} pct={0} title={t.type.title} lead={t.type.lead}>
-          <AccountTypeForm t={t} askName={!(u?.firstName?.trim() || u?.name.trim())} action={saveAccountType} />
+        <OnboardingFrame kind={privateSignup ? null : "virksomhed"} pct={0} title={privateSignup ? t.type.title : t.type.titleBusinessOnly} lead={privateSignup ? t.type.lead : t.type.leadBusinessOnly}>
+          <AccountTypeForm t={t} askName={!(u?.firstName?.trim() || u?.name.trim())} businessOnly={!privateSignup} action={saveAccountType} />
         </OnboardingFrame>
       );
     }
@@ -91,9 +97,9 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const role: OnboardingRole = o?.role ?? "virksomhed";
   const kind = kindOf(role);
   const path = o?.profile?.startPath ?? null;
-  const opts = { companyTool: o?.role === "medarbejder" && Boolean(o.companyTrackKey) };
+  const opts = { companyTool: o?.role === "medarbejder" && Boolean(o.companyTrackKey), membership: privateSignup };
   const steps = onboardingSteps(role, path, opts);
-  const open: StepId = o ? nextStepFor(o) : "firma";
+  const open: StepId = o ? nextStepFor(o, privateSignup) : "firma";
   const requested = isPostAuthStep(sp.trin) && steps.includes(sp.trin) ? sp.trin : open;
   // Never past the first open step ("velkommen" and "inviter" are always reachable before it).
   let step: StepId = steps.indexOf(requested) <= steps.indexOf(open) || requested === "inviter" ? requested : open;

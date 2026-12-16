@@ -4,7 +4,8 @@ import { z } from "zod";
 import type { Organization, PrismaClient } from "@/generated/prisma/client";
 import { billingRules } from "@/lib/config/plans";
 import { writeAudit } from "@/server/audit/log";
-import { decideStart, isJoinPath, type AccountType } from "./start";
+import { privateSignupEnabled } from "./private-signup";
+import { allowedAccountType, decideStart, isJoinPath, type AccountType } from "./start";
 
 /** B2B without a chosen licence count: the minimum (docs/07: min. 5); billing (M6) sets Subscription.quantity later. */
 const BUSINESS_MIN_SEATS = billingRules.b2bMinSeats;
@@ -32,6 +33,8 @@ export interface StartArgs {
   activeOrganizationId: string | null;
   /** ?next= after login: an invitation or join link means "no org of my own". */
   next?: string | null;
+  /** PRIVAT_TILMELDING; defaults to the env switch (tests pass it). */
+  privateSignup?: boolean;
 }
 
 export type StartResult = { redirectTo: string; organizationId?: string };
@@ -65,6 +68,7 @@ export async function runStart(db: PrismaClient, args: StartArgs): Promise<Start
     pendingInvitationIds: invitations.map((i) => i.id),
     chosen: user?.signupAccountType ?? null,
     joining: isJoinPath(args.next),
+    privateSignup: args.privateSignup ?? privateSignupEnabled(),
   });
 
   switch (decision.kind) {
@@ -94,13 +98,22 @@ export async function runStart(db: PrismaClient, args: StartArgs): Promise<Start
  * or SSO keeps it. Only the first choice of a user without any organization counts: an existing account is never
  * re-typed by signing up again.
  */
-export async function chooseAccountType(db: PrismaClient, userId: string, type: AccountType): Promise<AccountType> {
+export async function chooseAccountType(db: PrismaClient, userId: string, requested: AccountType, privateSignup: boolean = privateSignupEnabled()): Promise<AccountType> {
+  // While private sign-up is off, Privat is never stored or started (a stored Privat from before the switch counts as
+  // Virksomhed for a user without any organization). allowedAccountType keeps BUSINESS as it is.
+  const type = allowedAccountType(requested, privateSignup) ?? requested;
   const user = await db.user.findUnique({
     where: { id: userId },
     select: { signupAccountType: true, memberships: { where: { deactivatedAt: null, organization: { deletedAt: null } }, select: { id: true }, take: 1 } },
   });
   if (!user) throw new Error("user not found");
-  if (user.signupAccountType) return user.signupAccountType as AccountType;
+  if (user.signupAccountType) {
+    const stored = user.signupAccountType as AccountType;
+    const allowed = allowedAccountType(stored, privateSignup) ?? stored;
+    // Privat stored before the switch, no organization yet: it starts as a company now, so store that.
+    if (allowed !== stored && user.memberships.length === 0) await db.user.update({ where: { id: userId }, data: { signupAccountType: allowed } });
+    return allowed;
+  }
   if (user.memberships.length > 0) return type;
   await db.user.update({ where: { id: userId }, data: { signupAccountType: type } });
   return type;
@@ -109,11 +122,12 @@ export async function chooseAccountType(db: PrismaClient, userId: string, type: 
 /** The Privat/Virksomhed step for a signed-in user without an organization: saves the choice (and name) and starts it. */
 export async function startChosenAccount(
   db: PrismaClient,
-  args: { user: { id: string; name: string }; sessionId: string; type: AccountType; firstName?: string; lastName?: string },
+  args: { user: { id: string; name: string }; sessionId: string; type: AccountType; firstName?: string; lastName?: string; privateSignup?: boolean },
 ): Promise<StartResult> {
   if (args.firstName && args.lastName) await setUserName(db, args.user.id, { firstName: args.firstName, lastName: args.lastName });
-  // A first choice is final (chooseAccountType keeps it); the onboarding follows what is stored.
-  const type = await chooseAccountType(db, args.user.id, args.type);
+  // A first choice is final (chooseAccountType keeps it); the onboarding follows what is stored. Privat only while
+  // private sign-up is on (PRIVAT_TILMELDING), otherwise the company onboarding.
+  const type = await chooseAccountType(db, args.user.id, args.type, args.privateSignup ?? privateSignupEnabled());
   if (type === "BUSINESS") return { redirectTo: ONBOARDING_PATH };
   const name = (await db.user.findUnique({ where: { id: args.user.id }, select: { name: true } }))?.name ?? args.user.name;
   const org = await createPersonalOrg(db, { id: args.user.id, name });

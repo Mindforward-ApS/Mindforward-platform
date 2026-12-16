@@ -29,6 +29,8 @@ export default defineConfig({
             BETTER_AUTH_SECRET: "integration-test-secret-integration-test",
             APP_URL: "http://localhost:3000",
             EMAIL_TRANSPORT: "log",
+            // The private-account flows are tested with the switch on; tests pass privateSignup: false for the off case.
+            PRIVAT_TILMELDING: "1",
           },
         },
       },
