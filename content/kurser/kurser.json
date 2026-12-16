@@ -2219,8 +2219,8 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Hej {fornavn}. Jeg hedder Sofia, og jeg er med hele vejen. Først tre korte spørgsmål, så øvelserne kommer til at handle om dit arbejde som {rolle}. Bagefter viser jeg dig rundt i ChatGPT.",
-                "fallback": "Hej. Jeg hedder Sofia, og jeg er med hele vejen. Først tre korte spørgsmål, så øvelserne kommer til at handle om dit eget arbejde. Bagefter viser jeg dig rundt i ChatGPT."
+                "withContext": "Hej {fornavn}. Jeg er med hele vejen. Først tre korte spørgsmål, så øvelserne kommer til at handle om dit arbejde som {rolle}. Bagefter viser jeg dig rundt i ChatGPT.",
+                "fallback": "Hej. Jeg er med hele vejen. Først tre korte spørgsmål, så øvelserne kommer til at handle om dit eget arbejde. Bagefter viser jeg dig rundt i ChatGPT."
               },
               "blocks": [
                 {
@@ -8383,8 +8383,8 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Hej {fornavn}. Jeg hedder Sofia, og jeg er med hele vejen gennem Claude-forløbet. Først viser jeg dig, hvor tingene ligger, så du ikke skal lede, når vi går i gang. Det tager cirka syv minutter.",
-                "fallback": "Hej. Jeg hedder Sofia, og jeg er med hele vejen gennem Claude-forløbet. Først viser jeg dig, hvor tingene ligger, så du ikke skal lede, når vi går i gang. Det tager cirka syv minutter."
+                "withContext": "Hej {fornavn}. Jeg er med hele vejen gennem Claude-forløbet. Først viser jeg dig, hvor tingene ligger, så du ikke skal lede, når vi går i gang. Det tager cirka syv minutter.",
+                "fallback": "Hej. Jeg er med hele vejen gennem Claude-forløbet. Først viser jeg dig, hvor tingene ligger, så du ikke skal lede, når vi går i gang. Det tager cirka syv minutter."
               },
               "blocks": [
                 {
@@ -13727,8 +13727,8 @@
               "optional": false,
               "tjek": 6,
               "intro": {
-                "withContext": "Hej {fornavn}. Jeg hedder Sofia, og jeg følger dig gennem Copilot. Først viser jeg dig rundt, så finder du selv tingene. Det tager cirka seks minutter.",
-                "fallback": "Hej. Jeg hedder Sofia, og jeg følger dig gennem Copilot. Først viser jeg dig rundt, så finder du selv tingene. Det tager cirka seks minutter."
+                "withContext": "Hej {fornavn}. Jeg følger dig gennem Copilot. Først viser jeg dig rundt, så finder du selv tingene. Det tager cirka seks minutter.",
+                "fallback": "Hej. Jeg følger dig gennem Copilot. Først viser jeg dig rundt, så finder du selv tingene. Det tager cirka seks minutter."
               },
               "blocks": [
                 {

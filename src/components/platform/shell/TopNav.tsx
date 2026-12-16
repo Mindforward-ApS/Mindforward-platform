@@ -149,18 +149,12 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false); // search field focused: results drop down under it
   const [bell, setBell] = useState(false);
-  // The guided tour opens the profile menu to show what is inside it.
-  useEffect(() => { const f = (e: Event) => setMe((e as CustomEvent<boolean>).detail); window.addEventListener("mf-tour-menu", f); return () => window.removeEventListener("mf-tour-menu", f); }, []);
-  // The tour shows the top bar in action: the search field and the notifications.
-  useEffect(() => {
-    const f = (e: Event) => { const d = (e as CustomEvent<{ search?: boolean; bell?: boolean }>).detail; setSearch(Boolean(d.search)); setBell(Boolean(d.bell)); };
-    window.addEventListener("mf-tour-ui", f);
-    return () => window.removeEventListener("mf-tour-ui", f);
-  }, []);
+  // The guided tour no longer opens menus: it points at the buttons themselves (an empty notifications menu said
+  // nothing, audit 16 Dec problem 8).
 
   return (
     <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 bg-pf-white text-[#141416] lg:px-6">
-      <button type="button" onClick={() => setMobile(true)} aria-label={tn.openMenu} className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06] lg:hidden"><ListIcon size={22} /></button>
+      <button type="button" data-tour="menu-knap" onClick={() => setMobile(true)} aria-label={tn.openMenu} className="grid size-10 place-items-center rounded-full hover:bg-[#141416]/[0.06] lg:hidden"><ListIcon size={22} /></button>
       <Link href="/hjem" aria-label={tn.homeLink} className="mr-4 shrink-0 lg:hidden">{logo}</Link>
 
       <FoldButton initialSlim={initialSlim} />
