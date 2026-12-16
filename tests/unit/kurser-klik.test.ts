@@ -45,3 +45,14 @@ describe("klik lesson definitions", () => {
     }
   });
 });
+
+describe("lesson video list", () => {
+  // src/server/kurser/video-filer.json is the server's view of public/video/kurser (written by `pnpm klik:sync`), so
+  // the server never looks into public/ at runtime (that traced 100 MB of video into the functions).
+  it("matches the files in public/video/kurser", async () => {
+    const { readdirSync } = await import("node:fs");
+    const { default: list } = await import("@/server/kurser/video-filer.json");
+    const onDisk = readdirSync("public/video/kurser").filter((f) => f.endsWith(".mp4")).sort();
+    expect(list).toEqual(onDisk);
+  });
+});

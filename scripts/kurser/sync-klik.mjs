@@ -139,6 +139,9 @@ for (const f of existsSync(vidSrc) ? readdirSync(vidSrc) : []) {
   videos.push(f + (same ? " (unchanged)" : ""));
 }
 write(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
+// The list of lesson videos on disk: the server reads it instead of looking in public/ at runtime, so public/ (100 MB
+// of video) is not traced into the server functions (src/server/kurser/catalog.ts, speed 2026-12-16).
+write(path.join(ROOT, "src/server/kurser/video-filer.json"), JSON.stringify(readdirSync(vidDest).filter((f) => f.endsWith(".mp4")).sort(), null, 2) + "\n");
 
 console.log(`klik:sync from ${VIDEO}`);
 console.log(`  apps:    ${appFiles} files → ${path.relative(ROOT, path.join(KLIK, "apps"))}`);

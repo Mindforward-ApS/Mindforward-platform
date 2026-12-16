@@ -1,10 +1,9 @@
 import "server-only";
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { PrismaClient } from "@/generated/prisma/client";
 import raw from "../../../content/kurser/kurser.json";
 import rawEn from "../../../content/kurser/kurser.en.json";
 import klikVideoer from "./klik-videoer.json";
+import videoFiler from "./video-filer.json";
 import type { Locale } from "@/lib/i18n";
 import { fillPersonal, roleWord, type Tool } from "@/lib/kurser-retning";
 import { learnerRetning, setLearnerTool } from "./retning";
@@ -41,6 +40,11 @@ const OLD_VIDEOS = new Set(["claude-1-2.mp4", "claude-1-4.mp4", "claude-4-3.mp4"
  *  now, so they are always shown, also on text lessons and over the OLD_VIDEOS list. */
 const FRESH_VIDEOS: Readonly<Record<string, { mtime: number }>> = klikVideoer;
 
+/** The files in public/video/kurser, written by `pnpm klik:sync` (a unit test checks it matches the folder). A list
+ *  instead of looking on disk: a runtime look into public/ made Next trace all 100 MB of video into every server
+ *  function that shows a lesson (slower cold starts; speed 2026-12-16). */
+const VIDEO_FILES: ReadonlySet<string> = new Set(videoFiler);
+
 /** The lesson's video (public/video/kurser/<kursus>-<lektion>.mp4), or null. Only lessons whose SE is a video lesson
  *  show one; the others are text lessons. A freshly synced video is shown in any case. */
 export function lessonVideo(slug: string, l: LessonJson): string | null {
@@ -49,7 +53,7 @@ export function lessonVideo(slug: string, l: LessonJson): string | null {
   if (!fresh && !l.blocks.some((b) => b.kind === "se" && b.type === "video")) return null;
   if (!fresh && OLD_VIDEOS.has(file)) return null;
   // A fresh video carries its version, so a re-rendered video is not served from the browser cache.
-  return existsSync(path.join(process.cwd(), "public", "video", "kurser", file)) ? `/video/kurser/${file}${fresh ? `?v=${fresh.mtime}` : ""}` : null;
+  return VIDEO_FILES.has(file) ? `/video/kurser/${file}${fresh ? `?v=${fresh.mtime}` : ""}` : null;
 }
 
 /** The video in the learner's language (Marco 2026-12-15: videos stay Danish for now). In English, an
@@ -59,7 +63,7 @@ export function lessonVideoFor(slug: string, l: LessonJson, locale: Locale = "da
   const src = lessonVideo(slug, l);
   if (!src || locale === "da") return { src, inDanish: false };
   const en = `${slug}-${lessonKey(l)}.en.mp4`;
-  if (existsSync(path.join(process.cwd(), "public", "video", "kurser", en))) return { src: `/video/kurser/${en}${FRESH_VIDEOS[en] ? `?v=${FRESH_VIDEOS[en].mtime}` : ""}`, inDanish: false };
+  if (VIDEO_FILES.has(en)) return { src: `/video/kurser/${en}${FRESH_VIDEOS[en] ? `?v=${FRESH_VIDEOS[en].mtime}` : ""}`, inDanish: false };
   return { src, inDanish: true };
 }
 

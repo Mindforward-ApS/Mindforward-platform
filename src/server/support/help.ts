@@ -136,10 +136,13 @@ export function excerpt(body: string, max = 180): string {
   return plain.length <= max ? plain : `${plain.slice(0, max - 1).replace(/\s+\S*$/, "")} …`;
 }
 
+// The folder is a parameter (tests pass their own), which Turbopack cannot trace: without the ignore comments it traced
+// the whole project — public/ with 100 MB of lesson videos — into these functions (speed, 2026-12-16). content/help is
+// added to the right routes by outputFileTracingIncludes in next.config.ts.
 export function loadArticles(dir = HELP_DIR): HelpArticle[] {
-  const files = readdirSync(dir).filter((f) => f.endsWith(".md")).sort();
+  const files = readdirSync(/*turbopackIgnore: true*/ dir).filter((f) => f.endsWith(".md")).sort();
   const articles = files.map((f) => {
-    const a = parseArticle(readFileSync(join(dir, f), "utf8"), f);
+    const a = parseArticle(readFileSync(/*turbopackIgnore: true*/ join(/*turbopackIgnore: true*/ dir, f), "utf8"), f);
     if (`${a.slug}.md` !== f) throw new Error(`${f}: slug "${a.slug}" must match the file name`);
     return a;
   });
