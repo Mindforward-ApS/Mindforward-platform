@@ -30,10 +30,12 @@ export async function LoginForm({ error, next }: { error?: string; next?: string
   const errorKey = error && error in ERRORS ? ERRORS[error as keyof typeof ERRORS] : undefined;
   // Only providers that are set up; without any, no ELLER and no buttons.
   const providers = configuredSsoProviders();
+  // From an invitation or a company join link the person is often new: no "Velkommen tilbage!" (FEJLLISTE 21).
+  const invited = Boolean(next && /^\/(invitation|deltag)\//.test(next));
   return (
     <AuthCard
-      title={p.title}
-      lead={p.lead}
+      title={invited ? p.inviteTitle : p.title}
+      lead={invited ? p.inviteLead : p.lead}
       footer={
         <>
           {p.noAccount}{" "}

@@ -64,3 +64,14 @@ describe("no Øvemiljø, no Miwa", () => {
     for (const tool of ["chatgpt", "claude", "copilot"] as const) expect(values(visibleKurser(tool)).filter((x) => /Miwa/.test(x))).toEqual([]);
   });
 });
+
+describe("badge texts come from the code catalogue", () => {
+  it("an old database row named after Miwa shows the Sofia text", async () => {
+    const { catalogText } = await import("@/server/gamification/catalog");
+    const row = catalogText({ id: "hej-miwa", name: "Hej Miwa", description: "Stil Miwa dit første spørgsmål.", icon: "HandWaving" });
+    expect(row.name).toBe("Hej Sofia");
+    expect(row.description).not.toContain("Miwa");
+    expect(row.icon).toBe("HandWaving");
+    expect(catalogText({ id: "ukendt", name: "X", description: "Y" }).name).toBe("X");
+  });
+});

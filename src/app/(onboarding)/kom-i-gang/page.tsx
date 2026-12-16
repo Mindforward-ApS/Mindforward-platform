@@ -196,7 +196,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
               <SoftNote>
                 {(await getT()).orgAdmin.invite.dpaRequired}{" "}
                 {isOwner && (
-                  <Link href="/virksomhed/databehandleraftale" className="font-semibold text-web-ink underline">
+                  <Link href="/virksomhed/databehandleraftale?fra=kom-i-gang" className="font-semibold text-web-ink underline">
                     {t.invite.dpaLink}
                   </Link>
                 )}

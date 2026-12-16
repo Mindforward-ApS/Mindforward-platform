@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { CheckIcon, ClockIcon, LockSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import { ActionForm } from "@/components/admin/action-form";
@@ -27,7 +28,9 @@ const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const INPUT = "h-10 w-full rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[14px] text-heading outline-none focus:border-[#141416]/40";
 
-async function Content() {
+async function Content({ searchParams }: { searchParams: Promise<{ fra?: string }> }) {
+  // From the owner's onboarding: after accepting, back to "Inviter dit hold" (FEJLLISTE 11).
+  const fromOnboarding = (await searchParams).fra === "kom-i-gang";
   const ctx = await guardPage(async () => {
     const c = await requireActiveMembership(ADMIN_ROLES);
     await assertBusinessOrg(c.membership.organizationId);
@@ -50,6 +53,9 @@ async function Content() {
         <p className={`${CARD} flex items-center gap-2.5 px-5 py-3 text-[13.5px]`}>
           <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full text-pf-white" style={{ background: ORANGE }}><CheckIcon size={11} weight="bold" /></span>
           <span data-testid="dpa-accepted">{format(t.accepted, { version: org.dpaVersion ?? DPA_VERSION, date: formatDate(org.dpaAcceptedAt) })}</span>
+          {fromOnboarding && (
+            <Link href="/kom-i-gang?trin=inviter" className="ml-auto font-semibold underline">{t.backToOnboarding}</Link>
+          )}
         </p>
       )}
 
@@ -73,6 +79,7 @@ async function Content() {
           <section className={`${CARD} flex flex-col self-start px-5 py-[clamp(14px,2.2vh,20px)]`}>
             <h2 className="text-[16px] font-bold">{t.acceptTitle}</h2>
             <ActionForm action={acceptDataProcessingAgreement} testId="dpa-form" className="mt-3 flex flex-col gap-3">
+              {fromOnboarding && <input type="hidden" name="fra" value="kom-i-gang" />}
               <label>
                 <span className="mb-1 block text-[13px] font-semibold">{t.name}</span>
                 <input name="signerName" required minLength={2} maxLength={120} autoComplete="name" className={INPUT} />
@@ -109,11 +116,11 @@ async function Content() {
   );
 }
 
-export default function DpaPage() {
+export default function DpaPage(props: PageProps<"/virksomhed/databehandleraftale">) {
   return (
     <div data-pf-cream>
       <Suspense>
-        <Content />
+        <Content searchParams={props.searchParams as Promise<{ fra?: string }>} />
       </Suspense>
     </div>
   );

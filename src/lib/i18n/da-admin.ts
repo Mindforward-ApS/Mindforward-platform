@@ -193,6 +193,7 @@ export const orgAdminMessages = {
     ownerOnly: "Kun virksomhedens ejer kan acceptere databehandleraftalen.",
     invalid: "Udfyld navn, titel og et CVR-nummer på 8 cifre, og sæt kryds.",
     version: "Version {version}",
+    backToOnboarding: "Fortsæt: Inviter dit hold",
   },
   firstLogin: {
     title: "Sådan behandles dine data",

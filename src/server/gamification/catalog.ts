@@ -62,3 +62,10 @@ export const BADGE_CATALOG: readonly CatalogBadge[] = [
  *  every badge query in the app filters them out, so they are neither shown nor unlocked (no reseed needed). */
 export const SANDBOX_ONLY_BADGES: readonly string[] = ["foerste-forbindelse", "automatoer", "foerste-prompt"];
 
+
+/** Name and description from this catalogue (the code), so a database seeded before a rename (e.g. "Hej Miwa" →
+ *  "Hej Sofia", 00 § 10n) never shows the old text. Unknown ids keep the stored text. */
+export function catalogText<T extends { id: string; name: string; description: string }>(b: T): T {
+  const c = BADGE_CATALOG.find((x) => x.id === b.id);
+  return c ? { ...b, name: c.name, description: c.description } : b;
+}

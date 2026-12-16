@@ -37,6 +37,8 @@ export const enPractice: Widen<typeof daPractice> = {
   login: {
     title: "Welcome back",
     lead: "Log in to continue your courses and see how far you've come.",
+    inviteTitle: "Log in with your work email",
+    inviteLead: "Enter your work email and we'll send a code. No account yet? We create it right away.",
     noAccount: "Don't have an account?",
     createAccount: "Create account",
     email: "Email",

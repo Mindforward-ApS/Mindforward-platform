@@ -34,6 +34,8 @@ export const daPractice = {
   login: {
     title: "Velkommen tilbage!",
     lead: "Log ind for at fortsætte dine kurser og se, hvor langt du er nået.",
+    inviteTitle: "Log ind med din arbejdsmail",
+    inviteLead: "Skriv din arbejdsmail, så sender vi en kode. Har du ingen konto endnu, opretter vi den med det samme.",
     noAccount: "Har du ikke en konto?",
     createAccount: "Opret konto",
     email: "E-mail",

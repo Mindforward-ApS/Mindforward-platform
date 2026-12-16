@@ -44,12 +44,12 @@ export function Playbook({ mine: mineSum, alle: alleSum, job }: { mine: Summary;
         <Tabs label={t.scopeLabel} items={["mine", "all"] as const} labels={{ mine: t.scopeMine, all: t.scopeAll }} value={scope} onChange={setScope} />
       </div>
 
-      <ul data-tour="pb-liste" className="mt-[clamp(8px,1.4vh,14px)] grid min-h-0 flex-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
+      <ul data-tour="pb-liste" className="mt-[clamp(8px,1.4vh,14px)] grid min-h-0 flex-1 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
         {CATEGORIES.map((c) => {
           const items = mine(c.kind);
           const ct = categoryText(c, locale);
           return (
-            <li key={c.slug} className="min-h-0">
+            <li key={c.slug} className="min-h-0 min-w-0">
               <Link href={`/playbook/${c.slug}${scope === "all" ? "?vis=alle" : ""}`} className="group flex h-full min-h-[190px] flex-col rounded-[10px] border border-[#ececef] bg-pf-white p-5 transition hover:-translate-y-0.5 hover:border-[#141416]/30">
                 {/* No icon tiles (Marco 2026-12-10): a small mark, title and count on one line. */}
                 <span className="flex items-center justify-between gap-3">

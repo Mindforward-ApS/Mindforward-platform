@@ -195,6 +195,7 @@ export const enAdmin: Widen<typeof orgAdminMessages> = {
     ownerOnly: "Only the company owner can accept the data processing agreement.",
     invalid: "Enter your name, title and an 8-digit CVR number, and tick the box.",
     version: "Version {version}",
+    backToOnboarding: "Continue: Invite your team",
   },
   firstLogin: {
     title: "How your data is handled",

@@ -5,6 +5,7 @@ import { AuthzError, requireActiveMembership } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { recordEvent, type EngineResult } from "@/server/gamification/engine";
 import { prismaStore } from "@/server/gamification/store";
+import { catalogText } from "@/server/gamification/catalog";
 import { getHud, savePreferences, type Preferences } from "@/server/lessonflow/service";
 
 // Gamification v1 actions used across the platform: preferences + accessibility, seen unlocks and client-side events.
@@ -81,7 +82,7 @@ export async function pullUnlocks() {
       getHud(db(), who.userId),
       db().userBadge.findMany({ where: { userId: who.userId, seenAt: null, badge: { active: true } }, orderBy: { unlockedAt: "asc" }, take: 10, select: { badge: { select: { id: true, name: true, description: true, icon: true, tier: true } } } }),
     ]);
-    return { ok: true as const, hud, unseen: unseen.map((u) => u.badge) };
+    return { ok: true as const, hud, unseen: unseen.map((u) => catalogText(u.badge)) };
   } catch (err) {
     return fail(err);
   }
