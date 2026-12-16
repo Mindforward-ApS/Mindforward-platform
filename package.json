@@ -20,7 +20,6 @@
     "db:seed:forloeb": "tsx --conditions=react-server prisma/seed/forloeb.ts",
     "db:seed:badges": "tsx --conditions=react-server prisma/seed/badges.ts",
     "content:validate": "tsx scripts/content-validate.ts",
-    "sandbox:schema": "tsx scripts/sandbox-schema.ts",
     "postinstall": "prisma generate",
     "inngest:dev": "inngest-cli dev --no-discovery -u http://localhost:3000/api/inngest",
     "marketing:newsletter": "tsx --tsconfig scripts/tsconfig.cli.json scripts/send-newsletter.ts",
