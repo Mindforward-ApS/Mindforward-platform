@@ -132,6 +132,38 @@ describe("account type on the user", () => {
   });
 });
 
+describe("PRIVAT_TILMELDING off (Marco 2026-12-16: only company accounts for now)", () => {
+  it("Privat at sign-up is stored and started as Virksomhed: no PERSONAL org", async () => {
+    const user = await makeUser();
+    const session = await makeSession(user.id);
+    expect(await chooseAccountType(testDb(), user.id, "PERSONAL", false)).toBe("BUSINESS");
+    const r = await runStart(testDb(), { user, sessionId: session.id, activeOrganizationId: null, next: null, privateSignup: false });
+    expect(r.redirectTo).toBe("/kom-i-gang?trin=tilgaengelighed");
+    expect(await orgsOf(user.id)).toHaveLength(0);
+    expect((await testDb().user.findUniqueOrThrow({ where: { id: user.id } })).signupAccountType).toBe("BUSINESS");
+  });
+
+  it("a Privat stored before the switch, without an organization, continues as a company", async () => {
+    const user = await makeUser();
+    const session = await makeSession(user.id);
+    await testDb().user.update({ where: { id: user.id }, data: { signupAccountType: "PERSONAL" } });
+    expect((await runStart(testDb(), { user, sessionId: session.id, activeOrganizationId: null, next: null, privateSignup: false })).redirectTo).toBe("/kom-i-gang?trin=tilgaengelighed");
+    expect(await orgsOf(user.id)).toHaveLength(0);
+    const r = await startChosenAccount(testDb(), { user, sessionId: session.id, type: "PERSONAL", privateSignup: false });
+    expect(r.organizationId).toBeUndefined();
+    expect(await orgsOf(user.id)).toHaveLength(0);
+    expect((await testDb().user.findUniqueOrThrow({ where: { id: user.id } })).signupAccountType).toBe("BUSINESS");
+  });
+
+  it("an existing private account keeps working: it is opened as before", async () => {
+    const [org, user] = await Promise.all([makeOrg("PERSONAL"), makeUser()]);
+    await addMember(org.id, user.id, "OWNER");
+    const session = await makeSession(user.id);
+    const r = await runStart(testDb(), { user, sessionId: session.id, activeOrganizationId: null, next: null, privateSignup: false });
+    expect(r).toEqual({ redirectTo: "/konto", organizationId: org.id });
+  });
+});
+
 describe("resolvePostLogin", () => {
   const login = async (user: { id: string; email: string; name: string }, next: string | null = null) => {
     const s = await makeSession(user.id);

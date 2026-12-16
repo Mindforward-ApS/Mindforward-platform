@@ -32,6 +32,9 @@ export const serverEnvSchema = z
     // Buying, trials, subscriptions and prices in the app (Marco 2026-12-16: testers have free access, Stripe is not set
     // up). Off by default: every buy/checkout/trial/subscription/price element is hidden and the billing pages redirect.
     BILLING_ENABLED: flag,
+    // Private (PERSONAL) sign-up (Marco 2026-12-16: "Vi skal kun have erhverv indtil videre"). Off by default: sign-up
+    // and the type step offer only a company account, and no new PERSONAL organization is created. Existing ones keep working.
+    PRIVAT_TILMELDING: flag,
     // New courses: the highest level learners can open (Marco 2026-12-14: only level 1 for the first test users). 1–4.
     KURSER_AABNE_NIVEAUER: z.preprocess((v) => (v === "" || v === undefined ? 1 : v), z.coerce.number().int().min(1).max(5)),
     // Locked modules/levels (Marco 2026-12-16): 1 (default) = blurred with a lock on top and nothing to click; 0 = the old

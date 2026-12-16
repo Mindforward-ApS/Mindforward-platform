@@ -99,11 +99,19 @@ export type StepId = "type" | "navn" | "tilmeld" | "kode" | "velkommen" | "tilga
  *  Tilgængelighed after the e-mail, Sådan lærer du bedst before the plan. The progress bar counts these.
  *  Marco 2026-12-16: a company picks its tool right after "Om jeres virksomhed", before inviting, so every colleague
  *  gets it; an employee is asked their name first and skips the tool when the company has chosen one. */
-export function onboardingSteps(role: OnboardingRole, path: StartPathKey | null, opts: { companyTool?: boolean } = {}): StepId[] {
+export interface StepOptions {
+  /** The company has chosen its tool: an employee skips the tool step. */
+  companyTool?: boolean;
+  /** The private membership step (PRIVAT_TILMELDING, default on here); off while only company accounts are offered. */
+  membership?: boolean;
+}
+
+export function onboardingSteps(role: OnboardingRole, path: StartPathKey | null, opts: StepOptions = {}): StepId[] {
   const test: StepId[] = path === "FROM_SCRATCH" ? [] : ["test"];
   if (role === "virksomhed") return ["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "inviter", "job", "start", ...test, "laering", "plan"];
   if (role === "medarbejder") return ["navn", "tilgaengelighed", "job", "start", ...(opts.companyTool ? [] : (["vaerktoej"] as StepId[])), ...test, "laering", "plan"];
-  return ["tilmeld", "kode", "tilgaengelighed", "medlemskab", "job", "start", "vaerktoej", ...test, "laering", "plan"];
+  const membership: StepId[] = opts.membership === false ? [] : ["medlemskab"];
+  return ["tilmeld", "kode", "tilgaengelighed", ...membership, "job", "start", "vaerktoej", ...test, "laering", "plan"];
 }
 
 /** Names in the brown panel's step list: [name, while there, when done]. */
@@ -143,7 +151,7 @@ export const STEP_LABELS_EN: typeof STEP_LABELS = {
 export type SideStep = { label: string; sub?: string; state: "done" | "current" | "next" };
 
 /** The step list for the brown panel, with the current step marked. */
-export function sideSteps(role: OnboardingRole, path: StartPathKey | null, current: StepId, locale: "da" | "en" = "da", opts: { companyTool?: boolean } = {}): SideStep[] {
+export function sideSteps(role: OnboardingRole, path: StartPathKey | null, current: StepId, locale: "da" | "en" = "da", opts: StepOptions = {}): SideStep[] {
   const L = locale === "en" ? STEP_LABELS_EN : STEP_LABELS;
   const steps = onboardingSteps(role, path, opts).filter((s): s is keyof typeof STEP_LABELS => s in STEP_LABELS);
   const at = steps.indexOf(current as keyof typeof STEP_LABELS);
@@ -151,7 +159,7 @@ export function sideSteps(role: OnboardingRole, path: StartPathKey | null, curre
 }
 
 /** Progress in percent for a step, like the preview: (index + 1) / count. "type" is 0. */
-export function progressPct(role: OnboardingRole | null, step: StepId, path: StartPathKey | null, opts: { companyTool?: boolean } = {}): number {
+export function progressPct(role: OnboardingRole | null, step: StepId, path: StartPathKey | null, opts: StepOptions = {}): number {
   if (!role || step === "type") return 0;
   const steps = onboardingSteps(role, path, opts);
   const i = steps.indexOf(step);
@@ -167,12 +175,14 @@ export interface OnboardingSnapshot {
   startPath: StartPathKey | null;
   hasTrack: boolean;
   hasPlacementForTrack: boolean;
+  /** The private membership step is offered (PRIVAT_TILMELDING); default true. */
+  membershipStep?: boolean;
 }
 
 /** The first step the signed-in user still has to answer (after "velkommen"). */
 export function nextOpenStep(s: OnboardingSnapshot): StepId {
   if (s.role === "medarbejder" && !s.hasName) return "navn";
-  if (s.role === "privat" && !s.hasPersonalPlan) return "medlemskab";
+  if (s.role === "privat" && !s.hasPersonalPlan && s.membershipStep !== false) return "medlemskab";
   if (s.role === "virksomhed" && !s.hasTeamSize) return "firma";
   if (s.role === "virksomhed" && !s.hasTrack) return "vaerktoej";
   if (!s.startPath) return "start";

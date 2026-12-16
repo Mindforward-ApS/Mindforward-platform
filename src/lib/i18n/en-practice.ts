@@ -51,6 +51,7 @@ export const enPractice: Widen<typeof daPractice> = {
   signupPage: {
     titlePersonal: "Create your account",
     titleBusiness: "Create your company account",
+    titleBusinessOnly: "Create your company account",
     continueWith: "Continue with {provider}",
   },
   onboardingPage: {

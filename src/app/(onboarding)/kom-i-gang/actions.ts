@@ -15,7 +15,8 @@ import { getAuth } from "@/server/auth/better-auth";
 import { db } from "@/server/db";
 import { logger } from "@/server/observability/logger";
 import { needsFirstLoginInfo } from "@/server/admin/first-login";
-import { accountTypeOf } from "@/server/orgs/start";
+import { accountTypeOf, allowedAccountType, allowedKind } from "@/server/orgs/start";
+import { privateSignupEnabled } from "@/server/orgs/private-signup";
 import { personNameInput, setUserName, startChosenAccount } from "@/server/orgs/service";
 import {
   completeOnboarding,
@@ -50,6 +51,8 @@ const membershipInput = z.object({ plan: z.enum(PERSONAL_PLAN_CHOICES), friendEm
 
 export async function saveMembership(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const { owner } = await member();
+  // No private memberships while private sign-up is off (PRIVAT_TILMELDING).
+  if (!privateSignupEnabled()) redirect("/kom-i-gang?trin=job");
   const t = (await getT()).onboarding.membership.errors;
   const parsed = membershipInput.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues.some((i) => i.path[0] === "plan") ? t.choose : formData.get("plan") === "FRIEND" ? t.friendEmail : t.studentEmail };
@@ -79,7 +82,7 @@ export async function saveCompanyStep(_prev: FormState | null, formData: FormDat
   if (!parsed.success || !seats) return { error: (await getT()).onboarding.company.errors.invalid };
   // A private account never turns into a company here: only a Virksomhed sign-up (or an existing company) gets this step.
   const user = await db().user.findUnique({ where: { id: ctx.user.id }, select: { signupAccountType: true } });
-  if (!ctx.session.activeOrganizationId && user?.signupAccountType === "PERSONAL") redirect("/start");
+  if (!ctx.session.activeOrganizationId && allowedAccountType(user?.signupAccountType ?? null, privateSignupEnabled()) === "PERSONAL") redirect("/start");
   // TODO(billing): SIZE_10_PLUS (volume tiers) and ENTERPRISE (over 25, kontakt os) have no Stripe price/flow yet — recorded only.
   await saveCompany(db(), { userId: ctx.user.id, sessionId: ctx.session.id, activeOrganizationId: ctx.session.activeOrganizationId, name: parsed.data.name, band: seats.band, seats: seats.seats });
   redirect("/kom-i-gang?trin=vaerktoej");
@@ -101,7 +104,8 @@ export async function saveAccountType(_prev: FormState | null, formData: FormDat
   const hasName = Boolean(user.firstName?.trim() || user.name.trim());
   const name = personNameInput.safeParse({ firstName: formData.get("firstName"), lastName: formData.get("lastName") });
   if (!hasName && !name.success) return { error: t.name };
-  const type = accountTypeOf(kind.data.kind);
+  // Only Virksomhed while private sign-up is off (PRIVAT_TILMELDING); a posted "privat" is not trusted.
+  const type = accountTypeOf(allowedKind(kind.data.kind, privateSignupEnabled()));
   if (!type) return { error: t.chooseType };
   const { redirectTo } = await startChosenAccount(db(), {
     user: { id: ctx.user.id, name: user.name },
@@ -174,10 +178,12 @@ export async function saveAccessibility(_prev: FormState | null, formData: FormD
   if (!ctx.session.activeOrganizationId) {
     // No organization yet: only a Virksomhed sign-up continues to "Om jeres virksomhed"; anyone else goes via /start.
     const user = await db().user.findUnique({ where: { id: ctx.user.id }, select: { signupAccountType: true } });
-    redirect(user?.signupAccountType === "BUSINESS" ? "/kom-i-gang?trin=firma" : "/start");
+    redirect(allowedAccountType(user?.signupAccountType ?? null, privateSignupEnabled()) === "BUSINESS" ? "/kom-i-gang?trin=firma" : "/start");
   }
   const o = await loadOnboarding(db(), { userId: ctx.user.id, organizationId: ctx.session.activeOrganizationId });
-  redirect(o.role === "privat" ? "/kom-i-gang?trin=medlemskab" : o.role === "virksomhed" ? "/kom-i-gang?trin=firma" : "/kom-i-gang?trin=job");
+  // No membership step while private sign-up is off (PRIVAT_TILMELDING): an existing private account goes on to Dit job.
+  const privat = privateSignupEnabled() ? "/kom-i-gang?trin=medlemskab" : "/kom-i-gang?trin=job";
+  redirect(o.role === "privat" ? privat : o.role === "virksomhed" ? "/kom-i-gang?trin=firma" : "/kom-i-gang?trin=job");
 }
 
 /** Dit job (Marco 2026-12-12): branche and stilling, which tailor the Playbook and the examples. */

@@ -48,6 +48,7 @@ export const daPractice = {
   signupPage: {
     titlePersonal: "Opret din konto",
     titleBusiness: "Opret jeres konto",
+    titleBusinessOnly: "Opret jeres virksomhedskonto",
     continueWith: "Fortsæt med {provider}",
   },
   onboardingPage: {

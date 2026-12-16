@@ -9,6 +9,8 @@ import { signInWithProvider } from "@/app/(auth)/log-ind/actions";
 import { safeNextPath } from "@/lib/safe-next";
 import { getAuthContext } from "@/server/auth/authz";
 import { requestSignupCode } from "./actions";
+import { privateSignupEnabled } from "@/server/orgs/private-signup";
+import { allowedKind } from "@/server/orgs/start";
 import { getLocale, getT } from "@/server/i18n/locale";
 import { format } from "@/lib/i18n";
 
@@ -22,7 +24,9 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const next = safeNextPath(sp.next);
   if (await getAuthContext()) redirect(next ? `/start?next=${encodeURIComponent(next)}` : "/kom-i-gang");
-  const kind = onboardingKind.safeParse(sp.type).data ?? null;
+  // PRIVAT_TILMELDING off (Marco 2026-12-16): only company accounts; an old ?type=privat link opens the company form.
+  const privateSignup = privateSignupEnabled();
+  const kind = allowedKind(onboardingKind.safeParse(sp.type).data ?? null, privateSignup);
   const m = await getT();
   const t = m.onboarding;
   const pg = m.practice.signupPage;
@@ -35,13 +39,14 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
     <OnboardingFrame
       kind={kind}
       pct={progressPct(role, "tilmeld", null)}
-      title={kind === "privat" ? pg.titlePersonal : pg.titleBusiness}
-      lead={t.signup.lead}
+      title={!privateSignup ? pg.titleBusinessOnly : kind === "privat" ? pg.titlePersonal : pg.titleBusiness}
+      lead={privateSignup ? t.signup.lead : t.signup.leadBusinessOnly}
       steps={sideSteps(role, null, "tilmeld", await getLocale())}
     >
       <SignupForm
         t={t.signup}
         kind={kind}
+        businessOnly={!privateSignup}
         next={next}
         action={requestSignupCode}
         ssoFormId="opret-sso"

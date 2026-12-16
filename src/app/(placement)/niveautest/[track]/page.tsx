@@ -12,6 +12,7 @@ import { getPlacementTest, trackFromSlug } from "@/server/placement/content";
 import { issueStartToken } from "@/server/placement/tokens";
 import { submitPlacementTest } from "./actions";
 import { getLocale, getT } from "@/server/i18n/locale";
+import { privateSignupEnabled } from "@/server/orgs/private-signup";
 
 // One question per screen in the onboarding frame (Marco 2026-12-12). Inside the onboarding (?fra=kom-i-gang) the
 // brown panel shows the step list with "Niveautest" as the current step; the standalone test shows the frame alone.
@@ -42,7 +43,7 @@ async function Content({ params, searchParams }: { params: Promise<{ track: stri
         if (!(err instanceof OnboardingError)) throw err;
       }
     }
-    steps = sideSteps(o?.role ?? "virksomhed", o?.profile?.startPath ?? null, "test", await getLocale());
+    steps = sideSteps(o?.role ?? "virksomhed", o?.profile?.startPath ?? null, "test", await getLocale(), { membership: privateSignupEnabled() });
   }
 
   return (

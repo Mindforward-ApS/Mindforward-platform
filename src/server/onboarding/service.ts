@@ -1,4 +1,5 @@
 import "server-only";
+import { privateSignupEnabled } from "@/server/orgs/private-signup";
 import type { MembershipRole, OnboardingProfile, OrganizationType, PrismaClient, TrackKey } from "@/generated/prisma/client";
 import {
   nextOpenStep,
@@ -118,7 +119,8 @@ export function snapshotOf(ctx: OnboardingContext): OnboardingSnapshot {
   };
 }
 
-export const nextStepFor = (ctx: OnboardingContext) => nextOpenStep(snapshotOf(ctx));
+/** The first open step. The private membership step only while private sign-up is on (PRIVAT_TILMELDING). */
+export const nextStepFor = (ctx: OnboardingContext, membershipStep: boolean = privateSignupEnabled()) => nextOpenStep({ ...snapshotOf(ctx), membershipStep });
 
 async function upsertProfile(db: PrismaClient, owner: Owner, data: Partial<Pick<OnboardingProfile, "personalPlan" | "friendEmail" | "studentEmail" | "teamSizeBand" | "startPath" | "trackId" | "completedAt">>) {
   return db.onboardingProfile.upsert({
