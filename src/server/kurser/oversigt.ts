@@ -1,11 +1,11 @@
 import "server-only";
 import type { PrismaClient } from "@/generated/prisma/client";
 import type { Locale } from "@/lib/i18n";
-import { examStatus, levelGate } from "@/lib/kurser-eksamen";
+import { examMaxOpen, examStatus, moduleGate } from "@/lib/kurser-eksamen";
 import { localDay, minutesByDay, weekMinutes } from "@/lib/laeringstid";
 import { modulerIRaekkefoelge } from "@/lib/kurser-raekkefoelge";
 import { kurserFor, lessonKey, lessonReady, visibleKurser, type Tool } from "./catalog";
-import { examMetas, openLevels } from "./eksamen";
+import { examMetas, introOnly, openLevels } from "./eksamen";
 import { USED_DRAW_PREFIX } from "./fremdrift";
 
 // The learner's real dashboard data from the new courses (Marco 2026-12-15: no example data for test users):
@@ -48,6 +48,7 @@ export async function dashboardKurser(db: PrismaClient, owner: Owner, tool: Tool
   const kurser = visibleKurser(tool, locale);
   const metas = tool ? examMetas(tool, locale) : [];
   const maxOpen = openLevels();
+  const intro = introOnly();
   let done = 0, total = 0;
   let next: DashboardKurser["next"] = null;
   for (const { kursus: k, m } of modulerIRaekkefoelge(kurser)) {
@@ -55,11 +56,11 @@ export async function dashboardKurser(db: PrismaClient, owner: Owner, tool: Tool
     const skipped = doneIds.includes(`skip:${k.slug}-${m.nr}`);
     total += ready.length;
     done += skipped ? ready.length : ready.filter((l) => doneIds.includes(l.id)).length;
-    if (next || skipped || levelGate(m.level, metas, doneIds, maxOpen)) continue;
+    if (next || skipped || moduleGate(m.nr, m.level, metas, doneIds, maxOpen, intro)) continue;
     const l = ready.find((x) => !x.optional && !doneIds.includes(x.id));
     if (l) next = { title: l.title, course: k.title, minutes: l.minutes, href: `/forloeb/${k.slug}/${lessonKey(l)}` };
   }
-  const ready = metas.find((e) => examStatus(e, metas, doneIds, maxOpen) === "ready");
+  const ready = metas.find((e) => examStatus(e, metas, doneIds, examMaxOpen(maxOpen, intro)) === "ready");
   return { days, today, weekMinutes: weekMinutes(days, today), done, total, next, exam: ready ? { cert: ready.cert, href: ready.href } : null };
 }
 

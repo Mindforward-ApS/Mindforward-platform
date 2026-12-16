@@ -328,6 +328,7 @@ export const daLearn = {
   levelLocked: {
     examFirst: "Lektionen hører til niveau {level}. Bestå eksamen for niveau {exam} først, så åbner den.",
     soon: "Lektionen hører til niveau {level}. Niveauet åbner snart.",
+    moduleSoon: "Åbner snart.",
     toExam: "Til eksamen for niveau {level}",
   },
   certBox: { title: "Certifikater", card: "Certifikat: {course}" },

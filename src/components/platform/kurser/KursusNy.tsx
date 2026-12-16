@@ -5,15 +5,17 @@
 import Link from "next/link";
 import { ArrowLeftIcon, CheckIcon, ClockIcon, LockSimpleIcon, SealCheckIcon } from "@phosphor-icons/react";
 import type { KursusSummary } from "@/server/kurser/catalog";
-import { EXAM_MINUTES, examStatus, levelGate, missingLessons, type ExamMeta } from "@/lib/kurser-eksamen";
+import { EXAM_MINUTES, examMaxOpen, examStatus, missingLessons, moduleGate, type ExamMeta } from "@/lib/kurser-eksamen";
 import { ModulFelt } from "./ModulFelt";
+import { LaastSloer, useLockLabel } from "./LaastSloer";
 import { useGennemfoert } from "./kursus-fremdrift";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
-export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: KursusSummary; colorTool?: KursusSummary["tool"]; exams?: ExamMeta[]; maxOpen?: number }) {
+/** `veil`: locked modules are blurred with a lock on top (KURSER_LAAST_SLOER); off = the grey "Åbner snart" line only. */
+export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4, veil = false, introOnly = false }: { k: KursusSummary; colorTool?: KursusSummary["tool"]; exams?: ExamMeta[]; maxOpen?: number; veil?: boolean; introOnly?: boolean }) {
   const done = useGennemfoert();
   const t = useT();
   const tc = t.learn.course;
@@ -23,9 +25,12 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
   const p = ready.length ? Math.round((n / ready.length) * 100) : 0;
   const minutes = lessons.reduce((s, l) => s + l.minutes, 0);
   // Niveau-eksamen (Marco 2026-12-14): a level opens when the exam before it is passed (and the level is opened at all).
-  const gateOf = (level: number) => levelGate(level, exams, done, maxOpen);
-  const openLessons = k.modules.filter((m) => !gateOf(m.level)).flatMap((m) => m.lessons.filter((l) => l.ready));
-  const readyExam = k.tool ? exams.find((e) => examStatus(e, exams, done, maxOpen) === "ready") : undefined;
+  // KURSER_KUN_INTRO: only module 1 is open, and the exams are closed.
+  const gateOf = (m: { nr: number; level: number }) => moduleGate(m.nr, m.level, exams, done, maxOpen, introOnly);
+  const lockLabel = useLockLabel(exams, done, maxOpen, introOnly);
+  const examMax = examMaxOpen(maxOpen, introOnly);
+  const openLessons = k.modules.filter((m) => !gateOf(m)).flatMap((m) => m.lessons.filter((l) => l.ready));
+  const readyExam = k.tool ? exams.find((e) => examStatus(e, exams, done, examMax) === "ready") : undefined;
   const nextLesson = openLessons.find((l) => !done.includes(l.id));
   // The exam comes before the next level: offer it when every open lesson up to it is done.
   const next = nextLesson && !(readyExam && k.modules.find((m) => m.lessons.some((l) => l.id === nextLesson.id))!.level > readyExam.level) ? { href: `/forloeb/${k.slug}/${nextLesson.key}`, label: n ? t.learn.common.continue : t.learn.common.start } : readyExam ? { href: readyExam.href, label: t.learn.common.toExam } : null;
@@ -61,10 +66,11 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
 
       <ol className="grid min-h-0 flex-1 content-start gap-3 overflow-y-auto pb-2 [scrollbar-width:none] max-lg:grid-cols-1 lg:grid-cols-2">
         {k.modules.map((m) => {
-          const gate = gateOf(m.level);
+          const gate = gateOf(m);
           const exam = k.tool ? exams.find((e) => e.lastModule === m.nr) : undefined;
-          return (
-          <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white p-3">
+          const label = veil ? lockLabel(m.nr, m.level) : null;
+          const content = (
+            <>
             <div className="flex items-center gap-4">
               <ModulFelt kursus={k.title} tool={k.tool} colorTool={colorTool} nr={m.nr} muted={!m.lessons.some((l) => l.ready)} className="aspect-[16/9] w-[132px] max-lg:w-[104px] shrink-0 rounded-[10px]" />
               <div className="min-w-0">
@@ -122,9 +128,20 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
                   </li>
                 );
               })}
-              {exam && <ExamRow slug={k.slug} e={exam} exams={exams} done={done} maxOpen={maxOpen} />}
+              {exam && <ExamRow slug={k.slug} e={exam} exams={exams} done={done} maxOpen={examMax} />}
             </ul>
-          </li>
+            </>
+          );
+          return label ? (
+            <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white">
+              <LaastSloer label={label} name={m.title} top className="h-full rounded-[10px] p-3">
+                {content}
+              </LaastSloer>
+            </li>
+          ) : (
+            <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white p-3">
+              {content}
+            </li>
           );
         })}
       </ol>
