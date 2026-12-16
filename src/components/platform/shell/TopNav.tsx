@@ -149,8 +149,8 @@ export function TopNav({ user, logo, preview, invite, initialSlim = false, initi
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false); // search field focused: results drop down under it
   const [bell, setBell] = useState(false);
-  // The guided tour no longer opens menus: it points at the buttons themselves (an empty notifications menu said
-  // nothing, audit 16 Dec problem 8).
+  // The guided tour opens the profile menu to show what is inside it (never the empty notifications menu).
+  useEffect(() => { const f = (e: Event) => setMe((e as CustomEvent<boolean>).detail); window.addEventListener("mf-tour-menu", f); return () => window.removeEventListener("mf-tour-menu", f); }, []);
 
   return (
     <header className="app-top sticky top-0 z-40 flex h-[72px] shrink-0 items-center gap-2 px-4 bg-pf-white text-[#141416] lg:px-6">
@@ -297,7 +297,7 @@ export function SideNav({ logo, level, admin = false, initialSlim = false }: { l
               );
             })}
             {sec.soon?.map((i) => (
-              <span key={i.href} tabIndex={0} aria-disabled="true" aria-label={format(tn.lockedAria, { label: t.app.nav[i.label] })} title={slim ? format(tn.lockedTitle, { label: t.app.nav[i.label] }) : undefined} className={`group relative flex h-11 cursor-default items-center gap-3 rounded-[10px] text-[14px] font-semibold text-pf-white/35 outline-none hover:bg-pf-white/[0.04] ${slim ? "justify-center" : "px-3"}`}>
+              <span key={i.href} data-tour={i.href} tabIndex={0} aria-disabled="true" aria-label={format(tn.lockedAria, { label: t.app.nav[i.label] })} title={slim ? format(tn.lockedTitle, { label: t.app.nav[i.label] }) : undefined} className={`group relative flex h-11 cursor-default items-center gap-3 rounded-[10px] text-[14px] font-semibold text-pf-white/35 outline-none hover:bg-pf-white/[0.04] ${slim ? "justify-center" : "px-3"}`}>
                 <i.Icon size={20} className="shrink-0" />
                 {/* Hover swaps the name for "Låst · kommer snart" (a tooltip outside would be cut off by the sidebar). */}
                 {!slim && <span className="flex-1"><span className="group-hover:hidden group-focus:hidden">{t.app.nav[i.label]}</span><span className="hidden text-pf-white/70 group-hover:inline group-focus:inline">{tn.lockedHover}</span></span>}

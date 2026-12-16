@@ -1,7 +1,7 @@
 "use client";
 
-// Sofia's guided tour (Marco 2026-12-16: "mange flere steps … anderledes for admin og medarbejder … 14 gode steps").
-// Two tours of 14 steps (src/lib/tour.ts): employees on the dashboard, owners/admins on the admin dashboard. It starts by
+// Sofia's guided tour (Marco 2026-12-16): one flow for everyone in his order (src/lib/tour.ts) — dashboard, top bar,
+// every sidebar page, every Indstillinger tab, Hjælp — with extra steps for company admins. It starts by
 // itself once (seen is stored per user in the database), and Hjælp › Kom i gang (?tur=1) starts it again.
 // Never moves on by itself: Næste, Tilbage and Luk on every step, Esc closes and the arrow keys move. Every step points at
 // a real element; one that is not visible (e.g. on a phone) is skipped. On phones the bubble is a sheet at the bottom
@@ -14,6 +14,7 @@ import { ArrowLeftIcon, ArrowRightIcon, XIcon } from "@phosphor-icons/react";
 import { markTourSeen } from "@/app/(learner)/tour-actions";
 import { useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n";
+import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { nextShown, onStepPage, parseSaved, pickTarget, selectorFor, shouldAutoStart, tourSteps, type SavedTour, type TourKind } from "@/lib/tour";
 
 const SAVED = "mf-tour";
@@ -32,6 +33,8 @@ function findVisible(target: string): HTMLElement | null {
     if (el.closest("[data-mf-tour]")) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) continue;
+    // The whole page (phones' fallback for sidebar steps) only counts once its content has loaded.
+    if (target === "side-indhold" && r.height < 320) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility === "hidden" || cs.display === "none") continue;
     return el;
@@ -62,7 +65,7 @@ export function Tour({ kind, seen, name, tool, lessonHref, personal = false }: {
   const search = useSearchParams().toString();
   const t = useT();
   const tt = t.app.tour;
-  const steps = useMemo(() => tourSteps(kind, { lessonHref }), [kind, lessonHref]);
+  const steps = useMemo(() => tourSteps(kind, { community: COMMUNITY_ENABLED, leaderboard: LEADERBOARD_ENABLED }), [kind]);
   const total = steps.length;
 
   const [state, setState] = useState<SavedTour | null>(null);
@@ -90,6 +93,7 @@ export function Tour({ kind, seen, name, tool, lessonHref, personal = false }: {
     save(s);
   }, [kind]);
   const close = useCallback(() => {
+    window.dispatchEvent(new CustomEvent("mf-tour-menu", { detail: false }));
     target.current = null;
     setBox(null);
     setState(null);
@@ -146,7 +150,10 @@ export function Tour({ kind, seen, name, tool, lessonHref, personal = false }: {
   // Open the step's page, then wait for its target; a target that never shows is skipped.
   useEffect(() => {
     if (!step) return;
+    window.dispatchEvent(new CustomEvent("mf-tour-menu", { detail: false }));
     if (!onPage) { router.push(step.href); return; }
+    // The profile step opens the profile menu to show what is in it.
+    if (step.menu) window.setTimeout(() => window.dispatchEvent(new CustomEvent("mf-tour-menu", { detail: true })), 60);
     const started = Date.now();
     let alive = true;
     const look = () => {
@@ -241,23 +248,30 @@ export function Tour({ kind, seen, name, tool, lessonHref, personal = false }: {
 
   const first = i === 0;
   const last = i === total - 1;
-  const group = kind === "admin" ? tt.admin : tt.employee;
-  const words = group[step.id as keyof typeof group] as { title: string; text: string };
+  const words = tt.steps[step.id];
   const vars = { name: name || tt.fallbackName, tool: tool || tt.toolFallback };
   const title = format(words.title, vars);
-  const text = step.id === "forYou" && personal ? tt.forYouPersonal : format(words.text, vars);
+  const text =
+    step.id === "forYou" && personal ? tt.forYouPersonal
+    : step.id === "navCommunity" && COMMUNITY_ENABLED ? tt.communityOpen
+    : step.id === "navLeaderboard" && LEADERBOARD_ENABLED ? tt.leaderboardOpen
+    : format(words.text, vars);
 
+  // The end: everyone starts lesson 1.1; admins can go to the invite form instead.
   const finish = () => {
     close();
-    if (kind === "admin") {
+    router.push(lessonHref);
+  };
+  const invite = () => {
+    close();
+    router.push("/konto?fane=teams");
+    const started = Date.now();
+    const focus = () => {
       const field = document.querySelector<HTMLElement>(`${selectorFor("inviter-form")} textarea`);
-      field?.scrollIntoView({ block: "center" });
-      field?.focus();
-    } else if (path !== new URL(lessonHref, "http://x").pathname) {
-      router.push(lessonHref);
-    } else {
-      document.querySelector<HTMLElement>("[data-pf-main] section[tabindex='-1']")?.focus();
-    }
+      if (field && field.getClientRects().length) { field.scrollIntoView({ block: "center" }); field.focus(); return; }
+      if (Date.now() - started < 8000) window.setTimeout(focus, 150);
+    };
+    focus();
   };
 
   // The highlight: the target plus a little air, kept inside the free part of the screen.
@@ -325,13 +339,14 @@ export function Tour({ kind, seen, name, tool, lessonHref, personal = false }: {
           </div>
           <p id="mf-tour-text" className="mt-2.5 text-[14.5px] leading-relaxed text-heading/80">{text}</p>
           <div aria-hidden className="mt-3.5 h-1 overflow-hidden rounded-full bg-heading/10"><span className="block h-full rounded-full bg-heading/60 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${((i + 1) / total) * 100}%` }} /></div>
-          <div className="mt-3.5 flex items-center gap-2">
+          <div className="mt-3.5 flex flex-wrap items-center gap-2">
             {first
               ? <button type="button" onClick={close} className={ghost}>{tt.later}</button>
               : <button type="button" onClick={() => move(-1)} className={ghost}><ArrowLeftIcon size={14} weight="bold" aria-hidden />{tt.back}</button>}
             <span className="flex-1" />
+            {last && kind === "admin" && <button type="button" data-tour-invite onClick={invite} className={ghost}>{tt.inviteTeam}</button>}
             {last
-              ? <button type="button" data-tour-next onClick={finish} data-ink className={`${btn} text-pf-white`} style={{ background: INK }}>{kind === "admin" ? tt.inviteTeam : tt.startLesson}<ArrowRightIcon size={14} weight="bold" aria-hidden /></button>
+              ? <button type="button" data-tour-next onClick={finish} data-ink className={`${btn} text-pf-white`} style={{ background: INK }}>{tt.startLesson}<ArrowRightIcon size={14} weight="bold" aria-hidden /></button>
               : <button type="button" data-tour-next onClick={() => move(1)} data-ink className={`${btn} text-pf-white`} style={{ background: INK }}>{first ? tt.showMe : tt.next}<ArrowRightIcon size={14} weight="bold" aria-hidden /></button>}
           </div>
         </div>

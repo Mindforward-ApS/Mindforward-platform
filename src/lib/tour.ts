@@ -1,5 +1,5 @@
-// Sofia's guided tour (Marco 2026-12-16: "mange flere steps … anderledes for admin og medarbejder … 14 gode steps"):
-// two tours of exactly 14 steps, one for employees and one for company owners/admins. Pure logic only (which tour,
+// Sofia's guided tour (Marco 2026-12-16): one flow for everyone in his order (dashboard, top bar, every sidebar page,
+// every Indstillinger tab, Hjælp); company owners/admins get a few extra steps. Pure logic only (which tour,
 // which steps, which target, when to start), so it can be unit-tested; the bubble itself is
 // src/components/platform/tour/Tour.tsx and the texts are t.app.tour.
 //
@@ -11,27 +11,38 @@ export type TourKind = "employee" | "admin";
 export type TourRole = "OWNER" | "ADMIN" | "LEARNER";
 export type TourOrgType = "BUSINESS" | "PERSONAL";
 
-/** Step ids double as the text keys in t.app.tour.employee / t.app.tour.admin. */
-export const EMPLOYEE_IDS = [
-  "welcome", "plan", "time", "forYou", "search", "ask", "notifications",
-  "course", "modules", "lesson", "lessonSteps", "tryIt", "achievements", "settings",
+/** Step ids double as the text keys in t.app.tour.steps. One flow for everyone (Marco 2026-12-16: "én tur, samme
+ *  rækkefølge"); admins get extra steps inside Abonnement and Teams & organisationer, and the Admin-dashboard item. */
+export const STEP_IDS = [
+  // A. Dashboard
+  "chat", "time", "plan", "streak", "tools", "forYou",
+  // B. Top bar
+  "search", "ask", "notifications", "profile",
+  // C. Sidebar, one page at a time
+  "navDashboard", "navCourses", "navPlaybook", "navCommunity", "navAchievements", "navLeaderboard", "navAdmin",
+  // C. Indstillinger, one step per tab (admin extras inside Abonnement and Teams)
+  "setKonto", "setLearning", "setLook", "setPrivacy",
+  "setSubscription", "licStatus", "licSeats", "licAdd", "licInvoices",
+  "setTeams", "teamInvite", "teamPending", "teamMembers", "teamDefault",
+  "setIntegrations",
+  // D. Hjælp
+  "help", "helpTour",
 ] as const;
-export const ADMIN_IDS = [
-  "welcome", "dashboard", "adoption", "team", "checklist", "report", "dpa",
-  "notifications", "tryIt", "help", "defaultCourse", "licences", "people", "invite",
-] as const;
-export type EmployeeStepId = (typeof EMPLOYEE_IDS)[number];
-export type AdminStepId = (typeof ADMIN_IDS)[number];
+export type StepId = (typeof STEP_IDS)[number];
+/** Steps only owners/admins of a company see. */
+export const ADMIN_ONLY: readonly StepId[] = ["navAdmin", "licStatus", "licSeats", "licAdd", "licInvoices", "teamInvite", "teamPending", "teamMembers", "teamDefault"];
 
-export interface TourStep<Id extends string = string> {
-  id: Id;
+export interface TourStep {
+  id: StepId;
   /** Where the step lives: a pathname, optionally with the query the page needs (e.g. the Teams tab). */
   href: string;
   /** data-tour values, best first. The first one that is visible is highlighted (fallbacks for phones). */
   targets: readonly string[];
+  /** Open the profile menu while this step is shown. */
+  menu?: boolean;
 }
 
-/** Which tour a person gets: owners and admins of a company get the admin tour; everyone else the employee tour. */
+/** Which tour a person gets: owners and admins of a company get the admin version; everyone else the employee one. */
 export function tourKind(orgType: TourOrgType | null | undefined, role: TourRole | null | undefined): TourKind {
   return orgType === "BUSINESS" && (role === "OWNER" || role === "ADMIN") ? "admin" : "employee";
 }
@@ -44,52 +55,53 @@ export function firstLessonHref(tool: string | null | undefined): string {
   return `/forloeb/${tool || "forstaa-ai"}/1-1`;
 }
 
-const TEAMS = "/konto?fane=teams";
+const tab = (k: string) => `/konto?fane=${k}`;
+// On phones the sidebar is hidden: a sidebar step then highlights the page it opened instead.
+const PAGE = "side-indhold";
 
-/** The 14 steps of a tour. Phones: the sidebar is hidden, so menu items fall back to the menu button or the profile. */
-export function tourSteps(kind: "employee", opts: { lessonHref: string }): TourStep<EmployeeStepId>[];
-export function tourSteps(kind: "admin", opts?: { lessonHref?: string }): TourStep<AdminStepId>[];
-export function tourSteps(kind: TourKind, opts?: { lessonHref?: string }): TourStep[];
-export function tourSteps(kind: TourKind, opts: { lessonHref?: string } = {}): TourStep[] {
-  if (kind === "admin") {
-    const A = LANDING.admin;
-    const steps: Record<AdminStepId, TourStep<AdminStepId>> = {
-      welcome: { id: "welcome", href: A, targets: ["admin-titel"] },
-      dashboard: { id: "dashboard", href: A, targets: ["admin-faner"] },
-      adoption: { id: "adoption", href: A, targets: ["admin-tal"] },
-      team: { id: "team", href: A, targets: ["admin-hold"] },
-      checklist: { id: "checklist", href: A, targets: ["admin-tjekliste"] },
-      report: { id: "report", href: A, targets: ["admin-fane-rapport"] },
-      dpa: { id: "dpa", href: A, targets: ["admin-dpa"] },
-      notifications: { id: "notifications", href: A, targets: ["notif"] },
-      tryIt: { id: "tryIt", href: A, targets: ["/forloeb", "admin-tjek-proev"] },
-      help: { id: "help", href: A, targets: ["/hjaelp", "menu-knap"] },
-      defaultCourse: { id: "defaultCourse", href: TEAMS, targets: ["standardforloeb"] },
-      licences: { id: "licences", href: TEAMS, targets: ["ind-abonnement", "invite-licenser"] },
-      people: { id: "people", href: TEAMS, targets: ["ventende"] },
-      invite: { id: "invite", href: TEAMS, targets: ["inviter-form"] },
-    };
-    return ADMIN_IDS.map((id) => steps[id]);
-  }
-  const H = LANDING.employee;
-  const lesson = opts.lessonHref ?? firstLessonHref(null);
-  const steps: Record<EmployeeStepId, TourStep<EmployeeStepId>> = {
-    welcome: { id: "welcome", href: H, targets: ["miwa-kort"] },
-    plan: { id: "plan", href: H, targets: ["mine-kurser"] },
-    time: { id: "time", href: H, targets: ["laeringstid"] },
-    forYou: { id: "forYou", href: H, targets: ["til-dig"] },
-    search: { id: "search", href: H, targets: ["soeg-aaben"] },
-    ask: { id: "ask", href: H, targets: ["miwa"] },
-    notifications: { id: "notifications", href: H, targets: ["notif"] },
-    course: { id: "course", href: "/forloeb", targets: ["ku-fortsaet"] },
-    modules: { id: "modules", href: "/forloeb", targets: ["ku-alle"] },
-    lesson: { id: "lesson", href: lesson, targets: ["lektion-titel", "lektion-sti"] },
-    lessonSteps: { id: "lessonSteps", href: lesson, targets: ["lektion-trin"] },
-    tryIt: { id: "tryIt", href: lesson, targets: ["lektion-trin-try"] },
-    achievements: { id: "achievements", href: lesson, targets: ["/praestationer", "menu-knap"] },
-    settings: { id: "settings", href: lesson, targets: ["/konto", "menu-knap"] },
+/** The tour's steps in Marco's order. `community`/`leaderboard`: whether those pages are open yet (locked items stay on
+ *  the page before and point at the locked item in the sidebar). */
+export function tourSteps(kind: TourKind, opts: { community?: boolean; leaderboard?: boolean } = {}): TourStep[] {
+  const H = "/hjem";
+  const community = opts.community ? "/community" : "/playbook";
+  const leaderboard = opts.leaderboard ? "/leaderboard" : "/praestationer";
+  const all: Record<StepId, Omit<TourStep, "id">> = {
+    chat: { href: H, targets: ["sofia-chat", "miwa-kort"] },
+    time: { href: H, targets: ["laeringstid"] },
+    plan: { href: H, targets: ["mine-kurser"] },
+    streak: { href: H, targets: ["streak"] },
+    tools: { href: H, targets: ["vaerktoejer"] },
+    forYou: { href: H, targets: ["til-dig"] },
+    search: { href: H, targets: ["soeg-aaben"] },
+    ask: { href: H, targets: ["miwa"] },
+    notifications: { href: H, targets: ["notif"] },
+    profile: { href: H, targets: ["profil-menu"], menu: true },
+    navDashboard: { href: H, targets: ["/hjem", PAGE] },
+    navCourses: { href: "/forloeb", targets: ["/forloeb", PAGE] },
+    navPlaybook: { href: "/playbook", targets: ["/playbook", PAGE] },
+    navCommunity: { href: community, targets: opts.community ? ["/community", PAGE] : ["/community"] },
+    navAchievements: { href: "/praestationer", targets: ["/praestationer", PAGE] },
+    navLeaderboard: { href: leaderboard, targets: opts.leaderboard ? ["/leaderboard", PAGE] : ["/leaderboard"] },
+    navAdmin: { href: "/virksomhed", targets: ["/virksomhed", PAGE] },
+    setKonto: { href: tab("konto"), targets: ["ind-konto"] },
+    setLearning: { href: tab("laering"), targets: ["ind-laering"] },
+    setLook: { href: tab("udseende"), targets: ["ind-udseende"] },
+    setPrivacy: { href: tab("privatliv"), targets: ["ind-privatliv"] },
+    setSubscription: { href: tab("abonnement"), targets: ["ind-abonnement"] },
+    licStatus: { href: tab("abonnement"), targets: ["lic-status"] },
+    licSeats: { href: tab("abonnement"), targets: ["lic-licenser"] },
+    licAdd: { href: tab("abonnement"), targets: ["lic-tilfoej"] },
+    licInvoices: { href: tab("abonnement"), targets: ["lic-fakturaer"] },
+    setTeams: { href: tab("teams"), targets: ["ind-teams"] },
+    teamInvite: { href: tab("teams"), targets: ["inviter-form"] },
+    teamPending: { href: tab("teams"), targets: ["ventende"] },
+    teamMembers: { href: tab("teams"), targets: ["medarbejdere"] },
+    teamDefault: { href: tab("teams"), targets: ["standardforloeb"] },
+    setIntegrations: { href: tab("integrationer"), targets: ["ind-integrationer"] },
+    help: { href: "/hjaelp", targets: ["hjaelp-side", PAGE] },
+    helpTour: { href: "/hjaelp", targets: ["hjaelp-tur", "hjaelp-side", PAGE] },
   };
-  return EMPLOYEE_IDS.map((id) => steps[id]);
+  return STEP_IDS.filter((id) => kind === "admin" || !ADMIN_ONLY.includes(id)).map((id) => ({ id, ...all[id] }));
 }
 
 /** CSS selector for a target. */
@@ -115,7 +127,7 @@ export function pickTarget(targets: readonly string[], visible: (target: string)
  * null = nothing left in that direction.
  */
 export function nextShown(
-  steps: readonly TourStep[],
+  steps: readonly Pick<TourStep, "href" | "targets" | "menu">[],
   from: number,
   dir: 1 | -1,
   here: { pathname: string; search: string },
@@ -124,7 +136,8 @@ export function nextShown(
   for (let i = from + dir; i >= 0 && i < steps.length; i += dir) {
     const s = steps[i]!;
     if (!onStepPage(s, here.pathname, here.search)) return i;
-    if (pickTarget(s.targets, visible)) return i;
+    // A step that opens a menu first cannot be checked before it is shown.
+    if (s.menu || pickTarget(s.targets, visible)) return i;
   }
   return null;
 }

@@ -148,7 +148,7 @@ export function SofiaKort({ k, name = "" }: { k: SofiaKontekst; name?: string })
             {ts.suggest.map((s) => <button key={s} type="button" onClick={() => ask(s)} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-1.5 text-left text-[13px] font-medium text-heading shadow-[0_4px_14px_-6px_rgba(20,20,22,.18)] hover:bg-[#f7f7f8] max-lg:min-h-11 max-lg:text-[15px]">{s}</button>)}
           </div>
         )}
-        <form onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex h-[42px] items-center gap-2 rounded-[10px] border border-[#e6e6e9] bg-[#f7f7f8] pl-1.5 pr-1.5 focus-within:border-[#141416]/30 max-lg:h-12">
+        <form data-tour="sofia-chat" onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex h-[42px] items-center gap-2 rounded-[10px] border border-[#e6e6e9] bg-[#f7f7f8] pl-1.5 pr-1.5 focus-within:border-[#141416]/30 max-lg:h-12">
           <button type="button" onClick={() => setIdeas((o) => !o)} aria-expanded={ideas} aria-label={ts.ideas} className="grid size-7 shrink-0 place-items-center rounded-[4px] bg-[#141416] text-white transition hover:bg-[#2a2a2e]"><PlusIcon size={14} weight="bold" className={`transition-transform ${ideas ? "rotate-45" : ""}`} /></button>
           <label htmlFor="sofia-kort" className="sr-only">{ts.inputLabel}</label>
           <input id="sofia-kort" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={ts.placeholder} className="min-w-0 flex-1 bg-transparent px-1 text-[13px] text-heading outline-none placeholder:text-heading/45 max-lg:text-[16px]" />

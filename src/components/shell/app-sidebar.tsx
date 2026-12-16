@@ -142,7 +142,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
           <Top />
         </Suspense>
         <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 lg:px-8">
-          <div data-pf-page className="pt-2 pb-6">
+          <div data-pf-page data-tour="side-indhold" className="pt-2 pb-6">
             {children}
           </div>
         </div>

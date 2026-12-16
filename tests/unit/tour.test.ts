@@ -2,18 +2,16 @@ import { describe, expect, it } from "vitest";
 import { daApp } from "@/lib/i18n/da-app";
 import { enApp } from "@/lib/i18n/en-app";
 import {
-  ADMIN_IDS, EMPLOYEE_IDS, LANDING, SEEN_COLUMN, firstLessonHref, nextShown, onStepPage, parseSaved, pickTarget,
+  ADMIN_ONLY, LANDING, SEEN_COLUMN, STEP_IDS, firstLessonHref, nextShown, onStepPage, parseSaved, pickTarget,
   shouldAutoStart, tourKind, tourSteps,
 } from "@/lib/tour";
 
-const lessonHref = "/forloeb/chatgpt/1-1";
-
 describe("tour: role → tour", () => {
-  it("gives company owners and admins the admin tour", () => {
+  it("gives company owners and admins the admin version", () => {
     expect(tourKind("BUSINESS", "OWNER")).toBe("admin");
     expect(tourKind("BUSINESS", "ADMIN")).toBe("admin");
   });
-  it("gives employees and personal accounts the employee tour", () => {
+  it("gives employees and personal accounts the employee version", () => {
     expect(tourKind("BUSINESS", "LEARNER")).toBe("employee");
     expect(tourKind("PERSONAL", "OWNER")).toBe("employee");
     expect(tourKind(null, null)).toBe("employee");
@@ -23,43 +21,58 @@ describe("tour: role → tour", () => {
   });
 });
 
-describe("tour: steps", () => {
-  const employee = tourSteps("employee", { lessonHref });
+describe("tour: one flow in Marco's order", () => {
+  const employee = tourSteps("employee");
   const admin = tourSteps("admin");
 
-  it("has exactly 14 steps in each tour", () => {
-    expect(employee).toHaveLength(14);
-    expect(admin).toHaveLength(14);
-    expect(employee.map((s) => s.id)).toEqual([...EMPLOYEE_IDS]);
-    expect(admin.map((s) => s.id)).toEqual([...ADMIN_IDS]);
+  it("is the same flow for everyone; admins only get extra steps", () => {
+    expect(admin.map((s) => s.id)).toEqual([...STEP_IDS]);
+    expect(employee.map((s) => s.id)).toEqual(STEP_IDS.filter((id) => !ADMIN_ONLY.includes(id)));
+    expect(employee).toHaveLength(25);
+    expect(admin).toHaveLength(34);
   });
 
-  it("starts each tour on the page the role lands on", () => {
-    expect(employee[0]!.href).toBe("/hjem");
-    expect(admin[0]!.href).toBe("/virksomhed");
+  it("keeps the admin extras inside Abonnement, Teams & organisationer and the Admin-dashboard item", () => {
+    const at = (id: string) => admin.find((s) => s.id === id)!.href;
+    for (const id of ["licStatus", "licSeats", "licAdd", "licInvoices"]) expect(at(id)).toBe("/konto?fane=abonnement");
+    for (const id of ["teamInvite", "teamPending", "teamMembers", "teamDefault"]) expect(at(id)).toBe("/konto?fane=teams");
+    expect(at("navAdmin")).toBe("/virksomhed");
   });
 
-  it("gives every step at least one target", () => {
-    for (const s of [...employee, ...admin]) expect(s.targets.length, s.id).toBeGreaterThan(0);
+  it("goes dashboard → top bar → sidebar pages → every settings tab → Hjælp", () => {
+    const ids = employee.map((s) => s.id);
+    expect(ids.slice(0, 6)).toEqual(["chat", "time", "plan", "streak", "tools", "forYou"]);
+    expect(ids.slice(6, 10)).toEqual(["search", "ask", "notifications", "profile"]);
+    expect(ids.slice(-2)).toEqual(["help", "helpTour"]);
+    const tabs = employee.filter((s) => s.href.startsWith("/konto?fane=")).map((s) => new URL(s.href, "http://x").searchParams.get("fane"));
+    expect([...new Set(tabs)]).toEqual(["konto", "laering", "udseende", "privatliv", "abonnement", "teams", "integrationer"]);
+    expect(employee.at(-1)!.href).toBe("/hjaelp");
   });
 
-  it("groups steps per page (few page changes, never back to a page it left)", () => {
-    const pages = (steps: { href: string }[]) => steps.map((s) => s.href).filter((h, n, a) => n === 0 || a[n - 1] !== h);
-    expect(pages(employee)).toEqual(["/hjem", "/forloeb", lessonHref]);
-    expect(pages(admin)).toEqual(["/virksomhed", "/konto?fane=teams"]);
+  it("opens the profile menu on the profile step only", () => {
+    expect(employee.filter((s) => s.menu).map((s) => s.id)).toEqual(["profile"]);
   });
 
-  it("ends the employee tour in lesson 1.1 and the admin tour at the invite form", () => {
-    expect(employee.at(-1)!.href).toBe(lessonHref);
-    expect(admin.at(-1)!.targets).toContain("inviter-form");
+  it("points at the locked sidebar item while Community and Leaderboard are closed, and opens them when they are", () => {
+    const closed = tourSteps("employee", { community: false, leaderboard: false });
+    expect(closed.find((s) => s.id === "navCommunity")).toMatchObject({ href: "/playbook", targets: ["/community"] });
+    expect(closed.find((s) => s.id === "navLeaderboard")).toMatchObject({ href: "/praestationer", targets: ["/leaderboard"] });
+    const open = tourSteps("employee", { community: true, leaderboard: true });
+    expect(open.find((s) => s.id === "navCommunity")!.href).toBe("/community");
+    expect(open.find((s) => s.id === "navLeaderboard")!.href).toBe("/leaderboard");
   });
 
-  it("never points at removed or locked places (sandbox, Playbook, streak, badges)", () => {
-    const all = [...employee, ...admin].flatMap((s) => [s.href, ...s.targets]).join(" ");
-    for (const gone of ["sandkasse", "playbook", "pb-", "streak", "badges", "leaderboard", "community"]) expect(all).not.toContain(gone);
+  it("gives every step a target, and sidebar pages a page fallback for phones", () => {
+    for (const s of admin) expect(s.targets.length, s.id).toBeGreaterThan(0);
+    for (const id of ["navDashboard", "navCourses", "navPlaybook", "navAchievements", "navAdmin"]) expect(admin.find((s) => s.id === id)!.targets).toContain("side-indhold");
   });
 
-  it("uses lesson 1.1 of the chosen tool (or Forstå AI without one)", () => {
+  it("never points at removed places (sandbox)", () => {
+    const all = admin.flatMap((s) => [s.href, ...s.targets]).join(" ");
+    expect(all).not.toContain("sandkasse");
+  });
+
+  it("ends in lesson 1.1 of the chosen tool (or Forstå AI without one)", () => {
     expect(firstLessonHref("claude")).toBe("/forloeb/claude/1-1");
     expect(firstLessonHref(null)).toBe("/forloeb/forstaa-ai/1-1");
   });
@@ -76,30 +89,41 @@ describe("tour: page and target resolution", () => {
   });
 
   it("picks the first visible target (phone fallbacks)", () => {
-    expect(pickTarget(["/konto", "menu-knap"], (t) => t === "menu-knap")).toBe("menu-knap");
-    expect(pickTarget(["/konto", "menu-knap"], () => true)).toBe("/konto");
+    expect(pickTarget(["/forloeb", "side-indhold"], (t) => t === "side-indhold")).toBe("side-indhold");
+    expect(pickTarget(["/forloeb", "side-indhold"], () => true)).toBe("/forloeb");
     expect(pickTarget(["/konto"], () => false)).toBeNull();
   });
 
-  it("skips steps on this page whose target is missing (e.g. search and learning time on a phone)", () => {
-    const steps = tourSteps("employee", { lessonHref });
-    const phone = (t: string) => !["laeringstid", "soeg-aaben"].includes(t);
+  it("skips steps on this page whose target is missing (e.g. learning time, streak and search on a phone)", () => {
+    const steps = tourSteps("employee");
+    const phone = (t: string) => !["laeringstid", "streak", "soeg-aaben"].includes(t);
     const here = { pathname: "/hjem", search: "" };
-    expect(nextShown(steps, 1, 1, here, phone)).toBe(3); // plan → (time skipped) → forYou
-    expect(nextShown(steps, 3, 1, here, phone)).toBe(5); // forYou → (search skipped) → ask
-    expect(nextShown(steps, 5, -1, here, phone)).toBe(3); // back: ask → forYou
+    expect(nextShown(steps, 0, 1, here, phone)).toBe(2); // chat → (time) → plan
+    expect(nextShown(steps, 2, 1, here, phone)).toBe(4); // plan → (streak) → tools
+    expect(nextShown(steps, 5, 1, here, phone)).toBe(7); // forYou → (search) → ask
+    expect(nextShown(steps, 7, -1, here, phone)).toBe(5); // back: ask → forYou
   });
 
-  it("returns a step on another page without checking it (it is checked after the page opens)", () => {
-    const steps = tourSteps("employee", { lessonHref });
-    expect(nextShown(steps, 6, 1, { pathname: "/hjem", search: "" }, () => true)).toBe(7);
-    expect(nextShown(steps, 6, 1, { pathname: "/hjem", search: "" }, () => false)).toBe(7);
+  it("never skips the profile step, whose menu only opens when the step is shown", () => {
+    const steps = tourSteps("employee");
+    const closed = (t: string) => t !== "profil-menu";
+    expect(nextShown(steps, 8, 1, { pathname: "/hjem", search: "" }, closed)).toBe(9);
+  });
+
+  it("skips the employee's missing Abonnement tab and locked items without a page change", () => {
+    const steps = tourSteps("employee");
+    const i = steps.findIndex((s) => s.id === "setSubscription");
+    const noTab = (t: string) => t !== "ind-abonnement";
+    // On the Privatliv tab: the next step is on another tab (another URL), so it is returned and checked after it opens.
+    expect(nextShown(steps, i - 1, 1, { pathname: "/konto", search: "fane=privatliv" }, noTab)).toBe(i);
+    // Already on the Abonnement tab but no such tab: skipped right away.
+    expect(nextShown(steps, i - 1, 1, { pathname: "/konto", search: "fane=abonnement" }, noTab)).toBe(i + 1);
   });
 
   it("returns null at either end", () => {
     const steps = tourSteps("admin");
-    expect(nextShown(steps, 13, 1, { pathname: "/konto", search: "fane=teams" }, () => true)).toBeNull();
-    expect(nextShown(steps, 0, -1, { pathname: "/virksomhed", search: "" }, () => true)).toBeNull();
+    expect(nextShown(steps, steps.length - 1, 1, { pathname: "/hjaelp", search: "" }, () => true)).toBeNull();
+    expect(nextShown(steps, 0, -1, { pathname: "/hjem", search: "" }, () => true)).toBeNull();
   });
 });
 
@@ -115,51 +139,44 @@ describe("tour: when it starts and what is remembered", () => {
     expect(shouldAutoStart({ kind: "employee", seen: true, pathname: "/hjaelp", restart: true, resuming: false })).toBe(true);
   });
 
-  it("stores seen per tour in its own column", () => {
+  it("stores seen per version in its own column", () => {
     expect(SEEN_COLUMN).toEqual({ employee: "tourEmployeeSeenAt", admin: "tourAdminSeenAt" });
   });
 
-  it("only resumes a saved step of the same tour", () => {
-    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10, dir: 1 }), "admin", 14)).toEqual({ kind: "admin", i: 10, dir: 1 });
-    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10, dir: -1 }), "admin", 14)?.dir).toBe(-1);
-    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10 }), "employee", 14)).toBeNull();
-    expect(parseSaved(JSON.stringify({ kind: "admin", i: 14 }), "admin", 14)).toBeNull();
-    expect(parseSaved("not json", "admin", 14)).toBeNull();
-    expect(parseSaved(null, "admin", 14)).toBeNull();
+  it("only resumes a saved step of the same version", () => {
+    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10, dir: 1 }), "admin", 34)).toEqual({ kind: "admin", i: 10, dir: 1 });
+    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10, dir: -1 }), "admin", 34)?.dir).toBe(-1);
+    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10 }), "employee", 25)).toBeNull();
+    expect(parseSaved(JSON.stringify({ kind: "admin", i: 34 }), "admin", 34)).toBeNull();
+    expect(parseSaved("not json", "admin", 34)).toBeNull();
+    expect(parseSaved(null, "admin", 34)).toBeNull();
   });
 });
 
 describe("tour: texts", () => {
-  type Tour = { employee: Record<string, { title: string; text: string }>; admin: Record<string, { title: string; text: string }> };
-  const texts = (m: { tour: Tour }) => [...Object.values(m.tour.employee), ...Object.values(m.tour.admin)];
+  type Words = Record<string, { title: string; text: string }>;
+  const all = (m: { tour: { steps: Words } }) => Object.values(m.tour.steps);
 
   it("has a text for every step in Danish and English", () => {
-    for (const m of [daApp, enApp]) {
-      expect(Object.keys(m.tour.employee)).toEqual([...EMPLOYEE_IDS]);
-      expect(Object.keys(m.tour.admin)).toEqual([...ADMIN_IDS]);
-    }
+    for (const m of [daApp, enApp]) expect(Object.keys(m.tour.steps)).toEqual([...STEP_IDS]);
   });
 
   it("keeps bubbles short and calm: at most two sentences, no exclamation marks", () => {
-    for (const m of [daApp, enApp]) {
-      for (const { title, text } of texts(m)) {
+    for (const m of [daApp, enApp] as { tour: { steps: Words } }[]) {
+      for (const { title, text } of all(m)) {
         expect(`${title} ${text}`).not.toMatch(/!/);
         expect(text.split(/(?<=\.)\s+/).length, text).toBeLessThanOrEqual(2);
       }
     }
   });
 
-  it("never says kurser, XP, streak, badges, sandbox or Playbook", () => {
-    const all = texts(daApp).map((x) => `${x.title} ${x.text}`).join(" ").toLowerCase();
-    for (const word of ["kursus", "kurser", "xp", "niveau", "streak", "badge", "øvemiljø", "sandkasse", "playbook", "eksamen"]) expect(all).not.toContain(word);
+  it("never says kurser, XP, levels, badges or sandbox", () => {
+    const words = all(daApp as { tour: { steps: Words } }).map((x) => `${x.title} ${x.text}`).join(" ").toLowerCase();
+    for (const word of ["kursus", "kurser", "xp", "niveau", "badge", "øvemiljø", "sandkasse"]) expect(words).not.toContain(word);
   });
 
-  it("has Sofia introduce herself only once per tour", () => {
-    for (const m of [daApp]) {
-      const intro = (group: Record<string, { title: string; text: string }>) => Object.values(group).filter((x) => /jeg er sofia|jeg hedder sofia/i.test(`${x.title} ${x.text}`)).length;
-      expect(intro(m.tour.admin)).toBe(1);
-      // The employee meets Sofia on the dashboard card ("Jeg er Sofia …"), so the tour does not say it again.
-      expect(intro(m.tour.employee)).toBe(0);
-    }
+  it("does not have Sofia introduce herself again (the dashboard card already does)", () => {
+    const words = all(daApp as { tour: { steps: Words } }).map((x) => `${x.title} ${x.text}`).join(" ");
+    expect(words).not.toMatch(/jeg er sofia|jeg hedder sofia/i);
   });
 });

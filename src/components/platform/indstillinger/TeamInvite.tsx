@@ -181,7 +181,7 @@ function MembersCard({ members }: { members: TeamInviteView["members"] }) {
     return members.filter((m) => (!role || m.role === role) && (!needle || m.name.toLowerCase().includes(needle) || m.email.toLowerCase().includes(needle)));
   }, [members, q, role]);
   return (
-    <section className={`${CARD} px-5 py-4`} data-testid="team-members">
+    <section className={`${CARD} px-5 py-4`} data-testid="team-members" data-tour="medarbejdere">
       <Head title={t.membersTitle} aside={<span className={PILL}>{format(t.membersCount, { n: members.length })}</span>} />
       <div className="mt-3 flex gap-2 max-sm:flex-col">
         <label className="min-w-0 flex-1">
