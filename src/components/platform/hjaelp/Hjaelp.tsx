@@ -122,7 +122,7 @@ export function Hjaelp({ initialQuery, employee = false, billing = false }: { ar
             })}
           </div>
         </div>
-        <Image src="/img/sofia-avatar.webp" alt="Sofia" width={192} height={192} priority className="absolute top-1/2 right-[5%] size-[120px] -translate-y-1/2 rounded-full object-cover ring-4 ring-pf-white/15 drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
+        <Image src="/img/sofia-avatar.webp" alt="Sofia" width={192} height={192} priority className="absolute top-1/2 right-[3%] size-24 -translate-y-1/2 rounded-full object-cover ring-4 ring-pf-white/15 drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
       </section>
 
       {/* Guides, questions, support */}
