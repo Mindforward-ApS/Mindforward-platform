@@ -14,23 +14,20 @@ export type TourOrgType = "BUSINESS" | "PERSONAL";
 /** Step ids double as the text keys in t.app.tour.steps. One flow for everyone (Marco 2026-12-16: "én tur, samme
  *  rækkefølge"); admins get extra steps inside Abonnement and Teams & organisationer, and the Admin-dashboard item. */
 export const STEP_IDS = [
-  // A. Dashboard
+  // A. Dashboard: the only place single elements are outlined
   "chat", "time", "plan", "streak", "tools", "forYou",
   // B. Top bar
   "search", "ask", "notifications", "profile",
-  // C. Sidebar, one page at a time
-  "navDashboard", "navCourses", "navPlaybook", "navCommunity", "navAchievements", "navLeaderboard", "navAdmin",
-  // C. Indstillinger, one step per tab (admin extras inside Abonnement and Teams)
-  "setKonto", "setLearning", "setLook", "setPrivacy",
-  "setSubscription", "licStatus", "licSeats", "licAdd", "licInvoices",
-  "setTeams", "teamInvite", "teamPending", "teamMembers", "teamDefault",
-  "setIntegrations",
+  // C. Sidebar: one step per page, the whole page highlighted (Marco 2026-12-16: "langt færre trin")
+  "navCourses", "navPlaybook", "navCommunity", "navAchievements", "navLeaderboard", "navAdmin", "settings",
+  // Admin extras: the whole Abonnement tab and the whole Teams & organisationer tab
+  "subscription", "teams",
   // D. Hjælp
-  "help", "helpTour",
+  "help",
 ] as const;
 export type StepId = (typeof STEP_IDS)[number];
 /** Steps only owners/admins of a company see. */
-export const ADMIN_ONLY: readonly StepId[] = ["navAdmin", "licStatus", "licSeats", "licAdd", "licInvoices", "teamInvite", "teamPending", "teamMembers", "teamDefault"];
+export const ADMIN_ONLY: readonly StepId[] = ["navAdmin", "subscription", "teams"];
 
 export interface TourStep {
   id: StepId;
@@ -56,7 +53,7 @@ export function firstLessonHref(tool: string | null | undefined): string {
 }
 
 const tab = (k: string) => `/konto?fane=${k}`;
-// On phones the sidebar is hidden: a sidebar step then highlights the page it opened instead.
+// The whole page (the content area next to the sidebar).
 const PAGE = "side-indhold";
 
 /** The tour's steps in Marco's order. `community`/`leaderboard`: whether those pages are open yet (locked items stay on
@@ -76,31 +73,19 @@ export function tourSteps(kind: TourKind, opts: { community?: boolean; leaderboa
     ask: { href: H, targets: ["miwa"] },
     notifications: { href: H, targets: ["notif"] },
     profile: { href: H, targets: ["profil-menu"], menu: true },
-    navDashboard: { href: H, targets: ["/hjem", PAGE] },
-    navCourses: { href: "/forloeb", targets: ["/forloeb", PAGE] },
-    navPlaybook: { href: "/playbook", targets: ["/playbook", PAGE] },
-    navCommunity: { href: community, targets: opts.community ? ["/community", PAGE] : ["/community"] },
-    navAchievements: { href: "/praestationer", targets: ["/praestationer", PAGE] },
-    navLeaderboard: { href: leaderboard, targets: opts.leaderboard ? ["/leaderboard", PAGE] : ["/leaderboard"] },
-    navAdmin: { href: "/virksomhed", targets: ["/virksomhed", PAGE] },
-    setKonto: { href: tab("konto"), targets: ["ind-konto"] },
-    setLearning: { href: tab("laering"), targets: ["ind-laering"] },
-    setLook: { href: tab("udseende"), targets: ["ind-udseende"] },
-    setPrivacy: { href: tab("privatliv"), targets: ["ind-privatliv"] },
-    setSubscription: { href: tab("abonnement"), targets: ["ind-abonnement"] },
-    licStatus: { href: tab("abonnement"), targets: ["lic-status"] },
-    licSeats: { href: tab("abonnement"), targets: ["lic-licenser"] },
-    licAdd: { href: tab("abonnement"), targets: ["lic-tilfoej"] },
-    licInvoices: { href: tab("abonnement"), targets: ["lic-fakturaer"] },
-    setTeams: { href: tab("teams"), targets: ["ind-teams"] },
-    teamInvite: { href: tab("teams"), targets: ["inviter-form"] },
-    teamPending: { href: tab("teams"), targets: ["ventende"] },
-    teamMembers: { href: tab("teams"), targets: ["medarbejdere"] },
-    teamDefault: { href: tab("teams"), targets: ["standardforloeb"] },
-    setIntegrations: { href: tab("integrationer"), targets: ["ind-integrationer"] },
-    help: { href: "/hjaelp", targets: ["hjaelp-side", PAGE] },
-    helpTour: { href: "/hjaelp", targets: ["hjaelp-tur", "hjaelp-side", PAGE] },
+    navCourses: { href: "/forloeb", targets: [PAGE] },
+    navPlaybook: { href: "/playbook", targets: [PAGE] },
+    // Locked pages do not exist yet: the step points at the locked item in the sidebar instead.
+    navCommunity: { href: community, targets: opts.community ? [PAGE] : ["/community"] },
+    navAchievements: { href: "/praestationer", targets: [PAGE] },
+    navLeaderboard: { href: leaderboard, targets: opts.leaderboard ? [PAGE] : ["/leaderboard"] },
+    navAdmin: { href: "/virksomhed", targets: [PAGE] },
+    settings: { href: "/konto", targets: [PAGE] },
+    subscription: { href: tab("abonnement"), targets: ["ind-indhold", PAGE] },
+    teams: { href: tab("teams"), targets: ["ind-indhold", PAGE] },
+    help: { href: "/hjaelp", targets: [PAGE] },
   };
+
   return STEP_IDS.filter((id) => kind === "admin" || !ADMIN_ONLY.includes(id)).map((id) => ({ id, ...all[id] }));
 }
 

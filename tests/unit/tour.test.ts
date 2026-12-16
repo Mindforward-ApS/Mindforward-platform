@@ -21,55 +21,53 @@ describe("tour: role → tour", () => {
   });
 });
 
-describe("tour: one flow in Marco's order", () => {
+describe("tour: one short flow in Marco's order", () => {
   const employee = tourSteps("employee");
   const admin = tourSteps("admin");
 
-  it("is the same flow for everyone; admins only get extra steps", () => {
+  it("is the same flow for everyone; admins only get three extra steps", () => {
     expect(admin.map((s) => s.id)).toEqual([...STEP_IDS]);
     expect(employee.map((s) => s.id)).toEqual(STEP_IDS.filter((id) => !ADMIN_ONLY.includes(id)));
-    expect(employee).toHaveLength(25);
-    expect(admin).toHaveLength(34);
+    expect(employee).toHaveLength(17);
+    expect(admin).toHaveLength(20);
+    expect([...ADMIN_ONLY]).toEqual(["navAdmin", "subscription", "teams"]);
   });
 
-  it("keeps the admin extras inside Abonnement, Teams & organisationer and the Admin-dashboard item", () => {
-    const at = (id: string) => admin.find((s) => s.id === id)!.href;
-    for (const id of ["licStatus", "licSeats", "licAdd", "licInvoices"]) expect(at(id)).toBe("/konto?fane=abonnement");
-    for (const id of ["teamInvite", "teamPending", "teamMembers", "teamDefault"]) expect(at(id)).toBe("/konto?fane=teams");
-    expect(at("navAdmin")).toBe("/virksomhed");
-  });
-
-  it("goes dashboard → top bar → sidebar pages → every settings tab → Hjælp", () => {
+  it("outlines single elements only on the dashboard and the top bar", () => {
     const ids = employee.map((s) => s.id);
     expect(ids.slice(0, 6)).toEqual(["chat", "time", "plan", "streak", "tools", "forYou"]);
     expect(ids.slice(6, 10)).toEqual(["search", "ask", "notifications", "profile"]);
-    expect(ids.slice(-2)).toEqual(["help", "helpTour"]);
-    const tabs = employee.filter((s) => s.href.startsWith("/konto?fane=")).map((s) => new URL(s.href, "http://x").searchParams.get("fane"));
-    expect([...new Set(tabs)]).toEqual(["konto", "laering", "udseende", "privatliv", "abonnement", "teams", "integrationer"]);
-    expect(employee.at(-1)!.href).toBe("/hjaelp");
+    for (const s of employee.slice(0, 10)) expect(s.href).toBe("/hjem");
+  });
+
+  it("highlights the whole page on every other open page, one step each", () => {
+    const pages = admin.slice(10).filter((s) => !["navCommunity", "navLeaderboard"].includes(s.id));
+    for (const s of pages) expect(s.targets.at(-1), s.id).toBe("side-indhold");
+    const hrefs = pages.map((s) => s.href);
+    expect(hrefs).toEqual(["/forloeb", "/playbook", "/praestationer", "/virksomhed", "/konto", "/konto?fane=abonnement", "/konto?fane=teams", "/hjaelp"]);
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+  });
+
+  it("has no separate Dashboard step in the sidebar part and ends on Hjælp", () => {
+    expect(employee.slice(10).some((s) => s.href === "/hjem")).toBe(false);
+    expect(employee.at(-1)!.id).toBe("help");
   });
 
   it("opens the profile menu on the profile step only", () => {
     expect(employee.filter((s) => s.menu).map((s) => s.id)).toEqual(["profile"]);
   });
 
-  it("points at the locked sidebar item while Community and Leaderboard are closed, and opens them when they are", () => {
+  it("points at the locked sidebar item while Community and Leaderboard are closed, and at the page when they open", () => {
     const closed = tourSteps("employee", { community: false, leaderboard: false });
     expect(closed.find((s) => s.id === "navCommunity")).toMatchObject({ href: "/playbook", targets: ["/community"] });
     expect(closed.find((s) => s.id === "navLeaderboard")).toMatchObject({ href: "/praestationer", targets: ["/leaderboard"] });
     const open = tourSteps("employee", { community: true, leaderboard: true });
-    expect(open.find((s) => s.id === "navCommunity")!.href).toBe("/community");
-    expect(open.find((s) => s.id === "navLeaderboard")!.href).toBe("/leaderboard");
-  });
-
-  it("gives every step a target, and sidebar pages a page fallback for phones", () => {
-    for (const s of admin) expect(s.targets.length, s.id).toBeGreaterThan(0);
-    for (const id of ["navDashboard", "navCourses", "navPlaybook", "navAchievements", "navAdmin"]) expect(admin.find((s) => s.id === id)!.targets).toContain("side-indhold");
+    expect(open.find((s) => s.id === "navCommunity")).toMatchObject({ href: "/community", targets: ["side-indhold"] });
+    expect(open.find((s) => s.id === "navLeaderboard")).toMatchObject({ href: "/leaderboard", targets: ["side-indhold"] });
   });
 
   it("never points at removed places (sandbox)", () => {
-    const all = admin.flatMap((s) => [s.href, ...s.targets]).join(" ");
-    expect(all).not.toContain("sandkasse");
+    expect(admin.flatMap((s) => [s.href, ...s.targets]).join(" ")).not.toContain("sandkasse");
   });
 
   it("ends in lesson 1.1 of the chosen tool (or Forstå AI without one)", () => {
@@ -88,10 +86,10 @@ describe("tour: page and target resolution", () => {
     expect(onStepPage({ href: "/hjem" }, "/forloeb", "")).toBe(false);
   });
 
-  it("picks the first visible target (phone fallbacks)", () => {
-    expect(pickTarget(["/forloeb", "side-indhold"], (t) => t === "side-indhold")).toBe("side-indhold");
-    expect(pickTarget(["/forloeb", "side-indhold"], () => true)).toBe("/forloeb");
-    expect(pickTarget(["/konto"], () => false)).toBeNull();
+  it("picks the first visible target", () => {
+    expect(pickTarget(["ind-indhold", "side-indhold"], (t) => t === "side-indhold")).toBe("side-indhold");
+    expect(pickTarget(["ind-indhold", "side-indhold"], () => true)).toBe("ind-indhold");
+    expect(pickTarget(["/community"], () => false)).toBeNull();
   });
 
   it("skips steps on this page whose target is missing (e.g. learning time, streak and search on a phone)", () => {
@@ -106,18 +104,13 @@ describe("tour: page and target resolution", () => {
 
   it("never skips the profile step, whose menu only opens when the step is shown", () => {
     const steps = tourSteps("employee");
-    const closed = (t: string) => t !== "profil-menu";
-    expect(nextShown(steps, 8, 1, { pathname: "/hjem", search: "" }, closed)).toBe(9);
+    expect(nextShown(steps, 8, 1, { pathname: "/hjem", search: "" }, (t) => t !== "profil-menu")).toBe(9);
   });
 
-  it("skips the employee's missing Abonnement tab and locked items without a page change", () => {
-    const steps = tourSteps("employee");
-    const i = steps.findIndex((s) => s.id === "setSubscription");
-    const noTab = (t: string) => t !== "ind-abonnement";
-    // On the Privatliv tab: the next step is on another tab (another URL), so it is returned and checked after it opens.
-    expect(nextShown(steps, i - 1, 1, { pathname: "/konto", search: "fane=privatliv" }, noTab)).toBe(i);
-    // Already on the Abonnement tab but no such tab: skipped right away.
-    expect(nextShown(steps, i - 1, 1, { pathname: "/konto", search: "fane=abonnement" }, noTab)).toBe(i + 1);
+  it("skips the locked Community item on a phone without leaving the page", () => {
+    const steps = tourSteps("employee", { community: false });
+    const i = steps.findIndex((s) => s.id === "navCommunity");
+    expect(nextShown(steps, i - 1, 1, { pathname: "/playbook", search: "" }, (t) => t !== "/community")).toBe(i + 1);
   });
 
   it("returns null at either end", () => {
@@ -144,12 +137,12 @@ describe("tour: when it starts and what is remembered", () => {
   });
 
   it("only resumes a saved step of the same version", () => {
-    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10, dir: 1 }), "admin", 34)).toEqual({ kind: "admin", i: 10, dir: 1 });
-    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10, dir: -1 }), "admin", 34)?.dir).toBe(-1);
-    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10 }), "employee", 25)).toBeNull();
-    expect(parseSaved(JSON.stringify({ kind: "admin", i: 34 }), "admin", 34)).toBeNull();
-    expect(parseSaved("not json", "admin", 34)).toBeNull();
-    expect(parseSaved(null, "admin", 34)).toBeNull();
+    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10, dir: 1 }), "admin", 20)).toEqual({ kind: "admin", i: 10, dir: 1 });
+    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10, dir: -1 }), "admin", 20)?.dir).toBe(-1);
+    expect(parseSaved(JSON.stringify({ kind: "admin", i: 10 }), "employee", 17)).toBeNull();
+    expect(parseSaved(JSON.stringify({ kind: "admin", i: 20 }), "admin", 20)).toBeNull();
+    expect(parseSaved("not json", "admin", 20)).toBeNull();
+    expect(parseSaved(null, "admin", 20)).toBeNull();
   });
 });
 
@@ -170,9 +163,9 @@ describe("tour: texts", () => {
     }
   });
 
-  it("never says kurser, XP, levels, badges or sandbox", () => {
+  it("never says XP, levels, badges or sandbox", () => {
     const words = all(daApp as { tour: { steps: Words } }).map((x) => `${x.title} ${x.text}`).join(" ").toLowerCase();
-    for (const word of ["kursus", "kurser", "xp", "niveau", "badge", "øvemiljø", "sandkasse"]) expect(words).not.toContain(word);
+    for (const word of ["xp", "niveau", "badge", "øvemiljø", "sandkasse"]) expect(words).not.toContain(word);
   });
 
   it("does not have Sofia introduce herself again (the dashboard card already does)", () => {
