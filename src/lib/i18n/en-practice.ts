@@ -87,6 +87,8 @@ export const enPractice: Widen<typeof daPractice> = {
       seats: "Number of licenses",
       discount: "−{pct}%",
       fullPrice: "Full price",
+      licences: "licenses",
+      freeNote: "Free while we are testing. The number sets how many you can invite.",
       over: "Over {n}",
       contactUs: "Contact us",
       overNote: "For more than {n} licenses, we'll work out a solution with you. We'll be in touch.",

@@ -90,6 +90,10 @@ export const daOnboarding = {
     friendSub: "{amount} kr. pr. måned for jer begge",
     friendBadge: "{amount} kr. hver",
     studentBadge: "Halv pris",
+    freeNote: "Gratis i testperioden. Du betaler ikke noget nu.",
+    singleSubFree: "Kun dig",
+    friendSubFree: "Dig og en ven",
+    studentSubFree: "Med studiemail",
     friendEmail: "Din vens e-mail",
     friendPlaceholder: "ven@mail.dk",
     studentEmail: "Studiemail",
@@ -106,6 +110,7 @@ export const daOnboarding = {
   company: {
     title: "Om jeres virksomhed",
     lead: "Så vi kan sætte holdet og prisen rigtigt op.",
+    leadFree: "Så vi kan sætte holdet rigtigt op.",
     name: "Virksomhedens navn",
     namePlaceholder: "Firmanavn ApS",
     sizeQuestion: "Hvor mange skal bruge Mindforward?",

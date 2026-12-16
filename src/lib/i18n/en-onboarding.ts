@@ -93,6 +93,10 @@ export const enOnboarding: Widen<typeof daOnboarding> = {
     friendSub: "{amount} kr. per month for both of you",
     friendBadge: "{amount} kr. each",
     studentBadge: "Half price",
+    freeNote: "Free while we are testing. You pay nothing now.",
+    singleSubFree: "Just you",
+    friendSubFree: "You and a friend",
+    studentSubFree: "With a student email",
     friendEmail: "Your friend's email",
     friendPlaceholder: "friend@mail.com",
     studentEmail: "Student email",
@@ -109,6 +113,7 @@ export const enOnboarding: Widen<typeof daOnboarding> = {
   company: {
     title: "About your company",
     lead: "So we can set up the team and the price correctly.",
+    leadFree: "So we can set up the team correctly.",
     name: "Company name",
     namePlaceholder: "Company Name ApS",
     sizeQuestion: "How many people will use Mindforward?",

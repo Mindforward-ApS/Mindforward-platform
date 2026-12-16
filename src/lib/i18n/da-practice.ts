@@ -84,6 +84,8 @@ export const daPractice = {
       seats: "Antal licenser",
       discount: "−{pct} %",
       fullPrice: "Fuld pris",
+      licences: "licenser",
+      freeNote: "Gratis i testperioden. Antallet bestemmer, hvor mange I kan invitere.",
       over: "Over {n}",
       contactUs: "Kontakt os",
       overNote: "Over {n} licenser laver vi en løsning sammen med jer. Vi kontakter jer.",

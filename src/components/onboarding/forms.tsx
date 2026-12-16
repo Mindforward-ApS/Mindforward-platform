@@ -196,7 +196,8 @@ export function MembershipForm({
   continueLabel,
 }: {
   t: T["membership"];
-  prices: { single: string; friend: string; friendEach: string; student: string };
+  /** null while billing is off (BILLING_ENABLED, Marco 2026-12-16): no amounts or discounts, only "free while testing". */
+  prices: { single: string; friend: string; friendEach: string; student: string } | null;
   initial: { plan: string; friendEmail: string; studentEmail: string };
   action: Action;
   continueLabel: string;
@@ -206,18 +207,19 @@ export function MembershipForm({
   return (
     <form action={formAction} className="grid gap-3">
       {state?.error && <ErrorNote>{state.error}</ErrorNote>}
-      <Choice name="plan" value="SINGLE" checked={plan === "SINGLE"} onSelect={setPlan} title={t.single} sub={fill(t.perMonth, { amount: prices.single })} />
+      {!prices && <p className="text-[0.875rem] text-web-muted">{t.freeNote}</p>}
+      <Choice name="plan" value="SINGLE" checked={plan === "SINGLE"} onSelect={setPlan} title={t.single} sub={prices ? fill(t.perMonth, { amount: prices.single }) : t.singleSubFree} />
       <Choice
         name="plan"
         value="FRIEND"
         checked={plan === "FRIEND"}
         onSelect={setPlan}
         title={t.friend}
-        sub={fill(t.friendSub, { amount: prices.friend })}
-        badge={fill(t.friendBadge, { amount: prices.friendEach })}
+        sub={prices ? fill(t.friendSub, { amount: prices.friend }) : t.friendSubFree}
+        badge={prices ? fill(t.friendBadge, { amount: prices.friendEach }) : undefined}
       />
       {plan === "FRIEND" && <Field label={t.friendEmail} name="friendEmail" type="email" defaultValue={initial.friendEmail} placeholder={t.friendPlaceholder} required maxLength={254} />}
-      <Choice name="plan" value="STUDENT" checked={plan === "STUDENT"} onSelect={setPlan} title={t.student} sub={fill(t.perMonth, { amount: prices.student })} badge={t.studentBadge} />
+      <Choice name="plan" value="STUDENT" checked={plan === "STUDENT"} onSelect={setPlan} title={t.student} sub={prices ? fill(t.perMonth, { amount: prices.student }) : t.studentSubFree} badge={prices ? t.studentBadge : undefined} />
       {plan === "STUDENT" && (
         <div className="grid gap-2 rounded-[10px] bg-web-white p-4 ring-1 ring-web-line">
           <Field label={t.studentEmail} name="studentEmail" type="email" defaultValue={initial.studentEmail} placeholder={t.studentPlaceholder} required maxLength={254} />
@@ -242,7 +244,8 @@ export function CompanyForm({
   continueLabel,
 }: {
   t: T["company"];
-  prices: { small: string; large: string };
+  /** null while billing is off (BILLING_ENABLED): the licence count stays (it sets the seats), no prices or discounts. */
+  prices: { small: string; large: string } | null;
   /** seats: the saved licence count ("5" … "25", "25+"), so going back shows what was chosen. */
   initial: { name: string; band: string; seats?: string };
   action: Action;
@@ -257,7 +260,7 @@ export function CompanyForm({
   const initialSeats = initial.seats ?? (initial.band === "ENTERPRISE" ? "25+" : initial.band === "SIZE_10_PLUS" ? "10" : initial.band ? "5" : "");
   const [seats, setSeats] = useState(initialSeats);
   const band = seats === "25+" ? "ENTERPRISE" : seats === "5" ? "SIZE_1_9" : seats ? "SIZE_10_PLUS" : "";
-  const unit = Number(prices.small.replace(",", "."));
+  const unit = prices ? Number(prices.small.replace(",", ".")) : 0;
   const tier = b2bSeatTiers.find((x) => String(x.minSeats) === seats);
   const kr = (n: number) => new Intl.NumberFormat(intlTag(locale), { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
   const each = tier ? Math.round(unit * (100 - tier.discountPct)) / 100 : unit;
@@ -269,7 +272,7 @@ export function CompanyForm({
       <fieldset className="grid gap-2">
         <legend className="mb-3 text-[0.875rem] font-medium text-web-ink">{p.seats}</legend>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-          {[...b2bSeatTiers.map((x) => ({ v: String(x.minSeats), label: String(x.minSeats), sub: x.discountPct ? fill(p.discount, { pct: x.discountPct }) : p.fullPrice })), { v: "25+", label: fill(p.over, { n: billingRules.b2bMaxSeats }), sub: p.contactUs }].map((x) => (
+          {[...b2bSeatTiers.map((x) => ({ v: String(x.minSeats), label: String(x.minSeats), sub: !prices ? p.licences : x.discountPct ? fill(p.discount, { pct: x.discountPct }) : p.fullPrice })), { v: "25+", label: fill(p.over, { n: billingRules.b2bMaxSeats }), sub: p.contactUs }].map((x) => (
             <label key={x.v} className={`grid h-[clamp(54px,7.4vh,66px)] cursor-pointer content-center justify-items-center gap-0.5 rounded-[8px] border-[1.5px] transition has-focus-visible:ring-2 has-focus-visible:ring-web-ink/20 ${seats === x.v ? "border-web-stage-muted bg-[#f4f2f1]" : "border-web-line-strong bg-web-white hover:border-web-stage-muted/50"}`}>
               <input type="radio" name="seats" value={x.v} checked={seats === x.v} onChange={() => setSeats(x.v)} className="sr-only" />
               <span className="text-[0.9375rem] font-semibold text-web-ink">{x.label}</span>
@@ -280,7 +283,9 @@ export function CompanyForm({
         <p aria-live="polite" className="mt-2 text-[0.875rem] text-web-muted">
           {seats === "25+"
             ? fill(p.overNote, { n: billingRules.b2bMaxSeats })
-            : tier
+            : !prices
+              ? p.freeNote
+              : tier
               ? fill(p.tierNote, { each: kr(each), total: kr(each * tier.minSeats) })
               : fill(p.baseNote, { unit: kr(unit) })}
         </p>

@@ -17,6 +17,7 @@ import {
   type StepId,
 } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
+import { billingEnabled } from "@/server/billing/enabled";
 
 import { requireUser } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
@@ -145,7 +146,8 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
           <MembershipForm
             t={t.membership}
             continueLabel={t.continue}
-            prices={{ single: formatKroner(p.SINGLE.totalOre), friend: formatKroner(p.FRIEND.totalOre), friendEach: formatKroner(p.FRIEND.perPersonOre), student: formatKroner(p.STUDENT.totalOre) }}
+            // No prices while billing is off (Marco 2026-12-16: testers have free access).
+            prices={billingEnabled() ? { single: formatKroner(p.SINGLE.totalOre), friend: formatKroner(p.FRIEND.totalOre), friendEach: formatKroner(p.FRIEND.perPersonOre), student: formatKroner(p.STUDENT.totalOre) } : null}
             initial={{ plan: o?.profile?.personalPlan ?? "", friendEmail: o?.profile?.friendEmail ?? "", studentEmail: o?.profile?.studentEmail ?? "" }}
             action={saveMembership}
           />
@@ -155,11 +157,11 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
     case "firma": {
       const p = onboardingPrices.team;
       return (
-        <OnboardingFrame {...frame} backHref={noOrg ? null : frame.backHref} title={t.company.title} lead={t.company.lead}>
+        <OnboardingFrame {...frame} backHref={noOrg ? null : frame.backHref} title={t.company.title} lead={billingEnabled() ? t.company.lead : t.company.leadFree}>
           <CompanyForm
             t={t.company}
             continueLabel={t.continue}
-            prices={{ small: formatKroner(p.SIZE_1_9.perUserOre), large: formatKroner(p.SIZE_10_PLUS.perUserOre) }}
+            prices={billingEnabled() ? { small: formatKroner(p.SIZE_1_9.perUserOre), large: formatKroner(p.SIZE_10_PLUS.perUserOre) } : null}
             initial={{
               name: o?.orgType === "BUSINESS" ? o.organizationName : "",
               band: o?.profile?.teamSizeBand ?? "",

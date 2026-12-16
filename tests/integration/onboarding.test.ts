@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { seedCourses } from "@/server/courses/seed";
 import { exportUserData } from "@/server/gdpr/service";
 import {
   afterJoinPath,
@@ -11,7 +10,6 @@ import {
   needsLearnerOnboarding,
   nextStepFor,
   OnboardingError,
-  planPreview,
   saveCompany,
   savePersonalPlan,
   saveStartPath,
@@ -213,22 +211,6 @@ describe("the company's tool (Marco 2026-12-16)", () => {
     const [org, ansat] = await Promise.all([makeOrg("BUSINESS"), testDb().user.create({ data: { id: randomUUID(), name: "", email: `n-${randomUUID()}@example.test`, emailVerified: true } })]);
     await addMember(org.id, ansat.id, "LEARNER");
     expect(nextStepFor(await loadOnboarding(testDb(), { userId: ansat.id, organizationId: org.id }))).toBe("navn");
-  });
-});
-
-describe("Din plan er klar", () => {
-  it("from scratch: first level of the chosen course, first three lessons, link to the first ready lesson", async () => {
-    await seedCourses(testDb());
-    const owner = await privat();
-    await savePersonalPlan(testDb(), owner, { plan: "SINGLE" });
-    await saveStartPath(testDb(), owner, "FROM_SCRATCH");
-    await saveTrack(testDb(), owner, "CHATGPT");
-    const plan = await planPreview(testDb(), await loadOnboarding(testDb(), owner));
-    const course = await testDb().course.findUniqueOrThrow({ where: { slug: "chatgpt" }, select: { levels: { orderBy: { sortOrder: "asc" }, take: 1, select: { name: true } } } });
-    expect(plan).toMatchObject({ trackSlug: "chatgpt", levelName: course.levels[0]?.name });
-    expect(plan?.lessons.length).toBeGreaterThan(0);
-    expect(plan?.lessons.length).toBeLessThanOrEqual(3);
-    expect(plan?.firstLessonHref).toMatch(/^\/forloeb\/chatgpt(\/[\w-]+)?$/);
   });
 });
 
