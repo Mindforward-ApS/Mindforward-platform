@@ -12,19 +12,38 @@ import { getAuth } from "./better-auth";
 export { AuthzError } from "./authz-core";
 
 export interface AuthContext {
-  user: { id: string; email: string; name: string; emailVerified: boolean };
+  user: { id: string; email: string; name: string; emailVerified: boolean; image: string | null };
   session: { id: string; activeOrganizationId: string | null };
 }
 
-/** Once per request (React cache): the page, the sidebar, the top bar and the dashboard cards all ask (speed, 2026-12-09). */
-export const getAuthContext = cache(async (): Promise<AuthContext | null> => {
+/** Better Auth's session plus our own columns: the stored profile photo and the two-factor state (one query). */
+const rawSession = cache(async () => {
   const result = await getAuth().api.getSession({ headers: await headers() });
   if (!result) return null;
+  const extra = await db().session.findUnique({
+    where: { id: result.session.id },
+    select: { twoFactorVerifiedAt: true, user: { select: { image: true, twoFactorEnabled: true } } },
+  });
+  return { ...result, image: extra?.user.image ?? null, twoFactorPending: Boolean(extra?.user.twoFactorEnabled && !extra.twoFactorVerifiedAt) };
+});
+
+/** Once per request (React cache): the page, the sidebar, the top bar and the dashboard cards all ask (speed, 2026-12-09).
+ *  A session whose user has two-factor on counts as signed out until the code is given (/log-ind/to-faktor). */
+export const getAuthContext = cache(async (): Promise<AuthContext | null> => {
+  const result = await rawSession();
+  if (!result || result.twoFactorPending) return null;
   const { user, session } = result;
   return {
-    user: { id: user.id, email: user.email, name: user.name, emailVerified: user.emailVerified },
+    user: { id: user.id, email: user.email, name: user.name, emailVerified: user.emailVerified, image: result.image },
     session: { id: session.id, activeOrganizationId: (session as { activeOrganizationId?: string | null }).activeOrganizationId ?? null },
   };
+});
+
+/** Signed in with the email code but the authenticator code is still missing (login step 2). */
+export const getPendingTwoFactor = cache(async (): Promise<{ userId: string; sessionId: string; email: string } | null> => {
+  const result = await rawSession();
+  if (!result?.twoFactorPending) return null;
+  return { userId: result.user.id, sessionId: result.session.id, email: result.user.email };
 });
 
 /** The membership row once per request; the role check stays in assertMembership's rules. */

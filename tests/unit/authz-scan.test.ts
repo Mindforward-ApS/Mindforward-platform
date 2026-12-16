@@ -17,6 +17,8 @@ const ALLOWLIST: Record<string, string[]> = {
   "src/app/api/dev/adgang/route.ts": ["GET"], // preview-only demo sign-in; 404 unless PREVIEW_AUTO_LOGIN (forbidden in prod)
   "src/app/(auth)/log-ind/actions.ts": ["requestLoginCode", "signInWithProvider"], // pre-login, rate-limited per email + IP
   "src/app/(auth)/tjek-mail/actions.ts": ["verifyCode", "resendCode"], // they ARE the login: email from the sealed cookie, rate-limited
+  // Login step 2 (two-factor): authenticated by the email-code session (getPendingTwoFactor); codes rate-limited per user
+  "src/app/(auth)/log-ind/to-faktor/actions.ts": ["verifyTwoFactorLogin", "cancelTwoFactorLogin"],
   "src/app/(onboarding)/opret/actions.ts": ["requestSignupCode"], // sign-up form, pre-login, rate-limited per email + IP
   "src/app/api/webhooks/stripe/route.ts": ["POST"], // authenticated by the Stripe-Signature header (constructEvent on the raw body)
   "src/app/(billing)/fortryd-aftale/actions.ts": ["submitWithdrawalForm"], // § 20 a: must work without login; rate-limited per IP

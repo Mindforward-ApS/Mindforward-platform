@@ -1,7 +1,7 @@
 import { generate } from "otplib";
 import { describe, expect, it } from "vitest";
 import { assertPlatformAdmin } from "@/server/auth/authz-core";
-import { confirmEnrollment, startEnrollment, verifySessionCode } from "@/server/auth/two-factor";
+import { confirmEnrollment, disableTwoFactor, enableTwoFactor, startEnrollment, twoFactorPending, verifyLoginTwoFactor, verifySessionCode } from "@/server/auth/two-factor";
 import { makeSession, makeUser, testDb } from "./helpers";
 
 async function admin() {
@@ -49,5 +49,56 @@ describe("GREB_ADMIN TOTP", () => {
     const s2 = await makeSession(user.id);
     for (let i = 0; i < 5; i++) await verifySessionCode(testDb(), { userId: user.id, sessionId: s2.id, code: "000000" });
     expect(await verifySessionCode(testDb(), { userId: user.id, sessionId: s2.id, code: await generate({ secret }) })).toBe(false);
+  });
+});
+
+// Indstillinger › Sikkerhed (Marco 2026-12-16): every user can turn on an authenticator app; login then asks for it.
+describe("TOTP for every user (Sikkerhed)", () => {
+  async function learner() {
+    const user = await makeUser();
+    return { user, session: await makeSession(user.id) };
+  }
+
+  it("enables with a valid code, returns 10 one-time backup codes and keeps this session signed in", async () => {
+    const { user, session } = await learner();
+    const { secret } = await startEnrollment(testDb(), user);
+    expect(await enableTwoFactor(testDb(), { userId: user.id, sessionId: session.id, code: "000000" })).toEqual({ ok: false });
+    const res = await enableTwoFactor(testDb(), { userId: user.id, sessionId: session.id, code: await generate({ secret }) });
+    if (!res.ok) throw new Error("not enabled");
+    expect(res.backupCodes).toHaveLength(10);
+    expect(new Set(res.backupCodes).size).toBe(10);
+    const stored = await testDb().twoFactor.findFirstOrThrow({ where: { userId: user.id } });
+    for (const c of res.backupCodes) expect(stored.backupCodes).not.toContain(c);
+    expect(await twoFactorPending(testDb(), session.id)).toBe(false);
+  });
+
+  it("a new login is pending until the code (or a backup code, once) is given", async () => {
+    const { user, session } = await learner();
+    const { secret } = await startEnrollment(testDb(), user);
+    const res = await enableTwoFactor(testDb(), { userId: user.id, sessionId: session.id, code: await generate({ secret }) });
+    if (!res.ok) throw new Error("not enabled");
+    const login = await makeSession(user.id);
+    expect(await twoFactorPending(testDb(), login.id)).toBe(true);
+    expect(await verifyLoginTwoFactor(testDb(), { userId: user.id, sessionId: login.id, code: "123456" })).toBe(false);
+    expect(await verifyLoginTwoFactor(testDb(), { userId: user.id, sessionId: login.id, code: await generate({ secret }) })).toBe(true);
+    expect(await twoFactorPending(testDb(), login.id)).toBe(false);
+
+    const other = await makeSession(user.id);
+    const backup = res.backupCodes[0]!;
+    expect(await verifyLoginTwoFactor(testDb(), { userId: user.id, sessionId: other.id, code: backup.toUpperCase() })).toBe(true);
+    const third = await makeSession(user.id);
+    expect(await verifyLoginTwoFactor(testDb(), { userId: user.id, sessionId: third.id, code: backup })).toBe(false);
+  });
+
+  it("disables only with a valid code; afterwards nothing is pending", async () => {
+    const { user, session } = await learner();
+    const { secret } = await startEnrollment(testDb(), user);
+    await enableTwoFactor(testDb(), { userId: user.id, sessionId: session.id, code: await generate({ secret }) });
+    expect(await disableTwoFactor(testDb(), { userId: user.id, code: "000000" })).toBe(false);
+    expect(await disableTwoFactor(testDb(), { userId: user.id, code: await generate({ secret }) })).toBe(true);
+    expect((await testDb().user.findUniqueOrThrow({ where: { id: user.id } })).twoFactorEnabled).toBe(false);
+    expect(await testDb().twoFactor.count({ where: { userId: user.id } })).toBe(0);
+    expect(await twoFactorPending(testDb(), (await makeSession(user.id)).id)).toBe(false);
+    expect(await testDb().auditLog.count({ where: { action: "TWO_FACTOR_DISABLED", actorUserId: user.id } })).toBe(1);
   });
 });
