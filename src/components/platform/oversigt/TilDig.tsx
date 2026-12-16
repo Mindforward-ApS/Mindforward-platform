@@ -10,6 +10,7 @@ import { useT } from "@/components/i18n/I18nProvider";
 // that is ready. With nothing to show, the card says you are up to date.
 // The card takes the free height in the column and shows only the rows that fit whole (no row is cut in half); with three
 // or more rows the spare height is shared out between them, fewer rows sit at the top.
+// A row can bring its own content (`node`): the weekly AI check-in for companies (Marco 2026-12-16), first while unanswered.
 
 export interface TilDigRow {
   key: string;
@@ -19,6 +20,8 @@ export interface TilDigRow {
   href?: string;
   photo?: string;
   isNew?: boolean;
+  /** Own content instead of title/detail (the AI check-in). An empty node hides the row. */
+  node?: ReactNode;
 }
 
 export function TilDig({ rows: all, max = 4, empty, children }: { rows: TilDigRow[]; max?: number; empty?: ReactNode; children?: ReactNode }) {
@@ -41,6 +44,8 @@ export function TilDig({ rows: all, max = 4, empty, children }: { rows: TilDigRo
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(ul);
+    // A row with its own content can change height (the AI check-in's next question), so watch it too.
+    [...ul.children].forEach((li) => li.hasAttribute("data-own") && ro.observe(li));
     return () => ro.disconnect();
   }, [rows.length]);
   return (
@@ -48,6 +53,9 @@ export function TilDig({ rows: all, max = 4, empty, children }: { rows: TilDigRo
       {rows.length === 0 && empty && <div className="px-3.5 py-3">{empty}</div>}
       {rows.length > 0 && <ul ref={list} className="relative flex min-h-0 flex-1 flex-col overflow-hidden px-3.5">
         {rows.map((r, i) => {
+          if (r.node) return (
+            <li key={r.key} data-own hidden={i >= fit} className={`flex shrink-0 border-t ${rows.length >= 3 ? "grow" : ""} border-[#141416]/[0.06] first:border-0 empty:hidden [&[hidden]]:hidden`}>{r.node}</li>
+          );
           const body = (
             <>
               {r.photo && (

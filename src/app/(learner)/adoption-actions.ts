@@ -6,7 +6,7 @@ import { AuthzError, requireActiveMembership } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { saveAdoption, saveFollowUp } from "@/server/adoption/service";
 
-// AI-adoption card in the sidebar (Marco 2026-12-10): the employee's answer for this week. Companies only.
+// Weekly AI check-in (Marco 2026-12-10; a row in Til dig since 2026-12-16): the employee's answers for this week. Companies only.
 
 const input = z.enum(["OFTEN", "ONCE", "NOT_YET"]);
 

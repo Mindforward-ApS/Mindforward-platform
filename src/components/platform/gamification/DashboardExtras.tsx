@@ -4,8 +4,8 @@ import { db } from "@/server/db";
 import { getTimeSaver } from "@/server/gamification/missions";
 import { TimeSaver } from "./TimeSaver";
 
-// Dashboard additions (gamification v1): the time saver. In companies it lives in the AI-adoption card in the sidebar
-// instead (Marco 2026-12-10), so `saver` is off there. The review question is retired with the old Greb courses
+// Dashboard additions (gamification v1): the time saver, personal accounts only (`saver` is off in companies; it sat in
+// the sidebar's AI-adoption card until that moved into Til dig, Marco 2026-12-16). The review question is retired with the old Greb courses
 // (Marco 2026-12-16) until it is ported to the new courses.
 async function Load({ saver: showSaver }: { saver: boolean }) {
   const ctx = await getAuthContext();

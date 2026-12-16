@@ -10,7 +10,6 @@ import { findStilling, stillingName } from "@/lib/stillinger";
 import { getAuthContext } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { getXpSummary } from "@/server/gamification/collection";
-import { getAdoption } from "@/server/adoption/service";
 import { FremdriftSync } from "@/components/platform/kurser/kursus-fremdrift";
 import { listFremdrift } from "@/server/kurser/fremdrift";
 import { chosenTool, visibleKurser } from "@/server/kurser/catalog";
@@ -110,9 +109,7 @@ async function Side() {
   const admin = org?.type === "BUSINESS" && (role === "OWNER" || role === "ADMIN");
   const business = org?.type === "BUSINESS";
   const xp = ctx && !business ? await getXpSummary(db(), ctx.user.id).catch(() => null) : null;
-  // Companies get the AI-adoption card in the same place (Marco 2026-12-10).
-  const adoption = ctx && orgId && business ? await getAdoption(db(), ctx.user.id, orgId).catch(() => null) : null;
-  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} adoption={adoption ?? undefined} admin={admin} initialSlim={await slimFromCookie()} />;
+  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} admin={admin} initialSlim={await slimFromCookie()} />;
 }
 
 /** "Skip to content" in the viewer's language. Its own Suspense boundary: the language can depend on the signed-in

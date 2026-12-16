@@ -26,3 +26,13 @@ export function weeksUsed(answers: { weekStart: string; usage: Usage }[], weeks:
   const set = new Set(weeks);
   return answers.filter((a) => set.has(a.weekStart) && a.usage !== "NOT_YET").length;
 }
+
+/** This week's answers from the stored check-ins (any week's rows may be passed; only `weekStart` counts). A new week
+ *  has no row yet, so the check-in starts again from the first question. */
+export function weekAnswers(
+  rows: { weekStart: string; usage: Usage; applied: "YES" | "SOME" | "NO" | null; learnedNew: "MANY" | "ONE" | "NONE" | null; note: string | null }[],
+  weekStart: string,
+): { thisWeek: Usage | null; applied: "YES" | "SOME" | "NO" | null; learnedNew: "MANY" | "ONE" | "NONE" | null; hasNote: boolean } {
+  const r = rows.find((a) => a.weekStart === weekStart);
+  return { thisWeek: r?.usage ?? null, applied: r?.applied ?? null, learnedNew: r?.learnedNew ?? null, hasNote: Boolean(r?.note) };
+}

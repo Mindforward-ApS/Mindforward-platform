@@ -12,7 +12,6 @@ import { format, type Locale, type Messages } from "@/lib/i18n";
 import { levelName } from "@/components/platform/gamification/names";
 import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { MiwaButton } from "./MiwaPanel";
-import { AdoptionCard, type SideAdoption } from "./AdoptionCard";
 import { TopSearch } from "./TopSearch";
 import {
   ArrowUpIcon, BellIcon, BookOpenIcon, GearSixIcon, HouseIcon, ListIcon,
@@ -270,7 +269,7 @@ function FoldButton({ initialSlim }: { initialSlim: boolean }) {
   );
 }
 
-export function SideNav({ logo, level, adoption, admin = false, initialSlim = false }: { logo: ReactNode; level?: SideLevel; adoption?: SideAdoption; admin?: boolean; initialSlim?: boolean }) {
+export function SideNav({ logo, level, admin = false, initialSlim = false }: { logo: ReactNode; level?: SideLevel; admin?: boolean; initialSlim?: boolean }) {
   const path = usePathname();
   const slim = useSyncExternalStore(onSlim, readSlim, () => initialSlim);
   const t = useT();
@@ -315,8 +314,7 @@ export function SideNav({ logo, level, adoption, admin = false, initialSlim = fa
         ))}
       </nav>
       <div className="mt-auto pb-4 pt-4">
-        {/* Companies: the AI-adoption card instead of the level card (no XP in B2B, 00 § 10k). */}
-        {adoption && !slim && <AdoptionCard a={adoption} />}
+        {/* No card here for companies (no XP in B2B, 00 § 10k); their weekly AI check-in is a row in Til dig (Marco 2026-12-16). */}
         {level && !slim && (
           <>
           {/* Orange card like Marco's reference (2026-12-07): title, a line, white pill button. */}
