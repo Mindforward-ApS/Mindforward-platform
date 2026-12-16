@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LegalLinksCard } from "@/components/legal/legal-links-card";
@@ -15,6 +16,8 @@ import { Indstillinger } from "@/components/platform/indstillinger/Indstillinger
 import { avatarUrl, PREVIEW_DEMO_EMAIL } from "@/lib/avatar";
 import { subscriptionView } from "@/server/billing/view";
 import { paymentOverview } from "@/server/billing/payment-overview";
+import { billingEnabled } from "@/server/billing/enabled";
+import { getPreferences } from "@/server/lessonflow/service";
 import { Betaling } from "@/components/platform/indstillinger/Betaling";
 import { trainingRemindersEnabled } from "@/server/modules/monthly-queries";
 import { switchOrganization } from "./actions";
@@ -49,11 +52,13 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   const others = memberships.filter((x) => x.organization.id !== active?.organization.id);
   // Saved card + recent payments (read-only from Stripe); never shown to learners in a company account.
   const canSeePayments = Boolean(active && (active.organization.type !== "BUSINESS" || active.role !== "LEARNER"));
-  const [extra, reminders, sub, payments] = await Promise.all([
-    db().user.findUnique({ where: { id: ctx.user.id }, select: { image: true, createdAt: true, twoFactorEnabled: true } }),
+  const billing = billingEnabled();
+  const [extra, reminders, sub, payments, prefs] = await Promise.all([
+    db().user.findUnique({ where: { id: ctx.user.id }, select: { image: true, createdAt: true } }),
     trainingRemindersEnabled(db(), ctx.user.id),
-    canSeePayments && active ? subscriptionView(db(), active.organization.id).catch(() => null) : null,
-    canSeePayments && active ? paymentOverview(db(), active.organization.id) : null,
+    billing && canSeePayments && active ? subscriptionView(db(), active.organization.id).catch(() => null) : null,
+    billing && canSeePayments && active ? paymentOverview(db(), active.organization.id) : null,
+    getPreferences(db(), ctx.user.id),
   ]);
   const demo = ctx.user.email === PREVIEW_DEMO_EMAIL;
   const isBusinessAdmin = Boolean(active && active.role !== "LEARNER" && active.organization.type === "BUSINESS");
@@ -72,15 +77,14 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
         photo={avatarUrl({ image: extra?.image, email: ctx.user.email })}
         initials={((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase()}
         memberSince={(extra?.createdAt ?? new Date()).toLocaleDateString(intlTag(await getLocale()), { month: "short", year: "numeric" })}
-        twoFactor={Boolean(extra?.twoFactorEnabled)}
+        prefs={{ learnFormat: prefs.learnFormat, readDepth: prefs.readDepth }}
+        initialDark={(await cookies()).get("mf-theme")?.value === "dark"}
         reminders={reminders}
-        abonnement={sub && (sub.live || process.env.PREVIEW_AUTO_LOGIN !== "1"
-          ? { planName: sub.planName, statusName: sub.statusName, endDate: sub.endDate, business: sub.org.type === "BUSINESS" }
-          // Preview without a real subscription: example values, marked Eksempeldata like the payment cards (Marco 2026-12-01).
-          : { planName: "Pro", statusName: ts.subscription.demoStatus, endDate: ts.subscription.demoAccess, business: sub.org.type === "BUSINESS", demo: true })}
+        // Real data only (Marco 2026-12-16): no example plan or cards. While billing is off, a short note instead.
+        abonnement={!billing ? { free: true } : sub ? { planName: sub.planName, statusName: sub.statusName, endDate: sub.endDate, business: sub.org.type === "BUSINESS" } : null}
         start={sp.fane}
         sektioner={{
-          betaling: canSeePayments ? <Betaling notice={sp.kort === "tilfoejet" ? "tilfoejet" : sp.fejl === "kort" ? "fejl" : null} data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} manageHref={active?.organization.type === "BUSINESS" ? "/virksomhed/abonnement" : "/konto/abonnement"} /> : null,
+          betaling: canSeePayments && billing ? <Betaling notice={sp.kort === "tilfoejet" ? "tilfoejet" : sp.fejl === "kort" ? "fejl" : null} data={payments} photo={avatarUrl({ image: extra?.image, email: ctx.user.email })} manageHref={active?.organization.type === "BUSINESS" ? "/virksomhed/abonnement" : "/konto/abonnement"} /> : null,
           organisation: (
           // Platform look (Marco 2026-12-11): one white card, grey labels, buttons in the button family.
           <section className="flex flex-col rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white text-heading">
@@ -131,7 +135,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
             {active && <Retning tracks={tracks} current={currentTrack} orgDefault={orgDefault} />}
           </Card>
           ),
-          data: <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} subscription={canSeePayments} />,
+          data: <AccountDataLinks user={ctx.user} isBusinessAdmin={isBusinessAdmin} subscription={canSeePayments && billing} />,
           juridisk: <LegalLinksCard />,
         }}
       />

@@ -48,7 +48,8 @@ export function Laeringstid({ days, today }: { days: Record<string, number>; tod
   const total = week.reduce((a, b) => a + b, 0);
   const empty = !Object.values(days).some((m) => m > 0);
   // Same arrows as Mine kurser (Marco 2026-12-09: nothing else is round): 8 px corners, black when you can go that way.
-  const arrow = (on: boolean) => `grid size-5 place-items-center rounded-[4px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
+  // Phones: 44 px tap targets for the week arrows (mobile pass 2026-12-16); desktop unchanged.
+  const arrow = (on: boolean) => `grid size-5 max-lg:size-11 max-lg:rounded-[8px] place-items-center rounded-[4px] transition disabled:cursor-default ${on ? "bg-[#141416] text-white hover:bg-[#2a2a2e]" : "border border-[#e6e6e9] bg-pf-white text-[#141416]/40"}`;
 
   return (
     <section data-tour="laeringstid" aria-label={tl.aria} className="flex h-full min-h-[150px] min-w-0 flex-col rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white p-[clamp(10px,1.6vh,16px)]">
@@ -61,7 +62,7 @@ export function Laeringstid({ days, today }: { days: Record<string, number>; tod
             <span role="tooltip" className="pointer-events-none absolute left-1/2 top-[calc(100%+6px)] z-20 w-[200px] -translate-x-1/2 rounded-[8px] bg-[#141416] px-2.5 py-1.5 text-[11.5px] font-normal leading-snug text-white opacity-0 transition group-hover:opacity-100">{tl.tip}</span>
           </span>
         </h2>
-        <label className="relative inline-flex h-7 items-center rounded-[8px] border border-[#e6e6e9] pl-2.5 pr-7 text-[12px] font-medium">
+        <label className="relative inline-flex h-7 items-center rounded-[8px] border border-[#e6e6e9] pl-2.5 pr-7 text-[12px] font-medium max-lg:h-11 max-lg:text-[14px]">
           <span className="sr-only">{tl.pickMonth}</span>
           {month.label}
           <CaretDownIcon size={12} className="pointer-events-none absolute right-2" />
@@ -72,7 +73,7 @@ export function Laeringstid({ days, today }: { days: Record<string, number>; tod
       </div>
 
       <div className="mt-[clamp(4px,1vh,10px)] flex items-center justify-between">
-        <p className="text-[13px] font-semibold">{format(tl.weeks, { n: wk + 1, total: month.weeks.length })} <span className="font-normal text-heading/55">{format(tl.total, { time: fmt(total) })}</span></p>
+        <p className="text-[13px] font-semibold max-lg:text-[15px]">{format(tl.weeks, { n: wk + 1, total: month.weeks.length })} <span className="font-normal text-heading/55">{format(tl.total, { time: fmt(total) })}</span></p>
         <div className="flex gap-1.5">
           <button type="button" onClick={() => setWk((w) => w - 1)} disabled={wk === 0} aria-label={tl.prevWeek} className={arrow(wk > 0)}><CaretLeftIcon size={10} weight="bold" /></button>
           <button type="button" onClick={() => setWk((w) => w + 1)} disabled={wk >= lastWk} aria-label={tl.nextWeek} className={arrow(wk < lastWk)}><CaretRightIcon size={10} weight="bold" /></button>
@@ -90,7 +91,7 @@ export function Laeringstid({ days, today }: { days: Record<string, number>; tod
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="relative min-h-0 flex-1">
             {TICKS.map((v) => <span key={v} aria-hidden className={`absolute inset-x-0 border-t border-dashed border-[#141416]/[0.08] ${v % 30 ? "[@media(max-height:800px)]:hidden" : ""}`} style={{ bottom: `${(v / MAX) * 100}%` }} />)}
-            {empty && <p className="absolute inset-x-0 top-1/2 z-10 mx-auto max-w-[260px] -translate-y-1/2 px-2 text-center text-[12px] leading-snug text-heading/60">{tl.empty}</p>}
+            {empty && <p className="absolute inset-x-0 top-1/2 z-10 mx-auto max-w-[260px] -translate-y-1/2 px-2 text-center text-[12px] leading-snug text-heading/60 max-lg:text-[14px]">{tl.empty}</p>}
             <ul className="absolute inset-0 flex items-end justify-between gap-[6%]" aria-label={tl.perDay} onMouseLeave={() => setHover(null)}>
               {week.map((m, d) => {
                 const on = d === shown;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import { Beskeder } from "@/components/platform/beskeder/Beskeder";
 import { requireActiveMembership } from "@/server/auth/authz";
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // backend. Signed-in members only, like every app page. Hidden with the community, so real users never see the example
 // threads (Marco 2026-12-15).
 async function Content() {
-  if (!COMMUNITY_ENABLED) redirect("/hjem");
+  if (!COMMUNITY_ENABLED) notFound(); // switched off: a plain 404, not a silent jump to the dashboard (FEJLLISTE 38)
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/beskeder");
   return <Beskeder />;
 }

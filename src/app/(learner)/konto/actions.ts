@@ -22,7 +22,8 @@ export async function switchOrganization(formData: FormData) {
 export async function signOut() {
   await requireUser();
   await getAuth().api.signOut({ headers: await headers() });
-  redirect("/");
+  // The app's own sign-in page, in every environment (FEJLLISTE 73: "/" sent people on to mindforward.dk, also locally).
+  redirect("/log-ind");
 }
 
 // Indstillinger › Konto: the learner changes their own display name.

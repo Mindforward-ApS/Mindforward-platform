@@ -120,7 +120,7 @@ export const da = {
     welcomeBack: "Hej, klar til at komme i gang?",
     valueTitle: "Lær AI ved at gøre det.",
     valuePoints: [
-      "Korte, praktiske opgaver i et øvemiljø med en fiktiv virksomhed.",
+      "Korte, praktiske øvelser, du laver i dit eget AI-værktøj.",
       "En personlig plan ud fra en kort niveautest.",
       "Score og feedback på hver opgave, så du ved, hvor du står.",
     ],
@@ -154,7 +154,7 @@ export const da = {
     // What a company admin can see about an employee (Marco 2026-11-11, docs/00 § 10i).
     adminSees: {
       title: "Det kan din admin se",
-      body: "Dit navn, hvor langt du er, din score og hvornår du sidst var aktiv. Aldrig det, du skriver i øvemiljøet. Dine kolleger kan ikke se dine resultater.",
+      body: "Dit navn, hvor langt du er, din score og hvornår du sidst var aktiv. Aldrig det, du skriver i øvelserne. Dine kolleger kan ikke se dine resultater.",
     },
     roles: { OWNER: "Ejer", ADMIN: "Administrator", LEARNER: "Medarbejder" },
     switchOrg: "Skift til",
@@ -177,7 +177,7 @@ export const da = {
     },
     training: {
       title: "Træning",
-      description: "Gå til dine moduler, eller øv dig frit i øvemiljøet.",
+      description: "Gå til dine kurser, og vælg det forløb, du følger.",
       modulesHint: "Dine tildelte og anbefalede moduler",
     },
     settings: {
@@ -342,7 +342,7 @@ export const da = {
       intro: "Din konto er klar.",
       nextHeading: "Sådan kommer du i gang",
       stepLesson: "Start med første lektion. Du kan altid holde pause og fortsætte senere.",
-      stepTime: "Hver lektion tager omkring 10 minutter, så du kan tage en, når det passer dig.",
+      stepTime: "De fleste lektioner tager 5–10 minutter, så du kan tage en, når det passer dig.",
       stepSofia: "Sidder du fast, kan Sofia, din tutor, hjælpe dig undervejs.",
       lessonLabel: "Første lektion",
       lessonMeta: "{course} · cirka {minutes} min.",

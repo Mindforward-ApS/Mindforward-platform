@@ -105,3 +105,26 @@ export async function praestationerKurser(db: PrismaClient, owner: Owner, tool: 
   }
   return res;
 }
+
+export interface MemberCourseProgress {
+  courseSlug: string;
+  toolName: string;
+  modules: { nr: number; title: string; completed: number; total: number }[];
+}
+
+/** One member's progress in their visible courses (Forstå AI + their tool), per module: counts only, never answers.
+ *  Org-scoped by the caller's `owner` (the admin's organization). Replaces the old Greb-course progress (2026-12-16). */
+export async function memberKursusProgress(db: PrismaClient, owner: Owner, tool: Tool | null, locale: Locale = "da"): Promise<MemberCourseProgress[]> {
+  const rows = await db.kursusFremdrift.findMany({ where: owner, select: { itemId: true } });
+  const ids = new Set(rows.map((r) => r.itemId));
+  return visibleKurser(tool, locale).map((k) => ({
+    courseSlug: k.slug,
+    toolName: k.title,
+    modules: k.modules.flatMap((m) => {
+      const ready = m.lessons.filter((l) => lessonReady(k.slug, l));
+      if (!ready.length) return [];
+      const skipped = ids.has(`skip:${k.slug}-${m.nr}`);
+      return [{ nr: m.nr, title: m.title, completed: skipped ? ready.length : ready.filter((l) => ids.has(l.id)).length, total: ready.length }];
+    }),
+  }));
+}

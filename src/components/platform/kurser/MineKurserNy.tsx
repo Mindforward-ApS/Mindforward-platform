@@ -1,7 +1,8 @@
 "use client";
 
 // Mine kurser på dashboardet med de nye kurser (Marco 2026-12-09): ét kort pr. modul i Forstå AI og det valgte
-// værktøj, i samme kort som før, efter niveau (værktøjets "Kom godt i gang", Forstå AI 1–5, …).
+// værktøj, i samme kort som før, efter niveau (værktøjets "Kom godt i gang", Forstå AI 1–5, …). Nummereret efter
+// pladsen i planen; moduler over de åbne niveauer står som låst.
 import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { modulerIRaekkefoelge } from "@/lib/kurser-raekkefoelge";
@@ -15,6 +16,7 @@ export function MineKurserNy({
   perView,
   fit,
   slim,
+  maxOpen = 99,
 }: {
   kurser: KursusSummary[];
   title?: string;
@@ -22,22 +24,25 @@ export function MineKurserNy({
   perView?: 2 | 3;
   fit?: boolean;
   slim?: boolean;
+  /** The highest level learners can open (KURSER_AABNE_NIVEAUER); modules above it show as locked. */
+  maxOpen?: number;
 }) {
   const done = useGennemfoert();
   const colorTool = kurser.find((k) => k.tool)?.tool ?? null;
-  const cards = modulerIRaekkefoelge(kurser).map(({ kursus: k, m }) => {
+  // Numbered by their place in the plan (FEJLLISTE 25): two courses are mixed, so their own module numbers would repeat.
+  const cards = modulerIRaekkefoelge(kurser).map(({ kursus: k, m }, i) => {
     const ready = m.lessons.filter((l) => l.ready);
     const n = ready.filter((l) => done.includes(l.id)).length;
     const next = ready.find((l) => !done.includes(l.id));
     return {
       slug: `${k.slug}-${m.nr}`,
-      t: `${m.nr}. ${m.title}`,
+      t: `${i + 1}. ${m.title}`,
       img: "",
       done: n,
       total: ready.length || m.lessons.length,
       min: m.lessons.reduce((s, l) => s + l.minutes, 0),
       stars: 0,
-      locked: false,
+      locked: m.level > maxOpen,
       href: next ? `/forloeb/${k.slug}/${next.key}` : `/forloeb/${k.slug}#modul-${m.nr}`,
       felt: <ModulFelt kursus={k.title} tool={k.tool} colorTool={colorTool} nr={m.nr} muted={ready.length === 0} className="absolute inset-0" />,
     };

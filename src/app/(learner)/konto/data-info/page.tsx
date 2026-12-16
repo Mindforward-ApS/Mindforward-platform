@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRightIcon, CheckIcon, ClockIcon, LockSimpleIcon, ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { format } from "@/lib/i18n";
@@ -16,7 +17,9 @@ const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/konto/data-info");
   const t = (await getT()).orgAdmin.firstLogin;
-  const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.membership.organizationId }, select: { name: true } });
+  const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.membership.organizationId }, select: { name: true, type: true } });
+  // A personal account has no administrator (FEJLLISTE 45): Mine data says that nobody else can see their data.
+  if (org.type === "PERSONAL") redirect("/konto/data");
   return (
     <div className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading">
       <div>

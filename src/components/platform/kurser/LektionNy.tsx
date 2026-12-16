@@ -11,7 +11,7 @@
 // Marco 2026-12-15: lessons with a click simulation (klik/index.ts) show it instead of the checklist: the same screens
 // as the video, then "Åbn i din egen …" with the lesson's tips. Lessons without one keep the checklist.
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretRightIcon, CheckIcon, LightbulbIcon, XIcon } from "@phosphor-icons/react";
 import { useCalm } from "@/components/platform/gamification/store";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
@@ -123,7 +123,9 @@ function passes(criteria: ViewProev["criteria"], ticks: string[]) {
   return criteria.length >= 4 ? missing <= 1 : missing === 0;
 }
 
-export function LektionNy({ v }: { v: LektionView }) {
+/** `startText`: the learner chose "Læs" in onboarding or Indstillinger, so the lesson opens on the text (FEJLLISTE 16);
+ *  otherwise on the video (Marco 2026-12-12). */
+export function LektionNy({ v, startText = false }: { v: LektionView; startText?: boolean }) {
   const calm = useCalm();
   const t = useT();
   const tl = t.learn.lesson;
@@ -138,8 +140,13 @@ export function LektionNy({ v }: { v: LektionView }) {
     list.push({ kind: "done", label: tl.steps.done });
     return list;
   }, [v, tl]);
-  const [at, setAt] = useState(0);
-  const [learnMode, setLearnMode] = useState<"video" | "text">("video");
+  // Resume on the step level (FEJLLISTE 23, docs/01 § 6): with saved progress in Prøv (the click simulation or KLIK
+  // SELV answers) the lesson opens on Prøv instead of Lær.
+  const [at, setAt] = useState(() => {
+    const tryAt = steps.findIndex((s) => s.kind === "try");
+    return tryAt > 0 && (v.klikResult || Object.keys(v.choices).length > 0) ? tryAt : 0;
+  });
+  const [learnMode, setLearnMode] = useState<"video" | "text">(startText ? "text" : "video");
   const [proev, setProev] = useState<Record<number, ProevState>>({});
   // Answers saved earlier (fx the abonnement) count as done steps when the lesson opens again.
   const [klik, setKlik] = useState<Record<number, KlikState>>(() => {
@@ -166,9 +173,12 @@ export function LektionNy({ v }: { v: LektionView }) {
     return l ? localizeLesson(l, locale) : l;
   }, [v.id, locale]);
   const simBlock = sim ? v.blocks.findIndex((b) => b.kind === "klik") : -1;
-  const [simResult, setSimResult] = useState<KlikResult | null>(null);
+  const [simResult, setSimResult] = useState<KlikResult | null>(() => v.klikResult);
   const [simRun, setSimRun] = useState(0);
   const [simLine, setSimLine] = useState("");
+  // How far the click simulation is (0–1), for the time left (FEJLLISTE 29).
+  const [simFrac, setSimFrac] = useState(0);
+  const onSimProgress = useCallback((done: number, total: number) => setSimFrac(total ? done / total : 0), []);
   const card = useRef<HTMLElement>(null);
   const [sub, setSub] = useState(0);
   const step = steps[at]!;
@@ -232,7 +242,9 @@ export function LektionNy({ v }: { v: LektionView }) {
     if (step.kind === "quiz" && v.quiz.some((q, i) => !quiz.checked[i] || quiz.pick[i] !== q.correctIndex)) return tl.blocked.quizAll;
     return "";
   })();
-  const left = Math.max(1, Math.round(v.lesson.minutes * (1 - at / Math.max(1, steps.length - 1))));
+  // Time left moves within Prøv too: by task, and by step inside the click simulation (FEJLLISTE 29).
+  const within = step.kind === "try" ? (sub + (simHere ? (simResult ? 1 : simFrac) : 0)) / Math.max(1, step.is.length) : 0;
+  const left = Math.max(1, Math.round(v.lesson.minutes * (1 - (at + within) / Math.max(1, steps.length - 1))));
   const go = (d: number) => {
     // Inside Prøv, Fortsæt and Tilbage move between its tasks before leaving the step.
     if (step.kind === "try" && sub + d >= 0 && sub + d < step.is.length) return setSub(sub + d);
@@ -322,7 +334,8 @@ export function LektionNy({ v }: { v: LektionView }) {
               </span>
               <span className={`mt-1.5 flex items-center gap-1 truncate text-[12.5px] ${now ? "font-bold text-heading" : done ? "font-medium text-heading/75" : "text-heading/60"}`}>
                 {done && <CheckIcon size={12} weight="bold" aria-hidden />}
-                {i + 1}. {s.label}
+                {/* Phones: no number, so "Gennemført" fits at 375 px (mobile pass 2026-12-16). */}
+                <span className="max-lg:sr-only">{i + 1}. </span>{s.label}
                 <span className="sr-only">{done ? t.learn.common.stepDone : now ? t.learn.common.stepNow : ""}</span>
               </span>
             </li>
@@ -371,6 +384,7 @@ export function LektionNy({ v }: { v: LektionView }) {
                       toolName={v.tool.name}
                       result={simResult}
                       onLine={setSimLine}
+                      onProgress={onSimProgress}
                       line={line}
                       onRestart={() => {
                         setSimResult(null);
@@ -399,7 +413,7 @@ export function LektionNy({ v }: { v: LektionView }) {
                     />
                   </div>
                 );
-              return b.kind === "se" ? null : <div key={bi} className="flex flex-col gap-5">{licence}<Proev key={bi} b={b} nr={step.is.length > 1 ? format(tl.taskOf, { n: sub + 1, total: step.is.length }) : ""} s={ps(bi)} set={(p) => setPs(bi, p)} sandboxHref={v.sandboxHref} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, variant, answer })} /></div>;
+              return b.kind === "se" ? null : <div key={bi} className="flex flex-col gap-5">{licence}<Proev key={bi} b={b} nr={step.is.length > 1 ? format(tl.taskOf, { n: sub + 1, total: step.is.length }) : ""} s={ps(bi)} set={(p) => setPs(bi, p)} tool={v.tool} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, variant, answer })} /></div>;
             })()}
             {step.kind === "quiz" && <Quiz v={v} state={quiz} setState={setQuiz} />}
             {step.kind === "done" && <Done v={v} proev={proev} />}
@@ -491,7 +505,7 @@ function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }
 }
 
 // ── Prøv (PRØV) ─────────────────────────────────────────────────────────────────────────────────────────────
-function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string; s: ProevState; set: (p: Partial<ProevState>) => void; sandboxHref: string; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
+function Proev({ b, nr, s, set, tool, grade }: { b: ViewProev; nr: string; s: ProevState; set: (p: Partial<ProevState>) => void; tool: { name: string; url: string }; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
   const choose = b.options.length > 0 && b.answer !== null;
   const task = s.variant === "own" ? b.tasks.own : b.tasks.example;
   const criteria = b.criteria.filter((c) => !(c.onlyOwn && s.variant === "example"));
@@ -570,8 +584,9 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
         <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? tp.reasonPlaceholder : tp.answerPlaceholder} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#141416]/35 focus:ring-2 focus:ring-[#141416]/10" />
       </label>
       {freeForm && !s.outcome && (
-        <a href={`${sandboxHref}?tekst=${encodeURIComponent(s.text.trim() || task).slice(0, 900)}`} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
-          {tp.tryPractice} <ArrowUpRightIcon size={13} weight="bold" />
+        // No Øvemiljø any more (Marco 14/12): learners try the task in their own AI tool, in a new tab.
+        <a href={tool.url} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
+          {format(tp.tryInTool, { tool: tool.name })} <ArrowUpRightIcon size={13} weight="bold" />
         </a>
       )}
 

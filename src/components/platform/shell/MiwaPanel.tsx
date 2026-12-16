@@ -1,13 +1,13 @@
 "use client";
 
-// Spørg Miwa as a chat you can open from every page (Marco 2026-12-02: "en chatbot man kan åbne alle steder fra, men
+// Spørg Sofia (the tutor is Sofia everywhere, Marco 2026-12-16; no Miwa) as a chat you can open from every page (Marco 2026-12-02: "en chatbot man kan åbne alle steder fra, men
 // ikke nede i hjørnet"): a button in the top bar opens a panel that slides in from the right over the page you are on.
 // Esc or the cross closes it; the conversation stays while you move around. Real AI via the gateway; example answers only as fallback.
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PaperPlaneTiltIcon, XIcon } from "@phosphor-icons/react";
-import { answer } from "@/components/platform/oversigt/MiniMiwa";
+import { answer } from "./sofia-svar";
 import { miwaReply } from "@/app/(learner)/miwa-actions";
 import { recordClientEvent } from "@/app/(learner)/gamification-actions";
 import { gamification } from "@/components/platform/gamification/store";
@@ -32,7 +32,7 @@ export function MiwaButton() {
   const history = useRef<Msg[]>([]);
   useEffect(() => { history.current = msgs; }, [msgs]);
 
-  // Real AI answer (Marco 2026-12-10); the example answers only when the AI fails, so Miwa never stays silent.
+  // Real AI answer (Marco 2026-12-10); the example answers only when the AI fails, so Sofia never stays silent.
   const send = (q: string) => {
     const text = q.trim();
     if (!text || busy) return;
@@ -44,7 +44,7 @@ export function MiwaButton() {
       const reply = r.ok ? r.text : r.error === "PII" ? t.pii : r.error === "LIMIT" ? t.limit : answer(text, locale);
       setMsgs((m) => [...m, { from: "miwa" as const, text: reply }]);
     }).catch(() => setMsgs((m) => [...m, { from: "miwa" as const, text: answer(text, locale) }])).finally(() => setBusy(false));
-    // Gamification v1: "Hej Miwa" and "Spørgelysten" count questions to the tutor.
+    // Gamification v1: "Hej Sofia" and "Spørgelysten" count questions to the tutor.
     void recordClientEvent({ type: "TUTOR_QUESTION" }).then((r) => r.ok && gamification.announce(r.gamification));
   };
   const sendRef = useRef(send);
@@ -74,10 +74,22 @@ export function MiwaButton() {
     return () => window.removeEventListener("keydown", key);
   }, [open]);
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [msgs.length]);
-  // Other parts of the platform can open Miwa (e.g. the dashboard): window.dispatchEvent(new Event("mf-miwa")).
+  // Other parts of the platform can open the chat (e.g. the dashboard): window.dispatchEvent(new Event("mf-miwa")).
   useEffect(() => {
     // An event with a question as detail (the dashboard chat card) also asks it right away.
-    const o = (e: Event) => { setOpen(true); const q = (e as CustomEvent<unknown>).detail; if (typeof q === "string" && q.trim()) sendRef.current(q); };
+    // Or the conversation so far (the dashboard's Sofia card, "Se hele svaret"): the chat continues where it left off.
+    const o = (e: Event) => {
+      setOpen(true);
+      const d = (e as CustomEvent<unknown>).detail;
+      if (typeof d === "string" && d.trim()) sendRef.current(d);
+      else if (d && typeof d === "object" && Array.isArray((d as { turns?: unknown }).turns)) {
+        const turns = (d as { turns: unknown[] }).turns.flatMap((x) => {
+          const m = x as { from?: unknown; text?: unknown };
+          return (m.from === "me" || m.from === "miwa") && typeof m.text === "string" ? [{ from: m.from, text: m.text } as Msg] : [];
+        });
+        if (turns.length) setMsgs(turns.slice(-20));
+      }
+    };
     const c = () => setOpen(false);
     window.addEventListener("mf-miwa", o); window.addEventListener("mf-miwa-close", c);
     return () => { window.removeEventListener("mf-miwa", o); window.removeEventListener("mf-miwa-close", c); };
@@ -101,8 +113,8 @@ export function MiwaButton() {
         <button type="button" tabIndex={-1} aria-label={t.closeMiwa} onClick={() => setOpen(false)} className={`absolute inset-0 cursor-default bg-[#1a0f0c]/25 transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`} />
         <aside id="miwa-panel" aria-label={t.ask} style={place} className={`absolute flex max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-tl-[10px] bg-pf-white text-[#141416] shadow-[-24px_0_48px_-20px_rgba(32,22,19,.45)] transition duration-200 ease-[cubic-bezier(.2,.7,.2,1)] ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}>
           <header className="flex shrink-0 items-center gap-3 border-b border-[#f0f0f2] px-5 py-4">
-            <Image src="/img/chat-robot.webp" alt="" width={256} height={256} className="size-11 shrink-0" />
-            <span className="min-w-0 flex-1 leading-tight"><b className="block text-[16px] font-semibold">Miwa</b><span className="text-[12.5px] text-[#141416]/55">{t.subtitle}</span></span>
+            <Image src="/img/sofia-avatar.webp" alt="" width={192} height={192} className="size-11 shrink-0 rounded-full ring-2 ring-[#141416]/10" />
+            <span className="min-w-0 flex-1 leading-tight"><b className="block text-[16px] font-semibold">Sofia</b><span className="text-[12.5px] text-[#141416]/55">{t.subtitle}</span></span>
             <button type="button" onClick={() => setOpen(false)} aria-label={common.close} className="grid size-9 place-items-center rounded-full hover:bg-[#f0f0f2]"><XIcon size={17} weight="bold" /></button>
           </header>
           <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-5 [scrollbar-width:none]" aria-live="polite">

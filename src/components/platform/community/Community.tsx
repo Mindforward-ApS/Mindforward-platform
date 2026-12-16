@@ -33,8 +33,8 @@ const FILTERS: { k: Filter; Icon?: typeof MegaphoneIcon }[] = [
 // Example news from Mindforward under the featured card (no news backend yet). Texts: t.pages.community.news, same order.
 const NEWS: { href: string; img?: string; Icon?: typeof MegaphoneIcon }[] = [
   { href: "/forloeb", img: "/img/kort-mails.webp" },
-  { href: "/sandkasse", Icon: StackIcon },
-  { href: "/kalender", Icon: MegaphoneIcon },
+  { href: "/playbook", Icon: StackIcon },
+  { href: "/forloeb", Icon: MegaphoneIcon },
   { href: "/forloeb", img: "/img/kort-data.webp" },
   { href: "/forloeb", img: "/img/kort-projects.webp" },
   { href: "/praestationer", Icon: LightbulbIcon },

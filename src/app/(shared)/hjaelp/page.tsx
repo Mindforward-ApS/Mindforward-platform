@@ -6,6 +6,7 @@ import { Hjaelp } from "@/components/platform/hjaelp/Hjaelp";
 import { lightButton } from "@/components/ui/family";
 import { format } from "@/lib/i18n";
 import { getAuthContext } from "@/server/auth/authz";
+import { billingEnabled } from "@/server/billing/enabled";
 import { db } from "@/server/db";
 import { helpArticleUrl, helpIndex } from "@/server/support/help";
 import { getT } from "@/server/i18n/locale";
@@ -79,7 +80,7 @@ async function Gate({ sp }: { sp: Promise<{ q?: string | string[] }> }) {
   const employee = m?.organization.type === "BUSINESS" && m.role === "LEARNER";
   return (
     <div data-pf-cream>
-      <Hjaelp initialQuery={q} employee={employee} />
+      <Hjaelp initialQuery={q} employee={employee} billing={billingEnabled()} />
     </div>
   );
 }

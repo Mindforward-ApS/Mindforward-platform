@@ -10,6 +10,7 @@ import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { guardPage } from "@/server/auth/page-guard";
 import { getEntitlements } from "@/server/billing/entitlements";
+import { billingEnabled } from "@/server/billing/enabled";
 import { db } from "@/server/db";
 import { getT } from "@/server/i18n/locale";
 import { format } from "@/lib/i18n";
@@ -42,6 +43,7 @@ async function Content() {
   const pctLabel = (p: number | null) => (p === null ? "—" : format(d.pct, { n: p }));
   const orgId = ctx.membership.organizationId;
   const now = new Date();
+  const billing = billingEnabled();
   const [o, ent] = await Promise.all([orgOverview(db(), orgId, ctx.user.id, now), getEntitlements(db(), orgId, now)]);
   const a = await getOrgAdoption(db(), orgId, o.active, now);
   const seatsUsed = o.active + o.invited;
@@ -62,7 +64,7 @@ async function Content() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">{d.title}</h1>
-          <p className="mt-1 text-[14px] text-heading/65">{o.organization.name} · {format(d.seats, { used: seatsUsed, limit: ent.seatLimit })} · <Link href="/virksomhed/abonnement" className="font-semibold text-heading underline decoration-heading/30 underline-offset-2 hover:decoration-heading">{d.addSeats}</Link></p>
+          <p className="mt-1 text-[14px] text-heading/65">{o.organization.name} · {format(d.seats, { used: seatsUsed, limit: ent.seatLimit })}{billing && <> · <Link href="/virksomhed/abonnement" className="font-semibold text-heading underline decoration-heading/30 underline-offset-2 hover:decoration-heading">{d.addSeats}</Link></>}</p>
         </div>
         <InviteButton isCompanyAdmin trigger={{ label: (await getT()).pages.common.invite, className: "inline-flex h-10 items-center gap-1.5 rounded-[8px] px-4 text-[13.5px] font-semibold text-pf-white", style: { background: INK } }} />
       </div>
@@ -137,7 +139,7 @@ async function Content() {
             </dl>
             <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-[#141416]/[0.06] pt-2.5 text-[12.5px] font-semibold">
               <Link href="/hold" className="hover:underline">{d.seeTeam}</Link>
-              <Link href="/virksomhed/abonnement" className="hover:underline">{d.subscription}</Link>
+              {billing && <Link href="/virksomhed/abonnement" className="hover:underline">{d.subscription}</Link>}
               <Link href="/virksomhed/data" className="hover:underline">{d.data}</Link>
               <Link href="/virksomhed/databehandleraftale" className="hover:underline">{d.agreement}</Link>
             </div>

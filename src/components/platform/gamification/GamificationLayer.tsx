@@ -3,7 +3,7 @@
 // Unlock experience (spec 5.2), mounted once in the learner layout:
 // - COMMON badge → toast at the top for ~3 s, never interrupts.
 // - RARE badge and level up → full scene (dark overlay, pop, orange confetti, "Kun X % har denne", Del på LinkedIn /
-//   Fortsæt, Miwa).
+//   Fortsæt, Sofia).
 // - Afterwards the badge flies to the badge counter (data-badge-target) and the counter hops.
 // - One at a time from the queue; every unlock is also announced as text in a polite live region.
 // - Calm mode (setting or prefers-reduced-motion) removes all movement.
@@ -123,7 +123,7 @@ function Scene({ item, calm, onDone }: { item: QueueItem; calm: boolean; onDone:
         </div>
       )}
       <div role="dialog" aria-modal="true" aria-labelledby="gm-scene-title" aria-describedby="gm-scene-desc" className="relative w-full max-w-[420px] rounded-[10px] bg-pf-white px-8 pb-7 pt-9 text-center text-heading">
-        <Image src="/img/chat-robot.webp" alt="Miwa" width={72} height={72} className="absolute -top-9 right-6 size-[72px] object-contain" />
+        <Image src="/img/sofia-avatar.webp" alt="Sofia" width={72} height={72} className="absolute -top-9 right-6 size-[72px] rounded-full object-cover ring-4 ring-pf-white" />
         <div ref={badge} className={`mx-auto grid w-fit place-items-center ${calm ? "" : "gm-pop"}`}>
           {isLevel ? <span className="grid size-[104px] place-items-center rounded-full text-pf-white" style={{ background: ORANGE_AA }}><TrophyIcon size={46} weight="fill" /></span> : <HexBadge icon={item.badge.icon} tone={toneFor(item.badge.tier, true)} size={104} />}
         </div>

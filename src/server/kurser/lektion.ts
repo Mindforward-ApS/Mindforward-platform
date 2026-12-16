@@ -1,6 +1,6 @@
 import "server-only";
 import type { Help, KlikBlock, ProevBlock, QuizQuestion, SeBlock } from "@/lib/schemas/kurser";
-import { licenceOf, savedChoices, stepKey, type Licence } from "@/lib/kurser-valg";
+import { licenceOf, savedChoices, savedKlik, stepKey, type Licence } from "@/lib/kurser-valg";
 import { planLine } from "./plan-line";
 import type { Locale } from "@/lib/i18n";
 import { chosenTool, findLesson, lessonVideoFor, personal, TOOL_NAME, type Tool, type Who } from "./catalog";
@@ -16,7 +16,8 @@ export type ViewProev = Omit<ProevBlock, "tasks"> & { tasks: { own: string; exam
 export type ViewBlock = SeBlock | ViewProev | KlikBlock;
 
 /** Where learners do KLIK SELV (Marco 2026-12-14: in their own tool, no sandbox). */
-export const TOOL_SITE: Record<Tool, string> = { chatgpt: "https://chatgpt.com", claude: "https://claude.ai", copilot: "https://m365.cloud.microsoft" };
+export { TOOL_SITE } from "@/lib/kurser-retning";
+import { TOOL_SITE } from "@/lib/kurser-retning";
 
 /** The Copilot licence answer lives in lesson 1.2, in the step that offers "Med licens". */
 const LICENCE_LESSON = { slug: "copilot", key: "1-2" };
@@ -43,7 +44,6 @@ export interface LektionView {
   outro: string;
   quiz: QuizQuestion[];
   next: { href: string; title: string; minutes: number } | null;
-  sandboxHref: string;
   /** Explainer video for Lær, when one has been made (public/video/kurser/<kursus>-<lektion>.mp4). */
   video: string | null;
   /** English UI with the Danish video (no <id>.en.mp4 yet): the lesson says "Video in Danish". */
@@ -52,6 +52,8 @@ export interface LektionView {
   tool: { name: string; url: string };
   /** Answers already picked in this lesson's KLIK SELV (step key → answer slug). */
   choices: Record<string, string>;
+  /** The click simulation's saved result, so it stays done after leaving the lesson (FEJLLISTE 23). */
+  klikResult: ReturnType<typeof savedKlik>;
   /** Copilot: what Sofia says without the licence, and the learner's licence answer from lesson 1.2. */
   noLicence: { text: string; licence: Licence } | null;
 }
@@ -106,11 +108,11 @@ export async function lektionView(
     outro: l.outro,
     quiz: l.quiz,
     next: found.next ? { href: `/forloeb/${k.slug}/${found.next.key}`, title: found.next.title, minutes: found.next.minutes } : null,
-    sandboxHref: `/sandkasse/${tool}`,
     video: video.src,
     videoInDanish: video.inDanish,
     tool: { name: TOOL_NAME[tool], url: TOOL_SITE[tool] },
     choices: savedChoices(l.id, items),
+    klikResult: savedKlik(l.id, items),
     noLicence: l.noLicence ? { text: l.noLicence, licence: licenceFrom(items) } : null,
   };
 }

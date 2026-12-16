@@ -37,9 +37,14 @@ export function CookieBanner({ t }: { t: Strings }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    // Reading document.cookie must happen after hydration; the banner is client-only by design.
+    // Reading document.cookie must happen after hydration; the banner is client-only by design. The choice is also kept
+    // in localStorage (FEJLLISTE 76: a choice made while the page was still loading could be lost, and the banner came
+    // back on the next page); either one counts.
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(COOKIE_CHOICE); } catch { /* private mode */ }
+    const none = readCookieChoice(document.cookie) === null && saved !== "necessary" && saved !== "statistics";
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setOpen(readCookieChoice(document.cookie) === null);
+    setOpen(none);
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_EVENT, reopen);
     return () => window.removeEventListener(OPEN_EVENT, reopen);
@@ -47,6 +52,7 @@ export function CookieBanner({ t }: { t: Strings }) {
 
   function choose(choice: CookieChoice) {
     document.cookie = `${COOKIE_CHOICE}=v1.${choice}; Max-Age=${MAX_AGE}; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    try { localStorage.setItem(COOKIE_CHOICE, choice); } catch { /* private mode */ }
     setOpen(false);
     window.dispatchEvent(new CustomEvent<CookieChoice>(COOKIE_CHOICE_EVENT, { detail: choice }));
   }

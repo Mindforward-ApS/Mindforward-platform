@@ -5,6 +5,14 @@
 
 export type Tool = "chatgpt" | "claude" | "copilot";
 export const TOOL_KEYS: readonly Tool[] = ["chatgpt", "claude", "copilot"];
+/** Where each tool lives on the web. Learners practise in their own tool (no Øvemiljø since Marco 14/12). */
+export const TOOL_SITE: Record<Tool, string> = { chatgpt: "https://chatgpt.com", claude: "https://claude.ai", copilot: "https://m365.cloud.microsoft" };
+/** The tool's site from its display name ("ChatGPT", "Claude", "Copilot"), or null. */
+export const toolSiteByName = (name: string | null | undefined): string | null => {
+  const k = name?.trim().toLowerCase() ?? "";
+  const tool = TOOL_KEYS.find((t) => k.includes(t));
+  return tool ? TOOL_SITE[tool] : null;
+};
 
 /** A track key from the database ("CLAUDE") as a tool, or null (also for tracks without a course, e.g. GEMINI). */
 export const toolOfKey = (key: string | null | undefined): Tool | null => {

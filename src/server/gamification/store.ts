@@ -2,6 +2,7 @@ import "server-only";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import { localDay, type FactSource } from "./badge-rules";
 import type { Actor, GamificationStore } from "./engine";
+import { SANDBOX_ONLY_BADGES } from "@/server/gamification/catalog";
 
 // Prisma implementation of the engine's store. Idempotency comes from the unique keys:
 // activity_event (userId, dedupeKey), xp_entry (userId, sourceKey), user_badge (userId, badgeId).
@@ -43,7 +44,7 @@ export function prismaStore(db: PrismaClient, now: () => Date = () => new Date()
       return paid;
     },
 
-    activeBadges: () => db.badge.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true, description: true, icon: true, tier: true, active: true } }),
+    activeBadges: () => db.badge.findMany({ where: { active: true, id: { notIn: [...SANDBOX_ONLY_BADGES] } }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true, description: true, icon: true, tier: true, active: true } }),
 
     async unlockedIds(userId) {
       const rows = await db.userBadge.findMany({ where: { userId }, select: { badgeId: true } });

@@ -1,26 +1,14 @@
 // Betalingsmetoder (Marco 2026-11-30, after his "Payment Methods" reference): the saved card(s) as real-looking cards
 // with the card brand, last 4 digits and expiry from Stripe, and the latest payments under them. The full card number
-// is never available (Stripe only gives the last 4). Without Stripe data: an example, marked "Eksempeldata".
+// is never available (Stripe only gives the last 4). Real data only (Marco 2026-12-16): without Stripe data a short
+// empty line, never example cards or payments. Only rendered when billing is on (BILLING_ENABLED).
 import { ArrowRightIcon, CaretRightIcon, CreditCardIcon, DotsThreeVerticalIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { addCard } from "@/app/(learner)/konto/abonnement/actions";
 import Image from "next/image";
 import Link from "next/link";
-import { Demo } from "@/components/platform/ui";
 import type { PaymentOverview } from "@/server/billing/payment-overview";
 import { intlTag } from "@/lib/i18n";
 import { getLocale, getT } from "@/server/i18n/locale";
-
-// The example payments' title is filled in from t.pages.payment.exampleTitle.
-const EXAMPLE: PaymentOverview = {
-  cards: [
-    { id: "a", brand: "visa", last4: "8942", exp: "09/28", holder: "Marco Nielsen" },
-    { id: "b", brand: "mastercard", last4: "4417", exp: "03/27", holder: "Marco Nielsen" },
-  ],
-  payments: [
-    { id: "1", title: "Mindforward Pro, månedligt", date: new Date("2026-11-01T09:23:00"), amount: 149, currency: "DKK", status: "betalt" },
-    { id: "2", title: "Mindforward Pro, månedligt", date: new Date("2026-12-01T09:00:00"), amount: 149, currency: "DKK", status: "afventer" },
-  ],
-};
 
 function BrandMark({ brand, dark }: { brand: string; dark: boolean }) {
   if (brand === "visa") return <span className={`text-[22px] font-black italic tracking-[-0.02em] ${dark ? "text-pf-white" : "text-[#1a1f71]"}`}>VISA</span>;
@@ -35,13 +23,12 @@ export async function Betaling({ data, photo, manageHref = "/konto/abonnement", 
   const pages = (await getT()).pages;
   const t = pages.payment;
   const tag = intlTag(await getLocale());
-  const demo = !data || data.cards.length === 0;
-  const d = demo ? { ...EXAMPLE, payments: EXAMPLE.payments.map((p) => ({ ...p, title: t.exampleTitle })) } : data;
+  const d: PaymentOverview = data ?? { cards: [], payments: [] };
   const kr = (n: number, c: string) => new Intl.NumberFormat(tag, { style: "currency", currency: c }).format(n);
   return (
     <section className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-4">
       <div className="flex h-7 items-center justify-between">
-        <h2 className="flex items-center gap-2.5 text-[17px] font-bold"><CreditCardIcon size={22} />{t.title} {demo && <Demo />}</h2>
+        <h2 className="flex items-center gap-2.5 text-[17px] font-bold"><CreditCardIcon size={22} />{t.title}</h2>
         <span className="flex items-center gap-1.5">
           {/* Tilføj kort (Marco 2026-12-11): Stripe's own card page saves it; we never see the card number. */}
           <form action={addCard}>
@@ -57,6 +44,7 @@ export async function Betaling({ data, photo, manageHref = "/konto/abonnement", 
           {notice === "tilfoejet" ? t.added : t.failed}
         </p>
       )}
+      {d.cards.length === 0 && d.payments.length === 0 && <p className="mt-3 text-[13px] text-heading/60">{t.empty}</p>}
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {d.cards.map((c, i) => {
           const dark = i === 0;
