@@ -2219,8 +2219,8 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Hi {fornavn}. My name is Sofia, and I'm with you all the way. First, three short questions, so the exercises are about your work as {rolle}. Then I'll show you around ChatGPT.",
-                "fallback": "Hi. My name is Sofia, and I'm with you all the way. First, three short questions, so the exercises are about your own work. Then I'll show you around ChatGPT."
+                "withContext": "Hi {fornavn}. I'm with you all the way. First, three short questions, so the exercises are about your work as {rolle}. Then I'll show you around ChatGPT.",
+                "fallback": "Hi. I'm with you all the way. First, three short questions, so the exercises are about your own work. Then I'll show you around ChatGPT."
               },
               "blocks": [
                 {
@@ -8383,8 +8383,8 @@
               "optional": false,
               "tjek": 2,
               "intro": {
-                "withContext": "Hi {fornavn}. I'm Sofia, and I'll be with you all the way through the Claude course. First, I'll show you where things are, so you don't have to search once we get started. It takes about seven minutes.",
-                "fallback": "Hi. I'm Sofia, and I'll be with you all the way through the Claude course. First, I'll show you where things are, so you don't have to search once we get started. It takes about seven minutes."
+                "withContext": "Hi {fornavn}. I'll be with you all the way through the Claude course. First, I'll show you where things are, so you don't have to search once we get started. It takes about seven minutes.",
+                "fallback": "Hi. I'll be with you all the way through the Claude course. First, I'll show you where things are, so you don't have to search once we get started. It takes about seven minutes."
               },
               "blocks": [
                 {
@@ -13727,8 +13727,8 @@
               "optional": false,
               "tjek": 7,
               "intro": {
-                "withContext": "Hi {fornavn}. My name is Sofia, and I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes.",
-                "fallback": "Hi. My name is Sofia, and I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes."
+                "withContext": "Hi {fornavn}. I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes.",
+                "fallback": "Hi. I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes."
               },
               "blocks": [
                 {

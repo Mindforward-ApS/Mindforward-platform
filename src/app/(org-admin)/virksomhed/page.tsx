@@ -47,10 +47,11 @@ async function Content() {
   const [o, ent] = await Promise.all([orgOverview(db(), orgId, ctx.user.id, now), getEntitlements(db(), orgId, now)]);
   const a = await getOrgAdoption(db(), orgId, o.active, now);
   const seatsUsed = o.active + o.invited;
-  const checklist: [string, boolean, string][] = [
+  // The fourth value is the guided tour's target on that row (src/lib/tour.ts).
+  const checklist: [string, boolean, string, string?][] = [
     [t.checklist.dpa, o.organization.dpaAcceptedAt !== null, "/virksomhed/databehandleraftale"],
     [t.checklist.invite, o.anyInvitationSent, "/hold"],
-    [t.checklist.tryModule, o.actorTriedModule, "/forloeb"],
+    [t.checklist.tryModule, o.actorTriedModule, "/forloeb", "admin-tjek-proev"],
     [t.checklist.policy, o.organization.aiPolicyUrl !== null, "/virksomhed/rapport"],
   ];
   const doneCount = checklist.filter(([, d]) => d).length;
@@ -62,14 +63,14 @@ async function Content() {
     <div className="flex flex-col gap-[clamp(12px,2.2vh,20px)] pt-2 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
       <AdminTabs />
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
+        <div data-tour="admin-titel">
           <h1 className="text-[28px] font-extrabold leading-tight tracking-[-0.025em]">{d.title}</h1>
           <p className="mt-1 text-[14px] text-heading/65">{o.organization.name} · {format(d.seats, { used: seatsUsed, limit: ent.seatLimit })}{billing && <> · <Link href="/virksomhed/abonnement" className="font-semibold text-heading underline decoration-heading/30 underline-offset-2 hover:decoration-heading">{d.addSeats}</Link></>}</p>
         </div>
         <InviteButton isCompanyAdmin trigger={{ label: (await getT()).pages.common.invite, className: "inline-flex h-10 items-center gap-1.5 rounded-[8px] px-4 text-[13.5px] font-semibold text-pf-white", style: { background: INK } }} />
       </div>
 
-      <ul className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4" data-testid="overview-stats">
+      <ul className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4" data-testid="overview-stats" data-tour="admin-tal">
         {kpis.map(([label, value, sub]) => (
           <li key={label} className={`${CARD} px-5 py-[clamp(10px,1.8vh,16px)]`}>
             <span className="block text-[13px] font-semibold text-heading/65">{label}</span>
@@ -110,14 +111,14 @@ async function Content() {
         </section>
 
         <div className="flex min-h-0 flex-col gap-4">
-          <section className={`${CARD} flex flex-col px-5 py-[clamp(12px,2vh,20px)]`} data-testid="onboarding-checklist">
+          <section className={`${CARD} flex flex-col px-5 py-[clamp(12px,2vh,20px)]`} data-testid="onboarding-checklist" data-tour="admin-tjekliste">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-[16px] font-bold">{d.gettingStarted}</h2>
               <span className="text-[12.5px] tabular-nums text-heading/55">{format(d.doneCount, { a: doneCount, b: checklist.length })}</span>
             </div>
             <ol className="mt-2 flex flex-col">
-              {checklist.map(([label, done, href]) => (
-                <li key={label} className="border-t border-[#141416]/[0.06] first:border-0">
+              {checklist.map(([label, done, href, tour]) => (
+                <li key={label} data-tour={tour} className="border-t border-[#141416]/[0.06] first:border-0">
                   <Link href={href} className="-mx-2 flex items-center gap-3 rounded-[6px] px-2 py-[clamp(6px,1.2vh,10px)] text-[13.5px] transition hover:bg-[#f7f7f8]">
                     <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold ${done ? "text-pf-white" : "border border-[#141416]/20 text-heading/40"}`} style={done ? { background: ORANGE } : undefined}>{done ? "✓" : ""}</span>
                     <span className={`min-w-0 flex-1 ${done ? "text-heading/55 line-through decoration-heading/25" : "font-semibold"}`}>{label}</span>
@@ -127,7 +128,7 @@ async function Content() {
             </ol>
           </section>
 
-          <section className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-[clamp(12px,2vh,20px)]`}>
+          <section data-tour="admin-hold" className={`${CARD} flex min-h-0 flex-1 flex-col px-5 py-[clamp(12px,2vh,20px)]`}>
             <h2 className="text-[16px] font-bold">{d.team}</h2>
             <dl className="mt-2 grid grid-cols-3 gap-3">
               {[[d.active, o.active], [d.invited, o.invited], [d.certificates, o.certificates]].map(([l, v]) => (
@@ -141,7 +142,7 @@ async function Content() {
               <Link href="/hold" className="hover:underline">{d.seeTeam}</Link>
               {billing && <Link href="/virksomhed/abonnement" className="hover:underline">{d.subscription}</Link>}
               <Link href="/virksomhed/data" className="hover:underline">{d.data}</Link>
-              <Link href="/virksomhed/databehandleraftale" className="hover:underline">{d.agreement}</Link>
+              <Link href="/virksomhed/databehandleraftale" data-tour="admin-dpa" className="hover:underline">{d.agreement}</Link>
             </div>
           </section>
         </div>

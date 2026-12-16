@@ -2089,6 +2089,10 @@ model LearnerPreference {
   highContrast Boolean  @default(false)
   dyslexia     Boolean  @default(false)
   calm         Boolean  @default(false)
+  // Sofia's guided tour (Marco 2026-12-16): when the person first saw each tour, so it never starts again by itself on
+  // a new device. null = not seen yet. Hjælp › Kom i gang starts it again at any time.
+  tourEmployeeSeenAt DateTime?
+  tourAdminSeenAt    DateTime?
   updatedAt    DateTime @updatedAt
 
   @@map("learner_preference")

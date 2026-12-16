@@ -100,7 +100,7 @@ export function Hjaelp({ initialQuery, employee = false, billing = false }: { ar
   }
 
   return (
-    <div className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
+    <div data-tour="hjaelp-side" className="flex flex-col gap-3.5 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
       <h1 className="sr-only">{th.title}</h1>
 
       {/* Banner */}
@@ -134,7 +134,7 @@ export function Hjaelp({ initialQuery, employee = false, billing = false }: { ar
             {/* The guides share the card's height equally (Marco 2026-12-10). */}
             <ul className="flex flex-1 flex-col">
               {guides.map((g) => (
-                <li key={g.t} className="flex min-h-[64px] flex-1 border-t border-[#f0f0f2] first:border-0">
+                <li key={g.t} data-tour={g.href === "/hjem?tur=1" ? "hjaelp-tur" : undefined} className="flex min-h-[64px] flex-1 border-t border-[#f0f0f2] first:border-0">
                   <Link href={g.sofia ? "/hjaelp" : g.href} onClick={g.sofia ? (e) => { e.preventDefault(); window.dispatchEvent(new Event("mf-miwa")); } : undefined} className="group flex min-w-0 flex-1 items-center gap-3 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
                     <span className="relative h-[56px] w-[96px] shrink-0 overflow-hidden rounded-[10px]" style={g.img === "sofia" ? { background: BROWN } : undefined}>
                       {g.img === "sofia"

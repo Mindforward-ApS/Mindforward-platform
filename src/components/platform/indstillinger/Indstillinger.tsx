@@ -456,7 +456,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
             const on = tab === k;
             const line = i > 0 && !on && menu[i - 1]!.k !== tab;
             return (
-              <button key={k} type="button" onClick={() => setTab(k)} aria-current={on ? "page" : undefined}
+              <button key={k} type="button" data-tour={`ind-${k}`} onClick={() => setTab(k)} aria-current={on ? "page" : undefined}
                 className={`relative flex min-h-[60px] flex-1 items-center gap-3.5 rounded-[10px] px-3.5 text-left transition ${on ? "bg-[#141416]/[0.06]" : "hover:bg-[#f7f7f8]"}`}>
                 {line && <span aria-hidden className="absolute inset-x-3.5 top-0 border-t border-[#f0f0f2]" />}
                 <Icon size={24} />
@@ -467,7 +467,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
           {/* The admin pages moved to the sidebar (Marco 2026-12-11). */}
         </nav>
         {/* The section fills the rest of the page; a tall section scrolls inside. */}
-        <div data-ind-cards className="relative min-h-0 min-w-0 overflow-y-auto [scrollbar-width:none]">{body[tab]}</div>
+        <div data-ind-cards data-tour="ind-indhold" className="relative min-h-0 min-w-0 overflow-y-auto [scrollbar-width:none]">{body[tab]}</div>
       </div>
     </div>
   );

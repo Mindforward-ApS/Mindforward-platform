@@ -309,7 +309,7 @@ export function LektionNy({ v, startText = false }: { v: LektionView; startText?
   return (
     <div className="flex flex-col gap-3 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)] lg:pb-[clamp(8px,1.6vh,16px)]">
       <div className="flex shrink-0 flex-wrap items-center gap-3">
-        <nav aria-label={t.learn.common.breadcrumbs} className="min-w-0 flex-1">
+        <nav aria-label={t.learn.common.breadcrumbs} data-tour="lektion-sti" className="min-w-0 flex-1">
           <ol className="flex min-w-0 items-center gap-2 text-[14px] font-medium">
             <li className="truncate">
               <Link href={v.course.href} className="hover:underline">{v.course.title}</Link>
@@ -324,11 +324,11 @@ export function LektionNy({ v, startText = false }: { v: LektionView; startText?
         </nav>
       </div>
 
-      <ol aria-label={tl.stepsAria} className="grid shrink-0 gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+      <ol aria-label={tl.stepsAria} data-tour="lektion-trin" className="grid shrink-0 gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
         {steps.map((s, i) => {
           const done = i < at, now = i === at;
           return (
-            <li key={i} aria-current={now ? "step" : undefined} className="min-w-0">
+            <li key={i} data-tour={`lektion-trin-${s.kind}`} aria-current={now ? "step" : undefined} className="min-w-0">
               <span aria-hidden className="block h-2 overflow-hidden rounded-full bg-[#ececef]">
                 <span className="block h-full rounded-full" style={{ width: done || now ? "100%" : "0%", background: now ? BAR : done ? "#141416" : undefined, opacity: done ? 0.75 : 1 }} />
               </span>
@@ -348,7 +348,7 @@ export function LektionNy({ v, startText = false }: { v: LektionView; startText?
           {/* Lær has no card (Marco 2026-12-11): the text sits straight on the grey page. */}
           <div className={`${simRunning ? "h-full" : "max-w-[920px]"} ${watching || simRunning ? "flex h-full flex-col" : step.kind === "learn" ? "flex min-h-full flex-col" : "mx-auto"}`}>
             {at === 0 && (
-              <div className="mb-[clamp(10px,2vh,20px)]">
+              <div data-tour="lektion-titel" className="mb-[clamp(10px,2vh,20px)]">
                 <div className="flex items-start justify-between gap-4">
                   <h1 className="text-[clamp(22px,3vh,28px)] leading-tight font-semibold tracking-[-0.02em]">{v.lesson.title}</h1>
                   {/* Se video / Læs sits top right so the video starts high and nothing scrolls (Marco 2026-12-12). */}

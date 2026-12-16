@@ -123,7 +123,7 @@ export function Licenser({ data }: { data: LicensData }) {
     <div className="flex flex-col gap-3" data-testid="licences">
       {/* Status */}
       <section className={`${CARD} px-5 py-4`}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div data-tour="lic-status" className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <h2 className="text-[17px] font-bold">{all.pages.settings.subscription.title}</h2>
             <span className={PILL} data-testid="subscription-status">{statusLabel}</span>
@@ -133,7 +133,7 @@ export function Licenser({ data }: { data: LicensData }) {
         {free && <p className="mt-1 text-[13px] text-heading/60">{t.freeLead}</p>}
         {data.cancelAtPeriodEnd && data.periodEnd && <p className="mt-1 text-[13px] text-heading/60">{format(t.endsOn, { date: day(data.periodEnd) })}</p>}
         {data.status === "TRIALING" && data.trialEnd && <p className="mt-1 text-[13px] text-heading/60">{format(t.trialEnds, { date: day(data.trialEnd) })}</p>}
-        <dl className={`mt-4 grid gap-3 ${free ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-4"}`}>
+        <dl data-tour="lic-licenser" className={`mt-4 grid gap-3 ${free ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-4"}`}>
           {cells.map((c) => (
             <div key={c.k} className="rounded-[10px] bg-[#f7f7f8] px-4 py-3">
               <dt className="text-[12.5px] text-heading/60">{c.k}</dt>
@@ -147,7 +147,7 @@ export function Licenser({ data }: { data: LicensData }) {
 
       {/* Change / buy licences */}
       {showStepper && (
-        <section className={`${CARD} px-5 py-4`} data-testid="licence-stepper">
+        <section className={`${CARD} px-5 py-4`} data-testid="licence-stepper" data-tour="lic-tilfoej">
           <h2 className="text-[17px] font-bold">{active ? t.changeTitle : t.buyTitle}</h2>
           <p className="mt-0.5 text-[13px] text-heading/60">{format(t.rules, { min: billingRules.b2bMinSeats, used: data.seats.used })}</p>
           {!active && (
@@ -194,7 +194,7 @@ export function Licenser({ data }: { data: LicensData }) {
 
       {/* Invoices */}
       {!free && (
-        <section className={`${CARD} px-5 py-4`} data-testid="invoices">
+        <section className={`${CARD} px-5 py-4`} data-testid="invoices" data-tour="lic-fakturaer">
           <h2 className="text-[17px] font-bold">{t.invoices}</h2>
           <p className="mt-0.5 text-[13px] text-heading/60">{data.billing.email ? format(t.invoicesLead, { email: data.billing.email }) : t.invoicesLeadNoEmail}</p>
           {data.invoices.length === 0 ? (

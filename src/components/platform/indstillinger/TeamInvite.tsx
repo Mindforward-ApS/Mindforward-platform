@@ -66,14 +66,14 @@ function InviteCard({ view, billing }: { view: TeamInviteView; billing: boolean 
   );
 
   return (
-    <section className={`${CARD} px-5 py-4`} aria-labelledby="team-invite-title">
+    <section className={`${CARD} px-5 py-4`} aria-labelledby="team-invite-title" data-tour="inviter-form">
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
           <h2 id="team-invite-title" className="text-[16px] font-bold">{t.inviteTitle}</h2>
           <p className="mt-0.5 text-[13px] text-heading/60">{t.inviteLead}</p>
         </div>
       </div>
-      <p data-testid="invite-usage" className="mt-3 text-[13px] font-semibold text-heading/70">{format(t.usage, { used: capacity.used, limit: capacity.limit })}</p>
+      <p data-testid="invite-usage" data-tour="invite-licenser" className="mt-3 text-[13px] font-semibold text-heading/70">{format(t.usage, { used: capacity.used, limit: capacity.limit })}</p>
       <span aria-hidden className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-[#141416]/[0.08]">
         <span data-ink className="block h-full rounded-full bg-[var(--pf-201613)]" style={{ width: `${capacity.limit > 0 ? Math.min(100, Math.round((capacity.used / capacity.limit) * 100)) : 100}%` }} />
       </span>
@@ -127,7 +127,7 @@ function InviteCard({ view, billing }: { view: TeamInviteView; billing: boolean 
 function PendingCard({ invitations }: { invitations: TeamInviteView["invitations"] }) {
   const t = useT().pages.settings.team;
   return (
-    <section className={`${CARD} px-5 py-4`} data-testid="pending-invitations">
+    <section className={`${CARD} px-5 py-4`} data-testid="pending-invitations" data-tour="ventende">
       <Head title={t.pendingTitle} lead={t.pendingLead} aside={invitations.length > 0 ? <span className={PILL}>{invitations.length}</span> : undefined} />
       {invitations.length === 0 ? (
         <p className="mt-3 text-[13px] text-heading/55">{t.pendingEmpty}</p>
@@ -181,7 +181,7 @@ function MembersCard({ members }: { members: TeamInviteView["members"] }) {
     return members.filter((m) => (!role || m.role === role) && (!needle || m.name.toLowerCase().includes(needle) || m.email.toLowerCase().includes(needle)));
   }, [members, q, role]);
   return (
-    <section className={`${CARD} px-5 py-4`} data-testid="team-members">
+    <section className={`${CARD} px-5 py-4`} data-testid="team-members" data-tour="medarbejdere">
       <Head title={t.membersTitle} aside={<span className={PILL}>{format(t.membersCount, { n: members.length })}</span>} />
       <div className="mt-3 flex gap-2 max-sm:flex-col">
         <label className="min-w-0 flex-1">

@@ -143,7 +143,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
           </section>
           {/* Standardforløb for nye medarbejdere (Marco 2026-12-16: under Teams & organisationer, owners/admins only). */}
           {orgDefault && (
-            <form action={chooseOrgDefaultTrack} data-testid="retning-standard" className="flex flex-wrap items-center gap-3 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-4 text-heading">
+            <form action={chooseOrgDefaultTrack} data-testid="retning-standard" data-tour="standardforloeb" className="flex flex-wrap items-center gap-3 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-4 text-heading">
               <div className="min-w-0 flex-1">
                 <label htmlFor="retning-standard" className="block text-[16px] font-bold">{m.pages.track.orgTitle}</label>
                 <p className="mt-0.5 text-[13px] text-heading/60">{m.pages.track.orgLead}</p>

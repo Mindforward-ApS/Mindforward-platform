@@ -12,8 +12,8 @@ import { db } from "@/server/db";
 import { getXpSummary } from "@/server/gamification/collection";
 import { FremdriftSync } from "@/components/platform/kurser/kursus-fremdrift";
 import { listFremdrift } from "@/server/kurser/fremdrift";
-import { chosenTool, visibleKurser } from "@/server/kurser/catalog";
-import { dashboardKurser } from "@/server/kurser/oversigt";
+import { chosenTool, TOOL_NAME } from "@/server/kurser/catalog";
+import { firstLessonHref, SEEN_COLUMN, tourKind } from "@/lib/tour";
 import { getLocale, getT } from "@/server/i18n/locale";
 
 // Signed-in app frame (Marco 2026-12-06): on desktop a sidebar with the logo and menu (SideNav), and a top bar with search,
@@ -58,29 +58,28 @@ const frameUser = cache(async () => {
     firstName: (ctx.user.name ?? "").trim().split(/\s+/)[0] ?? "",
     isCompanyAdmin,
     isPersonal: membership?.organization.type !== "BUSINESS",
+    tourKind: tourKind(membership?.organization.type, membership?.role),
   };
 });
 
 async function Top() {
   const user = await frameUser();
   const preview = process.env.PREVIEW_AUTO_LOGIN === "1" && process.env.VERCEL_ENV !== "production";
-  // First-login tour by Sofia; in the frame so it can walk across pages.
-  const first = user?.firstName ?? "";
-  // Course progress from the database to the browser's copy (Marco 2026-12-11).
+  // Sofia's guided tour (Marco 2026-12-16): one tour for employees and one for company owners/admins, 14 steps each. In
+  // the frame so it can walk across pages; "seen" is stored per user, so it starts by itself only once.
   const ctx = await getAuthContext().catch(() => null);
   const orgId = ctx?.session.activeOrganizationId;
-  // One first lesson everywhere (FEJLLISTE 22): the tour shows and ends in the learner's next lesson, the same one as
-  // "Din næste lektion" on the dashboard and the welcome mail's link (the learning plan's order).
-  const locale = await getLocale();
   const owner = ctx && orgId ? { userId: ctx.user.id, organizationId: orgId } : null;
   const tool = owner ? await chosenTool(db(), owner).catch(() => null) : null;
-  const plan = owner ? await dashboardKurser(db(), owner, tool, locale).catch(() => null) : null;
-  const next = { href: plan?.next?.href ?? `/forloeb/${visibleKurser(tool, locale)[0]?.slug ?? ""}` };
+  const kind = user?.tourKind ?? "employee";
+  const seenRow = ctx ? await db().learnerPreference.findUnique({ where: { userId: ctx.user.id }, select: { tourEmployeeSeenAt: true, tourAdminSeenAt: true } }).catch(() => undefined) : undefined;
+  // Could not read it: count it as seen rather than starting the tour on every page load.
+  const seen = seenRow === undefined || Boolean(seenRow?.[SEEN_COLUMN[kind]]);
   const fremdrift = ctx && orgId ? await listFremdrift(db(), { userId: ctx.user.id, organizationId: orgId }).catch(() => null) : null;
   return (
     <>
     {ctx && fremdrift && <FremdriftSync userId={`${ctx.user.id}:${orgId}`} ids={fremdrift} />}
-    <Tour name={first} nextHref={next.href} personal={Boolean(user?.isPersonal)} />
+    {ctx && <Tour kind={kind} seen={seen} name={user?.firstName ?? ""} tool={tool ? TOOL_NAME[tool] : null} lessonHref={firstLessonHref(tool)} personal={Boolean(user?.isPersonal)} />}
     <TopNav
       user={user && { name: user.name, photo: user.photo, initials: user.initials, role: user.role, isCompanyAdmin: user.isCompanyAdmin, isPersonal: user.isPersonal }}
       preview={preview}
@@ -143,7 +142,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
           <Top />
         </Suspense>
         <div id="indhold" data-pf-main className="app-panel min-w-0 flex-1 px-4 lg:px-8">
-          <div data-pf-page className="pt-2 pb-6">
+          <div data-pf-page data-tour="side-indhold" className="pt-2 pb-6">
             {children}
           </div>
         </div>
