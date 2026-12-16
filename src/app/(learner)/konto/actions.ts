@@ -11,6 +11,9 @@ import { setActiveOrganization } from "@/server/orgs/service";
 import { setOrgDefaultTrack, switchOwnTrack } from "@/server/platform/tracks";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { assertBusinessOrg } from "@/server/admin/context";
+import QRCode from "qrcode";
+import { validatePhoto, type PhotoError } from "@/server/account/photo";
+import { disableTwoFactor, enableTwoFactor, startEnrollment } from "@/server/auth/two-factor";
 
 export async function switchOrganization(formData: FormData) {
   const organizationId = z.string().min(1).parse(formData.get("organizationId"));
@@ -50,4 +53,51 @@ export async function chooseOrgDefaultTrack(formData: FormData) {
   const key = raw === "" || raw === null ? null : z.enum(["CHATGPT", "COPILOT", "CLAUDE"]).parse(raw);
   await setOrgDefaultTrack(db(), { organizationId: ctx.membership.organizationId, actorUserId: ctx.user.id }, key);
   revalidatePath("/konto");
+}
+
+// Indstillinger › Konto › Profilbillede (Marco 2026-12-16: "Billedet bliver ikke gemt"): the browser sends a small,
+// already shrunk picture; it is stored on the user and shown everywhere (top bar, settings) after a refresh.
+export async function saveProfilePhoto(dataUrl: string): Promise<{ ok: true } | { ok: false; error: PhotoError }> {
+  const ctx = await requireUser();
+  const photo = validatePhoto(dataUrl);
+  if (!photo.ok) return photo;
+  await db().user.update({ where: { id: ctx.user.id }, data: { image: photo.value } });
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function removeProfilePhoto(): Promise<{ ok: true }> {
+  const ctx = await requireUser();
+  await db().user.update({ where: { id: ctx.user.id }, data: { image: null } });
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+// Indstillinger › Konto › Sikkerhed: two-factor login with an authenticator app (TOTP), for every user.
+const codeInput = z.string().trim().min(6).max(20);
+
+/** Step 1: a new secret; the QR code and the key to type by hand are shown once. Not on until a code is confirmed. */
+export async function startTwoFactorSetup(): Promise<{ qr: string; secret: string }> {
+  const ctx = await requireUser();
+  const { secret, otpauthUri } = await startEnrollment(db(), { id: ctx.user.id, email: ctx.user.email });
+  return { qr: await QRCode.toDataURL(otpauthUri, { margin: 1, width: 192 }), secret };
+}
+
+/** Step 2: the first code from the app turns it on; the backup codes are returned once. */
+export async function confirmTwoFactorSetup(code: string): Promise<{ ok: true; backupCodes: string[] } | { ok: false }> {
+  const ctx = await requireUser();
+  const parsed = codeInput.safeParse(code);
+  if (!parsed.success) return { ok: false };
+  const res = await enableTwoFactor(db(), { userId: ctx.user.id, sessionId: ctx.session.id, code: parsed.data });
+  if (res.ok) revalidatePath("/konto");
+  return res;
+}
+
+export async function turnOffTwoFactor(code: string): Promise<{ ok: boolean }> {
+  const ctx = await requireUser();
+  const parsed = codeInput.safeParse(code);
+  if (!parsed.success) return { ok: false };
+  const ok = await disableTwoFactor(db(), { userId: ctx.user.id, code: parsed.data });
+  if (ok) revalidatePath("/konto");
+  return { ok };
 }

@@ -56,6 +56,8 @@ html[data-theme="dark"] .app .mix-blend-multiply { mix-blend-mode: normal; backg
 html[data-theme="dark"] .app { --lt-bar: rgb(255 255 255 / 0.12); }
 /* Knapper, der skal blive hvide på farvede flader (niveaukortet). */
 html[data-theme="dark"] .app [data-keep-light] { background-color: #fff !important; }
+/* Blæk-knapper og -streger (data-ink, bg var(--pf-201613)) bliver lyse med mørk tekst, så de kan ses. */
+html[data-theme="dark"] .app [data-ink] { background-color: rgb(243 236 233) !important; color: #17100e !important; }
 /* Badges: de låste ikke-optjente hexagoner er lyse; dæmp dem på mørk baggrund. */
 html[data-theme="dark"] .app [data-badge-locked] { opacity: 0.45; }
 html[data-theme="dark"] .app .bg-\[\#141416\]\/15 { background-color: rgb(255 255 255 / 0.15); }

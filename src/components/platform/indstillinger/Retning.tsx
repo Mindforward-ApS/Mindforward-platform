@@ -1,16 +1,16 @@
 "use client";
 
 // Indstillinger › Læringspræferencer › Dit forløb (Marco 2026-12-15): the tool you follow decides the only course you
-// see (plus Forstå AI). Switching asks once more before it saves (FEJLLISTE 27); progress in the other course is kept. Company admins also set
-// the course new employees start with when they have not chosen one themselves.
+// see (plus Forstå AI). Switching asks once more before it saves (FEJLLISTE 27); progress in the other course is kept. The
+// company's standard course for new employees lives under Teams & organisationer (Marco 2026-12-16).
 import { useState, useTransition } from "react";
-import { chooseOrgDefaultTrack, chooseTrack } from "@/app/(learner)/konto/actions";
+import { chooseTrack } from "@/app/(learner)/konto/actions";
 import { useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n";
 
 type Track = { key: string; displayName: string };
 
-export function Retning({ tracks, current, orgDefault }: { tracks: Track[]; current: string | null; orgDefault?: { current: string | null } }) {
+export function Retning({ tracks, current }: { tracks: Track[]; current: string | null }) {
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
   const [ask, setAsk] = useState<string | null>(null);
@@ -68,19 +68,6 @@ export function Retning({ tracks, current, orgDefault }: { tracks: Track[]; curr
             );
           })}
         </ul>
-      )}
-      {orgDefault && (
-        <form action={chooseOrgDefaultTrack} className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-3" data-testid="retning-standard">
-          <div className="min-w-0 flex-1">
-            <label htmlFor="retning-standard" className="block text-[14px] font-bold text-ink">{tr.orgTitle}</label>
-            <p className="mt-0.5 text-[12.5px] text-heading/60">{tr.orgLead}</p>
-          </div>
-          <select id="retning-standard" name="track" defaultValue={orgDefault.current ?? ""} className="h-9 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-2.5 text-[13px] font-semibold text-heading">
-            <option value="">{tr.orgNone}</option>
-            {tracks.map((t) => <option key={t.key} value={t.key}>{t.displayName}</option>)}
-          </select>
-          <button type="submit" className="inline-flex h-9 items-center rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3.5 text-[13px] font-semibold transition hover:border-[#141416]/30">{tr.orgSave}</button>
-        </form>
       )}
     </section>
   );
