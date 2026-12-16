@@ -1,12 +1,13 @@
-import { Body, Button, Container, Head, Heading, Html, Link, Preview, Section, Text } from "@react-email/components";
+import { Body, Button, Head, Heading, Html, Img, Link, Preview, Section, Text } from "@react-email/components";
 import type { CSSProperties, ReactNode } from "react";
 import { defaultLocale, format, getMessages, type Locale } from "@/lib/i18n";
-import { C, DARK_CSS, FONT } from "./email-tokens";
+import { C, DARK_CSS, FONT, LEGACY_CSS } from "./email-tokens";
 
-// Shared layout for SERVICE mails (Marco 2026-12-15: "flottere Resend-mail"). Calm transactional look: text wordmark,
-// one white card on the cream page, everything inline-styled and table-based (React Email) so Gmail, Outlook and
-// Apple Mail render it the same. Dark mode: Apple Mail / iOS follow the <style> media query below; Gmail and
-// Outlook invert the light colours themselves, which works because no text sits on an image.
+// Shared layout for SERVICE mails, design "B2" (Marco 2026-12-16: varm og personlig). Text wordmark "Mindforward",
+// one white card with soft corners on the cream page, an optional top panel (Sofia waving in the welcome mail), the
+// platform's dark ink button and a calm centred footer. Everything is inline-styled and table-based so Gmail,
+// Outlook and Apple Mail render it the same. Dark mode: Apple Mail / iOS / Outlook.com follow DARK_CSS; Gmail and
+// Outlook desktop invert the light colours themselves, which works because no text sits on an image.
 
 /** Every template that renders through this layout may receive the recipient's language. */
 export interface WithLocale {
@@ -23,6 +24,190 @@ export function emailBrand() {
     cvr: process.env.COMPANY_CVR || null,
     address: process.env.COMPANY_ADDRESS || null,
   };
+}
+
+const PUBLIC_APP_URL = "https://app.mindforward.dk";
+
+/**
+ * Absolute https URL for an image in public/ (mail clients cannot load relative or localhost images). Uses APP_URL or
+ * NEXT_PUBLIC_APP_URL when it is a public https address, otherwise the live app, so a mail sent from a dev machine or a
+ * preview still shows its pictures.
+ */
+export function emailAsset(path: string): string {
+  const candidates = [process.env.APP_URL, process.env.NEXT_PUBLIC_APP_URL];
+  const base = candidates.find((u) => u && /^https:\/\//.test(u) && !/localhost|127\.0\.0\.1/.test(u)) ?? PUBLIC_APP_URL;
+  return `${base.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+/** Email-safe copies (PNG/JPG, never WebP) under public/img/mail/. */
+export const MAIL_IMG = {
+  sofiaAvatar: "/img/mail/sofia-avatar.jpg",
+  sofiaWave: "/img/mail/sofia-vinker.png",
+  moduleCover: (tool: string) => `/img/mail/${tool}-1.jpg`,
+} as const;
+
+/** A fixed vertical gap (spacer cell: margins on <p> are unreliable in Outlook). */
+export function Gap({ h }: { h: number }) {
+  return (
+    <tr>
+      <td style={{ height: `${h}px`, lineHeight: `${h}px`, fontSize: 0 }}>&nbsp;</td>
+    </tr>
+  );
+}
+
+/** One full-width table row. */
+export function Row({
+  children,
+  align,
+  className,
+  style,
+}: {
+  children: ReactNode;
+  align?: "center" | "left";
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <tr>
+      <td align={align} className={className} style={style}>
+        {children}
+      </td>
+    </tr>
+  );
+}
+
+/** A role="presentation" table with the email resets. */
+export function Table({
+  children,
+  width = "100%",
+  align,
+  style,
+  className,
+}: {
+  children: ReactNode;
+  width?: string;
+  align?: "center";
+  style?: CSSProperties;
+  className?: string;
+}) {
+  return (
+    <table
+      role="presentation"
+      width={width === "auto" ? undefined : width}
+      cellPadding={0}
+      cellSpacing={0}
+      border={0}
+      align={align}
+      className={className}
+      style={style}
+    >
+      <tbody>{children}</tbody>
+    </table>
+  );
+}
+
+/** Round Sofia avatar (head and shoulders). */
+export function SofiaAvatar({ size, style }: { size: number; style?: CSSProperties }) {
+  return (
+    <Img
+      src={emailAsset(MAIL_IMG.sofiaAvatar)}
+      width={size}
+      height={size}
+      alt="Sofia"
+      style={{ display: "block", width: `${size}px`, height: `${size}px`, borderRadius: `${size / 2}px`, border: 0, ...style }}
+    />
+  );
+}
+
+/** Centred B2 heading (28 px, bold). */
+export function Title({ children }: { children: ReactNode }) {
+  return (
+    <p
+      className="mf-ink mf-h1"
+      style={{
+        margin: 0,
+        ...FONT.sans,
+        fontSize: "28px",
+        lineHeight: "36px",
+        fontWeight: 700,
+        letterSpacing: "-0.5px",
+        color: C.ink,
+        textAlign: "center",
+      }}
+    >
+      {children}
+    </p>
+  );
+}
+
+/** Centred lead paragraph under the title. */
+export function Lead({ children }: { children: ReactNode }) {
+  return (
+    <p className="mf-body" style={{ margin: 0, ...FONT.sans, fontSize: "16px", lineHeight: "26px", color: C.body, textAlign: "center" }}>
+      {children}
+    </p>
+  );
+}
+
+/** Small centred muted line. */
+export function Note({ children, size = 14 }: { children: ReactNode; size?: 13 | 14 }) {
+  return (
+    <p
+      className="mf-muted"
+      style={{
+        margin: 0,
+        ...FONT.sans,
+        fontSize: `${size}px`,
+        lineHeight: size === 13 ? "20px" : "22px",
+        color: C.muted,
+        textAlign: "center",
+      }}
+    >
+      {children}
+    </p>
+  );
+}
+
+/** The platform's dark ink button as a bulletproof table cell (no coral anywhere). */
+export function InkButton({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Table width="auto" align="center">
+      <tr>
+        <td align="center" className="mf-btn" style={{ backgroundColor: C.button, borderRadius: "8px" }}>
+          <a
+            href={href}
+            className="mf-btn"
+            style={{
+              display: "block",
+              padding: "15px 26px",
+              ...FONT.sans,
+              fontSize: "16px",
+              lineHeight: "20px",
+              fontWeight: 600,
+              color: C.buttonText,
+              textDecoration: "none",
+              borderRadius: "8px",
+            }}
+          >
+            {children}
+          </a>
+        </td>
+      </tr>
+    </Table>
+  );
+}
+
+/** Light box (step cards, "Var det ikke dig?", "Hvad er Mindforward?"). */
+export function SoftBox({ children, padding = "16px 20px", radius = 12 }: { children: ReactNode; padding?: string; radius?: number }) {
+  return (
+    <Table>
+      <tr>
+        <td className="mf-soft" style={{ backgroundColor: C.soft, borderRadius: `${radius}px`, padding }}>
+          {children}
+        </td>
+      </tr>
+    </Table>
+  );
 }
 
 // ── Building blocks (inline styles; the class names only carry the dark-mode overrides) ──
@@ -149,68 +334,117 @@ export function EmailLayout({
   children,
   locale = defaultLocale,
   ignoreNote = true,
+  top,
+  reason,
+  bare = false,
 }: {
   preview: string;
   children: ReactNode;
   locale?: Locale;
   /** Older templates end with "Har du ikke bedt om denne mail …"; the redesigned ones word their own note. */
   ignoreNote?: boolean;
+  /** Full-bleed panel at the top of the card (the waving Sofia in the welcome mail). */
+  top?: ReactNode;
+  /** Footer line: why the recipient gets this mail. */
+  reason?: string;
+  /** The B2 templates lay out their own rows (children are <tr>s); older ones pass free content. */
+  bare?: boolean;
 }) {
   const t = getMessages(locale).email;
   const brand = emailBrand();
   const company = [brand.companyName, brand.cvr ? format(t.layout.cvr, { cvr: brand.cvr }) : null, brand.address]
     .filter(Boolean)
     .join(" · ");
-  const footerText: CSSProperties = { margin: "0 0 6px", ...FONT.sans, fontSize: "12px", lineHeight: "18px", color: C.muted };
+  const footerText: CSSProperties = {
+    margin: "0 0 6px",
+    ...FONT.sans,
+    fontSize: "12px",
+    lineHeight: "19px",
+    color: C.muted,
+    textAlign: "center",
+  };
   return (
     <Html lang={locale} dir="ltr">
       <Head>
         <meta name="color-scheme" content="light dark" />
         <meta name="supported-color-schemes" content="light dark" />
-        <style>{DARK_CSS}</style>
+        <style>{DARK_CSS + LEGACY_CSS}</style>
       </Head>
       <Preview>{preview}</Preview>
       <Body className="mf-page" style={{ margin: 0, padding: 0, backgroundColor: C.page, ...FONT.sans, WebkitTextSizeAdjust: "100%" }}>
-        {/* Body copies its background into an inner cell without the class, so the dark-mode page colour sits here. */}
-        <Section className="mf-page" style={{ width: "100%", backgroundColor: C.page }}>
-          <Container style={{ width: "100%", maxWidth: "560px", margin: "0 auto", padding: "40px 12px 32px" }}>
-            <Section style={{ padding: "0 4px 20px" }}>
-              <Text
-                className="mf-ink"
-                style={{
-                  margin: 0,
-                  ...FONT.sans,
-                  fontSize: "19px",
-                  lineHeight: "24px",
-                  fontWeight: 700,
-                  letterSpacing: "-0.3px",
-                  color: C.ink,
-                }}
-              >
-                Mindforward
-              </Text>
-            </Section>
-            <Section
-              className="mf-card"
-              style={{ backgroundColor: C.card, border: `1px solid ${C.line}`, borderRadius: "12px", padding: "36px 36px 20px" }}
-            >
-              {children}
-              {ignoreNote && <P muted>{t.ignoreNote}</P>}
-            </Section>
-            <Section style={{ padding: "20px 4px 0" }}>
-              <Text className="mf-muted" style={footerText}>
-                {t.layout.helpLead}{" "}
-                <Link href={brand.helpUrl} className="mf-muted" style={{ color: C.muted, textDecoration: "underline" }}>
-                  {t.layout.helpLink}
-                </Link>
-                .
-              </Text>
-              <Text className="mf-muted" style={footerText}>
-                {company}
-              </Text>
-            </Section>
-          </Container>
-        </Section>
+        <Table className="mf-page" style={{ backgroundColor: C.page }}>
+          <tr>
+            <td align="center" className="mf-outer" style={{ padding: "0 12px" }}>
+              <Table width="560" style={{ width: "100%", maxWidth: "560px" }}>
+                <Gap h={32} />
+                <Row align="center">
+                  <span
+                    className="mf-ink"
+                    style={{ ...FONT.sans, fontSize: "22px", lineHeight: "28px", fontWeight: 700, letterSpacing: "-0.4px", color: C.ink }}
+                  >
+                    Mindforward
+                  </span>
+                </Row>
+                <Gap h={24} />
+                <tr>
+                  <td
+                    className="mf-card"
+                    style={{ backgroundColor: C.card, border: `1px solid ${C.line}`, borderRadius: "20px", overflow: "hidden" }}
+                  >
+                    <Table>
+                      {top && (
+                        <tr>
+                          <td
+                            className="mf-soft"
+                            align="center"
+                            style={{ backgroundColor: C.panel, padding: "28px 0 0", borderRadius: "20px 20px 0 0" }}
+                          >
+                            {top}
+                          </td>
+                        </tr>
+                      )}
+                      <tr>
+                        <td className={bare ? "mf-px" : "mf-px mf-legacy"} style={{ padding: "32px 44px 40px" }}>
+                          {bare ? (
+                            <Table>{children}</Table>
+                          ) : (
+                            <>
+                              {children}
+                              {ignoreNote && (
+                                <P muted style={{ margin: "16px 0 0" }}>
+                                  {t.ignoreNote}
+                                </P>
+                              )}
+                            </>
+                          )}
+                        </td>
+                      </tr>
+                    </Table>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="mf-px" style={{ padding: "24px 8px 40px" }}>
+                    <Text className="mf-muted" style={footerText}>
+                      {t.layout.helpLead}{" "}
+                      <Link href={brand.helpUrl} className="mf-muted" style={{ color: C.muted, textDecoration: "underline" }}>
+                        {t.layout.helpLink}
+                      </Link>
+                      .
+                    </Text>
+                    {reason && (
+                      <Text className="mf-muted" style={footerText}>
+                        {reason}
+                      </Text>
+                    )}
+                    <Text className="mf-muted" style={{ ...footerText, margin: 0 }}>
+                      {company}
+                    </Text>
+                  </td>
+                </tr>
+              </Table>
+            </td>
+          </tr>
+        </Table>
       </Body>
     </Html>
   );

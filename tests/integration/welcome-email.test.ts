@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EmailTransport, OutgoingEmail } from "@/server/email/transports";
 import { completeOnboarding, saveTrack } from "@/server/onboarding/service";
-import { sendWelcomeEmail, welcomeKey } from "@/server/onboarding/welcome";
+import { firstLessonFor, sendWelcomeEmail, welcomeKey } from "@/server/onboarding/welcome";
 import { addMember, makeOrg, makeUser, testDb } from "./helpers";
 
 // Welcome mail (SERVICE): exactly once per person, only after the onboarding is finished.
@@ -47,7 +47,7 @@ describe("welcome email", () => {
     expect(sent).toHaveLength(1);
     expect(sent[0]?.subject).toBe("Velkommen til Mindforward, Sofie");
     expect(sent[0]?.text).toContain("lære Claude");
-    expect(sent[0]?.text).toContain("https://app.example.test/forloeb/claude/");
+    expect(sent[0]?.text).toContain("https://app.example.test/forloeb/claude/1-1");
 
     // Finishing again, a double click or a second organization: no second mail.
     await sendWelcomeEmail(testDb(), owner, opts(transport));
@@ -71,4 +71,24 @@ describe("welcome email", () => {
     expect(sent[0]?.subject).toBe("Welcome to Mindforward, Sofie");
     expect(sent[0]?.text).toContain("learn Copilot");
   });
+
+  for (const [track, slug, name] of [
+    ["CHATGPT", "chatgpt", "ChatGPT"],
+    ["CLAUDE", "claude", "Claude"],
+    ["COPILOT", "copilot", "Copilot"],
+  ] as const) {
+    it(`${name}: the lesson is lesson 1 of module 1 of the ${name} course, with that module's cover`, async () => {
+      const { owner } = await finished(track);
+      await completeOnboarding(testDb(), owner);
+      const { sent, transport } = recorder();
+      await sendWelcomeEmail(testDb(), owner, opts(transport));
+      const first = firstLessonFor(slug, "da")!;
+      expect(sent).toHaveLength(1);
+      expect(sent[0]?.text).toContain(`https://app.example.test/forloeb/${slug}/1-1`);
+      expect(sent[0]?.text).toContain(first.title);
+      expect(sent[0]?.text).toContain(`${first.moduleTitle} · cirka ${first.minutes} min.`);
+      expect(sent[0]?.text).not.toContain("forstaa-ai");
+      expect(sent[0]?.html).toContain(`/img/mail/${slug}-1.jpg`);
+    });
+  }
 });

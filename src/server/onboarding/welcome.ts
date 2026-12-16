@@ -2,8 +2,9 @@ import "server-only";
 import type { EmailMessage, PrismaClient } from "@/generated/prisma/client";
 import { defaultLocale, isLocale, type Locale } from "@/lib/i18n";
 import { sendServiceEmail, type EmailTransport, type SendOptions } from "@/server/email/send";
-import { kursus, lessonKey, lessonReady, TOOL_NAME, type Tool } from "@/server/kurser/catalog";
-import { slugOfTrack } from "./service";
+import { emailAsset, MAIL_IMG } from "@/server/email/templates/layout";
+import { kursus, lessonKey, TOOL_NAME, type Tool } from "@/server/kurser/catalog";
+import { learnerRetning } from "@/server/kurser/retning";
 
 // Welcome mail (SERVICE, Marco 2026-12-15: "velkomstmail når de opretter sig"). Sent when the onboarding is finished
 // ("Gå til dashboardet"). Exactly once per person, ever: the idempotency key is the user id, and EmailMessage has a
@@ -12,24 +13,31 @@ import { slugOfTrack } from "./service";
 export const welcomeKey = (userId: string) => `welcome:${userId}`;
 
 export interface FirstLesson {
-  courseSlug: string;
-  courseName: string;
-  title: string | null;
-  minutes: number | null;
+  tool: Tool;
+  moduleTitle: string;
+  title: string;
+  minutes: number;
+  /** /forloeb/<tool>/1-1 */
   path: string;
 }
 
-/** The first ready lesson of the chosen tool's course; without a tool, the first lesson of "Forstå AI". */
+/**
+ * The welcome mail's lesson (Marco 2026-12-16): the FIRST lesson of module 1 (the introduction) of the chosen tool's
+ * course, in the learner's language. Never Forstå AI and never another module. Without a tool there is no lesson: the
+ * mail shows a generic card that opens /forloeb.
+ */
 export function firstLessonFor(tool: Tool | null, locale: Locale): FirstLesson | null {
-  const course = kursus(tool ?? "forstaa-ai", locale);
-  if (!course) return null;
-  const lesson = course.modules.flatMap((m) => m.lessons).find((l) => lessonReady(course.slug, l));
+  if (!tool) return null;
+  const course = kursus(tool, locale);
+  const module1 = course?.modules.find((m) => m.nr === 1) ?? course?.modules[0];
+  const lesson = module1?.lessons[0];
+  if (!course || !module1 || !lesson) return null;
   return {
-    courseSlug: course.slug,
-    courseName: course.tool ? TOOL_NAME[course.tool] : course.title,
-    title: lesson?.title ?? null,
-    minutes: lesson?.minutes ?? null,
-    path: lesson ? `/forloeb/${course.slug}/${lessonKey(lesson)}` : `/forloeb/${course.slug}`,
+    tool,
+    moduleTitle: module1.title,
+    title: lesson.title,
+    minutes: lesson.minutes,
+    path: `/forloeb/${course.slug}/${lessonKey(lesson)}`,
   };
 }
 
@@ -44,12 +52,13 @@ export async function sendWelcomeEmail(
 
   const [user, profile] = await Promise.all([
     db.user.findUnique({ where: { id: owner.userId }, select: { email: true, firstName: true, name: true, locale: true } }),
-    db.onboardingProfile.findUnique({ where: { organizationId_userId: owner }, select: { completedAt: true, track: { select: { key: true } } } }),
+    db.onboardingProfile.findUnique({ where: { organizationId_userId: owner }, select: { completedAt: true } }),
   ]);
   if (!user || !profile?.completedAt) return null;
 
   const locale = opts.locale ?? (isLocale(user.locale) ? user.locale : defaultLocale);
-  const tool = profile.track ? slugOfTrack(profile.track.key) : null;
+  // The same tool resolution as the rest of the app (onboarding, enrollments, the company's default).
+  const { tool } = await learnerRetning(db, owner);
   const lesson = firstLessonFor(tool, locale);
   const appUrl = opts.appUrl.replace(/\/$/, "");
   const firstName = user.firstName?.trim() || user.name.trim().split(/\s+/)[0] || null;
@@ -60,12 +69,13 @@ export async function sendWelcomeEmail(
       template: "welcome",
       to: user.email,
       vars: {
-        url: `${appUrl}${lesson?.path ?? "/hjem"}`,
+        url: `${appUrl}${lesson?.path ?? "/forloeb"}`,
         firstName,
         toolName: tool ? TOOL_NAME[tool] : null,
-        courseName: lesson?.courseName ?? "Mindforward",
+        moduleTitle: lesson?.moduleTitle ?? null,
         lessonTitle: lesson?.title ?? null,
         lessonMinutes: lesson?.minutes ?? null,
+        imageUrl: lesson ? emailAsset(MAIL_IMG.moduleCover(lesson.tool)) : null,
       },
       idempotencyKey: welcomeKey(owner.userId),
       userId: owner.userId,
