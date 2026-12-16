@@ -809,7 +809,7 @@ html[data-gami="off"] [data-gami] { display: none !important; }
   .app-side > div.mt-auto > div:first-child > div:nth-child(3) { margin-top: clamp(6px, 1vh, 12px); }
   .app-side > div.mt-auto > div:first-child > a { margin-top: clamp(4px, 1vh, 12px); }
 }
-/* Very short windows (≤ 760 px): menu rows a little lower, so the AI-adoption card keeps its size (Marco 2026-12-10). */
+/* Very short windows (≤ 760 px): menu rows a little lower, so the menu fits (Marco 2026-12-10). */
 @media (max-height: 760px) {
   .app-side nav a { height: 28px; }
   .app-side nav[aria-label="Hovedmenu"] > div + div { margin-top: 1rem; }

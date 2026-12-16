@@ -22,6 +22,9 @@ import { dashboardKurser } from "@/server/kurser/oversigt";
 import type { TilDigRow } from "@/components/platform/oversigt/TilDig";
 import { EXAM_MINUTES } from "@/lib/kurser-eksamen";
 import { openLevels } from "@/server/kurser/eksamen";
+import { getAdoption } from "@/server/adoption/service";
+import { showAdoptionRow } from "@/lib/adoption-step";
+import { AdoptionRow } from "@/components/platform/oversigt/AdoptionRow";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT()).app.nav.dashboard };
@@ -50,8 +53,12 @@ async function Content() {
   const mine = await dashboardKurser(db(), owner, tool, locale);
   const k0 = visibleKurser(tool, locale)[0]!;
   const nextHref = mine.next?.href ?? `/forloeb/${k0.slug}`;
+  // The weekly AI check-in (companies only, Marco 2026-12-16; was a card in the sidebar): first in Til dig until this
+  // week's answers are in.
+  const adoption = isBusiness ? await getAdoption(db(), owner.userId, owner.organizationId).catch(() => null) : null;
   // Til dig: only real rows. Skub and the week goal have no data yet, so they are not shown.
   const rows: TilDigRow[] = [
+    ...(adoption && showAdoptionRow(isBusiness, adoption) ? [{ key: "ai-tjek", title: "", when: "", node: <AdoptionRow a={adoption} /> }] : []),
     ...(mine.exam ? [{ key: "eksamen", title: ty.exam.title, detail: format(ty.exam.detail, { cert: mine.exam.cert }), when: format(t.common.m, { m: EXAM_MINUTES }), href: mine.exam.href, isNew: true }] : []),
     ...(mine.next ? [{ key: "lektion", title: ty.nextLesson.title, detail: format(ty.nextLesson.detail, { title: mine.next.title, course: mine.next.course }), when: format(t.common.m, { m: mine.next.minutes }), href: mine.next.href }] : []),
   ];
