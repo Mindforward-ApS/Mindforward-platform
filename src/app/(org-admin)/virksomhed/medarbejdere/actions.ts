@@ -96,6 +96,33 @@ export async function cancelInvitation(formData: FormData) {
   refresh();
 }
 
+/** "Send igen": the same open invitation gets a fresh expiry and a new email (Better Auth `resend`); no extra seat. */
+export async function resendInvitation(_prev: FormState | null, formData: FormData): Promise<FormState> {
+  const { scope } = await admin();
+  const t = (await getT()).pages.settings.team;
+  const invitationId = z.string().min(1).max(100).safeParse(formData.get("invitationId"));
+  if (!invitationId.success) return { error: (await getT()).orgAdmin.errors.generic };
+  const inv = await db().invitation.findFirst({
+    where: { id: invitationId.data, organizationId: scope.organizationId, status: "pending", expiresAt: { gt: new Date() } },
+    select: { id: true, email: true, role: true },
+  });
+  if (!inv) {
+    refresh();
+    return { error: t.gone };
+  }
+  try {
+    await getAuth().api.createInvitation({
+      headers: await headers(),
+      body: { email: inv.email, role: inv.role === "ADMIN" ? "ADMIN" : "LEARNER", organizationId: scope.organizationId, resend: true },
+    });
+    await writeAudit(db(), { action: "INVITATION_RESENT", actorUserId: scope.actorUserId, organizationId: scope.organizationId, targetType: "invitation", targetId: inv.id });
+    refresh();
+    return { ok: format(t.resent, { email: inv.email }) };
+  } catch (err) {
+    return failed(err);
+  }
+}
+
 export async function createOrResetJoinLink(_prev: FormState | null): Promise<FormState> {
   const { scope } = await admin();
   try {

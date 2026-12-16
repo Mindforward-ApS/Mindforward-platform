@@ -137,7 +137,18 @@ export async function listOpenInvitations(db: PrismaClient, organizationId: stri
     await db.invitation.findMany({
       where: { organizationId, status: "pending", expiresAt: { gt: now } },
       orderBy: { createdAt: "desc" },
-      select: { id: true, email: true, role: true, expiresAt: true, jobRole: true, track: { select: { displayName: true } } },
+      select: { id: true, email: true, role: true, createdAt: true, expiresAt: true, jobRole: true, track: { select: { displayName: true } } },
+    }),
+  );
+}
+
+/** Indstillinger › Teams & organisationer: every active member's name, email and role (no progress data). */
+export async function listActiveMemberContacts(db: PrismaClient, organizationId: string) {
+  return assertAdminSafe(
+    await db.membership.findMany({
+      where: { organizationId, deactivatedAt: null },
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+      select: { id: true, role: true, user: { select: { name: true, email: true } } },
     }),
   );
 }

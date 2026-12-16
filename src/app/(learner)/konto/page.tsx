@@ -30,6 +30,8 @@ import { trainingRemindersEnabled } from "@/server/modules/monthly-queries";
 import { switchOrganization } from "./actions";
 import { minMaalgruppe } from "@/server/playbook/indhold";
 import { Retning } from "@/components/platform/indstillinger/Retning";
+import { TeamInvite } from "@/components/platform/indstillinger/TeamInvite";
+import { teamInviteView } from "@/server/orgs/team-view";
 import { currentTrackKey, orgDefaultTrackKey } from "@/server/platform/tracks";
 import { getLocale, getT } from "@/server/i18n/locale";
 import { intlTag } from "@/lib/i18n";
@@ -71,6 +73,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   const isBusinessAdmin = Boolean(active && active.role !== "LEARNER" && active.organization.type === "BUSINESS");
   const orgDefault = isBusinessAdmin && active ? { current: await orgDefaultTrackKey(db(), active.organization.id) } : undefined;
   const licenser = isBusinessAdmin && active ? await licenceData(active.organization.id, billing) : undefined;
+  // Teams & organisationer: invite, pending invitations and members (Marco 2026-12-16), owners/admins only.
+  const team = isBusinessAdmin && active ? await teamInviteView(db(), active.organization.id) : null;
   const photo = avatarUrl({ id: ctx.user.id, image: extra?.image, email: ctx.user.email });
 
   return (
@@ -151,6 +155,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
               <button type="submit" className="inline-flex h-10 items-center rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">{m.pages.track.orgSave}</button>
             </form>
           )}
+          {team && <TeamInvite view={team} billing={billing} />}
           </div>
           ),
           traening: (

@@ -6,6 +6,7 @@ import { writeAudit } from "@/server/audit/log";
 import { assertDpaAccepted, DpaError } from "./dpa";
 import { OrgAdminError } from "./errors";
 import { decideSeats, seatLimitOf, seatsInUse } from "./seats";
+import { MAX_INVITES_PER_BATCH, parseEmailList } from "@/lib/team-invite";
 
 // Invitations by email (several at once / CSV paste), by link and by verified domain (docs/01 § 4.2.3).
 // Every path checks: BUSINESS org, accepted DPA (§ 10a) and the seat rule (src/server/orgs/seats.ts).
@@ -13,14 +14,8 @@ import { decideSeats, seatLimitOf, seatsInUse } from "./seats";
 type Tx = Prisma.TransactionClient;
 type Db = PrismaClient | Tx;
 
-export const MAX_INVITES_PER_BATCH = 200;
-const EMAIL_RE = /[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}/gi;
-
-/** Extracts unique, lower-cased emails from free text: one per line, comma/semicolon separated or a pasted CSV. */
-export function parseEmailList(raw: string): string[] {
-  const found = raw.match(EMAIL_RE) ?? [];
-  return [...new Set(found.map((e) => e.toLowerCase().replace(/^[.'-]+|[.'-]+$/g, "")))].filter((e) => e.length <= 254);
-}
+// The email list parser is shared with the invite form in Indstillinger (src/lib/team-invite.ts).
+export { MAX_INVITES_PER_BATCH, parseEmailList };
 
 async function assertBusinessWithDpa(db: PrismaClient, organizationId: string): Promise<void> {
   const org = await db.organization.findUnique({ where: { id: organizationId }, select: { type: true, deletedAt: true } });
