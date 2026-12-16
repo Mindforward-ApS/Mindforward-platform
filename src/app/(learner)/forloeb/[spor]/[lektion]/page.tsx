@@ -24,16 +24,20 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
   if (kursus(spor)) {
     const c = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), `/forloeb/${spor}/${lektion}`);
     const owner = { userId: c.user.id, organizationId: c.membership.organizationId };
+    // Independent reads in one round trip (speed, 2026-12-16): the tool, progress, the learner's own choice of format
+    // (a stored preference only; without one the video comes first) and the language.
+    const [chosen, done, pref, locale, m] = await Promise.all([
+      chosenTool(db(), owner),
+      listFremdrift(db(), owner),
+      db().learnerPreference.findUnique({ where: { userId: c.user.id }, select: { learnFormat: true } }),
+      getLocale(),
+      getT(),
+    ]);
     // Only your own tool's lessons (Marco 2026-12-15).
-    const chosen = await chosenTool(db(), owner);
     const kTool = kursus(spor)!.tool;
     if (!canSeeKursus(kTool, chosen)) return <AndetForloeb chosen={chosen} other={kTool!} />;
-    const done = await listFremdrift(db(), owner);
-    // The learner's own choice of format (a stored preference only; without one the video comes first).
-    const pref = await db().learnerPreference.findUnique({ where: { userId: c.user.id }, select: { learnFormat: true } });
     const startText = pref?.learnFormat === "read";
-    const locale = await getLocale();
-    const tp = (await getT()).learn.pages;
+    const tp = m.learn.pages;
     const v = await lektionView(db(), owner, { firstName: firstName(c.user.name, tp.noName), jobRole: c.membership.jobRole ?? null }, spor, lektion, done, locale);
     if (!v) notFound();
     // Niveau-eksamen (Marco 2026-12-14): a level opens when the exam before it is passed and the level is opened at all.
