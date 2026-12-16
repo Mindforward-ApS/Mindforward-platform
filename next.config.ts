@@ -59,7 +59,10 @@ const nextConfig: NextConfig = {
       { source: "/virksomhed/maanedspakke", destination: "/virksomhed", permanent: false },
     ];
   },
-  partialPrefetching: true,
+  // Off (speed, 2026-12-16): with it on, every page request rendered the page twice (once more for the per-session
+  // App Shell), so each page load made twice the database queries (measured: /hjem 69 → 35), and soft navigations
+  // were no faster, because almost every page reads the session. Turn on again when pages cache their shared parts.
+  partialPrefetching: false,
   poweredByHeader: false,
   turbopack: {
     rules: {
