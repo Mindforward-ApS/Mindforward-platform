@@ -8,7 +8,8 @@ import { getT } from "@/server/i18n/locale";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
-export async function NiveauLaast({ title, level, course, exam }: { title: string; level: number; course: { title: string; href: string }; exam: { level: number; href: string } | null }) {
+/** `moduleOnly`: locked because only the intro module is open (KURSER_KUN_INTRO), not because of the level. */
+export async function NiveauLaast({ title, level, course, exam, moduleOnly = false }: { title: string; level: number; course: { title: string; href: string }; exam: { level: number; href: string } | null; moduleOnly?: boolean }) {
   const t = (await getT()).learn.levelLocked;
   return (
     <div className="flex flex-col gap-3 pt-2 text-heading lg:-ml-3">
@@ -18,7 +19,7 @@ export async function NiveauLaast({ title, level, course, exam }: { title: strin
         </span>
         <h1 className="mt-4 text-[24px] leading-tight font-semibold tracking-[-0.02em]">{title}</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-heading/75">
-          {exam ? format(t.examFirst, { level, exam: exam.level }) : format(t.soon, { level })}
+          {moduleOnly ? t.moduleSoon : exam ? format(t.examFirst, { level, exam: exam.level }) : format(t.soon, { level })}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Link href={course.href} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">

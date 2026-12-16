@@ -23,6 +23,12 @@ describe("parseServerEnv", () => {
     expect(env.ENABLE_DEBUG_ROUTES).toBe(false);
   });
 
+  it("opens only the intro module of each course by default; KURSER_KUN_INTRO=0 uses the level rules", () => {
+    expect(parseServerEnv(valid).KURSER_KUN_INTRO).toBe(true);
+    expect(parseServerEnv({ ...valid, KURSER_KUN_INTRO: "0" }).KURSER_KUN_INTRO).toBe(false);
+    expect(() => parseServerEnv({ ...valid, KURSER_KUN_INTRO: "ja" })).toThrow(/KURSER_KUN_INTRO/);
+  });
+
   it("blurs locked course modules by default; KURSER_LAAST_SLOER=0 turns it off", () => {
     expect(parseServerEnv(valid).KURSER_LAAST_SLOER).toBe(true);
     expect(parseServerEnv({ ...valid, KURSER_LAAST_SLOER: "" }).KURSER_LAAST_SLOER).toBe(true);

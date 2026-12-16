@@ -7,9 +7,9 @@ import { db } from "@/server/db";
 import { LektionNy } from "@/components/platform/kurser/LektionNy";
 import { chosenTool, findLesson, kursus, TOOL_NAME } from "@/server/kurser/catalog";
 import { lektionView } from "@/server/kurser/lektion";
-import { examMetas, openLevels } from "@/server/kurser/eksamen";
+import { examMetas, introOnly, openLevels } from "@/server/kurser/eksamen";
 import { listFremdrift } from "@/server/kurser/fremdrift";
-import { EXAM_MINUTES, levelGate } from "@/lib/kurser-eksamen";
+import { EXAM_MINUTES, moduleGate } from "@/lib/kurser-eksamen";
 import { NiveauLaast } from "@/components/platform/kurser/NiveauLaast";
 import { AndetForloeb } from "@/components/platform/kurser/AndetForloeb";
 import { canSeeKursus } from "@/lib/kurser-retning";
@@ -40,11 +40,12 @@ async function Lesson({ params }: { params: Promise<{ spor: string; lektion: str
     const found = findLesson(spor, lektion, locale)!;
     const tool = found.kursus.tool ?? chosen;
     const metas = tool ? examMetas(tool, locale) : [];
-    const gate = levelGate(found.module.level, metas, done, openLevels());
+    const intro = introOnly();
+    const gate = moduleGate(found.module.nr, found.module.level, metas, done, openLevels(), intro);
     if (gate) {
       return (
         <div data-pf-cream>
-          <NiveauLaast title={v.lesson.title} level={found.module.level} course={v.course} exam={gate.kind === "exam" ? { level: gate.exam.level, href: gate.exam.href } : null} />
+          <NiveauLaast title={v.lesson.title} level={found.module.level} course={v.course} moduleOnly={intro && found.module.nr !== 1} exam={gate.kind === "exam" ? { level: gate.exam.level, href: gate.exam.href } : null} />
         </div>
       );
     }

@@ -3,11 +3,13 @@ import { describe, expect, it } from "vitest";
 import {
   certName,
   drawStratified,
+  examMaxOpen,
   examPassed,
   examStatus,
   levelGate,
   lockedBy,
   missingLessons,
+  moduleGate,
   scoreAnswers,
   type ExamMeta,
 } from "@/lib/kurser-eksamen";
@@ -74,6 +76,16 @@ describe("unlocking", () => {
     expect(levelGate(1, METAS, [], 1)).toBeNull();
     expect(levelGate(2, METAS, [], 4)).toEqual({ kind: "exam", exam: L1 });
     expect(levelGate(2, METAS, ["eksamen:chatgpt-1"], 4)).toBeNull();
+  });
+  it("KURSER_KUN_INTRO: only module 1 is open, also on level 1, and every exam not passed is closed", () => {
+    expect(moduleGate(1, 1, METAS, [], 1, true)).toBeNull();
+    expect(moduleGate(2, 1, METAS, [], 1, true)).toEqual({ kind: "closed" });
+    expect(moduleGate(4, 1, METAS, [], 4, true)).toEqual({ kind: "closed" });
+    expect(moduleGate(2, 1, METAS, [], 1, false)).toBeNull();
+    expect(moduleGate(5, 2, METAS, [], 4, false)).toEqual({ kind: "exam", exam: L1 });
+    expect(examStatus(L1, METAS, L1.lessons.map((l) => l.id), examMaxOpen(1, true))).toBe("closed");
+    expect(examStatus(L1, METAS, ["eksamen:chatgpt-1"], examMaxOpen(1, true))).toBe("passed");
+    expect(examMaxOpen(3, false)).toBe(3);
   });
 });
 

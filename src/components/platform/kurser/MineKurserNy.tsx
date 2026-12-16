@@ -9,7 +9,7 @@ import { modulerIRaekkefoelge } from "@/lib/kurser-raekkefoelge";
 import { ModulFelt } from "./ModulFelt";
 import { useGennemfoert } from "./kursus-fremdrift";
 import { useLockLabel } from "./LaastSloer";
-import type { ExamMeta } from "@/lib/kurser-eksamen";
+import { moduleGate, type ExamMeta } from "@/lib/kurser-eksamen";
 
 export function MineKurserNy({
   kurser,
@@ -21,6 +21,7 @@ export function MineKurserNy({
   maxOpen = 99,
   exams = [],
   veil = false,
+  introOnly = false,
 }: {
   kurser: KursusSummary[];
   title?: string;
@@ -34,10 +35,12 @@ export function MineKurserNy({
   exams?: ExamMeta[];
   /** KURSER_LAAST_SLOER: locked modules are blurred with a lock on top and cannot be clicked. */
   veil?: boolean;
+  /** KURSER_KUN_INTRO: only module 1 of each course is open. */
+  introOnly?: boolean;
 }) {
   const done = useGennemfoert();
   const colorTool = kurser.find((k) => k.tool)?.tool ?? null;
-  const lockLabel = useLockLabel(exams, done, maxOpen);
+  const lockLabel = useLockLabel(exams, done, maxOpen, introOnly);
   // Numbered by their place in the plan (FEJLLISTE 25): two courses are mixed, so their own module numbers would repeat.
   const cards = modulerIRaekkefoelge(kurser).map(({ kursus: k, m }, i) => {
     const ready = m.lessons.filter((l) => l.ready);
@@ -51,8 +54,8 @@ export function MineKurserNy({
       total: ready.length || m.lessons.length,
       min: m.lessons.reduce((s, l) => s + l.minutes, 0),
       stars: 0,
-      locked: m.level > maxOpen,
-      veil: veil ? lockLabel(m.level) : null,
+      locked: moduleGate(m.nr, m.level, exams, done, maxOpen, introOnly) !== null,
+      veil: veil ? lockLabel(m.nr, m.level) : null,
       href: next ? `/forloeb/${k.slug}/${next.key}` : `/forloeb/${k.slug}#modul-${m.nr}`,
       felt: <ModulFelt kursus={k.title} tool={k.tool} colorTool={colorTool} nr={m.nr} muted={ready.length === 0} className="absolute inset-0" />,
     };

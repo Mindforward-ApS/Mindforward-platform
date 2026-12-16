@@ -5,15 +5,15 @@
 // not a button. Switched off with KURSER_LAAST_SLOER=0 (then the old look is shown).
 import type { ReactNode } from "react";
 import { LockSimpleIcon } from "@phosphor-icons/react";
-import { levelGate, type ExamMeta } from "@/lib/kurser-eksamen";
+import { moduleGate, type ExamMeta } from "@/lib/kurser-eksamen";
 import { useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n";
 
-/** The short line under the lock for a level that cannot be opened yet, or null when the level is open. */
-export function useLockLabel(exams: readonly ExamMeta[], done: readonly string[], maxOpen: number) {
+/** The short line under the lock for a module that cannot be opened yet, or null when it is open. */
+export function useLockLabel(exams: readonly ExamMeta[], done: readonly string[], maxOpen: number, introOnly = false) {
   const tc = useT().learn.course;
-  return (level: number): string | null => {
-    const gate = levelGate(level, exams, done, maxOpen);
+  return (nr: number, level: number): string | null => {
+    const gate = moduleGate(nr, level, exams, done, maxOpen, introOnly);
     if (!gate) return null;
     return gate.kind === "closed" ? tc.opensSoon : format(tc.passExamFirst, { level: gate.exam.level });
   };
@@ -24,6 +24,7 @@ export function LaastSloer({
   name,
   className = "",
   innerClassName = "",
+  top = false,
   children,
 }: {
   label: string;
@@ -33,6 +34,8 @@ export function LaastSloer({
   className?: string;
   /** Layout of the content inside the frame: this part is blurred. */
   innerClassName?: string;
+  /** Tall cards: on phones the lock sits near the top, so it is seen before scrolling past the card. */
+  top?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -40,7 +43,7 @@ export function LaastSloer({
       <div inert className={`pointer-events-none select-none blur-[6px] saturate-[.55] ${innerClassName}`}>
         {children}
       </div>
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 px-4 text-center">
+      <div className={`pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 px-4 text-center ${top ? "max-lg:justify-start max-lg:pt-12" : ""}`}>
         <span aria-hidden className="grid size-10 place-items-center rounded-full bg-white text-heading shadow-[0_2px_12px_rgba(20,20,22,0.16)] ring-1 ring-[#e6e6e9]">
           <LockSimpleIcon size={18} weight="bold" />
         </span>

@@ -36,6 +36,9 @@ export const serverEnvSchema = z
     KURSER_AABNE_NIVEAUER: z.preprocess((v) => (v === "" || v === undefined ? 1 : v), z.coerce.number().int().min(1).max(5)),
     // Locked modules/levels (Marco 2026-12-16): 1 (default) = blurred with a lock on top and nothing to click; 0 = the old
     // look (grey "Åbner snart" line). A quick switch so the veil can be taken off again.
+    // Only the intro module (module 1) of each course is open (Marco 2026-12-16); every other module and the exams are
+    // locked, also on level 1, and their lessons are blocked on the server. 0 = the normal level rules.
+    KURSER_KUN_INTRO: z.preprocess((v) => (v === "" || v === undefined ? "1" : v), z.enum(["0", "1"])).transform((v) => v === "1"),
     KURSER_LAAST_SLOER: z.preprocess((v) => (v === "" || v === undefined ? "1" : v), z.enum(["0", "1"])).transform((v) => v === "1"),
     LOG_LEVEL: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["debug", "info", "warn", "error"]).default("info")),
 

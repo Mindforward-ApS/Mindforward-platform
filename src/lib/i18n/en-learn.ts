@@ -324,6 +324,7 @@ export const enLearn: Widen<typeof daLearn> = {
   levelLocked: {
     examFirst: "This lesson belongs to level {level}. Pass the level {exam} exam first, and it opens.",
     soon: "This lesson belongs to level {level}. The level opens soon.",
+    moduleSoon: "Opens soon.",
     toExam: "Go to the level {level} exam",
   },
   certBox: { title: "Certificates", card: "Certificate: {course}" },

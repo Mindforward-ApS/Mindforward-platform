@@ -10,7 +10,7 @@ import copilotEnRaw from "../../../content/kurser/kilde/eksamen-en/copilot.json"
 import type { Locale } from "@/lib/i18n";
 import { serverEnv } from "@/lib/env";
 import { klaret, medBevis, omFravaer } from "@/lib/kurser-bedoemmelse";
-import { certName, drawStratified, EXAM_QUESTIONS, examHref, examItem, examStatus, levelName, LESSON_REF_PARTS, lockedBy, missingLessons, type ExamLesson, type ExamMeta } from "@/lib/kurser-eksamen";
+import { certName, drawStratified, EXAM_QUESTIONS, examHref, examMaxOpen, examItem, examStatus, levelName, LESSON_REF_PARTS, lockedBy, missingLessons, type ExamLesson, type ExamMeta } from "@/lib/kurser-eksamen";
 import { examFileSchema, type ExamFile, type ExamQuestion, type ExamTask } from "@/lib/schemas/eksamen";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { isRealVariant, type RoleVariant } from "@/lib/kurser-retning";
@@ -236,13 +236,15 @@ export async function bedoemEksamen(who: Owner, input: { tool: Tool; level: numb
 export const openLevels = (): number => serverEnv().KURSER_AABNE_NIVEAUER;
 /** Locked modules/levels are blurred with a lock on top (KURSER_LAAST_SLOER, default on). The only place that reads it. */
 export const lockedVeil = (): boolean => serverEnv().KURSER_LAAST_SLOER;
+/** Only module 1 of each course is open (KURSER_KUN_INTRO, default on). The only place that reads it. */
+export const introOnly = (): boolean => serverEnv().KURSER_KUN_INTRO;
 
 /** Where the learner stands with one exam, from the database (the truth; the browser copy is only for speed). */
 export async function examAccess(db: PrismaClient, owner: Owner, tool: Tool, level: number, locale: Locale = "da") {
   const metas = examMetas(tool, locale);
   const meta = metas.find((m) => m.level === level) ?? null;
   const done = await listFremdrift(db, owner);
-  const maxOpen = openLevels();
+  const maxOpen = examMaxOpen(openLevels(), introOnly());
   if (!meta) return null;
   return {
     meta,

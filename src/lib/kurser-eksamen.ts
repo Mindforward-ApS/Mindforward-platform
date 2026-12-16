@@ -86,6 +86,16 @@ export function levelGate(level: number, metas: readonly ExamMeta[], done: reado
   return exam ? { kind: "exam", exam } : null;
 }
 
+/** KURSER_KUN_INTRO (Marco 2026-12-16): only module 1 of each course is open; every other module is closed, also on
+ *  level 1. Without it the level rules apply (levelGate). */
+export function moduleGate(nr: number, level: number, metas: readonly ExamMeta[], done: readonly string[], maxOpen: number, introOnly = false): { kind: "closed" } | { kind: "exam"; exam: ExamMeta } | null {
+  if (introOnly && nr !== 1) return { kind: "closed" };
+  return levelGate(level, metas, done, maxOpen);
+}
+
+/** The open levels as exams see them: with KURSER_KUN_INTRO every exam not passed yet is closed. */
+export const examMaxOpen = (maxOpen: number, introOnly = false) => (introOnly ? 0 : maxOpen);
+
 export const examPassed = (correct: number, taskPassed: boolean) => correct >= EXAM_PASS_MIN && taskPassed;
 
 /** Draws `n` question indices with a good mix (Marco 2026-12-14): the courses take turns (Forstå AI and the tool
