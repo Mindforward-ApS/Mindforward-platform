@@ -7,6 +7,7 @@ export const AUDIT_ACTIONS = [
   "MEMBER_ROLE_CHANGED",
   "INVITATION_CREATED",
   "INVITATION_CANCELED",
+  "INVITATION_RESENT", // Indstillinger › Teams & organisationer: "Send igen" (2026-12-16)
   "PLATFORM_ROLE_GRANTED",
   "TWO_FACTOR_ENROLLED",
   "TWO_FACTOR_DISABLED",
