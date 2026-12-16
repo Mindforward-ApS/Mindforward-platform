@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { AuthCard, AuthMain } from "@/components/auth/auth-shell";
 import Link from "next/link";
@@ -13,6 +14,9 @@ import { getT } from "@/server/i18n/locale";
 
 // The invitation id is an unguessable token from Better Auth; the page shows only org and inviter name.
 async function Content({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ fejl?: string }> }) {
+  // Per request, never prerendered (prod log 16/12): the token lookup and the session open a database
+  // connection, and Neon's driver draws random bytes for it, which Next refuses while prerendering.
+  await connection();
   const t = (await getT()).invitation;
   const brand = (await getT()).brand;
   const [{ id }, sp, ctx] = await Promise.all([params, searchParams, getAuthContext()]);

@@ -52,6 +52,12 @@ const nextConfig: NextConfig = {
       { source: "/virksomhed/medarbejdere/:path*", destination: "/hold", permanent: false },
       { source: "/virksomhed/medarbejdere", destination: "/hold", permanent: false },
       { source: "/virksomhed/maanedspakke", destination: "/virksomhed", permanent: false },
+      // iPhones ask for these fixed names even with a <link rel="apple-touch-icon">; without them each request rendered
+      // the 404 page (and its session lookup) in a function. src/app/apple-icon.png is the real icon.
+      { source: "/apple-touch-icon.png", destination: "/apple-icon.png", permanent: true },
+      { source: "/apple-touch-icon-precomposed.png", destination: "/apple-icon.png", permanent: true },
+      { source: "/apple-touch-icon-:size(\\d+x\\d+).png", destination: "/apple-icon.png", permanent: true },
+      { source: "/apple-touch-icon-:size(\\d+x\\d+)-precomposed.png", destination: "/apple-icon.png", permanent: true },
     ];
   },
   // Off (speed, 2026-12-16): with it on, every page request rendered the page twice (once more for the per-session
