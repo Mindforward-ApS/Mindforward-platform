@@ -11,7 +11,7 @@ import { answer } from "./sofia-svar";
 import { miwaReply } from "@/app/(learner)/miwa-actions";
 import { recordClientEvent } from "@/app/(learner)/gamification-actions";
 import { gamification } from "@/components/platform/gamification/store";
-import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { useT } from "@/components/i18n/I18nProvider";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 type Msg = { from: "me" | "miwa"; text: string };
@@ -20,7 +20,6 @@ export function MiwaButton() {
   const all = useT();
   const t = all.app.miwa;
   const common = all.app.common;
-  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
