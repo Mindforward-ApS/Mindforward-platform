@@ -9,3 +9,9 @@ import { serverEnv } from "@/lib/env";
 export function billingEnabled(): boolean {
   return serverEnv().BILLING_ENABLED;
 }
+
+/** Stripe can be called: the fake (STRIPE_MOCK) or a real secret key. Without it the UI shows status only, no buttons. */
+export function stripeReady(): boolean {
+  const env = serverEnv();
+  return env.STRIPE_MOCK || Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_SECRET_KEY !== "sk_test_" && env.STRIPE_SECRET_KEY !== "sk_live_");
+}

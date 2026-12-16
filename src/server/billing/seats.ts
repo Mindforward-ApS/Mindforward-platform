@@ -4,7 +4,7 @@ import { format, getMessages } from "@/lib/i18n";
 import { writeAudit } from "@/server/audit/log";
 import { nowOf, type BillingDeps } from "./deps";
 import { currentSubscription, getEntitlements } from "./entitlements";
-import { billingRules } from "./plans";
+import { decideSeatChange } from "@/lib/billing/seat-quote";
 import { stripeSubscriptionSchema } from "./sync";
 
 // Seats (docs/00-beslutninger.md § 10a): seat = active Membership (all roles) + open Invitation.
@@ -58,8 +58,10 @@ export async function assertSeatAvailable(db: PrismaClient, organizationId: stri
 export type SeatChangeError = "NO_ACTIVE_SUBSCRIPTION" | "MIN_SEATS" | "BELOW_USED" | "UNCHANGED" | "CONTACT_SALES";
 
 /**
- * OWNER changes seats on an active B2B subscription (docs/07 § 4.3). Up: prorated invoice now.
- * Down: no credit for the running period (proration "none"); never below 5 or below seats in use.
+ * OWNER/ADMIN changes the number of licences on an active B2B subscription (docs/07 § 4.3, Marco 2026-12-16).
+ * Up: the new licences are charged for the rest of the period on the next invoice (proration "create_prorations").
+ * Down: no credit for the running period (proration "none"); the lower price applies from the next invoice.
+ * Never below 5 and never below seats in use. The webhook moves `Organization.seatLimit` to the new quantity.
  */
 export async function changeSeats(
   deps: BillingDeps,
@@ -67,15 +69,14 @@ export async function changeSeats(
 ): Promise<{ ok: true } | { ok: false; error: SeatChangeError }> {
   const sub = await currentSubscription(deps.db, args.organizationId);
   if (!sub || sub.status !== "ACTIVE") return { ok: false, error: "NO_ACTIVE_SUBSCRIPTION" };
-  if (!Number.isInteger(args.seats) || args.seats < billingRules.b2bMinSeats) return { ok: false, error: "MIN_SEATS" };
-  if (args.seats > billingRules.b2bMaxSeats) return { ok: false, error: "CONTACT_SALES" };
-  if (args.seats < (await seatUsage(deps.db, args.organizationId, nowOf(deps)))) return { ok: false, error: "BELOW_USED" };
-  if (args.seats === sub.quantity) return { ok: false, error: "UNCHANGED" };
+  const used = await seatUsage(deps.db, args.organizationId, nowOf(deps));
+  const error = decideSeatChange({ seats: args.seats, current: sub.quantity, used });
+  if (error) return { ok: false, error: error === "INVALID" ? "MIN_SEATS" : error };
   const remote = stripeSubscriptionSchema.parse(await deps.stripe.subscriptions.retrieve(sub.stripeSubscriptionId));
   const item = remote.items.data[0]!;
   await deps.stripe.subscriptions.update(
     sub.stripeSubscriptionId,
-    { items: [{ id: item.id, quantity: args.seats }], proration_behavior: args.seats > sub.quantity ? "always_invoice" : "none" },
+    { items: [{ id: item.id, quantity: args.seats }], proration_behavior: args.seats > sub.quantity ? "create_prorations" : "none" },
     { idempotencyKey: `seats:${sub.stripeSubscriptionId}:${sub.quantity}->${args.seats}:${sub.lastStripeEventId}` },
   );
   await writeAudit(deps.db, { action: "SEATS_CHANGED", actorUserId: args.userId, organizationId: args.organizationId, targetType: "subscription", targetId: sub.id, metadata: { from: sub.quantity, to: args.seats } });
