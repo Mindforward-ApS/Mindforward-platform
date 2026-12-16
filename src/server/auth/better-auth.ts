@@ -175,6 +175,7 @@ export function buildAuthOptions(deps: { db: PrismaClient; env: ServerEnv }) {
               url: `${originFrom(request, env.APP_URL)}/invitation/${data.id}`,
               organizationName: data.organization.name,
               inviterName: data.inviter.user.name,
+              expiresAt: new Date(data.invitation.expiresAt).toISOString(),
             },
             idempotencyKey: `invite:${data.id}`,
             userId: data.inviter.user.id,

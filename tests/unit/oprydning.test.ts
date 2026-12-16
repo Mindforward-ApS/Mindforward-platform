@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { parseServerEnv } from "@/lib/env.schema";
 import { klikItem, savedKlik } from "@/lib/kurser-valg";
-import { modulerIRaekkefoelge } from "@/lib/kurser-raekkefoelge";
 import { toolSiteByName } from "@/lib/kurser-retning";
 import { lessonKey, visibleKurser } from "@/server/kurser/catalog";
 import { firstLessonFor } from "@/server/onboarding/welcome";
@@ -30,12 +29,21 @@ describe("Google/Microsoft only when configured", () => {
   });
 });
 
-describe("one first lesson everywhere", () => {
-  it("the welcome mail links to the first lesson of the learning plan (the tour and the dashboard use the plan too)", () => {
-    for (const tool of ["chatgpt", "claude", "copilot", null] as const) {
-      const plan = modulerIRaekkefoelge(visibleKurser(tool)).flatMap(({ kursus, m }) => m.lessons.filter((l) => l.blocks.length > 0 && !l.pending && !l.optional).map((l) => `/forloeb/${kursus.slug}/${lessonKey(l)}`));
-      expect(firstLessonFor(tool, "da")?.path).toBe(plan[0]);
+describe("the welcome mail's first lesson", () => {
+  it("is lesson 1 of module 1 of the chosen tool's course, in both languages (never Forstå AI, never another module)", () => {
+    for (const locale of ["da", "en"] as const) {
+      for (const tool of ["chatgpt", "claude", "copilot"] as const) {
+        const course = visibleKurser(tool, locale).find((k) => k.tool === tool)!;
+        const lesson = firstLessonFor(tool, locale);
+        expect(lesson?.path).toBe(`/forloeb/${tool}/1-1`);
+        expect(lesson?.title).toBe(course.modules[0]!.lessons[0]!.title);
+        expect(lesson?.moduleTitle).toBe(course.modules[0]!.title);
+        expect(lesson?.minutes).toBe(course.modules[0]!.lessons[0]!.minutes);
+        expect(lessonKey(course.modules[0]!.lessons[0]!)).toBe("1-1");
+      }
     }
+    expect(firstLessonFor("chatgpt", "en")?.title).toMatch(/ChatGPT/);
+    expect(firstLessonFor(null, "da")).toBeNull();
   });
 });
 

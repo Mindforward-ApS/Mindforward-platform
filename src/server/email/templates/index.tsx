@@ -23,9 +23,9 @@ interface TemplateDef<V> {
 }
 
 export const TEMPLATES = {
-  "login-code": { category: "SERVICE", version: "2", subject: loginCodeSubject, storedSubject: loginCodeStoredSubject, component: LoginCodeEmail } satisfies TemplateDef<LoginCodeVars>,
-  invitation: { category: "SERVICE", version: "2", subject: invitationSubject, component: InvitationEmail } satisfies TemplateDef<InvitationVars>,
-  welcome: { category: "SERVICE", version: "1", subject: welcomeSubject, component: WelcomeEmail } satisfies TemplateDef<WelcomeVars>,
+  "login-code": { category: "SERVICE", version: "3", subject: loginCodeSubject, storedSubject: loginCodeStoredSubject, component: LoginCodeEmail } satisfies TemplateDef<LoginCodeVars>,
+  invitation: { category: "SERVICE", version: "3", subject: invitationSubject, component: InvitationEmail } satisfies TemplateDef<InvitationVars>,
+  welcome: { category: "SERVICE", version: "2", subject: welcomeSubject, component: WelcomeEmail } satisfies TemplateDef<WelcomeVars>,
   // M6 — billing
   "order-confirmation": { category: "SERVICE", version: "1", subject: billing.orderConfirmationSubject, component: billing.OrderConfirmationEmail } satisfies TemplateDef<billing.OrderConfirmationVars>,
   "withdrawal-receipt": { category: "SERVICE", version: "1", subject: billing.withdrawalReceiptSubject, component: billing.WithdrawalReceiptEmail } satisfies TemplateDef<billing.WithdrawalReceiptVars>,
