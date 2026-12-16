@@ -1,4 +1,4 @@
-import { format, type Messages } from "@/lib/i18n";
+import { format, type Messages } from "@/lib/i18n/client";
 
 /** "45 min", "2 t", "1 t 20 min" in the learner's language ("1 h 20 min" in English). */
 export function duration(t: Messages, min: number): string {

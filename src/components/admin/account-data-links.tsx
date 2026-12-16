@@ -2,7 +2,7 @@ import { joinWithDomain } from "@/app/(auth)/deltag/[token]/actions";
 import { SettingsList, SettingsRow } from "@/components/account/settings";
 import { Card } from "@/components/ui/primitives";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { db } from "@/server/db";
 import { findDomainOrgForUser } from "@/server/orgs/invitations";
 import { ActionForm } from "./action-form";

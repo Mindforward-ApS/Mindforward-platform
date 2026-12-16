@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon, LockSimpleIcon } from "@phosphor-icons/react/dist/ssr";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { getT } from "@/server/i18n/locale";
 
 // A lesson on a level that is not open yet (Marco 2026-12-14): a calm note with the way forward, never a dead end.

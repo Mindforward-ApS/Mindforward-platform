@@ -7,7 +7,7 @@ import { addCard } from "@/app/(learner)/konto/abonnement/actions";
 import Image from "next/image";
 import Link from "next/link";
 import type { PaymentOverview } from "@/server/billing/payment-overview";
-import { intlTag } from "@/lib/i18n";
+import { intlTag } from "@/lib/i18n/client";
 import { getLocale, getT } from "@/server/i18n/locale";
 
 function BrandMark({ brand, dark }: { brand: string; dark: boolean }) {

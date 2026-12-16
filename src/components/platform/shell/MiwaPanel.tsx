@@ -41,9 +41,9 @@ export function MiwaButton() {
     setDraft("");
     setBusy(true);
     void miwaReply(turns, path).then((r) => {
-      const reply = r.ok ? r.text : r.error === "PII" ? t.pii : r.error === "LIMIT" ? t.limit : answer(text, locale);
+      const reply = r.ok ? r.text : r.error === "PII" ? t.pii : r.error === "LIMIT" ? t.limit : answer(text, t);
       setMsgs((m) => [...m, { from: "miwa" as const, text: reply }]);
-    }).catch(() => setMsgs((m) => [...m, { from: "miwa" as const, text: answer(text, locale) }])).finally(() => setBusy(false));
+    }).catch(() => setMsgs((m) => [...m, { from: "miwa" as const, text: answer(text, t) }])).finally(() => setBusy(false));
     // Gamification v1: "Hej Sofia" and "Spørgelysten" count questions to the tutor.
     void recordClientEvent({ type: "TUTOR_QUESTION" }).then((r) => r.ok && gamification.announce(r.gamification));
   };

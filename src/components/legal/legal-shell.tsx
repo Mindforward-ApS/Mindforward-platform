@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BackLink } from "@/components/legal/back-link";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { getT } from "@/server/i18n/locale";
 
 // Legal pages in the new look (Marco 2026-12-01 reference): "Tilbage", big title, short intro

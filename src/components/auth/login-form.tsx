@@ -5,7 +5,7 @@ import { SubmitDark } from "./auth-buttons";
 
 import { AuthCard } from "./auth-shell";
 import { getT } from "@/server/i18n/locale";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { configuredSsoProviders } from "@/server/auth/sso";
 
 const ERRORS = { email: "invalidEmail", rate: "rateLimited", generel: "generic", udbyder: "providerUnavailable", link: "linkExpired" } as const;
