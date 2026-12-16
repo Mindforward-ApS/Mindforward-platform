@@ -21,7 +21,7 @@ import { getLocale } from "@/server/i18n/locale";
 import { dashboardKurser } from "@/server/kurser/oversigt";
 import type { TilDigRow } from "@/components/platform/oversigt/TilDig";
 import { EXAM_MINUTES } from "@/lib/kurser-eksamen";
-import { openLevels } from "@/server/kurser/eksamen";
+import { examMetas, lockedVeil, openLevels } from "@/server/kurser/eksamen";
 import { getAdoption } from "@/server/adoption/service";
 import { showAdoptionRow } from "@/lib/adoption-step";
 import { AdoptionRow } from "@/components/platform/oversigt/AdoptionRow";
@@ -75,7 +75,7 @@ async function Content() {
           {/* Mine kurser: low cards with the picture on the left (Marco 2026-12-10). */}
           {/* Mine kurser: whole 16:9 pictures (nothing cut off); Mød Sofia takes the spare height, so there are no gaps. */}
           <div className="flex min-w-0 shrink-0">
-            <MineKurserNy slim fit title={t.dashboard.learningPlan} kurser={visibleKurser(tool, locale).map(summary)} maxOpen={openLevels()} />
+            <MineKurserNy slim fit title={t.dashboard.learningPlan} kurser={visibleKurser(tool, locale).map(summary)} maxOpen={openLevels()} exams={tool ? examMetas(tool, locale) : []} veil={lockedVeil()} />
           </div>
           <div className="min-w-0 shrink-0">
             <Vaerktoejer />

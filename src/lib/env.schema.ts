@@ -34,6 +34,9 @@ export const serverEnvSchema = z
     BILLING_ENABLED: flag,
     // New courses: the highest level learners can open (Marco 2026-12-14: only level 1 for the first test users). 1–4.
     KURSER_AABNE_NIVEAUER: z.preprocess((v) => (v === "" || v === undefined ? 1 : v), z.coerce.number().int().min(1).max(5)),
+    // Locked modules/levels (Marco 2026-12-16): 1 (default) = blurred with a lock on top and nothing to click; 0 = the old
+    // look (grey "Åbner snart" line). A quick switch so the veil can be taken off again.
+    KURSER_LAAST_SLOER: z.preprocess((v) => (v === "" || v === undefined ? "1" : v), z.enum(["0", "1"])).transform((v) => v === "1"),
     LOG_LEVEL: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["debug", "info", "warn", "error"]).default("info")),
 
     // M1 — auth (Better Auth)

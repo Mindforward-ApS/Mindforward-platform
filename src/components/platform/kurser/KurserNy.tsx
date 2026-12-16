@@ -10,6 +10,8 @@ import { Laeringstid } from "@/components/platform/oversigt/Laeringstid";
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { modulerIRaekkefoelge } from "@/lib/kurser-raekkefoelge";
 import { ModulFelt } from "./ModulFelt";
+import { LaastSloer, useLockLabel } from "./LaastSloer";
+import type { ExamMeta } from "@/lib/kurser-eksamen";
 import { springOver, useGennemfoert } from "./kursus-fremdrift";
 import { useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n";
@@ -27,12 +29,14 @@ const STAGE =
 /** The "all" filter; the other filters are course titles. */
 const ALL = "Alle";
 
-/** `maxOpen`: the highest level learners can open (KURSER_AABNE_NIVEAUER); modules above it show as locked. */
-export function KurserNy({ kurser, tool, learning, maxOpen = 99 }: { kurser: KursusSummary[]; tool: Tool | null; learning: { days: Record<string, number>; today: string }; maxOpen?: number }) {
+/** `maxOpen`: the highest level learners can open (KURSER_AABNE_NIVEAUER); modules above it show as locked.
+ *  `veil` (KURSER_LAAST_SLOER): locked modules, also those behind an exam not passed yet, are blurred with a lock on top. */
+export function KurserNy({ kurser, tool, learning, maxOpen = 99, exams = [], veil = false }: { kurser: KursusSummary[]; tool: Tool | null; learning: { days: Record<string, number>; today: string }; maxOpen?: number; exams?: ExamMeta[]; veil?: boolean }) {
   const done = useGennemfoert();
   const t = useT();
   const tc = t.learn.courses;
   const [filter, setFilter] = useState<string>(ALL);
+  const lockLabel = useLockLabel(exams, done, maxOpen);
   // Your course is chosen in the onboarding and switched in Indstillinger (Marco 2026-12-15), never on this page.
   const picked = tool;
 
@@ -158,12 +162,10 @@ export function KurserNy({ kurser, tool, learning, maxOpen = 99 }: { kurser: Kur
           </p>
         )}
         <ul className="mt-3 grid min-h-0 flex-1 auto-rows-[minmax(96px,1fr)] gap-3 overflow-y-auto pb-1 [scrollbar-width:none] max-lg:grid-cols-1 lg:grid-cols-2">
-          {shown.map((c) => (
-            <li key={c.key}>
-              <Link
-                href={c.href}
-                className="flex h-full items-center gap-5 rounded-[10px] border border-[#e6e6e9] bg-pf-white p-2 transition hover:border-[#141416]/25 max-lg:gap-3"
-              >
+          {shown.map((c) => {
+            const label = veil ? lockLabel(c.m.level) : null;
+            const content = (
+              <>
                 <ModulFelt
                   kursus={c.kursus.title}
                   tool={c.kursus.tool}
@@ -199,9 +201,22 @@ export function KurserNy({ kurser, tool, learning, maxOpen = 99 }: { kurser: Kur
                     </>
                   )}
                 </span>
-              </Link>
-            </li>
-          ))}
+              </>
+            );
+            return (
+              <li key={c.key}>
+                {label ? (
+                  <LaastSloer label={label} name={c.m.title} className="h-full rounded-[10px] border border-[#e6e6e9] bg-pf-white p-2" innerClassName="flex h-full items-center gap-5 max-lg:gap-3">
+                    {content}
+                  </LaastSloer>
+                ) : (
+                  <Link href={c.href} className="flex h-full items-center gap-5 rounded-[10px] border border-[#e6e6e9] bg-pf-white p-2 transition hover:border-[#141416]/25 max-lg:gap-3">
+                    {content}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
     </div>

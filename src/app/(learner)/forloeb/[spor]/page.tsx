@@ -4,7 +4,7 @@ import { KursusNy } from "@/components/platform/kurser/KursusNy";
 import { AndetForloeb } from "@/components/platform/kurser/AndetForloeb";
 import { canSeeKursus } from "@/lib/kurser-retning";
 import { chosenTool, kursus, summary } from "@/server/kurser/catalog";
-import { examMetas, openLevels } from "@/server/kurser/eksamen";
+import { examMetas, lockedVeil, openLevels } from "@/server/kurser/eksamen";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
@@ -26,7 +26,7 @@ async function Overview({ params }: { params: Promise<{ spor: string }> }) {
     return (
       <div data-pf-cream>
         {/* Level exams of the tool you work in; Forstå AI's modules follow the same levels (Marco 2026-12-14). */}
-        <KursusNy k={summary(ny)} colorTool={colorTool} exams={colorTool ? examMetas(colorTool, (await getLocale())) : []} maxOpen={openLevels()} />
+        <KursusNy k={summary(ny)} colorTool={colorTool} exams={colorTool ? examMetas(colorTool, (await getLocale())) : []} maxOpen={openLevels()} veil={lockedVeil()} />
       </div>
     );
   }

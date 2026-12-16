@@ -7,13 +7,15 @@ import { ArrowLeftIcon, CheckIcon, ClockIcon, LockSimpleIcon, SealCheckIcon } fr
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { EXAM_MINUTES, examStatus, levelGate, missingLessons, type ExamMeta } from "@/lib/kurser-eksamen";
 import { ModulFelt } from "./ModulFelt";
+import { LaastSloer, useLockLabel } from "./LaastSloer";
 import { useGennemfoert } from "./kursus-fremdrift";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 
-export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: KursusSummary; colorTool?: KursusSummary["tool"]; exams?: ExamMeta[]; maxOpen?: number }) {
+/** `veil`: locked modules are blurred with a lock on top (KURSER_LAAST_SLOER); off = the grey "Åbner snart" line only. */
+export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4, veil = false }: { k: KursusSummary; colorTool?: KursusSummary["tool"]; exams?: ExamMeta[]; maxOpen?: number; veil?: boolean }) {
   const done = useGennemfoert();
   const t = useT();
   const tc = t.learn.course;
@@ -24,6 +26,7 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
   const minutes = lessons.reduce((s, l) => s + l.minutes, 0);
   // Niveau-eksamen (Marco 2026-12-14): a level opens when the exam before it is passed (and the level is opened at all).
   const gateOf = (level: number) => levelGate(level, exams, done, maxOpen);
+  const lockLabel = useLockLabel(exams, done, maxOpen);
   const openLessons = k.modules.filter((m) => !gateOf(m.level)).flatMap((m) => m.lessons.filter((l) => l.ready));
   const readyExam = k.tool ? exams.find((e) => examStatus(e, exams, done, maxOpen) === "ready") : undefined;
   const nextLesson = openLessons.find((l) => !done.includes(l.id));
@@ -63,8 +66,9 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
         {k.modules.map((m) => {
           const gate = gateOf(m.level);
           const exam = k.tool ? exams.find((e) => e.lastModule === m.nr) : undefined;
-          return (
-          <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white p-3">
+          const label = veil ? lockLabel(m.level) : null;
+          const content = (
+            <>
             <div className="flex items-center gap-4">
               <ModulFelt kursus={k.title} tool={k.tool} colorTool={colorTool} nr={m.nr} muted={!m.lessons.some((l) => l.ready)} className="aspect-[16/9] w-[132px] max-lg:w-[104px] shrink-0 rounded-[10px]" />
               <div className="min-w-0">
@@ -124,7 +128,18 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
               })}
               {exam && <ExamRow slug={k.slug} e={exam} exams={exams} done={done} maxOpen={maxOpen} />}
             </ul>
-          </li>
+            </>
+          );
+          return label ? (
+            <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white">
+              <LaastSloer label={label} name={m.title} className="h-full rounded-[10px] p-3">
+                {content}
+              </LaastSloer>
+            </li>
+          ) : (
+            <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white p-3">
+              {content}
+            </li>
           );
         })}
       </ol>

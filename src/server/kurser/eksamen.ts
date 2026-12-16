@@ -234,6 +234,8 @@ export async function bedoemEksamen(who: Owner, input: { tool: Tool; level: numb
 // ── Open levels ────────────────────────────────────────────────────────────────────────────────────────────────
 /** The highest level learners can open (KURSER_AABNE_NIVEAUER, default 1). The only place that reads the setting. */
 export const openLevels = (): number => serverEnv().KURSER_AABNE_NIVEAUER;
+/** Locked modules/levels are blurred with a lock on top (KURSER_LAAST_SLOER, default on). The only place that reads it. */
+export const lockedVeil = (): boolean => serverEnv().KURSER_LAAST_SLOER;
 
 /** Where the learner stands with one exam, from the database (the truth; the browser copy is only for speed). */
 export async function examAccess(db: PrismaClient, owner: Owner, tool: Tool, level: number, locale: Locale = "da") {
