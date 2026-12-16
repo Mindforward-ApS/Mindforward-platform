@@ -11,7 +11,7 @@ import { answer } from "./sofia-svar";
 import { miwaReply } from "@/app/(learner)/miwa-actions";
 import { recordClientEvent } from "@/app/(learner)/gamification-actions";
 import { gamification } from "@/components/platform/gamification/store";
-import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { useT } from "@/components/i18n/I18nProvider";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 type Msg = { from: "me" | "miwa"; text: string };
@@ -20,7 +20,6 @@ export function MiwaButton() {
   const all = useT();
   const t = all.app.miwa;
   const common = all.app.common;
-  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
@@ -41,9 +40,9 @@ export function MiwaButton() {
     setDraft("");
     setBusy(true);
     void miwaReply(turns, path).then((r) => {
-      const reply = r.ok ? r.text : r.error === "PII" ? t.pii : r.error === "LIMIT" ? t.limit : answer(text, locale);
+      const reply = r.ok ? r.text : r.error === "PII" ? t.pii : r.error === "LIMIT" ? t.limit : answer(text, t);
       setMsgs((m) => [...m, { from: "miwa" as const, text: reply }]);
-    }).catch(() => setMsgs((m) => [...m, { from: "miwa" as const, text: answer(text, locale) }])).finally(() => setBusy(false));
+    }).catch(() => setMsgs((m) => [...m, { from: "miwa" as const, text: answer(text, t) }])).finally(() => setBusy(false));
     // Gamification v1: "Hej Sofia" and "Spørgelysten" count questions to the tutor.
     void recordClientEvent({ type: "TUTOR_QUESTION" }).then((r) => r.ok && gamification.announce(r.gamification));
   };

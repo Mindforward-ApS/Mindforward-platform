@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { CATEGORIES, categoryText, playFor, PLAYS } from "@/components/platform/playbook/data";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import type { Locale, Messages } from "@/lib/i18n";
+import type { Locale, Messages } from "@/lib/i18n/client";
 import { mentionsOtherTool, type Tool } from "@/lib/kurser-retning";
 import { searchKurser, type SoegHit } from "@/app/(learner)/soeg-actions";
 

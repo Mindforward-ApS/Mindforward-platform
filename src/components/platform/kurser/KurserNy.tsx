@@ -14,7 +14,7 @@ import { LaastSloer, useLockLabel } from "./LaastSloer";
 import { moduleGate, type ExamMeta } from "@/lib/kurser-eksamen";
 import { springOver, useGennemfoert } from "./kursus-fremdrift";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { duration } from "./duration";
 
 type Tool = "chatgpt" | "claude" | "copilot";

@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon, ArrowUpIcon, PlusIcon } from "@phosphor-icons/react";
 import { useVelkomst } from "./Velkomst";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format, type Messages } from "@/lib/i18n";
+import { format, type Messages } from "@/lib/i18n/client";
 import { formatDuration } from "@/components/platform/gamification/names";
 import { miwaReply } from "@/app/(learner)/miwa-actions";
 import { recordClientEvent } from "@/app/(learner)/gamification-actions";

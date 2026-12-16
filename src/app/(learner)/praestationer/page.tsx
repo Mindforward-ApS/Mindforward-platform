@@ -19,13 +19,18 @@ export async function generateMetadata(): Promise<Metadata> {
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/praestationer");
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
-  const tool = await chosenTool(db(), owner);
-  const locale = await getLocale();
-  const [progress, badges, xp] = await Promise.all([praestationerKurser(db(), owner, tool, locale), getBadgeCollection(db(), ctx.user.id), getXpSummary(db(), ctx.user.id)]);
+  // Independent reads in parallel (speed, 2026-12-16).
+  const [tool, locale, badges, xp, org] = await Promise.all([
+    chosenTool(db(), owner),
+    getLocale(),
+    getBadgeCollection(db(), ctx.user.id),
+    getXpSummary(db(), ctx.user.id),
+    db().organization.findUnique({ where: { id: owner.organizationId }, select: { type: true } }),
+  ]);
   // No XP in companies (00 § 10k).
-  const business = (await db().organization.findUnique({ where: { id: owner.organizationId }, select: { type: true } }))?.type === "BUSINESS";
+  const business = org?.type === "BUSINESS";
   const kurser = visibleKurser(tool, locale);
-  const certs = await certPreviews(ctx.user.name, kurser);
+  const [progress, certs] = await Promise.all([praestationerKurser(db(), owner, tool, locale), certPreviews(ctx.user.name, kurser)]);
   return <Praestationer kurser={kurser.map(summary)} certs={certs} data={{ progress, badges, xp: business ? null : xp }} />;
 }
 

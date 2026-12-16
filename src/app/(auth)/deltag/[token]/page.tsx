@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { ActionForm } from "@/components/admin/action-form";
 import { AuthCard, AuthMain } from "@/components/auth/auth-shell";
@@ -16,6 +17,9 @@ import { getT } from "@/server/i18n/locale";
 // Invitation link (docs/01 § 4.2.3). The token is unguessable; the page shows only the organization's name.
 
 async function Content({ params }: { params: Promise<{ token: string }> }) {
+  // Per request, never prerendered (prod log 16/12): the token lookup and the session open a database
+  // connection, and Neon's driver draws random bytes for it, which Next refuses while prerendering.
+  await connection();
   const { token } = await params;
   const brand = (await getT()).brand;
   const t = (await getT()).orgAdmin.join;

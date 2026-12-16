@@ -14,7 +14,7 @@ import type { PraestationerKurser } from "@/server/kurser/oversigt";
 import { HexBadge as SharedHexBadge, toneFor } from "@/components/platform/gamification/HexBadge";
 import { badgeText, levelName } from "@/components/platform/gamification/names";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
 
 export interface PraestationerData {
   /** Real progress in the visible courses and the latest finished lessons / passed exams (src/server/kurser/oversigt.ts). */

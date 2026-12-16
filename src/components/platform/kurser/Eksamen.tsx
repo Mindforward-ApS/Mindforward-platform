@@ -13,7 +13,7 @@ import { afleverEksamen, startEksamen, type EksamenResultat } from "@/app/(learn
 import { EXAM_MINUTES, EXAM_PASS_MIN, EXAM_QUESTIONS, examItem, type ExamLesson, type ExamStatus } from "@/lib/kurser-eksamen";
 import { markerEksamenLokalt } from "./kursus-fremdrift";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const LINE = "var(--pf-ebe4e0)";

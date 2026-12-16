@@ -17,7 +17,7 @@ import { gamification, useCalm, useGamification, type QueueItem } from "./store"
 import { ORANGE_AA } from "./tokens";
 import { badgeText, levelName } from "./names";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 const TOAST_MS = 6000;
 

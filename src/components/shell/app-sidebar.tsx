@@ -31,20 +31,17 @@ const frameUser = cache(async () => {
   const ctx = await getAuthContext().catch(() => null);
   if (!ctx) return null;
   const orgId = ctx.session.activeOrganizationId;
-  const membership = orgId
-    ? await db()
-        .membership.findFirst({
-          where: { userId: ctx.user.id, organizationId: orgId, deactivatedAt: null },
-          select: { role: true, organization: { select: { name: true, type: true } } },
-        })
-        .catch(() => null)
-    : null;
+  // Independent reads in one round trip (speed, 2026-12-16): membership, the job title and the language.
+  const [membership, profile, t, locale] = await Promise.all([
+    orgId ? frameMembership(ctx.user.id, orgId) : null,
+    // The job title the person chose in the onboarding (Dit job); none chosen → no title, never a made-up "Direktør".
+    orgId
+      ? db().onboardingProfile.findUnique({ where: { organizationId_userId: { organizationId: orgId, userId: ctx.user.id } }, select: { stillingSlug: true } }).catch(() => null)
+      : null,
+    getT(),
+    getLocale(),
+  ]);
   const isCompanyAdmin = membership?.organization.type === "BUSINESS" && (membership.role === "OWNER" || membership.role === "ADMIN");
-  const t = (await getT());
-  // The job title the person chose in the onboarding (Dit job); none chosen → no title, never a made-up "Direktør".
-  const profile = orgId
-    ? await db().onboardingProfile.findUnique({ where: { organizationId_userId: { organizationId: orgId, userId: ctx.user.id } }, select: { stillingSlug: true } }).catch(() => null)
-    : null;
   const stilling = findStilling(profile?.stillingSlug);
   const access = !membership || membership.organization.type !== "BUSINESS" ? t.app.topNav.rolePrivate : membership.role === "LEARNER" ? t.app.topNav.roleEmployee : t.app.topNav.roleAdmin;
   return {
@@ -53,7 +50,7 @@ const frameUser = cache(async () => {
     photo: avatarUrl(ctx.user),
     initials: initials(ctx.user.name, ctx.user.email),
     // Job title first, then the access level in the platform's three roles (owners have admin rights): e.g. Projektleder · Admin.
-    role: stilling ? `${stillingName(stilling.name, await getLocale())} · ${access}` : access,
+    role: stilling ? `${stillingName(stilling.name, locale)} · ${access}` : access,
     // For greetings: the person's first name, never the email address.
     firstName: (ctx.user.name ?? "").trim().split(/\s+/)[0] ?? "",
     isCompanyAdmin,
@@ -62,20 +59,35 @@ const frameUser = cache(async () => {
   };
 });
 
+/** The membership with the organization's type, once per request (the top bar and the sidebar both need it). */
+const frameMembership = cache((userId: string, orgId: string) =>
+  db()
+    .membership.findFirst({
+      where: { userId, organizationId: orgId, deactivatedAt: null },
+      select: { role: true, organization: { select: { name: true, type: true } } },
+    })
+    .catch(() => null),
+);
+
 async function Top() {
-  const user = await frameUser();
   const preview = process.env.PREVIEW_AUTO_LOGIN === "1" && process.env.VERCEL_ENV !== "production";
   // Sofia's guided tour (Marco 2026-12-16): one tour for employees and one for company owners/admins, 14 steps each. In
   // the frame so it can walk across pages; "seen" is stored per user, so it starts by itself only once.
   const ctx = await getAuthContext().catch(() => null);
   const orgId = ctx?.session.activeOrganizationId;
   const owner = ctx && orgId ? { userId: ctx.user.id, organizationId: orgId } : null;
-  const tool = owner ? await chosenTool(db(), owner).catch(() => null) : null;
+  // Everything the top bar needs is independent, so it is read in one round trip (speed, 2026-12-16).
+  const [user, tool, seenRow, fremdrift, t, store] = await Promise.all([
+    frameUser(),
+    owner ? chosenTool(db(), owner).catch(() => null) : null,
+    ctx ? db().learnerPreference.findUnique({ where: { userId: ctx.user.id }, select: { tourEmployeeSeenAt: true, tourAdminSeenAt: true } }).catch(() => undefined) : undefined,
+    owner ? listFremdrift(db(), owner).catch(() => null) : null,
+    getT(),
+    cookies(),
+  ]);
   const kind = user?.tourKind ?? "employee";
-  const seenRow = ctx ? await db().learnerPreference.findUnique({ where: { userId: ctx.user.id }, select: { tourEmployeeSeenAt: true, tourAdminSeenAt: true } }).catch(() => undefined) : undefined;
   // Could not read it: count it as seen rather than starting the tour on every page load.
   const seen = seenRow === undefined || Boolean(seenRow?.[SEEN_COLUMN[kind]]);
-  const fremdrift = ctx && orgId ? await listFremdrift(db(), { userId: ctx.user.id, organizationId: orgId }).catch(() => null) : null;
   return (
     <>
     {ctx && fremdrift && <FremdriftSync userId={`${ctx.user.id}:${orgId}`} ids={fremdrift} />}
@@ -85,9 +97,9 @@ async function Top() {
       preview={preview}
       logo={<MindforwardLogo size={26} className="text-[#FF7A2F]!" />}
       // In the white profile menu the invite needs the menu's own look (it was white text on white).
-      invite={<InviteButton isCompanyAdmin={Boolean(user?.isCompanyAdmin)} trigger={{ label: (await getT()).app.invite.title, className: "flex h-10 w-full items-center gap-2 rounded-[10px] px-3 text-left text-[13.5px] font-medium text-[#141416]/85 transition hover:bg-[#141416]/[0.05] max-lg:min-h-11" }} />}
-      initialSlim={await slimFromCookie()}
-      initialDark={(await cookies()).get("mf-theme")?.value === "dark"}
+      invite={<InviteButton isCompanyAdmin={Boolean(user?.isCompanyAdmin)} trigger={{ label: t.app.invite.title, className: "flex h-10 w-full items-center gap-2 rounded-[10px] px-3 text-left text-[13.5px] font-medium text-[#141416]/85 transition hover:bg-[#141416]/[0.05] max-lg:min-h-11" }} />}
+      initialSlim={store.get("mf-slim")?.value === "1"}
+      initialDark={store.get("mf-theme")?.value === "dark"}
     />
     </>
   );
@@ -103,12 +115,11 @@ async function slimFromCookie() {
 async function Side() {
   const ctx = await getAuthContext().catch(() => null);
   const orgId = ctx?.session.activeOrganizationId;
-  const org = orgId ? await db().organization.findUnique({ where: { id: orgId }, select: { type: true } }).catch(() => null) : null;
-  const role = ctx && orgId ? (await db().membership.findFirst({ where: { userId: ctx.user.id, organizationId: orgId, deactivatedAt: null }, select: { role: true } }).catch(() => null))?.role : null;
-  const admin = org?.type === "BUSINESS" && (role === "OWNER" || role === "ADMIN");
-  const business = org?.type === "BUSINESS";
+  const [membership, slim] = await Promise.all([ctx && orgId ? frameMembership(ctx.user.id, orgId) : null, slimFromCookie()]);
+  const business = membership?.organization.type === "BUSINESS";
+  const admin = business && (membership.role === "OWNER" || membership.role === "ADMIN");
   const xp = ctx && !business ? await getXpSummary(db(), ctx.user.id).catch(() => null) : null;
-  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} admin={admin} initialSlim={await slimFromCookie()} />;
+  return <SideNav logo={<MindforwardLogo size={34} className="text-pf-white!" />} level={xp ?? undefined} admin={admin} initialSlim={slim} />;
 }
 
 /** "Skip to content" in the viewer's language. Its own Suspense boundary: the language can depend on the signed-in

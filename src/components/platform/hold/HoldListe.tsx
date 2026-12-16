@@ -11,8 +11,8 @@ import { useMemo, useState } from "react";
 import { BellRingingIcon, CaretDownIcon, CaretUpIcon, CheckIcon, DownloadSimpleIcon, EnvelopeSimpleIcon, LockSimpleIcon, MagnifyingGlassIcon, SparkleIcon, XIcon } from "@phosphor-icons/react";
 import { Demo } from "@/components/platform/ui";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag } from "@/lib/i18n";
-import type { Messages } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
+import type { Messages } from "@/lib/i18n/client";
 
 type TT = Messages["pages"]["team"];
 /** Number formatting in the UI language. */

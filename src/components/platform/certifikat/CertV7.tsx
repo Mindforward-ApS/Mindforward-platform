@@ -7,7 +7,7 @@ import QRCode from "qrcode";
 import { MindforwardLogo } from "@/components/platform/logo";
 import { SilkWave } from "./SilkWave";
 import { getT } from "@/server/i18n/locale";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 export type CertData = {
   name: string;

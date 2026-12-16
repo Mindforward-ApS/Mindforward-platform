@@ -48,33 +48,38 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
     select: { role: true, organization: { select: { id: true, name: true, type: true } } },
   });
   const active = memberships.find((x) => x.organization.id === ctx.session.activeOrganizationId);
-  const job = active ? await minMaalgruppe(db(), { userId: ctx.user.id, organizationId: active.organization.id }) : null;
-  // M7: B2B employees see once what their admin can and cannot see (docs/10 § 1.6).
-  if (active && (await needsFirstLoginInfo(db(), ctx.user.id, active.organization.id))) redirect("/konto/data-info");
-  // Only tools that have a course (ChatGPT, Claude, Copilot).
-  const tracks = await db().track.findMany({
-    where: { isActive: true, key: { in: ["CHATGPT", "CLAUDE", "COPILOT"] } },
-    orderBy: { sortOrder: "asc" },
-    select: { key: true, displayName: true },
-  });
-  const currentTrack = active ? await currentTrackKey(db(), { userId: ctx.user.id, organizationId: active.organization.id }) : null;
-  const others = memberships.filter((x) => x.organization.id !== active?.organization.id);
+  const owner = active ? { userId: ctx.user.id, organizationId: active.organization.id } : null;
   // Saved card + recent payments (read-only from Stripe); never shown to learners in a company account.
   const canSeePayments = Boolean(active && (active.organization.type !== "BUSINESS" || active.role !== "LEARNER"));
   const billing = billingEnabled();
-  const [extra, reminders, sub, payments, prefs] = await Promise.all([
+  const isBusinessAdmin = Boolean(active && active.role !== "LEARNER" && active.organization.type === "BUSINESS");
+  // Independent reads in one round trip (speed, 2026-12-16).
+  const [firstLogin, job, tracks, currentTrack, extra, reminders, sub, payments, prefs, orgDefaultKey, licenser, team, locale] = await Promise.all([
+    // M7: B2B employees see once what their admin can and cannot see (docs/10 § 1.6).
+    active ? needsFirstLoginInfo(db(), ctx.user.id, active.organization.id) : false,
+    owner ? minMaalgruppe(db(), owner) : null,
+    // Only tools that have a course (ChatGPT, Claude, Copilot).
+    db().track.findMany({
+      where: { isActive: true, key: { in: ["CHATGPT", "CLAUDE", "COPILOT"] } },
+      orderBy: { sortOrder: "asc" },
+      select: { key: true, displayName: true },
+    }),
+    owner ? currentTrackKey(db(), owner) : null,
     db().user.findUnique({ where: { id: ctx.user.id }, select: { image: true, createdAt: true, twoFactorEnabled: true } }),
     trainingRemindersEnabled(db(), ctx.user.id),
     billing && canSeePayments && active ? subscriptionView(db(), active.organization.id).catch(() => null) : null,
     billing && canSeePayments && active ? paymentOverview(db(), active.organization.id) : null,
     getPreferences(db(), ctx.user.id),
+    isBusinessAdmin && active ? orgDefaultTrackKey(db(), active.organization.id) : null,
+    isBusinessAdmin && active ? licenceData(active.organization.id, billing) : undefined,
+    // Teams & organisationer: invite, pending invitations and members (Marco 2026-12-16), owners/admins only.
+    isBusinessAdmin && active ? teamInviteView(db(), active.organization.id) : null,
+    getLocale(),
   ]);
+  if (firstLogin) redirect("/konto/data-info");
+  const others = memberships.filter((x) => x.organization.id !== active?.organization.id);
   const demo = ctx.user.email === PREVIEW_DEMO_EMAIL;
-  const isBusinessAdmin = Boolean(active && active.role !== "LEARNER" && active.organization.type === "BUSINESS");
-  const orgDefault = isBusinessAdmin && active ? { current: await orgDefaultTrackKey(db(), active.organization.id) } : undefined;
-  const licenser = isBusinessAdmin && active ? await licenceData(active.organization.id, billing) : undefined;
-  // Teams & organisationer: invite, pending invitations and members (Marco 2026-12-16), owners/admins only.
-  const team = isBusinessAdmin && active ? await teamInviteView(db(), active.organization.id) : null;
+  const orgDefault = isBusinessAdmin && active ? { current: orgDefaultKey } : undefined;
   const photo = avatarUrl({ id: ctx.user.id, image: extra?.image, email: ctx.user.email });
 
   return (
@@ -91,7 +96,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
         twoFactor={Boolean(extra?.twoFactorEnabled)}
         licenser={licenser}
         initials={((ctx.user.name?.trim() || ctx.user.email).split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("") || "?").toUpperCase()}
-        memberSince={(extra?.createdAt ?? new Date()).toLocaleDateString(intlTag(await getLocale()), { month: "short", year: "numeric" })}
+        memberSince={(extra?.createdAt ?? new Date()).toLocaleDateString(intlTag(locale), { month: "short", year: "numeric" })}
         prefs={{ learnFormat: prefs.learnFormat, readDepth: prefs.readDepth }}
         initialDark={(await cookies()).get("mf-theme")?.value === "dark"}
         reminders={reminders}

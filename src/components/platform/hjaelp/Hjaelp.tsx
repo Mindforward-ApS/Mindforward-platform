@@ -10,7 +10,7 @@ import {
   ArrowRightIcon, CaretDownIcon, HeadsetIcon, EnvelopeSimpleIcon, MagnifyingGlassIcon, XIcon,
 } from "@phosphor-icons/react";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 export interface HelpArticleLite { slug: string; title: string; excerpt: string; keywords: string[] }
 

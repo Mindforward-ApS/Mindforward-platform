@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { skipProfileStep } from "@/app/(learner)/profil/actions";
 import { getT } from "@/server/i18n/locale";
 

@@ -10,7 +10,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Compone
 import { ArrowCounterClockwiseIcon, ArrowUpRightIcon, CheckIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon } from "@phosphor-icons/react";
 import { useCalm } from "@/components/platform/gamification/store";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import type { KlikApp, Lesson } from "./types";
 import { useNarrow } from "../use-narrow";
 

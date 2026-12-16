@@ -36,26 +36,32 @@ export async function generateMetadata(): Promise<Metadata> {
 // (Marco 2026-12-15: no example content for real users).
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
-  const t = (await getT()).app;
-  const ty = t.forYou;
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
-  // An unfinished onboarding continues where it stopped (audit 15 Dec: half-done sign-ups ended on the dashboard).
-  // (Not for the preview demo user, who goes straight in on preview deployments.)
-  if (ctx.user.email !== PREVIEW_DEMO_EMAIL && (await needsOnboarding(db(), owner))) redirect("/kom-i-gang?trin=tilgaengelighed");
-  // Real streak (0 and no flames when there is no activity yet).
-  const { streak, week } = (await activityStreak(db(), owner).catch(() => null)) ?? { streak: 0, week: Array<boolean>(7).fill(false) };
-
-  const tool = await chosenTool(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId });
-  const org = await db().organization.findUnique({ where: { id: ctx.membership.organizationId }, select: { type: true } });
+  // Independent reads in one round trip (speed, 2026-12-16).
+  const [m, onboardingOpen, streakRow, tool, org, locale] = await Promise.all([
+    getT(),
+    // An unfinished onboarding continues where it stopped (audit 15 Dec: half-done sign-ups ended on the dashboard).
+    // (Not for the preview demo user, who goes straight in on preview deployments.)
+    ctx.user.email !== PREVIEW_DEMO_EMAIL ? needsOnboarding(db(), owner) : false,
+    // Real streak (0 and no flames when there is no activity yet).
+    activityStreak(db(), owner).catch(() => null),
+    chosenTool(db(), owner),
+    db().organization.findUnique({ where: { id: ctx.membership.organizationId }, select: { type: true } }),
+    getLocale(),
+  ]);
+  if (onboardingOpen) redirect("/kom-i-gang?trin=tilgaengelighed");
+  const t = m.app;
+  const ty = t.forYou;
+  const { streak, week } = streakRow ?? { streak: 0, week: Array<boolean>(7).fill(false) };
   const isBusiness = org?.type === "BUSINESS";
-  const locale = await getLocale();
-  // Learning time, next lesson, a ready exam and progress from the database (the new courses).
-  const mine = await dashboardKurser(db(), owner, tool, locale);
+  // Learning time, next lesson, a ready exam and progress from the database (the new courses); the weekly AI check-in
+  // (companies only, Marco 2026-12-16) at the same time — it is first in Til dig until this week's answers are in.
+  const [mine, adoption] = await Promise.all([
+    dashboardKurser(db(), owner, tool, locale),
+    isBusiness ? getAdoption(db(), owner.userId, owner.organizationId).catch(() => null) : null,
+  ]);
   const k0 = visibleKurser(tool, locale)[0]!;
   const nextHref = mine.next?.href ?? `/forloeb/${k0.slug}`;
-  // The weekly AI check-in (companies only, Marco 2026-12-16; was a card in the sidebar): first in Til dig until this
-  // week's answers are in.
-  const adoption = isBusiness ? await getAdoption(db(), owner.userId, owner.organizationId).catch(() => null) : null;
   // Til dig: only real rows. Skub and the week goal have no data yet, so they are not shown.
   const rows: TilDigRow[] = [
     ...(adoption && showAdoptionRow(isBusiness, adoption) ? [{ key: "ai-tjek", title: "", when: "", node: <AdoptionRow a={adoption} /> }] : []),

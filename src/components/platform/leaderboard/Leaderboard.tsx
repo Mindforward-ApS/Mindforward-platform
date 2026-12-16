@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpIcon, CaretDownIcon, CrownSimpleIcon, DotsThreeIcon, StarIcon } from "@phosphor-icons/react";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
 
 export type Row = { name: string; dept: string; team: boolean; streak: number; done: number; points: number; trend: 1 | 0 | -1 };
 

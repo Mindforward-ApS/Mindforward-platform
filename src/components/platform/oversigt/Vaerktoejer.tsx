@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChartBarIcon, ChatTextIcon, ClipboardTextIcon, UsersThreeIcon, type Icon } from "@phosphor-icons/react";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format, type Messages } from "@/lib/i18n";
+import { format, type Messages } from "@/lib/i18n/client";
 
 type Tab = "Skills" | "Connectors" | "Prompts";
 type Tile = { n: string; d: string; href: string; logo?: string; Icon?: Icon };

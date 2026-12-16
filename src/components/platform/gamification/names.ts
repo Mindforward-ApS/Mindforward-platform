@@ -1,9 +1,9 @@
 // Level titles and badge texts in the viewer's language. The server sends the Danish values (the badge table and
 // LEVELS in src/server/gamification/config.ts); these look them up in the dictionary (t.app.levels / t.app.badges) by
 // the Danish title or the badge id, and fall back to the given text for anything unknown.
-import { getMessages, type Messages } from "@/lib/i18n";
+import { da, type Messages } from "@/lib/i18n/client";
 
-const DA_LEVELS: readonly string[] = getMessages("da").app.levels;
+const DA_LEVELS: readonly string[] = da.app.levels;
 
 export function levelName(t: Messages, title: string): string {
   const i = DA_LEVELS.indexOf(title);

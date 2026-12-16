@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRightIcon, CompassIcon } from "@phosphor-icons/react/dist/ssr";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import type { Tool } from "@/lib/kurser-retning";
 import { getT } from "@/server/i18n/locale";
 

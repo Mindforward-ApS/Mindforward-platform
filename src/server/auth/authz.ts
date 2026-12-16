@@ -22,9 +22,16 @@ const rawSession = cache(async () => {
   if (!result) return null;
   const extra = await db().session.findUnique({
     where: { id: result.session.id },
-    select: { twoFactorVerifiedAt: true, user: { select: { image: true, twoFactorEnabled: true } } },
+    select: { twoFactorVerifiedAt: true, user: { select: { image: true, twoFactorEnabled: true, locale: true } } },
   });
-  return { ...result, image: extra?.user.image ?? null, twoFactorPending: Boolean(extra?.user.twoFactorEnabled && !extra.twoFactorVerifiedAt) };
+  return { ...result, image: extra?.user.image ?? null, locale: extra?.user.locale ?? null, twoFactorPending: Boolean(extra?.user.twoFactorEnabled && !extra.twoFactorVerifiedAt) };
+});
+
+/** The signed-in user's saved language (User.locale), read in the same query as the session (speed, 2026-12-16: it
+ *  was its own query before the whole page could render). Null when signed out or the second factor is missing. */
+export const getSessionLocale = cache(async (): Promise<string | null> => {
+  const result = await rawSession();
+  return result && !result.twoFactorPending ? result.locale : null;
 });
 
 /** Once per request (React cache): the page, the sidebar, the top bar and the dashboard cards all ask (speed, 2026-12-09).

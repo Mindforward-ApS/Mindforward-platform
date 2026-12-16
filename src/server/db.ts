@@ -8,9 +8,9 @@ import { serverEnv } from "@/lib/env";
 // node-postgres for plain Postgres (local tests, CI). Migrations use DATABASE_URL_UNPOOLED via prisma.config.ts.
 
 /**
- * Prompt-text privacy (docs/02 § 7): learners' free text is omitted from EVERY query by default. Only
- * src/server/scoring/owner-feedback.ts (after an ownership check), the sandbox's own session loader and the
- * retention job opt back in with a per-query `omit: { …: false }`.
+ * Prompt-text privacy (docs/02 § 7): learners' free text is omitted from EVERY query by default. Only the retention
+ * job opts back in with a per-query `omit: { …: false }` (the old module player and the sandbox that also read it are
+ * removed, 2026-12-16).
  */
 export const PRIVATE_TEXT_OMIT = {
   stepResult: { promptText: true, aiFeedback: true },

@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
 import { setLocaleAction } from "@/app/locale-actions";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, type Locale, type Messages } from "@/lib/i18n";
+import { format, type Locale, type Messages } from "@/lib/i18n/client";
 import { levelName } from "@/components/platform/gamification/names";
 import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { MiwaButton } from "./MiwaPanel";

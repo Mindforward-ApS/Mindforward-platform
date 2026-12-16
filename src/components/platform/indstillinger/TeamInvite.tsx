@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useActionState, useMemo, useState } from "react";
 import { cancelInvitation, inviteMembers, resendInvitation } from "@/app/(org-admin)/virksomhed/medarbejdere/actions";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
 import { checkInviteBatch, MAX_INVITES_PER_BATCH } from "@/lib/team-invite";
 import type { TeamInviteView } from "@/server/orgs/team-view";
 

@@ -9,7 +9,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react";
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { useGennemfoert } from "@/components/platform/kurser/kursus-fremdrift";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
