@@ -254,3 +254,9 @@ Bygget efter Marcos godkendte klik-preview (`mindforward-platform/src/app/onboar
 - [ ] **Niveautesten i onboarding** er den eksisterende test (12 spørgsmål, ca. 5 min.), ikke previewens 3 spørgsmål. Teksten siger "Korte spørgsmål · ca. 5 minutter".
 
 - **Leverandørlogoer på connectors i Playbook (12. dec. 2026):** Marco har besluttet at vise ca. 55 tjenesters logoer på connector-kortene (00 § 12/12). Advokat skal se på brugen (henvisende brug, ingen ændring af logoerne, ingen antydning af partnerskab) før lancering.
+
+## Indstillinger: licenser, 2FA og profilbillede (16. dec. 2026, branch `fix/indstillinger`)
+- [ ] **Proration ved flere licenser:** docs/07 § 4.3 sagde "always_invoice" (ekstra faktura straks) og "ned via Subscription Schedule". Marcos ønske 16/12 ("fakturaer der laves automatisk hver måned … også hvis de opdaterer") er bygget som `create_prorations` (på næste faktura) og "ned" med `none` (straks i Stripe, ingen kreditering). docs/07 er rettet. · Forslag: behold. · Blokerer: intet.
+- [ ] **Volumenrabat og Stripe-prisen:** appen regner med trinpris (10 % fra 10 licenser osv., `b2bSeatTiers`). Stripe-prisen `STRIPE_PRICE_B2B_MONTHLY` skal derfor oprettes som `tiers_mode: "volume"` med samme trin, ellers passer prisen i trin-vælgeren ikke med fakturaen. · Blokerer: rigtige fakturaer.
+- [ ] **Profilbilleder i databasen:** der er ingen Blob-store i Vercel-projektet, så et uploadet billede (skaleret til 256 px, maks. 200 KB) gemmes som data-URL i `user.image` og vises via `/api/avatar/<id>`. · Forslag: flyt til Vercel Blob, hvis vi får mange brugere. · Blokerer: intet.
+- [ ] **2FA for alle:** to-trinsbekræftelse med godkendelses-app kan nu slås til af alle brugere (Sikkerhed). Ingen gendannelse uden telefon ud over de 10 backup-koder; support kan slå det fra i databasen (`two_factor` + `user.twoFactorEnabled`). · Blokerer: intet.

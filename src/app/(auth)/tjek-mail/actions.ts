@@ -63,7 +63,7 @@ export async function verifyCode(_prev: FormState | null, formData: FormData): P
   // (not the /start route handler), so the final target is resolved here.
   const [session, user] = await Promise.all([
     db().session.findUnique({ where: { token: result.sessionToken }, select: { id: true, activeOrganizationId: true } }),
-    db().user.findUniqueOrThrow({ where: { id: result.userId }, select: { id: true, email: true, name: true } }),
+    db().user.findUniqueOrThrow({ where: { id: result.userId }, select: { id: true, email: true, name: true, twoFactorEnabled: true } }),
   ]);
   if (!session) redirect("/log-ind?fejl=generel");
   const { target, placementConsumed } = await resolvePostLogin(db(), {
@@ -74,6 +74,8 @@ export async function verifyCode(_prev: FormState | null, formData: FormData): P
     placementToken: jar.get(PLACEMENT_COOKIE)?.value ?? null,
   });
   if (placementConsumed) jar.delete(PLACEMENT_COOKIE);
+  // Two-factor on (Indstillinger › Sikkerhed): the authenticator code first, then on to the target.
+  if (user.twoFactorEnabled) redirect(`/log-ind/to-faktor?next=${encodeURIComponent(target)}`);
   // An unfinished onboarding, a business without its company yet and "Log ind" with a new email all land in the
   // onboarding (resolvePostLogin decides); invitations and saved results keep their own target.
   redirect(target);

@@ -2,7 +2,7 @@
 // with the card brand, last 4 digits and expiry from Stripe, and the latest payments under them. The full card number
 // is never available (Stripe only gives the last 4). Real data only (Marco 2026-12-16): without Stripe data a short
 // empty line, never example cards or payments. Only rendered when billing is on (BILLING_ENABLED).
-import { ArrowRightIcon, CaretRightIcon, CreditCardIcon, DotsThreeVerticalIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon, CaretRightIcon, DotsThreeVerticalIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { addCard } from "@/app/(learner)/konto/abonnement/actions";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,7 +28,7 @@ export async function Betaling({ data, photo, manageHref = "/konto/abonnement", 
   return (
     <section className="rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-5 py-4">
       <div className="flex h-7 items-center justify-between">
-        <h2 className="flex items-center gap-2.5 text-[17px] font-bold"><CreditCardIcon size={22} />{t.title}</h2>
+        <h2 className="text-[17px] font-bold">{t.title}</h2>
         <span className="flex items-center gap-1.5">
           {/* Tilføj kort (Marco 2026-12-11): Stripe's own card page saves it; we never see the card number. */}
           <form action={addCard}>
@@ -72,7 +72,7 @@ export async function Betaling({ data, photo, manageHref = "/konto/abonnement", 
       <ul className="mt-2 divide-y divide-[var(--pf-f3eeeb)] border-t border-[var(--pf-f3eeeb)]">
         {d.payments.map((p) => (
           <li key={p.id} className="flex items-center gap-3 py-3">
-            {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized={!photo.startsWith("/")} className="size-10 shrink-0 rounded-full object-cover" /> : <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--pf-f3eeeb)] text-[15px] font-black text-heading">M</span>}
+            {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized={!photo.startsWith("/") || photo.startsWith("/api/")} className="size-10 shrink-0 rounded-full object-cover" /> : <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--pf-f3eeeb)] text-[15px] font-black text-heading">M</span>}
             <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[14px] font-semibold">{p.title}</b><span className="text-[12px] text-pf-muted">{p.date.toLocaleDateString(tag, { day: "numeric", month: "short", year: "numeric" })}</span></span>
             <span className={`rounded-[4px] px-2.5 py-0.5 text-[11.5px] font-semibold ${STATUS[p.status]}`}>{t.status[p.status]}</span>
             <b className="w-24 text-right text-[14px] font-semibold">{kr(p.amount, p.currency)}</b>

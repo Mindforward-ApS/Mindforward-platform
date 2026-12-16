@@ -20,10 +20,10 @@
 ```ts
 export const plans = [
   { key: "FREE",           audience: "PERSONAL", stripePriceEnv: null,                       interval: null,    taxMode: null },
-  { key: "B2C_MONTHLY",    audience: "PERSONAL", stripePriceEnv: "STRIPE_PRICE_B2C_MONTHLY", interval: "month", taxMode: "INCLUSIVE", expectedUnitAmountOre: 4900 },  // 49 kr inkl. moms
-  { key: "B2C_ANNUAL",     audience: "PERSONAL", stripePriceEnv: "STRIPE_PRICE_B2C_ANNUAL",  interval: "year",  taxMode: "INCLUSIVE", expectedUnitAmountOre: 49000 }, // 490 kr inkl. moms
-  { key: "B2B_MONTHLY",    audience: "BUSINESS", stripePriceEnv: "STRIPE_PRICE_B2B_MONTHLY", interval: "month", taxMode: "EXCLUSIVE", expectedUnitAmountOre: 4900,  minSeats: 5 }, // 49 kr/bruger ex. moms
-  { key: "B2B_ANNUAL",     audience: "BUSINESS", stripePriceEnv: "STRIPE_PRICE_B2B_ANNUAL",  interval: "year",  taxMode: "EXCLUSIVE", expectedUnitAmountOre: 49000, minSeats: 5 }, // 490 kr/bruger/år ex. moms
+  { key: "B2C_MONTHLY",    audience: "PERSONAL", stripePriceEnv: "STRIPE_PRICE_B2C_MONTHLY", interval: "month", taxMode: "INCLUSIVE", expectedUnitAmountOre: 8900 },  // 89 kr inkl. moms
+  // Ingen B2C-årsplan (00 § 10a).
+  { key: "B2B_MONTHLY",    audience: "BUSINESS", stripePriceEnv: "STRIPE_PRICE_B2B_MONTHLY", interval: "month", taxMode: "EXCLUSIVE", expectedUnitAmountOre: 8900,  minSeats: 5 }, // 89 kr/licens/md ekskl. moms
+  { key: "B2B_ANNUAL",     audience: "BUSINESS", stripePriceEnv: "STRIPE_PRICE_B2B_ANNUAL",  interval: "year",  taxMode: "EXCLUSIVE", expectedUnitAmountOre: 89000, minSeats: 5 }, // 890 kr/licens/år ekskl. moms = 2 måneder gratis (Marco 16/12 2026)
 ] as const;
 
 export const billingRules = {
@@ -87,8 +87,9 @@ B2B er ikke omfattet af forbrugerreglerne, men bruger samme komponent for ensart
 
 ### 4.3 Seats og proration
 - Seat-ændring kun i appen (OWNER/ADMIN): `src/server/billing/seats.ts`.
-  - **Op:** `subscriptions.update(id, { items: [{ id: itemId, quantity }], proration_behavior: "always_invoice" })` → forholdsmæssig opkrævning straks.
-  - **Ned:** tidligst ved periodens udløb (Subscription Schedule eller `pending` ændring i appen anvendt ved `invoice.upcoming`), aldrig under 5 og aldrig under antal aktive learners. Ingen kreditering midt i perioden.
+  - **Op (Marco 16/12 2026):** `subscriptions.update(id, { items: [{ id: itemId, quantity }], proration_behavior: "create_prorations" })` → de nye licenser opkræves forholdsmæssigt for resten af perioden **på næste faktura** (ikke en ekstra faktura straks). `seatLimit` hæves straks via webhook.
+  - **Ned:** `proration_behavior: "none"`: ingen kreditering for den løbende periode; den lavere pris gælder fra næste faktura. Aldrig under 5 og aldrig under antal i brug (medlemmer + åbne invitationer). (Erstatter forslaget med Subscription Schedule; se OPEN-QUESTIONS.)
+  - UI: Indstillinger › Abonnement (OWNER/ADMIN i virksomhed) med status, licenser, næste faktura, kort, trin-vælger med prisændring og fakturaliste (`src/components/platform/indstillinger/Licenser.tsx`, `src/server/billing/overview.ts`).
 - Invitationer blokeres når aktive + ventende invitationer ≥ `quantity` (venlig besked med "Tilføj pladser"-knap til OWNER/ADMIN).
 - Alle seat-ændringer → `AuditLog`.
 
@@ -108,7 +109,7 @@ Konfigureres via API ved deploy (`src/server/billing/portal-config.ts`, idempote
 | Uden for EU | Ikke åbnet i MVP | — |
 
 - Tax Rate-id'er i env; oprettes af `scripts/stripe-setup.ts` (idempotent: søg på `metadata.key`).
-- Visningspriser: B2C "49 kr/md inkl. moms"; B2B "49 kr pr. bruger/md ekskl. moms (61,25 kr inkl. moms)". Beløb formateres med `Intl.NumberFormat("da-DK", { style: "currency", currency: "DKK" })` ud fra Stripe Price, ikke fra tekstkonstanter.
+- Visningspriser: B2C "89 kr/md inkl. moms"; B2B "89 kr pr. licens/md ekskl. moms (111,25 kr inkl. moms)"; B2B årlig "890 kr pr. licens/år ekskl. moms" (2 måneder gratis). Volumenrabat for virksomheder efter `b2bSeatTiers`. Beløb formateres med `Intl.NumberFormat("da-DK", { style: "currency", currency: "DKK" })` ud fra Stripe Price, ikke fra tekstkonstanter.
 - **Fase 2 (noteret, ikke bygget):** EU-forbrugere: dansk moms så længe samlet EU-B2C-salg < €10.000/år, derover kundens lands moms via OSS (research-fund). Byg tæller + alarm ved 80 % før EU-B2C åbnes. EU-virksomheder: omvendt betalingspligt, verificér momsnummer. Alternativ: slå Stripe Tax til (0,5 %) når EU-salg åbnes.
 
 ## 6. B2B-prøveperiode (14 dage, uden kort, ≤ 5 brugere)
@@ -143,7 +144,7 @@ Rækkefølge på siden, oppefra:
    - ☐ "Jeg ønsker adgang til Greb med det samme, inden fortrydelsesfristen på 14 dage er udløbet."
    - ☐ "Jeg er indforstået med, at min fortrydelsesret bortfalder, når adgangen er begyndt."
    (Om Greb er "digitalt indhold" eller "tjenesteydelse" er uafklaret → advokat; teksten tilpasses efter svaret. Fortrydelsesknappen §8.4 vises uanset.)
-5. **Med fed, lige over knappen:** "49 kr pr. md. inkl. moms" (årlig: "490 kr pr. år inkl. moms") + linje "Fornyes automatisk. Opsig når som helst." Beløb fra Stripe Price.
+5. **Med fed, lige over knappen:** "89 kr pr. md. inkl. moms" (ingen B2C-årsplan) + linje "Fornyes automatisk. Opsig når som helst." Beløb fra Stripe Price.
 6. Knap med teksten **"Køb"** (ingen anden tekst på knappen). Knappen er deaktiveret til begge checkbokse er sat; klientside + serverside validering.
 
 ### 8.2 Ved klik på "Køb"
@@ -225,10 +226,12 @@ Endpoint `POST /api/webhooks/stripe`: rå body, `stripe.webhooks.constructEvent(
 Ukendte events: log + 200. Fejl i handler: Inngest retry (5 forsøg, backoff) → Sentry.
 
 ## 11. Fakturaer og B2B-felter
-- Stripe-faktura: firmanavn, adresse, CVR (custom field + tax id), reference/PO, linje "Greb Virksomhed — N brugere × 49 kr" (fra Price), moms 25 % særskilt, fortløbende nummerering via Stripe-kontoens fakturaprefix `GREB-` `[JURA: verificeres — fakturakrav i momsbekendtgørelsen]`.
+- Stripe-faktura: firmanavn, adresse, CVR (custom field + tax id), reference/PO, linje "Mindforward Virksomhed — N licenser × 89 kr" (fra Price), moms 25 % særskilt, fortløbende nummerering via Stripe-kontoens fakturaprefix `GREB-` `[JURA: verificeres — fakturakrav i momsbekendtgørelsen]`.
 - Sælgeroplysninger (navn, CVR, adresse) i Stripe-kontoens public business details + config `legalEntity`.
 - **EAN gemmes** på `Organization` (og Customer metadata), men bruges ikke i MVP. Stripe-fakturaer er ikke e-fakturaer → offentlige kunder (EAN/Nemhandel) faktureres i **fase 2 via e-conomic API (`sendBy: "ean"`)**. MVP: offentlige kunder → "Kontakt os" → manuel håndtering.
 - Faktura-email kan være en anden end OWNER's login-email.
+- **Automatiske månedsfakturaer (Marco 16/12 2026):** ét abonnement pr. virksomhed med `quantity` = licenser og `collection_method: "charge_automatically"`. Stripe laver fakturaen ved hver periode ud fra det aktuelle antal (inkl. forholdsmæssige linjer ved flere licenser) og mailer den. Kunden har CVR som `tax_id` (`eu_vat`, `DK` + CVR) og som custom field på fakturaen; 25 % moms via tax rate `TAX_RATE_DK_25_EXCLUSIVE` på abonnementslinjen.
+- **Stripe-dashboard (Marco sætter op én gang):** Settings › Billing › Subscriptions and emails: slå "Send finalized invoices and credit notes to customers" og "Send emails about successful payments" til; Settings › Billing › Invoices: fakturaprefix + sælgeroplysninger (navn, CVR, adresse); Tax rates: opret "Moms 25 %" (DK, exclusive) og "Moms 25 %" (DK, inclusive); Customer portal: slå til (kort, faktureringsadresse, momsnummer, fakturahistorik; ikke antal/plan); Webhook til `/api/webhooks/stripe` med `customer.subscription.*`, `invoice.paid`, `invoice.payment_failed`, `checkout.session.completed`.
 
 ## 12. Gebyrer (research-fund, stripe.com/dk/pricing)
 
@@ -236,10 +239,9 @@ EØS-kort **1,5 % + 1,80 kr** pr. transaktion; **Billing 0,7 %** af faktureret b
 
 | Transaktion (opkrævet beløb) | Kortgebyr | Billing | I alt | Andel |
 |---|---|---|---|---|
-| B2C måned 49 kr | 2,54 kr | 0,34 kr | ~2,88 kr | ~5,9 % |
-| B2C år 490 kr | 9,15 kr | 3,43 kr | ~12,58 kr | ~2,6 % |
-| B2B 5 brugere/md (245 + moms = 306,25 kr) | 6,39 kr | 2,14 kr | ~8,54 kr | ~2,8 % |
-| B2B 20 brugere/år (9.800 + moms = 12.250 kr) | 185,55 kr | 85,75 kr | ~271 kr | ~2,2 % |
+| B2C måned 89 kr | 3,14 kr | 0,62 kr | ~3,76 kr | ~4,2 % |
+| B2B 5 licenser/md (445 + moms = 556,25 kr) | 10,14 kr | 3,89 kr | ~14,03 kr | ~2,5 % |
+| B2B 5 licenser/år (4.450 + moms = 5.562,50 kr) | 85,24 kr | 38,94 kr | ~124 kr | ~2,2 % |
 
 Beregnes på beløb inkl. moms (det er det, der trækkes). Konsekvens: årsplan og flere seats er markant billigere at opkræve — fremhæv årsplan i UI (uden vildledning). Ikke-EØS-kort koster mere (se Stripe).
 

@@ -113,6 +113,8 @@ html[data-theme="dark"] body {{ background: {BG}; }}
 {S} {{ --lt-bar: rgb(255 255 255 / 0.12); }}
 /* Knapper, der skal blive hvide på farvede flader (niveaukortet). */
 {S} [data-keep-light] {{ background-color: #fff !important; }}
+/* Blæk-knapper og -streger (data-ink, bg var(--pf-201613)) bliver lyse med mørk tekst, så de kan ses. */
+{S} [data-ink] {{ background-color: rgb({TXT[0]} {TXT[1]} {TXT[2]}) !important; color: {BG} !important; }}
 /* Badges: de låste ikke-optjente hexagoner er lyse; dæmp dem på mørk baggrund. */
 {S} [data-badge-locked] {{ opacity: 0.45; }}
 """ + "\n".join(rules) + "\n"

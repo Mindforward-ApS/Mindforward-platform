@@ -8,9 +8,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, useTransition, type ReactNode } from "react";
 import {
-  BellIcon, CaretDownIcon, CaretRightIcon, CheckIcon, CreditCardIcon, EnvelopeSimpleIcon, GlobeIcon,
-  GraduationCapIcon, ImageIcon, LinkIcon, MoonIcon, PencilSimpleIcon, ShieldCheckIcon, SignOutIcon, TrashIcon,
-  UploadSimpleIcon, UserIcon, UsersThreeIcon,
+  CaretDownIcon, CaretRightIcon, CheckIcon, CreditCardIcon, GlobeIcon, GraduationCapIcon, LinkIcon, PencilSimpleIcon,
+  ShieldCheckIcon, SignOutIcon, TrashIcon, UploadSimpleIcon, UserIcon, UsersThreeIcon,
 } from "@phosphor-icons/react";
 import { signOut, updateName } from "@/app/(learner)/konto/actions";
 import { updatePreferences } from "@/app/(learner)/gamification-actions";
@@ -19,6 +18,10 @@ import { useRouter } from "next/navigation";
 import { setTrainingReminders } from "@/app/(learner)/konto/paamindelser/actions";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
 import { format, type Locale } from "@/lib/i18n";
+import { isApiPhoto } from "@/lib/avatar";
+import { removeProfilePhoto, saveProfilePhoto } from "@/app/(learner)/konto/actions";
+import { ToFaktor } from "./ToFaktor";
+import { Licenser, type LicensData } from "./Licenser";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
@@ -75,10 +78,11 @@ function Select({ label, value, options, onChange }: { label: string; value: str
   );
 }
 
-function CardHead({ Icon, title, children }: { Icon: typeof UserIcon; title: string; children?: ReactNode }) {
+// Card headings are text only (Marco 2026-12-16: the icons belong in the settings menu, not on the cards).
+function CardHead({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="flex h-7 items-center justify-between">
-      <h2 className="flex items-center gap-2.5 text-[17px] font-bold"><Icon size={22} />{title}</h2>
+    <div className="flex min-h-7 items-center justify-between gap-3">
+      <h2 className="text-[17px] font-bold">{title}</h2>
       {children}
     </div>
   );
@@ -88,7 +92,7 @@ function Photo({ src, initials, size, ring }: { src: string | null; initials: st
   return (
     <span className="relative block shrink-0 rounded-full" style={{ width: size, height: size, padding: ring ? 3 : 0, background: ring ? ORANGE : undefined }}>
       <span className={`relative grid size-full place-items-center overflow-hidden rounded-full bg-[var(--ink)] font-semibold text-pf-white ${ring ? "ring-[3px] ring-pf-white" : ""}`} style={{ fontSize: size * 0.32 }}>
-        {src ? <Image src={src} alt="" fill sizes={`${size}px`} className="object-cover" unoptimized={!src.startsWith("/")} /> : initials}
+        {src ? <Image src={src} alt="" fill sizes={`${size}px`} className="object-cover" unoptimized={!src.startsWith("/") || isApiPhoto(src)} /> : initials}
       </span>
     </span>
   );
@@ -110,7 +114,7 @@ function LaeringsPraeferencer({ initial }: { initial: LaeringsValg }) {
   const depths = ["bullets", "short", "long"] as const;
   return (
     <section className={`${CARD} flex flex-col px-5 py-4`}>
-      <CardHead Icon={GraduationCapIcon} title={t.title}>{saved && !pending && <span role="status" className="text-[12.5px] font-semibold text-heading/55">{t.saved}</span>}</CardHead>
+      <CardHead title={t.title}>{saved && !pending && <span role="status" className="text-[12.5px] font-semibold text-heading/55">{t.saved}</span>}</CardHead>
       <p className="mt-1 text-[13px] text-heading/60">{t.lead}</p>
       <div className="mt-3 grid grid-cols-2 gap-4">
         <Select label={t.formatLabel} value={t.formats[v.learnFormat === "listen" ? "listen" : "read"]} options={formats.map((f) => t.formats[f])} onChange={(x) => save({ learnFormat: formats.find((f) => t.formats[f] === x) ?? "read" })} />
@@ -128,7 +132,7 @@ function NotifikationsIndstillinger({ reminders }: { reminders: boolean }) {
   const t = useT().pages.settings.notifications;
   return (
     <section className={`${CARD} flex flex-col px-5 py-4`}>
-      <CardHead Icon={BellIcon} title={t.title} />
+      <CardHead title={t.title} />
       <div className="mt-3 flex flex-col gap-2.5">
         <Check on={reminders} onClick={flipReminders} disabled={pending}>
           <span className="leading-tight">{t.reminders}<span className="mt-0.5 block text-[12px] text-heading/55">{t.remindersHint}</span></span>
@@ -138,9 +142,23 @@ function NotifikationsIndstillinger({ reminders }: { reminders: boolean }) {
   );
 }
 
-function Konto({ name, email, photo, setPhoto, initials, reminders, prefs, job }: {
+/** A picture file → a 256 × 256 centre crop as a WebP (JPEG where the browser cannot write WebP) data URL. */
+async function shrinkPhoto(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const side = Math.min(bitmap.width, bitmap.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no canvas");
+  ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, 256, 256);
+  const webp = canvas.toDataURL("image/webp", 0.86);
+  return webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/jpeg", 0.86);
+}
+
+function Konto({ name, email, photo, setPhoto, initials, reminders, prefs, job, twoFactor }: {
   name: string; email: string; photo: string | null; setPhoto: (p: string | null) => void; initials: string; memberSince: string;
-  reminders: boolean; prefs: LaeringsValg; job?: { stilling: string | null; branche: string | null };
+  reminders: boolean; prefs: LaeringsValg; job?: { stilling: string | null; branche: string | null }; twoFactor: boolean;
 }) {
   const [edit, setEdit] = useState(false);
   const [draft, setDraft] = useState({ name });
@@ -157,19 +175,45 @@ function Konto({ name, email, photo, setPhoto, initials, reminders, prefs, job }
       setSaved(next); setDraft(next); setEdit(false);
     });
   }
+  // Profilbillede (Marco 2026-12-16: "Billedet bliver ikke gemt"): shrink to a 256 px square in the browser, save it
+  // on the user, then refresh so the top bar shows it too. Survives reload; "Fjern" deletes it.
+  const [photoMsg, setPhotoMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [photoBusy, startPhoto] = useTransition();
+  const router = useRouter();
   function pick(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
-    if (f) setPhoto(URL.createObjectURL(f));
     e.target.value = "";
+    if (!f) return;
+    setPhotoMsg({ ok: true, text: t.photoSaving });
+    startPhoto(async () => {
+      try {
+        const data = await shrinkPhoto(f);
+        const r = await saveProfilePhoto(data);
+        if (!r.ok) throw new Error(r.error);
+        setPhoto(data);
+        setPhotoMsg({ ok: true, text: t.photoSaved });
+        router.refresh();
+      } catch {
+        setPhotoMsg({ ok: false, text: t.photoError });
+      }
+    });
+  }
+  function removePhoto() {
+    startPhoto(async () => {
+      await removeProfilePhoto();
+      setPhoto(null);
+      setPhotoMsg({ ok: true, text: t.photoRemoved });
+      router.refresh();
+    });
   }
 
   return (
     <div className="grid h-full grid-rows-[auto_auto_minmax(min-content,1fr)] gap-3">
-      <input ref={file} type="file" accept="image/*" className="hidden" onChange={pick} />
+      <input ref={file} type="file" accept="image/jpeg,image/png,image/webp,image/heic" className="hidden" onChange={pick} data-testid="photo-input" />
 
       {/* Account details */}
       <section className={`${CARD} flex flex-col px-5 py-4`}>
-        <CardHead Icon={UserIcon} title={t.title}>
+        <CardHead title={t.title}>
           {edit ? (
             <span className="flex gap-2">
               <button type="button" onClick={() => { setDraft(saved); setEdit(false); }} className={GHOST}>{t.cancel}</button>
@@ -189,35 +233,36 @@ function Konto({ name, email, photo, setPhoto, initials, reminders, prefs, job }
       </section>
 
       {/* Photo + security */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         <section className={`${CARD} flex flex-col px-5 py-4`}>
-          <CardHead Icon={ImageIcon} title={t.photo} />
+          <CardHead title={t.photo} />
           <div className="mt-2 flex flex-1 items-center gap-5">
             <Photo src={photo} initials={initials} size={80} />
             <div className="min-w-0">
               <p className="text-[13px] leading-snug text-heading/60">{t.photoHint}</p>
               <div className="mt-3 flex gap-2">
-                <button type="button" onClick={() => file.current?.click()} className="inline-flex h-9 items-center gap-1.5 rounded-[10px] px-4 text-[13.5px] font-semibold text-pf-white shadow-[0_8px_18px_-10px_rgba(236,51,59,.6)]" style={{ background: ORANGE }}><UploadSimpleIcon size={15} weight="bold" />{t.upload}</button>
-                <button type="button" onClick={() => setPhoto(null)} disabled={!photo} className={`${GHOST} h-9 disabled:opacity-50`}><TrashIcon size={15} />{t.remove}</button>
+                <button type="button" onClick={() => file.current?.click()} disabled={photoBusy} data-testid="photo-upload" className="inline-flex h-9 items-center gap-1.5 rounded-[10px] px-4 text-[13.5px] font-semibold text-pf-white shadow-[0_8px_18px_-10px_rgba(236,51,59,.6)] disabled:opacity-60" style={{ background: ORANGE }}><UploadSimpleIcon size={15} weight="bold" />{t.upload}</button>
+                <button type="button" onClick={removePhoto} disabled={!photo || photoBusy} data-testid="photo-remove" className={`${GHOST} h-9 disabled:opacity-50`}><TrashIcon size={15} />{t.remove}</button>
               </div>
+              {photoMsg && <p role={photoMsg.ok ? "status" : "alert"} className={`mt-2 text-[12.5px] font-semibold ${photoMsg.ok ? "text-heading/60" : "text-[#b42318]"}`}>{photoMsg.text}</p>}
             </div>
           </div>
         </section>
         <section className={`${CARD} flex flex-col px-5 py-4`}>
-          <CardHead Icon={ShieldCheckIcon} title={t.security}>
+          <CardHead title={t.security}>
             <form action={signOut}><button type="submit" className={GHOST}><SignOutIcon size={14} />{t.signOut}</button></form>
           </CardHead>
           <div className="mt-2 flex flex-1 flex-col justify-center divide-y divide-[#f0f0f2]">
-            <div className="flex items-center gap-3.5 py-2">
-              <EnvelopeSimpleIcon size={22} className="shrink-0" />
-              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{t.magicLink}</b><span className="text-[12.5px] text-heading/60">{t.magicLinkHint}</span></span>
+            <div className="py-2.5">
+              <span className="block leading-tight"><b className="block text-[14px] font-semibold">{t.magicLink}</b><span className="text-[12.5px] text-heading/60">{t.magicLinkHint}</span></span>
             </div>
+            <ToFaktor enabled={twoFactor} />
           </div>
         </section>
       </div>
 
       {/* Learning + notifications */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         <LaeringsPraeferencer initial={prefs} />
         <NotifikationsIndstillinger reminders={reminders} />
       </div>
@@ -231,7 +276,7 @@ function Udseende() {
   const t = useT().pages.settings.appearance;
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={MoonIcon} title={t.title} />
+      <CardHead title={t.title} />
       <p className="mt-1 text-[13px] text-heading/60">{t.lead}</p>
       <div className="mt-4 flex items-center justify-between gap-4 rounded-[10px] bg-[#f7f7f8] px-4 py-3.5">
         <span className="leading-tight"><b className="block text-[14px]">{t.figures}</b><span className="text-[12.5px] text-heading/60">{t.figuresHint}</span></span>
@@ -246,7 +291,7 @@ function AbonnementKort({ a }: { a: Abonnement | null }) {
   if (a?.free) {
     return (
       <section className={`${CARD} p-5`}>
-        <CardHead Icon={CreditCardIcon} title={t.title} />
+        <CardHead title={t.title} />
         <p className="mt-3 text-[15px] font-bold">{t.freeTitle}</p>
         <p className="mt-1 text-[13px] text-heading/60">{t.freeBody}</p>
       </section>
@@ -254,7 +299,7 @@ function AbonnementKort({ a }: { a: Abonnement | null }) {
   }
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={CreditCardIcon} title={t.title} />
+      <CardHead title={t.title} />
       {a ? (
         <dl className="mt-4 grid grid-cols-3 gap-3">
           {[[t.plan, a.planName], [t.status, a.statusName], [t.access, a.endDate ?? "–"]].map(([k, val]) => (
@@ -291,7 +336,7 @@ function Integrationer() {
   const t = useT().pages.settings.integrations;
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={LinkIcon} title={t.title} />
+      <CardHead title={t.title} />
       <p className="mt-1 text-[13px] text-heading/60">{t.lead}</p>
       <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {INTEGRATIONER.map((x) => (
@@ -321,7 +366,7 @@ function DitJob({ job }: { job?: { stilling: string | null; branche: string | nu
   return (
     <section className={`${CARD} flex items-center justify-between gap-4 p-5`}>
       <div className="min-w-0">
-        <CardHead Icon={UserIcon} title={t.title} />
+        <CardHead title={t.title} />
         <p className="mt-1 text-[13px] text-heading/60">
           {job?.stilling ? format(t.set, { role: job.stilling, industry: job.branche ?? "" }) : t.unset}
         </p>
@@ -357,7 +402,7 @@ function Sprog({ initialDark }: { initialDark: boolean }) {
   };
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={GlobeIcon} title={t.title} />
+      <CardHead title={t.title} />
       <div className="mt-4 grid grid-cols-2 gap-4">
         <Select label={t.language} value={t.languages[locale]} options={langs.map((l) => t.languages[l])} onChange={chooseLang} />
         <Select label={t.timeZone} value={t.timeZoneName} options={[t.timeZoneName]} onChange={() => {}} />
@@ -367,9 +412,13 @@ function Sprog({ initialDark }: { initialDark: boolean }) {
   );
 }
 
-export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, reminders, abonnement, sektioner, start, subscription, job, prefs, initialDark = false }: {
+export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, reminders, abonnement, sektioner, start, subscription, job, prefs, initialDark = false, twoFactor, licenser }: {
   name: string; email: string; photo: string | null; initials: string; memberSince: string; reminders: boolean;
   prefs: LaeringsValg; initialDark?: boolean;
+  /** Two-factor login (authenticator app) is on for this user. */
+  twoFactor: boolean;
+  /** Company owners/admins: the licence subscription (status, licences, invoices) instead of the personal card. */
+  licenser?: LicensData;
   abonnement: Abonnement | null; sektioner: IndstillingerSektioner; start?: string;
   /** Admin pages shown as links at the bottom of the menu (Marco 2026-12-01: under Indstillinger, not in the sidebar). */
   admin?: { company: boolean };
@@ -388,11 +437,11 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
   const ts = useT().pages.settings;
   const stack = "flex flex-col gap-3";
   const body: Record<Sektion, ReactNode> = {
-    konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} reminders={reminders} prefs={prefs} job={job} />,
+    konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} reminders={reminders} prefs={prefs} job={job} twoFactor={twoFactor} />,
     laering: <div className={stack}><DitJob job={job} /><LaeringsPraeferencer initial={prefs} />{sektioner.traening}</div>,
     udseende: <div className={stack}><Sprog initialDark={initialDark} /><Udseende /></div>,
     privatliv: <div className={stack}>{sektioner.data}{sektioner.juridisk}</div>,
-    abonnement: subscription ? <div className={stack}><AbonnementKort a={abonnement} />{sektioner.betaling}</div> : null,
+    abonnement: !subscription ? null : licenser ? <Licenser data={licenser} /> : <div className={stack}><AbonnementKort a={abonnement} />{sektioner.betaling}</div>,
     teams: sektioner.organisation,
     integrationer: <Integrationer />,
   };

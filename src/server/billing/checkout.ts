@@ -40,10 +40,23 @@ function taxRate(id: string | undefined): string[] | undefined {
   return id && id !== "txr_" ? [id] : undefined;
 }
 
+/**
+ * Company billing details on the Stripe customer, so every invoice Stripe makes carries them (docs/07 § 4.2, § 11):
+ * the CVR as a Danish VAT id (DK + CVR) and as a custom field on the invoice, plus the reference in metadata.
+ */
+export function companyCustomerFields(org: Pick<Organization, "type" | "cvr" | "ean">): Partial<Stripe.CustomerCreateParams> {
+  if (org.type !== "BUSINESS" || !org.cvr) return {};
+  return {
+    tax_id_data: [{ type: "eu_vat", value: `DK${org.cvr}` }],
+    invoice_settings: { custom_fields: [{ name: "CVR", value: org.cvr }] },
+  };
+}
+
 async function ensureCustomer(deps: BillingDeps, org: Organization, email: string, extra: Partial<Stripe.CustomerCreateParams> = {}): Promise<string> {
   if (org.stripeCustomerId) return org.stripeCustomerId;
+  const metadata: Record<string, string> = { organizationId: org.id, ...(org.cvr ? { cvr: org.cvr } : {}), ...(org.ean ? { ean: org.ean } : {}), ...((extra.metadata ?? {}) as Record<string, string>) };
   const customer = await deps.stripe.customers.create(
-    { email, name: org.name, preferred_locales: ["da"], metadata: { organizationId: org.id }, ...extra },
+    { email, name: org.name, preferred_locales: ["da"], ...companyCustomerFields(org), ...extra, metadata },
     { idempotencyKey: `customer:${org.id}` },
   );
   await deps.db.organization.update({ where: { id: org.id }, data: { stripeCustomerId: customer.id } });
@@ -147,6 +160,8 @@ export async function startB2BTrial(
       customer,
       items: [{ price: priceIdForPlan(plan, deps.env), quantity: billingRules.b2bTrialMaxUsers, tax_rates: taxRate(deps.env.TAX_RATE_DK_25_EXCLUSIVE) }],
       trial_period_days: billingRules.b2bTrialDays,
+      // Stripe charges the saved card and emails the invoice every period (invoice emails on in the Stripe dashboard).
+      collection_method: "charge_automatically",
       payment_settings: { save_default_payment_method: "on_subscription" },
       trial_settings: { end_behavior: { missing_payment_method: "pause" } },
       metadata: { organizationId: org.id, planKey: plan.key, trial: "true" },
@@ -160,7 +175,7 @@ export async function startB2BTrial(
 /** B2B "Køb": new subscription (seats ≥ 5), or card collection to convert a running/expired trial. */
 export async function startB2BCheckout(
   deps: BillingDeps,
-  args: { organizationId: string; user: { id: string; email: string }; planKey: Extract<PaidPlanKey, "B2B_MONTHLY" | "B2B_ANNUAL">; seats: number },
+  args: { organizationId: string; user: { id: string; email: string }; planKey: Extract<PaidPlanKey, "B2B_MONTHLY" | "B2B_ANNUAL">; seats: number; returnPath?: string },
 ): Promise<CheckoutResult> {
   const org = await deps.db.organization.findUniqueOrThrow({ where: { id: args.organizationId } });
   if (org.type !== "BUSINESS") return { ok: false, error: "NOT_BUSINESS" };
@@ -176,7 +191,9 @@ export async function startB2BCheckout(
   const customer = await ensureCustomer(deps, org, org.billingEmail ?? args.user.email);
   const existing = await currentSubscription(deps.db, org.id);
   const app = deps.env.APP_URL;
-  const urls = { success_url: `${app}/virksomhed/abonnement?tak=1`, cancel_url: `${app}/virksomhed/abonnement?afbrudt=1` };
+  const back = args.returnPath ?? "/virksomhed/abonnement";
+  const sep = back.includes("?") ? "&" : "?";
+  const urls = { success_url: `${app}${back}${sep}tak=1`, cancel_url: `${app}${back}${sep}afbrudt=1` };
   let session: { id: string; url: string | null };
 
   if (existing?.status === "TRIALING") {

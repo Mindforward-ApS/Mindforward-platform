@@ -66,16 +66,35 @@ interface FakeInvoice {
   id: string;
   object: "invoice";
   customer: string;
+  number: string;
+  created: number;
+  currency: "dkk";
+  total: number;
+  amount_due: number;
   amount_paid: number;
   billing_reason: string;
+  hosted_invoice_url: string;
+  invoice_pdf: string;
+  lines: { object: "list"; data: { description: string; quantity: number; amount: number }[] };
   status: "paid";
   parent: { type: "subscription_details"; subscription_details: { subscription: string } };
   payments: { object: "list"; data: { id: string; payment: { type: "payment_intent"; payment_intent: string } }[] };
 }
 
+interface FakeCustomer {
+  id: string;
+  email: string | null;
+  name: string | null;
+  metadata: Record<string, string>;
+  invoice_settings?: unknown;
+  taxIds: { type: string; value: string }[];
+  /** Cards "saved" on the mock Checkout page (brand + last 4 only, like Stripe returns them). */
+  cards: { id: string; brand: string; last4: string; exp_month: number; exp_year: number }[];
+}
+
 export interface FakeStripe extends StripeGateway {
   state: {
-    customers: Map<string, { id: string; email: string | null; metadata: Record<string, string>; invoice_settings?: unknown }>;
+    customers: Map<string, FakeCustomer>;
     sessions: Map<string, FakeSession>;
     subscriptions: Map<string, FakeSubscription>;
     invoices: Map<string, FakeInvoice>;
@@ -155,12 +174,21 @@ export function createFakeStripe(options: FakeStripeOptions): FakeStripe {
 
   function chargeInvoice(sub: FakeSubscription, reason: string): FakeInvoice {
     const amount = sub.items.data.reduce((sum, i) => sum + priceOf(i.price.id).unitAmountOre * i.quantity, 0);
+    const invoiceId = id("in");
     const invoice: FakeInvoice = {
-      id: id("in"),
+      id: invoiceId,
       object: "invoice",
       customer: sub.customer,
+      number: `MOCK-${String(state.invoices.size + 1).padStart(4, "0")}`,
+      created: now(),
+      currency: "dkk",
+      total: amount,
+      amount_due: amount,
       amount_paid: amount,
       billing_reason: reason,
+      hosted_invoice_url: `${options.appUrl}/dev/stripe-mock?invoice=${invoiceId}`,
+      invoice_pdf: `${options.appUrl}/dev/stripe-mock?invoice=${invoiceId}`,
+      lines: { object: "list", data: sub.items.data.map((i) => ({ description: `${i.quantity} × licens`, quantity: i.quantity, amount: priceOf(i.price.id).unitAmountOre * i.quantity })) },
       status: "paid",
       parent: { type: "subscription_details", subscription_details: { subscription: sub.id } },
       payments: { object: "list", data: [{ id: id("inpay"), payment: { type: "payment_intent", payment_intent: id("pi") } }] },
@@ -214,7 +242,14 @@ export function createFakeStripe(options: FakeStripeOptions): FakeStripe {
     customers: {
       async create(params, opts) {
         return once(opts?.idempotencyKey, async () => {
-          const customer = { id: id("cus"), email: params.email ?? null, metadata: (params.metadata ?? {}) as Record<string, string> };
+          const customer: FakeCustomer = {
+            id: id("cus"),
+            email: params.email ?? null,
+            name: params.name ?? null,
+            metadata: (params.metadata ?? {}) as Record<string, string>,
+            taxIds: (params.tax_id_data ?? []).map((t) => ({ type: t.type, value: t.value })),
+            cards: [],
+          };
           state.customers.set(customer.id, customer);
           return { id: customer.id };
         });
@@ -222,7 +257,8 @@ export function createFakeStripe(options: FakeStripeOptions): FakeStripe {
       async update(customerId, params) {
         const customer = state.customers.get(customerId);
         if (!customer) throw new Error(`No such customer: ${customerId}`);
-        customer.invoice_settings = params.invoice_settings;
+        if (params.invoice_settings) customer.invoice_settings = params.invoice_settings;
+        if (params.metadata) customer.metadata = { ...customer.metadata, ...(params.metadata as Record<string, string>) };
         return { id: customer.id };
       },
     },
@@ -261,6 +297,9 @@ export function createFakeStripe(options: FakeStripeOptions): FakeStripe {
       if (session.status === "complete") return session;
       const customer = session.customer ?? (await fake.customers.create({ email: session.customer_email ?? undefined })).id;
       session.customer = customer;
+      // The mock "pays" with Stripe's test Visa; only brand + last 4 are ever readable, like with Stripe.
+      const holder = state.customers.get(customer);
+      if (holder && holder.cards.length === 0) holder.cards.push({ id: id("pm"), brand: "visa", last4: "4242", exp_month: 12, exp_year: 2030 });
       if (session.mode === "setup") {
         session.setup_intent = id("seti");
         session.payment_status = "no_payment_required";
@@ -359,6 +398,28 @@ export function createFakeStripe(options: FakeStripeOptions): FakeStripe {
           return { id: refund.id, amount: refund.amount };
         });
       },
+    },
+
+    paymentMethods: {
+      async list(params) {
+        const customer = params.customer ? state.customers.get(params.customer) : undefined;
+        const data = (customer?.cards ?? []).map((c) => ({
+          id: c.id,
+          object: "payment_method",
+          type: "card",
+          card: { brand: c.brand, last4: c.last4, exp_month: c.exp_month, exp_year: c.exp_year },
+          billing_details: { name: customer?.name ?? null },
+        }));
+        return { data: data as unknown as Stripe.PaymentMethod[] };
+      },
+    },
+
+    async invoicesList(params) {
+      const data = [...state.invoices.values()]
+        .filter((i) => !params.customer || i.customer === params.customer)
+        .sort((a, b) => b.created - a.created)
+        .slice(0, params.limit ?? 10);
+      return { data: clone(data) as unknown as Stripe.Invoice[] };
     },
 
     webhooks: {

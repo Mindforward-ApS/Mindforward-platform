@@ -15,6 +15,8 @@ import { createFakeStripe, type FakeStripe } from "@/server/billing/fake-stripe"
 import { fakePriceFromConfig, MOCK_WEBHOOK_SECRET } from "@/server/billing/stripe";
 import { handleStripeWebhook } from "@/server/billing/webhook";
 import { submitWithdrawal } from "@/server/billing/withdrawal";
+import { changeSeats } from "@/server/billing/seats";
+import { billingOverview } from "@/server/billing/overview";
 import { addMember, makeOrg, makeUser, testDb } from "./helpers";
 
 const env = parseServerEnv({ ...process.env, STRIPE_MOCK: "1", JOBS_INLINE: "1", SUPPORT_INBOX: "support@example.test" });
@@ -141,7 +143,7 @@ describe("B2C purchase", () => {
     const receipt = await submitWithdrawal(deps, { input: { name: "Test Bruger", email: user.email, agreementReference: "Personlig" }, userId: user.id, organizationId: org.id, channel: "ACCOUNT", ...request });
     expect(receipt.matched).toBe(true);
     const wr = await testDb().withdrawalRequest.findUniqueOrThrow({ where: { id: receipt.id } });
-    expect(wr).toMatchObject({ status: "PROCESSED", refundAmountOre: 4900 });
+    expect(wr).toMatchObject({ status: "PROCESSED", refundAmountOre: 8900 });
     expect(wr.receiptSentAt).not.toBeNull();
     expect(await testDb().emailMessage.count({ where: { idempotencyKey: `withdrawal:${wr.id}:receipt` } })).toBe(1);
     expect(fake.state.refunds).toHaveLength(1);
@@ -169,6 +171,67 @@ describe("B2C purchase", () => {
     expect(sub.cancellationRequestedInAppAt).not.toBeNull();
     expect((await getEntitlements(testDb(), org.id)).access).toBe("FULL");
     expect(await testDb().emailMessage.count({ where: { organizationId: org.id, template: "cancellation-confirmed" } })).toBe(1);
+  });
+});
+
+describe("Seat changes on an active company subscription (Indstillinger › Abonnement)", () => {
+  async function activeCompany(seats: number) {
+    const { deps, fake } = setup();
+    const [org, owner] = await Promise.all([makeOrg("BUSINESS"), makeUser()]);
+    await addMember(org.id, owner.id, "OWNER");
+    await testDb().organization.update({ where: { id: org.id }, data: { cvr: "12345678" } });
+    const res = await startB2BCheckout(deps, { organizationId: org.id, user: owner, planKey: "B2B_MONTHLY", seats });
+    if (!res.ok) throw new Error(res.error);
+    await fake.completeCheckout(new URL(res.url).searchParams.get("session")!);
+    const calls: { id: string; params: Stripe.SubscriptionUpdateParams }[] = [];
+    const update = fake.subscriptions.update.bind(fake.subscriptions);
+    fake.subscriptions.update = async (id, params, opts) => {
+      calls.push({ id, params });
+      return update(id, params, opts);
+    };
+    return { deps, fake, org, owner, calls };
+  }
+
+  it("more licences: Stripe update with proration on the next invoice; the webhook raises seatLimit", async () => {
+    const { deps, org, owner, calls } = await activeCompany(5);
+    expect((await testDb().organization.findUniqueOrThrow({ where: { id: org.id } })).seatLimit).toBe(5);
+    expect(await changeSeats(deps, { organizationId: org.id, userId: owner.id, seats: 8 })).toEqual({ ok: true });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.params).toMatchObject({ proration_behavior: "create_prorations", items: [{ quantity: 8 }] });
+    expect((await testDb().organization.findUniqueOrThrow({ where: { id: org.id } })).seatLimit).toBe(8);
+    expect((await testDb().subscription.findFirstOrThrow({ where: { organizationId: org.id } })).quantity).toBe(8);
+    expect(await testDb().auditLog.count({ where: { organizationId: org.id, action: "SEATS_CHANGED" } })).toBe(1);
+  });
+
+  it("fewer licences: no credit (proration none), never below 5 and never below the people in the company", async () => {
+    const { deps, org, owner, calls } = await activeCompany(8);
+    for (let i = 0; i < 5; i++) await addMember(org.id, (await makeUser()).id, "LEARNER"); // owner + 5 = 6 in use
+    expect(await changeSeats(deps, { organizationId: org.id, userId: owner.id, seats: 4 })).toEqual({ ok: false, error: "MIN_SEATS" });
+    expect(await changeSeats(deps, { organizationId: org.id, userId: owner.id, seats: 5 })).toEqual({ ok: false, error: "BELOW_USED" });
+    expect(calls).toHaveLength(0);
+    expect(await changeSeats(deps, { organizationId: org.id, userId: owner.id, seats: 6 })).toEqual({ ok: true });
+    expect(calls[0]!.params).toMatchObject({ proration_behavior: "none", items: [{ quantity: 6 }] });
+    expect((await testDb().organization.findUniqueOrThrow({ where: { id: org.id } })).seatLimit).toBe(6);
+  });
+
+  it("the overview shows status, licences, next invoice and the invoices Stripe made", async () => {
+    const { deps, org } = await activeCompany(6);
+    const o = await billingOverview(deps, org.id);
+    expect(o.status).toBe("ACTIVE");
+    expect(o.seats).toMatchObject({ used: 1, limit: 6, quantity: 6 });
+    expect(o.nextInvoice?.date).toBeInstanceOf(Date);
+    expect(o.nextInvoice?.netOre).toBe(6 * 8900);
+    expect(o.invoices).toHaveLength(1);
+    expect(o.invoices[0]).toMatchObject({ status: "paid" });
+    expect(o.invoices[0]!.url).toMatch(/^http/);
+  });
+
+  it("the Stripe customer carries the CVR for the invoices", async () => {
+    const { fake, org } = await activeCompany(5);
+    const id = (await testDb().organization.findUniqueOrThrow({ where: { id: org.id } })).stripeCustomerId!;
+    const customer = fake.state.customers.get(id)!;
+    expect(customer.metadata.cvr).toBe("12345678");
+    expect(customer.taxIds).toEqual([{ type: "eu_vat", value: "DK12345678" }]);
   });
 });
 

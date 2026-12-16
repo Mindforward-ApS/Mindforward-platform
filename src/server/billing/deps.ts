@@ -20,3 +20,12 @@ export function billingDeps(): BillingDeps {
 export function nowOf(deps: BillingDeps): Date {
   return deps.now ? deps.now() : new Date();
 }
+
+/** Billing reads without Stripe (keys not set yet): DB only. Overview skips card + invoices; any Stripe call fails loudly. */
+export function billingDepsWithoutStripe(): BillingDeps {
+  const missing = (): never => {
+    throw new Error("Stripe is not configured");
+  };
+  const stripe = { subscriptions: { retrieve: missing, update: missing, create: missing, cancel: missing } } as unknown as StripeGateway;
+  return { db: db(), stripe, env: serverEnv() };
+}
