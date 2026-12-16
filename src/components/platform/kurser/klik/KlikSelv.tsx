@@ -7,10 +7,12 @@
 // After the last step: "Åbn i din egen …" with the real tool and the lesson's tips.
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type MouseEvent, type ReactNode } from "react";
-import { ArrowCounterClockwiseIcon, ArrowUpRightIcon, CheckIcon } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon, ArrowUpRightIcon, CheckIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon } from "@phosphor-icons/react";
+import { useCalm } from "@/components/platform/gamification/store";
 import { useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n";
 import type { KlikApp, Lesson } from "./types";
+import { useNarrow } from "../use-narrow";
 
 export type KlikHelp = "vist" | "stoettet" | "selv";
 export type KlikOutcome = "selv" | "hint" | "loesning";
@@ -32,6 +34,12 @@ const DEFAULTS: Record<KlikApp, Record<string, unknown>> = {
 /** Clicks that leave the lesson's path (other parts of the app). */
 const OFF_ROUTE = new Set(["ny", "bibliotek", "mere", "soeg", "toggle", "plus", "taenk", "stemme", "projekter", "plugins", "konto"]);
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
+/** Phones: how much of the app's width the camera shows around the step's target (app pixels). */
+const VIEW_W = 480;
+/** Phones: a tap this close to the target (screen pixels) counts as a hit, so small buttons in the zoomed app can be hit. */
+const SLACK = 14;
+type Cam = { z: number; x: number; y: number; top: boolean };
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 const hits = (t: string | string[], id: string) => (Array.isArray(t) ? t.includes(id) : t === id);
 /** The data-targets from the clicked element outwards (the innermost first). */
@@ -53,6 +61,8 @@ export function KlikSelv({
   onFinish,
   onRestart,
   extra,
+  line = "",
+  onProgress,
 }: {
   lesson: Lesson<object>;
   help: KlikHelp;
@@ -65,9 +75,14 @@ export function KlikSelv({
   onRestart: () => void;
   /** Shown under the tips after the exercise (fx the lesson's answer steps). */
   extra?: ReactNode;
+  /** Steps done out of all, so the lesson's "time left" moves while the simulation runs (FEJLLISTE 29). */
+  onProgress?: (done: number, total: number) => void;
+  /** Sofia's current line; on phones it is shown inside the screen, on the side away from the target. */
+  line?: string;
 }) {
   const steps = lesson.steps;
   const [step, setStep] = useState(0);
+  useEffect(() => { onProgress?.(Math.min(step, steps.length), steps.length); }, [step, steps.length, onProgress]);
   const stepRef = useRef(0);
   const [typed, setTyped] = useState("");
   const [typing, setTyping] = useState(false);
@@ -79,7 +94,17 @@ export function KlikSelv({
   const [scale, setScale] = useState(0);
   const cur = steps[Math.min(step, steps.length - 1)]!;
   const App = APPS[lesson.app];
-  const tk = useT().learn.klikSelv;
+  const tAll = useT();
+  const tk = tAll.learn.klikSelv;
+  const bubble = useRef<HTMLParagraphElement>(null);
+  // Phones (Marco 2026-12-15): the 1536 px wide screen is shown through a camera that zooms in on the step's target and
+  // pans to the next one; "Hele skærmen" zooms out. Desktop keeps the whole screen scaled into the card (below).
+  const narrow = useNarrow();
+  const calm = useCalm();
+  const view = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(false);
+  const [cam, setCam] = useState<Cam | null>(null);
+  const okAt = useRef(-1);
 
   useEffect(() => {
     stepRef.current = step;
@@ -149,7 +174,16 @@ export function KlikSelv({
   const onClick = (e: MouseEvent) => {
     if (result || step >= steps.length) return;
     const chain = targetsOf(e.target as Element);
-    const ok = chain.some((id) => hits(cur.target, id));
+    let ok = chain.some((id) => hits(cur.target, id));
+    // Phones: a tap just beside a small target still counts (the browser maps the tap through the camera's scale).
+    if (!ok && narrow && view.current) {
+      ok = (Array.isArray(cur.target) ? cur.target : [cur.target]).some((id) => {
+        const t = view.current!.querySelector(`[data-target="${CSS.escape(id)}"]`);
+        if (!t) return false;
+        const r = t.getBoundingClientRect();
+        return e.clientX >= r.left - SLACK && e.clientX <= r.right + SLACK && e.clientY >= r.top - SLACK && e.clientY <= r.bottom + SLACK;
+      });
+    }
     if (typing) return;
     if (ok) {
       if (cur.type) {
@@ -182,10 +216,13 @@ export function KlikSelv({
     say(plain);
   };
 
-  // Typing step: keystrokes go into the app field (search or chat input).
+  // Typing step: keystrokes go into the app field (search or chat input). On a computer a text field elsewhere on the
+  // page may still have focus (FEJLLISTE 24): it lets go, so the typing lands in the app. Phones type in their own field.
   useEffect(() => {
     const tp = cur.type;
     if (!typing || !tp) return;
+    const f = document.activeElement;
+    if (!narrow && f instanceof HTMLElement && (f.tagName === "INPUT" || f.tagName === "TEXTAREA" || f.isContentEditable)) f.blur();
     const judge = (v: string, enter: boolean) => {
       const r = tp.check(v, enter);
       if (r === "ok") window.setTimeout(() => next(stepRef.current), enter ? 200 : 900);
@@ -218,7 +255,71 @@ export function KlikSelv({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [typing, cur, next, onLine]);
+  }, [typing, cur, next, onLine, narrow]);
+
+  // Phones: aim the camera at the current target (after the screen for the step has rendered).
+  const markTarget = cur.markId ?? (Array.isArray(cur.target) ? cur.target[0] : cur.target);
+  useLayoutEffect(() => {
+    if (!narrow || result) return;
+    const st = stage.current;
+    const el = view.current;
+    if (!st || !el) return;
+    let raf = 0;
+    let tries = 0;
+    const aim = () => {
+      const w = st.clientWidth;
+      const h = st.clientHeight;
+      if (wide) {
+        const z = w / APP_W;
+        setCam({ z, x: 0, y: Math.max(0, (h - APP_H * z) / 2), top: false });
+        return;
+      }
+      const z = Math.min(1, w / VIEW_W);
+      const t = el.querySelector(`[data-target="${CSS.escape(markTarget)}"]`);
+      // The app is loaded on demand: wait a little for the target to appear.
+      if (!t && tries++ < 40) {
+        raf = requestAnimationFrame(aim);
+        return;
+      }
+      const ir = el.getBoundingClientRect();
+      const k = ir.width / APP_W || 1;
+      let cx = APP_W / 2;
+      let cy = APP_H / 2;
+      if (t) {
+        const r = t.getBoundingClientRect();
+        const left = (r.left - ir.left) / k;
+        const top0 = (r.top - ir.top) / k;
+        const tw = r.width / k;
+        const th = r.height / k;
+        // A target wider (or taller) than the view is shown from its start, where its text begins.
+        cx = tw * z > w - 24 ? left + (w / 2 - 12) / z : left + tw / 2;
+        cy = th * z > h * 0.6 ? top0 + (h * 0.3) / z : top0 + th / 2;
+      }
+      // Sofia's bubble goes on the side away from the target; the target is centred in the space that is left.
+      const top = cy > APP_H / 2;
+      const bh = (bubble.current?.offsetHeight ?? 60) + 12;
+      const midY = top ? bh + (h - bh) / 2 : (h - bh) / 2;
+      setCam({ z, x: clamp(w / 2 - cx * z, w - APP_W * z, 0), y: clamp(midY - cy * z, h - APP_H * z, 0), top });
+    };
+    aim();
+    const ro = new ResizeObserver(() => aim());
+    ro.observe(st);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [narrow, result, wide, step, typing, markTarget, line]);
+
+  // Phones have no physical keyboard: a real text field below the screen takes the typing step.
+  const typePhone = (v: string, enter: boolean) => {
+    const tp = cur.type;
+    if (!tp || okAt.current === step) return;
+    const r = tp.check(v, enter);
+    if (r === "ok") {
+      okAt.current = step;
+      window.setTimeout(() => next(stepRef.current), enter ? 200 : 900);
+    } else if (r !== "wait") onLine(r);
+  };
 
   const reveal = () => {
     setMarked(true);
@@ -239,6 +340,88 @@ export function KlikSelv({
     time,
     mark: !finished && !typing && marked ? markId : undefined,
   } as Record<string, unknown>;
+
+  if (narrow) {
+    const z = cam?.z ?? 0;
+    return (
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-center gap-3">
+          <span aria-hidden className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#ececef]">
+            <span className="block h-full rounded-full transition-[width] duration-300" style={{ width: `${(Math.min(step, steps.length) / steps.length) * 100}%`, background: BAR }} />
+          </span>
+          <span className="shrink-0 text-[14px] font-semibold text-heading/70" aria-live="polite">
+            {finished ? tk.done : format(tk.stepOf, { n: step + 1, total: steps.length })}
+          </span>
+          <button type="button" onClick={() => setWide((x) => !x)} aria-pressed={wide} className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[14px] font-semibold">
+            {wide ? <MagnifyingGlassPlusIcon size={16} weight="bold" aria-hidden /> : <MagnifyingGlassMinusIcon size={16} weight="bold" aria-hidden />}
+            {wide ? tk.zoomIn : tk.zoomOut}
+          </button>
+        </div>
+        <div ref={stage} className={`relative overflow-hidden rounded-[10px] border border-[#e6e6e9] bg-pf-white ${typing ? "h-[clamp(220px,calc(100svh-372px),546px)]" : "h-[clamp(260px,calc(100svh-318px),600px)]"}`}>
+          <div role="application" aria-label={format(tk.appAria, { tool: toolName, task: cur.task })} onClick={onClick} className="absolute inset-0 cursor-pointer touch-manipulation select-none">
+            <div
+              ref={view}
+              style={{
+                width: APP_W,
+                height: APP_H,
+                transformOrigin: "0 0",
+                transform: `translate(${cam?.x ?? 0}px, ${cam?.y ?? 0}px) scale(${z || 0.0001})`,
+                opacity: cam ? 1 : 0,
+                transition: cam && !calm ? "transform 650ms cubic-bezier(.22,.8,.24,1), opacity 200ms" : undefined,
+              }}
+            >
+              <App s={state} />
+            </div>
+          </div>
+          {typing && <div aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: BAR }} />}
+          {line && (
+            <p
+              ref={bubble}
+              aria-live="polite"
+              data-testid="tutor"
+              className={`absolute inset-x-2 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 py-2.5 text-[14px] leading-snug shadow-[0_10px_30px_-12px_rgba(26,15,12,.45)] ${cam?.top ? "top-2" : "bottom-2"}`}
+            >
+              <span className="sr-only">{tAll.learn.flow.sofiaPrefix}</span>
+              {line}
+            </p>
+          )}
+        </div>
+        {typing && cur.type && (
+          <form
+            className="flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              typePhone(typed, true);
+            }}
+          >
+            <input
+              autoFocus
+              value={typed}
+              onChange={(e) => {
+                const v = e.target.value.slice(0, 160);
+                const was = typed;
+                setTyped(v);
+                if (cur.type!.check(was, false) !== "ok") typePhone(v, false);
+              }}
+              enterKeyHint="send"
+              autoComplete="off"
+              aria-label={cur.type.ask}
+              placeholder={tk.typeHere}
+              className="h-11 min-w-0 flex-1 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[16px] outline-none focus:border-[#141416]/35"
+            />
+            <button type="submit" className="h-11 shrink-0 rounded-[8px] bg-[#141416] px-4 text-[14px] font-semibold text-white">
+              {tk.send}
+            </button>
+          </form>
+        )}
+        {help === "selv" && misses >= 3 && !marked && !finished && (
+          <button type="button" onClick={reveal} className="h-11 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[14px] font-semibold">
+            {tk.showMe}
+          </button>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
@@ -286,7 +469,7 @@ function Aabn({ lesson, toolName, result, onRestart, extra }: { lesson: Lesson<o
     <div className="flex flex-col gap-[clamp(10px,2vh,20px)]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-[12px] font-bold tracking-[0.06em] text-heading/55 uppercase">{tk.kicker}</span>
-        <button type="button" onClick={onRestart} className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[13px] font-semibold transition hover:border-[#141416]/30">
+        <button type="button" onClick={onRestart} className="inline-flex h-8 max-lg:h-11 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3 text-[13px] font-semibold transition hover:border-[#141416]/30">
           <ArrowCounterClockwiseIcon size={13} weight="bold" aria-hidden /> {tk.again}
         </button>
       </div>
@@ -299,7 +482,7 @@ function Aabn({ lesson, toolName, result, onRestart, extra }: { lesson: Lesson<o
       <div className="rounded-[10px] border border-[#e6e6e9] px-5 py-[clamp(12px,2vh,16px)]">
         <h2 className="text-[18px] leading-snug font-semibold">{format(tk.openOwn, { tool: toolName })}</h2>
         <p className="mt-1 text-[14px] leading-relaxed text-heading/65">{format(tk.openBody, { tool: toolName })}</p>
-        <a href={a?.url ?? "#"} target="_blank" rel="noreferrer" className="mt-3.5 inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#141416] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[#2a2a2e]">
+        <a href={a?.url ?? "#"} target="_blank" rel="noreferrer" className="mt-3.5 inline-flex h-10 max-lg:h-11 items-center gap-2 rounded-[8px] bg-[#141416] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[#2a2a2e]">
           {a?.label ?? format(tk.open, { tool: toolName })} <ArrowUpRightIcon size={14} weight="bold" aria-hidden />
           <span className="sr-only">{t.learn.common.newTab}</span>
         </a>

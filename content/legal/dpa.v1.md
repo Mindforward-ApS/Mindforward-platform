@@ -7,7 +7,7 @@ Version: dpa.v1
 Denne tekst er en pladsholder. Den endelige databehandleraftale baseres på Datatilsynets skabelon og udfyldes med Mindforwards behandlinger, bilag om sikkerhed, underdatabehandlere, overførsler og sletning (docs/10-compliance.md § 1.2).
 
 ## 1. Parter
-Den dataansvarlige er virksomheden, der opretter en virksomhedskonto. Databehandleren er Mindforward (Esther Gruppen ApS).
+Den dataansvarlige er virksomheden, der opretter en virksomhedskonto. Databehandleren er Mindforward ApS.
 
 ## 2. Behandlingens formål
 Træning af medarbejdernes AI-kompetencer: konto, fremskridt, scores, certifikater og tekst skrevet i øvemiljøet.

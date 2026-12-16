@@ -12,6 +12,8 @@ import { db } from "@/server/db";
 import { logger } from "@/server/observability/logger";
 import { applySignupProfile } from "@/server/onboarding/service";
 import { resolvePostLogin } from "@/server/orgs/post-login";
+import { chooseAccountType } from "@/server/orgs/service";
+import { accountTypeOf, isJoinPath } from "@/server/orgs/start";
 import { PLACEMENT_COOKIE } from "@/server/placement/tokens";
 import { requestMeta } from "@/server/security/request-meta";
 import { getT } from "@/server/i18n/locale";
@@ -51,10 +53,12 @@ export async function verifyCode(_prev: FormState | null, formData: FormData): P
   const jar = await cookies();
   jar.delete(PENDING_LOGIN_COOKIE);
   if (signup) await applySignupProfile(db(), result.userId, signup);
-  // Erhverv sign-up: the company is created on "Om jeres virksomhed", so no PERSONAL org now.
-  if (signup && p.kind === "virksomhed" && !p.next) redirect("/kom-i-gang?type=virksomhed&trin=tilgaengelighed");
+  // The Privat/Virksomhed choice is stored on the user now (Marco 2026-12-16), so it survives reloads, leaving the
+  // onboarding and logging in again later. Not for invitations/join links: those bring the company's org instead.
+  const chosen = accountTypeOf(p.kind);
+  if (chosen && !isJoinPath(p.next)) await chooseAccountType(db(), result.userId, chosen);
 
-  // Everyone else: pick or create the organization now, like /start does after SSO. The new session cookie is not
+  // Pick the organization (or create exactly the chosen one) now, like /start does after SSO. The new session cookie is not
   // readable in this request, so the session is looked up by its token. A server-action redirect must land on a page
   // (not the /start route handler), so the final target is resolved here.
   const [session, user] = await Promise.all([
@@ -70,8 +74,9 @@ export async function verifyCode(_prev: FormState | null, formData: FormData): P
     placementToken: jar.get(PLACEMENT_COOKIE)?.value ?? null,
   });
   if (placementConsumed) jar.delete(PLACEMENT_COOKIE);
-  // A new private sign-up continues in the onboarding unless an invitation or a saved result is waiting.
-  redirect(signup && !p.next && target === "/hjem" ? "/kom-i-gang?trin=tilgaengelighed" : target);
+  // An unfinished onboarding, a business without its company yet and "Log ind" with a new email all land in the
+  // onboarding (resolvePostLogin decides); invitations and saved results keep their own target.
+  redirect(target);
 }
 
 /** "Send igen": a fresh code to the pending address. */

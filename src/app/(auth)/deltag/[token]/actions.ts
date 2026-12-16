@@ -8,6 +8,7 @@ import { orgAdminErrorMessage } from "@/server/admin/context";
 import { requireUser } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { joinByDomain, joinByLink } from "@/server/orgs/invitations";
+import { afterJoinPath } from "@/server/onboarding/service";
 import { setActiveOrganization } from "@/server/orgs/service";
 import { getT } from "@/server/i18n/locale";
 
@@ -23,7 +24,8 @@ export async function joinWithLink(_prev: FormState | null, formData: FormData):
     return { error: orgAdminErrorMessage(err) ?? (await getT()).orgAdmin.errors.generic };
   }
   await setActiveOrganization(db(), ctx.session.id, organizationId);
-  redirect("/konto/data-info");
+  // The company's org only, then the short employee onboarding; the data information follows it (finishOnboarding).
+  redirect(await afterJoinPath(db(), { userId: ctx.user.id, organizationId }));
 }
 
 /** Join via verified domain (offered on /konto when the user's verified email matches). */
@@ -37,5 +39,5 @@ export async function joinWithDomain(_prev: FormState | null, formData: FormData
     return { error: orgAdminErrorMessage(err) ?? (await getT()).orgAdmin.errors.generic };
   }
   await setActiveOrganization(db(), ctx.session.id, organizationId.data);
-  redirect("/konto/data-info");
+  redirect(await afterJoinPath(db(), { userId: ctx.user.id, organizationId: organizationId.data }));
 }

@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ButtonLink, Card, DescriptionList, Notice, Page } from "@/components/ui/primitives";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -5,6 +6,7 @@ import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { guardPage } from "@/server/auth/page-guard";
+import { billingEnabled } from "@/server/billing/enabled";
 import { subscriptionView } from "@/server/billing/view";
 import { db } from "@/server/db";
 import { confirmCancellation } from "../actions";
@@ -15,6 +17,8 @@ async function Content() {
   const m = (await getT());
   const t = m.billing.cancel;
   const ctx = await guardPage(() => requireActiveMembership(ADMIN_ROLES), "/konto/abonnement/opsig");
+  // Billing is off while testers have free access (BILLING_ENABLED, Marco 2026-12-16).
+  if (!billingEnabled()) redirect("/konto");
   const v = await subscriptionView(db(), ctx.membership.organizationId);
   if (!v.canCancel || !v.endDate) {
     return (

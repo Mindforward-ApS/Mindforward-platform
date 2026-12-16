@@ -1,12 +1,13 @@
 import "server-only";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { cache } from "react";
 import type { PrismaClient } from "@/generated/prisma/client";
 import raw from "../../../content/kurser/kurser.json";
 import rawEn from "../../../content/kurser/kurser.en.json";
 import klikVideoer from "./klik-videoer.json";
 import type { Locale } from "@/lib/i18n";
+import { fillPersonal, roleWord, type Tool } from "@/lib/kurser-retning";
+import { learnerRetning, setLearnerTool } from "./retning";
 import { kurserFileSchema, type KursusJson, type KursusSlug, type LessonJson } from "@/lib/schemas/kurser";
 
 // De nye kurser (Nicholas' lektionsskabelon, Marco 2026-12-09): Forstå AI for alle, og kun det værktøj, man har valgt.
@@ -20,7 +21,7 @@ const KURSER_EN: readonly KursusJson[] = kurserFileSchema.parse(rawEn).courses;
 /** The catalog in the learner's language. */
 export const kurserFor = (locale: Locale = "da"): readonly KursusJson[] => (locale === "en" ? KURSER_EN : KURSER);
 
-export type Tool = "chatgpt" | "claude" | "copilot";
+export type { Tool };
 export const TOOLS: readonly Tool[] = ["chatgpt", "claude", "copilot"];
 export const TOOL_NAME: Record<Tool, string> = { chatgpt: "ChatGPT", claude: "Claude", copilot: "Copilot" };
 
@@ -98,68 +99,27 @@ export function summary(k: KursusJson) {
 }
 export type KursusSummary = ReturnType<typeof summary>;
 
-/** Det værktøj, brugeren har valgt (tilmelding eller Kurser). Ét aktivt spor; flere eller ingen = intet valg. */
+/** The learner's one tool (onboarding, Indstillinger, an admin's default; see src/server/kurser/retning.ts). */
 export async function chosenTool(db: PrismaClient, owner: { userId: string; organizationId: string }): Promise<Tool | null> {
-  return toolOnce(db, owner.userId, owner.organizationId);
+  return (await learnerRetning(db, owner)).tool;
 }
-const toolOnce = cache(async (db: PrismaClient, userId: string, organizationId: string): Promise<Tool | null> => {
-  const profile = await db.onboardingProfile.findUnique({
-    where: { organizationId_userId: { userId, organizationId } },
-    select: { track: { select: { key: true } } },
-  });
-  const key = profile?.track?.key.toLowerCase();
-  return TOOLS.find((t) => t === key) ?? null;
-});
 
-/** Skift værktøj: profilen peger på det nye spor, og kun det er aktivt. */
+/** Skift værktøj: profilen peger på det nye spor, og kun det er aktivt (fremdriften i det andet kursus bevares). */
 export async function setTool(db: PrismaClient, owner: { userId: string; organizationId: string }, tool: Tool) {
   const track = await db.track.findUnique({ where: { key: tool.toUpperCase() as "CHATGPT" | "CLAUDE" | "COPILOT" }, select: { id: true, isActive: true } });
   if (!track?.isActive) throw new Error("TRACK_UNAVAILABLE");
-  await db.$transaction(async (tx) => {
-    await tx.onboardingProfile.upsert({
-      where: { organizationId_userId: owner },
-      create: { ...owner, trackId: track.id },
-      update: { trackId: track.id },
-    });
-    await tx.trackEnrollment.updateMany({ where: { ...owner, trackId: { not: track.id } }, data: { active: false } });
-    await tx.trackEnrollment.upsert({
-      where: { organizationId_userId_trackId: { ...owner, trackId: track.id } },
-      create: { ...owner, trackId: track.id, active: true },
-      update: { active: true },
-    });
-  });
+  await setLearnerTool(db, owner, track.id);
 }
 
-// ── Tekster til brugeren: {fornavn}, {rolle} og rollevarianterne ─────────────────────────────────────────────
+// ── Tekster til brugeren: {fornavn}, {rolle}, {opgave_N} og rollevarianterne ────────────────────────────────
 
-const ROLLE: Record<Locale, Record<string, string>> = {
-  da: {
-    SALES: "sælger",
-    HR: "HR-medarbejder",
-    FINANCE: "økonomimedarbejder",
-    CUSTOMER_SERVICE: "kundeservicemedarbejder",
-    LEADERSHIP: "leder",
-    OPERATIONS: "driftsmedarbejder",
-  },
-  // "{rolle}" in the English texts reads "your work as {rolle}".
-  en: {
-    SALES: "a salesperson",
-    HR: "an HR professional",
-    FINANCE: "a finance professional",
-    CUSTOMER_SERVICE: "a customer service agent",
-    LEADERSHIP: "a manager",
-    OPERATIONS: "an operations professional",
-  },
-};
-/** Rollevarianterne i lektionerne findes for salg, marketing og økonomi. */
-export const ROLE_VARIANT: Record<string, "salg" | "marketing" | "oekonomi"> = { SALES: "salg", FINANCE: "oekonomi" };
+/** Who a lesson text is filled in for. `grundrolle` comes from the stilling in the onboarding (Dit job). */
+export interface Who { firstName: string; jobRole: string | null; grundrolle?: string | null; tasks?: readonly string[] }
 
-/** Udfylder {fornavn} og {rolle}. Er der andre pladsholdere tilbage (fx {opgave_1}), bruges fallback-teksten. */
-export function personal(text: string, fallback: string, who: { firstName: string; jobRole: string | null }, locale: Locale = "da") {
-  const role = who.jobRole ? ROLLE[locale][who.jobRole] : undefined;
+/** Udfylder {fornavn}, {rolle} og {opgave_N}. Kan en pladsholder ikke udfyldes, bruges fallback-teksten (med hilsenen). */
+export function personal(text: string, fallback: string, who: Who, locale: Locale = "da") {
+  const role = roleWord(who, locale);
   // The English roles carry their article ("a salesperson"), so "as a {rolle}" in a text becomes "as {rolle}".
   if (locale === "en") text = text.replace(/\b(a|an) \{rolle\}/gi, "{rolle}");
-  if (!text || (text.includes("{rolle}") && !role)) return fallback;
-  const out = text.replace(/\{fornavn\}/g, who.firstName).replace(/\{rolle\}/g, role ?? "");
-  return /\{[a-z_0-9]+\}/.test(out) ? fallback : out;
+  return fillPersonal(text, fallback, { firstName: who.firstName, role, tasks: who.tasks });
 }

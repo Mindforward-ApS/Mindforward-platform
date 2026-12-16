@@ -1,4 +1,5 @@
 import "server-only";
+import { learnerRetning } from "@/server/kurser/retning";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
@@ -45,9 +46,11 @@ export async function minMaalgruppe(
   db: PrismaClient,
   owner: { userId: string; organizationId: string },
 ): Promise<Maalgruppe & { stillingNavn: string | null; brancheNavn: string | null; vaerktoej: Vaerktoej | null; vaerktoejNavn: string | null }> {
-  const p = await db.onboardingProfile.findUnique({ where: { organizationId_userId: owner }, select: { brancheSlug: true, stillingSlug: true, track: { select: { key: true } } } });
-  const s = findStilling(p?.stillingSlug);
-  const v = p?.track ? (p.track.key.toLowerCase() as Vaerktoej) : null;
+  // The same retning as the courses (onboarding answers, also from another of the user's organizations).
+  const r = await learnerRetning(db, owner);
+  const p = { brancheSlug: r.brancheSlug };
+  const s = findStilling(r.stillingSlug);
+  const v: Vaerktoej | null = r.tool;
   const locale = await getLocale();
   return {
     branche: s?.branche.slug ?? p?.brancheSlug ?? null, stilling: s?.slug ?? null, grundrolle: s?.grundrolle ?? null, stillingNavn: s ? stillingName(s.name, locale) : null, brancheNavn: s ? stillingName(s.branche.name, locale) : null,

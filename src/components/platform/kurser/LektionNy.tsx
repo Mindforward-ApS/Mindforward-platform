@@ -11,7 +11,7 @@
 // Marco 2026-12-15: lessons with a click simulation (klik/index.ts) show it instead of the checklist: the same screens
 // as the video, then "Åbn i din egen …" with the lesson's tips. Lessons without one keep the checklist.
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretRightIcon, CheckIcon, LightbulbIcon, XIcon } from "@phosphor-icons/react";
 import { useCalm } from "@/components/platform/gamification/store";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
@@ -36,7 +36,7 @@ type Step = { kind: "learn" | "try"; is: number[]; label: string } | { kind: "qu
 type Outcome = "selv" | "hint" | "loesning" | "videre";
 type Grade = { feedback: string; criteria: { id: string; met: boolean; note: string }[] };
 type ProevState = { variant: "own" | "example"; text: string; pick: string | null; checked: boolean; attempts: number; hints: number; ticks: string[]; outcome: Outcome | null; wrong: boolean; grade: Grade | null; grading: boolean; notice: string };
-const freshProev = (): ProevState => ({ variant: "own", text: "", pick: null, checked: false, attempts: 0, hints: 0, ticks: [], outcome: null, wrong: false, grade: null, grading: false, notice: "" });
+const freshProev = (variant: "own" | "example" = "own"): ProevState => ({ variant, text: "", pick: null, checked: false, attempts: 0, hints: 0, ticks: [], outcome: null, wrong: false, grade: null, grading: false, notice: "" });
 /** KLIK SELV: which steps are done, and the answer picked in a step with choices (step index → answer). */
 type KlikState = { done: number[]; picked: Record<number, string>; open: number[] };
 const freshKlik = (): KlikState => ({ done: [], picked: {}, open: [] });
@@ -85,6 +85,7 @@ function Table({ lines }: { lines: string[] }) {
     .map((l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
   const [head, ...body] = rows;
   return (
+    <div className="max-lg:-mx-1 max-lg:overflow-x-auto max-lg:px-1">
     <table className="w-full border-collapse text-left">
       <thead>
         <tr className="border-b border-heading/15">
@@ -107,6 +108,7 @@ function Table({ lines }: { lines: string[] }) {
         ))}
       </tbody>
     </table>
+    </div>
   );
 }
 
@@ -121,7 +123,9 @@ function passes(criteria: ViewProev["criteria"], ticks: string[]) {
   return criteria.length >= 4 ? missing <= 1 : missing === 0;
 }
 
-export function LektionNy({ v }: { v: LektionView }) {
+/** `startText`: the learner chose "Læs" in onboarding or Indstillinger, so the lesson opens on the text (FEJLLISTE 16);
+ *  otherwise on the video (Marco 2026-12-12). */
+export function LektionNy({ v, startText = false }: { v: LektionView; startText?: boolean }) {
   const calm = useCalm();
   const t = useT();
   const tl = t.learn.lesson;
@@ -136,8 +140,13 @@ export function LektionNy({ v }: { v: LektionView }) {
     list.push({ kind: "done", label: tl.steps.done });
     return list;
   }, [v, tl]);
-  const [at, setAt] = useState(0);
-  const [learnMode, setLearnMode] = useState<"video" | "text">("video");
+  // Resume on the step level (FEJLLISTE 23, docs/01 § 6): with saved progress in Prøv (the click simulation or KLIK
+  // SELV answers) the lesson opens on Prøv instead of Lær.
+  const [at, setAt] = useState(() => {
+    const tryAt = steps.findIndex((s) => s.kind === "try");
+    return tryAt > 0 && (v.klikResult || Object.keys(v.choices).length > 0) ? tryAt : 0;
+  });
+  const [learnMode, setLearnMode] = useState<"video" | "text">(startText ? "text" : "video");
   const [proev, setProev] = useState<Record<number, ProevState>>({});
   // Answers saved earlier (fx the abonnement) count as done steps when the lesson opens again.
   const [klik, setKlik] = useState<Record<number, KlikState>>(() => {
@@ -164,9 +173,12 @@ export function LektionNy({ v }: { v: LektionView }) {
     return l ? localizeLesson(l, locale) : l;
   }, [v.id, locale]);
   const simBlock = sim ? v.blocks.findIndex((b) => b.kind === "klik") : -1;
-  const [simResult, setSimResult] = useState<KlikResult | null>(null);
+  const [simResult, setSimResult] = useState<KlikResult | null>(() => v.klikResult);
   const [simRun, setSimRun] = useState(0);
   const [simLine, setSimLine] = useState("");
+  // How far the click simulation is (0–1), for the time left (FEJLLISTE 29).
+  const [simFrac, setSimFrac] = useState(0);
+  const onSimProgress = useCallback((done: number, total: number) => setSimFrac(total ? done / total : 0), []);
   const card = useRef<HTMLElement>(null);
   const [sub, setSub] = useState(0);
   const step = steps[at]!;
@@ -180,12 +192,16 @@ export function LektionNy({ v }: { v: LektionView }) {
 
   useEffect(() => {
     card.current?.scrollTo({ top: 0 });
+    // Phones scroll the page, not the card: a new step starts at its top.
+    if (window.matchMedia("(max-width: 1023.98px)").matches) window.scrollTo({ top: 0 });
     card.current?.focus({ preventScroll: true });
     if (step.kind === "done") markerGennemfoert(v.id);
   }, [at, sub, step.kind, v.id]);
 
-  const ps = (i: number) => proev[i] ?? freshProev();
-  const setPs = (i: number, patch: Partial<ProevState>) => setProev((p) => ({ ...p, [i]: { ...(p[i] ?? freshProev()), ...patch } }));
+  // The task starts on the learner's role variant when they have one (stilling from the onboarding), else their own task.
+  const startVariant = (i: number) => { const b = v.blocks[i]; return b?.kind === "proev" ? b.tasks.start : "own"; };
+  const ps = (i: number) => proev[i] ?? freshProev(startVariant(i));
+  const setPs = (i: number, patch: Partial<ProevState>) => setProev((p) => ({ ...p, [i]: { ...(p[i] ?? freshProev(startVariant(i))), ...patch } }));
   const ks = (i: number) => klik[i] ?? freshKlik();
   const setKs = (i: number, patch: Partial<KlikState>) => setKlik((k) => ({ ...k, [i]: { ...(k[i] ?? freshKlik()), ...patch } }));
   const klikDone = (b: KlikBlock, s: KlikState) => b.steps.every((_, i) => s.done.includes(i));
@@ -226,7 +242,9 @@ export function LektionNy({ v }: { v: LektionView }) {
     if (step.kind === "quiz" && v.quiz.some((q, i) => !quiz.checked[i] || quiz.pick[i] !== q.correctIndex)) return tl.blocked.quizAll;
     return "";
   })();
-  const left = Math.max(1, Math.round(v.lesson.minutes * (1 - at / Math.max(1, steps.length - 1))));
+  // Time left moves within Prøv too: by task, and by step inside the click simulation (FEJLLISTE 29).
+  const within = step.kind === "try" ? (sub + (simHere ? (simResult ? 1 : simFrac) : 0)) / Math.max(1, step.is.length) : 0;
+  const left = Math.max(1, Math.round(v.lesson.minutes * (1 - (at + within) / Math.max(1, steps.length - 1))));
   const go = (d: number) => {
     // Inside Prøv, Fortsæt and Tilbage move between its tasks before leaving the step.
     if (step.kind === "try" && sub + d >= 0 && sub + d < step.is.length) return setSub(sub + d);
@@ -239,12 +257,12 @@ export function LektionNy({ v }: { v: LektionView }) {
   // Tilbage, time left and Fortsæt (Marco 2026-12-11): stacked under Sofia on desktop, one row at the bottom on phones.
   const backBtn = (
         <>{at > 0 && step.kind !== "done" ? (
-          <button type="button" onClick={() => go(-1)} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+          <button type="button" onClick={() => go(-1)} className="inline-flex h-10 max-lg:h-11 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
             <ArrowLeftIcon size={15} weight="bold" aria-hidden />
             {t.learn.common.back}
           </button>
         ) : (
-          <Link href={v.course.href} className="inline-flex h-10 min-w-0 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+          <Link href={v.course.href} className="inline-flex h-10 max-lg:h-11 min-w-0 items-center gap-2 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
             <ArrowLeftIcon size={15} weight="bold" aria-hidden className="shrink-0" />
             {/* One line: longer English course names ("Understand AI") are cut with … instead of wrapping. */}
             <span className="truncate">{v.course.title}</span>
@@ -253,7 +271,7 @@ export function LektionNy({ v }: { v: LektionView }) {
   );
   const nextBtn = (
         <>{step.kind === "done" ? (
-          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white hover:brightness-105" style={{ background: ORANGE }}>
+          <Link href={v.next?.href ?? v.course.href} className="inline-flex h-10 max-lg:h-11 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white hover:brightness-105" style={{ background: ORANGE }}>
             {v.next ? (v.next.href.includes("/eksamen/") ? t.learn.common.toExam : t.learn.common.nextLesson) : t.learn.common.toCourse}
             <ArrowRightIcon size={15} weight="bold" aria-hidden />
           </Link>
@@ -263,7 +281,7 @@ export function LektionNy({ v }: { v: LektionView }) {
             onClick={() => (blocked ? setNudge((n) => n + 1) : go(1))}
             aria-disabled={blocked ? true : undefined}
             aria-describedby={blocked ? "ln-reason" : undefined}
-            className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-105"}`}
+            className={`inline-flex h-10 max-lg:h-11 items-center gap-2 whitespace-nowrap rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white ${blocked ? "opacity-50" : "hover:brightness-105"}`}
             style={{ background: ORANGE }}
           >
             {moreTasks ? tl.nextTask : steps[at + 1]?.kind === "done" ? tl.finish : t.learn.common.continue}
@@ -285,7 +303,7 @@ export function LektionNy({ v }: { v: LektionView }) {
         <div className="grid grid-cols-2 gap-2 [&>*]:justify-center">{backBtn}{nextBtn}</div>
       </div>
     ) : (
-      <div className="flex shrink-0 items-center gap-3">{backBtn}{statusLine(false)}{nextBtn}</div>
+      <div className="flex shrink-0 items-center gap-3 max-lg:gap-2 max-lg:[&>a]:max-w-[38%]">{backBtn}{statusLine(false)}{nextBtn}</div>
     );
 
   return (
@@ -316,7 +334,8 @@ export function LektionNy({ v }: { v: LektionView }) {
               </span>
               <span className={`mt-1.5 flex items-center gap-1 truncate text-[12.5px] ${now ? "font-bold text-heading" : done ? "font-medium text-heading/75" : "text-heading/60"}`}>
                 {done && <CheckIcon size={12} weight="bold" aria-hidden />}
-                {i + 1}. {s.label}
+                {/* Phones: no number, so "Gennemført" fits at 375 px (mobile pass 2026-12-16). */}
+                <span className="max-lg:sr-only">{i + 1}. </span>{s.label}
                 <span className="sr-only">{done ? t.learn.common.stepDone : now ? t.learn.common.stepNow : ""}</span>
               </span>
             </li>
@@ -325,7 +344,7 @@ export function LektionNy({ v }: { v: LektionView }) {
       </ol>
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_270px]">
-        <section ref={card} tabIndex={-1} aria-label={format(tl.stepAria, { n: at + 1, total: steps.length, label: step.label })} className={`relative min-h-0 outline-none ${watching || simRunning ? "overflow-hidden" : "overflow-y-auto"} ${step.kind === "learn" ? "pt-9 pb-1 lg:pr-4" : "rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)]"}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
+        <section ref={card} tabIndex={-1} aria-label={format(tl.stepAria, { n: at + 1, total: steps.length, label: step.label })} className={`relative min-h-0 outline-none ${watching || simRunning ? "overflow-hidden" : "overflow-y-auto"} ${step.kind === "learn" ? "pt-9 pb-1 lg:pr-4" : `rounded-[10px] border bg-pf-white p-5 lg:px-7 lg:py-[clamp(14px,2.6vh,28px)] ${simRunning ? "max-lg:p-2.5" : ""}`}`} style={step.kind === "learn" ? undefined : { borderColor: LINE }}>
           {/* Lær has no card (Marco 2026-12-11): the text sits straight on the grey page. */}
           <div className={`${simRunning ? "h-full" : "max-w-[920px]"} ${watching || simRunning ? "flex h-full flex-col" : step.kind === "learn" ? "flex min-h-full flex-col" : "mx-auto"}`}>
             {at === 0 && (
@@ -365,6 +384,8 @@ export function LektionNy({ v }: { v: LektionView }) {
                       toolName={v.tool.name}
                       result={simResult}
                       onLine={setSimLine}
+                      onProgress={onSimProgress}
+                      line={line}
                       onRestart={() => {
                         setSimResult(null);
                         setSimRun((n) => n + 1);
@@ -392,7 +413,7 @@ export function LektionNy({ v }: { v: LektionView }) {
                     />
                   </div>
                 );
-              return b.kind === "se" ? null : <div key={bi} className="flex flex-col gap-5">{licence}<Proev key={bi} b={b} nr={step.is.length > 1 ? format(tl.taskOf, { n: sub + 1, total: step.is.length }) : ""} s={ps(bi)} set={(p) => setPs(bi, p)} sandboxHref={v.sandboxHref} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, variant, answer })} /></div>;
+              return b.kind === "se" ? null : <div key={bi} className="flex flex-col gap-5">{licence}<Proev key={bi} b={b} nr={step.is.length > 1 ? format(tl.taskOf, { n: sub + 1, total: step.is.length }) : ""} s={ps(bi)} set={(p) => setPs(bi, p)} tool={v.tool} grade={(variant, answer) => gradeAnswer({ slug: v.course.slug, key: v.lesson.nr.replace(".", "-"), block: bi, variant, answer })} /></div>;
             })()}
             {step.kind === "quiz" && <Quiz v={v} state={quiz} setState={setQuiz} />}
             {step.kind === "done" && <Done v={v} proev={proev} />}
@@ -403,12 +424,15 @@ export function LektionNy({ v }: { v: LektionView }) {
           {controls(true)}
         </aside>
       </div>
-      <div className="lg:hidden">
-        <TutorBubble line={line} />
-      </div>
+      {/* Phones: during the click simulation Sofia speaks inside the app screen (KlikSelv). */}
+      {!simRunning && (
+        <div className="lg:hidden">
+          <TutorBubble line={line} />
+        </div>
+      )}
 
       {/* Phones: the controls at the bottom; on desktop they sit under Sofia. */}
-      <div className="lg:hidden">{controls(false)}</div>
+      <div className="ln-dock sticky bottom-0 z-20 -mx-4 border-t border-[#e6e6e9] bg-[#f4f4f6] px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] lg:hidden">{controls(false)}</div>
     </div>
   );
 }
@@ -437,7 +461,7 @@ function GoalLine({ text }: { text: string }) {
     return () => ro.disconnect();
   }, [text]);
   return (
-    <p ref={el} title={text} className="mt-auto truncate pt-[clamp(8px,2vh,20px)] text-heading/70" style={{ fontSize: size }}>
+    <p ref={el} title={text} className="mt-auto truncate pt-[clamp(8px,2vh,20px)] text-heading/70 max-lg:!overflow-visible max-lg:!text-[14px] max-lg:!whitespace-normal" style={{ fontSize: size }}>
       {text}
     </p>
   );
@@ -450,7 +474,7 @@ function LearnToggle({ mode, set }: { mode: "video" | "text"; set: (m: "video" |
   return (
     <div role="tablist" aria-label={tl.learnAria} className="inline-flex shrink-0 gap-1 rounded-[8px] bg-[#141416]/[0.06] p-1">
       {(["video", "text"] as const).map((m) => (
-        <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => set(m)} className={`h-8 rounded-[6px] px-3.5 text-[13.5px] font-semibold transition ${mode === m ? "bg-pf-white text-heading shadow-sm" : "text-heading/60 hover:text-heading"}`}>
+        <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => set(m)} className={`h-8 max-lg:h-10 rounded-[6px] px-3.5 text-[13.5px] max-lg:text-[14px] font-semibold transition ${mode === m ? "bg-pf-white text-heading shadow-sm" : "text-heading/60 hover:text-heading"}`}>
           {m === "video" ? tl.watchVideo : tl.readText}
         </button>
       ))}
@@ -481,7 +505,7 @@ function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }
 }
 
 // ── Prøv (PRØV) ─────────────────────────────────────────────────────────────────────────────────────────────
-function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string; s: ProevState; set: (p: Partial<ProevState>) => void; sandboxHref: string; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
+function Proev({ b, nr, s, set, tool, grade }: { b: ViewProev; nr: string; s: ProevState; set: (p: Partial<ProevState>) => void; tool: { name: string; url: string }; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
   const choose = b.options.length > 0 && b.answer !== null;
   const task = s.variant === "own" ? b.tasks.own : b.tasks.example;
   const criteria = b.criteria.filter((c) => !(c.onlyOwn && s.variant === "example"));
@@ -523,7 +547,7 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
         {b.tasks.example && (
           <div role="group" aria-label={tp.taskGroup} className="flex rounded-[8px] bg-[#141416]/[0.05] p-0.5">
             {(["own", "example"] as const).map((x) => (
-              <button key={x} type="button" aria-pressed={s.variant === x} onClick={() => set({ variant: x, ticks: [] })} disabled={Boolean(s.outcome)} className={`h-6 rounded-[6px] px-2 text-[12px] font-semibold transition ${s.variant === x ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>
+              <button key={x} type="button" aria-pressed={s.variant === x} onClick={() => set({ variant: x, ticks: [] })} disabled={Boolean(s.outcome)} className={`h-6 max-lg:h-10 rounded-[6px] px-2 max-lg:px-3 text-[12px] max-lg:text-[14px] font-semibold transition ${s.variant === x ? "bg-pf-white text-heading shadow-[0_1px_2px_rgba(20,20,22,.1)]" : "text-heading/60 hover:text-heading"}`}>
                 {x === "own" ? tp.own : b.tasks.exampleIsRole ? tp.exampleRole : tp.example}
               </button>
             ))}
@@ -560,8 +584,9 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
         <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? tp.reasonPlaceholder : tp.answerPlaceholder} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#141416]/35 focus:ring-2 focus:ring-[#141416]/10" />
       </label>
       {freeForm && !s.outcome && (
-        <a href={`${sandboxHref}?tekst=${encodeURIComponent(s.text.trim() || task).slice(0, 900)}`} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
-          {tp.tryPractice} <ArrowUpRightIcon size={13} weight="bold" />
+        // No Øvemiljø any more (Marco 14/12): learners try the task in their own AI tool, in a new tab.
+        <a href={tool.url} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
+          {format(tp.tryInTool, { tool: tool.name })} <ArrowUpRightIcon size={13} weight="bold" />
         </a>
       )}
 
@@ -612,22 +637,22 @@ function Proev({ b, nr, s, set, sandboxHref, grade }: { b: ViewProev; nr: string
 
       {!s.outcome && (
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#141416] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
+          <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 max-lg:h-11 items-center gap-2 rounded-[8px] bg-[#141416] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
             {choose ? tp.checkMine : s.checked ? tp.itsThere : s.grading ? tp.sofiaReading : s.grade ? tp.newFeedback : tp.getFeedback}
           </button>
           {canHint && s.hints < 2 && (
-            <button type="button" onClick={() => set({ hints: s.hints + 1 })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+            <button type="button" onClick={() => set({ hints: s.hints + 1 })} className="inline-flex h-10 max-lg:h-11 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
               <LightbulbIcon size={15} /> {tp.hint}
             </button>
           )}
           {canSolution && (
-            <button type="button" onClick={() => set({ outcome: "loesning", hints: 3, pick: b.answer ?? s.pick })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+            <button type="button" onClick={() => set({ outcome: "loesning", hints: 3, pick: b.answer ?? s.pick })} className="inline-flex h-10 max-lg:h-11 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
               {tp.showSolution}
             </button>
           )}
           {/* Selv has no hints and no solution, but never a dead end: after two tries the learner may go on. */}
           {b.help === "selv" && s.attempts >= 2 && (
-            <button type="button" onClick={() => set({ outcome: "videre" })} className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+            <button type="button" onClick={() => set({ outcome: "videre" })} className="inline-flex h-10 max-lg:h-11 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
               {tp.goOn}
             </button>
           )}
@@ -673,7 +698,7 @@ function Klik({ b, nr, tool, s, set, save }: { b: KlikBlock; nr: string; tool: L
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Kicker>{t.learn.lesson.proev.kicker} · {tk.kicker}{nr ? ` · ${nr}` : ""}</Kicker>
-        <a href={tool.url} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3.5 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
+        <a href={tool.url} target="_blank" rel="noreferrer" className="inline-flex h-9 max-lg:h-11 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3.5 text-[13.5px] font-semibold transition hover:border-[#141416]/30">
           {format(tk.open, { tool: tool.name })} <ArrowUpRightIcon size={13} weight="bold" aria-hidden />
           <span className="sr-only">{t.learn.common.newTab}</span>
         </a>
@@ -706,7 +731,7 @@ function Klik({ b, nr, tool, s, set, save }: { b: KlikBlock; nr: string; tool: L
                             set({ picked: { ...s.picked, [i]: c }, done: s.done.includes(i) ? s.done : [...s.done, i] });
                             save(i, c);
                           }}
-                          className={`h-8 rounded-[8px] border px-3 text-[13px] font-semibold transition ${picked === c ? "border-[#141416] bg-[#141416] text-white" : "border-[#e6e6e9] bg-pf-white hover:border-[#141416]/30"}`}
+                          className={`h-8 max-lg:h-11 rounded-[8px] border px-3 text-[13px] max-lg:text-[14px] font-semibold transition ${picked === c ? "border-[#141416] bg-[#141416] text-white" : "border-[#e6e6e9] bg-pf-white hover:border-[#141416]/30"}`}
                         >
                           {choiceLabel(t, c)}
                         </button>
@@ -716,7 +741,7 @@ function Klik({ b, nr, tool, s, set, save }: { b: KlikBlock; nr: string; tool: L
                     b.help === "vist" &&
                     st.goal &&
                     !on && (
-                      <button type="button" onClick={() => set({ open: showWhere ? s.open.filter((x) => x !== i) : [...s.open, i] })} aria-expanded={showWhere} className="mt-1 text-[13px] font-semibold text-heading/60 underline-offset-2 hover:text-heading hover:underline">
+                      <button type="button" onClick={() => set({ open: showWhere ? s.open.filter((x) => x !== i) : [...s.open, i] })} aria-expanded={showWhere} className="mt-1 text-[13px] max-lg:min-h-11 max-lg:text-[14px] font-semibold text-heading/60 underline-offset-2 hover:text-heading hover:underline">
                         {showWhere ? tk.hide : tk.where}
                       </button>
                     )
@@ -725,7 +750,7 @@ function Klik({ b, nr, tool, s, set, save }: { b: KlikBlock; nr: string; tool: L
                   {on && st.receipt && <p role="status" className="mt-1.5 text-[14px] leading-relaxed text-[#2f7a4f]">{receiptFor(st.receipt, st.choices, picked)}</p>}
                 </div>
                 {!st.choices && (
-                  <button type="button" onClick={() => tick(i)} aria-pressed={on} className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-semibold transition ${on ? "border border-[#cfe9da] bg-pf-white text-[#2f7a4f]" : "bg-[#141416] text-white hover:bg-[#2a2a2e]"}`}>
+                  <button type="button" onClick={() => tick(i)} aria-pressed={on} className={`inline-flex h-8 max-lg:h-11 shrink-0 items-center gap-1.5 rounded-[8px] px-3 text-[13px] max-lg:text-[14px] font-semibold transition ${on ? "border border-[#cfe9da] bg-pf-white text-[#2f7a4f]" : "bg-[#141416] text-white hover:bg-[#2a2a2e]"}`}>
                     {on ? <><CheckIcon size={13} weight="bold" aria-hidden /> {tk.done}</> : tk.didIt}
                   </button>
                 )}
@@ -758,7 +783,7 @@ function Valg({ b, s, set, save }: { b: KlikBlock; s: KlikState; set: (p: Partia
                   set({ picked: { ...s.picked, [i]: c }, done: s.done.includes(i) ? s.done : [...s.done, i] });
                   save(i, c);
                 }}
-                className={`h-8 rounded-[8px] border px-3 text-[13px] font-semibold transition ${s.picked[i] === c ? "border-[#141416] bg-[#141416] text-white" : "border-[#e6e6e9] bg-pf-white hover:border-[#141416]/30"}`}
+                className={`h-8 max-lg:h-11 rounded-[8px] border px-3 text-[13px] max-lg:text-[14px] font-semibold transition ${s.picked[i] === c ? "border-[#141416] bg-[#141416] text-white" : "border-[#e6e6e9] bg-pf-white hover:border-[#141416]/30"}`}
               >
                 {choiceLabel(t, c)}
               </button>

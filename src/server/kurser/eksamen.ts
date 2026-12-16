@@ -13,6 +13,7 @@ import { klaret, medBevis, omFravaer } from "@/lib/kurser-bedoemmelse";
 import { certName, drawStratified, EXAM_QUESTIONS, examHref, examItem, examStatus, levelName, LESSON_REF_PARTS, lockedBy, missingLessons, type ExamLesson, type ExamMeta } from "@/lib/kurser-eksamen";
 import { examFileSchema, type ExamFile, type ExamQuestion, type ExamTask } from "@/lib/schemas/eksamen";
 import type { PrismaClient } from "@/generated/prisma/client";
+import { isRealVariant, type RoleVariant } from "@/lib/kurser-retning";
 import { gateway, GatewayError } from "@/server/ai/gateway";
 import { listFremdrift } from "./fremdrift";
 import { kursus, lessonKey, lessonReady, TOOL_NAME, type Tool } from "./catalog";
@@ -109,10 +110,16 @@ export function examMetas(tool: Tool, locale: Locale = "da"): ExamMeta[] {
   });
 }
 
+/** The example the learner gets: the role variant for their stilling when the bank has one, else the general one. */
+const exampleFor = (t: ExamTask, variant: RoleVariant | null) => {
+  const role = variant ? t.roles?.[variant] : null;
+  return isRealVariant(role) ? role : t.example;
+};
+
 /** The task as the learner sees it (no criteria: the exam has no hints). */
-export function examTask(tool: Tool, level: number, locale: Locale = "da") {
+export function examTask(tool: Tool, level: number, locale: Locale = "da", variant: RoleVariant | null = null) {
   const t = bank(tool, level, locale)?.task;
-  return t ? { title: t.title, own: t.own, example: t.example } : null;
+  return t ? { title: t.title, own: t.own, example: exampleFor(t, variant) } : null;
 }
 
 // ── Draw token ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -186,14 +193,14 @@ export type EksamenOpgave =
   | { ok: false; error: "NOT_FOUND" | "PII" | "AI_UNAVAILABLE" };
 
 /** Like bedoemSvar, with the task text and criteria from the exam bank on the server (never from the client). */
-export async function bedoemEksamen(who: Owner, input: { tool: Tool; level: number; variant: "own" | "example"; answer: string }, locale: Locale = "da"): Promise<EksamenOpgave> {
+export async function bedoemEksamen(who: Owner, input: { tool: Tool; level: number; variant: "own" | "example"; answer: string }, locale: Locale = "da", roleVariant: RoleVariant | null = null): Promise<EksamenOpgave> {
   const task = bank(input.tool, input.level, locale)?.task;
   if (!task) return { ok: false, error: "NOT_FOUND" };
   const context = [
     `Niveau-eksamen: ${TOOL_NAME[input.tool]}, niveau ${input.level} (${levelName(input.level)})`,
     "Øvelsestype: skriveopgave uden hints",
     `Svarsprog: ${locale === "en" ? "engelsk" : "dansk"}`,
-    `Opgaven: ${input.variant === "own" ? task.own : task.example}`,
+    `Opgaven: ${input.variant === "own" ? task.own : exampleFor(task, roleVariant)}`,
     `Kriterier (id: beskrivelse):\n${task.criteria.map((c) => `- ${c.id}: ${c.text}`).join("\n")}`,
   ].join("\n");
   try {

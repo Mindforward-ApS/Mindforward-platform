@@ -6,6 +6,7 @@ import {
   onboardingPrices,
   onboardingSteps,
   progressPct,
+  seatChoice,
   signupInput,
   type OnboardingSnapshot,
 } from "@/lib/config/onboarding";
@@ -55,12 +56,15 @@ describe("steps (preview order)", () => {
     expect(onboardingSteps("privat", "PLACEMENT_TEST")).toEqual(["tilmeld", "kode", "tilgaengelighed", "medlemskab", "job", "start", "vaerktoej", "test", "laering", "plan"]);
   });
 
-  it("erhverv: company and invite instead of membership", () => {
-    expect(onboardingSteps("virksomhed", null)).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "inviter", "job", "start", "vaerktoej", "test", "laering", "plan"]);
+  it("erhverv: company, then the company's tool, then invitations (Marco 2026-12-16: tool before invites)", () => {
+    expect(onboardingSteps("virksomhed", null)).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "inviter", "job", "start", "test", "laering", "plan"]);
+    expect(onboardingSteps("virksomhed", "FROM_SCRATCH")).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "inviter", "job", "start", "laering", "plan"]);
   });
 
-  it("invited employee: no company or membership steps", () => {
-    expect(onboardingSteps("medarbejder", "FROM_SCRATCH")).toEqual(["tilgaengelighed", "job", "start", "vaerktoej", "laering", "plan"]);
+  it("invited employee: name first, no company or membership steps, no tool step when the company has one", () => {
+    expect(onboardingSteps("medarbejder", "FROM_SCRATCH")).toEqual(["navn", "tilgaengelighed", "job", "start", "vaerktoej", "laering", "plan"]);
+    expect(onboardingSteps("medarbejder", "FROM_SCRATCH", { companyTool: true })).toEqual(["navn", "tilgaengelighed", "job", "start", "laering", "plan"]);
+    expect(onboardingSteps("medarbejder", "PLACEMENT_TEST", { companyTool: true })).toEqual(["navn", "tilgaengelighed", "job", "start", "test", "laering", "plan"]);
   });
 
   it("progress counts the flow's steps", () => {
@@ -70,7 +74,7 @@ describe("steps (preview order)", () => {
     expect(progressPct("virksomhed", "plan", "PLACEMENT_TEST")).toBe(100);
   });
 
-  const base: OnboardingSnapshot = { role: "privat", hasPersonalPlan: false, hasTeamSize: false, startPath: null, hasTrack: false, hasPlacementForTrack: false };
+  const base: OnboardingSnapshot = { role: "privat", hasName: true, hasPersonalPlan: false, hasTeamSize: false, startPath: null, hasTrack: false, hasPlacementForTrack: false };
 
   it("next open step walks the answers in order", () => {
     expect(nextOpenStep(base)).toBe("medlemskab");
@@ -81,6 +85,33 @@ describe("steps (preview order)", () => {
     expect(nextOpenStep({ ...base, hasPersonalPlan: true, startPath: "FROM_SCRATCH", hasTrack: true })).toBe("plan");
     expect(nextOpenStep({ ...base, role: "virksomhed" })).toBe("firma");
     expect(nextOpenStep({ ...base, role: "medarbejder" })).toBe("start");
+  });
+
+  it("erhverv: the company's tool is asked right after the company, before the starting point", () => {
+    const v = { ...base, role: "virksomhed" as const, hasTeamSize: true };
+    expect(nextOpenStep(v)).toBe("vaerktoej");
+    expect(nextOpenStep({ ...v, hasTrack: true })).toBe("start");
+    expect(nextOpenStep({ ...v, hasTrack: true, startPath: "PLACEMENT_TEST" })).toBe("test");
+    expect(nextOpenStep({ ...v, hasTrack: true, startPath: "FROM_SCRATCH" })).toBe("plan");
+  });
+
+  it("employee without a name starts on the name step", () => {
+    expect(nextOpenStep({ ...base, role: "medarbejder", hasName: false })).toBe("navn");
+    expect(nextOpenStep({ ...base, role: "medarbejder", hasName: true, hasTrack: true, startPath: "FROM_SCRATCH" })).toBe("plan");
+  });
+});
+
+describe("seatChoice (licences → Organization.seatLimit, min. 5 per docs/07)", () => {
+  it("maps the licence buttons to seats and the size band", () => {
+    expect(seatChoice("5")).toEqual({ seats: 5, band: "SIZE_1_9" });
+    expect(seatChoice("10")).toEqual({ seats: 10, band: "SIZE_10_PLUS" });
+    expect(seatChoice("20")).toEqual({ seats: 20, band: "SIZE_10_PLUS" });
+    expect(seatChoice("25")).toEqual({ seats: 25, band: "SIZE_10_PLUS" });
+    expect(seatChoice("25+")).toEqual({ seats: 25, band: "ENTERPRISE" });
+  });
+
+  it("rejects anything else (never below 5)", () => {
+    for (const bad of ["", "0", "3", "4", "7", "-5", "abc", null, undefined]) expect(seatChoice(bad)).toBeNull();
   });
 });
 

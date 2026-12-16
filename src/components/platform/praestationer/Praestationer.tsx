@@ -183,11 +183,11 @@ export function Praestationer({ data, kurser, certs }: { data: PraestationerData
       {/* Badges (there will be many more): tight rows that fit their content; the rest scrolls inside the card. */}
       <section data-tour="pr-badges" className="flex min-h-0 min-w-0 flex-col">
         <Head t={format(ta.badgesTitle, { earned, total: data.badges.length })} more={ta.seeCertificates} href="/certifikater" />
-        <Link href="/praestationer/badges" aria-label={format(ta.badgesAria, { earned, total: data.badges.length })} className={`${BOX} mt-[clamp(8px,1.4vh,14px)] grid min-h-0 flex-1 auto-rows-max grid-cols-6 content-start gap-x-3 gap-y-5 overflow-y-auto px-4 py-5 [scrollbar-width:none] hover:border-[#141416]/30`}>
+        <Link href="/praestationer/badges" aria-label={format(ta.badgesAria, { earned, total: data.badges.length })} className={`${BOX} mt-[clamp(8px,1.4vh,14px)] grid min-h-0 flex-1 auto-rows-max grid-cols-6 max-sm:grid-cols-4 content-start gap-x-3 gap-y-5 overflow-y-auto px-4 py-5 [scrollbar-width:none] hover:border-[#141416]/30`}>
           {data.badges.map((b) => (
             <div key={b.id} className="flex flex-col items-center gap-1.5">
               <SharedHexBadge icon={b.icon} tone={toneFor(b.tier, b.unlocked)} size={46} />
-              <b className={`px-1 text-center text-[12px] font-semibold leading-tight ${b.unlocked ? "" : "text-heading/60"}`}>{badgeText(t, b.id, b).name}</b>
+              <b className={`px-1 text-center text-[12px] font-semibold leading-tight max-sm:break-words max-sm:hyphens-auto max-sm:w-full ${b.unlocked ? "" : "text-heading/60"}`}>{badgeText(t, b.id, b).name}</b>
             </div>
           ))}
         </Link>

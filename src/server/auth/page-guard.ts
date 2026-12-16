@@ -15,6 +15,9 @@ export async function guardPage<T>(check: () => Promise<T>, loginReturnTo?: stri
       case "TWO_FACTOR_SETUP_REQUIRED":
       case "TWO_FACTOR_REQUIRED":
       case "FORBIDDEN":
+        // Signed in without an organization yet (a business sign-up before "Om jeres virksomhed", or nothing chosen):
+        // /start sends them on in the onboarding instead of an access error (Marco 2026-12-16).
+        if (err.detail === "NO_ACTIVE_ORG") redirect("/start");
         redirect("/konto?fejl=adgang");
     }
   }

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { billingEnabled } from "@/server/billing/enabled";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { requestCancellation, resumeSubscription } from "@/server/billing/cancel";
@@ -28,6 +29,7 @@ export async function resume(formData: FormData) {
 
 export async function openPortal(formData: FormData) {
   const ctx = await requireActiveMembership(ADMIN_ROLES);
+  if (!billingEnabled()) redirect("/hjem"); // billing is off while testers have free access
   const url = await portalUrl(billingDeps(), ctx.membership.organizationId, back(formData));
   redirect(url ?? back(formData));
 }
@@ -35,6 +37,7 @@ export async function openPortal(formData: FormData) {
 /** "Tilføj kort": opens Stripe's secure card page; back on Indstillinger › Abonnement afterwards. */
 export async function addCard() {
   const ctx = await requireActiveMembership(ADMIN_ROLES);
+  if (!billingEnabled()) redirect("/hjem"); // billing is off while testers have free access
   const back = "/konto?fane=abonnement";
   let url: string | null = null;
   try {

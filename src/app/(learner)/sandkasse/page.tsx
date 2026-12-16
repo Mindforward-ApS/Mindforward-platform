@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-// Øvemiljø in the sidebar opens ChatGPT; the sandbox's tool tabs switch track.
+// Øvemiljø is retired (Marco 14/12 2026, docs/00 § 10n): learners practise in their own AI tool. Old links land on Kurser.
 export default function SandboxIndex() {
-  redirect("/sandkasse/chatgpt");
+  redirect("/forloeb");
 }

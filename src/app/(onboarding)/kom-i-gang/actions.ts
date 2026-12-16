@@ -2,9 +2,10 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import type { FormState } from "@/components/admin/action-form";
-import { PERSONAL_PLAN_CHOICES, START_PATHS, TEAM_SIZE_BANDS } from "@/lib/config/onboarding";
+import { PERSONAL_PLAN_CHOICES, START_PATHS, onboardingKind, seatChoice } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
 
 import { orgAdminErrorMessage } from "@/server/admin/context";
@@ -13,12 +14,16 @@ import { ADMIN_ROLES } from "@/server/auth/authz-core";
 import { getAuth } from "@/server/auth/better-auth";
 import { db } from "@/server/db";
 import { logger } from "@/server/observability/logger";
+import { needsFirstLoginInfo } from "@/server/admin/first-login";
+import { accountTypeOf } from "@/server/orgs/start";
+import { personNameInput, setUserName, startChosenAccount } from "@/server/orgs/service";
 import {
   completeOnboarding,
   isTrackSlug,
   loadOnboarding,
   OnboardingError,
   saveCompany,
+  slugOfTrack,
   savePersonalPlan,
   saveStartPath,
   saveTrack,
@@ -27,7 +32,8 @@ import {
 import { createJoinLink, inviteByEmail } from "@/server/orgs/invitations";
 import { savePreferences } from "@/server/lessonflow/service";
 import { findStilling } from "@/lib/stillinger";
-import { getT } from "@/server/i18n/locale";
+import { getLocale, getT } from "@/server/i18n/locale";
+import { sendWelcomeEmail } from "@/server/onboarding/welcome";
 
 // Onboarding steps after sign-in (approved preview, Marco 11 Nov 2026). Every action authenticates first and
 // writes only to the caller's own membership (organization from the session, never from the form).
@@ -60,28 +66,73 @@ export async function saveMembership(_prev: FormState | null, formData: FormData
   redirect("/kom-i-gang?trin=job");
 }
 
-const companyInput = z.object({ name: z.string().trim().min(2).max(120), band: z.enum(TEAM_SIZE_BANDS) });
+const companyInput = z.object({ name: z.string().trim().min(2).max(120) });
 
-/** Erhverv: creates the company (user = OWNER) or updates it on a second visit. */
+/**
+ * Erhverv: creates the company (user = OWNER) or updates it on a second visit. The licence count sets
+ * Organization.seatLimit (min. 5). Then the company's tool, before any invitation (Marco 2026-12-16).
+ */
 export async function saveCompanyStep(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const ctx = await requireUser();
-  const parsed = companyInput.safeParse({ name: formData.get("name"), band: formData.get("band") });
-  if (!parsed.success) return { error: (await getT()).onboarding.company.errors.invalid };
+  const parsed = companyInput.safeParse({ name: formData.get("name") });
+  const seats = seatChoice(formData.get("seats"));
+  if (!parsed.success || !seats) return { error: (await getT()).onboarding.company.errors.invalid };
+  // A private account never turns into a company here: only a Virksomhed sign-up (or an existing company) gets this step.
+  const user = await db().user.findUnique({ where: { id: ctx.user.id }, select: { signupAccountType: true } });
+  if (!ctx.session.activeOrganizationId && user?.signupAccountType === "PERSONAL") redirect("/start");
   // TODO(billing): SIZE_10_PLUS (volume tiers) and ENTERPRISE (over 25, kontakt os) have no Stripe price/flow yet — recorded only.
-  await saveCompany(db(), { userId: ctx.user.id, sessionId: ctx.session.id, activeOrganizationId: ctx.session.activeOrganizationId, name: parsed.data.name, band: parsed.data.band });
-  redirect("/kom-i-gang?trin=inviter");
+  await saveCompany(db(), { userId: ctx.user.id, sessionId: ctx.session.id, activeOrganizationId: ctx.session.activeOrganizationId, name: parsed.data.name, band: seats.band, seats: seats.seats });
+  redirect("/kom-i-gang?trin=vaerktoej");
+}
+
+const typeInput = z.object({ kind: onboardingKind });
+
+/**
+ * "Hvem skal bruge Mindforward?" for a signed-in user without an organization and without a choice (e.g. "Log ind"
+ * with a new email, or Google/Microsoft without a choice). Asks the name too when it is missing, so nobody ends up as
+ * a nameless account. The choice is stored on the user and decides the one organization they get.
+ */
+export async function saveAccountType(_prev: FormState | null, formData: FormData): Promise<FormState> {
+  const ctx = await requireUser();
+  const t = (await getT()).onboarding.account.errors;
+  const kind = typeInput.safeParse({ kind: formData.get("kind") });
+  if (!kind.success) return { error: t.chooseType };
+  const user = await db().user.findUniqueOrThrow({ where: { id: ctx.user.id }, select: { firstName: true, name: true } });
+  const hasName = Boolean(user.firstName?.trim() || user.name.trim());
+  const name = personNameInput.safeParse({ firstName: formData.get("firstName"), lastName: formData.get("lastName") });
+  if (!hasName && !name.success) return { error: t.name };
+  const type = accountTypeOf(kind.data.kind);
+  if (!type) return { error: t.chooseType };
+  const { redirectTo } = await startChosenAccount(db(), {
+    user: { id: ctx.user.id, name: user.name },
+    sessionId: ctx.session.id,
+    type,
+    ...(!hasName && name.success ? name.data : {}),
+  });
+  redirect(redirectTo);
+}
+
+/** Medarbejder: first and last name (an invited colleague who signed in with only an email). */
+export async function saveName(_prev: FormState | null, formData: FormData): Promise<FormState> {
+  const { owner } = await member();
+  const name = personNameInput.safeParse({ firstName: formData.get("firstName"), lastName: formData.get("lastName") });
+  if (!name.success) return { error: (await getT()).onboarding.account.errors.name };
+  await setUserName(db(), owner.userId, name.data);
+  redirect("/kom-i-gang?trin=tilgaengelighed");
 }
 
 async function teamAdmin() {
   const ctx = await requireActiveMembership(ADMIN_ROLES);
-  const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.membership.organizationId }, select: { type: true } });
+  const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.membership.organizationId }, select: { type: true, defaultTrackId: true } });
   if (org.type !== "BUSINESS") throw new OnboardingError("WRONG_ORG_TYPE");
-  return { ctx, scope: { organizationId: ctx.membership.organizationId, actorUserId: ctx.user.id } };
+  return { ctx, defaultTrackId: org.defaultTrackId, scope: { organizationId: ctx.membership.organizationId, actorUserId: ctx.user.id } };
 }
 
 /** "Send N invitationer": the existing invitation system (DPA + seat rules apply), role LEARNER. */
 export async function inviteTeam(_prev: FormState | null, formData: FormData): Promise<FormState> {
-  const { scope } = await teamAdmin();
+  const { scope, defaultTrackId } = await teamAdmin();
+  // Colleagues get the company's tool, so it is chosen first (Marco 2026-12-16).
+  if (!defaultTrackId) return { error: (await getT()).onboarding.account.toolFirst };
   const raw = z.string().max(20_000).catch("").parse(formData.get("emails") ?? "");
   const h = await headers();
   try {
@@ -91,7 +142,7 @@ export async function inviteTeam(_prev: FormState | null, formData: FormData): P
         const inv = await getAuth().api.createInvitation({ headers: h, body: { email, role, organizationId: scope.organizationId } });
         return { id: inv.id };
       },
-      { ...scope, raw, role: "LEARNER" },
+      { ...scope, raw, role: "LEARNER", trackId: defaultTrackId },
     );
   } catch (err) {
     const message = orgAdminErrorMessage(err);
@@ -104,7 +155,8 @@ export async function inviteTeam(_prev: FormState | null, formData: FormData): P
 
 /** "Lav et link": the org's join link (shown once; only its hash is stored). */
 export async function makeInviteLink(_prev: FormState | null): Promise<FormState> {
-  const { scope } = await teamAdmin();
+  const { scope, defaultTrackId } = await teamAdmin();
+  if (!defaultTrackId) return { error: (await getT()).onboarding.account.toolFirst };
   try {
     const token = await createJoinLink(db(), scope);
     return { ok: (await getT()).orgAdmin.link.created, detail: `${serverEnv().APP_URL}/deltag/${token}` };
@@ -119,7 +171,11 @@ const on = (formData: FormData, k: string) => formData.get(k) === "on";
 export async function saveAccessibility(_prev: FormState | null, formData: FormData): Promise<FormState> {
   const ctx = await requireUser();
   await savePreferences(db(), ctx.user.id, { largeText: on(formData, "largeText"), highContrast: on(formData, "highContrast"), dyslexia: on(formData, "dyslexia"), calm: on(formData, "calm") });
-  if (!ctx.session.activeOrganizationId) redirect("/kom-i-gang?trin=firma&type=virksomhed");
+  if (!ctx.session.activeOrganizationId) {
+    // No organization yet: only a Virksomhed sign-up continues to "Om jeres virksomhed"; anyone else goes via /start.
+    const user = await db().user.findUnique({ where: { id: ctx.user.id }, select: { signupAccountType: true } });
+    redirect(user?.signupAccountType === "BUSINESS" ? "/kom-i-gang?trin=firma" : "/start");
+  }
   const o = await loadOnboarding(db(), { userId: ctx.user.id, organizationId: ctx.session.activeOrganizationId });
   redirect(o.role === "privat" ? "/kom-i-gang?trin=medlemskab" : o.role === "virksomhed" ? "/kom-i-gang?trin=firma" : "/kom-i-gang?trin=job");
 }
@@ -153,7 +209,12 @@ export async function saveStart(_prev: FormState | null, formData: FormData): Pr
   const path = z.enum(START_PATHS).safeParse(formData.get("path"));
   if (!path.success) return { error: (await getT()).onboarding.start.errors.choose };
   await saveStartPath(db(), owner, path.data);
-  redirect("/kom-i-gang?trin=vaerktoej");
+  // The tool may already be known (a company's own choice, or the company's tool for an employee).
+  const o = await loadOnboarding(db(), owner);
+  const slug = o.trackKey ? slugOfTrack(o.trackKey) : null;
+  if (!slug) redirect("/kom-i-gang?trin=vaerktoej");
+  if (path.data === "PLACEMENT_TEST" && !o.hasPlacementForTrack) redirect(`/niveautest/${slug}?fra=kom-i-gang`);
+  redirect("/kom-i-gang?trin=laering");
 }
 
 /** Tool → TrackEnrollment. With "Tag niveautesten" the existing test for that track comes next. */
@@ -168,13 +229,26 @@ export async function saveTool(_prev: FormState | null, formData: FormData): Pro
     throw err;
   }
   const o = await loadOnboarding(db(), owner);
+  // A company chooses its tool before inviting colleagues and before the starting point.
+  if (o.role === "virksomhed" && !o.profile?.startPath) redirect("/kom-i-gang?trin=inviter");
   if (o.profile?.startPath === "PLACEMENT_TEST") redirect(`/niveautest/${slug}?fra=kom-i-gang`);
   redirect("/kom-i-gang?trin=laering");
 }
 
 /** "Gå til dashboardet" (Marco 2026-12-11): marks the onboarding done and opens the dashboard. */
 export async function finishOnboarding() {
-  const { owner } = await member();
+  const { owner, ctx } = await member();
   await completeOnboarding(db(), owner);
-  redirect("/hjem");
+  // Welcome mail (SERVICE), once per person ever (idempotency key per user). Sent after the response so the
+  // dashboard opens at once; a failed send is logged and retried the next time the onboarding is finished.
+  const locale = await getLocale();
+  after(async () => {
+    try {
+      await sendWelcomeEmail(db(), owner, { appUrl: serverEnv().APP_URL, locale });
+    } catch (err) {
+      logger.error("onboarding.welcome_email_failed", { err });
+    }
+  });
+  // An employee then sees the first-login data information once (docs/10 § 1.6), after their own onboarding.
+  redirect(ctx.membership.role === "LEARNER" && (await needsFirstLoginInfo(db(), owner.userId, owner.organizationId)) ? "/konto/data-info" : "/hjem");
 }

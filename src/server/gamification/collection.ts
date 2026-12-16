@@ -3,6 +3,7 @@ import "server-only";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { badgeRules } from "./badge-rules";
 import { levelProgress } from "./config";
+import { catalogText, SANDBOX_ONLY_BADGES } from "@/server/gamification/catalog";
 
 // The badge collection (spec 5.4): all active badges in catalogue order, unlocked or locked with a hint, progress where
 // it makes sense ("42 / 60 min") and the unlock date. Hidden badges stay a secret until they are unlocked.
@@ -19,13 +20,13 @@ export interface CollectionBadge {
 
 export async function getBadgeCollection(db: PrismaClient, userId: string): Promise<CollectionBadge[]> {
   const [badges, mine, progress] = await Promise.all([
-    db.badge.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
+    db.badge.findMany({ where: { active: true, id: { notIn: [...SANDBOX_ONLY_BADGES] } }, orderBy: { sortOrder: "asc" } }),
     db.userBadge.findMany({ where: { userId }, select: { badgeId: true, unlockedAt: true } }),
     db.badgeProgress.findMany({ where: { userId }, select: { badgeId: true, current: true, target: true } }),
   ]);
   const got = new Map(mine.map((m) => [m.badgeId, m.unlockedAt]));
   const prog = new Map(progress.map((p) => [p.badgeId, p]));
-  return badges.map((b) => {
+  return badges.map(catalogText).map((b) => {
     const unlockedAt = got.get(b.id) ?? null;
     const secret = b.hidden && !unlockedAt;
     const p = prog.get(b.id);

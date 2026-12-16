@@ -190,7 +190,7 @@ export const daPlacement = {
           {
             heading: "Hvem er dataansvarlig",
             body: [
-              "Mindforward drives af Esther Gruppen ApS, CVR [indsættes], [adresse indsættes]. Kontakt: [email indsættes].",
+              "Mindforward ApS, CVR [indsættes], [adresse indsættes]. Kontakt: [email indsættes].",
               "For virksomhedskunder behandler vi medarbejdernes data på vegne af virksomheden (vi er databehandler efter en databehandleraftale). For privatkunder, kontaktpersoner, niveautest og markedsføring er vi selv dataansvarlige.",
             ],
           },
@@ -281,7 +281,7 @@ export const daPlacement = {
         sections: [
           {
             heading: "Gælder for",
-            body: ["Betingelserne gælder for køb af Mindforward hos Esther Gruppen ApS, CVR [indsættes]. Der er særskilte afsnit for privatkunder og virksomheder."],
+            body: ["Betingelserne gælder for køb af Mindforward hos Mindforward ApS, CVR [indsættes]. Der er særskilte afsnit for privatkunder og virksomheder."],
           },
           {
             heading: "Privatkunder: pris og fornyelse",

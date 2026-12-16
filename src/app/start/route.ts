@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { AuthzError, requireUser } from "@/server/auth/authz";
 import { db } from "@/server/db";
 import { resolvePostLogin } from "@/server/orgs/post-login";
+import { chooseAccountType } from "@/server/orgs/service";
+import { accountTypeOf, isJoinPath } from "@/server/orgs/start";
 import { PLACEMENT_COOKIE } from "@/server/placement/tokens";
 
 // Post-login landing (callbackURL for SSO): choose or create the organization context.
@@ -10,6 +12,12 @@ import { PLACEMENT_COOKIE } from "@/server/placement/tokens";
 export async function GET(request: Request) {
   try {
     const ctx = await requireUser();
+    const url = new URL(request.url);
+    const next = url.searchParams.get("next");
+    // SSO from Opret konto carries the Privat/Virksomhed choice (?kind=). It is stored like the code flow does; it only
+    // ever applies to a brand-new account without organizations (chooseAccountType), never to an invitation/join link.
+    const chosen = accountTypeOf(url.searchParams.get("kind"));
+    if (chosen && !isJoinPath(next)) await chooseAccountType(db(), ctx.user.id, chosen);
     const placementToken = request.headers
       .get("cookie")
       ?.split(";")
@@ -20,7 +28,7 @@ export async function GET(request: Request) {
       user: ctx.user,
       sessionId: ctx.session.id,
       activeOrganizationId: ctx.session.activeOrganizationId,
-      next: new URL(request.url).searchParams.get("next"),
+      next,
       placementToken: placementToken ? decodeURIComponent(placementToken) : null,
     });
     const response = NextResponse.redirect(new URL(target, request.url));

@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { AuthzError, requireActiveMembership } from "@/server/auth/authz";
 import { db } from "@/server/db";
-import { findLesson, setTool } from "@/server/kurser/catalog";
+import { findLesson, kursus, setTool } from "@/server/kurser/catalog";
+import { learnerRetning, mayOpenKursus } from "@/server/kurser/retning";
 import { choiceItem, choicePrefix, choiceSlug, klikItem, klikPrefix, stepKey } from "@/lib/kurser-valg";
 import { bedoemSvar, type Bedoemmelse } from "@/server/kurser/bedoem";
 import { getLocale } from "@/server/i18n/locale";
@@ -51,7 +52,10 @@ export async function gradeAnswer(raw: unknown): Promise<Bedoemmelse | { ok: fal
   }
   const parsed = gradeInput.safeParse(raw);
   if (!parsed.success) return { ok: false, error: "INVALID" };
-  return bedoemSvar({ userId: ctx.user.id, organizationId: ctx.membership.organizationId }, parsed.data, (await getLocale()));
+  const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
+  // Only the learner's own tool course (and Forstå AI) can be answered (Marco 2026-12-15).
+  if (!(await mayOpenKursus(db(), owner, kursus(parsed.data.slug)?.tool ?? null))) return { ok: false, error: "UNAUTHORIZED" };
+  return bedoemSvar(owner, parsed.data, (await getLocale()), (await learnerRetning(db(), owner)).variant);
 }
 
 // KLIK SELV: an answer the learner picks (fx abonnement, Copilot-licens). Checked against the lesson on the server, and
@@ -75,6 +79,7 @@ export async function saveChoice(raw: unknown): Promise<{ ok: true } | { ok: fal
   const parsed = choiceInput.safeParse(raw);
   if (!parsed.success) return { ok: false, error: "INVALID" };
   const { slug, key, block, step, answer } = parsed.data;
+  if (!(await mayOpenKursus(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }, kursus(slug)?.tool ?? null))) return { ok: false, error: "UNAUTHORIZED" };
   const found = findLesson(slug, key);
   const b = found?.lesson.blocks[block];
   const s = b?.kind === "klik" ? b.steps[step] : undefined;
@@ -109,6 +114,7 @@ export async function saveKlikResult(raw: unknown): Promise<{ ok: true } | { ok:
   const parsed = klikInput.safeParse(raw);
   if (!parsed.success) return { ok: false, error: "INVALID" };
   const { slug, key, outcome, misses, secs } = parsed.data;
+  if (!(await mayOpenKursus(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId }, kursus(slug)?.tool ?? null))) return { ok: false, error: "UNAUTHORIZED" };
   const found = findLesson(slug, key);
   if (!found || !found.lesson.blocks.some((b) => b.kind === "klik")) return { ok: false, error: "INVALID" };
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };

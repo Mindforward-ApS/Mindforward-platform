@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import type { FormState } from "@/components/admin/action-form";
 
@@ -29,6 +30,8 @@ export async function acceptDataProcessingAgreement(_prev: FormState | null, for
   } catch (err) {
     return { error: orgAdminErrorMessage(err) ?? (await getT()).orgAdmin.errors.generic };
   }
+  // Came from the owner's onboarding (Inviter dit hold): straight back there to invite (FEJLLISTE 11).
+  if (formData.get("fra") === "kom-i-gang") redirect("/kom-i-gang?trin=inviter");
   refresh();
   return { ok: t.submit };
 }

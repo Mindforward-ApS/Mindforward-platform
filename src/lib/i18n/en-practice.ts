@@ -37,6 +37,8 @@ export const enPractice: Widen<typeof daPractice> = {
   login: {
     title: "Welcome back",
     lead: "Log in to continue your courses and see how far you've come.",
+    inviteTitle: "Log in with your work email",
+    inviteLead: "Enter your work email and we'll send a code. No account yet? We create it right away.",
     noAccount: "Don't have an account?",
     createAccount: "Create account",
     email: "Email",
@@ -87,6 +89,8 @@ export const enPractice: Widen<typeof daPractice> = {
       seats: "Number of licenses",
       discount: "−{pct}%",
       fullPrice: "Full price",
+      licences: "licenses",
+      freeNote: "Free while we are testing. The number sets how many you can invite.",
       over: "Over {n}",
       contactUs: "Contact us",
       overNote: "For more than {n} licenses, we'll work out a solution with you. We'll be in touch.",

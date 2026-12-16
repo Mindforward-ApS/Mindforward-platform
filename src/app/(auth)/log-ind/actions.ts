@@ -1,8 +1,10 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
+import { configuredSsoProviders } from "@/server/auth/sso";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { onboardingKind, type OnboardingKind } from "@/lib/config/onboarding";
 import { serverEnv } from "@/lib/env";
 import { safeNextPath } from "@/lib/safe-next";
 import { getAuth } from "@/server/auth/better-auth";
@@ -21,8 +23,13 @@ const nextPath = z
   .transform((v) => safeNextPath(v) ?? undefined)
   .catch(undefined);
 
-function callbackFor(next: string | undefined): string {
-  return next ? `/start?next=${encodeURIComponent(next)}` : "/start";
+/** SSO comes back to /start; the Privat/Virksomhed choice from Opret konto rides along (?kind=), like the code flow. */
+function callbackFor(next: string | undefined, kind?: OnboardingKind): string {
+  const q = new URLSearchParams();
+  if (kind) q.set("kind", kind);
+  if (next) q.set("next", next);
+  const qs = q.toString();
+  return qs ? `/start?${qs}` : "/start";
 }
 
 const loginInput = z.object({ email: z.email().max(254), next: nextPath });
@@ -52,10 +59,10 @@ export async function requestLoginCode(formData: FormData) {
   redirect("/tjek-mail");
 }
 
-const providerInput = z.object({ provider: z.enum(["microsoft", "google"]), next: nextPath });
+const providerInput = z.object({ provider: z.enum(["microsoft", "google"]), next: nextPath, kind: onboardingKind.optional().catch(undefined) });
 
 export async function signInWithProvider(formData: FormData) {
-  const parsed = providerInput.safeParse({ provider: formData.get("provider"), next: formData.get("next") ?? undefined });
+  const parsed = providerInput.safeParse({ provider: formData.get("provider"), next: formData.get("next") ?? undefined, kind: formData.get("kind") ?? undefined });
   if (!parsed.success) redirect("/log-ind?fejl=generel");
   // Preview only (Marco 2026-12-11): Microsoft and Google go straight in as the demo user, so the whole way from the
   // sign-in page to the dashboard can be clicked through locally. Same two locks as /api/dev/adgang.
@@ -65,9 +72,11 @@ export async function signInWithProvider(formData: FormData) {
     // From Opret konto the preview walks through the onboarding; from Log ind straight to the dashboard.
     redirect(formData.get("fra") === "opret" ? "/kom-i-gang?trin=tilgaengelighed" : (parsed.data.next ?? "/hjem"));
   }
+  // A provider without client id/secret is never offered; a stale form gets the friendly error, not a crash.
+  if (!configuredSsoProviders().includes(parsed.data.provider)) redirect("/log-ind?fejl=udbyder");
   let url: string | undefined;
   try {
-    const res = await getAuth().api.signInSocial({ body: { provider: parsed.data.provider, callbackURL: callbackFor(parsed.data.next) }, headers: await headers() });
+    const res = await getAuth().api.signInSocial({ body: { provider: parsed.data.provider, callbackURL: callbackFor(parsed.data.next, parsed.data.kind) }, headers: await headers() });
     url = res.url;
   } catch (err) {
     logger.warn("auth.social_unavailable", { provider: parsed.data.provider, err });

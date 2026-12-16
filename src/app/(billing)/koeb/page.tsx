@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { BuyForm } from "@/components/billing/buy-form";
 import { CheckoutRow, PlanChoice } from "@/components/billing/checkout-parts";
@@ -8,6 +9,7 @@ import { Notice } from "@/components/ui/primitives";
 import { format } from "@/lib/i18n";
 import { requireActiveMembership } from "@/server/auth/authz";
 import { guardPage } from "@/server/auth/page-guard";
+import { billingEnabled } from "@/server/billing/enabled";
 import { checkoutConsent } from "@/server/billing/consent-text";
 import { currentSubscription } from "@/server/billing/entitlements";
 import { describePrice, loadDisplayPlan } from "@/server/billing/plans";
@@ -31,6 +33,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ fejl?: string
   const m = (await getT()).billing;
   const t = m.checkout;
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/koeb");
+  // Billing is off while testers have free access (BILLING_ENABLED, Marco 2026-12-16).
+  if (!billingEnabled()) redirect("/hjem");
   const sp = await searchParams;
   const org = await db().organization.findUniqueOrThrow({ where: { id: ctx.membership.organizationId }, select: { type: true } });
   if (org.type !== "PERSONAL" || ctx.membership.role !== "OWNER") return <div className="max-w-[640px]"><Notice>{t.notPersonal}</Notice></div>;

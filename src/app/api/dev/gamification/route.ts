@@ -5,14 +5,13 @@ import { previewAccessAllowed } from "@/server/auth/preview-access";
 import { db } from "@/server/db";
 import { recordEvent } from "@/server/gamification/engine";
 import { prismaStore } from "@/server/gamification/store";
-import { missionOf, moduleProgress } from "@/server/lessonflow/service";
-import { Prisma } from "@/generated/prisma/client";
+import { isKursusSlug } from "@/server/kurser/catalog";
 
 // Preview-only test switches for gamification v1 (404 unless PREVIEW_AUTO_LOGIN=1 outside production, like
 // /api/dev/adgang). For the signed-in demo user only:
 //   ?nulstil=1                → removes this user's XP, badges, events, mission check-ins, review questions and settings
-//   ?forloeb=claude           → records "course completed" (shows the Superbruger: Claude full scene)
-//   ?gentagelse=nu            → makes this user's review questions due now
+//   ?forloeb=claude           → records "course completed" for a new course (shows the Superbruger: Claude full scene)
+// (The review question went with the old Greb courses, Marco 2026-12-16; nothing here reads them.)
 //   ?til=/path                → where to go afterwards (default /hjem)
 export async function GET(request: Request) {
   await connection();
@@ -33,20 +32,8 @@ export async function GET(request: Request) {
     ]);
   }
   const course = q.get("forloeb");
-  if (course && /^[a-z]+$/.test(course)) {
-    const c = await d.course.findUnique({ where: { slug: course }, select: { id: true } });
-    if (c) await recordEvent(prismaStore(d), who, "COURSE_COMPLETED", { courseId: c.id, courseSlug: course, test: true }, `course:${c.id}`);
-  }
-  if (q.get("gentagelse") === "nu") {
-    // Make sure every completed module with review questions has one, then make them due now.
-    const mods = await d.courseModule.findMany({ where: { status: "READY", mission: { not: Prisma.DbNull } }, select: { id: true, mission: true } });
-    for (const m of mods) {
-      const pick = missionOf(m.mission)?.reviewQuestionIds[0];
-      if (pick && (await moduleProgress(d, who, m.id)).completed) {
-        await d.reviewPrompt.upsert({ where: { userId_organizationId_moduleId: { ...who, moduleId: m.id } }, create: { ...who, moduleId: m.id, questionKey: pick, dueAt: new Date() }, update: {} });
-      }
-    }
-    await d.reviewPrompt.updateMany({ where: { ...who, answeredAt: null }, data: { dueAt: new Date() } });
+  if (course && isKursusSlug(course)) {
+    await recordEvent(prismaStore(d), who, "COURSE_COMPLETED", { courseSlug: course, test: true }, `course:${course}`);
   }
   const til = q.get("til");
   const path = til && /^\/(?![\/\\])/.test(til) ? til : "/hjem";

@@ -11,7 +11,7 @@ export const enPlatform: Widen<typeof daPlatform> = {
     sandbox: "Practice environment",
     achievements: "Achievements",
     community: "Community",
-    miwa: "Ask Miwa",
+    miwa: "Ask Sofia",
     team: "My team",
     company: "Company",
     settings: "Settings",

@@ -1,19 +1,23 @@
 import "server-only";
 import type { Help, KlikBlock, ProevBlock, QuizQuestion, SeBlock } from "@/lib/schemas/kurser";
-import { licenceOf, savedChoices, stepKey, type Licence } from "@/lib/kurser-valg";
+import { licenceOf, savedChoices, savedKlik, stepKey, type Licence } from "@/lib/kurser-valg";
 import { planLine } from "./plan-line";
 import type { Locale } from "@/lib/i18n";
-import { chosenTool, findLesson, lessonVideoFor, personal, ROLE_VARIANT, TOOL_NAME, type Tool } from "./catalog";
+import { chosenTool, findLesson, lessonVideoFor, personal, TOOL_NAME, type Tool, type Who } from "./catalog";
+import { isRealVariant } from "@/lib/kurser-retning";
+import { learnerRetning } from "./retning";
 
-// Én lektion klar til visning: Sofias tekster og opgaverne er udfyldt for brugeren ({fornavn}, {rolle}), og
-// eksemplet er rollevarianten, når brugeren har en af rollerne (salg, økonomi). Pladsholdere fra kontekstindsamlingen
-// ({opgave_1} m.fl.) findes ikke endnu, så egen opgave bruger fallback-teksten.
+// Én lektion klar til visning: Sofias tekster og opgaverne er udfyldt for brugeren ({fornavn}, {rolle} fra stillingen
+// i onboardingen), og eksemplet er rollevarianten for brugerens stilling (salg, marketing, økonomi; mapping i
+// src/lib/kurser-retning.ts). Onboardingen spørger ikke om typiske opgaver endnu, så tekster med {opgave_1} m.fl.
+// bruger fallback-teksten (med Sofias hilsen med fornavn).
 
-export type ViewProev = Omit<ProevBlock, "tasks"> & { tasks: { own: string; example: string; exampleIsRole: boolean } };
+export type ViewProev = Omit<ProevBlock, "tasks"> & { tasks: { own: string; example: string; exampleIsRole: boolean; start: "own" | "example" } };
 export type ViewBlock = SeBlock | ViewProev | KlikBlock;
 
 /** Where learners do KLIK SELV (Marco 2026-12-14: in their own tool, no sandbox). */
-export const TOOL_SITE: Record<Tool, string> = { chatgpt: "https://chatgpt.com", claude: "https://claude.ai", copilot: "https://m365.cloud.microsoft" };
+export { TOOL_SITE } from "@/lib/kurser-retning";
+import { TOOL_SITE } from "@/lib/kurser-retning";
 
 /** The Copilot licence answer lives in lesson 1.2, in the step that offers "Med licens". */
 const LICENCE_LESSON = { slug: "copilot", key: "1-2" };
@@ -40,7 +44,6 @@ export interface LektionView {
   outro: string;
   quiz: QuizQuestion[];
   next: { href: string; title: string; minutes: number } | null;
-  sandboxHref: string;
   /** Explainer video for Lær, when one has been made (public/video/kurser/<kursus>-<lektion>.mp4). */
   video: string | null;
   /** English UI with the Danish video (no <id>.en.mp4 yet): the lesson says "Video in Danish". */
@@ -49,6 +52,8 @@ export interface LektionView {
   tool: { name: string; url: string };
   /** Answers already picked in this lesson's KLIK SELV (step key → answer slug). */
   choices: Record<string, string>;
+  /** The click simulation's saved result, so it stays done after leaving the lesson (FEJLLISTE 23). */
+  klikResult: ReturnType<typeof savedKlik>;
   /** Copilot: what Sofia says without the licence, and the learner's licence answer from lesson 1.2. */
   noLicence: { text: string; licence: Licence } | null;
 }
@@ -56,7 +61,7 @@ export interface LektionView {
 export async function lektionView(
   dbClient: Parameters<typeof chosenTool>[0],
   owner: { userId: string; organizationId: string },
-  who: { firstName: string; jobRole: string | null },
+  who: Who,
   slug: string,
   key: string,
   /** The learner's progress items (finished lessons and saved answers). */
@@ -69,7 +74,9 @@ export async function lektionView(
   if (found.lesson.blocks.length === 0 || found.lesson.pending) return null;
   const { kursus: k, module: m, lesson: l } = found;
   const tool: Tool = k.tool ?? (await chosenTool(dbClient, owner)) ?? "chatgpt";
-  const variant = who.jobRole ? ROLE_VARIANT[who.jobRole] : undefined;
+  const r = await learnerRetning(dbClient, owner);
+  const variant = r.variant;
+  who = { ...who, jobRole: who.jobRole ?? r.jobRole, grundrolle: who.grundrolle ?? r.grundrolle };
   return {
     id: l.id,
     course: { slug: k.slug, title: k.tool ? TOOL_NAME[k.tool] : k.title, href: `/forloeb/${k.slug}` },
@@ -84,24 +91,28 @@ export async function lektionView(
       if (b.kind !== "proev") return b;
       const role = variant ? b.tasks.roles[variant] : null;
       // "Samme materiale …" i en rollevariant betyder, at eksemplet ikke ændres.
-      const useRole = role && !/^(Samme materiale|Same material)/i.test(role);
+      const useRole = isRealVariant(role);
+      const own = personal(b.tasks.own, b.tasks.ownFallback, who, locale) || b.tasks.example;
+      // The learner's own task could not be filled in (no {opgave_N} from the onboarding yet): start on the role variant.
+      const ownIsGeneric = own === (personal(b.tasks.ownFallback, b.tasks.ownFallback, who, locale) || b.tasks.example);
       return {
         ...b,
         tasks: {
-          own: personal(b.tasks.own, b.tasks.ownFallback, who, locale) || b.tasks.example,
+          own,
           example: useRole ? role : b.tasks.example,
-          exampleIsRole: Boolean(useRole),
+          exampleIsRole: useRole,
+          start: useRole && ownIsGeneric ? "example" : "own",
         },
       };
     }),
     outro: l.outro,
     quiz: l.quiz,
     next: found.next ? { href: `/forloeb/${k.slug}/${found.next.key}`, title: found.next.title, minutes: found.next.minutes } : null,
-    sandboxHref: `/sandkasse/${tool}`,
     video: video.src,
     videoInDanish: video.inDanish,
     tool: { name: TOOL_NAME[tool], url: TOOL_SITE[tool] },
     choices: savedChoices(l.id, items),
+    klikResult: savedKlik(l.id, items),
     noLicence: l.noLicence ? { text: l.noLicence, licence: licenceFrom(items) } : null,
   };
 }

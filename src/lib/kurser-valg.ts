@@ -49,3 +49,12 @@ export const klikPrefix = (lessonId: string) => `klik:${lessonId}.`;
 export const KLIK_ITEM = /^klik:[a-z0-9-]{1,40}\.(selv|hint|loesning)\.\d{1,2}(-\d{1,2}){0,39}\.t\d{1,5}$/;
 export const klikItem = (lessonId: string, outcome: KlikOutcome, misses: readonly number[], secs: number) =>
   `${klikPrefix(lessonId)}${outcome}.${(misses.length ? misses : [0]).map((m) => Math.max(0, Math.min(99, Math.round(m)))).join("-")}.t${Math.max(0, Math.min(99999, Math.round(secs)))}`;
+
+/** The saved click-simulation result of a lesson, read back from its item (null when there is none), so a learner who
+ *  leaves the lesson keeps Prøv done (FEJLLISTE 23). */
+export function savedKlik(lessonId: string, items: readonly string[]): { outcome: KlikOutcome; misses: number[]; secs: number } | null {
+  const item = [...items].reverse().find((i) => i.startsWith(klikPrefix(lessonId)) && KLIK_ITEM.test(i));
+  if (!item) return null;
+  const [outcome, misses, t] = item.slice(klikPrefix(lessonId).length).split(".") as [KlikOutcome, string, string];
+  return { outcome, misses: misses.split("-").map(Number), secs: Number(t.slice(1)) };
+}

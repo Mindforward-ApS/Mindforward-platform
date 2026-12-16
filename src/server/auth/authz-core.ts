@@ -9,6 +9,8 @@ export class AuthzError extends Error {
   constructor(
     public readonly status: 401 | 403,
     public readonly code: AuthzCode,
+    /** Why a FORBIDDEN happened, when a page can do better than an error (no organization yet → /start). */
+    public readonly detail?: "NO_ACTIVE_ORG",
   ) {
     super(code);
     this.name = "AuthzError";

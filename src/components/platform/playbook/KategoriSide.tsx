@@ -2,13 +2,14 @@
 
 // One Playbook category on its own page (/playbook/<slug>, Marco 2026-12-06): back link, the category heading, and every
 // item of that kind in its own white box with all its content: the prompt to copy, the steps, the tip, and the action
-// (Kopiér prompt, Prøv i øvemiljøet, or open the source on GitHub/YouTube/the web). Only your job title by default.
+// (Kopiér prompt, Prøv i <dit værktøj> (no Øvemiljø since Marco 14/12), or open the source on GitHub/YouTube/the web). Only your job title by default.
 import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowSquareOutIcon, CheckIcon, CopyIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon, ArrowSquareOutIcon, CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
 import { format } from "@/lib/i18n";
+import { toolSiteByName } from "@/lib/kurser-retning";
 import { CATEGORIES, categoryText } from "./data";
 import { Tabs } from "./parts";
 import type { PbItem, PbJob } from "./types";
@@ -45,7 +46,7 @@ function ItemBox({ x, tool }: { x: PbItem; tool: string | null }) {
         {x.prompt && <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#141416]/20 px-4 text-[13.5px] font-semibold hover:bg-[#f7f7f8]">{copied ? <CheckIcon size={15} weight="bold" className="text-heading" /> : <CopyIcon size={15} />}{copied ? all.common.copied : t.copyPrompt}</button>}
         {x.url
           ? <a href={x.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: INK }}>{openLabel}<ArrowSquareOutIcon size={14} weight="bold" /></a>
-          : <Link href="/sandkasse" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: INK }}>{t.tryIt}<ArrowRightIcon size={14} weight="bold" /></Link>}
+          : toolSiteByName(tool) && <a href={toolSiteByName(tool)!} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-[8px] px-5 text-[13.5px] font-semibold text-pf-white transition hover:brightness-105" style={{ background: INK }}>{format(t.tryIt, { tool: tool! })}<ArrowSquareOutIcon size={14} weight="bold" /></a>}
       </div>
     </article>
   );

@@ -34,7 +34,7 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
     <div className="flex flex-col gap-4 text-heading pt-2 lg:-mb-6 lg:-ml-3 lg:h-[calc(100svh-72px-0.5rem)]">
       <header className="flex shrink-0 flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <Link href="/forloeb" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-heading/60 hover:text-heading">
+          <Link href="/forloeb" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-heading/60 hover:text-heading max-lg:min-h-11 max-lg:text-[14px]">
             <ArrowLeftIcon size={13} weight="bold" /> {tc.back}
           </Link>
           <h1 className="mt-1 text-[26px] leading-tight font-semibold tracking-[-0.02em]">{k.title}</h1>
@@ -49,7 +49,7 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
             </span>
             <span className="shrink-0 text-[13px] font-semibold tabular-nums">{format(tc.percentDone, { p })}</span>
             {next && (
-              <Link href={next.href} className="inline-flex h-9 shrink-0 items-center rounded-[10px] px-4 text-[13px] font-semibold text-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>
+              <Link href={next.href} className="inline-flex h-9 max-lg:h-11 shrink-0 items-center rounded-[10px] px-4 text-[13px] max-lg:text-[14px] font-semibold text-white" style={{ background: "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)" }}>
                 {next.label}
               </Link>
             )}
@@ -59,20 +59,20 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
         )}
       </header>
 
-      <ol className="grid min-h-0 flex-1 content-start gap-3 overflow-y-auto pb-2 [scrollbar-width:none] lg:grid-cols-2">
+      <ol className="grid min-h-0 flex-1 content-start gap-3 overflow-y-auto pb-2 [scrollbar-width:none] max-lg:grid-cols-1 lg:grid-cols-2">
         {k.modules.map((m) => {
           const gate = gateOf(m.level);
           const exam = k.tool ? exams.find((e) => e.lastModule === m.nr) : undefined;
           return (
           <li key={m.nr} id={`modul-${m.nr}`} className="rounded-[10px] border border-[#e6e6e9] bg-pf-white p-3">
             <div className="flex items-center gap-4">
-              <ModulFelt kursus={k.title} tool={k.tool} colorTool={colorTool} nr={m.nr} muted={!m.lessons.some((l) => l.ready)} className="aspect-[16/9] w-[132px] shrink-0 rounded-[10px]" />
+              <ModulFelt kursus={k.title} tool={k.tool} colorTool={colorTool} nr={m.nr} muted={!m.lessons.some((l) => l.ready)} className="aspect-[16/9] w-[132px] max-lg:w-[104px] shrink-0 rounded-[10px]" />
               <div className="min-w-0">
                 <span className="block text-[12px] font-semibold text-heading/55">
                   {format(tc.moduleLevel, { nr: m.nr, level: m.level })}
                 </span>
                 <h2 className="text-[17px] leading-tight font-semibold">{m.title}</h2>
-                <p className="mt-0.5 text-[13px] text-heading/65">{m.subtitle}</p>
+                <p className="mt-0.5 text-[13px] max-lg:text-[14px] text-heading/65">{m.subtitle}</p>
               </div>
             </div>
             {gate && m.lessons.some((l) => l.ready) && (
@@ -97,7 +97,7 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
                   <>
                     <span className={`grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-semibold ${isDone ? "bg-[#e8f6ee] text-[#2f7a4f]" : "bg-[#f4f4f6] text-heading/70"}`}>{isDone ? <CheckIcon size={13} weight="bold" /> : l.nr}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-semibold">{l.title}</span>
+                      <span className="block truncate text-[14px] font-semibold max-lg:whitespace-normal">{l.title}</span>
                       {!l.ready && <span className="block truncate text-[12.5px] text-heading/55">{l.goal}</span>}
                     </span>
                     {l.optional && <span className="shrink-0 rounded-full bg-[#141416]/[0.06] px-2 py-0.5 text-[11.5px] font-semibold text-heading/70">{tc.optional}</span>}
@@ -113,7 +113,7 @@ export function KursusNy({ k, colorTool = null, exams = [], maxOpen = 4 }: { k: 
                 return (
                   <li key={l.id}>
                     {l.ready && !gate ? (
-                      <Link href={`/forloeb/${k.slug}/${l.key}`} className="flex items-center gap-3 rounded-[10px] px-1.5 py-2 hover:bg-[#f7f7f8]">
+                      <Link href={`/forloeb/${k.slug}/${l.key}`} className="flex items-center gap-3 rounded-[10px] px-1.5 py-2 hover:bg-[#f7f7f8] max-lg:min-h-12">
                         {row}
                       </Link>
                     ) : (
@@ -154,7 +154,7 @@ function ExamRow({ slug, e, exams, done, maxOpen }: { slug: string; e: ExamMeta;
               : tc.examSoon;
   const row = (
     <>
-      <span className="relative aspect-video w-[112px] shrink-0 overflow-hidden rounded-lg bg-[#f4f4f6]">
+      <span className="relative aspect-video w-[112px] max-lg:w-[88px] shrink-0 overflow-hidden rounded-lg bg-[#f4f4f6]">
         {/* eslint-disable-next-line @next/next/no-img-element -- small static image from /public */}
         <img src={`/img/eksamen/${slug}-${e.level}${locale === "en" ? ".en" : ""}.jpg`} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />
         <span className={`absolute right-1 bottom-1 grid size-6 place-items-center rounded-full shadow-sm ${status === "passed" ? "bg-[#e8f6ee] text-[#2f7a4f]" : "bg-white text-heading/75"}`}>
@@ -162,8 +162,8 @@ function ExamRow({ slug, e, exams, done, maxOpen }: { slug: string; e: ExamMeta;
         </span>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14px] font-semibold">{format(tc.examTitle, { level: e.level, name: e.name })}</span>
-        <span className="block truncate text-[12.5px] text-heading/55">{sub}</span>
+        <span className="block truncate text-[14px] font-semibold max-lg:whitespace-normal">{format(tc.examTitle, { level: e.level, name: e.name })}</span>
+        <span className="block truncate text-[12.5px] text-heading/55 max-lg:whitespace-normal max-lg:text-[13.5px]">{sub}</span>
       </span>
       {status === "ready" || status === "passed" ? (
         <span className="inline-flex shrink-0 items-center gap-1 text-[12.5px] text-heading/55">

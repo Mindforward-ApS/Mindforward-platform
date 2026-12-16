@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { configuredSsoProviders } from "@/server/auth/sso";
 import { Suspense } from "react";
 import { SignupForm } from "@/components/onboarding/forms";
 import { OnboardingFrame } from "@/components/onboarding/frame";
@@ -28,6 +29,8 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
 
   // One sign-up screen (Marco 2026-12-11): the Virksomhed/Privat switch is in the form, Google and Microsoft below.
   const role = kind ?? "virksomhed";
+  // Only providers that are set up (Marco 2026-12-16); none → no SSO block at all.
+  const providers = configuredSsoProviders();
   return (
     <OnboardingFrame
       kind={kind}
@@ -41,11 +44,12 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         kind={kind}
         next={next}
         action={requestSignupCode}
-        sso={
-          <form action={signInWithProvider} className="grid gap-[clamp(8px,1.4vh,14px)]">
+        ssoFormId="opret-sso"
+        sso={providers.length > 0 &&
+          <form id="opret-sso" action={signInWithProvider} className="grid gap-[clamp(8px,1.4vh,14px)]">
             {next && <input type="hidden" name="next" value={next} />}
             <input type="hidden" name="fra" value="opret" />
-            {(["google", "microsoft"] as const).map((b) => (
+            {providers.map((b) => (
               <button key={b} type="submit" name="provider" value={b} className="flex h-[clamp(40px,5.6vh,48px)] w-full items-center justify-center gap-3 rounded-[8px] border border-web-line-strong bg-web-white text-[0.9375rem] font-medium text-web-ink transition hover:border-web-stage-muted/60">
                 {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
                 <img src={`/brands/${b}.svg`} alt="" width={20} height={20} />

@@ -27,6 +27,7 @@ const marketingSamples = {
 const sampleVars = {
   "login-code": { code: "123456", expiresMin: 15 },
   invitation: { url: "https://greb.example/invitation/inv_1", organizationName: "Nordisk Test A/S", inviterName: "Mette" },
+  welcome: { url: "https://greb.example/forloeb/chatgpt/1-1", firstName: "Sofie", toolName: "ChatGPT", courseName: "ChatGPT", lessonTitle: "Din første samtale", lessonMinutes: 8 },
   "order-confirmation": {
     url: "https://greb.example/konto/abonnement",
     withdrawUrl: "https://greb.example/fortryd-aftale",
@@ -83,10 +84,51 @@ describe("email templates", () => {
     });
   }
 
-  it("login-code: the code is in the mail but never in the stored subject", async () => {
+  it("login-code: the code is in the sent subject (inbox preview) but never in the stored subject", async () => {
     const out = await renderTemplate("login-code", { code: "482913", expiresMin: 15 });
     expect(out.text).toContain("482913");
-    expect(out.subject).not.toContain("482913");
+    expect(out.subject).toBe("Din kode til Mindforward: 482913");
+    expect(out.storedSubject).toBe("Din kode til Mindforward");
+    expect(out.text).toContain("Koden virker i 15 minutter");
+    expect(out.text).toContain("Hvis det ikke var dig, kan du ignorere mailen.");
+  });
+
+  it("login-code, invitation and welcome render in English for an English recipient", async () => {
+    const code = await renderTemplate("login-code", { code: "482913", expiresMin: 10 }, { locale: "en" });
+    expect(code.subject).toBe("Your Mindforward code: 482913");
+    expect(code.storedSubject).not.toContain("482913");
+    expect(code.text).toContain("The code works for 10 minutes");
+    expect(code.html).toContain('lang="en"');
+    const inv = await renderTemplate("invitation", sampleVars.invitation, { locale: "en" });
+    expect(inv.subject).toBe("Mette has invited you to Nordisk Test A/S on Mindforward");
+    expect(inv.text).toContain("See the invitation");
+    const welcome = await renderTemplate("welcome", sampleVars.welcome, { locale: "en" });
+    expect(welcome.subject).toBe("Welcome to Mindforward, Sofie");
+    expect(welcome.text).toContain("Start first lesson");
+  });
+
+  it("welcome: names the tool, the first lesson and one button; no name falls back gracefully", async () => {
+    const out = await renderTemplate("welcome", sampleVars.welcome);
+    expect(out.subject).toBe("Velkommen til Mindforward, Sofie");
+    expect(out.text).toContain("du er sat op til at lære ChatGPT");
+    expect(out.text).toContain("Din første samtale");
+    expect(out.text).toContain("Sofia");
+    expect(out.text).toContain("10 minutter");
+    expect(out.html.match(/Start første lektion/g)).toHaveLength(1);
+    const anon = await renderTemplate("welcome", { ...sampleVars.welcome, firstName: null, toolName: null, lessonTitle: null, lessonMinutes: null });
+    expect(anon.subject).toBe("Velkommen til Mindforward");
+    expect(anon.text).not.toContain("null");
+  });
+
+  it("redesigned mails: no exclamation marks and no emoji in Danish or English", async () => {
+    for (const locale of ["da", "en"] as const) {
+      for (const key of ["login-code", "invitation", "welcome"] as const) {
+        const out = await renderTemplate(key, sampleVars[key], { locale });
+        const copy = `${out.subject}\n${out.text}`;
+        expect(copy).not.toContain("!");
+        expect(copy).not.toMatch(/\p{Extended_Pictographic}/u);
+      }
+    }
   });
 
   it("escapes HTML in variables", async () => {

@@ -1,6 +1,6 @@
 "use client";
 
-// Hjælpecenter (Marco 2026-11-30, his own design): a brown banner with search, quick chips and Miwa; then popular guides,
+// Hjælpecenter (Marco 2026-11-30, his own design): a brown banner with search, quick chips and Sofia; then popular guides,
 // frequent questions and a right column with support and status. No topic tiles and no links to the old help articles
 // (Marco 2026-12-11): every link goes to the real page in the platform. The search filters guides and questions.
 import Image from "next/image";
@@ -21,19 +21,21 @@ const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 // Support mail (Marco 2026-12-11). The only Mindforward address in the project so far; change it here.
 const SUPPORT_MAIL = "hej@mindforward.dk";
 // Texts (title, subtitle, search words) live in t.pages.help.guides / .faq, in the same order as these.
-// The last chip (Abonnement) is the subscription one.
+// The last chip (Abonnement) is the subscription one. The guides are links to the real pages, not videos, so they carry
+// no play time (FEJLLISTE 69).
 const BILLING_CHIP = 4;
 const GUIDES = [
-  { img: "/img/guides/kom-i-gang.webp", dur: "3:24", href: "/hjem?tur=1" },
-  { img: "/img/guides/gennemfoer-forloeb.webp", dur: "5:10", href: "/forloeb" },
-  { img: "/img/guides/team.webp", dur: "4:32", href: "/konto?fane=teams" },
-  { img: "miwa", dur: "6:08", href: "", miwa: true },
+  { img: "/img/guides/kom-i-gang.webp", href: "/hjem?tur=1" },
+  { img: "/img/guides/gennemfoer-forloeb.webp", href: "/forloeb" },
+  { img: "/img/guides/team.webp", href: "/konto?fane=teams" },
+  { img: "sofia", href: "", sofia: true },
 ];
+// No Øvemiljø any more (Marco 14/12): the fourth question is about where you practise, and points to Playbook.
 const FAQ: { href?: string; billing?: boolean }[] = [
   { href: "/konto" },
   { href: "/forloeb" },
   {},
-  { href: "/sandkasse" },
+  { href: "/playbook" },
   { href: "/konto?fane=abonnement", billing: true },
   { href: "/hold" },
 ];
@@ -71,7 +73,8 @@ function Head({ t, more, onMore }: { t: string; more?: string; onMore?: () => vo
   );
 }
 
-export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArticleLite[]; initialQuery: string; employee?: boolean }) {
+/** `billing`: buying and subscriptions are switched on (BILLING_ENABLED); off while testers have free access. */
+export function Hjaelp({ initialQuery, employee = false, billing = false }: { articles?: HelpArticleLite[]; initialQuery: string; employee?: boolean; billing?: boolean }) {
   const [query, setQuery] = useState(initialQuery);
   const [open, setOpen] = useState<number | null>(null);
   const [mail, setMail] = useState(false);
@@ -86,9 +89,10 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
   const q = query.trim();
   const allGuides = GUIDES.map((g, i) => ({ ...g, ...th.guides[i] }));
   const guides = q ? allGuides.filter((g) => hit(q, g.t, g.s, g.k)) : allGuides;
-  // Employees in a company never see subscription help (Marco 2026-12-10).
-  const faq = FAQ.map((f, i) => ({ ...f, ...th.faq[i], i })).filter((f) => !(employee && f.billing) && (!q || hit(q, f.q, f.a, f.k)));
-  const chips = employee ? th.chips.filter((_, i) => i !== BILLING_CHIP) : th.chips;
+  // Employees in a company never see subscription help (Marco 2026-12-10), and nobody does while billing is off.
+  const noBilling = employee || !billing;
+  const faq = FAQ.map((f, i) => ({ ...f, ...th.faq[i], i })).filter((f) => !(noBilling && f.billing) && (!q || hit(q, f.q, f.a, f.k)));
+  const chips = noBilling ? th.chips.filter((_, i) => i !== BILLING_CHIP) : th.chips;
 
   function search(v: string) {
     setQuery(v);
@@ -118,7 +122,7 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
             })}
           </div>
         </div>
-        <Image src="/img/chat-robot.webp" alt="Miwa" width={256} height={256} priority className="absolute top-1/2 right-[5%] h-[150px] w-auto -translate-y-1/2 drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
+        <Image src="/img/sofia-avatar.webp" alt="Sofia" width={192} height={192} priority className="absolute top-1/2 right-[3%] size-24 -translate-y-1/2 rounded-full object-cover ring-4 ring-pf-white/15 drop-shadow-[0_18px_30px_rgba(0,0,0,.45)]" />
       </section>
 
       {/* Guides, questions, support */}
@@ -131,12 +135,11 @@ export function Hjaelp({ initialQuery, employee = false }: { articles?: HelpArti
             <ul className="flex flex-1 flex-col">
               {guides.map((g) => (
                 <li key={g.t} className="flex min-h-[64px] flex-1 border-t border-[#f0f0f2] first:border-0">
-                  <Link href={g.miwa ? "/hjaelp" : g.href} onClick={g.miwa ? (e) => { e.preventDefault(); window.dispatchEvent(new Event("mf-miwa")); } : undefined} className="group flex min-w-0 flex-1 items-center gap-3 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
-                    <span className="relative h-[56px] w-[96px] shrink-0 overflow-hidden rounded-[10px]" style={g.img === "miwa" ? { background: BROWN } : undefined}>
-                      {g.img === "miwa"
-                        ? <Image src="/img/chat-robot.webp" alt="" width={128} height={128} className="absolute top-1/2 left-1/2 h-[52px] w-auto -translate-x-1/2 -translate-y-1/2" />
+                  <Link href={g.sofia ? "/hjaelp" : g.href} onClick={g.sofia ? (e) => { e.preventDefault(); window.dispatchEvent(new Event("mf-miwa")); } : undefined} className="group flex min-w-0 flex-1 items-center gap-3 rounded-[10px] px-2 transition hover:bg-[#f7f7f8]">
+                    <span className="relative h-[56px] w-[96px] shrink-0 overflow-hidden rounded-[10px]" style={g.img === "sofia" ? { background: BROWN } : undefined}>
+                      {g.img === "sofia"
+                        ? <Image src="/img/sofia-avatar.webp" alt="" width={96} height={96} className="absolute top-1/2 left-1/2 size-[44px] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover" />
                         : <Image src={g.img} alt="" fill sizes="96px" className="object-cover" />}
-                      <span className="absolute bottom-1.5 right-1.5 rounded-[6px] bg-[rgba(32,22,19,.72)] px-1.5 py-px text-[11px] font-semibold tabular-nums text-pf-white">{g.dur}</span>
                     </span>
                     <span className="min-w-0 flex-1 leading-tight">
                       <b className="block text-[14px] font-bold">{g.t}</b>

@@ -14,7 +14,7 @@ export async function POST() {
     const ctx = await requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]);
     await acknowledgeFirstLoginInfo(db(), ctx.user.id, ctx.membership.organizationId);
     // Invited employees then get the short onboarding (start → tool → plan); company steps are skipped.
-    if (await needsLearnerOnboarding(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId })) target = "/kom-i-gang?trin=tilgaengelighed";
+    if (await needsLearnerOnboarding(db(), { userId: ctx.user.id, organizationId: ctx.membership.organizationId })) target = "/kom-i-gang?trin=navn";
   } catch (err) {
     if (!(err instanceof AuthzError)) throw err;
     return NextResponse.redirect(new URL("/log-ind", serverEnv().APP_URL), 303);

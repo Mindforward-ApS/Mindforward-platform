@@ -10,7 +10,10 @@ import { StreakKort } from "@/components/platform/oversigt/StreakKort";
 import { db } from "@/server/db";
 import { activityStreak } from "@/server/platform/views";
 import { DashboardExtras } from "@/components/platform/gamification/DashboardExtras";
+import { redirect } from "next/navigation";
 import { requireActiveMembership } from "@/server/auth/authz";
+import { needsOnboarding } from "@/server/onboarding/service";
+import { PREVIEW_DEMO_EMAIL } from "@/lib/avatar";
 import { guardPage } from "@/server/auth/page-guard";
 import { getT } from "@/server/i18n/locale";
 import { format } from "@/lib/i18n";
@@ -18,20 +21,24 @@ import { getLocale } from "@/server/i18n/locale";
 import { dashboardKurser } from "@/server/kurser/oversigt";
 import type { TilDigRow } from "@/components/platform/oversigt/TilDig";
 import { EXAM_MINUTES } from "@/lib/kurser-eksamen";
+import { openLevels } from "@/server/kurser/eksamen";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT()).app.nav.dashboard };
 }
 
 
-// Dashboard (Marco 2026-12-02 reference; 2026-12-06: no greeting, the Fortsæt lektion card replaced by the Miwa chat
-// card): Miwa chat card, then Din læringsplan and Til dig side by side. Everything is the learner's real data
+// Dashboard (Marco 2026-12-02 reference; 2026-12-06: no greeting, the Fortsæt lektion card replaced by the Sofia chat
+// card): Sofia chat card, then Din læringsplan and Til dig side by side. Everything is the learner's real data
 // (Marco 2026-12-15: no example content for real users).
 async function Content() {
   const ctx = await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/hjem");
   const t = (await getT()).app;
   const ty = t.forYou;
   const owner = { userId: ctx.user.id, organizationId: ctx.membership.organizationId };
+  // An unfinished onboarding continues where it stopped (audit 15 Dec: half-done sign-ups ended on the dashboard).
+  // (Not for the preview demo user, who goes straight in on preview deployments.)
+  if (ctx.user.email !== PREVIEW_DEMO_EMAIL && (await needsOnboarding(db(), owner))) redirect("/kom-i-gang?trin=tilgaengelighed");
   // Real streak (0 and no flames when there is no activity yet).
   const { streak, week } = (await activityStreak(db(), owner).catch(() => null)) ?? { streak: 0, week: Array<boolean>(7).fill(false) };
 
@@ -61,7 +68,7 @@ async function Content() {
           {/* Mine kurser: low cards with the picture on the left (Marco 2026-12-10). */}
           {/* Mine kurser: whole 16:9 pictures (nothing cut off); Mød Sofia takes the spare height, so there are no gaps. */}
           <div className="flex min-w-0 shrink-0">
-            <MineKurserNy slim fit title={t.dashboard.learningPlan} kurser={visibleKurser(tool, locale).map(summary)} />
+            <MineKurserNy slim fit title={t.dashboard.learningPlan} kurser={visibleKurser(tool, locale).map(summary)} maxOpen={openLevels()} />
           </div>
           <div className="min-w-0 shrink-0">
             <Vaerktoejer />

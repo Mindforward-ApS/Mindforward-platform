@@ -32,7 +32,7 @@ export function BadgeCollection({ badges, xp }: { badges: BadgeCard[]; xp: { xp:
     <div data-lf-root className="flex flex-col gap-4 pt-2 text-heading lg:-mb-6 lg:h-[calc(100svh-5rem)]">
       <div className="flex shrink-0 flex-wrap items-end justify-between gap-4">
         <div>
-          <Link href="/praestationer" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold hover:underline"><ArrowLeftIcon size={14} weight="bold" aria-hidden />{t.app.nav.achievements}</Link>
+          <Link href="/praestationer" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold hover:underline max-lg:min-h-11"><ArrowLeftIcon size={14} weight="bold" aria-hidden />{t.app.nav.achievements}</Link>
           <h1 className="mt-1 text-[28px] font-extrabold tracking-[-0.025em]">{tb.title}</h1>
           <p className="text-[15px]"><b className="tabular-nums">{format(tb.count, { earned, total: badges.length })}</b>{tb.unlockedSuffix}</p>
         </div>
@@ -48,7 +48,7 @@ export function BadgeCollection({ badges, xp }: { badges: BadgeCard[]; xp: { xp:
         </div>
         )}
       </div>
-      <ul tabIndex={0} aria-label={tb.all} className="relative grid min-h-0 flex-1 auto-rows-max grid-cols-2 content-start gap-3 overflow-y-auto pb-4 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+      <ul tabIndex={0} aria-label={tb.all} className="relative grid min-h-0 flex-1 auto-rows-max grid-cols-2 content-start gap-3 overflow-y-auto pb-4 max-sm:grid-cols-1 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {badges.map((b) => { const bt = badgeText(t, b.id, b); return (
           <li key={b.id} className={`flex gap-3.5 rounded-[10px] border bg-pf-white p-4 ${b.unlocked ? "border-[var(--pf-ebe4e0)]" : "border-dashed border-[#141416]/20"}`} data-testid={`badge-${b.id}`}>
             <HexBadge icon={b.icon} tone={toneFor(b.tier, b.unlocked)} size={52} />
@@ -57,7 +57,7 @@ export function BadgeCollection({ badges, xp }: { badges: BadgeCard[]; xp: { xp:
                 <b className={`text-[15px] ${b.unlocked ? "" : "text-heading/75"}`}>{bt.name}</b>
                 {b.tier === "RARE" && <span className="text-[11.5px] font-bold uppercase tracking-wide" style={{ color: ACCENT_TEXT }}>{tb.rare}</span>}
               </p>
-              <p className="mt-1 text-[13px] leading-snug text-heading/75"><span className="sr-only">{b.unlocked ? tb.srUnlocked : tb.srLocked}</span>{bt.description}</p>
+              <p className="mt-1 text-[13px] leading-snug text-heading/75 max-sm:text-[14px]"><span className="sr-only">{b.unlocked ? tb.srUnlocked : tb.srLocked}</span>{bt.description}</p>
               {b.progress && (
                 <div className="mt-2">
                   <span className="block h-1.5 overflow-hidden rounded-full bg-[#ececef]" aria-hidden><span className="block h-full rounded-full" style={{ width: `${Math.min(100, (b.progress.current / b.progress.target) * 100)}%`, background: BAR }} /></span>

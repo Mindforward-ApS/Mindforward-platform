@@ -29,6 +29,9 @@ export const serverEnvSchema = z
     ENABLE_DEBUG_ROUTES: flag,
     // Preview only: /api/dev/adgang signs in a fixed demo user without email (Marco 26 Oct 2026). Forbidden in production.
     PREVIEW_AUTO_LOGIN: flag,
+    // Buying, trials, subscriptions and prices in the app (Marco 2026-12-16: testers have free access, Stripe is not set
+    // up). Off by default: every buy/checkout/trial/subscription/price element is hidden and the billing pages redirect.
+    BILLING_ENABLED: flag,
     // New courses: the highest level learners can open (Marco 2026-12-14: only level 1 for the first test users). 1–4.
     KURSER_AABNE_NIVEAUER: z.preprocess((v) => (v === "" || v === undefined ? 1 : v), z.coerce.number().int().min(1).max(5)),
     LOG_LEVEL: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["debug", "info", "warn", "error"]).default("info")),
@@ -73,7 +76,7 @@ export const serverEnvSchema = z
     // 1 = run Inngest-triggered billing jobs inline in the request (tests/e2e without the Inngest Dev Server).
     JOBS_INLINE: flag,
     SUPPORT_INBOX: optionalEmail,
-    COMPANY_LEGAL_NAME: z.preprocess((v) => (v === "" ? undefined : v), z.string().default("Mindforward (Esther Gruppen ApS)")),
+    COMPANY_LEGAL_NAME: z.preprocess((v) => (v === "" ? undefined : v), z.string().default("Mindforward ApS")),
     COMPANY_CVR: optionalString,
     COMPANY_ADDRESS: optionalString,
     // M3 — AI gateway (src/server/ai/). Model ids live ONLY here/in models.ts, never at call sites.

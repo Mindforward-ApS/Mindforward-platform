@@ -18,6 +18,7 @@ import { sendServiceEmail } from "@/server/email/send";
 import { consumeRateLimit, RATE_LIMITS, rateLimitKeys } from "@/server/security/rate-limit";
 import { allowedHosts, trustedOrigins } from "./hosts";
 import { LOGIN_CODE_ATTEMPTS, LOGIN_CODE_LENGTH } from "@/lib/login-code";
+import { isLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n";
 import { ac, roles } from "./roles";
 
 // Better Auth configuration (docs/02-arkitektur.md § 3). Organizations are created by our own services
@@ -25,6 +26,12 @@ import { ac, roles } from "./roles";
 // sessions, invitations and role changes.
 
 const SEVEN_DAYS = 7 * 24 * 60 * 60;
+
+/** The mf-locale cookie from a raw Cookie header (the login-code mail follows the language on screen). */
+export function localeFromCookie(header: string | null): Locale | undefined {
+  const value = header?.split(";").map((c) => c.trim().split("=")).find(([k]) => k === LOCALE_COOKIE)?.[1];
+  return isLocale(value) ? value : undefined;
+}
 
 function originFrom(request: Request | undefined, fallback: string): string {
   try {
@@ -134,7 +141,7 @@ export function buildAuthOptions(deps: { db: PrismaClient; env: ServerEnv }) {
         expiresIn: env.MAGIC_LINK_EXPIRES_MIN * 60,
         allowedAttempts: LOGIN_CODE_ATTEMPTS,
         storeOTP: "hashed",
-        sendVerificationOTP: async ({ email, otp, type }) => {
+        sendVerificationOTP: async ({ email, otp, type }, ctx) => {
           // Only the sign-in flow is used; password reset / email change / verification are not offered.
           if (type !== "sign-in") throw new APIError("BAD_REQUEST", { message: "UNSUPPORTED_OTP_TYPE" });
           const limited = await consumeRateLimit(prisma, rateLimitKeys.loginCodeEmail(email), RATE_LIMITS.loginCodePerEmail);
@@ -143,6 +150,8 @@ export function buildAuthOptions(deps: { db: PrismaClient; env: ServerEnv }) {
             template: "login-code",
             to: email,
             vars: { code: otp, expiresMin: env.MAGIC_LINK_EXPIRES_MIN },
+            // The language the person is using right now (mf-locale cookie); without it, sendServiceEmail uses User.locale.
+            locale: localeFromCookie(ctx?.request?.headers.get("cookie") ?? ctx?.headers?.get("cookie") ?? null),
             // Every request rotates the code, so each mail is its own message.
             idempotencyKey: `login-code:${randomUUID()}`,
           });

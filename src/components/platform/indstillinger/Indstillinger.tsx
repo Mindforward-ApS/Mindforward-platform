@@ -6,25 +6,30 @@
 // from the page and shown under the matching menu item. The page never scrolls; a tall section scrolls inside itself.
 import Image from "next/image";
 import Link from "next/link";
-import { Demo } from "@/components/platform/ui";
-import { useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
+import { useRef, useState, useTransition, type ReactNode } from "react";
 import {
   BellIcon, CaretDownIcon, CaretRightIcon, CheckIcon, CreditCardIcon, EnvelopeSimpleIcon, GlobeIcon,
-  GraduationCapIcon, ImageIcon, LinkIcon, MoonIcon, PencilSimpleIcon, PlusIcon, ShieldCheckIcon, SignOutIcon, TrashIcon,
-  UploadSimpleIcon, UserIcon, UsersThreeIcon, XIcon,
+  GraduationCapIcon, ImageIcon, LinkIcon, MoonIcon, PencilSimpleIcon, ShieldCheckIcon, SignOutIcon, TrashIcon,
+  UploadSimpleIcon, UserIcon, UsersThreeIcon,
 } from "@phosphor-icons/react";
 import { signOut, updateName } from "@/app/(learner)/konto/actions";
+import { updatePreferences } from "@/app/(learner)/gamification-actions";
+import { setLocaleAction } from "@/app/locale-actions";
+import { useRouter } from "next/navigation";
 import { setTrainingReminders } from "@/app/(learner)/konto/paamindelser/actions";
-import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { useLocale, useT } from "@/components/i18n/I18nProvider";
+import { format, type Locale } from "@/lib/i18n";
 
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const FIELD = "h-9 w-full rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3.5 text-[14px] outline-none transition focus:border-[#141416]/35";
 const GHOST = "inline-flex h-8 items-center gap-1.5 rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white px-3 text-[13px] font-semibold transition hover:bg-[#f7f7f8]";
 
+/** How the learner likes to learn (learner_preference), chosen in onboarding; the lessons open in this form. */
+export interface LaeringsValg { learnFormat: "read" | "watch" | "listen"; readDepth: "bullets" | "short" | "long" }
 export interface IndstillingerSektioner { betaling: ReactNode; organisation: ReactNode; traening: ReactNode; data: ReactNode; juridisk: ReactNode }
-export interface Abonnement { planName: string; statusName: string; endDate: string | null; business: boolean; demo?: boolean }
+/** Real subscription data, or `free` while billing is off (testers have free access, Marco 2026-12-16). */
+export type Abonnement = { free: true } | { free?: false; planName: string; statusName: string; endDate: string | null; business: boolean };
 
 // Titles and subtitles come from t.pages.settings.menu[k].
 const MENU = [
@@ -89,78 +94,57 @@ function Photo({ src, initials, size, ring }: { src: string | null; initials: st
   );
 }
 
-// Learning preferences: local to this page for now (no backend field yet). Indexes into the option lists in
-// t.pages.settings.learning, so the choice survives a language switch.
-function useLearning() {
-  const [level, setLevel] = useState(0);
-  const [goals, setGoals] = useState([0, 1, 2]);
-  const [hours, setHours] = useState(2);
-  const [style, setStyle] = useState(0);
-  return { level, setLevel, goals, setGoals, hours, setHours, style, setStyle };
-}
-type Learning = ReturnType<typeof useLearning>;
-
-function ForetrukkenLaering({ l }: { l: Learning }) {
+// Sådan lærer du bedst (FEJLLISTE 41): the real choices from onboarding (learner_preference), saved right away. No
+// made-up level, goals, hours or style any more.
+function LaeringsPraeferencer({ initial }: { initial: LaeringsValg }) {
   const t = useT().pages.settings.learning;
-  const next = t.goals.findIndex((_, i) => !l.goals.includes(i));
-  const pickIn = (opts: readonly string[], set: (i: number) => void) => (v: string) => set(Math.max(0, opts.indexOf(v)));
+  const [v, setV] = useState(initial);
+  const [saved, setSaved] = useState(false);
+  const [pending, start] = useTransition();
+  const save = (patch: Partial<LaeringsValg>) => {
+    setV((o) => ({ ...o, ...patch }));
+    setSaved(false);
+    start(async () => { const r = await updatePreferences(patch); setSaved(r.ok); });
+  };
+  const formats = ["read", "listen"] as const;
+  const depths = ["bullets", "short", "long"] as const;
   return (
     <section className={`${CARD} flex flex-col px-5 py-4`}>
-      <CardHead Icon={GraduationCapIcon} title={t.title} />
-      <div className="mt-2 grid grid-cols-[128px_minmax(0,1fr)] gap-x-4">
-        <Select label={t.level} value={t.levels[l.level]} options={t.levels} onChange={pickIn(t.levels, l.setLevel)} />
-        <div className="min-w-0">
-          <span className="mb-1 block text-[13px] font-semibold">{t.goalsLabel}</span>
-          <div className="flex flex-wrap gap-1.5">
-            {l.goals.map((g) => (
-              <span key={g} className="inline-flex h-7 items-center gap-1 rounded-full border border-[#e6e6e9] bg-pf-white pl-2.5 pr-1.5 text-[12.5px] font-medium text-heading">
-                {t.goals[g]}<button type="button" aria-label={format(t.removeGoal, { goal: t.goals[g] })} onClick={() => l.setGoals(l.goals.filter((x) => x !== g))} className="grid size-4 place-items-center rounded-full hover:bg-[#141416]/[0.06]"><XIcon size={11} weight="bold" /></button>
-              </span>
-            ))}
-            {next >= 0 && <button type="button" onClick={() => l.setGoals([...l.goals, next])} className="inline-flex h-7 items-center gap-1 rounded-[8px] border border-dashed border-heading/25 px-2.5 text-[12.5px] font-medium hover:bg-[#f7f7f8]"><PlusIcon size={11} weight="bold" />{t.add}</button>}
-          </div>
-        </div>
-      </div>
-      <div className="mt-auto grid grid-cols-2 gap-4 pt-2">
-        <Select label={t.hoursLabel} value={t.hours[l.hours]} options={t.hours} onChange={pickIn(t.hours, l.setHours)} />
-        <Select label={t.styleLabel} value={t.styles[l.style]} options={t.styles} onChange={pickIn(t.styles, l.setStyle)} />
+      <CardHead Icon={GraduationCapIcon} title={t.title}>{saved && !pending && <span role="status" className="text-[12.5px] font-semibold text-heading/55">{t.saved}</span>}</CardHead>
+      <p className="mt-1 text-[13px] text-heading/60">{t.lead}</p>
+      <div className="mt-3 grid grid-cols-2 gap-4">
+        <Select label={t.formatLabel} value={t.formats[v.learnFormat === "listen" ? "listen" : "read"]} options={formats.map((f) => t.formats[f])} onChange={(x) => save({ learnFormat: formats.find((f) => t.formats[f] === x) ?? "read" })} />
+        <Select label={t.depthLabel} value={t.depths[v.readDepth]} options={depths.map((d) => t.depths[d])} onChange={(x) => save({ readDepth: depths.find((d) => t.depths[d] === x) ?? "short" })} />
       </div>
     </section>
   );
 }
 
+// Notifications: only what is real (FEJLLISTE: no checkboxes that save nothing). Træningspåmindelser is the stored
+// reminder setting; the other kinds of notifications are not built yet.
 function NotifikationsIndstillinger({ reminders }: { reminders: boolean }) {
-  const [on, setOn] = useState({ nye: true, community: true, team: true, produkt: false });
   const [pending, start] = useTransition();
-  // "Påmindelser om læring" is the real monthly reminder setting.
   const flipReminders = () => start(async () => { const fd = new FormData(); fd.set("enabled", reminders ? "0" : "1"); await setTrainingReminders(fd); });
-  const flip = (k: keyof typeof on) => setOn((o) => ({ ...o, [k]: !o[k] }));
   const t = useT().pages.settings.notifications;
   return (
     <section className={`${CARD} flex flex-col px-5 py-4`}>
       <CardHead Icon={BellIcon} title={t.title} />
       <div className="mt-3 flex flex-col gap-2.5">
-        <Check on={on.nye} onClick={() => flip("nye")}>{t.newContent}</Check>
-        {/* Træningspåmindelser live here now (Marco 2026-12-01: no separate Notifikationer tab). The real setting. */}
         <Check on={reminders} onClick={flipReminders} disabled={pending}>
           <span className="leading-tight">{t.reminders}<span className="mt-0.5 block text-[12px] text-heading/55">{t.remindersHint}</span></span>
         </Check>
-        <Check on={on.community} onClick={() => flip("community")}>{t.community}</Check>
-        <Check on={on.team} onClick={() => flip("team")}>{t.team}</Check>
-        <Check on={on.produkt} onClick={() => flip("produkt")}>{t.product}</Check>
       </div>
     </section>
   );
 }
 
-function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l }: {
+function Konto({ name, email, photo, setPhoto, initials, reminders, prefs, job }: {
   name: string; email: string; photo: string | null; setPhoto: (p: string | null) => void; initials: string; memberSince: string;
-  twoFactor: boolean; reminders: boolean; l: Learning;
+  reminders: boolean; prefs: LaeringsValg; job?: { stilling: string | null; branche: string | null };
 }) {
   const [edit, setEdit] = useState(false);
-  const [draft, setDraft] = useState({ name, title: "", about: "" });
-  const [saved, setSaved] = useState({ name, title: "", about: "" });
-  const [tfa, setTfa] = useState(twoFactor);
+  const [draft, setDraft] = useState({ name });
+  const [saved, setSaved] = useState({ name });
   const [pending, start] = useTransition();
   const file = useRef<HTMLInputElement>(null);
   const v = edit ? draft : saved;
@@ -198,8 +182,9 @@ function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l
         <div className="mt-2 grid flex-1 grid-cols-2 grid-rows-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5">
           <label className="block"><span className="mb-1 block text-[13px] font-semibold">{t.fullName}</span><input value={v.name} readOnly={!edit} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className={FIELD} /></label>
           <label className="block"><span className="mb-1 block text-[13px] font-semibold">{t.email}</span><input value={email} readOnly className={FIELD} /></label>
-          <label className="block"><span className="mb-1 block text-[13px] font-semibold">{t.jobTitle}</span><input value={v.title} readOnly={!edit} placeholder={edit ? t.jobTitlePlaceholder : t.noJobTitle} onChange={(e) => setDraft({ ...draft, title: e.target.value })} className={FIELD} /></label>
-          <label className="flex flex-col"><span className="mb-1 block text-[13px] font-semibold">{t.about}</span><textarea value={v.about} readOnly={!edit} placeholder={edit ? t.aboutPlaceholder : t.notFilled} onChange={(e) => setDraft({ ...draft, about: e.target.value })} rows={2} className={`${FIELD} h-auto min-h-[52px] flex-1 resize-none py-2 leading-snug`} /></label>
+          {/* Stilling and branche are the onboarding answers (real data, FEJLLISTE 41); they are changed under Dit job. */}
+          <label className="block"><span className="mb-1 block text-[13px] font-semibold">{t.jobTitle}</span><input value={job?.stilling ?? ""} readOnly placeholder={t.noJobTitle} className={FIELD} /></label>
+          <label className="block"><span className="mb-1 block text-[13px] font-semibold">{t.industry}</span><input value={job?.branche ?? ""} readOnly placeholder={t.notFilled} className={FIELD} /></label>
         </div>
       </section>
 
@@ -227,18 +212,13 @@ function Konto({ name, email, photo, setPhoto, initials, twoFactor, reminders, l
               <EnvelopeSimpleIcon size={22} className="shrink-0" />
               <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{t.magicLink}</b><span className="text-[12.5px] text-heading/60">{t.magicLinkHint}</span></span>
             </div>
-            <div className="flex items-center gap-3.5 py-2">
-              <ShieldCheckIcon size={22} className="shrink-0" />
-              <span className="min-w-0 flex-1 leading-tight"><b className="block text-[14px] font-semibold">{t.twoFactor}</b><span className="text-[12.5px] text-heading/60">{t.twoFactorHint}</span></span>
-              <Toggle on={tfa} onClick={() => setTfa(!tfa)} label={t.twoFactorLabel} />
-            </div>
           </div>
         </section>
       </div>
 
       {/* Learning + notifications */}
       <div className="grid grid-cols-2 gap-3">
-        <ForetrukkenLaering l={l} />
+        <LaeringsPraeferencer initial={prefs} />
         <NotifikationsIndstillinger reminders={reminders} />
       </div>
     </div>
@@ -263,9 +243,18 @@ function Udseende() {
 
 function AbonnementKort({ a }: { a: Abonnement | null }) {
   const t = useT().pages.settings.subscription;
+  if (a?.free) {
+    return (
+      <section className={`${CARD} p-5`}>
+        <CardHead Icon={CreditCardIcon} title={t.title} />
+        <p className="mt-3 text-[15px] font-bold">{t.freeTitle}</p>
+        <p className="mt-1 text-[13px] text-heading/60">{t.freeBody}</p>
+      </section>
+    );
+  }
   return (
     <section className={`${CARD} p-5`}>
-      <CardHead Icon={CreditCardIcon} title={t.title}>{a?.demo && <Demo />}</CardHead>
+      <CardHead Icon={CreditCardIcon} title={t.title} />
       {a ? (
         <dl className="mt-4 grid grid-cols-3 gap-3">
           {[[t.plan, a.planName], [t.status, a.statusName], [t.access, a.endDate ?? "–"]].map(([k, val]) => (
@@ -275,7 +264,7 @@ function AbonnementKort({ a }: { a: Abonnement | null }) {
       ) : (
         <p className="mt-2 text-[13px] text-heading/60">{t.none}</p>
       )}
-      <Link href={a?.business ? "/virksomhed/abonnement" : "/konto/abonnement"} className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[var(--pf-201613)] px-4 text-[13.5px] font-semibold text-pf-white transition hover:bg-[#141416]">{t.manage}<CaretRightIcon size={14} weight="bold" /></Link>
+      {a && <Link href={a.business ? "/virksomhed/abonnement" : "/konto/abonnement"} className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-[var(--pf-201613)] px-4 text-[13.5px] font-semibold text-pf-white transition hover:bg-[#141416]">{t.manage}<CaretRightIcon size={14} weight="bold" /></Link>}
     </section>
   );
 }
@@ -296,72 +285,29 @@ const INTEGRATIONER: { id: IntegId; logo: string; group: IntegGroup }[] = [
   { id: "zoom", logo: "/img/integrationer/zoom.svg", group: "moeder" },
   { id: "notion", logo: "/img/integrationer/notion.svg", group: "noter" },
 ];
-const INTEG_KEY = "mf-integrationer-v1";
-const integRead = () => {
-  try {
-    return localStorage.getItem(INTEG_KEY) ?? "[]";
-  } catch {
-    return "[]";
-  }
-};
-const integSubscribe = (cb: () => void) => {
-  window.addEventListener(INTEG_KEY, cb);
-  window.addEventListener("storage", cb);
-  return () => {
-    window.removeEventListener(INTEG_KEY, cb);
-    window.removeEventListener("storage", cb);
-  };
-};
-
+// Integrationer (FEJLLISTE 44): the connections are not built, so each one says so; no "Forbind" button that only
+// pretends (it used to save a wish list in the browser that nobody saw).
 function Integrationer() {
   const t = useT().pages.settings.integrations;
-  const raw = useSyncExternalStore(integSubscribe, integRead, () => "[]");
-  const valgt: string[] = (() => {
-    try {
-      const v: unknown = JSON.parse(raw);
-      return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
-    } catch {
-      return [];
-    }
-  })();
-  const toggle = (id: string) => {
-    const next = valgt.includes(id) ? valgt.filter((x) => x !== id) : [...valgt, id];
-    try {
-      localStorage.setItem(INTEG_KEY, JSON.stringify(next));
-    } catch {
-      /* privat tilstand */
-    }
-    window.dispatchEvent(new Event(INTEG_KEY));
-  };
   return (
     <section className={`${CARD} p-5`}>
       <CardHead Icon={LinkIcon} title={t.title} />
       <p className="mt-1 text-[13px] text-heading/60">{t.lead}</p>
       <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-        {INTEGRATIONER.map((x) => {
-          const on = valgt.includes(x.id);
-          return (
-            <li key={x.id} className={`flex items-center gap-3.5 rounded-[10px] border px-3.5 py-3 ${on ? "border-[#141416]/25 bg-[#f4f4f6]" : "border-[#e6e6e9] bg-pf-white"}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG logo */}
-              <img src={x.logo} alt="" className="size-9 shrink-0 object-contain" />
-              <span className="min-w-0 flex-1 leading-tight">
-                <span className="flex items-center gap-2 text-[14px] font-semibold">
-                  {t.items[x.id].n}
-                  <span className="rounded-[4px] bg-[#141416]/[0.06] px-1.5 py-0.5 text-[10.5px] font-semibold text-heading/60">{t.groups[x.group]}</span>
-                </span>
-                <span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{on ? t.pending : t.items[x.id].d}</span>
+        {INTEGRATIONER.map((x) => (
+          <li key={x.id} className="flex items-center gap-3.5 rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3">
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG logo */}
+            <img src={x.logo} alt="" className="size-9 shrink-0 object-contain" />
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="flex items-center gap-2 text-[14px] font-semibold">
+                {t.items[x.id].n}
+                <span className="rounded-[4px] bg-[#141416]/[0.06] px-1.5 py-0.5 text-[10.5px] font-semibold text-heading/60">{t.groups[x.group]}</span>
               </span>
-              <button
-                type="button"
-                onClick={() => toggle(x.id)}
-                aria-pressed={on}
-                className={`inline-flex h-8 shrink-0 items-center rounded-[8px] px-3 text-[12.5px] font-semibold transition ${on ? "border border-[#e6e6e9] bg-pf-white text-heading hover:border-[#141416]/30" : "bg-[var(--pf-201613)] text-pf-white hover:bg-[#141416]"}`}
-              >
-                {on ? t.undo : t.connect}
-              </button>
-            </li>
-          );
-        })}
+              <span className="mt-0.5 block truncate text-[12.5px] text-heading/60">{t.items[x.id].d}</span>
+            </span>
+            <span className="shrink-0 rounded-full bg-[#141416]/[0.06] px-2.5 py-1 text-[12px] font-semibold text-heading/65">{t.later}</span>
+          </li>
+        ))}
       </ul>
       <Link href="/playbook/connectors" className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-heading hover:underline">
         {t.playbookLink}
@@ -387,25 +333,43 @@ function DitJob({ job }: { job?: { stilling: string | null; branche: string | nu
   );
 }
 
-function Sprog() {
+// Sprog & region (FEJLLISTE 50): the real language switch (same as the profile menu) and the theme. No date format or
+// week start that saves nothing.
+function Sprog({ initialDark }: { initialDark: boolean }) {
   const t = useT().pages.settings.language;
-  // Language and time zone have one option each (the language itself is switched in the profile menu).
-  const [s, setS] = useState({ dato: "30.11.2026", uge: 0 });
+  const locale = useLocale();
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [dark, setDarkState] = useState(initialDark);
+  const langs: Locale[] = ["da", "en"];
+  const chooseLang = (v: string) => {
+    const next = langs.find((l) => t.languages[l] === v);
+    if (!next || next === locale || pending) return;
+    start(async () => { const r = await setLocaleAction(next); if (r.ok) router.refresh(); });
+  };
+  const chooseTheme = (v: string) => {
+    const d = v === t.dark;
+    setDarkState(d);
+    document.cookie = `mf-theme=${d ? "dark" : "light"}; path=/; max-age=31536000; samesite=lax`;
+    if (d) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    window.dispatchEvent(new Event("mf-theme"));
+  };
   return (
     <section className={`${CARD} p-5`}>
       <CardHead Icon={GlobeIcon} title={t.title} />
       <div className="mt-4 grid grid-cols-2 gap-4">
-        <Select label={t.language} value={t.languageName} options={[t.languageName]} onChange={() => {}} />
+        <Select label={t.language} value={t.languages[locale]} options={langs.map((l) => t.languages[l])} onChange={chooseLang} />
         <Select label={t.timeZone} value={t.timeZoneName} options={[t.timeZoneName]} onChange={() => {}} />
-        <Select label={t.dateFormat} value={s.dato} options={["30.11.2026", "30-11-2026", "2026-11-30"]} onChange={(v) => setS({ ...s, dato: v })} />
-        <Select label={t.weekStarts} value={t.weekdays[s.uge]} options={t.weekdays} onChange={(v) => setS({ ...s, uge: Math.max(0, t.weekdays.indexOf(v)) })} />
+        <Select label={t.theme} value={dark ? t.dark : t.light} options={[t.light, t.dark]} onChange={chooseTheme} />
       </div>
     </section>
   );
 }
 
-export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, twoFactor, reminders, abonnement, sektioner, start, subscription, job }: {
-  name: string; email: string; photo: string | null; initials: string; memberSince: string; twoFactor: boolean; reminders: boolean;
+export function Indstillinger({ name, email, photo: initialPhoto, initials, memberSince, reminders, abonnement, sektioner, start, subscription, job, prefs, initialDark = false }: {
+  name: string; email: string; photo: string | null; initials: string; memberSince: string; reminders: boolean;
+  prefs: LaeringsValg; initialDark?: boolean;
   abonnement: Abonnement | null; sektioner: IndstillingerSektioner; start?: string;
   /** Admin pages shown as links at the bottom of the menu (Marco 2026-12-01: under Indstillinger, not in the sidebar). */
   admin?: { company: boolean };
@@ -421,13 +385,12 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
   const [prevStart, setPrevStart] = useState(start);
   if (start !== prevStart) { setPrevStart(start); setTab(pick(start)); }
   const [photo, setPhoto] = useState(initialPhoto);
-  const l = useLearning();
   const ts = useT().pages.settings;
   const stack = "flex flex-col gap-3";
   const body: Record<Sektion, ReactNode> = {
-    konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} twoFactor={twoFactor} reminders={reminders} l={l} />,
-    laering: <div className={stack}><DitJob job={job} /><div className="grid min-h-[236px]"><ForetrukkenLaering l={l} /></div>{sektioner.traening}</div>,
-    udseende: <div className={stack}><Sprog /><Udseende /></div>,
+    konto: <Konto name={name} email={email} photo={photo} setPhoto={setPhoto} initials={initials} memberSince={memberSince} reminders={reminders} prefs={prefs} job={job} />,
+    laering: <div className={stack}><DitJob job={job} /><LaeringsPraeferencer initial={prefs} />{sektioner.traening}</div>,
+    udseende: <div className={stack}><Sprog initialDark={initialDark} /><Udseende /></div>,
     privatliv: <div className={stack}>{sektioner.data}{sektioner.juridisk}</div>,
     abonnement: subscription ? <div className={stack}><AbonnementKort a={abonnement} />{sektioner.betaling}</div> : null,
     teams: sektioner.organisation,

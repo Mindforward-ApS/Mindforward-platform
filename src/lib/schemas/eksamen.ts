@@ -25,6 +25,8 @@ export const examTaskSchema = z
     title: z.string().min(1),
     own: z.string().min(10),
     example: z.string().min(10),
+    /** Optional role variants of the example, like the lessons' (Marco 2026-12-15): shown to learners with that role. */
+    roles: z.object({ salg: z.string().min(10).nullable(), marketing: z.string().min(10).nullable(), oekonomi: z.string().min(10).nullable() }).partial().strict().optional(),
     criteria: z.array(examCriterionSchema).min(2).max(6),
   })
   .strict()

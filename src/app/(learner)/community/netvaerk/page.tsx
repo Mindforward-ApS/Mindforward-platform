@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import { Grupper } from "@/components/platform/community/Grupper";
 import { requireActiveMembership } from "@/server/auth/authz";
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // Mine netværk = the community tab (Marco 2026-12-01). Example groups until there is a community backend.
 async function Content() {
   await guardPage(() => requireActiveMembership(["OWNER", "ADMIN", "LEARNER"]), "/community/netvaerk");
-  if (!COMMUNITY_ENABLED) redirect("/hjem"); // hidden until 100–200 users (src/lib/config/features.ts)
+  if (!COMMUNITY_ENABLED) notFound(); // switched off: a plain 404, not a silent jump to the dashboard (FEJLLISTE 38); hidden until 100–200 users (src/lib/config/features.ts)
   return <Grupper kind="netvaerk" />;
 }
 

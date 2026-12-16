@@ -1,15 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { seedCourses } from "@/server/courses/seed";
 import { exportUserData } from "@/server/gdpr/service";
 import {
+  afterJoinPath,
+  applyCompanyTool,
   applySignupProfile,
   completeOnboarding,
   loadOnboarding,
   needsLearnerOnboarding,
   nextStepFor,
   OnboardingError,
-  planPreview,
   saveCompany,
   savePersonalPlan,
   saveStartPath,
@@ -119,24 +119,29 @@ describe("erhverv flow", () => {
   it("creates the company with the user as OWNER, switches the session and stores the team size", async () => {
     const user = await makeUser();
     const session = await makeSession(user.id);
-    const { organizationId } = await saveCompany(testDb(), { userId: user.id, sessionId: session.id, activeOrganizationId: null, name: "Nordlys Test ApS", band: "SIZE_10_PLUS" });
+    const { organizationId } = await saveCompany(testDb(), { userId: user.id, sessionId: session.id, activeOrganizationId: null, name: "Nordlys Test ApS", band: "SIZE_10_PLUS", seats: 20 });
     expect(await testDb().organization.findUniqueOrThrow({ where: { id: organizationId } })).toMatchObject({ type: "BUSINESS", name: "Nordlys Test ApS" });
     expect(await testDb().membership.findFirstOrThrow({ where: { organizationId, userId: user.id } })).toMatchObject({ role: "OWNER" });
     expect((await testDb().session.findUniqueOrThrow({ where: { id: session.id } })).activeOrganizationId).toBe(organizationId);
     const ctx = await loadOnboarding(testDb(), { userId: user.id, organizationId });
     expect(ctx.role).toBe("virksomhed");
     expect(ctx.profile?.teamSizeBand).toBe("SIZE_10_PLUS");
-    expect(nextStepFor(ctx)).toBe("start");
+    // The licence count is the seat limit (audit 15 Dec: it stayed 5); the user is a business account.
+    expect(ctx.seatLimit).toBe(20);
+    expect((await testDb().user.findUniqueOrThrow({ where: { id: user.id } })).signupAccountType).toBe("BUSINESS");
+    // The company's tool comes right after the company (before invitations).
+    expect(nextStepFor(ctx)).toBe("vaerktoej");
+    expect(await testDb().organization.count({ where: { type: "PERSONAL", members: { some: { userId: user.id } } } })).toBe(0);
   });
 
   it("a second visit updates the same company instead of creating another", async () => {
     const user = await makeUser();
     const session = await makeSession(user.id);
-    const first = await saveCompany(testDb(), { userId: user.id, sessionId: session.id, activeOrganizationId: null, name: "Første ApS", band: "SIZE_1_9" });
-    const second = await saveCompany(testDb(), { userId: user.id, sessionId: session.id, activeOrganizationId: first.organizationId, name: "Rettet ApS", band: "ENTERPRISE" });
+    const first = await saveCompany(testDb(), { userId: user.id, sessionId: session.id, activeOrganizationId: null, name: "Første ApS", band: "SIZE_1_9", seats: 5 });
+    const second = await saveCompany(testDb(), { userId: user.id, sessionId: session.id, activeOrganizationId: first.organizationId, name: "Rettet ApS", band: "ENTERPRISE", seats: 25 });
     expect(second.organizationId).toBe(first.organizationId);
     expect(await testDb().membership.count({ where: { userId: user.id } })).toBe(1);
-    expect((await testDb().organization.findUniqueOrThrow({ where: { id: first.organizationId } })).name).toBe("Rettet ApS");
+    expect(await testDb().organization.findUniqueOrThrow({ where: { id: first.organizationId } })).toMatchObject({ name: "Rettet ApS", seatLimit: 25 });
     expect(await testDb().auditLog.count({ where: { action: "ORG_RENAMED", organizationId: first.organizationId } })).toBe(1);
   });
 
@@ -144,7 +149,7 @@ describe("erhverv flow", () => {
     const [employer, user] = await Promise.all([makeOrg("BUSINESS"), makeUser()]);
     await addMember(employer.id, user.id, "LEARNER");
     const session = await makeSession(user.id, employer.id);
-    const { organizationId } = await saveCompany(testDb(), { userId: user.id, sessionId: session.id, activeOrganizationId: employer.id, name: "Mit Eget ApS", band: "SIZE_1_9" });
+    const { organizationId } = await saveCompany(testDb(), { userId: user.id, sessionId: session.id, activeOrganizationId: employer.id, name: "Mit Eget ApS", band: "SIZE_1_9", seats: 5 });
     expect(organizationId).not.toBe(employer.id);
     expect((await testDb().organization.findUniqueOrThrow({ where: { id: employer.id } })).name).toBe(employer.name);
   });
@@ -170,19 +175,42 @@ describe("invited employee", () => {
   });
 });
 
-describe("Din plan er klar", () => {
-  it("from scratch: first level of the chosen course, first three lessons, link to the first ready lesson", async () => {
-    await seedCourses(testDb());
-    const owner = await privat();
-    await savePersonalPlan(testDb(), owner, { plan: "SINGLE" });
-    await saveStartPath(testDb(), owner, "FROM_SCRATCH");
-    await saveTrack(testDb(), owner, "CHATGPT");
-    const plan = await planPreview(testDb(), await loadOnboarding(testDb(), owner));
-    const course = await testDb().course.findUniqueOrThrow({ where: { slug: "chatgpt" }, select: { levels: { orderBy: { sortOrder: "asc" }, take: 1, select: { name: true } } } });
-    expect(plan).toMatchObject({ trackSlug: "chatgpt", levelName: course.levels[0]?.name });
-    expect(plan?.lessons.length).toBeGreaterThan(0);
-    expect(plan?.lessons.length).toBeLessThanOrEqual(3);
-    expect(plan?.firstLessonHref).toMatch(/^\/forloeb\/chatgpt(\/[\w-]+)?$/);
+describe("the company's tool (Marco 2026-12-16)", () => {
+  it("the owner's tool becomes the company's default; employees get it automatically, without a private account", async () => {
+    const [boss, ansat] = await Promise.all([makeUser(), makeUser()]);
+    const session = await makeSession(boss.id);
+    const { organizationId } = await saveCompany(testDb(), { userId: boss.id, sessionId: session.id, activeOrganizationId: null, name: "Værktøj ApS", band: "SIZE_1_9", seats: 5 });
+    const o = { userId: boss.id, organizationId };
+    await saveTrack(testDb(), o, "COPILOT");
+    const copilot = await testDb().track.findUniqueOrThrow({ where: { key: "COPILOT" } });
+    expect((await testDb().organization.findUniqueOrThrow({ where: { id: organizationId } })).defaultTrackId).toBe(copilot.id);
+    expect(await testDb().auditLog.count({ where: { action: "ORG_DEFAULT_TRACK_CHANGED", organizationId } })).toBe(1);
+
+    await addMember(organizationId, ansat.id, "LEARNER");
+    const a = { userId: ansat.id, organizationId };
+    const before = await loadOnboarding(testDb(), a);
+    expect(before).toMatchObject({ role: "medarbejder", companyTrackKey: "COPILOT", trackKey: null, hasName: true });
+    expect(await afterJoinPath(testDb(), a)).toBe("/kom-i-gang?trin=navn");
+    const after = await loadOnboarding(testDb(), a);
+    expect(after.trackKey).toBe("COPILOT");
+    expect(await testDb().trackEnrollment.findMany({ where: { ...a, active: true }, select: { trackId: true } })).toEqual([{ trackId: copilot.id }]);
+    expect(await applyCompanyTool(testDb(), a)).toBe(false); // idempotent
+    expect(await testDb().organization.count({ where: { type: "PERSONAL", members: { some: { userId: ansat.id } } } })).toBe(0);
+  });
+
+  it("a LEARNER's own choice never changes the company's tool; a company without a tool assigns nothing", async () => {
+    const [org, ansat] = await Promise.all([makeOrg("BUSINESS"), makeUser()]);
+    await addMember(org.id, ansat.id, "LEARNER");
+    const a = { userId: ansat.id, organizationId: org.id };
+    expect(await applyCompanyTool(testDb(), a)).toBe(false);
+    await saveTrack(testDb(), a, "CLAUDE");
+    expect((await testDb().organization.findUniqueOrThrow({ where: { id: org.id } })).defaultTrackId).toBeNull();
+  });
+
+  it("an employee without a name is asked for it first", async () => {
+    const [org, ansat] = await Promise.all([makeOrg("BUSINESS"), testDb().user.create({ data: { id: randomUUID(), name: "", email: `n-${randomUUID()}@example.test`, emailVerified: true } })]);
+    await addMember(org.id, ansat.id, "LEARNER");
+    expect(nextStepFor(await loadOnboarding(testDb(), { userId: ansat.id, organizationId: org.id }))).toBe("navn");
   });
 });
 

@@ -8,7 +8,7 @@ export const daPlatform = {
     sandbox: "Øvemiljø",
     achievements: "Præstationer",
     community: "Community",
-    miwa: "Spørg Miwa",
+    miwa: "Spørg Sofia",
     team: "Mit hold",
     company: "Virksomhed",
     settings: "Indstillinger",

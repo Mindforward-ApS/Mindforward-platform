@@ -1,8 +1,8 @@
 "use client";
 
-// Guided tour on first login (Marco 2026-12-02): Sofia (the tutor) and Miwa (the assistant) show people around instead
-// of an Udforsk page. It shows the most important place on the dashboard, Kurser, Playbook, Øvemiljø and Præstationer
-// ("det er meget vigtigt" that it opens them) and where Miwa is. It lives in the app frame, so it survives the page
+// Guided tour on first login (Marco 2026-12-02): Sofia (the tutor) shows people around instead of an Udforsk page. It
+// shows the most important place on the dashboard, Kurser, Playbook and Præstationer ("det er meget vigtigt" that it
+// opens them) and where Sofia's chat is (Sofia everywhere, no Miwa, and no Øvemiljø since 14/12, Marco 2026-12-16). It lives in the app frame, so it survives the page
 // changes; the current step is kept in sessionStorage. Shown once per browser; Hjælp and ?tur=1 start it again.
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -14,42 +14,39 @@ import { format } from "@/lib/i18n";
 const ORANGE = "linear-gradient(180deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 const DONE = "mf-tour-done";
 const STEP = "mf-tour-step";
-type Who = "sofia" | "miwa";
 /** target = a data-tour value, or "css:<selector>"; path = the page the step is on. Title and text: t.app.tour.steps[i]. */
-interface Step { who: Who; path: string; target?: string; ui?: { days?: boolean; search?: boolean; bell?: boolean; miwa?: boolean }; click?: string }
+interface Step { path: string; target?: string; ui?: { days?: boolean; search?: boolean; bell?: boolean; miwa?: boolean }; click?: string }
 
 // The most important things, shown in action and quickly (Marco 2026-12-02: "vis hvad tingene gør … hurtigere …
-// gå processen af indholdet hurtigt igennem"): the dashboard, a lesson from Se to Prøv, Kurser, Playbook, Øvemiljø,
-// Præstationer, and the top bar opening up (the week, search, notifications) and Miwa's chat sliding in.
-// The lesson steps are found by their Danish or English accessible name.
-const STEPS: Step[] = [
-  { who: "sofia", path: "/hjem" },
-  { who: "sofia", path: "/hjem", target: "mine-kurser" },
-  { who: "sofia", path: "/forloeb/forstaa-ai/1-1", target: "css:[aria-label='Lektionens trin'], [aria-label='Lesson steps']" },
-  { who: "sofia", path: "/forloeb/forstaa-ai/1-1", target: "css:aside[aria-label='Sofia']" },
-  { who: "sofia", path: "/forloeb", target: "ku-alle" },
-  { who: "miwa", path: "/playbook", target: "pb-valgt" },
-  { who: "miwa", path: "/sandkasse", target: "/sandkasse" },
-  { who: "sofia", path: "/praestationer", target: "pr-fremgang" },
-  { who: "sofia", path: "/hjem", target: "streak" },
-  { who: "miwa", path: "/praestationer", target: "soeg-aaben", ui: { search: true } },
-  { who: "sofia", path: "/praestationer", target: "notif-menu", ui: { bell: true } },
-  { who: "miwa", path: "/praestationer", target: "css:#miwa-panel", ui: { miwa: true } },
-  { who: "sofia", path: "/hjem" },
+// gå processen af indholdet hurtigt igennem"): the dashboard, a lesson from Se to Prøv, Kurser, Playbook,
+// Præstationer, and the top bar opening up (the week, search, notifications) and Sofia's chat sliding in.
+// The lesson steps are found by their Danish or English accessible name; the lesson is the learner's first lesson.
+const steps = (lesson: string): Step[] => [
+  { path: "/hjem" },
+  { path: "/hjem", target: "mine-kurser" },
+  { path: lesson, target: "css:[aria-label='Lektionens trin'], [aria-label='Lesson steps']" },
+  { path: lesson, target: "css:aside[aria-label='Sofia']" },
+  { path: "/forloeb", target: "ku-alle" },
+  { path: "/playbook", target: "pb-valgt" },
+  { path: "/praestationer", target: "pr-fremgang" },
+  { path: "/hjem", target: "streak" },
+  { path: "/praestationer", target: "soeg-aaben", ui: { search: true } },
+  { path: "/praestationer", target: "notif-menu", ui: { bell: true } },
+  { path: "/praestationer", target: "css:#miwa-panel", ui: { miwa: true } },
+  { path: "/hjem" },
 ];
 const AUTO_MS = 3800; // each step plays by itself; hover the bubble or press pause to stop
 
-function Face({ who, size }: { who: Who; size: number }) {
-  return who === "sofia"
-    ? <Image src="/img/sofia-avatar.webp" alt="Sofia" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-[#141416]/15" style={{ width: size, height: size }} />
-    : <span className="grid shrink-0 place-items-center rounded-full bg-[#f4f4f6] ring-2 ring-[#141416]/15" style={{ width: size, height: size }}><Image src="/img/chat-robot.webp" alt="Miwa" width={size} height={size} className="h-[86%] w-auto" /></span>;
+function Face({ size }: { size: number }) {
+  return <Image src="/img/sofia-avatar.webp" alt="Sofia" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-[#141416]/15" style={{ width: size, height: size }} />;
 }
 
 const find = (target?: string) => (target ? document.querySelector(target.startsWith("css:") ? target.slice(4) : `[data-tour="${target}"]`) : null);
-// Exact page, except Øvemiljø, which forwards to /sandkasse/<tool>.
-const onPath = (path: string, step: string) => path === step || (step === "/sandkasse" && path.startsWith("/sandkasse/"));
+const onPath = (path: string, step: string) => path === step;
 
-export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
+/** `nextHref` is the learner's first (next) lesson, the same one as "Din næste lektion" on the dashboard and the link in
+ *  the welcome mail; the tour shows that lesson and ends there. `personal`: no leader, so the bell step says so. */
+export function Tour({ name, nextHref, personal = false }: { name: string; nextHref: string; personal?: boolean }) {
   const router = useRouter();
   const path = usePathname();
   const [i, setI] = useState<number | null>(null);
@@ -61,9 +58,11 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
   const [hover, setHover] = useState(false);
   const t = useT();
   const tt = t.app.tour;
-  const all = STEPS;
+  const all = steps(nextHref);
   const s = i === null ? undefined : all[i];
-  const words = i === null ? undefined : tt.steps[i as 0];
+  const raw = i === null ? undefined : tt.steps[i as 0];
+  // Personal accounts have no leader (FEJLLISTE 35): the notifications step only talks about Sofia.
+  const words = raw && i === 9 && personal ? { ...raw, text: tt.bellPersonal } : raw;
   const title = i === 0 ? format(tt.steps[0].title, { name: name || tt.fallbackName }) : words?.title;
 
   // Start on the dashboard the first time (or with ?tur=1); continue on other pages from sessionStorage.
@@ -153,9 +152,9 @@ export function Tour({ name, nextHref }: { name: string; nextHref: string }) {
       {!arriving && (
         <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="fixed w-[360px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[10px] bg-white p-4 text-[#141416] shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300" style={bubble}>
           <div className="flex items-start gap-3">
-            <Face who={s.who} size={48} />
+            <Face size={48} />
             <div className="min-w-0 flex-1">
-              <p className="text-[12.5px] font-semibold text-heading/60">{s.who === "sofia" ? "Sofia" : "Miwa"}</p>
+              <p className="text-[12.5px] font-semibold text-heading/60">Sofia</p>
               <h2 className="text-[18px] font-extrabold leading-tight tracking-[-0.01em]">{title}</h2>
             </div>
             <button type="button" onClick={close} aria-label={tt.skipTour} className="grid size-8 shrink-0 place-items-center rounded-full text-[#141416]/60 hover:bg-[#f0f0f2]"><XIcon size={16} weight="bold" /></button>

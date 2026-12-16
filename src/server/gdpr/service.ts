@@ -60,6 +60,14 @@ export async function exportUserData(db: PrismaClient, userId: string, opts: { s
     db.credentialTransfer.findMany({ where: { userId }, select: { fromOrganizationId: true, decision: true, modulesCarried: true, certificatesShared: true, decidedAt: true, toOrganization: { select: { name: true } } } }),
     db.calendarEvent.findMany({ where: { userId }, select: { title: true, type: true, startsAt: true, endsAt: true, href: true, createdAt: true, updatedAt: true, organization: { select: { name: true } } }, orderBy: { startsAt: "asc" } }),
   ]);
+  // The new courses and the learner's own settings (FEJLLISTE 46): progress, how they like to learn, weekly check-ins
+  // (incl. their own note) and badges.
+  const [courseProgress, learningPreferences, aiAdoptionCheckIns, badges] = await Promise.all([
+    db.kursusFremdrift.findMany({ where: { userId }, select: { itemId: true, completedAt: true, organization: { select: { name: true } } }, orderBy: { completedAt: "asc" } }),
+    db.learnerPreference.findUnique({ where: { userId }, select: { learnFormat: true, readDepth: true, ttsRate: true, largeText: true, highContrast: true, dyslexia: true, calm: true, updatedAt: true } }),
+    db.aiAdoptionCheckIn.findMany({ where: { userId }, select: { weekStart: true, usage: true, applied: true, learnedNew: true, note: true, createdAt: true }, orderBy: { weekStart: "asc" } }),
+    db.userBadge.findMany({ where: { userId }, select: { badgeId: true, unlockedAt: true } }),
+  ]);
   await writeAudit(db, { action: "USER_DATA_EXPORTED", actorUserId: userId, targetType: "user", targetId: userId });
   return {
     exportedAt: new Date().toISOString(),
@@ -81,6 +89,10 @@ export async function exportUserData(db: PrismaClient, userId: string, opts: { s
     certificateShares,
     credentialTransfers,
     calendarEvents,
+    courseProgress,
+    learningPreferences,
+    aiAdoptionCheckIns,
+    badges,
   };
 }
 
