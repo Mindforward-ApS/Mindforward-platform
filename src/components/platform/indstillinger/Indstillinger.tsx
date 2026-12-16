@@ -467,7 +467,7 @@ export function Indstillinger({ name, email, photo: initialPhoto, initials, memb
           {/* The admin pages moved to the sidebar (Marco 2026-12-11). */}
         </nav>
         {/* The section fills the rest of the page; a tall section scrolls inside. */}
-        <div data-ind-cards className="min-h-0 min-w-0 overflow-y-auto [scrollbar-width:none]">{body[tab]}</div>
+        <div data-ind-cards className="relative min-h-0 min-w-0 overflow-y-auto [scrollbar-width:none]">{body[tab]}</div>
       </div>
     </div>
   );
