@@ -5,7 +5,7 @@ import { useActionState, useRef, useState, type ReactNode } from "react";
 import type { FormState } from "@/components/admin/action-form";
 import { BrandIcon, type BrandKey } from "@/components/ui/brand-icon";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { intlTag } from "@/lib/i18n";
+import { intlTag } from "@/lib/i18n/client";
 import type { Messages } from "@/lib/i18n/da";
 import { b2bSeatTiers, billingRules } from "@/lib/config/plans";
 import { BRANCHER, GRUNDROLLER, stillingName } from "@/lib/stillinger";

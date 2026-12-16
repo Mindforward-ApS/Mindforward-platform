@@ -16,7 +16,4 @@ export function getMessages(locale: Locale = defaultLocale): Messages {
   return dictionaries[locale] ?? dictionaries[defaultLocale];
 }
 
-/** Replace {name} placeholders. Values are inserted as text; React/React Email escape them on render. */
-export function format(template: string, vars: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in vars ? String(vars[key]) : match));
-}
+export { format } from "./format";

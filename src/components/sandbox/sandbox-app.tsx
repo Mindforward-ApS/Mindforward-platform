@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { cx, Notice } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import type { Concept } from "@/server/sandbox/events";
 import type { SandboxState } from "@/server/sandbox/reducer";
 import type { NavId } from "@/server/sandbox/skin-schema";

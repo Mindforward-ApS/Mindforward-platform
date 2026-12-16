@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type
 import { Icon } from "@/components/ui/icons";
 import { Badge, Button, cx, Notice } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import type { OpenSandboxResult, PlayerActionResult, PlayerStep } from "@/server/modules/player-types";
 import { ChoiceCard, ContextPanel, MarkRow, num, PassBadge, ScoreBar, type ChoiceState } from "./kit";
 import { Markdown } from "./markdown";

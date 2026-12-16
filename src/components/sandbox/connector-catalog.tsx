@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Badge, Button, cx } from "@/components/ui/primitives";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import type { ConnectorId, Scope } from "@/server/sandbox/events";
 import type { SandboxState } from "@/server/sandbox/reducer";
 import { SbIcon } from "./sandbox-icons";

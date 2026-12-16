@@ -9,7 +9,7 @@
 import { useMemo, useState } from "react";
 import { CaretDownIcon, CaretLeftIcon, CaretRightIcon, InfoIcon } from "@phosphor-icons/react";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
 import { lastMonths, weeksOfMonth } from "@/lib/laeringstid";
 import { formatDuration } from "@/components/platform/gamification/names";
 

@@ -10,7 +10,7 @@ import { CARD, CommunityTabs, MfLogo, ORANGE } from "@/components/platform/commu
 import { COMMUNITY_ENABLED } from "@/lib/config/features";
 import { Avatar, BOARD } from "@/components/platform/leaderboard/Leaderboard";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
 
 type Msg = { me: boolean; who?: string; text: string; time: string };
 type Thread = { id: string; name: string; kind: "person" | "group" | "mindforward"; sub: string; time: string; unread: boolean; members?: number; msgs: Msg[] };

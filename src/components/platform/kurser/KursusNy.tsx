@@ -10,7 +10,7 @@ import { ModulFelt } from "./ModulFelt";
 import { LaastSloer, useLockLabel } from "./LaastSloer";
 import { useGennemfoert } from "./kursus-fremdrift";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";
 

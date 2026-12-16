@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { ArrowLeftIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import type { OnboardingKind, SideStep } from "@/lib/config/onboarding";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { LegalLine } from "./legal-line";
 
 // Sign-up, log-in and onboarding frame (Marco 2026-12-11, the approved onboarding): the brown brand panel on the left

@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import { CaretLeftIcon, CaretRightIcon, CheckIcon, ClockIcon, HeartIcon, ListChecksIcon, LockSimpleIcon, StarIcon } from "@phosphor-icons/react";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
 import { LaastSloer } from "@/components/platform/kurser/LaastSloer";
 
 const BAR = "linear-gradient(90deg, #FFC542 0%, #FF7A2F 50%, #EC333B 100%)";

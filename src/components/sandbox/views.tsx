@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Badge, Button, Check, cx, EmptyState, Field, Notice, Select, TextArea, type Tone } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
 import { detectPii } from "@/lib/pii";
 import type { SandboxState } from "@/server/sandbox/reducer";
 import { newOverlayId, streamConnectorDemo } from "./api";

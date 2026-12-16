@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { useT } from "@/components/i18n/I18nProvider";
 import { OnboardingFrame } from "@/components/onboarding/frame";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { Choice, ErrorNote, Primary } from "@/components/onboarding/parts";
 import type { SideStep } from "@/lib/config/onboarding";
 import type { PlacementTest } from "@/lib/schemas/placement";

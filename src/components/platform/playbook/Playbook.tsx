@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRightIcon, ChatTextIcon, LightningIcon, NewspaperIcon, PlugsConnectedIcon } from "@phosphor-icons/react";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { CATEGORIES, categoryText } from "./data";
 import { Tabs } from "./parts";
 import type { PbJob } from "./types";

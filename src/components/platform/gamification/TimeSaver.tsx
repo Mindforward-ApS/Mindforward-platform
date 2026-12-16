@@ -8,12 +8,12 @@ import { useCalm } from "./store";
 import { ACCENT_TEXT } from "./tokens";
 import { formatDuration } from "./names";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, getMessages, intlTag, type Locale, type Messages } from "@/lib/i18n";
+import { da, format, intlTag, type Locale, type Messages } from "@/lib/i18n/client";
 
 const WORKDAY_MINUTES = 450;
 
 /** "6 t 20 min" (Danish by default) or "6 h 20 min" with the English dictionary. */
-export function formatMinutes(m: number, t: Messages = getMessages("da")): string {
+export function formatMinutes(m: number, t: Messages = da): string {
   return formatDuration(t, m);
 }
 export const workdays = (m: number, locale: Locale = "da") => (Math.round((m / WORKDAY_MINUTES) * 10) / 10).toLocaleString(intlTag(locale));

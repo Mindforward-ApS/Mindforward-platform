@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { format, getMessages, type Messages } from "@/lib/i18n";
+import { da, format, type Messages } from "@/lib/i18n/client";
 import { badgeText, levelName } from "./names";
 
 // Client state for gamification v1 (Marco 2026-12-06): the HUD numbers (XP, level, streak, badge count), the
@@ -59,7 +59,7 @@ let LEVEL_STEPS: number[] = [0];
 let NO_XP = false;
 let TITLES: string[] = ["Nysgerrig"];
 /** The viewer's dictionary for the live-region text; set by GamificationInit (Danish until then). */
-let T: Messages = getMessages("da");
+let T: Messages = da;
 
 const INITIAL: State = {
   ready: false,

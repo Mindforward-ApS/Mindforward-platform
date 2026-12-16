@@ -14,7 +14,7 @@ import {
 import { CARD, CommunityTabs, MfLogo, ORANGE } from "@/components/platform/community/Community";
 import { Avatar, BOARD, ME } from "@/components/platform/leaderboard/Leaderboard";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 type Post = { id: string; name: string; time: string; text: string; likes: number; comments: number };
 type GroupId = "venner" | "study" | "cykel" | "mindforward" | "ledelsen";

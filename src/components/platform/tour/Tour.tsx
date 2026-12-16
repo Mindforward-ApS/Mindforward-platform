@@ -13,7 +13,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { ArrowLeftIcon, ArrowRightIcon, XIcon } from "@phosphor-icons/react";
 import { markTourSeen } from "@/app/(learner)/tour-actions";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import { COMMUNITY_ENABLED, LEADERBOARD_ENABLED } from "@/lib/config/features";
 import { nextShown, onStepPage, parseSaved, pickTarget, selectorFor, shouldAutoStart, tourSteps, type SavedTour, type TourKind } from "@/lib/tour";
 

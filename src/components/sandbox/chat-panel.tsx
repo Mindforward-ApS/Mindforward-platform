@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Badge, Button, cx, Notice } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag, type Messages } from "@/lib/i18n";
+import { format, intlTag, type Messages } from "@/lib/i18n/client";
 import { detectPii, type PiiKind } from "@/lib/pii";
 import { newOverlayId, streamChat } from "./api";
 import { SbIcon } from "./sandbox-icons";

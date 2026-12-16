@@ -8,7 +8,7 @@ import { MineKurserBoks } from "@/components/platform/oversigt/MineKurserBoks";
 import type { KursusSummary } from "@/server/kurser/catalog";
 import { useGennemfoert } from "./kursus-fremdrift";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 /** Det godkendte certifikat (V7 "Bevis") i kortets billedfelt; nedtonet, indtil kurset er gennemført (som Samling). */
 function Bevis({ cert, done }: { cert: ReactNode; done: boolean }) {

@@ -6,7 +6,7 @@
 import { useState, useTransition } from "react";
 import { chooseTrack } from "@/app/(learner)/konto/actions";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 type Track = { key: string; displayName: string };
 

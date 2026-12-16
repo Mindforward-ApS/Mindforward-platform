@@ -8,7 +8,7 @@ import { useCalm, useGamification } from "./store";
 import { ACCENT_TEXT } from "./tokens";
 import { levelName } from "./names";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 const PILL = "inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-[#141416]/12 bg-pf-white px-3 text-[13.5px] font-semibold tabular-nums";
 

@@ -11,7 +11,7 @@ import { billingPortal, buyLicences, changeLicences } from "@/app/(learner)/kont
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
 import { decideSeatChange, periodNetOre, seatQuote } from "@/lib/billing/seat-quote";
 import { billingRules } from "@/lib/config/plans";
-import { format, intlTag } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
 
 const CARD = "rounded-[10px] border border-[var(--pf-ebe4e0)] bg-pf-white";
 const GHOST = "inline-flex h-9 items-center rounded-[8px] border border-[#e6e6e9] bg-pf-white px-3.5 text-[13px] font-semibold transition hover:border-[#141416]/30 disabled:opacity-60";

@@ -6,7 +6,7 @@ import { HeroCard, HeroChips, HeroTitle, Panel } from "@/components/ui/cards";
 import { Icon } from "@/components/ui/icons";
 import { Button, ButtonLink, Notice } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import type { PlayerResult, PlayerState } from "@/server/modules/player-types";
 import { MarkRow, num, PassBadge, ScoreBar } from "./kit";
 

@@ -8,7 +8,7 @@ import { HexBadge, toneFor } from "./HexBadge";
 import { ACCENT_TEXT, BAR } from "./tokens";
 import { badgeText, levelName } from "./names";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, intlTag } from "@/lib/i18n";
+import { format, intlTag } from "@/lib/i18n/client";
 
 export interface BadgeCard {
   id: string;

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/ui/icons";
 import { Badge, Button, cx, Kbd, Notice, StepSegments } from "@/components/ui/primitives";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 import type { OpenSandboxResult, PlayerActionResult, PlayerState } from "@/server/modules/player-types";
 import { num, PlayerHeader } from "./kit";
 import { ModuleResult } from "./module-result";

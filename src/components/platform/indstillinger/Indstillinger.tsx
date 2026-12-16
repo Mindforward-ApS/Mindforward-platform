@@ -17,7 +17,7 @@ import { setLocaleAction } from "@/app/locale-actions";
 import { useRouter } from "next/navigation";
 import { setTrainingReminders } from "@/app/(learner)/konto/paamindelser/actions";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
-import { format, type Locale } from "@/lib/i18n";
+import { format, type Locale } from "@/lib/i18n/client";
 import { isApiPhoto } from "@/lib/avatar";
 import { removeProfilePhoto, saveProfilePhoto } from "@/app/(learner)/konto/actions";
 import { ToFaktor } from "./ToFaktor";

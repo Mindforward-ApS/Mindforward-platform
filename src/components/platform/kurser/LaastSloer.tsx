@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { LockSimpleIcon } from "@phosphor-icons/react";
 import { moduleGate, type ExamMeta } from "@/lib/kurser-eksamen";
 import { useT } from "@/components/i18n/I18nProvider";
-import { format } from "@/lib/i18n";
+import { format } from "@/lib/i18n/client";
 
 /** The short line under the lock for a module that cannot be opened yet, or null when it is open. */
 export function useLockLabel(exams: readonly ExamMeta[], done: readonly string[], maxOpen: number, introOnly = false) {
