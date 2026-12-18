@@ -84,6 +84,12 @@ export const daPractice = {
       or: "Eller",
     },
     company: {
+      cvr: "CVR-nummer",
+      cvrSearching: "Henter fra CVR …",
+      cvrIndustry: "Branche: {name}",
+      cvrFound: "Hentet fra CVR.",
+      cvrNotFound: "Vi fandt ikke det CVR-nummer. Skriv navnet selv.",
+      cvrUnavailable: "Vi kan ikke hente fra CVR lige nu. Skriv navnet selv.",
       seats: "Antal licenser",
       discount: "−{pct} %",
       fullPrice: "Fuld pris",

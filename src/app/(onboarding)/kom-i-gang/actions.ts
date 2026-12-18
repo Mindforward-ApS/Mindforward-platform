@@ -32,7 +32,10 @@ import {
 } from "@/server/onboarding/service";
 import { createJoinLink, inviteByEmail } from "@/server/orgs/invitations";
 import { savePreferences } from "@/server/lessonflow/service";
-import { findStilling } from "@/lib/stillinger";
+import { brancheForDb07, findStilling, stillingName } from "@/lib/stillinger";
+import { cachedLookup, CVR_PATTERN } from "@/server/connectors/lookup";
+import { CVR_LOOKUP_LIMIT, lookupProvider } from "@/server/connectors/service";
+import { consumeRateLimit } from "@/server/security/rate-limit";
 import { getLocale, getT } from "@/server/i18n/locale";
 import { sendWelcomeEmail } from "@/server/onboarding/welcome";
 
@@ -71,6 +74,26 @@ export async function saveMembership(_prev: FormState | null, formData: FormData
 
 const companyInput = z.object({ name: z.string().trim().min(2).max(120) });
 
+export type CvrLookup = { kind: "found"; name: string; industry: string | null } | { kind: "not-found" | "unavailable" };
+
+/**
+ * "Om jeres virksomhed": the CVR number fetches the company's name and main industry from the CVR register
+ * (Marco 2026-12-18). The industry is ours when the code matches one of our brancher, otherwise the register's own text.
+ */
+export async function lookupCvrStep(raw: string): Promise<CvrLookup> {
+  const ctx = await requireUser();
+  const cvr = String(raw).replace(/\D/g, "");
+  if (!CVR_PATTERN.test(cvr)) return { kind: "not-found" };
+  const provider = lookupProvider();
+  if (!provider) return { kind: "unavailable" };
+  const rl = await consumeRateLimit(db(), `cvr:user:${ctx.user.id}`, CVR_LOOKUP_LIMIT);
+  if (!rl.allowed) return { kind: "unavailable" };
+  const company = await cachedLookup(db(), provider, cvr);
+  if (!company) return { kind: "not-found" };
+  const branche = brancheForDb07(company.industryCode);
+  return { kind: "found", name: company.name, industry: branche ? stillingName(branche.name, await getLocale()) : (company.industryText ?? null) };
+}
+
 /**
  * Erhverv: creates the company (user = OWNER) or updates it on a second visit. The licence count sets
  * Organization.seatLimit (min. 5). Then the company's tool, before any invitation (Marco 2026-12-16).
@@ -84,7 +107,9 @@ export async function saveCompanyStep(_prev: FormState | null, formData: FormDat
   const user = await db().user.findUnique({ where: { id: ctx.user.id }, select: { signupAccountType: true } });
   if (!ctx.session.activeOrganizationId && allowedAccountType(user?.signupAccountType ?? null, privateSignupEnabled()) === "PERSONAL") redirect("/start");
   // TODO(billing): SIZE_10_PLUS (volume tiers) and ENTERPRISE (over 25, kontakt os) have no Stripe price/flow yet — recorded only.
-  await saveCompany(db(), { userId: ctx.user.id, sessionId: ctx.session.id, activeOrganizationId: ctx.session.activeOrganizationId, name: parsed.data.name, band: seats.band, seats: seats.seats });
+  // The CVR number is optional: sign-up must also work when the register is down or the company has none yet.
+  const cvr = String(formData.get("cvr") ?? "").replace(/\D/g, "");
+  await saveCompany(db(), { userId: ctx.user.id, sessionId: ctx.session.id, activeOrganizationId: ctx.session.activeOrganizationId, name: parsed.data.name, band: seats.band, seats: seats.seats, cvr: CVR_PATTERN.test(cvr) ? cvr : null });
   redirect("/kom-i-gang?trin=vaerktoej");
 }
 
@@ -154,7 +179,7 @@ export async function inviteTeam(_prev: FormState | null, formData: FormData): P
     logger.warn("onboarding.invite_failed", { err });
     return { error: (await getT()).orgAdmin.errors.generic };
   }
-  redirect("/kom-i-gang?trin=job");
+  redirect("/kom-i-gang?trin=start");
 }
 
 /** "Lav et link": the org's join link (shown once; only its hash is stored). */
@@ -196,7 +221,9 @@ export async function saveJob(_prev: FormState | null, formData: FormData): Prom
     create: { ...owner, brancheSlug: stilling.branche.slug, stillingSlug: stilling.slug },
     update: { brancheSlug: stilling.branche.slug, stillingSlug: stilling.slug },
   });
-  redirect(formData.get("fra") === "indstillinger" ? "/konto?fane=laering" : "/kom-i-gang?trin=start");
+  if (formData.get("fra") === "indstillinger") redirect("/konto?fane=laering");
+  // A company's admin invites colleagues right after their own job (Marco 2026-12-18).
+  redirect((await loadOnboarding(db(), owner)).role === "virksomhed" ? "/kom-i-gang?trin=inviter" : "/kom-i-gang?trin=start");
 }
 
 const learnInput = z.object({ format: z.enum(["read", "listen"]), depth: z.enum(["bullets", "short", "long"]) });
@@ -235,8 +262,8 @@ export async function saveTool(_prev: FormState | null, formData: FormData): Pro
     throw err;
   }
   const o = await loadOnboarding(db(), owner);
-  // A company chooses its tool before inviting colleagues and before the starting point.
-  if (o.role === "virksomhed" && !o.profile?.startPath) redirect("/kom-i-gang?trin=inviter");
+  // A company chooses its tool before the admin's job, inviting colleagues and the starting point.
+  if (o.role === "virksomhed" && !o.profile?.startPath) redirect("/kom-i-gang?trin=job");
   if (o.profile?.startPath === "PLACEMENT_TEST") redirect(`/niveautest/${slug}?fra=kom-i-gang`);
   redirect("/kom-i-gang?trin=laering");
 }

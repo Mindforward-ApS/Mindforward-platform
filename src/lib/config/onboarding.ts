@@ -98,7 +98,7 @@ export type StepId = "type" | "navn" | "tilmeld" | "kode" | "velkommen" | "tilga
 /** The steps of each flow (Marco 2026-12-11, the approved onboarding): no separate Velkommen (Du er klar! ends it),
  *  Tilgængelighed after the e-mail, Sådan lærer du bedst before the plan. The progress bar counts these.
  *  Marco 2026-12-16: a company picks its tool right after "Om jeres virksomhed", before inviting, so every colleague
- *  gets it; an employee is asked their name first and skips the tool when the company has chosen one. */
+ *  gets it. Marco 2026-12-18: the admin's own job comes before inviting colleagues. An employee is asked their name first and skips the tool when the company has chosen one. */
 export interface StepOptions {
   /** The company has chosen its tool: an employee skips the tool step. */
   companyTool?: boolean;
@@ -108,7 +108,7 @@ export interface StepOptions {
 
 export function onboardingSteps(role: OnboardingRole, path: StartPathKey | null, opts: StepOptions = {}): StepId[] {
   const test: StepId[] = path === "FROM_SCRATCH" ? [] : ["test"];
-  if (role === "virksomhed") return ["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "inviter", "job", "start", ...test, "laering", "plan"];
+  if (role === "virksomhed") return ["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "job", "inviter", "start", ...test, "laering", "plan"];
   if (role === "medarbejder") return ["navn", "tilgaengelighed", "job", "start", ...(opts.companyTool ? [] : (["vaerktoej"] as StepId[])), ...test, "laering", "plan"];
   const membership: StepId[] = opts.membership === false ? [] : ["medlemskab"];
   return ["tilmeld", "kode", "tilgaengelighed", ...membership, "job", "start", "vaerktoej", ...test, "laering", "plan"];

@@ -26,7 +26,9 @@ import { guardPage } from "@/server/auth/page-guard";
 import { db } from "@/server/db";
 import { applyCompanyTool, loadOnboarding, nextStepFor, OnboardingError, slugOfTrack, type OnboardingContext } from "@/server/onboarding/service";
 import { AccountTypeForm, NameForm } from "@/components/onboarding/account-forms";
-import { finishOnboarding, inviteTeam, makeInviteLink, saveAccessibility, saveAccountType, saveCompanyStep, saveJob, saveLearning, saveMembership, saveName, saveStart, saveTool } from "./actions";
+import { brancheForDb07 } from "@/lib/stillinger";
+import { knownIndustryCode } from "@/server/connectors/lookup";
+import { finishOnboarding, inviteTeam, makeInviteLink, saveAccessibility, lookupCvrStep, saveAccountType, saveCompanyStep, saveJob, saveLearning, saveMembership, saveName, saveStart, saveTool } from "./actions";
 import { getPreferences } from "@/server/lessonflow/service";
 import { kursus, TOOL_NAME, type Tool } from "@/server/kurser/catalog";
 import { getLocale, getT } from "@/server/i18n/locale";
@@ -131,9 +133,12 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
     case "job": {
       const orgId = ctx.session.activeOrganizationId;
       const p = orgId ? await db().onboardingProfile.findUnique({ where: { organizationId_userId: { userId: ctx.user.id, organizationId: orgId } }, select: { brancheSlug: true, stillingSlug: true } }) : null;
+      // The company's industry from CVR ("Om jeres virksomhed") is preselected, for the owner and for every colleague.
+      const org = orgId && !p?.brancheSlug ? await db().organization.findUnique({ where: { id: orgId }, select: { cvr: true } }) : null;
+      const companyBranche = brancheForDb07(await knownIndustryCode(db(), org?.cvr))?.slug;
       return (
         <OnboardingFrame {...frame} title={pg.jobTitle} lead={pg.jobLead}>
-          <JobForm initial={{ branche: p?.brancheSlug ?? "", stilling: p?.stillingSlug ?? "" }} action={saveJob} />
+          <JobForm initial={{ branche: p?.brancheSlug ?? companyBranche ?? "", stilling: p?.stillingSlug ?? "" }} action={saveJob} />
         </OnboardingFrame>
       );
     }
@@ -170,10 +175,12 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             prices={billingEnabled() ? { small: formatKroner(p.SIZE_1_9.perUserOre), large: formatKroner(p.SIZE_10_PLUS.perUserOre) } : null}
             initial={{
               name: o?.orgType === "BUSINESS" ? o.organizationName : "",
+              cvr: o?.orgType === "BUSINESS" ? (o.organizationCvr ?? "") : "",
               band: o?.profile?.teamSizeBand ?? "",
               ...(o?.orgType === "BUSINESS" && o.profile?.teamSizeBand ? { seats: o.profile.teamSizeBand === "ENTERPRISE" ? "25+" : String(o.seatLimit) } : {}),
             }}
             action={saveCompanyStep}
+            lookup={lookupCvrStep}
           />
         </OnboardingFrame>
       );
@@ -211,7 +218,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
             }
             action={inviteTeam}
             linkAction={makeInviteLink}
-            skipHref={hrefFor("job")}
+            skipHref={hrefFor("start")}
             linkPlaceholder={`${new URL(serverEnv().APP_URL).host}/deltag/…`}
           />
         </OnboardingFrame>

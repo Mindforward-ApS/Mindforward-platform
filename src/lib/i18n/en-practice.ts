@@ -87,6 +87,12 @@ export const enPractice: Widen<typeof daPractice> = {
       or: "Or",
     },
     company: {
+      cvr: "CVR number",
+      cvrSearching: "Fetching from CVR …",
+      cvrIndustry: "Industry: {name}",
+      cvrFound: "Fetched from CVR.",
+      cvrNotFound: "We could not find that CVR number. Type the name yourself.",
+      cvrUnavailable: "We cannot fetch from CVR right now. Type the name yourself.",
       seats: "Number of licenses",
       discount: "−{pct}%",
       fullPrice: "Full price",

@@ -57,8 +57,8 @@ describe("steps (preview order)", () => {
   });
 
   it("erhverv: company, then the company's tool, then invitations (Marco 2026-12-16: tool before invites)", () => {
-    expect(onboardingSteps("virksomhed", null)).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "inviter", "job", "start", "test", "laering", "plan"]);
-    expect(onboardingSteps("virksomhed", "FROM_SCRATCH")).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "inviter", "job", "start", "laering", "plan"]);
+    expect(onboardingSteps("virksomhed", null)).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "job", "inviter", "start", "test", "laering", "plan"]);
+    expect(onboardingSteps("virksomhed", "FROM_SCRATCH")).toEqual(["tilmeld", "kode", "tilgaengelighed", "firma", "vaerktoej", "job", "inviter", "start", "laering", "plan"]);
   });
 
   it("invited employee: name first, no company or membership steps, no tool step when the company has one", () => {
