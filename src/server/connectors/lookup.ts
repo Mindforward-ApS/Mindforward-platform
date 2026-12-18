@@ -16,6 +16,8 @@ export interface CompanyInfo {
   name: string;
   industryCode: string | null;
   codeSystem: CodeSystem;
+  /** The register's own name for the main industry (Erhvervsstyrelsen "branchetekst"), when the provider has it. */
+  industryText?: string | null;
 }
 
 export interface CompanyLookupProvider {
@@ -40,7 +42,7 @@ export const fixtureProvider: CompanyLookupProvider = {
 };
 
 // Erhvervsstyrelsen "system-til-system" (Elasticsearch). Requires a signed agreement + credentials.
-// Not exercised until the agreement is in place (docs/OPEN-QUESTIONS.md); response shape validated with Zod.
+// The service answers on http only (https times out, checked 2026-12-18). Response shape validated with Zod.
 const erstHit = z.object({
   hits: z.object({
     hits: z.array(
@@ -50,7 +52,7 @@ const erstHit = z.object({
             cvrNummer: z.union([z.number(), z.string()]),
             virksomhedMetadata: z.object({
               nyesteNavn: z.object({ navn: z.string() }).nullable().optional(),
-              nyesteHovedbranche: z.object({ branchekode: z.string() }).nullable().optional(),
+              nyesteHovedbranche: z.object({ branchekode: z.string(), branchetekst: z.string().nullable().optional() }).nullable().optional(),
             }),
           }),
         }),
@@ -59,7 +61,7 @@ const erstHit = z.object({
   }),
 });
 
-export function erstProvider(credentials: { user: string; password: string }, url = "https://distribution.virk.dk/cvr-permanent/virksomhed/_search"): CompanyLookupProvider {
+export function erstProvider(credentials: { user: string; password: string }, url = "http://distribution.virk.dk/cvr-permanent/virksomhed/_search"): CompanyLookupProvider {
   return {
     name: "erst",
     async lookup(cvr) {
@@ -76,12 +78,12 @@ export function erstProvider(credentials: { user: string; password: string }, ur
       const parsed = erstHit.parse(await res.json());
       const v = parsed.hits.hits[0]?._source.Vrvirksomhed;
       if (!v) return null;
-      return { cvr, name: v.virksomhedMetadata.nyesteNavn?.navn ?? cvr, industryCode: v.virksomhedMetadata.nyesteHovedbranche?.branchekode ?? null, codeSystem: "DB25" };
+      return { cvr, name: v.virksomhedMetadata.nyesteNavn?.navn ?? cvr, industryCode: v.virksomhedMetadata.nyesteHovedbranche?.branchekode ?? null, codeSystem: "DB25", industryText: v.virksomhedMetadata.nyesteHovedbranche?.branchetekst ?? null };
     },
   };
 }
 
-const cachedPayload = z.object({ name: z.string(), industryCode: z.string().nullable(), codeSystem: z.enum(["DB25", "DB07"]) });
+const cachedPayload = z.object({ name: z.string(), industryCode: z.string().nullable(), codeSystem: z.enum(["DB25", "DB07"]), industryText: z.string().nullable().optional() });
 
 /** Cache first (30 days), then the provider. Failures are logged and treated as "not found" (the picker takes over). */
 export async function cachedLookup(db: PrismaClient, provider: CompanyLookupProvider, cvr: string, now = new Date()): Promise<CompanyInfo | null> {
@@ -99,8 +101,16 @@ export async function cachedLookup(db: PrismaClient, provider: CompanyLookupProv
     return null;
   }
   if (info) {
-    const payload = { name: info.name, industryCode: info.industryCode, codeSystem: info.codeSystem };
+    const payload = { name: info.name, industryCode: info.industryCode, codeSystem: info.codeSystem, industryText: info.industryText ?? null };
     await db.companyLookupCache.upsert({ where: { cvr }, create: { cvr, provider: provider.name, payload, fetchedAt: now }, update: { provider: provider.name, payload, fetchedAt: now } });
   }
   return info;
+}
+
+/** The main industry code we already hold for a company (any age, no call to the provider), e.g. to preselect "Dit job". */
+export async function knownIndustryCode(db: PrismaClient, cvr: string | null | undefined): Promise<string | null> {
+  if (!cvr || !CVR_PATTERN.test(cvr)) return null;
+  const hit = await db.companyLookupCache.findUnique({ where: { cvr }, select: { payload: true } });
+  const p = hit ? cachedPayload.safeParse(hit.payload) : null;
+  return p?.success ? p.data.industryCode : null;
 }

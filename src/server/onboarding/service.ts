@@ -69,6 +69,7 @@ export interface OnboardingContext {
   orgType: OrganizationType;
   membershipRole: MembershipRole;
   organizationName: string;
+  organizationCvr: string | null;
   seatLimit: number;
   profile: OnboardingProfile | null;
   trackKey: TrackKey | null;
@@ -79,7 +80,7 @@ export interface OnboardingContext {
 async function membershipOf(db: PrismaClient, owner: Owner) {
   const m = await db.membership.findFirst({
     where: { userId: owner.userId, organizationId: owner.organizationId, deactivatedAt: null, organization: { deletedAt: null } },
-    select: { role: true, organization: { select: { type: true, name: true, seatLimit: true, defaultTrack: { select: { key: true } } } }, user: { select: { firstName: true, name: true } } },
+    select: { role: true, organization: { select: { type: true, name: true, cvr: true, seatLimit: true, defaultTrack: { select: { key: true } } } }, user: { select: { firstName: true, name: true } } },
   });
   if (!m) throw new OnboardingError("NOT_MEMBER");
   return m;
@@ -100,6 +101,7 @@ export async function loadOnboarding(db: PrismaClient, owner: Owner): Promise<On
     orgType: m.organization.type,
     membershipRole: m.role,
     organizationName: m.organization.name,
+    organizationCvr: m.organization.cvr,
     profile,
     trackKey: track?.key ?? null,
     hasPlacementForTrack: Boolean(placement),
@@ -155,7 +157,7 @@ export async function savePersonalPlan(
  */
 export async function saveCompany(
   db: PrismaClient,
-  args: { userId: string; sessionId: string; activeOrganizationId: string | null; name: string; band: TeamSizeBandKey; seats: number },
+  args: { userId: string; sessionId: string; activeOrganizationId: string | null; name: string; band: TeamSizeBandKey; seats: number; cvr?: string | null },
 ): Promise<{ organizationId: string }> {
   // Only someone who chose Virksomhed (or already runs a company) gets a company here — never a private account too.
   const seatLimit = Math.max(billingRules.b2bMinSeats, Math.floor(args.seats));
@@ -163,7 +165,7 @@ export async function saveCompany(
   if (args.activeOrganizationId) {
     const m = await db.membership.findFirst({
       where: { userId: args.userId, organizationId: args.activeOrganizationId, deactivatedAt: null },
-      select: { role: true, organization: { select: { type: true, name: true } } },
+      select: { role: true, organization: { select: { type: true, name: true, cvr: true } } },
     });
     if (m?.organization.type === "BUSINESS" && (m.role === "OWNER" || m.role === "ADMIN")) {
       const owner = { userId: args.userId, organizationId: args.activeOrganizationId };
@@ -171,6 +173,7 @@ export async function saveCompany(
         await db.organization.update({ where: { id: owner.organizationId }, data: { name } });
         await writeAudit(db, { action: "ORG_RENAMED", actorUserId: args.userId, organizationId: owner.organizationId, targetType: "organization", targetId: owner.organizationId });
       }
+      if (m.role === "OWNER" && args.cvr && m.organization.cvr !== args.cvr) await db.organization.update({ where: { id: owner.organizationId }, data: { cvr: args.cvr } });
       // The licence count until billing takes over (a subscription's quantity wins: src/server/billing/sync.ts).
       if (m.role === "OWNER" && (await db.subscription.count({ where: { organizationId: owner.organizationId } })) === 0) {
         await db.organization.update({ where: { id: owner.organizationId }, data: { seatLimit } });
@@ -181,6 +184,7 @@ export async function saveCompany(
   }
   await db.user.updateMany({ where: { id: args.userId, signupAccountType: null }, data: { signupAccountType: "BUSINESS" } });
   const org = await createBusinessOrg(db, { userId: args.userId, sessionId: args.sessionId, name, seats: seatLimit });
+  if (args.cvr) await db.organization.update({ where: { id: org.id }, data: { cvr: args.cvr } });
   await upsertProfile(db, { userId: args.userId, organizationId: org.id }, { teamSizeBand: args.band });
   return { organizationId: org.id };
 }

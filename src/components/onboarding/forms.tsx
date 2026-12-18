@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useRef, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import type { FormState } from "@/components/admin/action-form";
 import { BrandIcon, type BrandKey } from "@/components/ui/brand-icon";
 import { useLocale, useT } from "@/components/i18n/I18nProvider";
@@ -248,20 +248,48 @@ export function CompanyForm({
   prices,
   initial,
   action,
+  lookup,
   continueLabel,
 }: {
   t: T["company"];
   /** null while billing is off (BILLING_ENABLED): the licence count stays (it sets the seats), no prices or discounts. */
   prices: { small: string; large: string } | null;
   /** seats: the saved licence count ("5" … "25", "25+"), so going back shows what was chosen. */
-  initial: { name: string; band: string; seats?: string };
+  initial: { name: string; cvr?: string; band: string; seats?: string };
   action: Action;
+  /** CVR number → the company's name and main industry from the CVR register. */
+  lookup: (cvr: string) => Promise<{ kind: "found"; name: string; industry: string | null } | { kind: "not-found" | "unavailable" }>;
   continueLabel: string;
 }) {
   const p = useT().practice.forms.company;
   const locale = useLocale();
   const [state, formAction] = useActionState(action, null);
   const [name, setName] = useState(initial.name);
+  const [cvr, setCvr] = useState(initial.cvr ?? "");
+  const [found, setFound] = useState<{ cvr: string; kind: "found" | "not-found" | "unavailable"; industry?: string | null } | null>(null);
+  // The name we filled in ourselves: a name the user typed is never overwritten.
+  const filled = useRef("");
+  // A full CVR number (8 digits) fetches the name and the industry by itself.
+  useEffect(() => {
+    if (cvr.length !== 8) return;
+    let stale = false;
+    lookup(cvr)
+      .then((r) => {
+        if (stale) return;
+        setFound({ cvr, kind: r.kind, industry: r.kind === "found" ? r.industry : null });
+        if (r.kind === "found") {
+          const before = filled.current;
+          const fetched = r.name.slice(0, 120);
+          filled.current = fetched;
+          setName((cur) => (!cur.trim() || cur === before ? fetched : cur));
+        }
+      })
+      .catch(() => !stale && setFound({ cvr, kind: "unavailable" }));
+    return () => {
+      stale = true;
+    };
+  }, [cvr, lookup]);
+  const hit = found?.cvr === cvr ? found : null;
   // Licences (Marco 2026-12-11): 5, 10, 15, 20, 25 with volume discount, or over 25 (kontakt os). Saved as the
   // existing size band: 5 → SIZE_1_9, 10–25 → SIZE_10_PLUS, over 25 → ENTERPRISE.
   const initialSeats = initial.seats ?? (initial.band === "ENTERPRISE" ? "25+" : initial.band === "SIZE_10_PLUS" ? "10" : initial.band ? "5" : "");
@@ -275,7 +303,13 @@ export function CompanyForm({
     <form action={formAction} className="grid gap-[clamp(12px,2.2vh,20px)]">
       {state?.error && <ErrorNote>{state.error}</ErrorNote>}
       <input type="hidden" name="band" value={band} />
-      <Field label={t.name} name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePlaceholder} autoComplete="organization" required maxLength={120} />
+      <div className="grid gap-x-3 gap-y-[clamp(12px,2.2vh,20px)] sm:grid-cols-[9.5rem_1fr]">
+        <Field label={p.cvr} name="cvr" value={cvr} onChange={(e) => setCvr(e.target.value.replace(/\D/g, "").slice(0, 8))} placeholder="12345678" inputMode="numeric" autoComplete="off" maxLength={11} />
+        <Field label={t.name} name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePlaceholder} autoComplete="organization" required maxLength={120} />
+        <p aria-live="polite" className="-mt-[clamp(6px,1.4vh,12px)] min-h-[1.25rem] text-[0.875rem] text-web-muted sm:col-span-2">
+          {cvr.length !== 8 ? "" : !hit ? p.cvrSearching : hit.kind === "not-found" ? p.cvrNotFound : hit.kind === "unavailable" ? p.cvrUnavailable : hit.industry ? fill(p.cvrIndustry, { name: hit.industry }) : p.cvrFound}
+        </p>
+      </div>
       <fieldset className="grid gap-2">
         <legend className="mb-3 text-[0.875rem] font-medium text-web-ink">{p.seats}</legend>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
