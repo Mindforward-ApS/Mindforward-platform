@@ -224,6 +224,38 @@
         "correctIndex": 2,
         "explanation": "At data er beskyttet, betyder ikke, at alt er tilladt. Jeres AI-politik siger, hvad du må dele."
       }
+    ],
+    "copilot-1-8": [
+      {
+        "question": "Hvad er et billede godt til?",
+        "options": [
+          "Det, du ellers skulle skrive af, fx en tavle, en graf eller en fejlmelding",
+          "At erstatte dine filer",
+          "At gemme adgangskoder"
+        ],
+        "correctIndex": 0,
+        "explanation": "En tavle, en graf eller en fejlmelding er hurtigere at fotografere end at skrive af."
+      },
+      {
+        "question": "Hvad læser Copilot oftest forkert på et billede?",
+        "options": [
+          "Trykt tekst",
+          "Håndskrift og små tal",
+          "Store overskrifter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tjek tal og navne mod billedet, før du deler svaret."
+      },
+      {
+        "question": "Hvad holder du ude af et billede, du giver Copilot?",
+        "options": [
+          "En tavle",
+          "En graf",
+          "Mennesker, legitimation og skærme med kundedata"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hold personer og kundedata ude af billedet. Se Vurdér, hvad du må indsætte i Forstå AI."
+      }
     ]
   }
 }

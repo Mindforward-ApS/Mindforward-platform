@@ -302,6 +302,28 @@
           "correctIndex": 1,
           "explanation": "Lektionen siger, at funktionen er slået til som standard, men IT kan slå den fra. Kan du ikke finde oversigten, så spørg IT.",
           "lesson": "copilot-1-6"
+        },
+        {
+          "question": "Kim har et foto af tavlen fra driftsmødet og vil sende beslutningerne til kollegerne. Hvilken besked til Copilot giver mest at arbejde videre med?",
+          "options": [
+            "\"Hvad er det her?\"",
+            "\"Beskriv billedet.\"",
+            "\"Det er tavlen fra vores driftsmøde. Skriv beslutningerne som en liste med, hvem der har ansvaret. Sæt et spørgsmålstegn ved det, du ikke kan læse.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger: Tænk først på, hvad du skal bruge bagefter. En besked, der siger, hvad billedet er, og beder om en liste med ansvar, giver et udkast, du kan tjekke.",
+          "lesson": "copilot-1-8"
+        },
+        {
+          "question": "Copilot har lavet en pæn liste ud fra en håndskrevet tavle. Ét tal kunne være et ettal eller et syvtal. Hvad gør Kim, før listen bliver delt?",
+          "options": [
+            "Lægger billedet ved siden af svaret og tjekker navne og tal",
+            "Deler listen, fordi den er maskinskrevet og let at læse",
+            "Beder Copilot om at gætte igen og bruger det nye svar"
+          ],
+          "correctIndex": 0,
+          "explanation": "I en pæn, maskinskrevet liste kan du ikke se, hvor svær håndskriften var at tyde. Tjek både navne og tal mod billedet, før du deler listen.",
+          "lesson": "copilot-1-8"
         }
       ],
       "task": {
