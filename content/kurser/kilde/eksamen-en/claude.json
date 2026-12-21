@@ -312,6 +312,28 @@
           "correctIndex": 1,
           "explanation": "The lesson says: Click the + button and turn off Memory before you send your first message. Then it applies only to that chat.",
           "lesson": "claude-1-6"
+        },
+        {
+          "question": "Kim has taken a photo of the whiteboard after the operations meeting and wants to use it to follow up. Which message gives him the most to work with?",
+          "options": [
+            "\"What is this?\"",
+            "\"Make a list of the decisions. Write who is responsible, and put a question mark next to anything you cannot read.\"",
+            "\"Describe the picture as thoroughly as you can.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "The lesson says: First think about what you want to end up with. A message that asks for a list with owners and marks what is unreadable gives you something you can work with.",
+          "lesson": "claude-1-8"
+        },
+        {
+          "question": "In the photo of the whiteboard, a time of day is almost wiped out. Claude writes a time in its list. What does Kim do before he passes the list on?",
+          "options": [
+            "Sends the list, because Claude has read the picture",
+            "Asks Claude to read the picture once more and uses that answer",
+            "Compares the time with the photo and gets it clarified if it is unclear"
+          ],
+          "correctIndex": 2,
+          "explanation": "Claude most often misreads handwriting and small numbers. Compare names and numbers with the photo, and get an unclear time clarified before anyone plans around it.",
+          "lesson": "claude-1-8"
         }
       ],
       "task": {

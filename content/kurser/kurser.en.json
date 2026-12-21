@@ -9406,6 +9406,123 @@
                   "explanation": "The settings control what Anthropic does with the text. Your company's rules decide what you are allowed to send."
                 }
               ]
+            },
+            {
+              "id": "claude-1-8",
+              "nr": "1.8",
+              "title": "Brug et billede som input",
+              "goal": "Du kan give Claude et foto eller et skærmbillede og få noget brugbart ud af det.",
+              "level": 1,
+              "goalType": "Formulering",
+              "help": "stoettet",
+              "chain": null,
+              "still": "",
+              "pending": false,
+              "noLicence": null,
+              "rhythm": "Tekst → Tekstfelt → Quiz",
+              "minutes": 8,
+              "plan": "Alle",
+              "status": "Udkast fra den redigerede udgave 20. december 2026. Lektionen har hverken video eller klik selv.",
+              "optional": false,
+              "tjek": 4,
+              "intro": {
+                "withContext": "I \"Vedhæft en fil\" bad du om stedet, hvor svaret står, {fornavn}. Men et foto har ingen paragraffer. Kig på billedet af tavlen fra driftsmødet. Et af tallene er næsten visket ud. Hvordan vil du sikre dig, at det bliver læst rigtigt?",
+                "fallback": "I \"Vedhæft en fil\" bad du om stedet, hvor svaret står. Men et foto har ingen paragraffer. Kig på billedet af tavlen fra driftsmødet. Et af tallene er næsten visket ud. Hvordan vil du sikre dig, at det bliver læst rigtigt?"
+              },
+              "blocks": [
+                {
+                  "kind": "se",
+                  "label": "SE",
+                  "type": "tekst",
+                  "text": "Et foto af en tavle kan spare dig for at skrive alle mødenoterne ind. Claude kan også hjælpe med en håndskrevet seddel, en graf eller et skærmbillede. Du vedhæfter billedet med plusknappen i skrivefeltet, ligesom du vedhæfter en fil.\n\nTænk først på, hvad du vil sidde med bagefter.\n\nTre eksempler på, hvad du kan få ud af et billede:\n\n- **Efter mødet.** Få beslutninger og opgaver fra tavlen samlet på en liste.\n- **Ved en fejl på skærmen.** Få fejlmeddelelsen forklaret, og spørg, hvad du kan prøve først.\n- **Når du læser en rapport.** Få tallene fra en graf stillet op i en tabel.\n\nPrøv at sende to forskellige beskeder sammen med det samme foto:\n\n- **Svagt:** \"Hvad er det her?\" Det giver typisk en beskrivelse af tavlen.\n- **Godt:** \"Lav en liste over beslutningerne. Skriv, hvem der har ansvaret, og sæt et spørgsmålstegn ved det, du ikke kan læse.\" Nu får du en liste, du kan arbejde videre med.\n\nSammenlign navne og tal med fotoet. Håndskrift og små tal læser Claude oftest forkert. Et utydeligt klokkeslæt skal afklares, før nogen indretter deres arbejdsdag efter det.\n\nKig også efter, hvad der ellers er kommet med på billedet:\n\n- **Hold personer ude af billedet.** Vent, til kollegerne er gået væk fra tavlen.\n- **Ingen legitimation.** Hverken pas, kørekort eller sundhedskort.\n- **Ingen kundedata.** Luk kundelisten, før du tager et skærmbillede.\n\nHvad du må dele, står i Forstå AI-lektionerne om data og regler.",
+                  "video": null,
+                  "teaser": ""
+                },
+                {
+                  "kind": "proev",
+                  "label": "PRØV",
+                  "type": "fri opgave",
+                  "tasks": {
+                    "own": "Vælg et foto eller skærmbillede fra dit arbejde som {rolle}, fx af en tavle, en graf eller en fejlmeddelelse. Undgå personer og kundedata. Skriv beskeden til Claude, og fortæl, hvad du selv vil tjekke i svaret.",
+                    "ownFallback": "Vælg et foto eller skærmbillede fra dit arbejde, fx af en tavle, en graf eller en fejlmeddelelse. Undgå personer og kundedata. Skriv beskeden til Claude, og fortæl, hvad du selv vil tjekke i svaret.",
+                    "example": "Brug fotoet af tavlen fra driftsmødet i uge 40. Skriv en besked, der giver dig et udkast til kollegerne. Hvad skal du selv tjekke, før du sender det videre?",
+                    "roles": {
+                      "salg": "Brug et foto af en mødetavle med tre fiktive kunder og næste skridt for hver. Bed om en oversigt til salgsteamet. Hvad vil du kontrollere, inden du deler den?",
+                      "marketing": "Du har et skærmbillede af en graf over de seneste seks måneders besøg på hjemmesiden. Skriv beskeden til Claude, og skriv, hvad du selv tjekker.",
+                      "oekonomi": "På en udskrift af månedens afvigelser står der håndskrevne noter. Skriv beskeden til Claude, og forklar, hvordan du vil kontrollere resultatet."
+                    }
+                  },
+                  "material": null,
+                  "options": [],
+                  "answer": null,
+                  "criteria": [
+                    {
+                      "id": "resultat",
+                      "text": "Siger, hvad der skal komme ud af billedet, ikke bare \"hvad er det\".",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "format",
+                      "text": "Siger, hvilket format svaret skal have, fx liste eller tabel.",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "tjek",
+                      "text": "Nævner, hvad brugeren selv tjekker, fx navne eller tal.",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "intet_personligt",
+                      "text": "Billedet og beskeden indeholder ikke personer eller kundedata.",
+                      "must": true,
+                      "onlyOwn": false
+                    }
+                  ],
+                  "hints": [
+                    "Hvad skal du bruge billedet til bagefter? Skriv det.",
+                    "Bed om et format, og bed Claude markere det, den ikke kan læse.",
+                    "\"Lav en liste over beslutningerne på tavlen. Skriv den ansvarlige ud for hver, og sæt et spørgsmålstegn ved det, du ikke kan læse. Jeg tjekker selv klokkeslættet for cut-off og ugenumrene.\""
+                  ],
+                  "facit": null,
+                  "help": "stoettet"
+                }
+              ],
+              "outro": "\"Markér det, du er i tvivl om\" er en besked, du får brug for igen. Nu kan du finde en samtale, tjekke kilden til et svar, læse et billede og vælge, hvad Claude skal huske. I næste modul, Funktioner, bruger du de værktøjer, der gør Claude til mere end en chat. Først skal du se, hvordan du vælger mellem et hurtigt og et grundigt svar.",
+              "quiz": [
+                {
+                  "question": "Hvad er et billede godt til?",
+                  "options": [
+                    "Alt det, du ellers skulle skrive af",
+                    "At sende kundelister hurtigt",
+                    "At vise, hvem der var med til mødet"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "En tavle, en fejlmeddelelse eller en graf kan Claude læse for dig."
+                },
+                {
+                  "question": "Hvad læser Claude oftest forkert?",
+                  "options": [
+                    "Trykt tekst",
+                    "Håndskrift og små tal",
+                    "Overskrifter"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Derfor tjekker du navne og tal selv."
+                },
+                {
+                  "question": "Hvad må ikke være på billedet?",
+                  "options": [
+                    "En graf",
+                    "Personer, legitimation og kundedata",
+                    "En tavle"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Tag billedet af tavlen, ikke af kollegerne foran den."
+                }
+              ]
             }
           ]
         },
@@ -11713,6 +11830,127 @@
                   "explanation": "A prototype shows the idea. It has to be built for real before customers can use it."
                 }
               ]
+            },
+            {
+              "id": "claude-3-7",
+              "nr": "3.7",
+              "title": "Vis Claude, hvad du mener",
+              "goal": "Du kan bruge en reference og sige, hvad der skal efterlignes, og hvad der skal skiftes ud.",
+              "level": 2,
+              "goalType": "Formulering",
+              "help": "vist",
+              "chain": "Design",
+              "still": "",
+              "pending": false,
+              "noLicence": null,
+              "rhythm": "Video → Tekstfelt → Quiz",
+              "minutes": 9,
+              "plan": "Alle",
+              "status": "Udkast fra den redigerede udgave 20. december 2026. Videoen er ikke lavet.",
+              "optional": false,
+              "tjek": 2,
+              "intro": {
+                "withContext": "\"Det skal ligne noget fra os.\" Har du hørt den før, {fornavn}? Find et eksempel, hvor det lykkedes. Nu viser du Claude det i stedet for at forklare det.",
+                "fallback": "\"Det skal ligne noget fra os.\" Har du hørt den før? Find et eksempel, hvor det lykkedes. Nu viser du Claude det i stedet for at forklare det."
+              },
+              "blocks": [
+                {
+                  "kind": "se",
+                  "label": "SE",
+                  "type": "video",
+                  "text": "En reference er en fil eller et skærmbillede, du viser Claude som eksempel på den stil, du vil ramme.\n\nEt enkelt kig på en side kan sige mere om opsætning og tone, end du kan nå at forklare i en lang besked.\n\nVælg noget, I selv har lavet og er glade for. Det kan være en tidligere one-pager, en præsentation eller forsiden af jeres hjemmeside.\n\nGiv Claude to beskeder sammen med filen:\n\n- **Hvad skal gå igen?** Fx opsætningen, farverne og tonen.\n- **Hvad skal skiftes ud?** Fx overskriften, teksten og tallene.\n\nSådan kan du skrive: \"Behold opsætningen, farverne og tonen fra den vedhæftede one-pager. Erstat teksten med oplysningerne fra mine noter om lageret.\"\n\nLæs det nye udkast igennem. Er sidste års priser fulgt med fra det gamle ark?\n\nHold dig til jeres egne materialer. Se \"Brug AI-billeder uden at bryde ophavsretten\" i Forstå AI.\n\nEn reference hjælper med den opgave, du sidder med. Designsystemet fra Byg jeres designsystem samler de valg, I vil bruge igen og igen. Har I ikke et system endnu, er en reference den hurtigste vej.",
+                  "video": {
+                    "title": "Med og uden reference",
+                    "length": "1:40",
+                    "script": "1. Skærm: En bestilling med de fire dele bliver sendt. Speak: \"Kim har beskrevet både kunden, indholdet og den stil, siden skal have.\"\n2. Skærm: Et pænt, men neutralt udkast. Speak: \"Prøv at dække logoet med hånden. Kan du se, hvem der står bag?\"\n3. Skærm: Kim vedhæfter Nordlys' gamle one-pager. Speak: \"Her er den gamle one-pager fra Nordlys. Læg mærke til, hvor overskriften står.\"\n4. Skærm: Beskeden \"Behold opsætning, farver og tone. Skift indholdet ud.\" Speak: \"Kim vil gerne beholde opsætningen og skifte teksten ud.\"\n5. Skærm: Et nyt udkast, der ligner Nordlys. Speak: \"Sammenlign de to udkast. Nu kan du genkende Nordlys på mere end logoet.\""
+                  },
+                  "teaser": ""
+                },
+                {
+                  "kind": "proev",
+                  "label": "PRØV",
+                  "type": "fri opgave",
+                  "tasks": {
+                    "own": "Find noget, I selv har lavet, og som du gerne vil have, at et nyt design til {opgave_1} skal ligne. Skriv den besked, du sender sammen med referencen. Skriv ikke navne på kunder eller kolleger og ingen fortrolige tal.",
+                    "ownFallback": "Find noget, I selv har lavet, og som du gerne vil have et nyt design til at ligne. Skriv den besked, du sender sammen med referencen. Skriv ikke navne på kunder eller kolleger og ingen fortrolige tal.",
+                    "example": "Nordlys skal bruge en ny one-pager om lageret til kunder som Bølgegrøn Kaffe. Brug Nordlys' tidligere one-pager som reference og Salgspræsentation 2026 som kilde. Hvad skal gå igen fra arket, og hvad skal Claude hente i salgspræsentationen? Skriv beskeden, der følger med.",
+                    "roles": {
+                      "salg": "Du har Salgspræsentation 2026 og vil have en one-pager i samme stil. Skriv beskeden.",
+                      "marketing": "Du har sidste måneds nyhedsbrev og vil have et opslag i samme stil. Skriv beskeden.",
+                      "oekonomi": "Du har sidste års årsoversigt og vil have årets i samme opstilling. Skriv beskeden."
+                    }
+                  },
+                  "material": null,
+                  "options": [],
+                  "answer": null,
+                  "criteria": [
+                    {
+                      "id": "fil",
+                      "text": "Peger på en bestemt fil eller et bestemt materiale.",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "behold",
+                      "text": "Siger, hvad der skal beholdes.",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "skift",
+                      "text": "Siger, hvad der skal skiftes ud.",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "eget",
+                      "text": "Bruger eget materiale, ikke andres.",
+                      "must": true,
+                      "onlyOwn": false
+                    }
+                  ],
+                  "hints": [
+                    "Hvad er det ved referencen, du godt kan lide?",
+                    "Skriv én sætning med \"behold\" og én med \"skift ud\".",
+                    "\"Behold opsætning, farver og tone fra den vedhæftede one-pager. Skift overskrift, tekst og tal ud med indholdet fra mine noter. Behold logoets placering.\""
+                  ],
+                  "facit": null,
+                  "help": "vist"
+                }
+              ],
+              "outro": "Det gamle ark gjorde stilen tydelig, og nu kan man genkende Nordlys på mere end logoet. Det var sidste lektion i Design. Men hvem tjekker de oplysninger, der står på siden? Næste modul handler om at bruge Claude sammen med kollegerne, og dér skal en kollega læse med, før kunderne får besked.",
+              "quiz": [
+                {
+                  "question": "Hvorfor virker en reference bedre end en beskrivelse?",
+                  "options": [
+                    "Fordi en stil er lettere at vise end at forklare",
+                    "Fordi Claude ikke forstår ord",
+                    "Fordi det går hurtigere at vedhæfte end at skrive"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Et par ord om stilen hjælper. Et eksempel hjælper mere."
+                },
+                {
+                  "question": "Hvilke to ting siger du sammen med referencen?",
+                  "options": [
+                    "Hvem der har lavet den, og hvornår",
+                    "Hvad der skal beholdes, og hvad der skal skiftes ud",
+                    "Hvor stor filen er, og hvilket format den har"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Når du siger, hvad der skal gå igen, er der mindre risiko for, at gammel tekst og gamle priser følger med."
+                },
+                {
+                  "question": "Hvad bruger du ikke som reference?",
+                  "options": [
+                    "Jeres egen gamle one-pager",
+                    "Jeres egen præsentation",
+                    "En konkurrents brochure"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Vælg en reference, I selv har lavet og må bruge."
+                }
+              ]
             }
           ]
         },
@@ -13688,6 +13926,121 @@
                   ],
                   "correctIndex": 2,
                   "explanation": "The file is in the folder, and everyone with access to the folder can read it. Secrets and personal data do not belong there."
+                }
+              ]
+            },
+            {
+              "id": "claude-7-5",
+              "nr": "7.5",
+              "title": "Få Claude Code til at tjekke sit eget arbejde",
+              "goal": "Du kan give Claude Code en måde at tjekke resultatet på: et antal, der skal stemme, et svar, du kender, og en liste over det, den ikke kunne læse.",
+              "level": 5,
+              "goalType": "Tilsyn",
+              "help": "selv",
+              "chain": "Claude Code",
+              "still": "",
+              "pending": false,
+              "noLicence": null,
+              "rhythm": "standard",
+              "minutes": 9,
+              "plan": "Betalt (Pro og op)",
+              "status": "Udkast fra den redigerede udgave 20. december 2026. Lektionen nævner ingen knapper. Den frie opgave bedømmes på teksten, ikke på et værktøj, der kører.",
+              "optional": false,
+              "tjek": 3,
+              "intro": {
+                "withContext": "Husker du Giv projektet en hukommelse, {fornavn}? Reglerne står nu i mappen. Men hvordan ved du, at værktøjet har fulgt dem? Kender du beløbet på én faktura, og ved du, hvor mange filer der var i mappen, kan du opdage hver sin slags fejl.",
+                "fallback": "Husker du Giv projektet en hukommelse? Reglerne står nu i mappen. Men hvordan ved du, at værktøjet har fulgt dem? Kender du beløbet på én faktura, og ved du, hvor mange filer der var i mappen, kan du opdage hver sin slags fejl."
+              },
+              "blocks": [
+                {
+                  "kind": "se",
+                  "label": "SE",
+                  "type": "video",
+                  "text": "Et tjek er en konkret prøve, som Claude Code kan gentage. Det kan være et antal, der skal stemme, eller et eksempel, hvor du kender svaret på forhånd.\n\nI videoen prøver Sara fra økonomi selv. Hun har en kopi med 40 fakturaer, der skal hedde dato_leverandør_beløb.\n\nTæller du filerne, opdager du, om der mangler en. Kigger du på et bestemt filnavn, kan du også se, om værktøjet har læst de rigtige oplysninger på fakturaen.\n\nBed Claude Code om tre slags tjek:\n\n- **Tæl.** \"Der var 40 filer før. Der skal være 40 filer bagefter.\"\n- **Et kendt svar.** \"Faktura 7 er fra Vestfragt, 12. november, 4.500 kr. Vis mig, hvad den kom til at hedde.\"\n- **En liste over det, der ikke lykkedes.** \"Lav en liste over de filer, du ikke kunne læse. Gæt ikke.\"\n\nHvis datoen er svær at læse, kan et gæt ligne en rigtig dato. Bed derfor om at få filen på en liste, så du selv kan se efter.\n\nGør kontrollen til en del af opgaven fra start: \"Tæl filerne før og efter. Vis navnet på faktura 7. Hvis noget ikke stemmer, så stop og forklar fejlen. Prøv rettelsen på en frisk kopi.\"\n\nÅbn også selv tre tilfældige filer til sidst, og sammenlign hvert navn med indholdet. Så har du både et fast tjek, der kan gentages, og din egen stikprøve.\n\nSkriv de tjek, der virker, ind i CLAUDE.md. Så får den næste kollega også talt filerne.",
+                  "video": {
+                    "title": "Bed om beviset",
+                    "length": "1:40",
+                    "script": "1. Skærm: øvelsesmappen efter omdøbning af 40 fakturaer. Speak: Vi prøver på en ny kopi med 40 fakturaer. Omdøbningen er kørt. Hvordan ved Sara, om alle filerne stadig er der?\n2. Skærm: Sara skriver \"Tæl filerne, og vis mig navnet på faktura 7\". Speak: Først beder Sara om antallet og om navnet på den faktura, hun kender.\n3. Skærm: svaret: \"39 filer. Faktura 7: 2026-11-12_Vestfragt_4500\". Speak: Dato, leverandør og beløb passer på faktura syv. Men prøv lige at se på antallet. Der er kun 39 filer.\n4. Skærm: Claude Code finder to fakturaer med samme navn. Speak: To forskellige fakturaer har fået samme navn. I kopien blev den ene skrevet hen over den anden.\n5. Skærm: rettet, 40 filer, den ene med \"-2\" til sidst. Speak: Sara begynder igen med en frisk kopi af originalerne. Denne gang får den anden fil et ekstra \"-2\" i navnet. Nu er alle 40 der."
+                  },
+                  "teaser": ""
+                },
+                {
+                  "kind": "proev",
+                  "label": "PRØV",
+                  "type": "fri opgave",
+                  "tasks": {
+                    "own": "Brug din beskrivelse fra Byg dit første værktøj, eller tænk på et lille værktøj til {opgave_1}. Skriv to tjek, som værktøjet selv kan udføre. Det ene skal tælle noget. Det andet skal sammenligne med et svar, du kender. Skriv også, hvad værktøjet skal gøre, når det er i tvivl.",
+                    "ownFallback": "Brug din beskrivelse fra Byg dit første værktøj, eller tænk på et lille værktøj til dit arbejde. Skriv to tjek til det: ét, der tæller, og ét med et svar, du kender. Skriv også, hvad værktøjet skal gøre, når det er i tvivl.",
+                    "example": "Skriv to tjek til værktøjet, der omdøber de 40 fakturaer hos Nordlys. Brug både et antal og et kendt svar. Hvad skal værktøjet gøre med en faktura, det ikke kan læse?",
+                    "roles": {
+                      "salg": "Skriv to tjek til en prisberegner, der regner prisen på lagerplads ud fra antal paller og antal uger. Brug prisen 32 kr. pr. palle om ugen: 10 paller i 10 uger skal give 3.200 kr. Skriv også, hvad den skal gøre, hvis et tal mangler.",
+                      "marketing": "Skriv to tjek til et værktøj, der samler tallene fra månedens nyhedsbreve i ét regneark. Skriv også, hvad det skal gøre, hvis et tal mangler eller ser forkert ud.",
+                      "oekonomi": "Skriv to tjek til værktøjet, der omdøber fakturaer, og sig, hvad det skal gøre med en faktura, det ikke kan læse."
+                    }
+                  },
+                  "material": null,
+                  "options": [],
+                  "answer": null,
+                  "criteria": [
+                    {
+                      "id": "tael",
+                      "text": "Har et tjek med et antal eller en sum, der skal stemme.",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "kendt",
+                      "text": "Har et eksempel med et svar, brugeren kender på forhånd. Et korrekt regnestykke, fx 10 paller i 10 uger til 32 kr. giver 3.200 kr., tæller.",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "ikke_gaet",
+                      "text": "Siger, hvad værktøjet skal gøre, når det er i tvivl, fx lade filen være og skrive den på en liste.",
+                      "must": false,
+                      "onlyOwn": false
+                    }
+                  ],
+                  "hints": [
+                    "Hvad ved du med sikkerhed om resultatet, før værktøjet har kørt?",
+                    "Et antal, der ikke må ændre sig, og én ting, du selv kan regne ud i hovedet.",
+                    "\"Tæl filerne før og efter. Der skal være 40 begge gange. Vis mig navnet på faktura 7. Den skal hedde 2026-11-12_Vestfragt_4500. Kan du ikke læse en faktura, så lad den hedde, som den hed, og skriv den på en liste.\""
+                  ],
+                  "facit": null,
+                  "help": "selv"
+                }
+              ],
+              "outro": "Du fangede en fejl, selv om faktura nummer syv så rigtig ud. Det var sidste lektion i kæden om Claude Code og sidste lektion i Claude-forløbet. Nu kan du selv beskrive en opgave, gennemgå en plan, sætte grænser, prøve på få filer, gemme de regler, der virker, og tjekke resultatet. Du kan bruge Claude fra det første spørgsmål til dit eget lille værktøj.",
+              "quiz": [
+                {
+                  "question": "Hvorfor giver du Claude Code et tjek?",
+                  "options": [
+                    "Så den selv kan opdage og rette fejl",
+                    "Så den arbejder hurtigere",
+                    "Fordi det er et krav i appen"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Et fast tjek kan fange en fejl, inden du selv åbner filerne."
+                },
+                {
+                  "question": "Hvilket tjek kan du bede om uden at kunne kode?",
+                  "options": [
+                    "\"Skriv pænere kode.\"",
+                    "\"Brug et andet programmeringssprog.\"",
+                    "\"Der var 40 filer før. Der skal være 40 bagefter.\""
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Du kan tælle filerne uden at læse koden."
+                },
+                {
+                  "question": "Hvad skal værktøjet gøre, når det ikke kan læse en faktura?",
+                  "options": [
+                    "Gætte på det mest sandsynlige",
+                    "Lade filen være og skrive den på en liste",
+                    "Slette filen"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Et gæt kan ligne et rigtigt svar og giver fejl, du ikke ser. En liste kan du selv se efter."
                 }
               ]
             }

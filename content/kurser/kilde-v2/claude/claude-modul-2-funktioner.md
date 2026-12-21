@@ -2,7 +2,7 @@
 
 *De værktøjer, der gør Claude til mere end en chat.*
 
-Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/claude.md` og `pensumkort-data.json`. Knapnavne og menustier er fra UI-tjekket af den danske Claude-app 14. december 2026 (`mindforward-ui-tjek/rapport.md`, privat Max-konto). Udkast, 15. december 2026. Quizzen ligger i `kilde-v2/quiz/claude-modul-2.json`.
+Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/claude.md` og `pensumkort-data.json`. Knapnavne og menustier er fra UI-tjekket af den danske Claude-app 14. december 2026 (`mindforward-ui-tjek/rapport.md`, privat Max-konto). Udkast, 15. december 2026. Sprog, historie og øvelser er flettet ind fra den redigerede udgave af 20. december 2026 (21. december 2026); struktur, id'er, knapnavne, klik selv-trin og videomanuskripter er uændrede. Quizzen ligger i `kilde-v2/quiz/claude-modul-2.json`.
 
 ## Overblik
 
@@ -29,6 +29,7 @@ Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/
 6. **Ny fil i 2.2:** Specifikationen nævner "retningslinjerne for klager", som ikke findes i `sandbox-world`. Klik selv bruger i stedet FAQ for kundeservice og toneguiden. Laves filen, kan den sættes ind i trin 7.
 7. **2.9 bruger en fejl, der allerede ligger i Budget 2026:** Brændstof lægger kun Q1–Q3 sammen. Det er den største "afvigelse", og den er forkert. Det gør pointen "tjek ét tal selv" konkret.
 8. **Klik selv har flere trin end specifikationen** i 2.1 (6), 2.2 (8), 2.4 (6), 2.5 (5), 2.7 (6), 2.8 (5), 2.9 (5) og 2.10 (7), fordi appens klikvej er længere. Alle er inden for 4–12.
+9. **Flettet med den redigerede udgave af 20. december 2026 (21. december 2026).** Miwas indledninger og afrundinger, tekstlektionernes SE-tekst (2.1, 2.3, 2.5, 2.6, 2.10) og de fire frie opgaver (2.2, 2.4, 2.8, 2.9) har fået den redigerede udgaves sprog og historie. Videolektionernes opsummeringer er kun strammet, fordi videoerne er lavet. Ikke taget med: den redigerede udgaves klik selv-trin og uafprøvede, til dels engelske knapnavne, dens tre tilladelser (appen har fire), dens videomanuskripter og dens eksempler, hvor de modsiger video eller klik selv: gebyrerne i 2.1, standardkontrakten som projektfil i 2.2, Ali som modtager i 2.7, kontroltallet 17,93 mio. kr. i 2.9 (videoen viser fejlen i Brændstof) og mandag kl. 8 i 2.10 (klik selv siger kl. 7). I 2.8 og 2.9 skriver brugeren nu, hvilken kilde eller hvilket tal de vil tjekke, i stedet for at sende opgaven først, fordi øvelsen er et tekstfelt. Casen i 2.9 bruger Lagerbelægning uge 40–52, som findes i `content/sandbox-world/files/`. De frie opgaver bruger fortsat pladsholderen for brugerens første opgave, ikke nummer to og tre som i den redigerede udgave. Ingen nye lektioner.
 
 ---
 
@@ -48,27 +49,29 @@ Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Husker du modelmenuen fra "Lær modellerne at kende"? {fornavn}, nederst i den samme menu ligger et valg mere: hvor grundigt Claude skal tænke, før den svarer.
-- Fallback: Husker du modelmenuen fra "Lær modellerne at kende"? Nederst i den samme menu ligger et valg mere: hvor grundigt Claude skal tænke, før den svarer.
+- Med kontekst: Hvilken af to fragtpartnere er billigst, {fornavn}? Det tager et øjeblik at sammenligne to priser. Men hvad sker der, når leveringstid og vilkår også skal med? Valget ligger nederst i modelmenuen fra "Lær modellerne at kende".
+- Fallback: Hvilken af to fragtpartnere er billigst? Det tager et øjeblik at sammenligne to priser. Men hvad sker der, når leveringstid og vilkår også skal med? Valget ligger nederst i modelmenuen fra "Lær modellerne at kende".
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Du kan vælge, hvor meget Claude skal tænke, før den svarer. I appen hedder det Indsats.
+- Tekst eller opsummering (maks. 300 ord): Du kan vælge, hvor grundigt Claude skal behandle en opgave, før du får et svar. I appen hedder det Indsats.
 
-  Det er til at få et hurtigt svar på det enkle og et grundigt svar på det, du selv ville bruge tid på. Grundigt tager længere tid og bruger mere af dit forbrug.
+  Tænk på, hvordan du selv ville gribe opgaven an. Et hurtigt svar passer til det enkle. Et grundigt svar passer til det, du selv ville bruge tid på. Det tager længere tid og bruger mere af dit forbrug.
 
-  Forskellen fra at vælge model: Modellen er, hvem der svarer. Indsats er, hvor grundigt den svarer.
+  Du har nu to forskellige valg. Modellen afgør, hvem der svarer. Indsats afgør, hvor meget arbejde modellen lægger i netop denne opgave. Du kan fx beholde den samme model og bede om et grundigt svar.
 
   Indsats ligger i modelmenuen under skrivefeltet. Du har fem trin:
 
-  - **Lav:** hurtigt svar. Til at omskrive en sætning, rette en stavefejl eller give tre idéer.
+  - **Lav:** hurtigt svar. Til at rette en tekst, oversætte en sætning eller få tre idéer.
   - **Mellem:** appens anbefaling. Godt til det meste.
-  - **Høj og Ekstra høj:** grundigt svar. Til at sammenligne flere muligheder, finde fejl i en plan, regne noget igennem eller læse et langt dokument.
+  - **Høj og Ekstra høj:** grundigt svar. Til at sammenligne flere aftaler, lægge en plan, følge en beregning med flere led eller læse et langt dokument.
   - **Maks:** til det allersværeste. Den bruger 4 gange så meget af dit forbrug eller mere, så brug den kun, når Høj ikke er nok.
 
-  Tommelfingerregel: Kunne en dygtig kollega svare med det samme? Vælg Lav. Ville kollegaen bede om ti minutter? Vælg Høj.
+  Tommelfingerregel: Ville en kollega svare på stående fod? Vælg Lav. Ville kollegaen sige "Lad mig lige regne på det"? Vælg Høj.
 
   Et eksempel. Kim skal vælge mellem to fragtpartnere til Fyn. Med Lav får Kim et kort svar, der peger på den billigste. Med Høj sammenligner Claude pris, leveringstid og vilkår hver for sig og siger, hvad Kim skal tjekke, før der skrives under.
+
+  Overser svaret noget, så prøv et højere trin, før du skifter model. Tjek stadig selv, hvad der er regnet med.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -76,7 +79,7 @@ Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/
 ## KLIK SELV
 - Skærme: skrivefeltet med en opgave, der står klar ("Sammenlign de to fragtpartnere til zone 3 i den vedhæftede oversigt, og anbefal én."), Fragtpartnere-oversigt vedhæftet, modelmenuen med Indsats og de fem trin, et kort svar (Lav) og et grundigt svar (Høj) skrevet på forhånd.
 - Hjælp: Støttet. Hint efter 2 fejlklik, ingen markering.
-- Miwas indledning: Samme opgave to gange. Først hurtigt, så grundigt. Se forskellen.
+- Miwas indledning: Sammenlign de to fragtpartnere to gange. Behold spørgsmålet, og skift kun, hvor grundigt Claude svarer.
 - Trin:
   1. instruktion: Åbn menuen, hvor du vælger model. | mål: Modelknappen under skrivefeltet | kvittering: Nederst i menuen ligger Indsats. | fejlklik: Plusknappen: Den åbner filer og værktøjer. | hint: Efter 2 fejlklik, ingen markering: Det er den samme knap, du valgte model med.
   2. instruktion: Vælg et hurtigt svar. | mål: Indsats → Lav | kvittering: Lav er valgt. | fejlklik: Haiku 5.5: Det er en model. Her skal du vælge, hvor grundigt den tænker. Maks: Det er det grundigste. Du skal vælge det hurtigste. | hint: Efter 2 fejlklik, ingen markering: Det hurtigste trin står øverst under Indsats.
@@ -84,10 +87,10 @@ Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/
   4. instruktion: Start en ny samtale. Opgaven står klar igen. | mål: Ny session | kvittering: Samme opgave, ny samtale. | fejlklik: Skrivefeltet i den gamle samtale: Så kan Claude se det første svar. Start forfra. | hint: Efter 2 fejlklik, ingen markering: Ny session ligger øverst i sidemenuen.
   5. instruktion: Vælg nu et grundigt svar. | mål: Modelknappen → Indsats → Høj | kvittering: Høj er valgt. | fejlklik: Maks: Den bruger 4 gange så meget eller mere. Høj er nok her. Mellem: Det er appens standard. Du skal et trin op. | hint: Efter 2 fejlklik, ingen markering: Gå til Indsats igen, og vælg trinnet over Mellem.
   6. instruktion: Send opgaven. | mål: Send | kvittering: Det tog længere tid. Svaret sammenligner pris, leveringstid og vilkår hver for sig og siger, hvad Kim skal tjekke. | fejlklik: – | hint: Efter 2 fejlklik, ingen markering: Send-knappen sidder i skrivefeltet.
-- Miwas afrunding: Samme opgave, to svar. Lav til det enkle, Høj til det, du selv ville tænke over.
+- Miwas afrunding: Samme spørgsmål, to svar. Leveringstid og vilkår kom først med i det grundige. Godt, at du fik begge at se.
 
 ## Miwas afrunding
-Nu kan du vælge både hvem der svarer, og hvor grundigt. Næste gang samler du arbejdet om én opgave i et projekt.
+Nu kan du vælge både hvem der svarer, og hvor grundigt. Et enkelt vilkår i en aftale kan ændre hele anbefalingen. Hvor vil du gemme de filer, du bruger uge efter uge? Næste gang samler du dem i et projekt.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Navnet Indsats, de fem trin, "Anbefalet" ved Mellem, "4× eller mere forbrug" ved Maks, og om Free har valget.
@@ -111,16 +114,16 @@ Nu kan du vælge både hvem der svarer, og hvor grundigt. Næste gang samler du 
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, kommer {opgave_1} igen hver uge med de samme filer og de samme regler? Så skal du ikke forklare det hele forfra. Her samler du det i et projekt.
-- Fallback: Har du en opgave, der kommer igen hver uge med de samme filer og de samme regler? Så skal du ikke forklare det hele forfra. Her samler du det i et projekt.
+- Med kontekst: Når du arbejder med {opgave_1}, hvilke filer åbner du så næsten hver gang, {fornavn}? Dem kan du give en fast plads i et projekt, sammen med de regler, der gælder for opgaven.
+- Fallback: Hvilke filer finder du frem, hver gang den samme kunde skriver igen? Dem kan du give en fast plads i et projekt, sammen med de regler, der gælder for opgaven.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): Et projekt er en mappe til én opgave eller ét emne, med egne filer, egne instruktioner og egne samtaler. Samtalerne i et projekt hedder tråde.
+- Tekst eller opsummering (maks. 300 ord): Et projekt samler filer, instruktioner og samtaler om én opgave eller ét emne. Samtalerne i et projekt hedder tråde.
 
-  Det er til den opgave, du løser igen og igen. Kim svarer på klager fra den samme kunde hver uge. Det er et projekt. En enkelt mail kræver ikke et.
+  Det er til den opgave, du løser igen og igen. Kim svarer på klager fra den samme kunde hver uge og forklarer det hele forfra hver gang. Det er et projekt. Til en enkelt mail kan du nøjes med en almindelig samtale.
 
-  Lav et projekt, når opgaven opfylder to af tre:
+  Lav et projekt, når du kan sætte flueben ved mindst to af de tre:
 
   - **Den kommer igen.** Du skal bruge den næste uge også.
   - **Den bruger de samme filer.** Fx en FAQ, en prisliste eller en kontrakt.
@@ -128,11 +131,13 @@ Nu kan du vælge både hvem der svarer, og hvor grundigt. Næste gang samler du 
 
   Sådan gør du: Åbn Projekter, og vælg Nyt projekt. Giv det et navn, der siger, hvad det er til. På fanen Kontekst vedhæfter du filerne og skriver projektets instruktioner. Start så en tråd i projektet.
 
-  Projektets instruktioner gælder kun i projektet. Dine egne instruktioner fra "Fortæl Claude, hvordan den skal svare" gælder stadig overalt.
+  Projektets instruktioner gælder kun i projektet. De ligger oven i dine egne instruktioner fra "Fortæl Claude, hvordan den skal svare", som stadig gælder overalt.
 
   Projektet husker for sig selv. Det, Claude lærer i projektet, bliver i projektet.
 
   Nye projekter har Projektkoordinator slået til. Den deler større opgaver op og arbejder videre i baggrunden. Den er i beta.
+
+  Tjek stadig, om svaret faktisk bygger på filerne og følger reglerne.
 - Video, titel: Ét sted til én opgave
 - Video, længde: 1:45
 - Video, manuskript:
@@ -149,7 +154,7 @@ Nu kan du vælge både hvem der svarer, og hvor grundigt. Næste gang samler du 
 ## KLIK SELV
 - Skærme: sidemenuen med Projekter, dialogen Nyt projekt, projektet med fanerne Tråde og Kontekst, filvælgeren med Nordlys' filer, feltet Instruktioner.
 - Sammenhæng: Trin 1–7 opretter projektet og åbner feltet Instruktioner. Så skriver brugeren instruktionerne i den frie opgave. Trin 8 kommer efter den frie opgave.
-- Miwas indledning: Du laver et projekt til klagerne fra Bølgegrøn Kaffe.
+- Miwas indledning: Opret et projekt, hvor du kan samle klagerne fra Bølgegrøn Kaffe.
 - Trin:
   1. instruktion: Find Projekter i sidemenuen. | mål: Projekter | kvittering: Her ligger dine projekter. | fejlklik: Ny session: Det er en almindelig samtale. Du leder efter Projekter. | hint: Projekter lyser op.
   2. instruktion: Lav et nyt projekt. | mål: Nyt projekt | kvittering: Nu kan du give det et navn. | fejlklik: Et projekt mærket Klassisk: Det er et gammelt projekt. Du skal lave et nyt. | hint: Nyt projekt lyser op.
@@ -163,26 +168,27 @@ Nu kan du vælge både hvem der svarer, og hvor grundigt. Næste gang samler du 
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Skriv instruktionerne til et projekt til {opgave_1}. Skriv det, der er særligt for den opgave: regler, tone og hvad Claude skal bygge på. Ingen navne eller kundeoplysninger.
-- Opgave, egen opgave (fallback): Tænk på en opgave, der kommer igen hver uge. Skriv instruktionerne til et projekt til den: regler, tone og hvad Claude skal bygge på. Ingen navne eller kundeoplysninger.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Skriv instruktionerne til projektet "Klager, Bølgegrøn Kaffe". Projektet har FAQ'en for kundeservice og toneguiden. Kunden er sur over forsinkede leveringer, og Kim må ikke love rabat uden at spørge sin chef.
-- Opgave, rollevariant salg: Skriv instruktionerne til et projekt til tilbud til én bestemt kundetype, fx webshops. Skriv, hvad tilbuddene skal bygge på, og hvad du aldrig lover.
-- Opgave, rollevariant marketing: Skriv instruktionerne til et projekt til det månedlige nyhedsbrev. Skriv, hvad det skal bygge på, tonen og længden.
-- Opgave, rollevariant økonomi: Skriv instruktionerne til et projekt til månedsafslutningen. Skriv, hvilke filer der er grundlaget, og hvordan tallene skal vises.
+- Opgave, egen opgave (med pladsholdere): Skriv instruktionerne til et projekt om {opgave_1}. De skal kun gælde den opgave: regler, tone og hvad Claude skal bygge på. Skriv også, hvilke to filer du ville lægge ind. Ingen navne eller kundeoplysninger.
+- Opgave, egen opgave (fallback): Vælg en opgave fra dit arbejde, der kommer igen. Skriv instruktionerne til et projekt om den: regler, tone og hvad Claude skal bygge på. Skriv også, hvilke to filer du ville lægge ind. Ingen navne eller kundeoplysninger.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Du er Kim. Bølgegrøn Kaffe er sur over forsinkede leveringer, og du må ikke love rabat uden at spørge din chef. Hvilke to filer skal være lige ved hånden, når kunden skriver? Nævn dem, og skriv de instruktioner, der kun skal gælde i projektet "Klager, Bølgegrøn Kaffe".
+- Opgave, rollevariant salg: Et nyt tilbud om lagerplads begynder tit med de samme to filer. Hvilke vil du vælge? Skriv de instruktioner, der skal gælde for tilbuddene, og hvad du aldrig lover.
+- Opgave, rollevariant marketing: Hvilke to filer bruger du, hver gang du skriver månedens nyhedsbrev? Nævn dem, og skriv instruktionerne til projektet: tonen og længden.
+- Opgave, rollevariant økonomi: Du vil have et projekt til kommentarerne i månedsrapporten. Skriv instruktionerne, og nævn de to filer, kommentarerne skal bygge på.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): FAQ kundeservice og Tone of voice Nordlys (`content/sandbox-world/files/`) til casen.
 - Kriterier:
-  1. id: saerligt | beskrivelse: Instruktionerne handler om netop denne opgave og ikke om alt, brugeren laver.
-  2. id: regel | beskrivelse: Nævner mindst én regel eller én tone, Claude skal følge.
-  3. id: ikke_generelt | beskrivelse: Indeholder ikke noget, der gælder alt, brugeren laver, fx sprog eller "skriv kort", som hører til i brugerens egne instruktioner.
-- Hint 1: Hvad skal Claude vide om netop den her opgave, som ikke gælder dit andet arbejde?
-- Hint 2: Tænk på tre ting: hvad svarene skal bygge på, hvilken tone de skal have, og hvad Claude aldrig må love.
-- Hint 3 (eksempel på god løsning): "Projektet handler om klager fra én erhvervskunde over forsinkede leveringer. Svar ud fra FAQ'en, og følg toneguiden. Start med at sige undskyld for det, der gik galt, og skriv, hvad vi gør nu. Lov aldrig rabat eller kompensation. Skriv i stedet, at jeg vender tilbage."
+  1. id: saerligt | beskrivelse: Instruktionerne er særlige for opgaven og ville ikke passe til alt, brugeren laver, fx sprog eller "skriv kort", som hører til i brugerens egne instruktioner.
+  2. id: regel | beskrivelse: Nævner mindst én regel, en tone eller en opstilling, Claude skal følge.
+  3. id: filer | beskrivelse: Nævner to filer, der hører til opgaven.
+  4. id: intet_fortroligt | beskrivelse: Indeholder ikke persondata, kundeoplysninger eller fortrolige tal. | skal: ja
+- Hint 1: Hvad ville du sige til en vikar, der skulle løse opgaven i morgen?
+- Hint 2: Skriv én regel om tonen og én om, hvad Claude ikke må love eller gøre. Nævn så de to filer.
+- Hint 3 (eksempel på god løsning): "Du hjælper med svar på klager fra én erhvervskunde over forsinkede leveringer. Svar ud fra FAQ'en, og følg toneguiden. Beklag først, og forklar årsagen kort. Lov aldrig rabat eller kompensation. Skriv i stedet, at jeg vender tilbage. Højst 150 ord. Filer: kundeservices FAQ og toneguiden."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
-- Testeksempel, svag besvarelse: "Svar altid på dansk og kort. Vær hjælpsom."
+- Testeksempel, svag besvarelse: "Svar altid på dansk, og vær venlig."
 
 ## Miwas afrunding
-Nu har du ét sted til én opgave. Næste gang i den her kæde åbner du projektet for dine kolleger. Først skal Claude have adgang til din mail og din kalender.
+Nu har du samlet materialet til sagen ét sted. Næste gang i den her kæde åbner du projektet for dine kolleger. Men skal du også finde tid til et møde med kunden, ligger svaret et helt andet sted: i din kalender. Den giver du Claude adgang til nu.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Felterne i Nyt projekt, Projektkoordinator (beta, slået til), fanerne Tråde og Kontekst, ordet "tråde", mærket Klassisk og antallet af projekter på Free.
@@ -207,30 +213,30 @@ Nu har du ét sted til én opgave. Næste gang i den her kæde åbner du projekt
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, hvor tit kopierer du en mail eller en aftale ind til Claude? Med en forbindelse kan Claude selv finde den. Du bestemmer, hvad den må.
-- Fallback: Hvor tit kopierer du en mail eller en aftale ind til Claude? Med en forbindelse kan Claude selv finde den. Du bestemmer, hvad den må.
+- Med kontekst: Hvornår har du tid til et møde i næste uge, {fornavn}? Det spørgsmål kræver adgang til din kalender. Hvor meget adgang har Claude egentlig brug for?
+- Fallback: Hvornår har du tid til et møde i næste uge? Det spørgsmål kræver adgang til din kalender. Hvor meget adgang har Claude egentlig brug for?
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): En forbindelse giver Claude adgang til et andet program, fx din mail, din kalender eller jeres fildrev.
+- Tekst eller opsummering (maks. 300 ord): En forbindelse giver Claude adgang til et andet program, fx din kalender, din mail eller jeres fildrev.
 
-  Den er til, at Claude kan finde og bruge det, du ellers skulle kopiere ind. "Hvad har jeg i kalenderen i næste uge?" kan den svare på, når kalenderen er forbundet.
+  Med adgang til kalenderen kan Claude svare på "Hvilke møder har jeg i næste uge?". Så slipper du for at kopiere aftalerne ind i samtalen.
 
   Forbindelser ligger på siden Plugins under fanen Forbindelser, sammen med skills og plugins. Du forbinder ved at vælge programmet, trykke Tilføj og logge ind.
 
-  En forbindelse består af flere værktøjer: læs mails, søg i filer, opret en aftale, send en mail. Hvert værktøj har sin egen tilladelse under fanen Tilladelser:
+  En forbindelse består af flere værktøjer: læs mails, søg i filer, opret en aftale, send en mail. Åbn forbindelsen, og se, hvad den kan. Hvert værktøj har sin egen tilladelse under fanen Tilladelser:
 
   - **Tillad altid:** Claude bruger værktøjet uden at spørge.
   - **Kræver godkendelse og Spørg altid:** Claude spørger dig, før den bruger det.
   - **Blokeret:** Claude kan ikke bruge det.
 
-  Tre regler:
+  Begynd med mindst mulig adgang:
 
-  - **Start med at lade den læse.** Læse er det, du har mest brug for, og det ændrer ikke noget.
-  - **Sæt alt, der sender eller ændrer, til Spørg altid.** En mail, der er sendt, kan ikke kaldes tilbage.
+  - **Start med at lade den læse.** Læse er det, du har mest brug for, og det ændrer ikke noget. Men en kalender kan også rumme fortrolige aftaler, så giv kun den adgang, opgaven kræver.
+  - **Sæt alt, der sender eller ændrer, til Spørg altid.** En mail, der er sendt, kan ikke kaldes tilbage. Så når du at tjekke både indhold og modtager.
   - **Bloker det, du ikke skal bruge.**
 
-  På en arbejdskonto bestemmer en administrator, hvilke forbindelser der er tilladt. Kan du ikke finde en, så spørg IT.
+  På en arbejdskonto bestemmer en administrator, hvilke forbindelser der er tilladt. Mangler du en, så spørg IT.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -238,7 +244,7 @@ Nu har du ét sted til én opgave. Næste gang i den her kæde åbner du projekt
 ## KLIK SELV
 - Skærme: siden Plugins med fanerne Alle, Forbindelser og Skills, listen over forbindelser (Gmail, Google Calendar, Microsoft 365 m.fl.), siden for Microsoft 365 med fanerne Oversigt, Filer og Tilladelser, login-skærmen "Lige en sidste kontrol", listen over værktøjer med de fire valg, en samtale efter "Prøv i chat".
 - Sammenhæng: I øvelseskopien forbinder Microsoft 365 kun til Nordlys' øvedata. Intet rigtigt login.
-- Miwas indledning: Nordlys bruger Microsoft 365. Forbind Kims kalender, så Claude kan læse den, men ikke oprette aftaler uden at spørge.
+- Miwas indledning: Nordlys bruger Microsoft 365. Forbind Kims kalender, og bestem, hvad Claude må.
 - Trin:
   1. instruktion: Åbn siden, hvor forbindelser ligger. | mål: Plugins | kvittering: Her ligger plugins, skills og forbindelser. | fejlklik: Projekter: Et projekt samler arbejdet om én opgave. Forbindelser ligger under Plugins. | hint: Plugins lyser op.
   2. instruktion: Vis kun forbindelserne. | mål: Fanen Forbindelser | kvittering: Nu ser du kun forbindelser. | fejlklik: Fanen Skills: Det er arbejdsgange. Du leder efter forbindelser. | hint: Forbindelser lyser op.
@@ -246,10 +252,10 @@ Nu har du ét sted til én opgave. Næste gang i den her kæde åbner du projekt
   4. instruktion: Forbind den. | mål: Tilføj → Godkend (i "Lige en sidste kontrol") | kvittering: Forbundet. Nu skal du bestemme, hvad Claude må. | fejlklik: Prøv i chat: Den er ikke forbundet endnu. | hint: Tilføj lyser op, derefter Godkend.
   5. instruktion: Sørg for, at Claude spørger dig, før den opretter en aftale i kalenderen. | mål: Fanen Tilladelser → værktøjet til at oprette en aftale (TJEK: navn) → Spørg altid | kvittering: Nu spørger Claude, før den opretter en aftale. Læse må den stadig. | fejlklik: Tillad altid: Så opretter den aftaler uden at spørge. Blokeret på læseværktøjet: Så kan Claude ikke læse kalenderen. | hint: Tilladelser lyser op, derefter Spørg altid ved værktøjet.
   6. instruktion: Prøv forbindelsen. Spørg, hvad Kim har i kalenderen i næste uge. | mål: Prøv i chat → send det spørgsmål, der står klar | kvittering: Claude har læst kalenderen og viser Kims aftaler i næste uge. Den har ikke ændret noget. | fejlklik: – | hint: Prøv i chat lyser op.
-- Miwas afrunding: Claude kan nu læse Kims kalender, men spørger, før den opretter noget.
+- Miwas afrunding: Claude kan læse Kims kalender og skal spørge, før den opretter noget.
 
 ## Miwas afrunding
-Læse må den, ændre skal den spørge om. Næste gang bygger du din første skill, så Claude løser en opgave på samme måde hver gang.
+Læse må den, ændre skal den spørge om. En forbindelse giver Claude adgang til det, du skal bruge. Men hvordan får du den til at følge den samme fremgangsmåde hver gang? Næste gang bygger du din første skill.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Fanerne på Plugins, de fire valg under Tilladelser, login-flowet, hvilke forbindelser der findes, og hvad værktøjerne hedder.
@@ -273,16 +279,16 @@ Læse må den, ændre skal den spørge om. Næste gang bygger du din første ski
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, har du løst {opgave_1} på samme måde mindst tre gange? Så kan du gemme måden som en skill, og Claude gør det samme næste gang.
-- Fallback: Har du en opgave, du har løst på samme måde mindst tre gange? Så kan du gemme måden som en skill, og Claude gør det samme næste gang.
+- Med kontekst: Tænk på sidste gang, du arbejdede med {opgave_1}, {fornavn}. Hvilke af dine rettelser har du også lavet før? Har du løst opgaven på samme måde mindst tre gange, kan du gemme måden som en skill.
+- Fallback: Tænk på den sidste tekst, du fik hjælp til at skrive. Hvilke af dine rettelser har du skrevet før? Har du løst opgaven på samme måde mindst tre gange, kan du gemme måden som en skill.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): En skill er en gemt arbejdsgang, som Claude kan bruge igen. Den lange forklaring står i Forstå AI-lektionen "Forstå, hvad en skill er". Her bygger du en.
+- Tekst eller opsummering (maks. 300 ord): En skill er en arbejdsgang, du gemmer, så Claude kan bruge den igen. Den lange forklaring står i Forstå AI-lektionen "Forstå, hvad en skill er". Her bygger du en.
 
   Den er til en opgave, du har løst mindst tre gange på samme måde. Svar på klager, ugens status eller et fast tilbud. En opgave, du kun har løst én gang, er ikke klar endnu.
 
-  Den hurtigste vej:
+  Den hurtigste vej begynder med en samtale, hvor du blev tilfreds med svaret:
 
   - **Løs opgaven godt i en samtale.** Ret svaret, til det er, som du vil have det.
   - **Bed Claude lave en skill ud fra samtalen.** Skriv fx "Lav en skill ud fra den måde, vi løste det på". Du kan også skrive /skill-creator i skrivefeltet.
@@ -299,7 +305,7 @@ Læse må den, ændre skal den spørge om. Næste gang bygger du din første ski
   > 3. Skriv et svar på højst 150 ord i Nordlys' tone. Start med en undskyldning, sig, hvad vi gør nu.
   > 4. Lov ikke rabat. Skriv, at Kim vender tilbage.
 
-  Skriv aldrig kundenavne eller fortrolige tal ind i en skill. Den bruges igen, til mange kunder og måske af mange kolleger.
+  Skriv aldrig kundenavne eller fortrolige tal ind i en skill. Den bruges igen, til mange kunder og måske af mange kolleger. Tal, der kan ændre sig, hører heller ikke hjemme der. Henvis til den gældende prisliste, så en gammel pris ikke hænger ved.
 - Video, titel: Fra god samtale til skill
 - Video, længde: 1:45
 - Video, manuskript:
@@ -315,7 +321,7 @@ Læse må den, ændre skal den spørge om. Næste gang bygger du din første ski
 ## KLIK SELV
 - Skærme: siden Plugins, menuen Tilføj ⌄, samtalen "Opret med Claude", tre færdige beskrivelser at vælge imellem, Claudes udkast til skillen, skillen under fanen Skills.
 - Sammenhæng: Klik selv viser vejen fra siden Plugins. I den frie opgave skriver brugeren selv de fire ting til sin egen skill.
-- Miwas indledning: Kim vil have en skill til svar på klager. Start fra siden Plugins.
+- Miwas indledning: Byg en skill til Kims svar på klager. Start fra siden Plugins.
 - Trin:
   1. instruktion: Åbn siden, hvor dine skills ligger. | mål: Plugins | kvittering: Her ligger plugins, skills og forbindelser. | fejlklik: Dit bibliotek: Her ligger det, Claude har lavet. Skills ligger under Plugins. | hint: Plugins lyser op.
   2. instruktion: Find menuen, hvor du laver noget nyt. | mål: Tilføj ⌄ | kvittering: Her kan du uploade, oprette eller lave noget sammen med Claude. | fejlklik: Fanen Skills: Den viser de skills, du har. Du skal lave en ny. | hint: Tilføj lyser op.
@@ -323,31 +329,31 @@ Læse må den, ændre skal den spørge om. Næste gang bygger du din første ski
   4. instruktion: Beskriv opgaven. Vælg den beskrivelse, der er præcis nok. | mål: "Når en erhvervskunde klager over en levering: find, hvad der gik galt, slå reglen op i FAQ'en, og skriv et svar på højst 150 ord i vores tone. Lov aldrig rabat." | kvittering: Den siger, hvornår den bruges, trinnene og hvordan svaret skal se ud. | fejlklik: "Svar på klager": For løs. Hvornår, ud fra hvad, og hvordan skal svaret se ud? "Svar Bølgegrøn Kaffe, at de får 10 % rabat": Der står et kundenavn og et løfte. Det må ikke stå i en skill. | hint: Den rigtige beskrivelse lyser op.
   5. instruktion: Læs Claudes udkast, og gem skillen. | mål: Gem (TJEK: knappens navn) | kvittering: Gemt. | fejlklik: Luk: Så bliver den ikke gemt. | hint: Gem lyser op.
   6. instruktion: Find din nye skill. | mål: Fanen Skills → "Svar på klager" | kvittering: Der er den. Den kan du bruge næste gang. | fejlklik: Fanen Forbindelser: Skills ligger på fanen ved siden af. | hint: Fanen Skills lyser op.
-- Miwas afrunding: Din første skill er gemt.
+- Miwas afrunding: Din første skill ligger klar.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Tag {opgave_1}, eller en anden opgave, du har løst på samme måde mindst tre gange. Skriv de fire ting til en skill: hvornår den bruges, hvad den skal have, trinnene og hvordan resultatet ser ud. Ingen navne eller fortrolige tal.
-- Opgave, egen opgave (fallback): Tag en opgave, du har løst på samme måde mindst tre gange. Skriv de fire ting til en skill: hvornår den bruges, hvad den skal have, trinnene og hvordan resultatet ser ud. Ingen navne eller fortrolige tal.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim svarer på klager fra erhvervskunder som Bølgegrøn Kaffe flere gange om ugen. Skriv de fire ting til en skill, der svarer på en klage fra en erhvervskunde.
-- Opgave, rollevariant salg: Skriv de fire ting til en skill, der skriver en opfølgning efter et salgsmøde.
-- Opgave, rollevariant marketing: Skriv de fire ting til en skill, der laver tre opslag til sociale medier ud fra et nyhedsbrev.
-- Opgave, rollevariant økonomi: Skriv de fire ting til en skill, der skriver en venlig rykker for en forfalden faktura.
+- Opgave, egen opgave (med pladsholdere): Tag {opgave_1}, eller en anden opgave, du har løst på samme måde mindst tre gange. Skriv de fire ting til en skill: hvornår den skal bruges, hvad den skal have, hvilke trin den skal tage, og hvordan resultatet skal se ud. Ingen navne eller fortrolige tal.
+- Opgave, egen opgave (fallback): Vælg en opgave, du har løst mindst tre gange på samme måde. Skriv de fire ting til en skill: hvornår den skal bruges, hvad den skal have, hvilke trin den skal tage, og hvordan resultatet skal se ud. Ingen navne eller fortrolige tal.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim svarer på klager fra erhvervskunder flere gange om ugen. Skriv en skill til de svar. Brug sagen om Bølgegrøn Kaffe som inspiration, og beskriv de fire ting, så arbejdsgangen også passer til andre kunder.
+- Opgave, rollevariant salg: Beskriv de fire ting i en skill, der hjælper dig med at følge op efter et kundemøde.
+- Opgave, rollevariant marketing: Beskriv de fire ting i en skill, der laver opslag til sociale medier ud fra et nyhedsbrev og følger jeres toneguide.
+- Opgave, rollevariant økonomi: Beskriv de fire ting i en skill, der skriver en venlig rykker for en forfalden faktura.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): intet
 - Kriterier:
   1. id: hvornaar | beskrivelse: Siger, hvornår skillen skal bruges.
-  2. id: trin | beskrivelse: Har trin, Claude skal følge, i en rækkefølge.
-  3. id: resultat | beskrivelse: Siger, hvordan resultatet skal se ud: længde, form eller tone.
-  4. id: ingen_navne | beskrivelse: Indeholder ikke navne på kunder eller personer eller fortrolige tal. | skal: ja
-- Hint 1: Hvad gør du selv, trin for trin, når du løser opgaven?
-- Hint 2: Skriv fire overskrifter: Hvornår. Hvad den skal have. Trin. Resultat. Udfyld én ad gangen. Skriv "kunden" i stedet for et navn.
-- Hint 3 (eksempel på god løsning): "Hvornår: når en erhvervskunde klager over en forsinket eller forkert levering. Hvad den skal have: klagen og ordrenummeret. Trin: 1. Find, hvad der gik galt. 2. Slå reglen op i FAQ'en. 3. Skriv et svar, der starter med en undskyldning og siger, hvad vi gør nu. 4. Lov ikke rabat. Resultat: et svar på højst 150 ord i vores tone, klar til at sende."
+  2. id: trin | beskrivelse: Har mindst tre trin, Claude skal følge, i en rækkefølge.
+  3. id: resultat | beskrivelse: Siger, hvordan resultatet skal se ud: længde, tone eller opstilling.
+  4. id: ingen_navne | beskrivelse: Indeholder ikke navne på kunder eller personer, persondata eller tal, der er fortrolige eller ændrer sig. | skal: ja
+- Hint 1: Hvad gør du altid først, når du løser opgaven? Og derefter?
+- Hint 2: Skriv fire korte afsnit: Hvornår. Hvad den skal have. Trin. Resultat. Udfyld ét ad gangen. Skriv "kunden" i stedet for et navn.
+- Hint 3 (eksempel på god løsning): "Hvornår: når jeg skal svare på en klage fra en erhvervskunde over en forsinket eller forkert levering. Hvad den skal have: kundens besked og ordrenummeret. Trin: 1. Find, hvad der gik galt. 2. Slå reglen op i FAQ'en. 3. Beklag, og sig, hvad vi gør nu. 4. Lov ikke rabat eller kompensation. Resultat: et svar på højst 150 ord i en venlig tone uden fagord, klar til at sende."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
-- Testeksempel, svag besvarelse: "Svar Bølgegrøn Kaffe pænt, og giv dem 10 % rabat på næste faktura."
+- Testeksempel, svag besvarelse: "En skill, der svarer Bølgegrøn Kaffe og giver dem 10 % rabat på næste faktura."
 
 ## Miwas afrunding
-Din skill er bygget. Næste gang bruger du den på en rigtig klage og ser, at Claude følger trinnene.
+Du har gemt selve fremgangsmåden. Næste gang bruger du den på en ny klage og ser, om Claude følger trinnene.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Menuen Tilføj og dens punkter, "Opret med Claude", /skill-creator, hvordan en skill gemmes, og om Free kan lave skills.
@@ -371,26 +377,28 @@ Din skill er bygget. Næste gang bruger du den på en rigtig klage og ser, at Cl
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Husker du skillen, du byggede i "Byg din første skill"? {fornavn}, nu skal den i brug på en rigtig klage.
-- Fallback: Husker du skillen, du byggede i "Byg din første skill"? Nu skal den i brug på en rigtig klage.
+- Med kontekst: Bølgegrøn Kaffe har skrevet igen, {fornavn}. Kan du få samme korte, venlige svar uden at gentage alle dine rettelser? Det er det, skillen fra "Byg din første skill" er til.
+- Fallback: Bølgegrøn Kaffe har skrevet igen. Kan du få samme korte, venlige svar uden at gentage alle dine rettelser? Det er det, skillen fra "Byg din første skill" er til.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Når du har en skill, kan du starte den på to måder: Du vælger den selv, eller Claude finder den frem, når opgaven passer.
+- Tekst eller opsummering (maks. 300 ord): Du kan selv vælge en skill eller lade Claude finde den frem, når opgaven passer.
 
-  Det er til at få samme resultat hver gang, uden at skrive prompten igen. Det virker både i en almindelig samtale og i et projekt.
+  Målet er, at fremgangsmåden går igen, mens selve svaret passer til den nye sag. Du skal ikke skrive prompten igen. Det virker både i en almindelig samtale og i et projekt, hvor de faste trin kan bruge projektets filer.
 
   Sådan gør du:
 
   - **Se, hvilke skills du har.** De ligger på siden Plugins under fanen Skills.
-  - **Vælg en selv.** Skriv en skråstreg (/) i skrivefeltet, eller tryk på plusknappen, og vælg skillen. Så er du sikker på, at den bliver brugt.
-  - **Lad Claude finde den.** Beskriver du en opgave, der passer til skillen, kan Claude selv tage den i brug.
-  - **Se, at den er i brug.** Claude viser, når den bruger en skill. Tjek, at svaret følger trinnene.
+  - **Vælg selv.** Skriv en skråstreg (/) i skrivefeltet, eller tryk på plusknappen, og vælg skillen på listen. Så er du sikker på, at den bliver brugt.
+  - **Lad Claude vælge.** Beskriv opgaven, som du plejer. Passer den til skillen, kan Claude selv tage den i brug.
+  - **Se, at den er i brug.** Claude viser, når den bruger en skill. Følger svaret de trin, du har beskrevet? Er du i tvivl, så vælg skillen selv, og prøv igen.
 
-  Du kan også bruge skills, andre har lavet. De kommer med, når du installerer et plugin. Tjek, hvem der har lavet dem, før du bruger dem:
+  Du kan også bruge skills, andre har lavet. De kommer med, når du installerer et plugin. Læg mærke til mærket:
 
   - **Verified:** et offentligt plugin, der er mærket som tjekket.
-  - **Community:** et offentligt plugin, som andre brugere har lavet. Læs, hvad det gør, før du bruger det.
+  - **Community:** et offentligt plugin, som andre brugere har lavet.
+
+  Tjek, hvem der står bag, og læs, hvad skillen gør, før du bruger den. Hvilke oplysninger bruger den, og hvad beder den Claude om?
 
   Plugins kommer i "Installer et plugin".
 - Video, titel: ingen
@@ -400,17 +408,17 @@ Din skill er bygget. Næste gang bruger du den på en rigtig klage og ser, at Cl
 ## KLIK SELV
 - Skærme: en ny samtale, skråstregsmenuen med Kims skill "Svar på klager" og to andre skills, skrivefeltet med klagen fra Bølgegrøn Kaffe klar, Claudes svar med en linje, der viser, at skillen er brugt (TJEK: hvordan det ser ud).
 - Hjælp: Støttet. Hint efter 2 fejlklik, ingen markering.
-- Miwas indledning: Bølgegrøn Kaffe har klaget igen. Brug din skill.
+- Miwas indledning: Bølgegrøn Kaffe har klaget igen. Brug din skill på den nye klage.
 - Trin:
   1. instruktion: Start en ny samtale. | mål: Ny session | kvittering: En ny samtale. | fejlklik: En gammel samtale: Start forfra, så kun skillen styrer svaret. | hint: Efter 2 fejlklik, ingen markering: Ny session ligger øverst i sidemenuen.
   2. instruktion: Åbn listen over dine skills fra skrivefeltet. | mål: Skriv / i skrivefeltet | kvittering: Her er dine skills. | fejlklik: Plugins i sidemenuen: Der ser du dem, men du starter dem fra skrivefeltet. | hint: Efter 2 fejlklik, ingen markering: Skriv en skråstreg i skrivefeltet. Plusknappen virker også.
   3. instruktion: Vælg din skill til klager. | mål: "Svar på klager" | kvittering: Skillen er valgt. | fejlklik: En anden skill: Den er til noget andet. Find den, du byggede. | hint: Efter 2 fejlklik, ingen markering: Du byggede den i sidste lektion.
   4. instruktion: Klagen står klar i skrivefeltet. Send den. | mål: Send | kvittering: Svaret starter med en undskyldning, bygger på FAQ'en og lover ikke rabat. Det er trinnene fra din skill. | fejlklik: – | hint: Efter 2 fejlklik, ingen markering: Send-knappen sidder i skrivefeltet.
   5. instruktion: Find stedet, der viser, at Claude brugte skillen. | mål: Linjen ved svaret, der viser skillen (TJEK) | kvittering: Der står det. Så ved du, at svaret fulgte din arbejdsgang. | fejlklik: Svarteksten: Se over svaret. | hint: Efter 2 fejlklik, ingen markering: Det står ved svaret, ikke i det.
-- Miwas afrunding: Samme opskrift, uden at skrive prompten igen.
+- Miwas afrunding: Undskyldningen kom først, og kunden fik ingen løfter om rabat. Det er to ting, du kan tjekke i det næste svar.
 
 ## Miwas afrunding
-Din skill virker. I modulet om skills og plugins gør du den så god, at kollegerne også kan bruge den. Næste gang ser du på plugins: pakker med skills og forbindelser.
+Din skill virker. I modulet om skills og plugins gør du den så god, at kollegerne også kan bruge den. Men hvad nu, hvis kundeservice både skal bruge en skill til klager og en forbindelse til mail? De to ting kan samles i et plugin. Det ser du på næste gang.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Skråstregsmenuen, at skills også ligger i plusmenuen, hvordan Claude viser, at en skill er i brug, og mærkerne Verified og Community.
@@ -434,19 +442,19 @@ Din skill virker. I modulet om skills og plugins gør du den så god, at kollege
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, du har bygget en skill og forbundet en kalender. Et plugin er de to ting i én pakke. Her finder du et færdigt plugin, vurderer det og installerer det.
-- Fallback: Du har bygget en skill og forbundet en kalender. Et plugin er de to ting i én pakke. Her finder du et færdigt plugin, vurderer det og installerer det.
+- Med kontekst: {fornavn}, du har bygget en skill og forbundet en kalender. Et plugin er de to ting i én færdig pakke. Hvad vil du tjekke, før du installerer en pakke, andre har lavet?
+- Fallback: Du har bygget en skill og forbundet en kalender. Et plugin er de to ting i én færdig pakke. Hvad vil du tjekke, før du installerer en pakke, andre har lavet?
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Et plugin er en pakke, der samler skills og forbindelser til ét formål, fx salg, økonomi eller kundeservice.
+- Tekst eller opsummering (maks. 300 ord): Et plugin samler skills og forbindelser til ét formål, fx kundeservice, salg eller økonomi.
 
-  Det er til at få en hel opsætning med én installation i stedet for at bygge den selv.
+  Du får en hel opsætning med én installation i stedet for at bygge den selv. Begynd med at se, hvad der er i pakken.
 
-  Forskellen på de tre:
+  Forestil dig, at du skal besvare en klage fra indbakken:
 
-  - **En forbindelse** giver adgang til et program, fx din kalender.
-  - **En skill** er en arbejdsgang, fx svar på en klage.
+  - **En forbindelse** giver Claude adgang til et program, fx mailen.
+  - **En skill** er en arbejdsgang, fx hvordan klagen skal besvares.
   - **Et plugin** er en pakke med begge dele.
 
   Alle tre ligger på siden Plugins. Dine egne står først.
@@ -455,9 +463,9 @@ Din skill virker. I modulet om skills og plugins gør du den så god, at kollege
 
   - **Hvem står bag?** Se mærket. Verified er tjekket. Community er lavet af andre brugere.
   - **Hvad indeholder det?** Fanerne Oversigt og Filer viser, hvilke skills og forbindelser der følger med.
-  - **Hvad får det adgang til?** Fanen Tilladelser viser, hvad hvert værktøj må. Sæt alt, der sender eller ændrer, til Spørg altid, som du lærte i "Forbind mail, kalender og filer".
+  - **Hvad får det adgang til?** Fanen Tilladelser viser, hvad hvert værktøj må. Et plugin til kundeservice har ingen grund til at læse jeres regnskab. Sæt alt, der sender eller ændrer, til Spørg altid, som du lærte i "Forbind mail, kalender og filer".
 
-  Er du i tvivl, så lad være. Et plugin kan få adgang til din mail og jeres filer.
+  Er du i tvivl, så lad være. Et plugin kan få adgang til din mail og jeres filer. Installer kun dem, du har brug for. Så er det lettere at holde styr på de tilladelser, du har givet.
 
   På Team og Enterprise bestemmer en ejer, hvilke plugins medlemmerne må tilføje. Kan du ikke installere et, så spørg IT.
 - Video, titel: ingen
@@ -466,7 +474,7 @@ Din skill virker. I modulet om skills og plugins gør du den så god, at kollege
 
 ## KLIK SELV
 - Skærme: siden Plugins med fanen Alle og en søgning, tre plugins til kundeservice (ét Verified, ét Community og ét uden beskrivelse), pluginets side med fanerne Oversigt, Filer og Tilladelser, knappen, der installerer.
-- Miwas indledning: Kim vil prøve et færdigt plugin til kundeservice. Find et, du tør installere.
+- Miwas indledning: Kim vil prøve et færdigt plugin til kundeservice. Find et, og tjek det, før du installerer.
 - Trin:
   1. instruktion: Åbn siden med plugins. | mål: Plugins | kvittering: Dine egne står først. Under dem ligger de offentlige. | fejlklik: Projekter: Plugins ligger længere nede i sidemenuen. | hint: Plugins lyser op.
   2. instruktion: Find et plugin til kundeservice. | mål: Fanen Alle → "Kundeservice" (Verified) | kvittering: Det er mærket Verified. | fejlklik: "Kundeservice Pro" (Community, ingen beskrivelse): Det kan godt være fint, men du ved ikke, hvem der står bag, og hvad det gør. Vælg et, du kan vurdere. | hint: "Kundeservice" lyser op.
@@ -474,10 +482,10 @@ Din skill virker. I modulet om skills og plugins gør du den så god, at kollege
   4. instruktion: Se, hvad pluginet får adgang til. | mål: Fanen Tilladelser | kvittering: Det kan læse og sende mail. "Send mail" står til Tillad altid. | fejlklik: Fanen Filer: Den viser indholdet. Adgangen står på en anden fane. | hint: Tilladelser lyser op.
   5. instruktion: Sørg for, at det spørger dig, før det sender en mail. | mål: "Send mail" → Spørg altid | kvittering: Nu spørger det, før der sendes noget. | fejlklik: Blokeret på "Læs mail": Så kan det ikke læse kundens mail, og så kan det ikke hjælpe dig. | hint: Spørg altid ved "Send mail" lyser op.
   6. instruktion: Installer pluginet. | mål: Knappen, der installerer (TJEK: Tilføj) | kvittering: Installeret. De to skills ligger nu i skråstregsmenuen. | fejlklik: – | hint: Knappen lyser op.
-- Miwas afrunding: Du tjekkede mærket, indholdet og adgangen, før du installerede.
+- Miwas afrunding: Du har set mærket, indholdet og tilladelserne, før du valgte at installere pakken.
 
 ## Miwas afrunding
-Mærke, indhold og adgang. Det er de tre ting, du tjekker hver gang. Næste gang i den her kæde bygger du jeres eget plugin til teamet. Først skal du se, hvordan Claude laver noget, du kan dele.
+Mærke, indhold og adgang. Det er de tre ting, du tjekker hver gang. Næste gang i den her kæde bygger du jeres eget plugin til teamet. Nu har du værktøjerne til at skrive et godt svar. Men hvordan får kollegerne glæde af det, der ligger i din samtale? Det ser du først.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Fanerne på Plugins og på et plugin, mærkerne Verified og Community, knappen, der installerer, og hvem der bestemmer på Team og Enterprise.
@@ -502,12 +510,12 @@ Mærke, indhold og adgang. Det er de tre ting, du tjekker hver gang. Næste gang
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, et svar i chatten forsvinder op ad skærmen. Skal du bruge det igen eller sende det videre, skal det være en artefakt.
-- Fallback: Et svar i chatten forsvinder op ad skærmen. Skal du bruge det igen eller sende det videre, skal det være en artefakt.
+- Med kontekst: Kollegerne skal bruge dit overblik til driftsmødet, {fornavn}. Hvordan giver du dem det uden at sende hele samtalen med? Et svar i chatten forsvinder op ad skærmen. En artefakt bliver liggende.
+- Fallback: Kollegerne skal bruge dit overblik til driftsmødet. Hvordan giver du dem det uden at sende hele samtalen med? Et svar i chatten forsvinder op ad skærmen. En artefakt bliver liggende.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): En artefakt er noget, Claude laver, som du kan åbne, rette, vende tilbage til og dele: et dokument, en præsentation, et design, et regneark eller en lille side.
+- Tekst eller opsummering (maks. 300 ord): En artefakt er et stykke arbejde, Claude laver, som du kan åbne, rette, vende tilbage til og dele: et dokument, en præsentation, et design, et regneark eller en lille side.
 
   Den er til alt, du skal bruge igen eller sende videre. Et notat til driftsmødet er en artefakt. Et svar, du læser én gang, skal bare stå i chatten.
 
@@ -520,6 +528,8 @@ Mærke, indhold og adgang. Det er de tre ting, du tjekker hver gang. Næste gang
   - **Del det.** En ny artefakt er privat. Kun du kan se den, til du deler den.
 
   Under Dit bibliotek › Artefakter kan du også starte forfra med "Lav noget nyt": Dokumenter, Dias, Regneark, Design, Data og Tavle. Dokumenter, dias og design kan alle lave. Data kræver et betalt abonnement. Regneark og Tavle er i beta.
+
+  Læs teksten med modtagerens øjne, før du deler. Hvad betyder "som aftalt i går" for en kollega, der ikke var med i samtalen?
 
   Del kun det, modtageren må se. Hvad du må dele, og med hvem, kommer i modulet om samarbejde.
 - Video, titel: Fra svar til dokument
@@ -535,7 +545,7 @@ Mærke, indhold og adgang. Det er de tre ting, du tjekker hver gang. Næste gang
 
 ## KLIK SELV
 - Skærme: en samtale med et svar om driftsmødet i uge 40, skrivefeltet med tre færdige beskeder at vælge imellem, artefaktkortet, panelet til højre med "Spørg Claude", Dit bibliotek › Artefakter, delingsdialogen (TJEK).
-- Miwas indledning: Kim skal sende et notat fra driftsmødet til kollegerne. Lav det som et dokument.
+- Miwas indledning: Kim skal sende et notat fra driftsmødet til kollegerne. Gør svaret til et dokument, og del det.
 - Trin:
   1. instruktion: Bed Claude lave svaret om til et notat, du kan sende. Vælg den besked, der gør det. | mål: "Lav det som et notat på én side, jeg kan sende til driftsmødet." | kvittering: Claude har lavet et dokument. | fejlklik: "Gør svaret kortere": Så bliver det kortere, men det bliver i chatten. | hint: Den rigtige besked lyser op.
   2. instruktion: Åbn dokumentet. | mål: Artefaktkortet i samtalen | kvittering: Det åbner ved siden af samtalen. | fejlklik: Plusknappen: Dokumentet er lavet. Klik på det. | hint: Kortet lyser op.
@@ -543,10 +553,10 @@ Mærke, indhold og adgang. Det er de tre ting, du tjekker hver gang. Næste gang
   4. instruktion: Det er næste uge. Find notatet igen. | mål: Dit bibliotek | kvittering: Her ligger det, Claude har lavet. | fejlklik: Søg: Det virker også, men alt, du har lavet, er samlet i Dit bibliotek. | hint: Dit bibliotek lyser op.
   5. instruktion: Åbn listen over artefakter, og find notatet. | mål: Artefakter → "Notat, driftsmøde uge 40" | kvittering: Der er det. | fejlklik: Planlagte: Det er opgaver, der kører selv. | hint: Artefakter lyser op, derefter notatet.
   6. instruktion: Del notatet. | mål: Knappen til at dele (TJEK: navn og placering) | kvittering: Nu kan de, du deler med, se det. Indtil nu var det kun dig. | fejlklik: Luk: Så er det stadig kun dig, der kan se det. | hint: Knappen lyser op.
-- Miwas afrunding: Et notat, du kan rette, finde igen og dele.
+- Miwas afrunding: Kollegerne kan nu åbne notatet direkte. Du kan rette det og finde det igen.
 
 ## Miwas afrunding
-Nu lever dit arbejde videre efter samtalen. Næste gang i den her kæde skriver du og kollegerne i samme dokument. Først skal du se, hvordan Claude søger mange steder og viser sine kilder.
+Kollegerne har fået overblikket. Næste gang i den her kæde skriver I i samme dokument. Først står der et spørgsmål tilbage, som jeres egne filer ikke kan besvare: Hvad gør andre logistikfirmaer, når leveringerne er forsinkede op til jul? Det kræver, at Claude søger mange steder og viser sine kilder.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Ordet "artefakt" og navnet Dit bibliotek › Artefakter, punkterne i "Lav noget nyt" og i skråstregsmenuen, "Spørg Claude" i panelet, hvilke typer der kræver et betalt abonnement, og hvordan man deler.
@@ -570,14 +580,14 @@ Nu lever dit arbejde videre efter samtalen. Næste gang i den her kæde skriver 
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, nogle spørgsmål kan ikke besvares med én søgning. Her beder du Claude søge mange steder og vise, hvor svaret kommer fra.
-- Fallback: Nogle spørgsmål kan ikke besvares med én søgning. Her beder du Claude søge mange steder og vise, hvor svaret kommer fra.
+- Med kontekst: Et firma skriver "Vi giver altid besked i god tid". Hvad fortæller det dig om resten af branchen, {fornavn}? Ikke meget. Nogle spørgsmål kræver flere kilder, og du skal kunne se, hvor svaret kommer fra.
+- Fallback: Et firma skriver "Vi giver altid besked i god tid". Hvad fortæller det dig om resten af branchen? Ikke meget. Nogle spørgsmål kræver flere kilder, og du skal kunne se, hvor svaret kommer fra.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): Research er en funktion, hvor Claude søger mange steder, læser og samler et svar med kilder.
+- Tekst eller opsummering (maks. 300 ord): Med Research søger Claude mange steder, læser og samler et svar med kilder.
 
-  Den er til spørgsmål, der kræver flere kilder end en almindelig søgning, fx "Hvad gør andre logistikfirmaer ved forsinkelser op til jul?". Et enkelt faktum, fx en åbningstid, kan Claude finde uden Research. Websøgning er altid med.
+  Den er til spørgsmål, hvor du skal sammenholde flere kilder, fx "Hvad gør andre logistikfirmaer ved forsinkelser op til jul?". Et enkelt faktum, fx en åbningstid, kan Claude finde uden Research. Websøgning er altid med.
 
   Research tager længere tid. Claude søger i flere omgange og afleverer en rapport.
 
@@ -590,7 +600,9 @@ Nu lever dit arbejde videre efter samtalen. Næste gang i den her kæde skriver 
   - **Hvilke kilder du stoler på.** Fx brancheforeninger, aviser og firmaernes egne sider.
   - **Hvordan svaret skal se ud.** Fx fem punkter med en kilde ved hvert.
 
-  Åbn mindst én kilde selv, og se, om den siger det, Claude skriver. Hvordan du tjekker kilder, står i Forstå AI-lektionerne om faktatjek.
+  "Hvad gør andre ved forsinkelser?" er svær at tjekke bagefter. Med de fire ting ved du, hvad rapporten skal kunne.
+
+  Åbn mindst én kilde selv, og se, om den faktisk siger det, Claude skriver. Hvordan du tjekker kilder, står i Forstå AI-lektionerne om faktatjek.
 
   Research kræver et betalt abonnement. Har du Free, øver du her i øvelseskopien.
 - Video, titel: Et svar med kilder
@@ -607,38 +619,38 @@ Nu lever dit arbejde videre efter samtalen. Næste gang i den her kæde skriver 
 ## KLIK SELV
 - Skærme: skrivefeltet, plusmenuen med Research, en researchopgave, der står klar, Claudes fremskridt, rapporten med kilder, en kilde åbnet.
 - Variant: Har brugeren Free (gemt i "Tjek, hvilket abonnement du har"), siger Miwa først: "Research kræver et betalt abonnement. Her øver du i øvelseskopien."
-- Miwas indledning: Kim skal bruge et overblik over, hvad andre gør ved forsinkelser op til jul. Bestil en research.
+- Miwas indledning: Kim skal bruge et overblik over, hvad andre gør ved forsinkelser op til jul. Bestil en research, og tjek derefter en kilde.
 - Trin:
   1. instruktion: Åbn menuen, hvor du slår værktøjer til. | mål: Plusknappen (+) | kvittering: Her ligger filer og værktøjer. | fejlklik: Modelknappen: Her vælger du model og indsats. Research ligger i plusmenuen. | hint: Plusknappen lyser op.
   2. instruktion: Slå research til. | mål: Research | kvittering: Research er slået til. | fejlklik: Upload eller tilføj filer: Det er til dine egne filer. Du skal søge på nettet. | hint: Research lyser op.
   3. instruktion: Opgaven står klar. Send den. | mål: Send | kvittering: Claude søger i flere omgange. Det tager lidt tid. | fejlklik: – | hint: Send lyser op.
   4. instruktion: Rapporten er klar. Åbn den. | mål: Rapporten | kvittering: Fem punkter med en kilde ved hvert. | fejlklik: – | hint: Rapporten lyser op.
   5. instruktion: Åbn kilden ved det første punkt, og se, om den siger det samme. | mål: Kilden ved punkt 1 | kvittering: Kilden siger det samme. Det er den vane, der gør rapporten til at stole på. | fejlklik: Kilden ved et andet punkt: Start med det første. | hint: Kilden ved punkt 1 lyser op.
-- Miwas afrunding: Du har bestilt en research og tjekket en kilde.
+- Miwas afrunding: Du har bestilt en research og efterprøvet én påstand. Gør det samme med de konklusioner, du vil bruge.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Find et spørgsmål fra {opgave_1}, som kræver flere kilder. Skriv en researchopgave til Claude med formål, afgrænsning, de kilder, du stoler på, og hvordan svaret skal se ud. Send den, og skriv bagefter, hvilken kilde du selv har tjekket.
-- Opgave, egen opgave (fallback): Find et spørgsmål fra dit arbejde, som kræver flere kilder. Skriv en researchopgave til Claude med formål, afgrænsning, de kilder, du stoler på, og hvordan svaret skal se ud. Send den, og skriv bagefter, hvilken kilde du selv har tjekket.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe har klaget over forsinkelser i december. Kim vil vide, hvad andre danske logistikfirmaer gør ved forsinkelser op til jul. Skriv researchopgaven, send den, og skriv, hvilken kilde du har tjekket.
-- Opgave, rollevariant salg: Skriv en researchopgave om, hvad jeres tre største konkurrenter tilbyder nye kunder i år.
-- Opgave, rollevariant marketing: Skriv en researchopgave om, hvordan virksomheder i jeres branche bruger nyhedsbreve til faste kunder.
-- Opgave, rollevariant økonomi: Skriv en researchopgave om, hvordan brændstofpriserne har udviklet sig de sidste to år, og hvad det betyder for transportfirmaer.
+- Opgave, egen opgave (med pladsholdere): Find et spørgsmål fra {opgave_1}, som kræver flere kilder. Skriv en researchopgave til Claude med formål, afgrænsning, de kilder, du stoler på, og hvordan svaret skal se ud. Skriv også, hvilken kilde du selv vil tjekke.
+- Opgave, egen opgave (fallback): Find et spørgsmål fra dit arbejde, som kræver flere kilder. Skriv en researchopgave til Claude med formål, afgrænsning, de kilder, du stoler på, og hvordan svaret skal se ud. Skriv også, hvilken kilde du selv vil tjekke.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe har klaget over forsinkelser i december. Kim vil undersøge, hvordan andre danske logistikfirmaer giver kunderne besked om forsinkelser op til jul. Skriv researchopgaven til Claude. Hvilken kilde vil du selv åbne først, og hvorfor?
+- Opgave, rollevariant salg: Du skal vide, hvad tre konkurrenter tager for lagerplads pr. palle. Skriv researchopgaven, og skriv, hvilken kilde du selv vil tjekke.
+- Opgave, rollevariant marketing: Du skal vide, hvilke emner danske logistikfirmaer skriver om på LinkedIn. Skriv researchopgaven, og skriv, hvilken kilde du selv vil tjekke.
+- Opgave, rollevariant økonomi: Du skal vide, hvordan brændstofpriserne har udviklet sig de sidste to år, og hvad det betyder for transportfirmaer. Skriv researchopgaven, og skriv, hvilken kilde du selv vil tjekke.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): intet
 - Kriterier:
   1. id: formaal | beskrivelse: Siger, hvad svaret skal bruges til.
   2. id: afgraensning | beskrivelse: Afgrænser emnet, fx med land, periode eller branche.
-  3. id: kilder | beskrivelse: Beder om kilder eller siger, hvilke kilder Claude skal bruge.
-  4. id: tjekket | beskrivelse: Skriver i samtalen, hvilken kilde de selv har åbnet, og om den passede.
-- Hint 1: Hvad skal du bruge svaret til? Start med det.
-- Hint 2: Skriv fire ting: hvad svaret skal bruges til, hvad det handler om og ikke handler om, hvilke kilder du stoler på, og hvordan svaret skal se ud. Åbn så én kilde.
-- Hint 3 (eksempel på god løsning): "Jeg skal holde et oplæg på driftsmødet om forsinkelser op til jul. Find ud af, hvad danske logistikfirmaer har gjort de sidste to år for at undgå eller håndtere forsinkelser i december. Brug brancheforeninger, fagmedier og firmaernes egne sider. Giv mig fem punkter med en kilde ved hvert." Bagefter: "Jeg har åbnet kilden ved punkt 2. Den siger det samme."
+  3. id: kilder | beskrivelse: Siger, hvilke kilder Claude skal bruge eller undgå.
+  4. id: tjekket | beskrivelse: Siger, hvilken kilde brugeren selv vil tjekke eller har tjekket.
+- Hint 1: Hvad vil du gøre, når du har svaret? Skriv det først.
+- Hint 2: Tilføj et land og en periode. Skriv så, hvilke kilder du stoler på, og hvordan svaret skal se ud. Vælg til sidst den kilde, du selv vil åbne.
+- Hint 3 (eksempel på god løsning): "Jeg skal foreslå på driftsmødet, hvordan vi melder forsinkelser ud til kunderne i december. Find ud af, hvad danske logistikfirmaer har gjort de sidste to år. Brug firmaernes egne sider og brancheforeninger, ikke blogs. Giv mig fem punkter med en kilde ved hvert. Jeg tjekker selv den kilde, konklusionen bygger mest på."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
-- Testeksempel, svag besvarelse: "Hvad gør man ved forsinkelser?" Ingen kilder tjekket.
+- Testeksempel, svag besvarelse: "Find alt om forsinkelser."
 
 ## Miwas afrunding
-Et svar med kilder, og én af dem har du selv tjekket. Næste gang lader du Claude regne på et regneark i stedet for at gætte på tallene.
+I en rapport følger du en henvisning tilbage til kilden. I et regneark kan du gøre noget lignende med en beregning. Næste gang lader du Claude regne på et regneark i stedet for at gætte på tallene.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): At Research ligger i plusmenuen, at websøgning altid er med, hvilket abonnement Research kræver, og hvordan rapporten viser kilderne.
@@ -662,8 +674,8 @@ Et svar med kilder, og én af dem har du selv tjekket. Næste gang lader du Clau
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, tal er det sted, hvor et forkert svar koster mest. Her lader du Claude regne på et regneark og tjekker, at tallene holder.
-- Fallback: Tal er det sted, hvor et forkert svar koster mest. Her lader du Claude regne på et regneark og tjekker, at tallene holder.
+- Med kontekst: Forestil dig, at du skal forklare et tal på næste driftsmøde, {fornavn}. Kan du finde de rækker, der ligger bag? Her lader du Claude regne på et regneark og tjekker, at tallene holder.
+- Fallback: Forestil dig, at du skal forklare et tal på næste driftsmøde. Kan du finde de rækker, der ligger bag? Her lader du Claude regne på et regneark og tjekker, at tallene holder.
 
 ## SE
 - Type: video
@@ -675,9 +687,9 @@ Et svar med kilder, og én af dem har du selv tjekket. Næste gang lader du Clau
 
   - **Vedhæft regnearket**, som du lærte i "Vedhæft en fil".
   - **Stil et konkret spørgsmål.** "Hvilke tre poster afviger mest fra budgettet?" er bedre end "Hvad siger tallene?"
-  - **Bed om beregningen bag.** Så kan du se, hvilke celler og formler svaret bygger på.
+  - **Bed om beregningen bag.** Så kan du se, hvilke celler og formler svaret bygger på, og om de rigtige rækker er med.
   - **Bed om en graf**, hvis du skal vise tallene til andre.
-  - **Tjek mindst ét tal selv** i regnearket.
+  - **Tjek mindst ét tal selv** i regnearket. Ét tjek kan afsløre en fejl. Det garanterer ikke, at resten stemmer.
 
   Hvorfor tjekke? Regnearket kan selv have en fejl. I Nordlys' Budget 2026 lægger formlen for Brændstof kun tre kvartaler sammen. Spørger du bare om den største afvigelse, får du Brændstof. Beder du om beregningen bag, ser du fejlen.
 
@@ -695,41 +707,42 @@ Et svar med kilder, og én af dem har du selv tjekket. Næste gang lader du Clau
 ## KLIK SELV
 - Skærme: skrivefeltet, plusmenuen, filvælgeren, tre færdige beskeder at vælge imellem ved hvert trin, svarene skrevet på forhånd, en søjlegraf.
 - Sammenhæng: Skal brugeren vælge en besked, vises tre færdige forslag. Den frie opgave kommer bagefter.
-- Miwas indledning: Kims chef vil vide, hvor Nordlys afviger mest fra budgettet i 2026. Find ud af det, og tjek tallet.
+- Miwas indledning: Kims chef vil vide, hvor Nordlys afviger mest fra budgettet i 2026. Find afvigelserne i Budget 2026, og tjek et tal.
 - Trin:
   1. instruktion: Vedhæft Budget 2026. | mål: Plusknappen → Upload eller tilføj filer → Budget 2026 | kvittering: Regnearket ligger i skrivefeltet. | fejlklik: Prisliste 2026: Det er priser, ikke budgettet. Research: Svaret står i jeres egen fil. | hint: Plusknappen lyser op, derefter Budget 2026.
   2. instruktion: Spørg om de største afvigelser. Vælg det spørgsmål, der er mest konkret. | mål: "Hvilke tre poster afviger mest fra budgettet? Vis afvigelsen i kroner." | kvittering: Claude peger på Brændstof, Omsætning lager og Omsætning pluk/pak. | fejlklik: "Hvad siger tallene?": For løst. Hvad vil du vide? | hint: Det konkrete spørgsmål lyser op.
   3. instruktion: Kims chef vil have det vist. Bed om en graf. | mål: "Lav en søjlegraf over de tre afvigelser." | kvittering: En søjlegraf med de tre poster. | fejlklik: "Gør det pænt": Claude ved ikke, hvad du mener. Bed om en graf. | hint: Beskeden med graf lyser op.
   4. instruktion: Brændstof ser for godt ud. Bed om beregningen bag. | mål: "Vis beregningen bag Brændstof. Hvilke celler bygger den på?" | kvittering: Formlen i regnearket lægger kun Q1–Q3 sammen. Med Q4 er Brændstof 125.000 kr. over budget, ikke 435.000 kr. under. | fejlklik: "Er du sikker?": Claude svarer ja eller nej. Du skal se beregningen. | hint: Beskeden om beregningen lyser op.
   5. instruktion: Åbn regnearket, og find cellen med Brændstof i alt. | mål: Cellen F8 (formlen =SUM(B8:D8)) | kvittering: Der er fejlen. Formlen skulle have været =SUM(B8:E8). Det fandt du, fordi du tjekkede. | fejlklik: En anden celle: Find rækken Brændstof og kolonnen I alt. | hint: Cellen lyser op.
-- Miwas afrunding: Tre tal, en graf og en fejl, du fangede, fordi du bad om beregningen.
+- Miwas afrunding: Tre tal, en graf og en fejl, du fangede, fordi du bad om beregningen og tjekkede selv. Det er det, der gør svaret brugbart.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Find et regneark fra {opgave_1} uden navne eller fortrolige tal. Vedhæft det, og skriv, hvad du vil vide. Bed om beregningen bag, og skriv, hvilket tal du selv tjekker i regnearket, og om det passede.
-- Opgave, egen opgave (fallback): Find et regneark fra dit arbejde uden navne eller fortrolige tal. Vedhæft det, og skriv, hvad du vil vide. Bed om beregningen bag, og skriv, hvilket tal du selv tjekker i regnearket, og om det passede.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Vedhæft Kundetilfredshed 2026 Q3. Find ud af, hvilke kunder der er mindst tilfredse, og om Bølgegrøn Kaffe er blandt dem. Bed om beregningen bag, og skriv, hvilket tal du har tjekket.
-- Opgave, rollevariant salg: Vedhæft et udtræk med jeres salg pr. måned, og spørg, hvilke måneder der skiller sig ud. Bed om beregningen, og tjek ét tal.
-- Opgave, rollevariant marketing: Vedhæft tal for jeres nyhedsbreve, og spørg, hvilke emner der giver flest klik. Bed om beregningen, og tjek ét tal.
-- Opgave, rollevariant økonomi: Vedhæft et budget, og spørg, hvor afvigelserne er størst. Bed om beregningen, og tjek ét tal.
-- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Kundetilfredshed 2026 Q3 (`content/sandbox-world/files/kundetilfredshed-2026-q3.csv`) til casen.
+- Opgave, egen opgave (med pladsholdere): Tænk på et regneark, du bruger til {opgave_1}, uden navne eller fortrolige tal. Skriv, hvad du vil vide om tallene, hvad du beder Claude vise, og hvilket tal du selv tjekker i regnearket.
+- Opgave, egen opgave (fallback): Tænk på et regneark fra dit arbejde uden navne eller fortrolige tal. Skriv, hvad du vil vide om tallene, hvad du beder Claude vise, og hvilket tal du selv tjekker i regnearket.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Brug Lagerbelægning uge 40–52. Hvornår risikerer lageret at være fyldt, inden julevarerne fra Bølgegrøn Kaffe kommer? Skriv dit spørgsmål, bed om beregningen bag, og vælg et tal, du selv vil tjekke.
+- Opgave, rollevariant salg: Du har CRM-udtrækket. Skriv, hvad du vil vide om, hvilke kunder der køber mindre end sidste år, hvad du beder Claude vise, og hvilket tal du selv tjekker.
+- Opgave, rollevariant marketing: Du har Kundetilfredshed 2026 Q3. Skriv, hvad du vil vide om, hvad kunderne er mindst tilfredse med, hvad du beder Claude vise, og hvilket tal du selv tjekker.
+- Opgave, rollevariant økonomi: Du har Budget 2026. Skriv, hvad du vil vide om afvigelserne, hvad du beder Claude vise, og hvilket tal du selv tjekker.
+- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Lagerbelægning uge 40–52 (`content/sandbox-world/files/lagerbelaegning-uge-40-52.csv`) til casen. Kundetilfredshed 2026 Q3 (`content/sandbox-world/files/kundetilfredshed-2026-q3.csv`), CRM-udtrækket (`content/sandbox-world/crm.json`) og Budget 2026 (`content/sandbox-world/budget.json`) til rollevarianterne.
 - Kriterier:
   1. id: konkret | beskrivelse: Stiller et konkret spørgsmål til regnearket, ikke kun "hvad siger tallene".
-  2. id: beregning | beskrivelse: Beder om beregningen bag svaret.
-  3. id: tjekket | beskrivelse: Skriver, hvilket tal de selv har tjekket i regnearket, og om det passede.
-- Hint 1: Hvad vil du gerne kunne sige til din chef bagefter? Spørg om det.
-- Hint 2: Skriv dit spørgsmål, og tilføj: "Vis beregningen bag." Åbn så regnearket, og find ét af tallene.
-- Hint 3 (eksempel på god løsning): "Hvilke tre kunder har den laveste score i 3. kvartal? Vis scoren og beregningen bag." Bagefter: "Jeg har tjekket Bølgegrøn Kaffes score i regnearket. Den passer."
+  2. id: beregning | beskrivelse: Beder om beregningen bag svaret eller om, hvilke rækker det bygger på.
+  3. id: tjekket | beskrivelse: Siger, hvilket tal brugeren selv tjekker eller har tjekket i regnearket.
+  4. id: intet_personligt | beskrivelse: Bruger ikke et regneark med persondata eller fortrolige tal. | skal: ja
+- Hint 1: Hvad er det ene spørgsmål, tallene skal svare på?
+- Hint 2: Skriv dit spørgsmål, og tilføj: "Vis beregningen for hvert tal." Vælg så det tal, du selv vil slå efter i regnearket.
+- Hint 3 (eksempel på god løsning): "I hvilke uger fra uge 40 til 52 er belægningen over 85 procent? Vis pallepladser i brug og i alt for hver uge og beregningen bag. Skriv, hvad tallene viser, og hvad du gætter på. Jeg tjekker selv uge 49 i regnearket: 3.864 af 4.200 pallepladser."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
-- Testeksempel, svag besvarelse: "Analysér det her." Ingen beregning og intet tjekket.
+- Testeksempel, svag besvarelse: "Hvad siger tallene?"
 
 ## Miwas afrunding
-Svaret, beregningen og ét tal, du selv har tjekket. Næste gang sætter du en opgave op, som Claude løser hver uge uden dig.
+Det er nyttigt at opdage en afvigelse, når du åbner et regneark. Endnu bedre er det at få den i tide til at gøre noget ved den. Næste gang sætter du en opgave op, som Claude løser hver uge uden dig.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Om Claude regner i kode som standard, hvordan grafer vises, og hvilket abonnement det kræver.
-- Kilde til fakta: UI-tjek 14. december 2026, linje 1.2.2 (vedhæftning). Budget 2026 i `content/sandbox-world/budget.json`: række 8 (Brændstof) har formlen =SUM(B8:D8), som mangler Q4. Med Q4 er Brændstof i alt -1.925.000 kr. mod et budget på -1.800.000 kr.
+- Kilde til fakta: UI-tjek 14. december 2026, linje 1.2.2 (vedhæftning). Budget 2026 i `content/sandbox-world/budget.json`: række 8 (Brændstof) har formlen =SUM(B8:D8), som mangler Q4. Med Q4 er Brændstof i alt -1.925.000 kr. mod et budget på -1.800.000 kr. Casen i den frie opgave bygger på `content/sandbox-world/files/lagerbelaegning-uge-40-52.csv` (højeste belægning i uge 49: 92 procent, 3.864 af 4.200 pallepladser).
 
 ---
 
@@ -749,29 +762,31 @@ Svaret, beregningen og ét tal, du selv har tjekket. Næste gang sætter du en o
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, er der noget i {opgave_1}, du laver hver uge på samme tidspunkt? Så kan Claude gøre det, før du møder ind.
-- Fallback: Er der noget, du laver hver uge på samme tidspunkt? Så kan Claude gøre det, før du møder ind.
+- Med kontekst: Hvis du kunne få første del af {opgave_1} klaret, før du møder ind, {fornavn}, hvad skulle så ligge klar?
+- Fallback: Hvilken opgave ville du gerne have klaret, før du møder ind mandag morgen?
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): En planlagt opgave er en opgave, du beskriver én gang, og som Claude løser på et fast tidspunkt.
 
-  Den er til den ugentlige status og morgenoverblikket. Kim vil have en oversigt over forsinkede ordrer hver mandag kl. 7. Det er en planlagt opgave. Noget, du kun skal bruge én gang, er det ikke.
+  Tænk på det første, du plejer at tjekke mandag morgen. Kim vil have en oversigt over forsinkede ordrer hver mandag kl. 7. Det er en planlagt opgave. Noget, du kun skal bruge én gang, er det ikke.
 
-  Opgaven kører i skyen, så din computer behøver ikke være tændt.
+  Opgaven kører i skyen. Din computer behøver ikke være tændt.
 
-  Fortæl fire ting i instruktionerne:
+  Gør fire ting tydelige i instruktionerne:
 
   - **Hvornår.** Fx hver mandag kl. 7.
   - **Hvad og i hvilket format.** Fx en tabel med ordre, kunde og antal dage forsinket.
   - **Hvad den bygger på.** Fx ordrelisten og kalenderen.
-  - **Hvem der får resultatet.** Fx kun dig.
+  - **Hvem der får resultatet.** Start med dig selv.
 
-  Vælg med vilje, om Claude skal spørge først (Manuel) eller selv gå videre (Automatisk). Opgaven kører, uden at du sidder der. Vælg spørg først, når den kan sende eller ændre noget. Spørger den, holder den pause, til du har svaret. Det lærer du mere om i "Bestem, hvad Claude må gøre uden at spørge".
+  "Lav en status hver uge" giver dig noget nyt hver gang. "Lav en tabel over ordrer, der er mere end én dag forsinket. Byg den på ordrelisten. Vis den kun til mig" giver dig noget, du kan handle på.
+
+  Vælg med vilje, om Claude skal spørge først (Manuel) eller selv gå videre (Automatisk). Opgaven kører, uden at du sidder der. Begynd med at spørge først, især når den kan sende eller ændre noget. Spørger den, holder den pause, til du har svaret. Det går vi i dybden med i "Bestem, hvad Claude må gøre uden at spørge".
 
   Sådan gør du: Gå til Dit bibliotek › Planlagte, vælg Ny og Konfigurer manuelt. Udfyld navn og instruktioner, vælg Tidsplan, og gem.
 
-  Kig dine planlagte opgaver igennem en gang om måneden. Slet dem, du ikke bruger.
+  Kig dine planlagte opgaver igennem en gang om måneden. Slet dem, du ikke længere læser.
 
   Planlagte opgaver kræver et betalt abonnement. Har du Free, øver du her i øvelseskopien.
 - Video, titel: ingen
@@ -790,10 +805,10 @@ Svaret, beregningen og ét tal, du selv har tjekket. Næste gang sætter du en o
   5. instruktion: Vælg, hvornår den skal køre. | mål: Udløser → Tidsplan → Ugentligt, mandag kl. 7 (TJEK: valgets navn) | kvittering: Mandag morgen, før ugen går i gang. | fejlklik: Dagligt: Kim skal kun bruge den om mandagen. GitHub-hændelse: Det er til udviklere. | hint: Tidsplan lyser op, derefter mandag kl. 7.
   6. instruktion: Sørg for, at Claude spørger først, før den gør noget, du ikke har bedt om. | mål: Vælgeren med Automatisk → Manuel | kvittering: Nu spørger den først. Opgaven holder pause, til du har svaret. | fejlklik: Automatisk: Så går den selv videre, uden at du sidder der. Standardmodel: Her vælger du model. Du leder efter det felt, hvor der står Automatisk. | hint: Vælgeren lyser op, derefter Manuel.
   7. instruktion: Gem opgaven. | mål: Gem (TJEK: knappens navn) | kvittering: Gemt. Den kører første gang på mandag kl. 7, også selv om din computer er slukket. | fejlklik: Annuller: Så bliver den ikke gemt. | hint: Gem lyser op.
-- Miwas afrunding: Den kører på mandag. Kig dine planlagte opgaver igennem en gang om måneden.
+- Miwas afrunding: Den kører på mandag. Læs den første oversigt, og se, om du kan handle på den. Ret instruktionerne, hvis der mangler noget.
 
 ## Miwas afrunding
-Nu kører en opgave, uden at du sidder der. Du har nu de værktøjer, resten af forløbet bygger på. I næste modul laver du design og præsentationer, der ligner jer.
+Mandag kl. 7 får du listen over forsinkelser. Den kan du bruge internt. Du har nu de værktøjer, resten af forløbet bygger på. En ny kunde har et andet spørgsmål: "Er der plads til vores julevarer?" I næste modul, Design, giver du svaret på én side.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Hvor Planlagte ligger (Dit bibliotek), menuen Ny, felterne i "Ny planlagt opgave", valgene under Tidsplan, navnene Manuel og Automatisk, og at opgaverne kører i skyen.

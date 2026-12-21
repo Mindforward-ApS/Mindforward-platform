@@ -560,7 +560,7 @@ Du har vist en idé, før nogen har brugt tid på at bygge den. Én ting mangler
 - Testeksempel, svag besvarelse: "Lav det ligesom konkurrentens brochure."
 
 ## Miwas afrunding
-Det gamle ark gjorde stilen tydelig, og nu kan man genkende Nordlys på mere end logoet. Det var sidste lektion i Design. Men hvem tjekker de oplysninger, der står på siden? Næste modul handler om at bruge Claude sammen med kollegerne, og der får du hjælp af Ali fra driften.
+Det gamle ark gjorde stilen tydelig, og nu kan man genkende Nordlys på mere end logoet. Det var sidste lektion i Design. Men hvem tjekker de oplysninger, der står på siden? Næste modul handler om at bruge Claude sammen med kollegerne, og dér skal en kollega læse med, før kunderne får besked.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Intet særligt. Lektionen handler om beskeden, der følger med referencen, ikke om knapper. Henvisningen til Forstå AI-lektionen "Brug AI-billeder uden at bryde ophavsretten" skal følge den lektions titel.
