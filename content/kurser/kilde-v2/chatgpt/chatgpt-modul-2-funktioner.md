@@ -2,7 +2,7 @@
 
 *De værktøjer, der gør ChatGPT til mere end en chat.*
 
-Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/chatgpt.md` og `pensumkort-data.json`. Bygger på de gamle lektioner 1.3, 2.1, 2.2, 2.3, 3.2, 3.3, 4.3, 5.1, 5.2, 6.4 og 7.1, på trinlisterne i `chatgpt-forloeb/klik-selv.md` og på de byggede videoer til gamle 4.3, 5.1, 6.4 og 7.1. Udkast, 15. december 2026.
+Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/chatgpt.md` og `pensumkort-data.json`. Bygger på de gamle lektioner 1.3, 2.1, 2.2, 2.3, 3.2, 3.3, 4.3, 5.1, 5.2, 6.4 og 7.1, på trinlisterne i `chatgpt-forloeb/klik-selv.md` og på de byggede videoer til gamle 4.3, 5.1, 6.4 og 7.1. Udkast, 15. december 2026. Sprog, historie og øvelser er flettet ind fra den redigerede udgave af 20. december 2026 (21. december 2026); struktur, id'er, knapnavne, klik selv-trin og videomanuskripter er uændrede.
 
 | Lektion | Måltype | Format | Hjælp | Kæde | Tid |
 | --- | --- | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ Quizzen til hver lektion ligger i `kilde-v2/quiz/chatgpt-modul-2.json`.
 3. **Planlagte opgaver i et projekt kan ikke læse projektets filer** (hjælpesiden 14. december 2026). Den gamle 6.4 og den byggede video lader opgaven bygge på "leveringsarket i projektet". Det er rettet i 2.12. Videoen `mfv-chatgpt-6-4` skal rettes.
 4. **Ny fil:** Leveringsdata fra Nordlys (2.11), en udskrift af kundemødet med Bølgegrøn Kaffe (2.9) og en delt skill fra kundeservice (2.6) findes ikke i `sandbox-world`.
 5. **Retningslinjer for klager findes ikke som fil.** Projekt, GPT og skill bruger i stedet `faq-kundeservice.md` og `tone-of-voice-nordlys.md`.
+6. **Fletning med den redigerede udgave (21. december 2026).** Miwas indledninger og afrundinger, SE-teksterne og opgavetekster, hints og eksempler i PRØV har fået sprog og historie fra den redigerede udgave af 20. december 2026. Ikke taget med: de lette øvelser i 2.1 (vælg den bedste), 2.3 (vælg den bedste) og 2.12 (ret prompten), fordi lektionerne her kun har klik selv og quiz; den redigerede udgaves videomanuskripter og korte trinlister, fordi videoer og klik selv-trin ligger fast; dens rollevarianter i 2.2, 2.4, 2.7, 2.8, 2.9, 2.10 og 2.11, fordi de ikke bruger Nordlys' filer; og dens knapnavne (Think, Scheduled, Læse/Skrive, Forbind, Kun læse), fordi navnene her er set i appen. Nye oplysninger, der ikke er tjekket (besked ved forbrugsgrænsen i 2.1, tidsrum i stedet for klokkeslæt på Free og 10 aktive opgaver på Edu i 2.12), er ikke med i teksten.
 
 ---
 
@@ -51,17 +52,21 @@ Quizzen til hver lektion ligger i `kilde-v2/quiz/chatgpt-modul-2.json`.
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Husker du "Lær modellerne at kende", {fornavn}? Dér valgte du, hvem der svarer. Nu vælger du, hvor grundigt.
-- Fallback: Husker du "Lær modellerne at kende"? Dér valgte du, hvem der svarer. Nu vælger du, hvor grundigt.
+- Med kontekst: Tænk på {opgave_1}, {fornavn}. Noget kan du klare på stående fod, og andet vil du helst have ro til at tænke over. Sådan er det også for ChatGPT. I "Lær modellerne at kende" valgte du, hvem der svarer. Nu vælger du, hvor grundigt.
+- Fallback: En høflig indledning til kunden kan du skrive på stående fod. Tre tilbud fra fragtfirmaer vil du gerne have længere tid til at sammenligne. Sådan er det også for ChatGPT. I "Lær modellerne at kende" valgte du, hvem der svarer. Nu vælger du, hvor grundigt.
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): Du kan vælge, hvor meget ChatGPT skal tænke, før den svarer. Hurtigt til det enkle, grundigt til det, du selv ville bruge tid på.
 
+  Vurdér opgaven, inden du skriver. Hvor mange oplysninger skal holdes op mod hinanden?
+
   - **Hurtigt svar** (i appen Instant) er til det enkle: omskriv en sætning, ret en stavefejl, giv mig tre idéer.
-  - **Grundigt svar** er til det svære: sammenlign flere muligheder, find fejl i en plan, regn noget igennem, læs et langt dokument. Du venter længere, og svaret er mere gennemarbejdet.
+  - **Grundigt svar** er til det svære: afvej flere muligheder, find en fejl i en plan, regn noget igennem, læs et langt dokument. Du venter længere, og svaret er mere gennemarbejdet.
 
   Tommelfingerregel: Kunne en dygtig kollega svare uden at tænke sig om? Vælg hurtigt. Ville kollegaen bede om ti minutter? Vælg grundigt.
+
+  Længden på din besked siger ikke meget om, hvor svær opgaven er. En lang mail kan være let at forkorte. Et spørgsmål på én linje kan kræve, at tre aftaler bliver læst.
 
   Hvor du vælger, afhænger af dit abonnement:
 
@@ -70,7 +75,7 @@ Quizzen til hver lektion ligger i `kilde-v2/quiz/chatgpt-modul-2.json`.
 
   Det er noget andet end at vælge model. Modellen er, hvem der svarer. Skyderen og Tænk bestemmer, hvor grundigt den svarer.
 
-  ChatGPT skifter ikke selv op. Får du et tyndt svar på en svær opgave, så bed om et grundigt svar, før du skriver prompten om.
+  ChatGPT skifter ikke selv op. Mangler der vigtige forbehold i svaret på en svær opgave, så bed om et grundigt svar, før du skriver prompten om.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -79,24 +84,25 @@ Quizzen til hver lektion ligger i `kilde-v2/quiz/chatgpt-modul-2.json`.
 - Skærme: ChatGPT med Kim Lund på Nordlys' Business-konto, skrivefelt med opgaven "Her er tre tilbud fra fragtleverandører. Sammenlign pris, leveringstid og vilkår, og anbefal ét.", modelmenu med skyderen, et hurtigt svar og et grundigt svar på samme opgave (skrevet på forhånd).
 - Variant til Free og Go: Trin 3 og 4 bliver ét trin: "Slå Tænk til" (mål: Tænk i skrivefeltet). Fejlklik: Send: Du sendte uden at slå Tænk til. Prøv igen. TJEK: om varianten skal have sin egen skærm.
 - Hjælp: Støttet. Hint efter 2 fejlklik, ingen markering.
-- Miwas indledning: Samme opgave, to slags svar. Du skal se forskellen selv.
+- Miwas indledning: Send den samme opgave på to måder, og se forskellen selv.
 - Trin:
   1. instruktion: Opgaven står klar: tre tilbud skal sammenlignes. Send den, som den er. | mål: Send | kvittering: Det gik hurtigt. Læs svaret. Det er kort. | fejlklik: Modelmenuen: Ikke endnu. Send først, som den er. | hint: efter 2 fejlklik, ingen markering: "Send opgaven uden at ændre noget."
   2. instruktion: Start en ny samtale. Opgaven står klar igen. | mål: Ny chat | kvittering: Godt. | fejlklik: Samtalen: Bliv ikke i den gamle. Du skal sammenligne to nye svar. | hint: efter 2 fejlklik, ingen markering: "En ny samtale starter øverst i sidemenuen."
   3. instruktion: Find det sted, hvor du bestemmer, hvor grundigt ChatGPT skal tænke. | mål: Modelmenuen (TJEK placering) | kvittering: Under modellerne ligger skyderen. | fejlklik: Plusknappen: Den vedhæfter filer. Du leder efter modellerne. | hint: efter 2 fejlklik, ingen markering: "Skyderen ligger samme sted som modellerne."
   4. instruktion: Opgaven kræver afvejning. Sæt skyderen, så ChatGPT tænker sig grundigt om. | mål: High | kvittering: Sat til High. | fejlklik: Instant: Det er det hurtigste. Opgaven skal have et grundigt svar. | hint: efter 2 fejlklik, ingen markering: "Vælg et af de høje trin."
   5. instruktion: Send opgaven. | mål: Send | kvittering: Det tog længere, og svaret sammenligner pris, levering og vilkår hver for sig. | fejlklik: Ny chat: Du har allerede en ny samtale. Send opgaven. | hint: efter 2 fejlklik, ingen markering: "Send står ved skrivefeltet."
-- Miwas afrunding: Samme opgave, to svar. Nu ved du, hvornår du skal bede den tænke sig om.
+- Miwas afrunding: Samme opgave, to svar. Det grundige holdt pris, levering og vilkår op mod hinanden. Nu ved du, hvornår du skal bede den tænke sig om.
 
 ## QUIZ
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-1`: hvornår hurtigt, hvornår grundigt, og forskellen på model og grundighed.
 
 ## Miwas afrunding
-Hurtigt til det enkle, grundigt til det svære. Næste gang samler du alt om én opgave ét sted.
+Hurtigt til det enkle, grundigt til det svære. Når kunden skriver igen, skal du bruge de samme filer og den samme forklaring en gang til. Næste gang samler du det hele ét sted.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Skyderens trin og placering, knappen Tænk på Free og Go, og reglen om, at ChatGPT ikke selv skifter op.
 - Kilde til fakta: OpenAIs hjælpeside "GPT-6 and other models in ChatGPT", set 14. december 2026, gengivet i specifikationen; ChatGPT på web med en Go-konto, set 12. december 2026 (Tænk). Gammel lektion 1.3 og trinlisten i `klik-selv.md` (rettet fra Tænk til skyderen). De gamle øvelser "vælg den bedste" og "fri opgave" er taget ud, fordi pensumkortet giver lektionen klik selv og quiz.
+- Fra den redigerede udgave (20. december 2026): Rådet om afvisninger fra den gamle lektion er taget ud, fordi det ikke er tjekket. Udgaven har også en sætning om, at man får besked i samtalen, når man rammer abonnementets grænse. Den er ikke med, før den er tjekket. TJEK: hvad der sker ved forbrugsgrænsen på hvert abonnement.
 
 ---
 
@@ -116,17 +122,17 @@ Hurtigt til det enkle, grundigt til det svære. Næste gang samler du alt om én
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Nogle opgaver kommer igen uge efter uge, {fornavn}, og hver gang skal ChatGPT have de samme filer og den samme forklaring. Det er dét, et projekt er til.
-- Fallback: Nogle opgaver kommer igen uge efter uge, og hver gang skal ChatGPT have de samme filer og den samme forklaring. Det er dét, et projekt er til.
+- Med kontekst: Hvad skal du næsten altid finde frem, når du arbejder med {opgave_1}, {fornavn}? Hos Nordlys begynder en klage fra Bølgegrøn Kaffe med de samme filer og den samme forklaring hver gang. Det er dét, et projekt er til.
+- Fallback: Hver gang Bølgegrøn Kaffe skriver, finder Kim de samme filer frem og giver ChatGPT den samme forklaring. Det er dét, et projekt er til.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): Et projekt er en mappe til én opgave eller ét emne, med egne filer, egne instruktioner og egne samtaler. Kim svarer på klager fra den samme kunde hver uge. Det er et projekt. En enkelt mail kræver ikke et projekt.
+- Tekst eller opsummering (maks. 300 ord): Et projekt er en mappe til én opgave eller ét emne, med egne filer, egne instruktioner og egne samtaler. Til en enkelt mail kan du nøjes med en chat. Kim svarer på klager fra Bølgegrøn Kaffe hver uge, og dér er det rart at kunne finde både filerne og det svar, I arbejdede på sidst. Det er et projekt.
 
   Du opretter et projekt med plusset ved Projekter i sidemenuen. Tre ting gælder kun inde i projektet:
 
   - **Egne instruktioner.** De ligger under Projektindstillinger. Skriv det, der er særligt for opgaven: "Vi svarer altid inden for 24 timer og tilbyder aldrig rabat uden godkendelse." De gælder kun i projektet og går forud for dine egne instruktioner.
-  - **Egne filer.** Læg kontrakten og jeres retningslinjer ind under Kilder én gang, så kan alle samtaler i projektet bruge dem. Du kan også lægge links til Google Drive og Slack ind og gemme et godt svar som kilde.
+  - **Egne filer.** Læg kontrakten og jeres retningslinjer ind under Kilder én gang, så kan alle samtaler i projektet bruge dem. Vælg de dokumenter, du plejer at slå op i. Du kan også lægge links til Google Drive og Slack ind og gemme et godt svar som kilde.
   - **Egne samtaler.** Alt om opgaven ligger samlet, og ChatGPT kan bygge videre på det, I tidligere har talt om i projektet.
 
   Lav et projekt, når to af de tre ting passer på opgaven:
@@ -135,7 +141,7 @@ Hurtigt til det enkle, grundigt til det svære. Næste gang samler du alt om én
   - Den bruger de samme filer.
   - Den kræver en bestemt tone eller bestemte regler.
 
-  Prøv projektet af: Start en ny chat i projektet, og stil et spørgsmål uden at forklare noget. Svarer den i den rigtige tone og med viden fra filerne, virker det.
+  Prøv projektet af: Start en ny chat i projektet, og stil et kort spørgsmål uden at forklare noget. Svarer den i den rigtige tone og med viden fra filerne, virker det.
 
   Læg kun filer ind, du må dele på den konto, du bruger. Et kundeprojekt hører hjemme på arbejdskontoen.
 - Video, titel: Saml arbejdet i et projekt
@@ -162,7 +168,7 @@ Hurtigt til det enkle, grundigt til det svære. Næste gang samler du alt om én
 - Skærme: sidemenu med Projekter og plusset "Tilføj nyt projekt", dialogen "Opret projekt" med tre navneforslag, projektsiden med Kilder og Projektindstillinger, filvælger med Nordlys' filer, ny chat i projektet.
 - Hjælp: Vist. Markering og hints fra start.
 - Sammenhæng: Trin 1–6 kommer før tekstfeltet og slutter i feltet til projektets instruktioner. Tekstfeltet er at skrive dem. Trin 7 kommer efter tekstfeltet.
-- Miwas indledning: Du laver et projekt til klager fra Bølgegrøn Kaffe.
+- Miwas indledning: Opret Kims projekt til klager fra Bølgegrøn Kaffe.
 - Trin:
   1. instruktion: Lav et nyt projekt. | mål: Plusset ved Projekter (Tilføj nyt projekt) | kvittering: Godt. | fejlklik: Ny chat: Det er en almindelig samtale. Du leder efter Projekter. | hint: Plusset ved Projekter lyser op
   2. instruktion: Giv projektet et navn, der siger, hvad det handler om. Vælg det forslag, der passer bedst. | mål: "Klager, Bølgegrøn Kaffe" | kvittering: Ja. Et navn, du kan finde igen. | fejlklik: "Projekt 1": Det siger ikke noget om en måned. | hint: Det rigtige navn lyser op
@@ -171,25 +177,25 @@ Hurtigt til det enkle, grundigt til det svære. Næste gang samler du alt om én
   5. instruktion: Vælg den fil, der siger, hvordan I svarer kunder. | mål: FAQ kundeservice | kvittering: Den kan alle samtaler i projektet nu bruge. | fejlklik: Prisliste 2027 udkast: Den er fortrolig og hører ikke hjemme i et kundeprojekt. | hint: FAQ kundeservice lyser op
   6. instruktion: Åbn projektets instruktioner. | mål: Projektindstillinger | kvittering: Her skriver du det, der er særligt for opgaven. Nu er det din tur. | fejlklik: Kilder: Det er projektets filer. Instruktionerne ligger under Projektindstillinger. | hint: Projektindstillinger lyser op
   7. instruktion: Start en ny samtale inde i projektet. | mål: Ny chat i projektet | kvittering: Stil et spørgsmål uden at forklare noget, og se, om svaret bruger filen og dine instruktioner. | fejlklik: Ny chat i sidemenuen: Den ligger uden for projektet. | hint: Knappen i projektet lyser op
-- Miwas afrunding: Projektet er klar. Alt om kunden ligger nu ét sted.
+- Miwas afrunding: Projektet er klar. FAQ'en og instruktionerne ligger der, næste gang kunden skriver.
 
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, løsning (Vist)
-- Opgave, egen opgave (med pladsholdere): Vælg en opgave inden for {opgave_1}, som kommer igen. Skriv projektets instruktioner, og skriv, hvilke filer der skal ligge i det. Stil så et spørgsmål i projektet uden at forklare noget, og ret instruktionerne, hvis svaret ikke passer. Skriv ikke navne eller fortrolige tal.
-- Opgave, egen opgave (fallback): Vælg en opgave fra dit arbejde, som kommer igen. Skriv projektets instruktioner, og skriv, hvilke filer der skal ligge i det. Stil så et spørgsmål i projektet uden at forklare noget, og ret instruktionerne, hvis svaret ikke passer. Skriv ikke navne eller fortrolige tal.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Skriv instruktionerne til projektet "Klager, Bølgegrøn Kaffe", og vælg, hvilke af Nordlys' filer der skal med. Stil så et nyt spørgsmål om kunden uden at forklare sagen, og ret instruktionerne, hvis tonen ikke passer.
-- Opgave, rollevariant salg: Skriv instruktionerne til et projekt for tilbud til Kragsø Vin, og vælg filerne. Test med et spørgsmål om et tilbud på lagerplads, og ret instruktionerne, hvis svaret ikke passer.
-- Opgave, rollevariant marketing: Skriv instruktionerne til et projekt for Nordlys' månedlige nyhedsbrev, og vælg filerne. Test med et spørgsmål om et afsnit til december, og ret instruktionerne, hvis tonen ikke passer.
-- Opgave, rollevariant økonomi: Skriv instruktionerne til et projekt for den månedlige budgetopfølgning, og vælg filerne. Test med et spørgsmål om årets største afvigelse, og ret instruktionerne, hvis svaret ikke passer.
+- Opgave, egen opgave (med pladsholdere): Vælg en opgave inden for {opgave_1}, som kommer igen. Skriv projektets instruktioner, og skriv, hvilke filer der skal ligge i det. Stil så et kort spørgsmål i projektet uden at gentage baggrunden, og ret instruktionerne, hvis svaret ikke passer. Skriv ikke navne, personoplysninger eller fortrolige tal.
+- Opgave, egen opgave (fallback): Vælg en opgave fra dit arbejde, som kommer igen. Skriv projektets instruktioner, og skriv, hvilke filer der skal ligge i det. Stil så et kort spørgsmål i projektet uden at gentage baggrunden, og ret instruktionerne, hvis svaret ikke passer. Skriv ikke navne, personoplysninger eller fortrolige tal.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Skriv instruktionerne til projektet "Klager, Bølgegrøn Kaffe", og vælg de relevante filer fra Nordlys. Stil så et nyt spørgsmål om kunden uden at genfortælle sagen, og ret instruktionerne, hvis tonen rammer ved siden af.
+- Opgave, rollevariant salg: Byg et projekt til tilbud til Kragsø Vin: Skriv instruktionerne, og vælg filerne. Prøv det af med et spørgsmål om et tilbud på lagerplads, og ret instruktionerne, hvis svaret ikke passer.
+- Opgave, rollevariant marketing: Byg et projekt til Nordlys' månedlige nyhedsbrev: Skriv instruktionerne, og vælg filerne. Prøv det af med et spørgsmål om et afsnit til december, og ret instruktionerne, hvis tonen rammer ved siden af.
+- Opgave, rollevariant økonomi: Byg et projekt til den månedlige budgetopfølgning: Skriv instruktionerne, og vælg filerne. Prøv det af med et spørgsmål om årets største afvigelse, og ret instruktionerne, hvis svaret ikke passer.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Projektet fra klik selv. Nordlys' filer: `faq-kundeservice.md`, `tone-of-voice-nordlys.md`, `standardkontrakt-3pl.md`, `prisliste-2026.csv`, `nyhedsbrev-oktober-kladde.md` og Budget 2026. TJEK: at øvemiljøet bruger projektets instruktioner og filer i en ny chat i projektet.
 - Kriterier:
   1. id: instruktioner | beskrivelse: Skriver instruktioner, der er særlige for opgaven, fx tone, regler eller fast format.
   2. id: materiale | beskrivelse: Angiver, hvilke filer eller hvilket materiale der hører til projektet.
   3. id: afproevet | beskrivelse: Stiller et nyt spørgsmål uden at gentage baggrunden og vurderer, om svaret passer.
   4. id: brugbart | beskrivelse: Svaret på testspørgsmålet kan bruges uden større omskrivning, eventuelt efter én rettelse af instruktionerne.
-- Hint 1: Hvad forklarer du ChatGPT hver eneste gang, du sidder med den her opgave? Det er projektets instruktioner.
-- Hint 2: Skriv, hvad projektet er til, hvilke regler og hvilken tone der gælder, og hvilke filer det skal have. Test med et kort spørgsmål.
+- Hint 1: Hvad forklarer du ChatGPT hver eneste gang, du arbejder med den her opgave? Det er projektets instruktioner.
+- Hint 2: Skriv tre ting: hvad projektet er til, hvilke regler og hvilken tone der gælder, og hvilke filer det skal have. Test med et kort spørgsmål.
 - Hint 3 (eksempel på god løsning): "Projekt: Klager fra faste kunder. Instruktioner: Svar altid høfligt og konkret. Start med at beklage, forklar kort, hvad der skete, og slut med, hvad vi gør nu. Lov aldrig kompensation, før jeg har godkendt det. Højst 150 ord. Filer: standardkontrakten, FAQ for kundeservice og toneguiden." Derefter: "Kunden spørger, hvornår de hører fra os igen. Skriv et svar." Derefter: "Svaret lovede en dato. Jeg tilføjer: Lov aldrig en dato, jeg ikke selv har nævnt."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
@@ -199,7 +205,7 @@ Hurtigt til det enkle, grundigt til det svære. Næste gang samler du alt om én
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-2`: hvad der kun gælder inde i projektet, hvornår du laver et, og hvor du lægger en kundes filer.
 
 ## Miwas afrunding
-Din faste opgave har fået sit eget sted. Næste gang får ChatGPT adgang til din mail, din kalender og dine filer.
+Din faste opgave har fået sit eget sted, og filerne ligger i projektet. En ledig tid til et kundemøde skal du finde et andet sted. Næste gang får ChatGPT adgang til din kalender, din mail og dine filer.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Grænser for filer og projekter pr. abonnement, navnene Projektindstillinger og Kilder, og hvordan man gemmer et svar som kilde. Den byggede video `mfv-chatgpt-4-3` siger "På Free kan et projekt rumme fem filer". Det står ikke i teksten, før det er tjekket.
@@ -223,12 +229,12 @@ Din faste opgave har fået sit eget sted. Næste gang får ChatGPT adgang til di
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Indtil nu har du selv båret tingene ind til ChatGPT, {fornavn}. Nu får den lov til selv at kigge i din kalender, din mail og dine filer, og du bestemmer, hvor meget.
-- Fallback: Indtil nu har du selv båret tingene ind til ChatGPT. Nu får den lov til selv at kigge i din kalender, din mail og dine filer, og du bestemmer, hvor meget.
+- Med kontekst: Du skal finde plads til et møde med Bølgegrøn Kaffe, {fornavn}. Indtil nu har du selv båret tingene ind til ChatGPT. Hvor meget behøver den egentlig at kunne gøre i din kalender for at hjælpe dig?
+- Fallback: Du skal finde plads til et møde med Bølgegrøn Kaffe. Indtil nu har du selv båret tingene ind til ChatGPT. Hvor meget behøver den egentlig at kunne gøre i din kalender for at hjælpe dig?
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Et plugin er et program, du forbinder til ChatGPT, fx din mail, din kalender eller jeres fildrev. Så kan ChatGPT finde og bruge det, du ellers skulle kopiere ind.
+- Tekst eller opsummering (maks. 300 ord): Et plugin er et program, du forbinder til ChatGPT, fx din mail, din kalender eller jeres fildrev. Så kan ChatGPT finde og bruge det, du ellers skulle kopiere ind. Den kan fx lede efter en ledig mødetid, mens du bliver i samtalen.
 
   Du finder dem under Plugins i sidemenuen. Et plugin kan indeholde to ting: en app, som giver adgang til dine data, og en skill, som er en fast måde at løse en opgave på.
 
@@ -239,14 +245,14 @@ Din faste opgave har fået sit eget sted. Næste gang får ChatGPT adgang til di
 
   Når du har installeret pluginet, bestemmer du under Indstillinger → Plugins → Tilladelser, hvad ChatGPT må uden at spørge:
 
-  - **Start med læseadgang.** Vælg Tillad læseværktøjer. Så læser den uden at spørge, men spørger, før den ændrer noget. De fleste opgaver kræver ikke mere.
+  - **Start med læseadgang.** Vælg Tillad læseværktøjer. Så læser den uden at spørge, men spørger, før den ændrer noget. De fleste opgaver kræver ikke mere, og du kan altid tage stilling til mere adgang senere.
   - **Undgå Tillad alle værktøjer.** Så gør den tingene uden at spørge dig først.
 
   Tjek, hvem der står bag et plugin, før du installerer det. Nogle er mærket som verificeret af OpenAI.
 
   Du bruger pluginet ved at skrive @ i skrivefeltet og vælge det.
 
-  Alt, der sender, skal forbi dig. Bed om et udkast, og skriv "Send ikke noget, før jeg har godkendt". Tjek tre ting, før du siger ja: hvem der får den, hvad den lover, og hvad der er vedhæftet. En sendt mail er sendt.
+  Alt, der sender, skal forbi dig. Bed om et udkast, og skriv "Send ikke noget, før jeg har godkendt". Tjek tre ting, før du siger ja: hvem der får den, hvad den lover, og hvad der er vedhæftet. Er der fx en intern fil, kunden ikke skal have? En sendt mail er sendt.
 
   På arbejdskontoen bestemmer en administrator, hvilke plugins der er tilladt. Kan du ikke se et plugin, så spørg IT.
 - Video, titel: ingen
@@ -269,17 +275,18 @@ Din faste opgave har fået sit eget sted. Næste gang får ChatGPT adgang til di
   9. instruktion: Find det sted, hvor du bestemmer, hvad den må. | mål: Tilladelser | kvittering: Her vælger du adgang. | fejlklik: Afbryd forbindelse: Så fjerner du pluginet igen. | hint: Tilladelser lyser op
   10. instruktion: Lad ChatGPT læse uden at spørge, men spørge, før den ændrer noget. | mål: Tillad læseværktøjer | kvittering: Valgt. Den læser selv og spørger, før den ændrer. | fejlklik: Tillad alle værktøjer: Så ændrer den også uden at spørge dig først. | hint: Tillad læseværktøjer lyser op
   11. instruktion: Tilbage i chatten. Skriv @, vælg Google Calendar, og vælg den første opgave, der passer til læseadgang. | mål: "Find tre ledige tider på 45 minutter i min kalender i næste uge mellem kl. 9 og 15. Du skal kun læse, ikke oprette noget." | kvittering: Svaret foreslår tre tider ud fra kalenderen. Mødet booker du selv. | fejlklik: "Book et møde med kunden på torsdag kl. 10, og send invitationen.": Den kræver, at ChatGPT ændrer og sender. Start med at lade den læse. "Ryd op i min kalender, og slet det, der ikke er vigtigt.": Så lader du ChatGPT selv vælge, hvad der skal slettes. | hint: Den rigtige prompt lyser op
-- Miwas afrunding: Du lod den kigge først, og det er den rigtige rækkefølge.
+- Miwas afrunding: Du gav adgang til at finde ledige tider og lod den kigge først. Det er stadig dig, der booker mødet.
 
 ## QUIZ
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-3`: hvad et plugin er, hvad der altid skal forbi dig, og hvem der bestemmer på arbejdskontoen.
 
 ## Miwas afrunding
-Kalenderen er forbundet med læseadgang. Næste gang bygger du din egen udgave af ChatGPT til en opgave, du løser tit.
+Du har fundet plads i kalenderen, og ChatGPT har kun fået læseadgang. Mens vi venter på mødet, tager vi fat på det, der går igen i næsten alle klagesager. Næste gang bygger du din egen udgave af ChatGPT til det.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Ordet plugin (hed tidligere apps og connectors), hvor tilladelserne ligger, navnene Read, Write, "Tillad læseværktøjer" og "Tillad alle værktøjer", hvilke plugins Free har, og om man kan sende mail på Free.
 - Kilde til fakta: ChatGPT på web, set 12. december 2026; den byggede video `mfv-chatgpt-5-1` (skærme fra chatgpt.com og OpenAIs hjælpesider); OpenAIs hjælpeside "Plugins in ChatGPT", set 14. december 2026, gengivet i specifikationen. Gammel lektion 5.1 (de tre prompts er nu trin 11) og de sidste linjer fra gammel 5.2 "Lad ChatGPT sende dine mails".
+- Fra den redigerede udgave (20. december 2026): Den frie opgave fra gammel 5.2 (udkast til en mødeinvitation med en indbygget fejl) er ikke med her; den kan bruges i "Følg med, godkend og stop".
 
 ---
 
@@ -299,14 +306,14 @@ Kalenderen er forbundet med læseadgang. Næste gang bygger du din egen udgave a
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Du løser {opgave_1} på samme måde igen og igen, {fornavn}. Nu bygger du en fast hjælper til den.
-- Fallback: Du løser nogle opgaver på samme måde igen og igen. Nu bygger du en fast hjælper til én af dem.
+- Med kontekst: Tænk på {opgave_1}, {fornavn}. Hvis en ny kollega skulle tage første udkast hver gang, hvad ville du så fortælle på den første arbejdsdag? Det giver du nu til en fast hjælper.
+- Fallback: Forestil dig, at en kollega skal skrive det første udkast til svar på alle nye klager. Hvad ville du fortælle, inden den første mail landede? Det giver du nu til en fast hjælper.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): En GPT er din egen udgave af ChatGPT med faste instruktioner og filer. Du kan åbne den igen og igen og dele den med andre.
 
-  Du bruger den til en opgave, du løser ofte på samme måde, når du ikke har adgang til skills. Det er det, alle på Plus kan bygge i deres egen konto. Har du ikke Plus, øver du her på platformen.
+  Du bruger den til en opgave, du løser ofte på samme måde, når du ikke har adgang til skills. Hos Nordlys samler Kim det, Kim plejer at fortælle om et godt klagesvar. Det er det, alle på Plus kan bygge i deres egen konto. Har du ikke Plus, øver du her på platformen.
 
   En GPT har tre dele:
 
@@ -316,11 +323,11 @@ Kalenderen er forbundet med læseadgang. Næste gang bygger du din egen udgave a
 
   Tre ting ligner hinanden:
 
-  - **Et projekt** er en mappe til ét emne, fx én kunde.
-  - **En GPT** er en fast hjælper til én slags opgave, fx klagesvar til alle kunder.
+  - **Et projekt** er en mappe til ét emne, fx én kunde som Bølgegrøn Kaffe.
+  - **En GPT** er en fast hjælper til én slags opgave, fx klagesvar, uanset hvilken kunde der har skrevet.
   - **En skill** er en arbejdsgang, ChatGPT selv finder frem, når opgaven passer. Den kræver Business eller Enterprise.
 
-  Prøv din GPT med tre forskellige opgaver, før du deler den. Læg aldrig kundedata i filerne, og tjek, hvem der kan åbne den.
+  Prøv din GPT med tre forskellige opgaver, før du deler den. Læg aldrig kundedata i filerne, og tjek, hvem der kan åbne den. Start med kun dig selv.
 
   Planlagte opgaver virker ikke i en GPT.
 - Video, titel: Byg din egen GPT
@@ -347,7 +354,7 @@ Kalenderen er forbundet med læseadgang. Næste gang bygger du din egen udgave a
 - Skærme: sidemenu, siden GPT'er med knappen til at oprette en ny, editoren med felterne navn, instruktioner og filer, filvælger med Nordlys' filer, delingsvalg. TJEK: alle skærme. De skal bygges efter den rigtige editor, når den er set.
 - Hjælp: Vist. Markering og hints fra start.
 - Sammenhæng: Klik selv viser stederne med færdig tekst. Tekstfeltet bagefter er at skrive dine egne instruktioner.
-- Miwas indledning: Kim bygger en GPT, der skriver første udkast til klagesvar. Jeg giver dig én ting ad gangen.
+- Miwas indledning: Byg Kims GPT til første udkast til klagesvar. Jeg giver dig én ting ad gangen.
 - Trin:
   1. instruktion: Find det sted, hvor dine GPT'er ligger. | mål: GPT'er (TJEK placering) | kvittering: Her ligger de GPT'er, du har bygget og brugt. | fejlklik: Projekter: Et projekt er en mappe til ét emne. Du skal bygge en fast hjælper. | hint: GPT'er lyser op
   2. instruktion: Opret en ny GPT. | mål: Opret (TJEK knappens navn) | kvittering: Editoren er åben. | fejlklik: En eksisterende GPT: Den åbner bare den. Du skal lave en ny. | hint: Opret lyser op
@@ -355,14 +362,14 @@ Kalenderen er forbundet med læseadgang. Næste gang bygger du din egen udgave a
   4. instruktion: Instruktionerne står klar. Sæt dem ind i det rigtige felt. | mål: Feltet til instruktioner | kvittering: Instruktionerne er sat ind. | fejlklik: Beskrivelse: Den fortæller andre, hvad GPT'en er. Instruktionerne er til GPT'en selv. (TJEK feltets navn) | hint: Feltet lyser op
   5. instruktion: Læg den fil ind, der siger, hvordan I svarer kunder. | mål: FAQ kundeservice | kvittering: Nu bygger den på jeres egne svar. | fejlklik: CRM-udtræk: Det har kundedata. Læg aldrig kundedata i en GPT. | hint: FAQ kundeservice lyser op
   6. instruktion: Vælg, hvem der kan åbne den. Start forsigtigt. | mål: Kun mig (TJEK navnet) | kvittering: Gemt. Kun du kan åbne den, til du har prøvet den af. | fejlklik: Alle med linket: Så kan andre åbne den, før du har prøvet den. | hint: Kun mig lyser op
-- Miwas afrunding: GPT'en er gemt, og kun du kan åbne den. Nu skriver du instruktionerne til din egen.
+- Miwas afrunding: GPT'en er gemt, og kun du kan åbne den, til den er prøvet af. Nu skriver du instruktionerne til din egen.
 
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, løsning (Vist)
 - Opgave, egen opgave (med pladsholdere): Du bruger tid på {opgave_1}. Skriv instruktionerne til en GPT, der hjælper dig med den, i de tre dele: hvad den skal gøre og for hvem, hvordan den skal svare, og hvilke filer den skal bygge på. Prøv den på én opgave. Skriv ikke navne eller fortrolige tal.
 - Opgave, egen opgave (fallback): Vælg en opgave, du løser ofte på samme måde. Skriv instruktionerne til en GPT, der hjælper dig med den, i de tre dele: hvad den skal gøre og for hvem, hvordan den skal svare, og hvilke filer den skal bygge på. Prøv den på én opgave. Skriv ikke navne eller fortrolige tal.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Skriv instruktionerne til Kims GPT, der skriver første udkast til svar på klager fra erhvervskunder som Bølgegrøn Kaffe. Prøv den på klagen over tre forsinkede leverancer.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Skriv instruktionerne til Kims GPT, der laver første udkast til svar på klager fra erhvervskunder som Bølgegrøn Kaffe. Hvem skriver den til, hvordan skal svaret lyde, og hvilke filer skal den bruge? Prøv den på klagen over tre forsinkede leverancer.
 - Opgave, rollevariant salg: Skriv instruktionerne til en GPT, der skriver første udkast til tilbud på lagerplads ud fra prislisten for 2026. Prøv den på et tilbud til Kragsø Vin.
 - Opgave, rollevariant marketing: Skriv instruktionerne til en GPT, der skriver LinkedIn-opslag i Nordlys' tone. Prøv den på et opslag om julefristerne.
 - Opgave, rollevariant økonomi: Skriv instruktionerne til en GPT, der forklarer budgetafvigelser til ledelsen i højst 100 ord. Prøv den på afvigelsen i 'Omsætning lager'.
@@ -372,9 +379,9 @@ Kalenderen er forbundet med læseadgang. Næste gang bygger du din egen udgave a
   2. id: svarform | beskrivelse: Siger, hvordan den skal svare, fx tone, længde eller hvad den ikke må love.
   3. id: filer | beskrivelse: Peger på de filer, den skal bygge på.
   4. id: intet_fortroligt | beskrivelse: Instruktioner og filer indeholder ikke navne, kundedata eller fortrolige tal. | skal: ja
-- Hint 1: Hvad forklarer du hver gang, du starter på den her opgave? Det er instruktionerne.
+- Hint 1: Hvad ville du sige til en ny kollega, der skulle overtage opgaven? Det er instruktionerne.
 - Hint 2: Skriv tre korte afsnit med overskrifterne "Opgave", "Sådan svarer du" og "Filer".
-- Hint 3 (eksempel på god løsning): "Opgave: Du skriver første udkast til svar på klager fra erhvervskunder i en logistikvirksomhed. Udkastet læses af en medarbejder i kundeservice, før det sendes. Sådan svarer du: Høflig og konkret. Beklag én gang. Forklar kort årsagen, og sig, hvad vi gør nu. Lov aldrig kompensation eller datoer. Højst 150 ord. Filer: Byg på FAQ for kundeservice og toneguiden."
+- Hint 3 (eksempel på god løsning): "Opgave: Du skriver første udkast til svar på klager fra erhvervskunder i en logistikvirksomhed. Udkastet læses af en medarbejder i kundeservice, før det sendes. Sådan svarer du: Høflig og konkret. Beklag én gang. Forklar kort årsagen, og sig, hvad vi gør nu. Lov aldrig kompensation eller datoer. Højst 150 ord. Filer: Byg på FAQ for kundeservice og toneguiden. Står svaret ikke i filerne, så sig det."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Du er en hjælpsom assistent, der svarer på klager. Brug kundelisten."
@@ -383,7 +390,7 @@ Kalenderen er forbundet med læseadgang. Næste gang bygger du din egen udgave a
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-4`: forskellen på projekt, GPT og skill, de tre dele, og hvad du tjekker, før du deler.
 
 ## Miwas afrunding
-Du har en fast hjælper til en opgave, du løser tit. Senere bygger du en agent, hele teamet kan bruge. Næste gang gemmer du en arbejdsgang som en skill.
+Du har beskrevet, hvad et klagesvar skal indeholde, og har en fast hjælper til det. Senere bygger du en agent, hele teamet kan bruge. Er det især rækkefølgen af trinene, du vil gemme, så tag en af dine gode samtaler frem. Næste gang gemmer du den som en skill.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Hvor man opretter en GPT, felternes navne, delingsvalgene, plankravet, og OpenAIs plan om at gøre GPT'er til agenter i arbejdsområdet.
@@ -407,14 +414,14 @@ Du har en fast hjælper til en opgave, du løser tit. Senere bygger du en agent,
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Du har efterhånden en måde at løse {opgave_1} på, som virker, {fornavn}. Den gemmer du nu, så du ikke skal forklare den igen.
-- Fallback: Du har efterhånden en måde at løse dine faste opgaver på, som virker. Den gemmer du nu, så du ikke skal forklare den igen.
+- Med kontekst: Hvilke trin går igen, når du arbejder med {opgave_1}, {fornavn}? Tænk på en gang, hvor du blev glad for resultatet. Den fremgangsmåde gemmer du nu, så du ikke skal forklare den igen.
+- Fallback: Tænk på et klagesvar, du gerne ville skrive igen. Denne gang ser vi på, hvordan du nåede frem til det. Den fremgangsmåde gemmer du nu, så du ikke skal forklare den igen.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): Skills findes på Business og Enterprise. Har du Free, Go eller Plus, øver du her på platformen.
 
-  En skill er en gemt arbejdsgang, som ChatGPT kan bruge igen. Den bruges til en opgave, du har løst mindst tre gange på samme måde, og som skal se ens ud hver gang. Den lange forklaring står i Forstå AI-lektionen "Forstå, hvad en skill er".
+  En skill er en gemt arbejdsgang, som ChatGPT kan bruge igen. Den bruges til en opgave, du har løst mindst tre gange på samme måde, og som skal se ens ud hver gang. Så har du allerede en lille opskrift. Den lange forklaring står i Forstå AI-lektionen "Forstå, hvad en skill er".
 
   Fortæl fire ting:
 
@@ -425,7 +432,7 @@ Du har en fast hjælper til en opgave, du løser tit. Senere bygger du en agent,
 
   Den hurtigste vej: Løs opgaven godt i en chat, og bed ChatGPT lave en skill ud fra samtalen. Du kan også starte under Plugins → Skills → Tilføj og lave den ved at chatte, i en editor eller ved at hente en fil ind.
 
-  Prøv den altid af på et nyt eksempel, ikke det, den blev lavet ud fra. Passer resultatet ikke, så ret det trin, der gik galt.
+  Prøv den altid af på et nyt eksempel, ikke det, den blev lavet ud fra. Passer resultatet ikke, så find det trin, der gik galt, og ret det.
 
   Skriv aldrig kundenavne eller andet fortroligt ind i en skill. Den kan blive delt.
 
@@ -453,7 +460,7 @@ Du har en fast hjælper til en opgave, du løser tit. Senere bygger du en agent,
 ## KLIK SELV
 - Skærme: ChatGPT med Kim Lund på Nordlys' Business-konto, siden Plugins med fanerne Plugins og Skills, menuen Tilføj med tre valg, en chat, hvor skillen bliver lavet, tre færdige beskrivelser af opgaven, skillen med knappen Installer.
 - Hjælp: Vist. Markering og hints fra start.
-- Miwas indledning: Kim laver en skill til svar på klager. Den laves ved at chatte.
+- Miwas indledning: Byg Kims skill til svar på klager. Den laves ved at chatte.
 - Trin:
   1. instruktion: Find det sted, hvor skills ligger. | mål: Plugins i sidemenuen | kvittering: Godt. | fejlklik: Bibliotek: Det er dine filer og billeder. Skills ligger under Plugins. | hint: Plugins lyser op
   2. instruktion: Åbn fanen med skills. | mål: Skills | kvittering: Her ligger dine skills og dem, andre har delt med dig. | fejlklik: Plugins-fanen: Den viser programmer, du kan forbinde. Du leder efter Skills. | hint: Fanen Skills lyser op
@@ -466,9 +473,9 @@ Du har en fast hjælper til en opgave, du løser tit. Senere bygger du en agent,
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, løsning (Vist)
-- Opgave, egen opgave (med pladsholdere): Vælg en opgave inden for {opgave_1}, som du løser på samme måde hver gang. Beskriv den som en skill med de fire dele. Prøv den på et nyt eksempel, og ret mindst ét trin bagefter. Skriv ikke navne eller fortrolige tal.
-- Opgave, egen opgave (fallback): Vælg en opgave fra dit arbejde, som du løser på samme måde hver gang. Beskriv den som en skill med de fire dele. Prøv den på et nyt eksempel, og ret mindst ét trin bagefter. Skriv ikke navne eller fortrolige tal.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim har svaret godt på klagen fra Bølgegrøn Kaffe og vil gemme fremgangsmåden. Beskriv en skill til klagesvar med de fire dele. Prøv den på en ny klage fra en anden kunde, og ret mindst ét trin bagefter.
+- Opgave, egen opgave (med pladsholdere): Vælg en opgave inden for {opgave_1}, som du løser på samme måde hver gang. Beskriv den som en skill med de fire dele. Prøv den på et nyt eksempel, og ret mindst ét trin bagefter. Skriv ikke navne, personoplysninger eller fortrolige tal.
+- Opgave, egen opgave (fallback): Vælg en opgave fra dit arbejde, som du løser på samme måde hver gang. Beskriv den som en skill med de fire dele. Prøv den på et nyt eksempel, og ret mindst ét trin bagefter. Skriv ikke navne, personoplysninger eller fortrolige tal.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Svaret til Bølgegrøn Kaffe er klar, og Kim vil gemme fremgangsmåden. Beskriv en skill til klagesvar med de fire dele, så den kan bruges til andre klager. Prøv den på en ny klage fra en anden kunde, og ret mindst ét trin ud fra resultatet.
 - Opgave, rollevariant salg: Beskriv en skill til opfølgning efter et salgsmøde med de fire dele. Prøv den på et møde med Kragsø Vin om lagerplads, og ret mindst ét trin.
 - Opgave, rollevariant marketing: Beskriv en skill til LinkedIn-opslag i Nordlys' tone med de fire dele. Prøv den på et opslag om julefristerne, og ret mindst ét trin.
 - Opgave, rollevariant økonomi: Beskriv en skill til den månedlige forklaring af budgetafvigelser med de fire dele. Prøv den på Budget 2026, og ret mindst ét trin.
@@ -478,9 +485,9 @@ Du har en fast hjælper til en opgave, du løser tit. Senere bygger du en agent,
   2. id: trin_format | beskrivelse: Beskriver trinene og et fast format for resultatet.
   3. id: nyt_eksempel | beskrivelse: Afprøver skillen på et andet eksempel end det, den er skrevet ud fra, og retter mindst ét trin.
   4. id: kan_deles | beskrivelse: Skillen indeholder ingen navne eller fortrolige oplysninger. | skal: ja
-- Hint 1: Hvilke trin tager du hver gang uden at tænke over det? Skriv dem i rækkefølge.
+- Hint 1: Hvilke trin tager du hver gang, uden at tænke over det? Skriv dem i rækkefølge.
 - Hint 2: Brug de fire overskrifter: hvornår, hvad den skal have, trinene, formatet. Test med et eksempel, du ikke har brugt før.
-- Hint 3 (eksempel på god løsning): "Skill: Svar på klage fra erhvervskunde. Bruges, når en kunde klager over en levering. Skal have: kundens besked og hvad der faktisk skete. Trin: 1. Beklag konkret. 2. Forklar årsagen i én sætning. 3. Skriv, hvad vi gør nu, og hvornår kunden hører fra os. 4. Lov ikke kompensation. Format: højst 150 ord, høflig, ingen fagord." Derefter en test med en ny klage. Derefter: "Svaret glemte at sige, hvornår kunden hører fra os. Jeg retter trin 3 til: Skriv altid en dato."
+- Hint 3 (eksempel på god løsning): "Skill: Svar på klage fra erhvervskunde. Bruges, når en kunde klager over en levering. Skal have: kundens besked og hvad der faktisk skete. Trin: 1. Beklag konkret. 2. Forklar årsagen i én sætning. 3. Skriv, hvad vi gør nu, og hvornår kunden hører fra os. 4. Lov ikke kompensation. Format: højst 150 ord, høflig, ingen fagord." Derefter en test med en ny klage. Derefter: "Svaret glemte at sige, hvornår kunden hører fra os. Jeg retter trin 3 til: Skriv altid, hvornår kunden hører fra os. Brug kun en dato, jeg har bekræftet, og spørg mig, hvis den mangler."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Lav en skill, der svarer godt på klager fra Bølgegrøn Kaffe."
@@ -489,7 +496,7 @@ Du har en fast hjælper til en opgave, du løser tit. Senere bygger du en agent,
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-5`: hvornår en opgave er klar til at blive en skill, den hurtigste vej til at lave en, og hvad der aldrig må stå i den.
 
 ## Miwas afrunding
-Din arbejdsgang er gemt og prøvet af. Næste gang bruger du den, og en skill, en kollega har delt.
+Nu har du din egen måde at gribe en klage an på, gemt og prøvet af. Kundeservice har også delt en. Næste gang bruger du begge.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Plankravet (TJEK for Plus), navnene på valgene under Tilføj, og om skills følger med mellem computer og web. De fire dele og reglen om at teste på et nyt eksempel forælder ikke.
@@ -513,12 +520,12 @@ Din arbejdsgang er gemt og prøvet af. Næste gang bruger du den, og en skill, e
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Husker du "Byg din første skill", {fornavn}? Nu skal den i brug, og du skal finde en, kundeservice har delt med dig.
-- Fallback: Husker du "Byg din første skill"? Nu skal den i brug, og du skal finde en, kundeservice har delt med dig.
+- Med kontekst: Husker du "Byg din første skill", {fornavn}? Nu ligger der flere slags skills på listen. Vi finder den, kundeservice har delt med dig, og prøver den på en klage, du kender.
+- Fallback: Husker du "Byg din første skill"? Nu ligger der flere slags skills på listen. Vi finder den, kundeservice har delt med dig, og prøver den på en klage, du kender.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Når du har en skill, finder ChatGPT den selv frem, når opgaven passer. Du får samme resultat hver gang uden at skrive prompten igen.
+- Tekst eller opsummering (maks. 300 ord): Når du har en skill, finder ChatGPT den selv frem, når opgaven passer. Du får samme resultat hver gang uden at skrive prompten igen. Derfor er beskrivelsen af, hvornår den skal bruges, vigtig.
 
   Du ser dine skills under Plugins, på fanen Skills. De ligger i fire grupper:
 
@@ -527,9 +534,11 @@ Din arbejdsgang er gemt og prøvet af. Næste gang bruger du den, og en skill, e
   - **Delt med dig:** dem, en kollega har delt med dig.
   - **Delt af jeres arbejdsområde:** dem, virksomheden har gjort tilgængelige for alle.
 
-  Du bruger en skill ved at give ChatGPT en opgave, der passer til den. Skriv opgaven, som du plejer. Passer den til skillen, bruger ChatGPT den. Se på svaret: Følger det skillens trin og format? Gør det ikke, så tjek, at skillen er installeret.
+  Du bruger en skill ved at give ChatGPT en opgave, der passer til den. Skriv opgaven med dine egne ord, som du plejer. Passer den til skillen, bruger ChatGPT den. Læs svaret, og se efter de trin, du forventede: Følger det skillens trin og format? Gør det ikke, så tjek, at skillen er installeret.
 
-  Henter du en skill udefra, så læs den, før du installerer den. Tjek, hvem der har lavet den, og hvad den beder ChatGPT om at gøre. En skill er instruktioner, og dem følger ChatGPT.
+  Henter du en skill udefra, så læs den, før du installerer den. Tjek, hvem der har lavet den, og hvad den beder ChatGPT om at gøre. Er der trin, du ville tøve med at bede en kollega udføre? En skill er instruktioner, og dem følger ChatGPT.
+
+  Selv når opbygningen passer, kan en dato være forkert. Sammenlign med kundens mail, før du sender noget.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -544,13 +553,13 @@ Din arbejdsgang er gemt og prøvet af. Næste gang bruger du den, og en skill, e
   3. instruktion: Find den skill, kundeservice har delt med dig. | mål: Delt med dig → Svar på klager | kvittering: Der er den. Delt af kundeservice. | fejlklik: Lavet af dig: Det er dine egne. Du leder efter en, en kollega har delt. | hint: efter 2 fejlklik, ingen markering: "Se efter gruppen med det, andre har delt med dig."
   4. instruktion: Installer den, så ChatGPT kan bruge den. | mål: Installer | kvittering: Installeret. | fejlklik: Del: Du skal ikke dele den videre. Du skal bruge den. | hint: efter 2 fejlklik, ingen markering: "Den skal være installeret, før ChatGPT kan bruge den."
   5. instruktion: Start en ny chat, og send klagen fra Bølgegrøn Kaffe, der står klar. | mål: Ny chat → Send | kvittering: Svaret følger skillens trin: beklager, forklarer, siger hvad der sker nu og hvornår. | fejlklik: En gammel samtale: Start en ny chat til den nye klage. | hint: efter 2 fejlklik, ingen markering: "Ny chat først, så Send."
-- Miwas afrunding: ChatGPT fandt selv skillen frem. Det er hele idéen.
+- Miwas afrunding: ChatGPT fandt selv skillen frem, og du kan genkende trinene i svaret. Nu kan du vurdere, om teksten passer til kunden.
 
 ## QUIZ
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-6`: hvor dine skills ligger, hvem der kan have delt en skill med dig, og hvad du tjekker, før du henter en udefra.
 
 ## Miwas afrunding
-Nu har du både bygget og brugt en skill. Næste gang får du et langt udkast og retter det afsnit for afsnit.
+Nu har du både bygget og brugt en skill. Det meste af klagesvaret kan bruges, men ét afsnit lyder som et brev fra en myndighed. Næste gang retter du et langt udkast ét afsnit ad gangen.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Gruppernes navne, om man kan vælge en skill direkte i skrivefeltet, og hvordan appen viser, at en skill er brugt.
@@ -574,28 +583,28 @@ Nu har du både bygget og brugt en skill. Næste gang får du et langt udkast og
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Lange tekster bliver sjældent gode i første forsøg, {fornavn}. Nu skal du rette i dem i stedet for at bede om en ny.
-- Fallback: Lange tekster bliver sjældent gode i første forsøg. Nu skal du rette i dem i stedet for at bede om en ny.
+- Med kontekst: Når du skriver til {modtagere}, {fornavn}, er der tit en sætning, du vil beholde ord for ord. Nu får du resten rettet, uden at den forsvinder.
+- Fallback: Den første sætning i svaret til kunden sidder lige i skabet. Den næste er tre linjer lang. Nu retter du den ene uden at miste den anden.
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): Lange svar kommer som en skriveblok, du kan rette i. Appen kalder den Skrivning. Du bruger den til tekster på mere end en halv side: et svar på en klage, et notat, et nyhedsbrev. Blokken kan udvides, så du kan læse og rette som i et dokument.
 
-  Den vigtigste vane er at rette i teksten og ikke starte forfra. Beder du om "en ny version", får du en helt anden tekst, og det gode fra første udkast forsvinder.
+  Den vigtigste vane er at rette i teksten og ikke starte forfra. Beder du om "en ny version", får du en helt anden tekst, og det gode fra første udkast forsvinder. Find derfor først det, du vil beholde. Er indledningen god, skal den ikke skrives om, bare fordi afslutningen er uklar.
 
   Gør sådan:
 
   1. Få et første udkast.
   2. Læs det, og find det ene sted, der halter mest.
   3. Bed om en ændring kun dér: "Gør andet afsnit kortere, og behold resten uændret."
-  4. Gentag, til teksten er klar.
+  4. Læs afsnittet i sammenhæng, og gentag, til teksten er klar.
 
   To ting sparer tid:
 
-  - **Stop efter tre rettelser.** Skal du rette mere end det, var bestillingen ikke god nok. Så er det hurtigere at begynde forfra med en bedre beskrivelse.
+  - **Stop efter tre rettelser.** Skal du rette mere end det, var bestillingen ikke god nok. Fik du fx fortalt, hvad kunden især var utilfreds med? Så er det hurtigere at begynde forfra med en bedre beskrivelse.
   - **Ret selv de små ting.** Du kan skrive direkte i blokken. Det er tit hurtigere at rette et ord end at forklare ChatGPT, hvilket ord der skal rettes.
 
-  Læs hele teksten, før du sender den. Tjek navne, datoer og løfter. Hvordan du tjekker, står i Forstå AI-lektionen "Tjek arbejdet, før du sender".
+  Læs hele teksten, før du sender den. Tjek navne, datoer og løfter. Er der sneget sig en ny aftale ind, mens du rettede sproget? Hvordan du tjekker, står i Forstå AI-lektionen "Tjek arbejdet, før du sender".
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -603,21 +612,21 @@ Nu har du både bygget og brugt en skill. Næste gang får du et langt udkast og
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, løsning (Vist)
-- Opgave, egen opgave (med pladsholdere): Du nævnte {opgave_1}. Vælg en længere tekst derfra, som du skal skrive snart. Få et udkast, og ret det mindst to gange, ét sted ad gangen. Fjern navne og tal, før du skriver.
-- Opgave, egen opgave (fallback): Vælg en længere tekst, som du skal skrive snart. Få et udkast, og ret det mindst to gange, ét sted ad gangen. Fjern navne og tal, før du skriver.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim skal svare på klagen fra Bølgegrøn Kaffe. Få et udkast til svaret, og ret det mindst to gange, ét sted ad gangen, til det kan sendes.
-- Opgave, rollevariant salg: Du skal skrive et tilbud på lagerplads til Kragsø Vin. Få et udkast ud fra prislisten for 2026, og ret det mindst to gange, ét sted ad gangen.
-- Opgave, rollevariant marketing: Du skal gøre oktobernyhedsbrevet færdigt. Vedhæft kladden, få et nyt udkast, og ret det mindst to gange, ét sted ad gangen.
-- Opgave, rollevariant økonomi: Du skal skrive en halv side til ledelsen om, hvorfor omsætningen ligger over budget. Få et udkast ud fra Budget 2026, og ret det mindst to gange, ét sted ad gangen.
+- Opgave, egen opgave (med pladsholdere): Du nævnte {opgave_1}. Vælg en længere tekst derfra, som du skal skrive snart. Få et udkast, og ret det mindst to gange, ét sted ad gangen. Sig mindst én gang, hvad der skal stå uændret. Fjern navne, personoplysninger og fortrolige tal, før du skriver.
+- Opgave, egen opgave (fallback): Vælg en længere tekst, du skal skrive snart, fx en mail, et notat eller en vejledning. Få et udkast, og ret det mindst to gange, ét sted ad gangen. Sig mindst én gang, hvad der skal stå uændret. Fjern navne, personoplysninger og fortrolige tal, før du skriver.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim skal svare på klagen fra Bølgegrøn Kaffe. Bed om et udkast til svaret, og ret det i mindst to omgange, ét sted ad gangen. Skriv mindst én gang, hvad der skal stå uændret. Læs til sidst mailen, som kunden ville læse den.
+- Opgave, rollevariant salg: Du skal skrive et tilbud på lagerplads til Kragsø Vin. Få et udkast ud fra prislisten for 2026, og ret det mindst to gange, ét sted ad gangen. Sig mindst én gang, hvad der skal stå uændret.
+- Opgave, rollevariant marketing: Du skal gøre oktobernyhedsbrevet færdigt. Vedhæft kladden, få et nyt udkast, og ret det mindst to gange, ét sted ad gangen. Sig mindst én gang, hvad der skal stå uændret.
+- Opgave, rollevariant økonomi: Du skal skrive en halv side til ledelsen om, hvorfor omsætningen ligger over budget. Få et udkast ud fra Budget 2026, og ret det mindst to gange, ét sted ad gangen. Sig mindst én gang, hvad der skal stå uændret.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Klagen fra Bølgegrøn Kaffe i øvemiljøets mail. `prisliste-2026.csv`, `nyhedsbrev-oktober-kladde.md` og Budget 2026 til rollevarianterne. TJEK: om øvemiljøet viser lange svar som en blok, der kan rettes afsnit for afsnit.
 - Kriterier:
   1. id: afgraenset_rettelse | beskrivelse: Beder om en ændring i en bestemt del af teksten i stedet for at bede om en helt ny tekst.
   2. id: flere_runder | beskrivelse: Retter teksten mindst to gange.
   3. id: bevar_resten | beskrivelse: Siger mindst én gang, hvad der skal blive, som det er.
   4. id: brugbart | beskrivelse: Den endelige tekst kan bruges uden større omskrivning.
-- Hint 1: Læs lige udkastet igennem. Hvor ville du selv rette først?
-- Hint 2: Peg på stedet, og sig, hvad der skal ske: "Gør indledningen kortere." Skriv også "behold resten".
-- Hint 3 (eksempel på god løsning): Første besked: "Skriv et svar til en fast kunde, der klager over en forsinket levering. Vi beklager, forklarer kort, hvad der gik galt, og tilbyder en løsning. Høflig tone, højst 200 ord." Anden: "Gør første afsnit kortere, og behold resten uændret." Tredje: "Afsnittet om løsningen er for vagt. Skriv, at vi leverer næste ordre uden fragt."
+- Hint 1: Læs udkastet. Hvilket ene sted ville du rette først, hvis du selv skulle gøre det?
+- Hint 2: Peg på stedet, og sig, hvad der skal ske med det: "Gør indledningen kortere" eller "Skriv tredje afsnit mere konkret". Tilføj "behold resten".
+- Hint 3 (eksempel på god løsning): Første besked: "Skriv et svar til en fast kunde, der klager over en forsinket levering. Beklag forsinkelsen, forklar kort, hvad der gik galt, og beskriv, hvad vi følger op på. Høflig tone, højst 200 ord." Anden: "Gør første afsnit kortere, og behold resten uændret." Tredje: "Sidste afsnit er for vagt. Skriv, at vi undersøger forsinkelsen med lageret. Lov ikke en ny leveringsdato."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Skriv et svar på en klage." Derefter: "Lav en ny version." Derefter: "Prøv igen."
@@ -626,7 +635,7 @@ Nu har du både bygget og brugt en skill. Næste gang får du et langt udkast og
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-7`: hvordan du retter ét afsnit uden at få hele teksten skrevet om, hvornår du starter forfra, og hvad du tjekker, før du sender.
 
 ## Miwas afrunding
-Du rettede i teksten i stedet for at satse på en helt ny. Næste gang taler du til ChatGPT i stedet for at skrive.
+Du rettede i teksten i stedet for at satse på en helt ny. Mailen er til kunden. På næste møde skal kollegerne høre, hvad der skete. Næste gang forklarer du det højt i stedet for at skrive.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Navnet Skrivning, blokkens knapper, markering af tekst og versioner. Arbejdsgangen med at rette ét sted ad gangen forælder ikke.
@@ -650,14 +659,14 @@ Du rettede i teksten i stedet for at satse på en helt ny. Næste gang taler du 
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: De fleste skriver for kort til ChatGPT, fordi det er besværligt at taste, {fornavn}. Nu taler du i stedet.
-- Fallback: De fleste skriver for kort til ChatGPT, fordi det er besværligt at taste. Nu taler du i stedet.
+- Med kontekst: Hvis jeg sad ved siden af dig, {fornavn}, hvordan ville du så forklare mig opgaven med {opgave_1}? Du ville sige meget mere, end du plejer at taste. Nu taler du til ChatGPT i stedet for at skrive.
+- Fallback: Forestil dig, at du skal fortælle en kollega om klagen fra Bølgegrøn Kaffe. Du ville sige meget mere, end du plejer at taste. Nu taler du til ChatGPT i stedet for at skrive.
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): Når du dikterer, taler du, og ChatGPT skriver det ned som din besked. Du bruger det til lange forklaringer, hvor du ellers ville skrive for kort. En kort besked er hurtigere at skrive.
 
-  Du taler hurtigere, end du skriver. Derfor får ChatGPT mere at vide, når du dikterer: baggrunden, forbeholdene og det, du er i tvivl om. Det er præcis det, der mangler i en kort prompt.
+  Du taler hurtigere, end du skriver. Derfor får ChatGPT mere at vide, når du dikterer: baggrunden, forbeholdene og det, du er i tvivl om. Taler du frit, får du også den detalje med, du glemte på skrift, fx at kunden især var vred over, at ingen ringede.
 
   Du kan bruge stemmen på to måder:
 
@@ -666,7 +675,7 @@ Du rettede i teksten i stedet for at satse på en helt ny. Næste gang taler du 
 
   Fortæl tre ting, når du dikterer:
 
-  - **Hvad der er sket.** Tal, som du ville forklare det til en kollega. Det må gerne være rodet.
+  - **Hvad der er sket.** Tal, som du ville forklare det til en kollega. Det må gerne være rodet, og du må gerne komme i tanke om noget undervejs.
   - **Hvem det er til, og hvad du vil have ud af det.**
   - **Hvad du vil have tilbage.** "Gør det til et oplæg på fem minutter med tre pointer."
 
@@ -674,7 +683,7 @@ Du rettede i teksten i stedet for at satse på en helt ny. Næste gang taler du 
 
   Diktér ikke navne og fortrolige tal, bare fordi det går hurtigt. Reglerne er de samme, som når du skriver.
 
-  Sidder du i et åbent kontor, kan du skrive på samme måde: langt, rodet og med det hele. Det er længden og baggrunden, der gør forskellen, ikke mikrofonen.
+  Sidder du et sted, hvor andre kan høre med, kan du skrive på samme måde: langt, rodet og med det hele. Det er længden og baggrunden, der gør forskellen, ikke mikrofonen.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -682,12 +691,12 @@ Du rettede i teksten i stedet for at satse på en helt ny. Næste gang taler du 
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, løsning (Vist)
-- Opgave, egen opgave (med pladsholdere): Tænk på en opgave inden for {opgave_2}, som er lidt indviklet at forklare. Skriv først en prompt, som du plejer, og send den. Diktér så alt, hvad du ved om opgaven, i mindst et halvt minut, og slut med, hvad du vil have tilbage. Skriv én sætning om forskellen på de to svar. Kan du ikke tale lige nu, så skriv, som du ville tale. Fjern navne og tal først.
-- Opgave, egen opgave (fallback): Tænk på en opgave fra dit arbejde, som er lidt indviklet at forklare. Skriv først en prompt, som du plejer, og send den. Diktér så alt, hvad du ved om opgaven, i mindst et halvt minut, og slut med, hvad du vil have tilbage. Skriv én sætning om forskellen på de to svar. Kan du ikke tale lige nu, så skriv, som du ville tale. Fjern navne og tal først.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim skal holde et kort oplæg for teamet om, hvad der gik galt med Bølgegrøn Kaffe, og hvad der skal ændres. Skriv først en prompt, som du plejer. Diktér så alt, hvad Kim ved: hvad der gik galt, hvordan kunden reagerede, og hvad teamet skal gøre anderledes. Slut med, hvad du vil have tilbage, og skriv én sætning om forskellen.
-- Opgave, rollevariant salg: Du skal forberede et møde med Fjordlys Møbler om returgebyret. Skriv først en kort prompt. Diktér så alt, hvad du ved om kunden og sagen, og slut med, at du vil have tre ting at sige på mødet.
-- Opgave, rollevariant marketing: Du skal briefe en kollega på julenyhedsbrevet. Skriv først en kort prompt. Diktér så alt, hvad du ved om fristerne, målgruppen og tonen, og slut med, at du vil have en brief på en halv side.
-- Opgave, rollevariant økonomi: Du skal forklare, hvorfor overtiden i tredje kvartal ligger over budget. Skriv først en kort prompt. Diktér så alt, hvad du ved, og slut med, at du vil have en forklaring på højst 100 ord.
+- Opgave, egen opgave (med pladsholdere): Tænk på en opgave inden for {opgave_2}, som er lidt indviklet at forklare. Skriv først en kort besked, som du plejer, og send den. Diktér så i mindst et halvt minut om den samme opgave: situationen, modtageren og dit mål. Slut med det, du vil have tilbage. Beskriv forskellen på de to svar i én sætning. Kan du ikke tale lige nu, så skriv, som du ville tale. Undlad navne, personoplysninger og fortrolige tal.
+- Opgave, egen opgave (fallback): Tænk på en opgave fra dit arbejde, som er lidt indviklet at forklare. Skriv først en kort besked, som du plejer, og send den. Diktér så i mindst et halvt minut om den samme opgave: situationen, modtageren og dit mål. Slut med det, du vil have tilbage. Beskriv forskellen på de to svar i én sætning. Kan du ikke tale lige nu, så skriv, som du ville tale. Undlad navne, personoplysninger og fortrolige tal.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim skal holde et kort oplæg for teamet om klagen fra Bølgegrøn Kaffe. Bed først kort om oplægget. Diktér derefter baggrunden: Hvad gik galt, hvordan reagerede kunden, og hvad skal kollegerne gøre anderledes? Slut med længde og format, og sammenlign de to svar i én sætning.
+- Opgave, rollevariant salg: Du skal forberede et møde med Fjordlys Møbler om returgebyret. Skriv først en kort prompt. Diktér så alt, hvad du ved om kunden og sagen, og slut med, at du vil have tre ting at sige på mødet. Sammenlign de to svar i én sætning.
+- Opgave, rollevariant marketing: Du skal briefe en kollega på julenyhedsbrevet. Skriv først en kort prompt. Diktér så alt, hvad du ved om fristerne, målgruppen og tonen, og slut med, at du vil have en brief på en halv side. Sammenlign de to svar i én sætning.
+- Opgave, rollevariant økonomi: Du skal forklare, hvorfor overtiden i tredje kvartal ligger over budget. Skriv først en kort prompt. Diktér så, hvad du ved, hvad du tror, og hvad ledelsen vil spørge om, og slut med, at du vil have en forklaring på højst 100 ord. Sammenlign de to svar i én sætning.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): `moedereferat-driftsmoede-uge-40.md` til rollevarianterne. TJEK: om øvemiljøet har diktering. Har det ikke det, skriver brugeren langt, og opgaveteksten siger "skriv, som du ville tale".
 - Kriterier:
   1. id: baggrund | beskrivelse: Giver væsentligt mere baggrund i den dikterede besked end i den første: situation, modtager og mål.
@@ -695,7 +704,7 @@ Du rettede i teksten i stedet for at satse på en helt ny. Næste gang taler du 
   3. id: brugbart | beskrivelse: Svaret på den dikterede besked kan bruges uden større omskrivning.
   4. id: sammenligning | beskrivelse: Skriver én sætning om forskellen på de to svar.
 - Hint 1: Hvad ville du fortælle en kollega, der skulle overtage opgaven fra dig?
-- Hint 2: Sig, hvad der er sket, hvem der skal bruge det, og hvad du vil have ud af det. Slut med formatet.
+- Hint 2: Sig tre ting: hvad der er sket, hvem der skal bruge resultatet, og hvad du vil have ud af det. Slut med formatet.
 - Hint 3 (eksempel på god løsning): Første prompt: "Lav et oplæg om, hvad vi kan lære af en kundeklage." Dikteret: "Okay, jeg skal holde et oplæg for mit team på fem minutter. En fast kunde klagede, fordi to leveringer kom for sent på en måned, og vi svarede først efter tre dage. Kunden var mest sur over, at ingen ringede. Vi har ikke nogen fast regel for, hvem der tager klager, når den ansvarlige er væk. Jeg vil gerne have teamet til at blive enige om en regel, uden at nogen føler sig hængt ud. Lav et oplæg med tre pointer og et spørgsmål til sidst, som vi kan diskutere." Bagefter: "Det første svar var generelt. Det andet handler om vores sag og kan bruges næsten direkte."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
@@ -705,7 +714,7 @@ Du rettede i teksten i stedet for at satse på en helt ny. Næste gang taler du 
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-8`: hvornår diktering er bedst, forskellen på diktering og samtale, og hvad du gør, når den hører forkert.
 
 ## Miwas afrunding
-Der kan du se, hvad en lang besked gør. Næste gang lytter ChatGPT til et helt møde og skriver referatet.
+Der kan du se, hvad en lang besked gør. Her kunne du selv rette det, du sagde. På et kundemøde er der flere stemmer, og det betyder noget, hvem der sagde hvad. Næste gang får du et referat ud af en optagelse.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Alt om stemmefunktionen efter skiftet omkring 11. december 2026: knappernes navne og placering, og hvad en stemmesamtale kan. Teksten nævner med vilje ingen produktnavne for stemmefunktionen.
@@ -729,12 +738,12 @@ Der kan du se, hvad en lang besked gør. Næste gang lytter ChatGPT til et helt 
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Et referat er først noget værd, når der står, hvem der gør hvad og hvornår, {fornavn}. Det er præcis det, du skal have ud af en optagelse eller dine egne noter.
-- Fallback: Et referat er først noget værd, når der står, hvem der gør hvad og hvornår. Det er præcis det, du skal have ud af en optagelse eller dine egne noter.
+- Med kontekst: "Vi kunne måske have en ny plan klar på fredag." Hvad ville du skrive i referatet, {fornavn}, hvis det var den sidste sætning, du hørte, inden mødet sluttede? Et referat er først noget værd, når der står, hvem der gør hvad og hvornår.
+- Fallback: "Vi kunne måske have en ny plan klar på fredag." Hvad ville du skrive i referatet, hvis det var den sidste sætning, du hørte, inden mødet sluttede? Et referat er først noget værd, når der står, hvem der gør hvad og hvornår.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): ChatGPT kan lave en udskrift af en optagelse og skrive et referat ud fra den. Du bruger det til møder, hvor ingen tog noter. Har du ingen optagelse, virker det samme med dine egne rå noter.
+- Tekst eller opsummering (maks. 300 ord): En udskrift gengiver det, der blev sagt. Et referat samler det, deltagerne skal kunne finde bagefter. ChatGPT kan lave en udskrift af en optagelse og skrive et referat ud fra den. Du bruger det til møder, hvor ingen tog noter. Har du ingen optagelse, virker det samme med dine egne rå noter.
 
   Bed om tre ting:
 
@@ -747,13 +756,13 @@ Der kan du se, hvad en lang besked gør. Næste gang lytter ChatGPT til et helt 
   - Svag: "Lav et referat af det her møde."
   - God: "Lav et referat til kunden og mit team: beslutninger først, derefter opgaver med ansvarlig og frist. Højst 150 ord. Markér det, du er i tvivl om."
 
-  Tjek tre ting, før du sender:
+  Tjek tre ting mod udskriften eller dine noter, før du sender:
 
   - **Navne og tal.** Det er dem, der oftest bliver hørt forkert.
   - **Beslutninger.** Blev det besluttet, eller blev det kun foreslået? ChatGPT kan ikke altid høre forskel.
   - **Frister.** Står der en dato, som ingen sagde højt? Så har ChatGPT gættet.
 
-  Spørg ind, når noget er uklart: "Hvor i optagelsen blev det besluttet?" Kan den ikke pege på stedet, skal det ud.
+  Spørg ind, når noget er uklart: "Hvor i optagelsen blev det besluttet?" Kan den ikke pege på stedet, skal det ud. Blev noget kun foreslået, hører det til under åbne punkter.
 
   Optag kun møder, hvor deltagerne ved det og har sagt ja. Reglerne står i Forstå AI-lektionen "Vurdér, hvad du må indsætte". Hvad et godt referat indeholder, står i "Lav et referat, der kan bruges".
 - Video, titel: ingen
@@ -763,9 +772,9 @@ Der kan du se, hvad en lang besked gør. Næste gang lytter ChatGPT til et helt 
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, løsning (Vist)
-- Opgave, egen opgave (med pladsholdere): Find dine noter fra et møde for nylig, og sæt dem ind. Få dem gjort til et referat, du kan sende til {modtagere}, og spørg ind til mindst én beslutning eller frist. Fjern navne og tal først.
-- Opgave, egen opgave (fallback): Find dine noter fra et møde for nylig, og sæt dem ind. Få dem gjort til et referat, du kan sende til deltagerne, og spørg ind til mindst én beslutning eller frist. Fjern navne og tal først.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Brug udskriften af kundemødet med Bølgegrøn Kaffe. Få den gjort til et referat, Kim kan sende til kunden og teamet, og spørg ind til mindst én beslutning eller frist.
+- Opgave, egen opgave (med pladsholdere): Find dine noter fra et møde for nylig, og sæt dem ind. Få dem gjort til et referat, du kan sende til {modtagere}, og tjek mindst én beslutning eller frist ved at spørge ind. Fjern navne, personoplysninger og fortrolige tal først.
+- Opgave, egen opgave (fallback): Find dine noter fra et møde for nylig, og sæt dem ind. Få dem gjort til et referat, du kan sende til deltagerne, og tjek mindst én beslutning eller frist ved at spørge ind. Fjern navne, personoplysninger og fortrolige tal først.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Brug udskriften af kundemødet med Bølgegrøn Kaffe. Lav et referat, Kim kan sende til kunden og teamet. Bed om beslutninger og opgaver med ansvarlig og frist. Spørg ind til mindst én beslutning eller frist, og tjek svaret mod udskriften.
 - Opgave, rollevariant salg: Brug dine noter fra et salgsmøde med Kragsø Vin om lagerplads. Få dem gjort til et referat, du kan sende til kunden, og spørg ind til mindst én aftale eller frist.
 - Opgave, rollevariant marketing: Brug noterne fra et planlægningsmøde om julenyhedsbrevet. Få dem gjort til et referat til teamet, og spørg ind til mindst én beslutning eller frist.
 - Opgave, rollevariant økonomi: Brug noterne fra en budgetopfølgning. Få dem gjort til et referat til ledelsen, og spørg ind til mindst én beslutning eller frist.
@@ -774,8 +783,8 @@ Der kan du se, hvad en lang besked gør. Næste gang lytter ChatGPT til et helt 
   1. id: tre_ting | beskrivelse: Beder om beslutninger og opgaver med ansvarlig og frist.
   2. id: tjek | beskrivelse: Spørger ind til mindst én beslutning, et navn, et tal eller en frist i stedet for at tage første udkast for gode varer.
   3. id: brugbart | beskrivelse: Det endelige referat kan sendes uden større omskrivning.
-- Hint 1: Start med, hvem referatet er til, og hvad der skal stå i det.
-- Hint 2: Vælg én frist eller beslutning i udkastet, og spørg: "Hvor står det?"
+- Hint 1: Start med at sige, hvem referatet er til, og hvad der skal stå i det.
+- Hint 2: Når du har udkastet, så vælg én frist eller beslutning, og spørg: "Hvor står det?"
 - Hint 3 (eksempel på god løsning): Første besked: "Her er mine noter fra et kundemøde. Lav et referat til kunden og mit team: beslutninger først, derefter opgaver med ansvarlig og frist. Højst 150 ord. Markér det, du er i tvivl om." Anden besked: "Du skriver, at vi leverer en ny plan senest fredag. Hvor står det i noterne?" Tredje: "Det blev kun foreslået. Flyt det ned under åbne punkter."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
@@ -785,7 +794,7 @@ Der kan du se, hvad en lang besked gør. Næste gang lytter ChatGPT til et helt 
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-9`: hvad du skal have, før du optager, hvad et brugbart referat indeholder, og hvad du tjekker.
 
 ## Miwas afrunding
-Du tjekkede, før du sendte, og det er hele pointen. Næste gang henter ChatGPT viden fra nettet og viser sine kilder.
+"Måske fredag" var et forslag, og i referatet hører det til under åbne punkter. Du tjekkede, før du sendte. Nu vil Nordlys undersøge, om andre fragtfirmaer kan levere mere stabilt. Næste gang bestiller du en research med kilder.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Abonnement og grænser for lyd (længde, filtyper). Tjeklisten med navne, beslutninger og frister forælder ikke.
@@ -809,12 +818,12 @@ Du tjekkede, før du sendte, og det er hele pointen. Næste gang henter ChatGPT 
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: ChatGPT kan søge mange steder og samle det, den finder, i en rapport med kilder, {fornavn}. Kilder gør bare ikke svaret rigtigt af sig selv.
-- Fallback: ChatGPT kan søge mange steder og samle det, den finder, i en rapport med kilder. Kilder gør bare ikke svaret rigtigt af sig selv.
+- Med kontekst: Et fragtfirma lover hurtig levering, {fornavn}. Et andet har en lavere pris. Hvad skal du vide, før du kan anbefale et af dem? ChatGPT kan samle det i en rapport med kilder. Kilder gør bare ikke svaret rigtigt af sig selv.
+- Fallback: Et fragtfirma lover hurtig levering. Et andet har en lavere pris. Hvad skal du vide, før du kan anbefale et af dem? ChatGPT kan samle det i en rapport med kilder. Kilder gør bare ikke svaret rigtigt af sig selv.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): Research er en funktion, hvor ChatGPT søger mange steder, læser og samler et svar med kilder. Du bruger den til spørgsmål, der kræver flere kilder end en almindelig søgning. Et hurtigt faktaspørgsmål klarer en almindelig internetsøgning.
+- Tekst eller opsummering (maks. 300 ord): Research er en funktion, hvor ChatGPT søger mange steder, læser og samler et svar med kilder. Du bruger den til spørgsmål, der kræver flere kilder end en almindelig søgning. Et hurtigt faktaspørgsmål klarer en almindelig internetsøgning. Skal du sammenligne tre fragtfirmaer, skal flere kilder holdes op mod hinanden.
 
   Du starter den med plusknappen i skrivefeltet og vælger Dybdegående research. Den tager længere tid og giver en samlet rapport.
 
@@ -829,7 +838,7 @@ Du tjekkede, før du sendte, og det er hele pointen. Næste gang henter ChatGPT 
   Kilder gør ikke et svar rigtigt. Tjek tre ting, før du bruger det:
 
   - **Åbn kilden.** I hvert fald dem, dine vigtigste tal kommer fra.
-  - **Se, om der står det, ChatGPT skriver.** Det gør der ikke altid.
+  - **Se, om der står det, ChatGPT skriver.** Det gør der ikke altid. Gælder prisen fx den rigtige vægt og den rigtige rute?
   - **Se på datoen.** En prisliste fra sidste år er ikke en pris.
 
   Skriv til sidst, hvad du selv har tjekket, og hvad du ikke har. Så ved den, der læser din rapport, hvad der er til at stole på. Mere om at finde fejl i et svar står i Forstå AI-lektionen "Find fejlene i et AI-svar".
@@ -852,9 +861,9 @@ Du tjekkede, før du sendte, og det er hele pointen. Næste gang henter ChatGPT 
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, løsning (Vist)
-- Opgave, egen opgave (med pladsholdere): Find noget inden for {opgave_3}, hvor du mangler viden udefra for at kunne beslutte dig. Bed om en research, åbn mindst én kilde, og skriv til sidst, hvad du har tjekket, og hvad du ikke har. Skriv ikke navne eller fortrolige tal.
-- Opgave, egen opgave (fallback): Find noget i dit arbejde, hvor du mangler viden udefra for at kunne beslutte dig. Bed om en research, åbn mindst én kilde, og skriv til sidst, hvad du har tjekket, og hvad du ikke har. Skriv ikke navne eller fortrolige tal.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Efter klagen fra Bølgegrøn Kaffe vil Nordlys Logistik se, om en anden fragtleverandør kan levere mere stabilt. Bed om en research af tre leverandører, åbn mindst én kilde, og skriv til sidst, hvad du har tjekket, og hvad du ikke har.
+- Opgave, egen opgave (med pladsholdere): Find noget inden for {opgave_3}, hvor du mangler viden udefra for at kunne beslutte dig. Bestil en research, åbn mindst én kilde, og skriv til sidst, hvad du har tjekket, og hvad du ikke har. Skriv ikke navne, personoplysninger eller fortrolige tal i bestillingen.
+- Opgave, egen opgave (fallback): Find noget i dit arbejde, hvor du mangler viden udefra for at kunne beslutte dig. Bestil en research, åbn mindst én kilde, og skriv til sidst, hvad du har tjekket, og hvad du ikke har. Skriv ikke navne, personoplysninger eller fortrolige tal i bestillingen.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Efter klagen fra Bølgegrøn Kaffe vil Nordlys Logistik undersøge, om en anden fragtleverandør kan levere mere stabilt. Bestil en research af tre leverandører: Skriv, hvad I skal beslutte, hvilke vilkår du vil sammenligne, og hvilke kilder ChatGPT skal bruge. Åbn mindst én kilde, og skriv til sidst, hvad du har tjekket, og hvad du ikke har.
 - Opgave, rollevariant salg: Kragsø Vin overvejer at flytte deres lager. Bed om en research af, hvad vinhandlere lægger vægt på, når de vælger lagerpartner. Åbn mindst én kilde, og skriv, hvad du har tjekket.
 - Opgave, rollevariant marketing: Bed om en research af, hvordan andre danske logistikfirmaer fortæller om julefrister. Åbn mindst én kilde, og skriv, hvad du har tjekket.
 - Opgave, rollevariant økonomi: Bed om en research af, hvordan prisen på lagerplads har udviklet sig i Danmark det seneste år. Åbn mindst én kilde, og skriv, hvad du har tjekket.
@@ -865,7 +874,7 @@ Du tjekkede, før du sendte, og det er hele pointen. Næste gang henter ChatGPT 
   3. id: kildetjek | beskrivelse: Spørger ind til eller kommenterer mindst én kilde, fx dato, afsender, eller om der står det, svaret påstår.
   4. id: tjekket_ikke_tjekket | beskrivelse: Slutter med at skrive, hvad der er tjekket, og hvad der ikke er.
 - Hint 1: Hvad skal du kunne beslutte, når researchen er færdig?
-- Hint 2: Skriv beslutningen, de to eller tre ting, du vil sammenligne, og hvilke kilder du vil have. Åbn så den kilde, det vigtigste tal kommer fra.
+- Hint 2: Skriv beslutningen, de to eller tre ting, du vil sammenligne, og hvilke kilder du vil have. Når svaret kommer, så åbn den kilde, det vigtigste tal kommer fra.
 - Hint 3 (eksempel på god løsning): Første besked: "Vi skal vælge en fragtleverandør til pakker i Jylland. Sammenlign tre leverandører på pris, leveringstid og vilkår ved forsinkelse. Brug deres egne sider og officielle prislister, og skriv dato på hver kilde." Anden: "Prisen for den første er fra en side uden dato. Find den aktuelle prisliste." Tredje: "Jeg har åbnet kilderne for pris og leveringstid hos to af dem, og de stemmer. Vilkår ved forsinkelse har jeg ikke tjekket."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
@@ -875,7 +884,7 @@ Du tjekkede, før du sendte, og det er hele pointen. Næste gang henter ChatGPT 
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-10`: hvornår research er bedre end et almindeligt svar, hvad du tjekker, og hvorfor du afgrænser.
 
 ## Miwas afrunding
-Du åbnede kilden og skrev, hvad du havde tjekket. Næste gang regner ChatGPT på dine egne tal.
+Du åbnede kilden og skrev, hvad du havde tjekket. En prisliste fortæller, hvad en levering koster. Hvor tit bilen faktisk kom for sent, står i Nordlys' egne tal. Næste gang regner ChatGPT på dem.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Navnet Dybdegående research, hvor den startes, antal researchopgaver pr. abonnement og hvordan kilder vises.
@@ -899,8 +908,8 @@ Du åbnede kilden og skrev, hvad du havde tjekket. Næste gang regner ChatGPT p�
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: ChatGPT kan godt regne på dine tal, {fornavn}. Den ved bare ikke, hvad du leder efter, før du siger det.
-- Fallback: ChatGPT kan godt regne på dine tal. Den ved bare ikke, hvad du leder efter, før du siger det.
+- Med kontekst: Kunden har fortalt, hvordan forsinkelserne opleves, {fornavn}. Kan du se i regnearket, om det især gik galt i bestemte uger? ChatGPT kan godt regne på dine tal. Den ved bare ikke, hvad du leder efter, før du siger det.
+- Fallback: Kunden har fortalt, hvordan forsinkelserne opleves. Kan du se i regnearket, om det især gik galt i bestemte uger? ChatGPT kan godt regne på dine tal. Den ved bare ikke, hvad du leder efter, før du siger det.
 
 ## SE
 - Type: video
@@ -909,7 +918,7 @@ Du åbnede kilden og skrev, hvad du havde tjekket. Næste gang regner ChatGPT p�
   Fortæl tre ting:
 
   - **Hvad kolonnerne betyder.** ChatGPT gætter ud fra overskrifterne. Hedder en kolonne "LT", så skriv, at det er leveringstid i dage.
-  - **Hvad du leder efter.** "Analysér arket" giver en beskrivelse af arket. "Find de uger, hvor leveringstiden var mere end 20 % over gennemsnittet" giver et svar.
+  - **Hvad du leder efter.** Vælg, hvad du vil måle. "Analysér arket" giver en beskrivelse af arket. "Find de uger, hvor leveringstiden var mere end 20 % over gennemsnittet" giver et svar.
   - **Hvordan du vil se det.** Skal du vise det til andre, så bed om en graf, og sig, hvad der skal være på akserne.
 
   Sådan ser forskellen ud:
@@ -923,7 +932,7 @@ Du åbnede kilden og skrev, hvad du havde tjekket. Næste gang regner ChatGPT p�
 
   Fejl opstår typisk, når arket har tomme rækker, flettede celler eller tal, der er gemt som tekst.
 
-  Fjern kolonner med navne og andet personligt, før du vedhæfter.
+  Brug kun ark, du må dele. Fjern kolonner med navne og andet personligt, før du vedhæfter.
 - Video, titel: Analysér et regneark
 - Video, længde: 1:40
 - Video, manuskript:
@@ -943,9 +952,9 @@ Du åbnede kilden og skrev, hvad du havde tjekket. Næste gang regner ChatGPT p�
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, løsning (Vist)
-- Opgave, egen opgave (med pladsholdere): Vælg et regneark fra {opgave_2}, som du må dele. Vedhæft det, sig, hvad kolonnerne betyder, og hvad du leder efter, og bed om en graf. Bed ChatGPT vise, hvordan den regnede, og tjek ét tal i dit eget ark. Fjern kolonner med navne og fortrolige tal først.
-- Opgave, egen opgave (fallback): Vælg et regneark fra dit arbejde, som du må dele. Vedhæft det, sig, hvad kolonnerne betyder, og hvad du leder efter, og bed om en graf. Bed ChatGPT vise, hvordan den regnede, og tjek ét tal i dit eget ark. Fjern kolonner med navne og fortrolige tal først.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Brug Nordlys' leveringsdata. Find de tre største afvigelser i leveringerne til Bølgegrøn Kaffe, få dem vist i en graf, og bed ChatGPT vise, hvordan den regnede. Skriv, hvilket tal du har tjekket.
+- Opgave, egen opgave (med pladsholdere): Vælg et regneark fra {opgave_2}, som du må dele. Fjern kolonner med navne, personoplysninger og fortrolige tal. Vedhæft arket, forklar kolonnerne, sig, hvad du leder efter, og bed om en graf. Bed om at se beregningen. Skriv, hvilket tal du selv regnede efter i dit eget ark, og om det stemte.
+- Opgave, egen opgave (fallback): Vælg et regneark fra dit arbejde, som du må dele. Fjern kolonner med navne, personoplysninger og fortrolige tal. Vedhæft arket, forklar kolonnerne, sig, hvad du leder efter, og bed om en graf. Bed om at se beregningen. Skriv, hvilket tal du selv regnede efter i dit eget ark, og om det stemte.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Brug Nordlys' leveringsdata. Find de tre største afvigelser i leveringerne til Bølgegrøn Kaffe, og fortæl, hvad du måler. Bed om en graf og om at se beregningen bag den. Skriv, hvilket tal du selv har tjekket, og om det passede.
 - Opgave, rollevariant salg: Brug prislisten for 2026. Find, hvad en kunde med 200 pallepladser og 3.000 ordrer om måneden betaler om året, og bed ChatGPT vise beregningen. Skriv, hvilket tal du har tjekket.
 - Opgave, rollevariant marketing: Brug tilfredshedsmålingen for 3. kvartal. Find de kunder med lavest NPS, få dem vist i en graf, og bed ChatGPT vise, hvilke rækker den bygger på. Skriv, hvilket tal du har tjekket.
 - Opgave, rollevariant økonomi: Brug Budget 2026. Find de tre største afvigelser fra budgettet, få dem vist i en graf, og bed ChatGPT vise beregningen bag den største. Skriv, hvilket tal du har tjekket.
@@ -955,8 +964,8 @@ Du åbnede kilden og skrev, hvad du havde tjekket. Næste gang regner ChatGPT p�
   2. id: vis_beregning | beskrivelse: Beder ChatGPT vise, hvilke rækker eller hvilken beregning svaret bygger på.
   3. id: kontrol | beskrivelse: Skriver, hvilket tal brugeren selv har tjekket, og om det stemte.
   4. id: brugbart | beskrivelse: Resultatet kan bruges eller vises til andre uden større omskrivning.
-- Hint 1: Hvad vil du gerne vide, når analysen er færdig? Og hvad betyder kolonnerne?
-- Hint 2: Spørg, når du har fået svaret: "Hvilke rækker indgår i det største tal, og hvordan regnede du?"
+- Hint 1: Hvad er det helt præcist, du vil måle? Og hvad betyder de kolonner, du skal bruge?
+- Hint 2: Når du har svaret, så spørg: "Hvilke rækker indgår i det største tal, og hvordan regnede du?"
 - Hint 3 (eksempel på god løsning): Første besked: "Arket viser vores leveringer de sidste tre måneder. Kolonne C er lovet leveringsdato, og D er faktisk leveringsdato. Find de leveringer, der var mere end to dage forsinkede, og vis antal pr. uge i en graf." Anden: "Vis de tre uger med flest forsinkelser, og skriv, hvilke rækker der indgår i hver." Tredje: "Jeg har talt uge 46 efter i arket. Der er syv forsinkelser, som du skriver. Lav grafen med uger på den vandrette akse."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
@@ -966,7 +975,7 @@ Du åbnede kilden og skrev, hvad du havde tjekket. Næste gang regner ChatGPT p�
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-11`: hvad du beder om ud over svaret, forskellen på sammenhæng og årsag, og hvor mange tal du mindst tjekker.
 
 ## Miwas afrunding
-Du talte efter. Næste gang sætter du en opgave op, der kører af sig selv.
+Du talte efter og fandt de uger, der skiller sig ud. Ville det hjælpe at få en kort oversigt hver mandag, før den første kunde ringer? Næste gang sætter du en opgave op, der kører af sig selv.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Grænser for filstørrelse og analyse pr. abonnement. Rådene om at forklare kolonner og tjekke et tal forælder ikke.
@@ -990,27 +999,27 @@ Du talte efter. Næste gang sætter du en opgave op, der kører af sig selv.
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Nogle ting laver du hver uge på præcis samme måde, {fornavn}. Én af dem skal ChatGPT overtage nu.
-- Fallback: Nogle ting laver du hver uge på præcis samme måde. Én af dem skal ChatGPT overtage nu.
+- Med kontekst: Det er mandag klokken otte, {fornavn}. Du vil se, om nogen ventede usædvanligt længe i sidste uge. Det gør du hver uge på præcis samme måde, så nu overtager ChatGPT det som en fast opgave.
+- Fallback: Det er mandag klokken otte. Du vil se, om nogen ventede usædvanligt længe i sidste uge. Det gør du hver uge på præcis samme måde, så nu overtager ChatGPT det som en fast opgave.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): En planlagt opgave er en opgave, du beskriver én gang, og som ChatGPT løser på et fast tidspunkt eller når noget sker. Du bruger den til den ugentlige status og morgenoverblikket. En opgave, du kun skal løse én gang, skal ikke planlægges.
+- Tekst eller opsummering (maks. 300 ord): En planlagt opgave er en opgave, du beskriver én gang, og som ChatGPT løser på et fast tidspunkt eller når noget sker. Du bruger den til den ugentlige status og morgenoverblikket, fx en kort status på sidste uges leveringer. En opgave, du kun skal løse én gang, skal ikke planlægges.
 
   Du finder dem under Mere → Planlagt i sidemenuen på web og telefon. I appen på computeren er de der ikke.
 
-  En opgave, der kører uden dig, skal være mere præcis end en, du selv sidder ved. Fortæl fire ting:
+  Skriv opgaven, som om du ikke er der til at svare på spørgsmål. Den skal være mere præcis end en, du selv sidder ved. Fortæl fire ting:
 
   - **Hvornår den skal køre.** "Hver mandag kl. 8."
   - **Hvad den skal lave, og i hvilket format.** Samme format hver gang.
   - **Hvad den skal bygge på.** Et forbundet program, fx jeres fildrev. Bemærk: En opgave, du laver inde i et projekt, kan ikke læse projektets filer.
-  - **Hvem der får resultatet.** Skal det til andre, så lad den vise det til dig først.
+  - **Hvem der får resultatet.** Bed om at få det selv. Skal det til andre, så lad den vise det til dig først.
 
   En opgave, der kræver din godkendelse, står stille, til du svarer. Det er meningen. Men husk at kigge efter den.
 
   Du har et begrænset antal aktive opgaver: 3 på Free og Go, 5 på Plus, 10 på Business og 15 på Pro og Enterprise. Brug dem på det, der faktisk gentager sig.
 
-  Kig dine planlagte opgaver igennem en gang om måneden. Slet en opgave, hvis ingen længere læser resultatet. Og en opgave, der bygger på en fil, som ikke bliver opdateret, sender den samme status uge efter uge.
+  Kig dine planlagte opgaver igennem en gang om måneden. Slet en opgave, hvis ingen længere læser resultatet. Og en status, der ser ens ud uge efter uge, kan bygge på en fil, ingen længere opdaterer.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -1018,7 +1027,7 @@ Du talte efter. Næste gang sætter du en opgave op, der kører af sig selv.
 ## KLIK SELV
 - Skærme: sidemenu med Mere, menuen Mere med Planlagt, oversigten over planlagte opgaver med fanen Aktiv, menuen Ny med Opret manuelt, formularen til en ny opgave med færdige valg. Abonnement: Skærmen viser Kim Lund på et abonnement, der har funktionen.
 - Hjælp: Vist. Markering og hints fra start.
-- Miwas indledning: Kim vil have en oversigt over forsinkede ordrer hver mandag morgen.
+- Miwas indledning: Kim vil have en oversigt over forsinkede ordrer hver mandag morgen. Sæt den op, så den kan køre uden Kim.
 - Trin:
   1. instruktion: Find planlagte opgaver. De ligger under Mere. | mål: Mere → Planlagt | kvittering: Godt. Her ligger alle dine planlagte opgaver. | fejlklik: Plugins: Det er forbindelser til andre programmer. | hint: Mere lyser op
   2. instruktion: Lav en ny opgave, og byg den selv. | mål: Ny → Opret manuelt | kvittering: Formularen er åben. | fejlklik: En opgave i listen: Den åbner bare den. Du skal lave en ny. | hint: Ny lyser op
@@ -1027,14 +1036,15 @@ Du talte efter. Næste gang sætter du en opgave op, der kører af sig selv.
   5. instruktion: Vælg, hvad den skal bygge på. | mål: Leveringsarket i jeres fildrev (forbundet med et plugin) | kvittering: Godt. Den kan læse arket, hver gang den kører. | fejlklik: Filerne i projektet "Klager, Bølgegrøn Kaffe": En planlagt opgave i et projekt kan ikke læse projektets filer. | hint: Leveringsarket lyser op
   6. instruktion: Hvad skal der ske med resultatet? | mål: Vis det til mig først | kvittering: Rigtigt. Intet går videre til andre, før du har set det. | fejlklik: Send til kunderne: Så sender den uden dig. | hint: Valget lyser op
   7. instruktion: Gem opgaven. | mål: Gem (TJEK knappens navn) | kvittering: Gemt. Den står nu under Aktiv. | fejlklik: Annuller: Så bliver opgaven ikke gemt. | hint: Gem lyser op
-- Miwas afrunding: Den kører på mandag. Kig på dine planlagte opgaver en gang om måneden.
+- Miwas afrunding: Oversigten er sat til mandag kl. 8, og den bliver vist til dig først. Kig på dine planlagte opgaver en gang om måneden.
 
 ## QUIZ
 Tre spørgsmål i `kilde-v2/quiz/chatgpt-modul-2.json` under `chatgpt-2-12`: de fire ting, hvad der sker, når opgaven skal have din godkendelse, og hvad en opgave i et projekt ikke kan.
 
 ## Miwas afrunding
-Nu kører den selv hver mandag, og du har set alle de værktøjer, resten af forløbet bygger på. I næste modul laver du design, der ligner jer.
+Mandagens tal er til dig, og du har set alle de værktøjer, resten af forløbet bygger på. En indkøber, der leder efter lagerplads til julevarerne, skal have noget helt andet ud af en enkelt side. I næste modul laver du design, der ligner jer.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Antal aktive opgaver pr. abonnement, om Free og Go har funktionen, hvor Planlagt ligger, felterne i formularen, og reglen om projektets filer. Trin 5 er nyt i forhold til `klik-selv.md`; den byggede video `mfv-chatgpt-6-4` lader opgaven bygge på "leveringsarket i projektet" og skal rettes.
 - Kilde til fakta: OpenAIs hjælpeside "Scheduled tasks in ChatGPT", set 14. december 2026, gengivet i specifikationen; ChatGPT på web, set 12. december 2026 (Mere → Planlagt); den byggede video `mfv-chatgpt-6-4`. Gammel lektion 6.4 og trinlisten i `klik-selv.md`. Den gamle øvelse "ret prompten" er nu trin 4–6 i klik selv, fordi pensumkortet giver lektionen klik selv og quiz.
+- Fra den redigerede udgave (20. december 2026): Udgaven skriver, at Free vælger et tidsrum i stedet for et klokkeslæt, at Edu har 10 aktive opgaver, og at stedet i menuen hedder Scheduled. Det er ikke med i teksten: Navnet her er set på dansk i appen, og de to andre oplysninger er ikke tjekket. TJEK. Udgavens lette øvelse "ret prompten" er ikke med, fordi den allerede er trin 4–6 i klik selv.
