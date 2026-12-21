@@ -48,7 +48,7 @@ Bemærk:
 
   Det er til at bygge et lille værktøj, rydde op i mange filer på én gang eller lave noget, der skal køre igen og igen. Du behøver ikke kunne kode, men du skal kunne beskrive, hvad du vil have, og tjekke resultatet.
 
-  Saras fakturaer er sådan en opgave: Der er mange filer, og næste måned kommer der nye.
+  Fakturaer er sådan en opgave. Sara har 40, Kim har 300, og næste måned kommer der nye.
 
   Brug Claude Code, når:
 
@@ -69,7 +69,7 @@ Bemærk:
 - Type: vælg den bedste
 - Opgave, egen opgave (med pladsholdere): Her er tre opgaver. Vælg den, der hører til i Claude Code, og skriv én sætning om hvorfor. Skriv så, om noget i dit arbejde med {opgave_1} kunne være en opgave til Claude Code.
 - Opgave, egen opgave (fallback): Her er tre opgaver. Vælg den, der hører til i Claude Code, og skriv én sætning om hvorfor. Skriv så, om du har en opgave med mange filer eller noget, der skal køre igen.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Efter klagen fra Bølgegrøn Kaffe har Kim tre ting på listen. Den ene er Saras fakturaer. Vælg den, der hører til i Claude Code, og skriv én sætning om hvorfor.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Efter klagen fra Bølgegrøn Kaffe har Kim tre ting på listen. Den ene er fakturaerne, som Sara spurgte til. Vælg den, der hører til i Claude Code, og skriv én sætning om hvorfor.
 - Opgave, rollevariant salg: A) Skriv et tilbud til en ny kunde. B) Lav et lille værktøj, der hver uge samler 200 mødenoter i én fil pr. kunde. C) Lav en præsentation til et kundemøde. Vælg den, der hører til i Claude Code.
 - Opgave, rollevariant marketing: A) Skriv tre opslag. B) Lav et lille værktøj, der giver 400 produktbilleder nye navne og en fast størrelse. C) Lav en plakat. Vælg den, der hører til i Claude Code.
 - Opgave, rollevariant økonomi: A) Forklar en afvigelse i budgettet. B) Lav et lille værktøj, der hver måned samler 12 regneark fra afdelingerne i ét. C) Skriv en rykker. Vælg den, der hører til i Claude Code.

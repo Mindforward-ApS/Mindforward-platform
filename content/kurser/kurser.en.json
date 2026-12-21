@@ -11925,7 +11925,7 @@
                   "options": [
                     "Fordi en stil er lettere at vise end at forklare",
                     "Fordi Claude ikke forstår ord",
-                    "Fordi det går hurtigere at vedhæfte end at skrive"
+                    "Fordi Claude så kopierer referencen én til én"
                   ],
                   "correctIndex": 0,
                   "explanation": "Et par ord om stilen hjælper. Et eksempel hjælper mere."
@@ -14015,7 +14015,7 @@
                 {
                   "question": "Hvorfor giver du Claude Code et tjek?",
                   "options": [
-                    "Så den selv kan opdage og rette fejl",
+                    "Så fejl bliver opdaget, før du selv åbner filerne",
                     "Så den arbejder hurtigere",
                     "Fordi det er et krav i appen"
                   ],

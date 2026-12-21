@@ -9559,7 +9559,7 @@
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "Du kan vælge, hvor grundigt Claude skal behandle en opgave, før du får et svar. I appen hedder det Indsats.\n\nTænk på, hvordan du selv ville gribe opgaven an. Et hurtigt svar passer til det enkle. Et grundigt svar passer til det, du selv ville bruge tid på. Det tager længere tid og bruger mere af dit forbrug.\n\nDu har nu to forskellige valg. Modellen afgør, hvem der svarer. Indsats afgør, hvor meget arbejde modellen lægger i netop denne opgave. Du kan fx beholde den samme model og bede om et grundigt svar.\n\nIndsats ligger i modelmenuen under skrivefeltet. Du har fem trin:\n\n- **Lav:** hurtigt svar. Til at rette en tekst, oversætte en sætning eller få tre idéer.\n- **Mellem:** appens anbefaling. Godt til det meste.\n- **Høj og Ekstra høj:** grundigt svar. Til at sammenligne flere aftaler, lægge en plan, følge en beregning med flere led eller læse et langt dokument.\n- **Maks:** til det allersværeste. Den bruger 4 gange så meget af dit forbrug eller mere, så brug den kun, når Høj ikke er nok.\n\nTommelfingerregel: Ville en kollega svare på stående fod? Vælg Lav. Ville kollegaen sige \"Lad mig lige regne på det\"? Vælg Høj.\n\nEt eksempel. Kim skal vælge mellem to fragtpartnere til Fyn. Med Lav får Kim et kort svar, der peger på den billigste. Med Høj sammenligner Claude pris, leveringstid og vilkår hver for sig og siger, hvad Kim skal tjekke, før der skrives under.\n\nOverser svaret noget, så prøv et højere trin, før du skifter model. Tjek stadig selv, hvad der er regnet med.",
+                  "text": "Du kan vælge, hvor grundigt Claude skal behandle en opgave, før du får et svar. I appen hedder det Indsats.\n\nTænk på, hvordan du selv ville gribe opgaven an. Et hurtigt svar passer til det enkle. Et grundigt svar passer til det, du selv ville bruge tid på. Det tager længere tid og bruger mere af dit forbrug.\n\nDu har nu to forskellige valg. Modellen afgør, hvem der svarer. Indsats afgør, hvor meget arbejde modellen lægger i netop denne opgave. Du kan fx beholde den samme model og bede om et grundigt svar.\n\nIndsats ligger i modelmenuen under skrivefeltet. Du har fem trin:\n\n- **Lav:** hurtigt svar. Til at rette en tekst, oversætte en sætning eller få tre idéer.\n- **Mellem:** appens anbefaling. Godt til det meste.\n- **Høj og Ekstra høj:** grundigt svar. Til at sammenligne flere aftaler, lægge en plan, følge en beregning med flere led eller læse et langt dokument.\n- **Maks:** til det allersværeste. Den bruger 4 gange så meget af dit forbrug eller mere, så brug den kun, når Høj ikke er nok.\n\nTommelfingerregel: Ville en kollega svare på stående fod? Vælg Lav. Ville kollegaen sige \"Lad mig lige regne på det\"? Vælg Høj.\n\nEt eksempel. Kim skal vælge mellem to fragtpartnere til Fyn. Med Lav får Kim et kort svar, der peger på den billigste. Med Høj sammenligner Claude pris, leveringstid og vilkår hver for sig og siger, hvad Kim skal tjekke, før der skrives under.\n\nOverser svaret noget, så prøv et højere trin. Reglen fra \"Lær modellerne at kende\" gælder stadig: Er svaret stadig for tyndt, så skift model. Tjek stadig selv, hvad der er regnet med.",
                   "video": null,
                   "teaser": ""
                 },
@@ -11943,7 +11943,7 @@
                   "options": [
                     "Fordi en stil er lettere at vise end at forklare",
                     "Fordi Claude ikke forstår ord",
-                    "Fordi det går hurtigere at vedhæfte end at skrive"
+                    "Fordi Claude så kopierer referencen én til én"
                   ],
                   "correctIndex": 0,
                   "explanation": "Et par ord om stilen hjælper. Et eksempel hjælper mere."
@@ -12471,14 +12471,14 @@
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "Et plugin til teamet er en pakke, I selv laver, med de skills og forbindelser, teamet bruger i det daglige.\n\nDet er til, at en ny kollega som Peter får hele opsætningen med én installation i stedet for tre vejledninger. Tag det med, I er fælles om. Bruger kun du én skill, behøver du ikke et plugin.\n\nDu skal ikke skrive filer. Sådan gør du:\n\n- **Åbn Plugins,** og vælg **Tilføj**.\n- **Vælg Opret med Claude.** Der står også Opret et plugin, hvis du selv vil sætte det sammen.\n- **Beskriv, hvad det skal kunne:** hvem det er til, hvilke skills der skal med, og hvilke forbindelser de skal bruge.\n- **Giv det et navn, der siger, hvem det er til.** \"Kundeservice Nordlys\" fortæller en ny kollega, at det er den rigtige pakke. Det gør \"Mit plugin\" ikke.\n- **Gem.** Pluginet ligger på din egen konto.\n\nGiv forbindelserne mindst mulig adgang. Skal kundeservice kun læse mails, skal pluginet ikke kunne sende dem. Under fanen **Tilladelser** sætter du hvert værktøj til **Tillad altid, Kræver godkendelse, Spørg altid** eller **Blokeret**. Det lærer du mere om i \"Bestem, hvad Claude må gøre uden at spørge\".\n\nPå Team og Enterprise kan du dele pluginet med bestemte personer eller hele organisationen. Du øver i øvelseskopien, så du kan tage lektionen på alle abonnementer.",
+                  "text": "Et plugin til teamet er en pakke, I selv laver, med de skills og forbindelser, teamet bruger i det daglige.\n\nDet er til, at en kollega som Peter får hele opsætningen med én installation i stedet for tre vejledninger. Tag det med, I er fælles om. Bruger kun du én skill, behøver du ikke et plugin.\n\nDu skal ikke skrive filer. Sådan gør du:\n\n- **Åbn Plugins,** og vælg **Tilføj**.\n- **Vælg Opret med Claude.** Der står også Opret et plugin, hvis du selv vil sætte det sammen.\n- **Beskriv, hvad det skal kunne:** hvem det er til, hvilke skills der skal med, og hvilke forbindelser de skal bruge.\n- **Giv det et navn, der siger, hvem det er til.** \"Kundeservice Nordlys\" fortæller en ny kollega, at det er den rigtige pakke. Det gør \"Mit plugin\" ikke.\n- **Gem.** Pluginet ligger på din egen konto.\n\nGiv forbindelserne mindst mulig adgang. Skal kundeservice kun læse mails, skal pluginet ikke kunne sende dem. Under fanen **Tilladelser** sætter du hvert værktøj til **Tillad altid, Kræver godkendelse, Spørg altid** eller **Blokeret**. Det lærer du mere om i \"Bestem, hvad Claude må gøre uden at spørge\".\n\nPå Team og Enterprise kan du dele pluginet med bestemte personer eller hele organisationen. Du øver i øvelseskopien, så du kan tage lektionen på alle abonnementer.",
                   "video": null,
                   "teaser": ""
                 },
                 {
                   "kind": "klik",
                   "label": "KLIK SELV",
-                  "intro": "Peter er ny i kundeservice hos Nordlys. Byg ét plugin til ham og kollegerne med Kims skill til klager, FAQ-skillen og mailforbindelsen.",
+                  "intro": "Peter i kundeservice hos Nordlys skal have samme opsætning som Kim. Byg ét plugin til ham og kollegerne med Kims skill til klager, FAQ-skillen og mailforbindelsen.",
                   "outro": "Pluginet er bygget med to skills og en forbindelse, der kun må læse. Det er stadig Peter selv, der sender sine svar.",
                   "help": "stoettet",
                   "steps": [
@@ -13497,7 +13497,7 @@
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "Claude Code er Claude, der arbejder i en mappe med filer og kan skrive og køre små programmer. Du beskriver, hvad programmet skal gøre. Claude Code læser filerne, skriver koden, kører den og retter fejl undervejs. Du finder det under **Code** i sidemenuen.\n\nDet er til at bygge et lille værktøj, rydde op i mange filer på én gang eller lave noget, der skal køre igen og igen. Du behøver ikke kunne kode, men du skal kunne beskrive, hvad du vil have, og tjekke resultatet.\n\nSaras fakturaer er sådan en opgave: Der er mange filer, og næste måned kommer der nye.\n\nBrug Claude Code, når:\n\n- **Der er mange filer.** 300 fakturaer, der skal omdøbes, er for mange til at gøre i hånden og for mange til at vedhæfte i en chat.\n- **Det skal køre igen.** Hver måned kommer der nye filer, og det samme skal ske med dem.\n- **Resultatet er et lille program.** Et værktøj, du kan bruge igen, ikke en tekst.\n\nBliv i den almindelige Claude, når opgaven er en tekst, et dokument, en præsentation eller en analyse. Det klarer den bedre og hurtigere.\n\nClaude Code kan køre tre steder: i **Sky**, så det virker fra browseren, **Lokal** på din egen computer med Claude-appen, eller på **Andre maskiner**. Skal Claude Code arbejde med filer på din computer, vælger du Lokal.\n\nClaude Code kræver et betalt abonnement.",
+                  "text": "Claude Code er Claude, der arbejder i en mappe med filer og kan skrive og køre små programmer. Du beskriver, hvad programmet skal gøre. Claude Code læser filerne, skriver koden, kører den og retter fejl undervejs. Du finder det under **Code** i sidemenuen.\n\nDet er til at bygge et lille værktøj, rydde op i mange filer på én gang eller lave noget, der skal køre igen og igen. Du behøver ikke kunne kode, men du skal kunne beskrive, hvad du vil have, og tjekke resultatet.\n\nFakturaer er sådan en opgave. Sara har 40, Kim har 300, og næste måned kommer der nye.\n\nBrug Claude Code, når:\n\n- **Der er mange filer.** 300 fakturaer, der skal omdøbes, er for mange til at gøre i hånden og for mange til at vedhæfte i en chat.\n- **Det skal køre igen.** Hver måned kommer der nye filer, og det samme skal ske med dem.\n- **Resultatet er et lille program.** Et værktøj, du kan bruge igen, ikke en tekst.\n\nBliv i den almindelige Claude, når opgaven er en tekst, et dokument, en præsentation eller en analyse. Det klarer den bedre og hurtigere.\n\nClaude Code kan køre tre steder: i **Sky**, så det virker fra browseren, **Lokal** på din egen computer med Claude-appen, eller på **Andre maskiner**. Skal Claude Code arbejde med filer på din computer, vælger du Lokal.\n\nClaude Code kræver et betalt abonnement.",
                   "video": null,
                   "teaser": ""
                 },
@@ -13508,7 +13508,7 @@
                   "tasks": {
                     "own": "Her er tre opgaver. Vælg den, der hører til i Claude Code, og skriv én sætning om hvorfor. Skriv så, om noget i dit arbejde med {opgave_1} kunne være en opgave til Claude Code.",
                     "ownFallback": "Her er tre opgaver. Vælg den, der hører til i Claude Code, og skriv én sætning om hvorfor. Skriv så, om du har en opgave med mange filer eller noget, der skal køre igen.",
-                    "example": "Efter klagen fra Bølgegrøn Kaffe har Kim tre ting på listen. Den ene er Saras fakturaer. Vælg den, der hører til i Claude Code, og skriv én sætning om hvorfor.",
+                    "example": "Efter klagen fra Bølgegrøn Kaffe har Kim tre ting på listen. Den ene er fakturaerne, som Sara spurgte til. Vælg den, der hører til i Claude Code, og skriv én sætning om hvorfor.",
                     "roles": {
                       "salg": "A) Skriv et tilbud til en ny kunde. B) Lav et lille værktøj, der hver uge samler 200 mødenoter i én fil pr. kunde. C) Lav en præsentation til et kundemøde. Vælg den, der hører til i Claude Code.",
                       "marketing": "A) Skriv tre opslag. B) Lav et lille værktøj, der giver 400 produktbilleder nye navne og en fast størrelse. C) Lav en plakat. Vælg den, der hører til i Claude Code.",
@@ -14039,7 +14039,7 @@
                 {
                   "question": "Hvorfor giver du Claude Code et tjek?",
                   "options": [
-                    "Så den selv kan opdage og rette fejl",
+                    "Så fejl bliver opdaget, før du selv åbner filerne",
                     "Så den arbejder hurtigere",
                     "Fordi det er et krav i appen"
                   ],

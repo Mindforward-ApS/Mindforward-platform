@@ -71,7 +71,7 @@ Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/
 
   Et eksempel. Kim skal vælge mellem to fragtpartnere til Fyn. Med Lav får Kim et kort svar, der peger på den billigste. Med Høj sammenligner Claude pris, leveringstid og vilkår hver for sig og siger, hvad Kim skal tjekke, før der skrives under.
 
-  Overser svaret noget, så prøv et højere trin, før du skifter model. Tjek stadig selv, hvad der er regnet med.
+  Overser svaret noget, så prøv et højere trin. Reglen fra "Lær modellerne at kende" gælder stadig: Er svaret stadig for tyndt, så skift model. Tjek stadig selv, hvad der er regnet med.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen

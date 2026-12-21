@@ -120,7 +120,7 @@ Din skill har klaret nye opgaver og sagt fra over for den forkerte. Det var sids
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): Et plugin til teamet er en pakke, I selv laver, med de skills og forbindelser, teamet bruger i det daglige.
 
-  Det er til, at en ny kollega som Peter får hele opsætningen med én installation i stedet for tre vejledninger. Tag det med, I er fælles om. Bruger kun du én skill, behøver du ikke et plugin.
+  Det er til, at en kollega som Peter får hele opsætningen med én installation i stedet for tre vejledninger. Tag det med, I er fælles om. Bruger kun du én skill, behøver du ikke et plugin.
 
   Du skal ikke skrive filer. Sådan gør du:
 
@@ -139,7 +139,7 @@ Din skill har klaret nye opgaver og sagt fra over for den forkerte. Det var sids
 
 ## KLIK SELV
 - Skærme: Sidemenuen med Plugins, Plugins-siden med fanerne Alle, Forbindelser og Skills, menuen Tilføj, samtalen "Opret med Claude" med tre færdige beskrivelser og tre navneforslag.
-- Miwas indledning: Peter er ny i kundeservice hos Nordlys. Byg ét plugin til ham og kollegerne med Kims skill til klager, FAQ-skillen og mailforbindelsen.
+- Miwas indledning: Peter i kundeservice hos Nordlys skal have samme opsætning som Kim. Byg ét plugin til ham og kollegerne med Kims skill til klager, FAQ-skillen og mailforbindelsen.
 - Hjælp: hint efter 2 fejlklik, ingen markering
 - Trin:
   1. instruktion: Åbn siden, hvor skills og forbindelser ligger. | mål: Plugins | kvittering: Her ligger plugins, skills og forbindelser samlet. | fejlklik: Projekter: Projekter samler filer til én opgave. Plugins samler værktøjer. | hint: Du var her, da du installerede et plugin.

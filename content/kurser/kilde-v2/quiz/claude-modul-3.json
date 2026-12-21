@@ -199,7 +199,7 @@
         "options": [
           "Fordi en stil er lettere at vise end at forklare",
           "Fordi Claude ikke forstår ord",
-          "Fordi det går hurtigere at vedhæfte end at skrive"
+          "Fordi Claude så kopierer referencen én til én"
         ],
         "correctIndex": 0,
         "explanation": "Et par ord om stilen hjælper. Et eksempel hjælper mere."
