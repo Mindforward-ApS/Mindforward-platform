@@ -302,6 +302,28 @@
           "correctIndex": 1,
           "explanation": "The lesson says the feature is on by default, but IT can turn it off. If you cannot find the overview, ask IT.",
           "lesson": "copilot-1-6"
+        },
+        {
+          "question": "Kim has a photo of the whiteboard from the operations meeting and wants to send the decisions to the team. Which message to Copilot gives the most to work with?",
+          "options": [
+            "\"What is this?\"",
+            "\"Describe the picture.\"",
+            "\"This is the whiteboard from our operations meeting. Write the decisions as a list with who is responsible. Put a question mark next to anything you cannot read.\""
+          ],
+          "correctIndex": 2,
+          "explanation": "The lesson says: First think about what you need afterwards. A message that says what the picture is and asks for a list with owners gives a draft you can check.",
+          "lesson": "copilot-1-8"
+        },
+        {
+          "question": "Copilot has made a neat list from a handwritten whiteboard. One number could be a one or a seven. What does Kim do before the list is shared?",
+          "options": [
+            "Puts the picture next to the answer and checks names and numbers",
+            "Shares the list, because it is typed and easy to read",
+            "Asks Copilot to guess again and uses the new answer"
+          ],
+          "correctIndex": 0,
+          "explanation": "In a neat, typed list you cannot see how hard the handwriting was to read. Check both names and numbers against the picture before you share the list.",
+          "lesson": "copilot-1-8"
         }
       ],
       "task": {

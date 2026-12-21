@@ -224,6 +224,38 @@
         "correctIndex": 2,
         "explanation": "Indstillingerne styrer, hvad Anthropic gør med teksten. Hvad du må sende, bestemmer jeres regler."
       }
+    ],
+    "claude-1-8": [
+      {
+        "question": "Hvad er et billede godt til?",
+        "options": [
+          "Alt det, du ellers skulle skrive af",
+          "At sende kundelister hurtigt",
+          "At vise, hvem der var med til mødet"
+        ],
+        "correctIndex": 0,
+        "explanation": "En tavle, en fejlmeddelelse eller en graf kan Claude læse for dig."
+      },
+      {
+        "question": "Hvad læser Claude oftest forkert?",
+        "options": [
+          "Trykt tekst",
+          "Håndskrift og små tal",
+          "Overskrifter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Derfor tjekker du navne og tal selv."
+      },
+      {
+        "question": "Hvad må ikke være på billedet?",
+        "options": [
+          "En graf",
+          "Personer, legitimation og kundedata",
+          "En tavle"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tag billedet af tavlen, ikke af kollegerne foran den."
+      }
     ]
   }
 }

@@ -312,6 +312,28 @@
           "correctIndex": 1,
           "explanation": "Lektionen siger: Tryk på plusknappen, og slå Hukommelse fra, før du sender første besked. Så gælder det kun den samtale.",
           "lesson": "claude-1-6"
+        },
+        {
+          "question": "Kim har taget et foto af tavlen efter driftsmødet og vil bruge det til at følge op. Hvilken besked giver ham mest at arbejde videre med?",
+          "options": [
+            "\"Hvad er det her?\"",
+            "\"Lav en liste over beslutningerne. Skriv, hvem der har ansvaret, og sæt et spørgsmålstegn ved det, du ikke kan læse.\"",
+            "\"Beskriv billedet så grundigt, du kan.\""
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger: Tænk først på, hvad du vil sidde med bagefter. En besked, der beder om en liste med ansvar og markerer det ulæselige, giver noget, du kan arbejde videre med.",
+          "lesson": "claude-1-8"
+        },
+        {
+          "question": "På fotoet af tavlen er et klokkeslæt næsten visket ud. Claude skriver et klokkeslæt i sin liste. Hvad gør Kim, før han sender listen videre?",
+          "options": [
+            "Sender listen, fordi Claude har læst billedet",
+            "Beder Claude om at læse billedet en gang til og bruger det svar",
+            "Sammenligner klokkeslættet med fotoet og får det afklaret, hvis det er utydeligt"
+          ],
+          "correctIndex": 2,
+          "explanation": "Håndskrift og små tal læser Claude oftest forkert. Sammenlign navne og tal med fotoet, og få et utydeligt klokkeslæt afklaret, før nogen planlægger efter det.",
+          "lesson": "claude-1-8"
         }
       ],
       "task": {

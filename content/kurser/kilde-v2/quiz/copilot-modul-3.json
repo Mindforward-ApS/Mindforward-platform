@@ -128,6 +128,70 @@
         "correctIndex": 2,
         "explanation": "Reglerne om ophavsret, genkendelige personer og mærkning gælder alle værktøjer, så de står i Forstå AI."
       }
+    ],
+    "copilot-3-5": [
+      {
+        "question": "Hvilke fem dele har en god bestilling?",
+        "options": [
+          "Formål, modtager, budskab, format og udtryk",
+          "Farve, skrifttype, logo, billede og størrelse",
+          "Titel, tekst, billede, pris og dato"
+        ],
+        "correctIndex": 0,
+        "explanation": "Farver og skrifttyper kommer fra jeres skabelon. Bestillingen siger, hvad det skal bruges til, og hvem der skal se det."
+      },
+      {
+        "question": "Hvilken del mangler oftest?",
+        "options": [
+          "Formatet",
+          "Budskabet",
+          "Udtrykket"
+        ],
+        "correctIndex": 1,
+        "explanation": "Uden ét budskab forsøger præsentationen at sige alt."
+      },
+      {
+        "question": "Hvorfor er tre ord om udtrykket bedre end \"flot\"?",
+        "options": [
+          "Fordi det er kortere",
+          "Det er de ikke",
+          "Fordi Copilot kan arbejde efter dem"
+        ],
+        "correctIndex": 2,
+        "explanation": "\"Flot\" kan betyde alt. Tre velvalgte ord giver et udgangspunkt."
+      }
+    ],
+    "copilot-3-6": [
+      {
+        "question": "Hvorfor virker en reference bedre end en beskrivelse?",
+        "options": [
+          "Fordi en stil er lettere at vise end at forklare",
+          "Fordi Copilot ikke forstår ord",
+          "Fordi det går hurtigere"
+        ],
+        "correctIndex": 0,
+        "explanation": "Et eksempel siger mere end tre tillægsord."
+      },
+      {
+        "question": "Hvilke to ting siger du sammen med referencen?",
+        "options": [
+          "Hvem der har lavet den, og hvornår",
+          "Hvad der skal beholdes, og hvad der skal skiftes ud",
+          "Hvor stor filen er"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ellers risikerer du at få både de gamle tal og den gamle tekst med."
+      },
+      {
+        "question": "Hvad bruger du ikke som reference?",
+        "options": [
+          "Jeres egen præsentation",
+          "Jeres eget notat",
+          "En konkurrents præsentation"
+        ],
+        "correctIndex": 2,
+        "explanation": "Brug et eksempel, I selv har lavet og må bruge."
+      }
     ]
   }
 }

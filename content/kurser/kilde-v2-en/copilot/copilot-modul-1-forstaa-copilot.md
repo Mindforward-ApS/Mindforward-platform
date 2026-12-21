@@ -44,8 +44,8 @@ The quiz for each lesson is in `kilde-v2/quiz/copilot-modul-1.json`.
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Hi {fornavn}. My name is Miwa, and I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes.
-- Fallback: Hi. My name is Miwa, and I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes.
+- Med kontekst: Hi {fornavn}. I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes.
+- Fallback: Hi. I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes.
 
 ## SE
 - Type: video

@@ -43,8 +43,8 @@ Written to `lektionsskabelon.md` (with the KLIK SELV section), `specifikationer/
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Hi {fornavn}. I'm Miwa, and I'll be with you all the way through the Claude course. First, I'll show you where things are, so you don't have to search once we get started. It takes about seven minutes.
-- Fallback: Hi. I'm Miwa, and I'll be with you all the way through the Claude course. First, I'll show you where things are, so you don't have to search once we get started. It takes about seven minutes.
+- Med kontekst: Hi {fornavn}. I'll be with you all the way through the Claude course. First, I'll show you where things are, so you don't have to search once we get started. It takes about seven minutes.
+- Fallback: Hi. I'll be with you all the way through the Claude course. First, I'll show you where things are, so you don't have to search once we get started. It takes about seven minutes.
 
 ## Kontekstindsamling (kun denne lektion, og kun hvis brugeren ikke har svaret i et andet forløb)
 Miwa asks the questions one at a time in the chat. Role, level, goal, and time come from onboarding and are not asked again.

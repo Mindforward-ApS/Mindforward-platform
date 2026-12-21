@@ -2,7 +2,7 @@
 
 *Find rundt, og sæt Claude op til dig.*
 
-Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/claude.md` og `pensumkort-data.json`. Knapnavne og menustier er fra UI-tjekket af den danske Claude-app 14. december 2026 (`mindforward-ui-tjek/rapport.md`, privat Max-konto). Udkast, 15. december 2026. Quizzen ligger i `kilde-v2/quiz/claude-modul-1.json`.
+Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/claude.md` og `pensumkort-data.json`. Knapnavne og menustier er fra UI-tjekket af den danske Claude-app 14. december 2026 (`mindforward-ui-tjek/rapport.md`, privat Max-konto). Udkast, 15. december 2026. Quizzen ligger i `kilde-v2/quiz/claude-modul-1.json`. Sprog, historie og øvelser er flettet ind fra den redigerede udgave af 20. december 2026 (21. december 2026); struktur, id'er, knapnavne, klik selv-trin og videomanuskripter er uændrede.
 
 ## Overblik
 
@@ -15,6 +15,7 @@ Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/
 | 1.5 Fortæl Claude, hvordan den skal svare | Betjening + skrivning | Video → Klik selv → Tekstfelt → Quiz | Vist | Gør den til din | Alle. TJEK | 10 min. |
 | 1.6 Bestem, hvad Claude husker | Betjening | Tekst → Klik selv → Quiz | Støttet | Gør den til din | TJEK for Free | 6 min. |
 | 1.7 Hold dine data ude af træningen | Betjening | Tekst → Klik selv → Quiz | Selv | Gør den til din | Alle | 6 min. |
+| 1.8 Brug et billede som input | Formulering | Tekst → Tekstfelt → Quiz | Støttet | ingen | Alle | 8 min. |
 
 ## Afvigelser og spørgsmål
 
@@ -24,6 +25,7 @@ Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/
 4. **Kontekstindsamlingen** fra det gamle 1.1 er genbrugt, men Miwa stiller kun spørgsmålene, hvis brugeren ikke har svaret i Forstå AI eller et andet forløb.
 5. **Det gamle modul 1** (`kilde/claude-forloeb/claude-modul-1-kom-godt-i-gang.md`) er brugt i 1.1 (SE-tekst og kontekst), 1.2 (privat konto og arbejdskonto) og 1.7 (træning og inkognito). "Beskyt din konto" er taget ud, som specifikationen siger.
 6. **Instruktionsfeltet (1.5)** hedder Instruktioner og ligger under Indstillinger › Din Claude (set i optagelsen fra 12. december). En Gem-knap er ikke set.
+7. **Fletning med den redigerede udgave (21. december 2026).** Miwas indledninger og afrundinger, historien om Kim Lund og Bølgegrøn Kaffe og sproget i SE-teksterne er taget fra den redigerede udgave af 20. december 2026. I 1.1–1.5 er SE-teksten en opsummering af en færdig video, så her er kun sproget strammet. I 1.6 og 1.7 er teksten skrevet om, men alle afprøvede navne, stier og advarsler står der stadig. Øvelsen i 1.5 har fået den redigerede udgaves opgavetekster, rollevarianter, hints og testeksempler. Øvelsen i 1.4 er ikke skiftet ud: Den redigerede udgave lader brugeren vedhæfte Nordlys' kontrakt, prisliste, toneguide og budget, men i REPO's øvelse vedhæfter brugeren sin egen fil i sin egen Claude, og Nordlys' filer er ikke til rådighed der. Kun sproget og de to første hints er taget med. Den redigerede udgaves klik selv-tabeller er ikke brugt, fordi trinene er bygget som simulationer. Ikke taget med, fordi det ikke er set i appen: at man kan bede Claude glemme en oplysning direkte i samtalen (1.6), at en fil skal vedhæftes igen i en ny samtale (1.4), og at funktioner, man ikke har, kan prøves i en øvelseskopi (1.2). Ny lektion: 1.8 "Brug et billede som input" (`claude-1-8`), som i den redigerede udgave lå efter 1.4. Den ligger sidst, så de syv færdige lektioner beholder nummer og id. Afrundingen i 1.3 peger nu på 1.4 og ikke på Indsats, som først kommer i 2.1. Videoens teaser i 1.3 siger stadig "næste gang".
 
 ---
 
@@ -43,8 +45,8 @@ Skrevet efter `lektionsskabelon.md` (med afsnittet KLIK SELV), `specifikationer/
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Hej {fornavn}. Jeg hedder Miwa, og jeg er med hele vejen gennem Claude-forløbet. Først viser jeg dig, hvor tingene ligger, så du ikke skal lede, når vi går i gang. Det tager cirka syv minutter.
-- Fallback: Hej. Jeg hedder Miwa, og jeg er med hele vejen gennem Claude-forløbet. Først viser jeg dig, hvor tingene ligger, så du ikke skal lede, når vi går i gang. Det tager cirka syv minutter.
+- Med kontekst: Hej {fornavn}. Jeg er med hele vejen gennem Claude-forløbet. I øvelserne er du Kim Lund fra Nordlys Logistik. Bølgegrøn Kaffe har klaget over en forsinket levering, og nu skal du finde den samtale, hvor det hele begyndte. Først viser jeg dig, hvor tingene ligger. Det tager cirka syv minutter.
+- Fallback: Hej. Jeg er med hele vejen gennem Claude-forløbet. I øvelserne er du Kim Lund fra Nordlys Logistik. Bølgegrøn Kaffe har klaget over en forsinket levering, og nu skal du finde den samtale, hvor det hele begyndte. Først viser jeg dig, hvor tingene ligger. Det tager cirka syv minutter.
 
 ## Kontekstindsamling (kun denne lektion, og kun hvis brugeren ikke har svaret i et andet forløb)
 Miwa stiller spørgsmålene ét ad gangen i chatten. Rolle, niveau, mål og tid kommer fra onboardingen og spørges ikke igen.
@@ -58,20 +60,20 @@ Miwa stiller spørgsmålene ét ad gangen i chatten. Rolle, niveau, mål og tid 
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): Claude er en AI-assistent, du skriver med. Den kan svare på et hurtigt spørgsmål, og den kan også løse en hel opgave for dig.
+- Tekst eller opsummering (maks. 300 ord): Claude er en AI-assistent, du skriver med. Du kan stille et enkelt spørgsmål, og du kan bede den løse en hel opgave for dig.
 
-  Du bruger den til alt fra et hurtigt spørgsmål til et færdigt dokument: et svar på en klage, et overblik over et langt referat eller et udkast til et notat.
+  Du bruger den til alt fra et hurtigt svar til et færdigt dokument: et svar på en klage, et overblik over et langt referat eller et udkast til et notat.
 
-  Skærmen har fire steder, du skal kende:
+  Læg mærke til fire steder på skærmen:
 
   - **Skrivefeltet.** Her skriver du. Plusknappen i feltet åbner filer, forbindelser og værktøjer. Under feltet vælger du, hvilken model der svarer.
-  - **Samtalen.** Claude kan se alt, hvad I har skrevet i den samme samtale. Skal svaret justeres, skriver du videre. Skifter du emne, starter du en ny. Appen kalder en samtale for en session.
+  - **Samtalen.** Claude kan se alt, hvad I har skrevet i den samme samtale. Skal svaret justeres, skriver du videre. Skifter du emne, starter du en ny. Så sniger en anden kundes sag sig ikke ind i svaret. Appen kalder en samtale for en session.
   - **Sidemenuen.** Her starter du en ny samtale med Ny og søger i dine gamle samtaler med Søg. Her ligger også Projekter, Plugins, hvor du finder skills og forbindelser, og Dit bibliotek, hvor det, Claude har lavet, og dine planlagte opgaver ligger. Samtaler, du bruger tit, kan du fastgøre.
   - **Indstillingerne.** De ligger under dit navn nederst til venstre. Her bestemmer du blandt andet, hvad Claude husker, og om dine samtaler må bruges til træning.
 
-  Hold én samtale pr. emne. Så blander det gamle sig ikke i det nye, og du kan finde det igen. Giv samtalen et navn, der siger, hvad den handler om.
+  Hold én samtale pr. emne. Så blander det gamle sig ikke i det nye, og du kan finde det igen. Giv samtalen et navn, der siger, hvad den handler om. "Klage fra Bølgegrøn Kaffe" siger mere end "Spørgsmål fra mandag".
 
-  Claude findes på claude.ai i browseren, som app på computeren og som app på telefonen. Logger du ind med samme konto, følger samtalerne med.
+  Claude findes på claude.ai i browseren, som app på computeren og som app på telefonen. Log ind med samme konto, så følger samtalerne med.
 
   Knapperne flytter sig, når Anthropic opdaterer appen. Navnene skifter sjældnere, så led efter navnet.
 - Video, titel: En rundtur i Claude
@@ -93,7 +95,7 @@ Miwa stiller spørgsmålene ét ad gangen i chatten. Rolle, niveau, mål og tid 
 
 ## KLIK SELV
 - Skærme: en samtale med sidemenu og skrivefelt, startsiden med plusmenuen, Søg på fanen Sessioner, samtalen med "⋯"-menuen (Fastgør, Omdøb) og navnefeltet, siden Plugins, menuen under Kim Lund, Indstillinger.
-- Miwas indledning: Nu prøver du selv. Jeg giver dig én ting ad gangen.
+- Miwas indledning: Nu prøver du selv. Jeg giver dig én ting ad gangen. Find vej fra en ny samtale til Kims gamle samtale om den forsinkede levering.
 - Trin:
   1. instruktion: Start en ny samtale. | mål: Ny | kvittering: En ny samtale til et nyt emne. | fejlklik: En gammel samtale i sidemenuen: Det er en samtale, du allerede har haft. Find knappen, der starter en ny. | hint: Ny lyser op.
   2. instruktion: Find knappen, du bruger til at vedhæfte en fil. | mål: Plusknappen (+) i skrivefeltet | kvittering: Her vedhæfter du filer og slår værktøjer til. | fejlklik: Modelknappen under feltet: Her vælger du model. Du leder efter et plus. | hint: Plusknappen lyser op.
@@ -104,14 +106,14 @@ Miwa stiller spørgsmålene ét ad gangen i chatten. Rolle, niveau, mål og tid 
   7. instruktion: Find det sted, hvor du finder skills og forbindelser til for eksempel mail og kalender. | mål: Plugins | kvittering: Her ligger skills, forbindelser og plugins samlet. Dem bruger du i næste modul. | fejlklik: Projekter: Et projekt samler arbejdet om én opgave. Skills og forbindelser ligger under Plugins. | hint: Plugins lyser op.
   8. instruktion: Åbn indstillingerne. De ligger under dit navn nederst til venstre. Klik først på dit navn. | mål: Kim Lund | kvittering: – | fejlklik: – | hint: Kim Lund lyser op.
   9. instruktion: Vælg Indstillinger. | mål: Indstillinger | kvittering: Her styrer du blandt andet, hvad Claude husker, og hvad der sker med dine data. | fejlklik: – | hint: Indstillinger lyser op.
-- Miwas afrunding: Du fandt det hele. Nu ved du, hvor du skal lede.
+- Miwas afrunding: Du fandt det hele. Nu kan du hente en gammel samtale frem uden at bladre hele historikken igennem.
 - Klikbar version: `mindforward-video/src/klik/claude-1-1.ts`. Video: `out/klik/claude-1-1.mp4`. Bagefter kan brugeren åbne Claude direkte med tips om Fastgør, Søg og Indstillinger › Konto.
 
 ## Miwas afrunding
-Nu ved du, hvor tingene ligger. Næste skridt er at finde ud af, hvilket abonnement du har, for det bestemmer, hvad du kan i resten af forløbet.
+Du fandt samtalen om leveringen, og du ved, hvor tingene ligger. Inden du henter kontrakten frem, skal du vide, hvilket abonnement du har. Det bestemmer, hvad du kan i resten af forløbet.
 
 ## Noter til vedligehold
-- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Sidemenuens punkter og navne (Ny, Søg, Dit bibliotek, Fastgjorte, Projekter, Plugins, Design, Code), plusknappens indhold, at chats hedder "sessioner", og hvor Omdøb ligger.
+- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Sidemenuens punkter og navne (Ny, Søg, Dit bibliotek, Fastgjorte, Projekter, Plugins, Design, Code), plusknappens indhold, at chats hedder "sessioner", og hvor Omdøb ligger. Den redigerede udgave af 20. december 2026 noterer, at Anthropic har ændret sidemenuens navne flere gange i 2026, senest da Customize blev til Plugins (ikke efterprøvet).
 - Kilde til fakta: UI-tjek 14. december 2026, rapportens linje 1.1.3 og 1.2.2 (Søg med faner, Dit bibliotek, Fastgjorte, "⋯" med omdøb, plusknappen "Tilføj filer, forbindelser og mere"). Det gamle 1.1 i `kilde/claude-forloeb/`.
 
 ---
@@ -132,14 +134,14 @@ Nu ved du, hvor tingene ligger. Næste skridt er at finde ud af, hvilket abonnem
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, før vi går videre, skal du vide, hvilket abonnement du har. Det bestemmer, hvilke funktioner du kan bruge resten af forløbet. Det tager cirka seks minutter.
-- Fallback: Før vi går videre, skal du vide, hvilket abonnement du har. Det bestemmer, hvilke funktioner du kan bruge resten af forløbet. Det tager cirka seks minutter.
+- Med kontekst: Måske har en kollega en funktion, du har ledt forgæves efter, {fornavn}. Forklaringen er ofte abonnementet. Lad os se, hvilket du har, og hvad det giver adgang til i resten af forløbet. Det tager cirka seks minutter.
+- Fallback: Måske har en kollega en funktion, du har ledt forgæves efter. Forklaringen er ofte abonnementet. Lad os se, hvilket du har, og hvad det giver adgang til i resten af forløbet. Det tager cirka seks minutter.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): Dit abonnement bestemmer, hvor meget du kan bruge Claude, og hvilke funktioner du har.
 
-  Når du ved, hvilket du har, ved du også, hvad du kan regne med i resten af forløbet. Kræver en lektion et andet abonnement end dit, siger lektionen det. Så ser du videoen og læser trinene igennem, så du ved, hvad funktionen kan.
+  Når du ved, hvilket du har, ved du også, hvad du kan regne med i resten af forløbet. To kolleger kan have forskellige funktioner, selv om de bruger samme app. Kræver en lektion et andet abonnement end dit, siger lektionen det. Så ser du videoen og læser trinene igennem, så du ved, hvad funktionen kan.
 
   Claude har seks abonnementer:
 
@@ -152,7 +154,7 @@ Nu ved du, hvor tingene ligger. Næste skridt er at finde ud af, hvilket abonnem
   | Team | Arbejdskonto | Teams i en virksomhed |
   | Enterprise | Arbejdskonto | Virksomheder, der skal styre mere selv |
 
-  Forskellen på de to slags konti:
+  Skal du bruge Claude på arbejdet, tæller ét spørgsmål mest: Hvem har aftalen?
 
   - **Privat konto.** Du har selv aftalen, og du bestemmer selv indstillingerne.
   - **Arbejdskonto.** Virksomheden har aftalen. En administrator hos jer bestemmer, hvilke funktioner der er slået til. Kan du ikke finde en funktion, kan det være derfor.
@@ -181,7 +183,7 @@ Nu ved du, hvor tingene ligger. Næste skridt er at finde ud af, hvilket abonnem
 ## KLIK SELV
 - Skærme: Claude med "Kim Lund · Free" nederst til venstre, menuen under navnet og siden Abonnementer, der vokser med dig med fanerne Enkeltperson og Team og Enterprise, bygget efter `mindforward-video/screenshots/abonnementer.md` (set 12. december 2026). Derefter et valgpanel på platformen med de seks abonnementer og "Ved ikke".
 - Sammenhæng: Trin 1–9 foregår i den genskabte Claude og bagefter i brugerens egen. Brugeren ser, hvordan man kommer til abonnementerne og skifter, men køber ikke noget. I trin 10 og 11 svarer brugeren på platformen. Alle svar i trin 10 og 11 er rigtige. Svaret gemmes og styrer, hvad Miwa siger om abonnement i de næste lektioner.
-- Miwas indledning: Nu ser du, hvad du har, og hvad de andre abonnementer giver. Vi køber ikke noget.
+- Miwas indledning: Find først Kims abonnement, og se, hvad de andre giver. Vi køber ikke noget. Til sidst er det din egen konto, du skal kigge på.
 - Trin:
   1. instruktion: Find dit abonnement. Det står ved dit navn nederst til venstre. Klik på det. | mål: Kim Lund · Free | kvittering: Der står Free. Menuen under dit navn er åben. | fejlklik: Et andet punkt: Du leder efter dit navn nederst til venstre. | hint: Navnet og abonnementet lyser op.
   2. instruktion: Se, hvad de andre abonnementer giver. Vælg Opgrader abonnement. | mål: Opgrader abonnement | kvittering: Her står abonnementerne side om side, med pris og indhold. | fejlklik: Indstillinger: Indstillinger handler om, hvordan Claude virker. Abonnementerne ligger under Opgrader abonnement. | hint: Opgrader abonnement lyser op.
@@ -198,10 +200,11 @@ Nu ved du, hvor tingene ligger. Næste skridt er at finde ud af, hvilket abonnem
 - Klikbar version: `mindforward-video/src/klik/claude-1-2.ts` (trin 1–9). Trin 10 og 11 er platformens valgpanel. Video: `out/klik/claude-1-2.mp4`.
 
 ## Miwas afrunding
-Nu ved du, hvad dit abonnement giver dig. Næste gang ser du, at Claude ikke er én ting, men flere modeller, du kan vælge imellem.
+Abonnementet afgør, hvilke muligheder du har. Næste gang ser du på et valg, du selv træffer, hver gang du skriver til Claude: hvilken model der svarer.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Abonnementernes navne, hvad Pro giver (hele opgaver og Claude Code), forskellen på Max og Ultra, hvor abonnementet står i appen, og siden Brug.
+- Den redigerede udgave af 20. december 2026 noterer, at Ultra kom til i 2026, og at priser ikke skal stå i lektionen.
 - Kilde til fakta: Specifikationen, lektion 1.2 (Anthropics prisside 14. december 2026). UI-tjek 14. december 2026, afsnittet "Funktioner uden lektion", punkt 7 (Brug: forbrugsgrænser). Det gamle 1.2 i `kilde/claude-forloeb/`. Siden Abonnementer, der vokser med dig (claude.ai/upgrade), set i Chrome 12. december 2026 på en konto med Max (`mindforward-video/screenshots/abonnementer.md`). Ikke set: siden på en Free-konto og knapteksterne på Pro og Max for Free. Ny video og klik selv 15. december 2026.
 - Ny skærm: valgpanelet på platformen, der gemmer brugerens abonnement.
 
@@ -223,8 +226,8 @@ Nu ved du, hvad dit abonnement giver dig. Næste gang ser du, at Claude ikke er 
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Claude er ikke én ting, {fornavn}. Bag appen ligger flere modeller, og du vælger, hvilken der svarer. Vælger du rigtigt, får du hurtigere svar til det enkle og bedre svar til det svære.
-- Fallback: Claude er ikke én ting. Bag appen ligger flere modeller, og du vælger, hvilken der svarer. Vælger du rigtigt, får du hurtigere svar til det enkle og bedre svar til det svære.
+- Med kontekst: En stavefejl i en mail og en hel kontrakt, der skal gennemgås. Ville du bruge lige lang tid på de to opgaver, {fornavn}? Det skal Claude heller ikke. Bag appen ligger flere modeller, og du vælger, hvilken der svarer.
+- Fallback: En stavefejl i en mail og en hel kontrakt, der skal gennemgås. Ville du bruge lige lang tid på de to opgaver? Det skal Claude heller ikke. Bag appen ligger flere modeller, og du vælger, hvilken der svarer.
 
 ## SE
 - Type: video
@@ -233,10 +236,10 @@ Nu ved du, hvad dit abonnement giver dig. Næste gang ser du, at Claude ikke er 
   Modellerne er gode til hver sin slags opgave:
 
   - **De små** er hurtige og gode til det enkle: ret en stavefejl, gør en sætning venligere, giv tre forslag til en emnelinje.
-  - **De mellemstore** klarer det meste hverdagsarbejde.
-  - **De store** er langsommere og bedre til det svære: læs en lang kontrakt, find svagheder i en plan, vej flere ting op mod hinanden. De bruger også mere af dit forbrug.
+  - **De mellemstore** klarer det meste hverdagsarbejde: mails, referater og overblik over dokumenter.
+  - **De store** er langsommere og bedre til det svære: læs en lang kontrakt, find svagheder i en plan, vej flere hensyn op mod hinanden. De bruger også mere af dit forbrug.
 
-  Lær princippet, ikke navnene. Navnene skifter flere gange om året, men lille, mellem og stor bliver ved.
+  Lær princippet, ikke navnene. Navnene skifter flere gange om året, men lille, mellem og stor bliver ved. Tag udgangspunkt i opgaven, når du vælger.
 
   Tommelfingerregel: Bliv på den model, der er valgt, og skift op, når svaret er for tyndt.
 
@@ -272,17 +275,17 @@ Nu ved du, hvad dit abonnement giver dig. Næste gang ser du, at Claude ikke er 
 
 ## KLIK SELV
 - Skærme: startsiden med modelknappen (Sonnet 5.5), modelmenuen, skrivefeltet, hvor brugeren selv skriver opgaven, og svaret.
-- Miwas indledning: Du skal have rettet en stavefejl. Find en model, der passer.
+- Miwas indledning: Kim skal have rettet en stavefejl i et svar til kunden. Find en model, der passer til opgaven.
 - Trin:
   1. instruktion: Åbn menuen, hvor du vælger model. | mål: Modelknappen under skrivefeltet | kvittering: Her er de modeller, du kan vælge imellem. | fejlklik: Plusknappen: Den åbner filer og værktøjer. Modellen vælger du under skrivefeltet. | hint: Modelknappen lyser op.
   2. instruktion: Opgaven er at rette en stavefejl. Vælg den lille, hurtige model. | mål: Haiku 5.5 | kvittering: Valgt. En stavefejl kræver ikke en stor model. Kan du ikke vælge den i din egen Claude, er den ikke med i dit abonnement. | fejlklik: Fable 5.2: Den er den mest avancerede. Den bruger meget mere af dit forbrug på en opgave, den lille klarer fint. | hint: Haiku 5.5 lyser op.
   3. instruktion: Klik i skrivefeltet, og skriv: Ret stavefejlen i: Vi beklager forsinkelsen og leverer i morgn. | mål: Skrivefeltet, derefter teksten | kvittering: – | fejlklik: – | hint: Skrivefeltet lyser op.
   4. instruktion: Send opgaven. | mål: Send | kvittering: Svaret skulle gerne være "Vi beklager forsinkelsen og leverer i morgen." Det klarer en lille model hurtigt. | fejlklik: Modelknappen: Du har valgt model. Nu skal opgaven sendes. | hint: Send lyser op.
-- Miwas afrunding: Lille model til en lille opgave. Skift op, når svaret er for tyndt.
+- Miwas afrunding: Lille model til en lille opgave. Du kan skifte igen, når opgaven ændrer sig, eller svaret er for tyndt.
 - Klikbar version: `mindforward-video/src/klik/claude-1-3.ts`. Video: `out/klik/claude-1-3.mp4`.
 
 ## Miwas afrunding
-Nu kender du modellerne. Næste gang skal du bruge det valg, der ligger i samme menu: hvor grundigt Claude skal tænke, før den svarer.
+Nu kender du modellerne. Men hvilken model kender jeres aftale med kunden? Ingen af dem, før du giver den selve aftalen. Næste gang vedhæfter du en fil. Valget Indsats i samme menu kommer i "Vælg hurtigt eller grundigt svar" i næste modul.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Hele tabellen: modelnavne og versionsnumre, hvilke modeller Free har, standardmodellen, og hvordan Fable tæller på Pro, Max og Ultra. Videoens trin 2–5 viser navnene og skal optages igen, når de skifter. Resten af teksten nævner ikke navne.
@@ -306,14 +309,14 @@ Nu kender du modellerne. Næste gang skal du bruge det valg, der ligger i samme 
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, en stor del af {opgave_1} handler sikkert om at finde noget i et dokument. Her lærer du at give Claude filen, så den svarer ud fra den og ikke ud fra, hvad den tror.
-- Fallback: Meget arbejde handler om at finde noget i et dokument. Her lærer du at give Claude filen, så den svarer ud fra den og ikke ud fra, hvad den tror.
+- Med kontekst: Som {rolle} har du sikkert prøvet at lede efter én linje i et langt dokument, {fornavn}. Her giver du Claude filen, så den svarer ud fra den og ikke ud fra, hvad den tror. Og du beder om stedet, så du kan slå svaret efter, før du bruger det i {opgave_1}.
+- Fallback: Har du prøvet at lede efter én linje i et langt dokument? Her giver du Claude filen, så den svarer ud fra den og ikke ud fra, hvad den tror. Og du beder om stedet, så du kan slå svaret efter, før du bruger det.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): Du kan give Claude en fil, så den svarer ud fra den. Det kaldes at vedhæfte.
 
-  Det er til at få overblik over et langt dokument eller et svar, du kan slå efter. Spørger du uden en fil, svarer Claude ud fra det, den ved i forvejen. Den kender ikke jeres kontrakt.
+  Du kan få overblik over et langt dokument eller gå direkte efter den linje, du mangler. Spørger du uden en fil, svarer Claude ud fra det, den ved i forvejen. Den kender ikke jeres kontrakt.
 
   Sådan gør du: Tryk på plusknappen i skrivefeltet, og vælg "Upload eller tilføj filer". Vælg filen, skriv dit spørgsmål, og send.
 
@@ -323,9 +326,9 @@ Nu kender du modellerne. Næste gang skal du bruge det valg, der ligger i samme 
   - **Dårligere:** scannede sider, håndskrift, utydelige billeder og meget lange filer. Her kan den overse noget eller læse forkert.
   - **Regneark:** dem kan den regne på. Det lærer du i "Analysér et regneark".
 
-  Bed altid om, hvor i filen svaret står: et afsnit, en paragraf eller en side. Så kan du slå det efter på et halvt minut.
+  Bed altid om, hvor i filen svaret står: et afsnit, en paragraf eller en side. Så kan du slå det efter på et halvt minut og læse linjen i sin sammenhæng.
 
-  Et eksempel. Svagt: "Hvad koster en retur?" Godt: "Hvad koster en retur ifølge kontrakten? Skriv, hvilken paragraf det står i."
+  Et eksempel. Bølgegrøn Kaffe vil vide, hvad en retur koster. Svagt: "Hvad koster en retur?" Godt: "Hvad koster en retur ifølge kontrakten? Skriv, hvilken paragraf det står i."
 
   Står der navne eller andre persondata i filen, så stop op, før du vedhæfter den. Hvad du må dele, står i Forstå AI-lektionerne om data og regler.
 - Video, titel: Giv Claude en fil
@@ -350,32 +353,32 @@ Nu kender du modellerne. Næste gang skal du bruge det valg, der ligger i samme 
   3. instruktion: Vælg Nordlys' standardkontrakt. Brug aldrig en fil med navne, kundeoplysninger eller andre persondata. | mål: Standardkontrakt 3PL | kvittering: – | fejlklik: Kundeliste december: Kundelisten har navne og kundeoplysninger. Vælg en fil uden persondata. | hint: Filen lyser op.
   4. instruktion: Klik på Åbn. | mål: Åbn | kvittering: Filen ligger nu i skrivefeltet. | fejlklik: – | hint: Åbn lyser op.
   5. instruktion: Stil et spørgsmål til filen, og bed om, hvor svaret står. Skriv for eksempel: "Hvad koster en retur? Skriv, hvor i filen det står." Tryk Enter for at sende. | mål: Skrivefeltet, derefter et spørgsmål, der beder om stedet | kvittering: Claude svarer og siger, hvor det står. Nu kan du slå det efter. | fejlklik: – | hint: Skrivefeltet lyser op.
-- Miwas afrunding: Svaret og stedet, hvor det står. Sådan kan du tjekke det.
+- Miwas afrunding: Svaret og stedet, hvor det står. Læs paragraffen, før du bruger svaret.
 - Klikbar version: `mindforward-video/src/klik/claude-1-4.ts`. Video: `out/klik/claude-1-4.mp4`.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Find et dokument, du bruger i {opgave_1}, og som ikke indeholder navne eller andre persondata. Vedhæft det, og stil to spørgsmål. I det ene beder du Claude om at skrive, hvor i dokumentet svaret står. Slå ét af svarene efter, og skriv i samtalen, om det passede.
-- Opgave, egen opgave (fallback): Find et dokument fra dit arbejde, som ikke indeholder navne eller andre persondata, fx en vejledning eller en politik. Vedhæft det, og stil to spørgsmål. I det ene beder du Claude om at skrive, hvor i dokumentet svaret står. Slå ét af svarene efter, og skriv i samtalen, om det passede.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe mener, at de har betalt for meget for returer i november. Du har ikke Nordlys' kontrakt, så brug nogle handelsbetingelser, du selv må dele, fx fra en webshop, du handler i. Vedhæft dem, og find reglen om retur med paragraf eller afsnit. Stil også et spørgsmål om, hvornår en retur er gratis. Slå ét af svarene efter, og skriv, om det passede.
-- Opgave, rollevariant salg: Vedhæft jeres prisliste, og spørg, hvad en bestemt ydelse koster, og hvor i prislisten det står. Stil også et spørgsmål om, hvad der ikke er med i prisen. Slå ét svar efter.
-- Opgave, rollevariant marketing: Vedhæft jeres tone- eller brandguide, og spørg, hvordan I skriver til kunder, og hvor i guiden det står. Stil også et spørgsmål om, hvad I aldrig skriver. Slå ét svar efter.
-- Opgave, rollevariant økonomi: Vedhæft jeres regler for udlæg eller indkøb, og spørg, hvor stort et beløb man må godkende selv, og hvor i reglerne det står. Stil også et spørgsmål om frister. Slå ét svar efter.
+- Opgave, egen opgave (med pladsholdere): Vedhæft et dokument, du må bruge til {opgave_1}, og som ikke indeholder navne eller andre persondata. Stil to spørgsmål. Bed i mindst ét af dem om en præcis henvisning: Hvor i dokumentet står svaret? Tjek ét svar i dokumentet, og skriv i samtalen, om det stemmer.
+- Opgave, egen opgave (fallback): Vedhæft et dokument fra dit arbejde, som du må bruge, og som ikke indeholder navne eller andre persondata, fx en vejledning eller en politik. Stil to spørgsmål. Bed i mindst ét af dem om en præcis henvisning: Hvor i dokumentet står svaret? Tjek ét svar i dokumentet, og skriv i samtalen, om det stemmer.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe mener, at de har betalt for meget for returer i november. Du har ikke Nordlys' kontrakt i din egen Claude, så brug nogle handelsbetingelser, du selv må dele, fx fra en webshop, du handler i. Vedhæft dem, og find reglen om retur med paragraf eller afsnit. Spørg også, hvornår en retur er gratis. Tjek ét af svarene i dokumentet, og skriv, om det stemmer.
+- Opgave, rollevariant salg: Vedhæft jeres prisliste. Hvad koster en bestemt ydelse, og hvor i prislisten står det? Spørg også, hvad der ikke er med i prisen. Tjek selv ét beløb i listen.
+- Opgave, rollevariant marketing: Vedhæft jeres tone- eller brandguide. Hvordan skriver I til kunder, og hvor i guiden står det? Spørg også, hvad I aldrig skriver. Find den passage, Claude henviser til, og tjek svaret.
+- Opgave, rollevariant økonomi: Vedhæft jeres regler for udlæg eller indkøb. Hvor stort et beløb må man godkende selv, og hvor i reglerne står det? Spørg også om frister. Sammenlign ét svar med teksten i reglerne.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Ingen. Brugeren vedhæfter sin egen fil i sin egen Claude.
 - Kriterier:
   1. id: vedhaeftet | beskrivelse: Vedhæfter en fil i samtalen.
   2. id: konkret | beskrivelse: Stiller mindst ét konkret spørgsmål til filen, ikke kun "opsummér".
   3. id: sted | beskrivelse: Beder Claude om at skrive, hvor i filen svaret står.
   4. id: tjekket | beskrivelse: Skriver i samtalen, at de har slået mindst ét svar efter i filen, og om det passede.
-- Hint 1: Hvad vil du gerne kunne slå efter bagefter? Spørg om det.
-- Hint 2: Skriv i dit spørgsmål: "Skriv, hvor i dokumentet det står." Åbn så filen, og find stedet.
+- Hint 1: Hvis en kollega lige havde læst dokumentet, hvad ville du så spørge om?
+- Hint 2: Slut dit spørgsmål med "og skriv, hvor i dokumentet det står". Åbn så filen, og slå stedet op.
 - Hint 3 (eksempel på god løsning): Fil: en standardkontrakt. Første besked: "Hvad koster en retur ifølge kontrakten? Skriv, hvilken paragraf det står i." Anden besked: "Hvornår er en retur gratis?" Tredje besked: "Jeg har slået § 7 op. 18 kr. pr. retur passer, og stk. 3 siger, at den er gratis, når fejlen er vores."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: Ingen fil vedhæftet. Én besked: "Hvad koster en retur normalt hos et logistikfirma?"
 
 ## Miwas afrunding
-Svaret og stedet, hvor det står. Den vane får du brug for i resten af forløbet. Næste gang fortæller du Claude, hvordan den skal svare dig, så du ikke skal sige det hver gang.
+I en kontrakt kan du følge en paragrafhenvisning. Svaret og stedet, hvor det står: Den vane får du brug for i resten af forløbet. Næste gang fortæller du Claude, hvordan den skal svare dig, så du ikke skal sige det hver gang.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Knappens navn "Upload eller tilføj filer" og genvejen ⌘U, filtyper og størrelsesgrænser (ikke nævnt), og hvad Claude læser dårligt.
@@ -399,14 +402,14 @@ Svaret og stedet, hvor det står. Den vane får du brug for i resten af forløbe
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, hvor tit forklarer du Claude, at du arbejder som {rolle}, og at du skriver til {modtagere}? Her skriver du det én gang, så Claude kan det i alle nye samtaler.
-- Fallback: Hvor tit forklarer du Claude, hvem du er, og hvordan du vil have svaret? Her skriver du det én gang, så Claude kan det i alle nye samtaler.
+- Med kontekst: Du arbejder som {rolle} og skriver ofte til {modtagere}. Hvor tit forklarer du Claude det, {fornavn}? Her skriver du det én gang, så Claude ved det fra begyndelsen i alle nye samtaler.
+- Fallback: Hvilken rettelse beder du Claude om igen og igen? Den er værd at gemme som en fast instruktion. Her skriver du det én gang, så Claude ved det fra begyndelsen i alle nye samtaler.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): Du kan skrive en kort tekst, som Claude læser, før den svarer i hver ny samtale. Den kaldes dine instruktioner.
 
-  Den er til at slippe for at forklare det samme hver gang: hvem du er, hvad du laver, og hvordan du vil have svarene. Feltet hedder Instruktioner og ligger under Indstillinger › Din Claude.
+  Så slipper du for at forklare det samme hver gang: hvem du er, hvad du laver, og hvordan du vil have svarene. Skriver du tit "Gør det kortere", så begynd der. Feltet hedder Instruktioner og ligger under Indstillinger › Din Claude.
 
   Fortæl to ting:
 
@@ -428,7 +431,7 @@ Svaret og stedet, hvor det står. Den vane får du brug for i resten af forløbe
   > Spørg, hvis du mangler noget vigtigt, før du skriver et langt svar.
   > Brug ikke udråbstegn.
 
-  Prøv dem af i en ny samtale. Lyder svaret, som du bad om? Ellers så ret en linje ad gangen.
+  Prøv dem af i en ny samtale med et spørgsmål, du kender godt. Lyder svaret, som du bad om? Ellers så ret en linje ad gangen.
 - Video, titel: Skriv det én gang
 - Video, længde: 1:05
 - Video, manuskript (videoen viser de samme trin som klik selv):
@@ -463,27 +466,27 @@ Svaret og stedet, hvor det står. Den vane får du brug for i resten af forløbe
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Skriv dine egne instruktioner. Du arbejder som {rolle} og skriver mest til {modtagere}. Fortæl Claude, hvem du er, og hvordan den skal svare. Højst ti linjer, og ingen navne eller kundeoplysninger.
-- Opgave, egen opgave (fallback): Skriv dine egne instruktioner. Fortæl Claude, hvad du arbejder med, hvem du typisk skriver til, og hvordan den skal svare. Højst ti linjer, og ingen navne eller kundeoplysninger.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Du er Kim Lund i kundeservice hos Nordlys Logistik. I øjeblikket bruger du meget tid på klagen fra Bølgegrøn Kaffe. Skriv Kims instruktioner. Husk, at de skal gælde alle samtaler, ikke kun klagen.
-- Opgave, rollevariant salg: Du arbejder i salg og skriver tilbud og opfølgninger til nye og faste kunder. Skriv dine instruktioner.
-- Opgave, rollevariant marketing: Du arbejder i marketing og skriver nyhedsbreve, opslag og tekster til hjemmesiden. Skriv dine instruktioner.
-- Opgave, rollevariant økonomi: Du arbejder i økonomi og skriver til leverandører, kolleger og ledelsen om fakturaer og budgetter. Skriv dine instruktioner.
+- Opgave, egen opgave (med pladsholdere): Skriv dine egne instruktioner til Claude. Du arbejder som {rolle} og skriver mest til {modtagere}. Fortæl, hvem du er, og hvordan Claude skal svare. Højst ti linjer, og ingen navne eller kundeoplysninger.
+- Opgave, egen opgave (fallback): Skriv dine egne instruktioner til Claude: hvem du er, hvem du typisk skriver til, og hvordan den skal svare. Højst ti linjer, og ingen navne eller kundeoplysninger.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Du er Kim Lund i kundeservice hos Nordlys Logistik. Skriv højst ti linjer om, hvordan Claude skal hjælpe dig med at svare erhvervskunder som Bølgegrøn Kaffe. Hold navne ude af selve instruktionerne. De skal gælde alle samtaler, ikke kun klagen.
+- Opgave, rollevariant salg: Du skriver tilbud til indkøbere og følger op på dem for Nordlys. Giv Claude dine faste instruktioner på højst ti linjer.
+- Opgave, rollevariant marketing: Du skriver nyhedsbreve og opslag til Nordlys' erhvervskunder. Hvad skal Claude vide om læserne og tonen? Brug højst ti linjer.
+- Opgave, rollevariant økonomi: Du er controller hos Nordlys og skriver kommentarer til ledelsens månedsrapport. Formulér dine faste instruktioner på højst ti linjer.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): intet
 - Kriterier:
-  1. id: hvem | beskrivelse: Siger, hvad brugeren arbejder med, eller hvem de skriver til.
-  2. id: hvordan | beskrivelse: Siger, hvordan Claude skal svare: sprog, længde, tone eller form.
+  1. id: hvem | beskrivelse: Siger, hvem brugeren er: rolle eller branche, eller hvem de skriver til.
+  2. id: hvordan | beskrivelse: Siger, hvordan Claude skal svare: mindst to af sprog, tone, længde og form.
   3. id: generelt | beskrivelse: Indeholder ikke navne, kundeoplysninger eller noget, der kun gælder én kunde eller opgave. | skal: ja
   4. id: kort | beskrivelse: Er højst ti linjer.
-- Hint 1: Forestil dig, at du skal forklare en ny kollega, hvem du er, og hvordan du helst vil have tingene. Hvad siger du først?
-- Hint 2: Skriv to dele: først hvem du er, så hvordan Claude skal svare. Tag alt ud, der handler om én bestemt kunde.
-- Hint 3 (eksempel på god løsning): "Jeg arbejder i kundeservice i et logistikfirma og skriver mest til erhvervskunder og kolleger på lageret. Svar på dansk. Skriv kort og konkret i du-form. Brug punktform, når der er mere end tre ting. Spørg, hvis du mangler noget vigtigt. Brug ikke udråbstegn."
+- Hint 1: Hvad forklarer du Claude igen og igen? Det er det, der skal stå.
+- Hint 2: Skriv én linje om, hvem du er, og tre om, hvordan svarene skal være. Lad kundenavnene blive ude.
+- Hint 3 (eksempel på god løsning): "Jeg arbejder i kundeservice i et logistikfirma og skriver mest til erhvervskunder. Svar på dansk. Skriv kort og venligt, uden fagord. Giv mig konklusionen først. Skriv, når du er i tvivl, i stedet for at gætte."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
-- Testeksempel, svag besvarelse: "Jeg hedder Kim Lund. Vi har en klage fra Bølgegrøn Kaffe om levering i uge 49. Svar godt."
+- Testeksempel, svag besvarelse: "Svar altid godt. Jeg hedder Kim Lund. Husk, at Bølgegrøn Kaffe er utilfredse med leveringen i uge 49."
 
 ## Miwas afrunding
-Nu ved Claude, hvem du er, og hvordan du vil have svarene. Næste gang ser du på det, Claude selv har skrevet ned om dig. Det er ikke altid rigtigt.
+Det var de oplysninger, du selv valgte at give Claude. Næste gang ser du, hvad den ellers har samlet op om dig undervejs. Det er ikke altid rigtigt.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Feltets navn og placering (Indstillinger › Din Claude › Instruktioner), om det gemmes automatisk, og om Free har feltet.
@@ -507,16 +510,21 @@ Nu ved Claude, hvem du er, og hvordan du vil have svarene. Næste gang ser du p�
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Husker du, da du skrev dine instruktioner i "Fortæl Claude, hvordan den skal svare"? Dem skrev du selv. {fornavn}, nu skal du se det, Claude selv har skrevet ned om dig, og rette det, der er forkert.
-- Fallback: Husker du, da du skrev dine instruktioner i "Fortæl Claude, hvordan den skal svare"? Dem skrev du selv. Nu skal du se det, Claude selv har skrevet ned om dig, og rette det, der er forkert.
+- Med kontekst: Du hjalp en kollega med et tilbud i går, {fornavn}. I dag lyder dine kundesvar pludselig som salgsmails. Hvor ville du lede efter forklaringen? I "Fortæl Claude, hvordan den skal svare" skrev du selv dine instruktioner. Nu ser du det, Claude selv har skrevet ned om dig.
+- Fallback: Du hjalp en kollega med et tilbud i går. I dag lyder dine kundesvar pludselig som salgsmails. Hvor ville du lede efter forklaringen? I "Fortæl Claude, hvordan den skal svare" skrev du selv dine instruktioner. Nu ser du det, Claude selv har skrevet ned om dig.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Claude noterer selv ting om dig og dit arbejde, mens I taler sammen. Det kaldes det, Claude husker.
+- Tekst eller opsummering (maks. 300 ord): Claude noterer selv ting om dig og dit arbejde, mens I taler sammen, fx hvad du arbejder med, og hvordan du helst vil have svar. Det kaldes det, Claude husker.
 
-  Det er til, at Claude kan bygge videre næste gang uden at få det hele forklaret igen. Forskellen fra dine instruktioner: Instruktionerne skriver du selv. Det, Claude husker, skriver den selv.
+  Det sparer dig for gentagelser. Men en enkelt samtale kan også give et skævt billede af dit arbejde.
 
-  Det kan gå galt. Nævner du en kollega i salg et par gange, kan Claude tro, at du selv arbejder i salg. Så bliver svarene skrevet til den forkerte.
+  Skeln mellem to slags oplysninger:
+
+  - **Dine instruktioner** har du selv skrevet.
+  - **Det, Claude husker,** har den selv samlet op.
+
+  Kim arbejder i kundeservice. Har Kim nævnt en kollega i salg et par gange, kan Claude tro, at Kim selv arbejder i salg. Står der "Arbejder i salg" på listen, forstår du, hvorfor svarene har skiftet tone.
 
   Fire ting, du kan gøre:
 
@@ -525,11 +533,11 @@ Nu ved Claude, hvem du er, og hvordan du vil have svarene. Næste gang ser du p�
   - **Slå det fra for én samtale.** Tryk på plusknappen, og slå Hukommelse fra, før du sender første besked. Så får du et svar, der ikke er farvet af det, Claude ved om dig.
   - **Slå det helt fra.** Under Hukommelse kan du slå "Generer hukommelse ud fra chats" fra.
 
-  Hvert projekt har sin egen hukommelse, som er adskilt fra resten. Det, Claude lærer i et kundeprojekt, bliver i projektet.
+  Hvert projekt har sin egen hukommelse, som er adskilt fra resten. Det, Claude lærer i et kundeprojekt, bliver i projektet. Tjek derfor også, hvilket projekt du arbejder i.
 
   På en arbejdskonto kan en administrator have slået funktionen fra. Så ser du den ikke.
 
-  Kig listen igennem en gang imellem. Det tager to minutter.
+  Kig listen igennem en gang imellem, fx en gang om måneden. Det tager to minutter.
 - Video, titel: Det, Claude husker
 - Video, længde: 1:04
 - Video, manuskript (videoen viser de samme trin som klik selv):
@@ -551,7 +559,7 @@ Nu ved Claude, hvem du er, og hvordan du vil have svarene. Næste gang ser du p�
 ## KLIK SELV
 - Skærme: en samtale, menuen under Kim Lund, Indstillinger › Konto, Indstillinger › Din Claude med afsnittet Hukommelse, en ny samtale med plusmenuen og punktet Hukommelse. Siden inde i "Claudes hukommelse" er ikke set og vises ikke. Brugeren åbner sin egen bagefter.
 - Hjælp: Støttet. Hint efter 2 fejlklik, ingen markering.
-- Miwas indledning: Se, hvad din egen Claude har noteret om dig, og slet det, der ikke passer.
+- Miwas indledning: Find stedet, hvor du ser, hvad Claude har noteret om dig, og start en samtale uden det. Bagefter sletter du det, der ikke passer, i din egen Claude.
 - Trin:
   1. instruktion: Åbn indstillingerne. | mål: Kim Lund → Indstillinger | kvittering: Du er i indstillingerne. | fejlklik: Plusknappen: Den hører til skrivefeltet. | hint: Efter 2 fejlklik, ingen markering: Indstillingerne ligger under dit navn nederst til venstre.
   2. instruktion: Find det sted, hvor det, Claude husker, ligger. | mål: Din Claude | kvittering: Her ligger afsnittet Hukommelse. | fejlklik: Privatliv: Det handler om træning. Funktioner: Det handler om værktøjer. | hint: Efter 2 fejlklik, ingen markering: Det ligger på fanen, der handler om Claude og dig.
@@ -563,7 +571,7 @@ Nu ved Claude, hvem du er, og hvordan du vil have svarene. Næste gang ser du p�
 - Klikbar version: `mindforward-video/src/klik/claude-1-6.ts`. Video: `out/klik/claude-1-6.mp4`. Trinnene inde i "Claudes hukommelse" er taget ud, fordi siden ikke er set.
 
 ## Miwas afrunding
-Nu bestemmer du, hvad Claude husker om dig. Næste gang ser du på, hvad der sker med dine samtaler, når de forlader skærmen.
+Du har lige valgt, hvad Claude skal huske om dig. Om dine samtaler må bruges til træning, er et andet spørgsmål. Det ser du på næste gang.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Navnene "Din Claude", "Claudes hukommelse", "Generer hukommelse ud fra chats", punktet Hukommelse i plusmenuen, hvordan man sletter én oplysning, om Free har funktionen, og hvad en administrator kan slå fra.
@@ -587,18 +595,18 @@ Nu bestemmer du, hvad Claude husker om dig. Næste gang ser du på, hvad der ske
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Husker du, at du slog hukommelsen fra for en enkelt samtale i "Bestem, hvad Claude husker"? {fornavn}, nu går vi et skridt videre: Hvad sker der med det, du skriver, når det har forladt skærmen? Denne gang klarer du klikkene uden hjælp.
-- Fallback: Husker du, at du slog hukommelsen fra for en enkelt samtale i "Bestem, hvad Claude husker"? Nu går vi et skridt videre: Hvad sker der med det, du skriver, når det har forladt skærmen? Denne gang klarer du klikkene uden hjælp.
+- Med kontekst: Du skal i gang med {opgave_1}, {fornavn}. Ved du, om din samtale må bruges til at træne Claude? I "Bestem, hvad Claude husker" valgte du, hvad Claude må huske om dig. Nu finder du den indstilling, der handler om træning. Denne gang klarer du klikkene uden hjælp.
+- Fallback: Ved du, om det, du skriver i en samtale, må bruges til at træne Claude? I "Bestem, hvad Claude husker" valgte du, hvad Claude må huske om dig. Nu finder du den indstilling, der handler om træning. Denne gang klarer du klikkene uden hjælp.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): En indstilling bestemmer, om dine samtaler må bruges til at gøre Claudes modeller bedre. Det kaldes træning.
+- Tekst eller opsummering (maks. 300 ord): Samtaler kan indgå i arbejdet med at gøre Claudes modeller bedre. Det kaldes træning. En indstilling bestemmer, om dine samtaler må bruges.
 
-  Den er til at holde dit arbejde for dig selv. Er den slået til, kan det, du skriver, blive brugt, når Anthropic træner nye modeller.
+  Er den slået til, kan det, du skriver, blive brugt, når Anthropic træner nye modeller. At slå den fra siger ikke i sig selv noget om, hvem der har adgang til samtalen, eller hvor længe den gemmes.
 
   To ting styrer det:
 
-  - **Indstillingen for træning.** På en privat konto bestemmer du selv. Gå til Indstillinger › Privatliv, og slå "Hjælp med at forbedre vores AI-modeller" fra. Tjek den, også selv om du aldrig har rørt den. På en arbejdskonto (Team og Enterprise) bestemmer virksomheden.
+  - **Indstillingen for træning.** Begynd med at tjekke, hvilken konto du bruger. På en privat konto bestemmer du selv. Gå til Indstillinger › Privatliv, og slå "Hjælp med at forbedre vores AI-modeller" fra. Tjek den, også selv om du aldrig har rørt den. På en arbejdskonto (Team og Enterprise) bestemmer virksomheden. Spørg it, hvis du er i tvivl.
   - **Inkognito-chat.** Start den med spøgelsesikonet. En inkognito-chat bliver ikke gemt i din liste over samtaler, bliver ikke husket og bliver ikke brugt til træning. Anthropic gemmer den i 30 dage som standard. Du kan ikke starte en inde i et projekt. På Team og Enterprise kommer inkognito-chats med, når virksomheden eksporterer sine data.
 
   Sådan vælger du:
@@ -607,7 +615,7 @@ Nu bestemmer du, hvad Claude husker om dig. Næste gang ser du på, hvad der ske
   - **Noget, der ikke skal ligge i din historik:** en inkognito-chat.
   - **Fortroligt materiale:** kun på arbejdskontoen, og kun hvis jeres regler tillader det.
 
-  Ingen af delene giver dig lov til at dele noget, du ikke må dele. De styrer, hvad Anthropic gør med teksten. Hvad du må sende, bestemmer jeres regler. Det står i Forstå AI-lektionerne om data og regler.
+  Ingen af delene giver dig lov til at dele noget, du ikke må dele. De styrer, hvad Anthropic gør med teksten. Hold CPR-numre, helbredsoplysninger og fortrolige kundedata ude, uanset hvad du har slået til og fra. Hvad du må sende, bestemmer jeres regler. Det står i Forstå AI-lektionerne om data og regler.
 - Video, titel: Hold dine data ude af træningen
 - Video, længde: 0:55
 - Video, manuskript (videoen viser de samme trin som klik selv):
@@ -636,12 +644,91 @@ Nu bestemmer du, hvad Claude husker om dig. Næste gang ser du på, hvad der ske
   4. instruktion: Sørg for, at dine samtaler ikke bruges til at forbedre modellerne. Er kontakten allerede slået fra, så lad den være. | mål: Kontakten "Hjælp med at forbedre vores AI-modeller" (fra) | kvittering: Slået fra. Dine nye samtaler bliver ikke brugt til træning. | fejlklik: En anden kontakt: Den styrer noget andet. Læs teksten ved kontakterne. | hint: ingen hints
   5. instruktion: Luk indstillingerne. | mål: Krydset øverst til højre | kvittering: Du er på startsiden. | fejlklik: – | hint: ingen hints
   6. instruktion: Start en samtale, der ikke bliver gemt i din historik. | mål: Spøgelsesikonet (inkognito) | kvittering: En inkognito-chat. Den bliver ikke gemt i listen, ikke husket og ikke brugt til træning. | fejlklik: Plusknappen → Hukommelse: Så bliver samtalen ikke husket, men den bliver stadig gemt i listen. | hint: ingen hints
-- Miwas afrunding: Træning er slået fra, og du ved, hvordan du starter en samtale, der ikke bliver gemt.
+- Miwas afrunding: Træning er slået fra, og du ved, hvordan du starter en samtale, der ikke bliver gemt. Husk at tjekke, hvad der gælder på din egen konto.
 - Klikbar version: `mindforward-video/src/klik/claude-1-7.ts`. Video: `out/klik/claude-1-7.mp4`.
 
 ## Miwas afrunding
-Nu har du sat Claude op til dig: dine instruktioner, det, Claude husker, og dine data. I næste modul bruger du de værktøjer, der gør Claude til mere end en chat. Først skal du se, hvordan du vælger mellem et hurtigt og et grundigt svar.
+Nu har du sat Claude op til dig: dine instruktioner, det, Claude husker, og dine data. Én ting mangler, før modulet er slut. Indtil nu har du givet Claude tekst og filer. Næste gang giver du den et billede: et foto af tavlen fra driftsmødet.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Kontaktens navn og placering, standarden på private konti, spøgelsesikonet, hvor længe inkognito-chats gemmes (30 dage), at de ikke kan startes i et projekt, og hvordan det fungerer på Team og Enterprise.
 - Kilde til fakta: UI-tjek 14. december 2026, linje 1.1.1 (optagelsen fra 12. december). Specifikationen, lektion 1.7 (prissiden og hjælpesiderne om inkognito-chats). Det gamle 1.4 i `kilde/claude-forloeb/`.
+
+---
+
+# Lektion 1.8: Brug et billede som input
+
+- id: claude-1-8
+- Modul: 1 · Forstå Claude
+- Niveau: 1
+- Læringsmål (én sætning): Du kan give Claude et foto eller et skærmbillede og få noget brugbart ud af det.
+- Måltype: Formulering
+- Hjælp: Støttet
+- Kæde: ingen
+- Rytme: Tekst → Tekstfelt → Quiz
+- Abonnement: Alle
+- Status: Udkast fra den redigerede udgave 20. december 2026. TJEK: knapnavne og menustier er ikke set i appen. TJEK: om et billede vedhæftes samme vej som en fil (plusknappen › "Upload eller tilføj filer"). TJEK: grænser for billeder (antal, størrelse, filtyper). TJEK: fotoet af tavlen fra Nordlys' driftsmøde i uge 40 findes ikke endnu og skal laves. Lektionen har hverken video eller klik selv.
+- Anslået tid: 8 min.
+- Opdateret: 21. december 2026
+
+## Miwas indledning
+- Med kontekst: I "Vedhæft en fil" bad du om stedet, hvor svaret står, {fornavn}. Men et foto har ingen paragraffer. Kig på billedet af tavlen fra driftsmødet. Et af tallene er næsten visket ud. Hvordan vil du sikre dig, at det bliver læst rigtigt?
+- Fallback: I "Vedhæft en fil" bad du om stedet, hvor svaret står. Men et foto har ingen paragraffer. Kig på billedet af tavlen fra driftsmødet. Et af tallene er næsten visket ud. Hvordan vil du sikre dig, at det bliver læst rigtigt?
+
+## SE
+- Type: tekst
+- Tekst eller opsummering (maks. 300 ord): Et foto af en tavle kan spare dig for at skrive alle mødenoterne ind. Claude kan også hjælpe med en håndskrevet seddel, en graf eller et skærmbillede. Du vedhæfter billedet med plusknappen i skrivefeltet, ligesom du vedhæfter en fil.
+
+  Tænk først på, hvad du vil sidde med bagefter.
+
+  Tre eksempler på, hvad du kan få ud af et billede:
+
+  - **Efter mødet.** Få beslutninger og opgaver fra tavlen samlet på en liste.
+  - **Ved en fejl på skærmen.** Få fejlmeddelelsen forklaret, og spørg, hvad du kan prøve først.
+  - **Når du læser en rapport.** Få tallene fra en graf stillet op i en tabel.
+
+  Prøv at sende to forskellige beskeder sammen med det samme foto:
+
+  - **Svagt:** "Hvad er det her?" Det giver typisk en beskrivelse af tavlen.
+  - **Godt:** "Lav en liste over beslutningerne. Skriv, hvem der har ansvaret, og sæt et spørgsmålstegn ved det, du ikke kan læse." Nu får du en liste, du kan arbejde videre med.
+
+  Sammenlign navne og tal med fotoet. Håndskrift og små tal læser Claude oftest forkert. Et utydeligt klokkeslæt skal afklares, før nogen indretter deres arbejdsdag efter det.
+
+  Kig også efter, hvad der ellers er kommet med på billedet:
+
+  - **Hold personer ude af billedet.** Vent, til kollegerne er gået væk fra tavlen.
+  - **Ingen legitimation.** Hverken pas, kørekort eller sundhedskort.
+  - **Ingen kundedata.** Luk kundelisten, før du tager et skærmbillede.
+
+  Hvad du må dele, står i Forstå AI-lektionerne om data og regler.
+- Video, titel: ingen
+- Video, længde: ingen
+- Video, manuskript: ingen
+
+## PRØV
+- Type: fri opgave
+- Opgave, egen opgave (med pladsholdere): Vælg et foto eller skærmbillede fra dit arbejde som {rolle}, fx af en tavle, en graf eller en fejlmeddelelse. Undgå personer og kundedata. Skriv beskeden til Claude, og fortæl, hvad du selv vil tjekke i svaret.
+- Opgave, egen opgave (fallback): Vælg et foto eller skærmbillede fra dit arbejde, fx af en tavle, en graf eller en fejlmeddelelse. Undgå personer og kundedata. Skriv beskeden til Claude, og fortæl, hvad du selv vil tjekke i svaret.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Brug fotoet af tavlen fra driftsmødet i uge 40. Skriv en besked, der giver dig et udkast til kollegerne. Hvad skal du selv tjekke, før du sender det videre?
+- Opgave, rollevariant salg: Brug et foto af en mødetavle med tre fiktive kunder og næste skridt for hver. Bed om en oversigt til salgsteamet. Hvad vil du kontrollere, inden du deler den?
+- Opgave, rollevariant marketing: Du har et skærmbillede af en graf over de seneste seks måneders besøg på hjemmesiden. Skriv beskeden til Claude, og skriv, hvad du selv tjekker.
+- Opgave, rollevariant økonomi: På en udskrift af månedens afvigelser står der håndskrevne noter. Skriv beskeden til Claude, og forklar, hvordan du vil kontrollere resultatet.
+- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Tavlefotoet fra uge 40 (skal laves ud fra `content/sandbox-world/files/moedereferat-driftsmoede-uge-40.md`). På tavlen står blandt andet, at cut-off flyttes til kl. 13 i uge 47–51, og at Ali undersøger ekstern lagerplads. Ét tal er svært at læse. Kan øvemiljøet ikke vise billeder, løses øvelsen som tekst: Brugeren skriver kun beskeden.
+- Kriterier:
+  1. id: resultat | beskrivelse: Siger, hvad der skal komme ud af billedet, ikke bare "hvad er det".
+  2. id: format | beskrivelse: Siger, hvilket format svaret skal have, fx liste eller tabel.
+  3. id: tjek | beskrivelse: Nævner, hvad brugeren selv tjekker, fx navne eller tal.
+  4. id: intet_personligt | beskrivelse: Billedet og beskeden indeholder ikke personer eller kundedata. | skal: ja
+- Hint 1: Hvad skal du bruge billedet til bagefter? Skriv det.
+- Hint 2: Bed om et format, og bed Claude markere det, den ikke kan læse.
+- Hint 3 (eksempel på god løsning): "Lav en liste over beslutningerne på tavlen. Skriv den ansvarlige ud for hver, og sæt et spørgsmålstegn ved det, du ikke kan læse. Jeg tjekker selv klokkeslættet for cut-off og ugenumrene."
+- Facit (kun lette typer): ikke relevant
+- Testeksempel, god besvarelse: som hint 3
+- Testeksempel, svag besvarelse: "Hvad står der på billedet?"
+
+## Miwas afrunding
+"Markér det, du er i tvivl om" er en besked, du får brug for igen. Nu kan du finde en samtale, tjekke kilden til et svar, læse et billede og vælge, hvad Claude skal huske. I næste modul, Funktioner, bruger du de værktøjer, der gør Claude til mere end en chat. Først skal du se, hvordan du vælger mellem et hurtigt og et grundigt svar.
+
+## Noter til vedligehold
+- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Grænser for antal og størrelse på billeder. Hvordan et billede vedhæftes (plusknappen).
+- Kilde til fakta: Den redigerede udgave af 20. december 2026 (dér lektion 1.5). Mødereferatet fra uge 40 i `content/sandbox-world/files/moedereferat-driftsmoede-uge-40.md`. Tavlefotoet skal laves. Ikke set i appen.

@@ -48,8 +48,8 @@ The quiz for each lesson is in `kilde-v2/quiz/chatgpt-modul-1.json`.
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Hi {fornavn}. My name is Miwa, and I'm with you all the way. First, three short questions, so the exercises are about your work as {rolle}. Then I'll show you around ChatGPT.
-- Fallback: Hi. My name is Miwa, and I'm with you all the way. First, three short questions, so the exercises are about your own work. Then I'll show you around ChatGPT.
+- Med kontekst: Hi {fornavn}. I'm with you all the way. First, three short questions, so the exercises are about your work as {rolle}. Then I'll show you around ChatGPT.
+- Fallback: Hi. I'm with you all the way. First, three short questions, so the exercises are about your own work. Then I'll show you around ChatGPT.
 
 ## Kontekstindsamling (kun denne lektion)
 Miwa asks the questions one at a time in the chat. Role, level, goal and time come from the onboarding and are not asked again.
