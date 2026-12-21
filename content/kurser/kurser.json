@@ -33,15 +33,15 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Hej {fornavn}. Før du bruger AI som {rolle}, skal du vide, hvad det er, der svarer dig. Det tager ti minutter og sparer dig for de fleste fejl.",
-                "fallback": "Før du bruger AI i dit arbejde, skal du vide, hvad det er, der svarer dig. Det tager ti minutter og sparer dig for de fleste fejl."
+                "withContext": "Hej {fornavn}. Du vil gerne have hjælp til at svare en kunde, og AI har et udkast klar på få sekunder. Men hvad er det egentlig, der svarer dig? Det skal du vide, før du bruger AI som {rolle}. Det tager ti minutter og sparer dig for de fleste fejl.",
+                "fallback": "Du vil gerne have hjælp til at svare en kunde, og AI har et udkast klar på få sekunder. Men hvad er det egentlig, der svarer dig? Det skal du vide, før du bruger AI i dit arbejde. Det tager ti minutter og sparer dig for de fleste fejl."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "video",
-                  "text": "En sprogmodel er det, der svarer dig i ChatGPT, Claude og Copilot. Den er trænet på enorme mængder tekst og skriver svaret ved at gætte det næste ord, ord for ord.\n\nDen er god til at skrive, omformulere og forklare almindelige ting. Den er ikke en database, så den er ikke til at slå fakta op i.\n\nDen skriver det, der lyder rigtigt. Derfor tager den fejl på fire måder:\n\n- **Den finder på.** Mangler den viden, fylder den hullet med noget, der lyder rigtigt: en pris, en paragraf eller et navn.\n- **Den regner forkert.** Den skriver tal, som den skriver ord. Selv simple regnestykker kan gå galt.\n- **Den har forældet viden.** Den er trænet frem til en bestemt dato og kender ikke jeres nye prisliste eller gårsdagens nyheder.\n- **Den lyder sikker.** Et forkert svar er skrevet lige så overbevisende som et rigtigt.\n\nStil det samme spørgsmål to gange, og du får to forskellige svar. Modellen vælger ord med lidt tilfældighed. Til idéer og tekst er det en fordel. Til tal og fakta er det et advarselstegn.\n\nDet hjælper meget, hvis modellen har noget at bygge på:\n\n- **Kun modellen.** God til at skrive, omformulere og forklare almindelige ting. Kender ikke jeres priser, kunder eller aftaler.\n- **Med nettet eller dine filer.** Kan bygge svaret på en kilde, du kan tjekke. Den kan stadig læse forkert, så du tjekker selv.",
+                  "text": "En sprogmodel er det, der svarer dig i ChatGPT, Claude og Copilot. Den er trænet på enorme mængder tekst og skriver svaret ved at gætte det næste ord, ord for ord.\n\nDen er god til at skrive, omformulere og forklare almindelige ting. Den er ikke en database, så den er ikke til at slå fakta op i.\n\nDen skriver det, der lyder rigtigt. Det er værd at huske, når en kunde spørger om en pris. Modellen tager nemlig fejl på fire måder:\n\n- **Den finder på.** Mangler den viden, fylder den hullet med noget, der lyder rigtigt: en pris, en paragraf eller et navn.\n- **Den regner forkert.** Den skriver tal, som den skriver ord. Selv simple regnestykker kan gå galt.\n- **Den har forældet viden.** Den er trænet frem til en bestemt dato og kender ikke jeres nye prisliste eller gårsdagens nyheder.\n- **Den lyder sikker.** Et forkert svar er skrevet lige så overbevisende som et rigtigt.\n\nStil det samme spørgsmål to gange, og du får to forskellige svar. Modellen vælger ord med lidt tilfældighed. Til idéer og tekst er det en fordel: To forskellige emnelinjer kan begge være gode. Til tal og fakta er det et advarselstegn.\n\nDet hjælper meget, hvis modellen har noget at bygge på:\n\n- **Kun modellen.** God til at skrive, omformulere og forklare almindelige ting. Kender ikke jeres priser, kunder eller aftaler.\n- **Med nettet eller dine filer.** Kan bygge svaret på en kilde, du kan tjekke. Den kan stadig læse forkert, så du tjekker selv.",
                   "video": {
                     "title": "Sådan gætter en sprogmodel",
                     "length": "1:40",
@@ -54,13 +54,13 @@
                   "label": "PRØV",
                   "type": "fri opgave",
                   "tasks": {
-                    "own": "Stil et spørgsmål om noget, du kender rigtig godt fra dit arbejde som {rolle}, fx noget om {opgave_1}. Stil præcis det samme spørgsmål én gang til. Skriv så til mig, hvad der ændrede sig mellem de to svar, og find én ting, der ikke passer. Skriv ikke navne eller fortrolige tal.",
-                    "ownFallback": "Stil et spørgsmål om noget, du kender rigtig godt fra dit arbejde. Stil præcis det samme spørgsmål én gang til. Skriv så til mig, hvad der ændrede sig mellem de to svar, og find én ting, der ikke passer. Skriv ikke navne eller fortrolige tal.",
-                    "example": "Du er Kim Lund hos Nordlys Logistik. Spørg, hvad det koster at have en palle stående på lager i en uge hos Nordlys. Stil spørgsmålet én gang til. Skriv, hvad der ændrede sig, og hvad svaret ikke kan vide.",
+                    "own": "Vælg et spørgsmål om noget, du kender rigtig godt fra dit arbejde som {rolle}, fx om {opgave_1}. Stil det ordret to gange uden navne og fortrolige tal. Er svarene ens, så prøv med et nyt spørgsmål to gange. Skriv så til mig, hvad der ændrede sig mellem de to svar, og find én ting, der er forkert, forældet eller umulig at vide ud fra din besked.",
+                    "ownFallback": "Vælg et spørgsmål om dit arbejde, som du selv kender svaret på. Stil det ordret to gange uden navne og fortrolige tal. Er svarene ens, så prøv med et nyt spørgsmål to gange. Skriv så til mig, hvad der ændrede sig mellem de to svar, og find én ting, der er forkert, forældet eller umulig at vide ud fra din besked.",
+                    "example": "Du er Kim Lund, kunde- og salgskoordinator hos Nordlys Logistik. En kunde spørger, hvad det koster at have en palle stående på lager i en uge. Stil AI præcis det samme spørgsmål om Nordlys' pris to gange uden at give den prislisten. Skriv, hvad der ændrede sig, og hvad svaret ikke kan vide.",
                     "roles": {
-                      "salg": "Spørg, hvad Nordlys Logistik plejer at give i rabat til nye kunder. Stil spørgsmålet én gang til. Skriv, hvad der ændrede sig, og hvad svaret ikke kan vide.",
-                      "marketing": "Bed om en emnelinje til Nordlys' nyhedsbrev om julesæsonen. Bed om den én gang til. Skriv, hvad der ændrede sig, og om det er et problem her.",
-                      "oekonomi": "Spørg, hvad Nordlys Logistik omsatte for i tredje kvartal. Stil spørgsmålet én gang til. Skriv, hvad der ændrede sig, og hvad svaret ikke kan vide."
+                      "salg": "Spørg AI, hvilken rabat Nordlys Logistik plejer at give nye kunder. Gentag spørgsmålet ordret. Skriv, hvad der ændrede sig i svarene, og hvad AI ikke kan vide.",
+                      "marketing": "Bed AI foreslå en emnelinje til Nordlys' nyhedsbrev om julesæsonen og nævne den sidste frist for at bestille. Giv ingen dato. Gentag din besked ordret. Skriv, hvad der ændrede sig i de to forslag, hvor det er et problem, og hvor det ikke er.",
+                      "oekonomi": "Spørg AI, hvad Nordlys Logistik omsatte for i tredje kvartal. Gentag spørgsmålet ordret. Skriv, hvad der ændrede sig i svarene, og hvad AI ikke kan vide."
                     }
                   },
                   "material": null,
@@ -87,15 +87,15 @@
                     }
                   ],
                   "hints": [
-                    "Vælg noget, hvor du selv kender det rigtige svar. Ellers kan du ikke se fejlene.",
-                    "Se efter tal, navne og datoer i de to svar. Er de ens? Og hvor skulle modellen vide dem fra?",
-                    "\"Hvad koster det at have en palle stående på lager i en uge hos Nordlys Logistik?\" To gange. Derefter: \"Første svar sagde 25–40 kr., andet svar sagde omkring 30 kr. Ingen af dem er vores pris. Modellen kender ikke vores prisliste, så den gætter på et tal, der lyder rimeligt.\""
+                    "Vælg noget, hvor du selv kender det rigtige svar. Ellers kan du ikke se fejlene. Er de to svar ens, så prøv igen med et andet spørgsmål.",
+                    "Kig efter tal, navne og datoer i de to svar. Er de ens? Og hvor skulle AI have oplysningerne fra?",
+                    "Jeg spurgte to gange: \"Hvad koster det at have en palle stående på lager i en uge hos Nordlys Logistik?\" Første svar gav et spænd fra 25 til 40 kr. Det andet lød på omkring 30 kr. Ingen af svarene viser, hvad Nordlys faktisk tager. Jeg har jo ikke givet AI prislisten, så den gætter på et tal, der lyder rimeligt."
                   ],
                   "facit": null,
                   "help": "vist"
                 }
               ],
-              "outro": "Nu ved du, hvorfor et svar kan lyde rigtigt og alligevel være forkert. Næste gang finder du de opgaver, hvor det ikke gør noget.",
+              "outro": "To forskellige emnelinjer kan begge være gode. To forskellige priser for præcis den samme ydelse får dig nok til at standse op. Nu ved du hvorfor. Næste gang finder du de opgaver, hvor forskellen ikke gør noget.",
               "quiz": [
                 {
                   "question": "AI skriver en pris i et tilbud, som du ikke selv har givet den. Hvad er den mest sandsynlige forklaring?",
@@ -148,15 +148,15 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Du skrev, at du bruger meget tid på {opgave_1}, {opgave_2} og {opgave_3}. Nogle af dem er oplagte til AI, andre er ikke. Her får du tre spørgsmål, der afgør det.",
-                "fallback": "Nogle af dine opgaver er oplagte til AI, andre er ikke. Her får du tre spørgsmål, der afgør det."
+                "withContext": "Du nævnte {opgave_1}, {opgave_2} og {opgave_3}. Hvis du fik en ekstra hånd i morgen tidlig, hvad ville du så give videre først? Nogle af opgaverne er oplagte til AI, andre er ikke. Her får du tre spørgsmål, der afgør det.",
+                "fallback": "Tænk på de tre opgaver, du bruger mest tid på. Hvis du fik en ekstra hånd i morgen tidlig, hvad ville du så give videre først? Nogle af opgaverne er oplagte til AI, andre er ikke. Her får du tre spørgsmål, der afgør det."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "video",
-                  "text": "At vælge opgaven er det første, du gør, før du bruger AI. Det handler om at finde ud af, hvor meget af arbejdet AI skal lave, og hvor meget du selv skal lave.\n\nDet er til at bruge AI dér, hvor den sparer dig tid, og lade være dér, hvor en fejl bliver dyr. AI er nemlig ikke lige god til alt.\n\nStil tre spørgsmål, før du giver en opgave videre:\n\n- **Kan du tjekke svaret?** Et udkast til en mail kan du læse igennem på et minut. En juridisk vurdering kan du ikke tjekke, hvis du ikke selv er jurist.\n- **Hvad koster en fejl?** En kedelig emnelinje koster ingenting. Et forkert beløb i et tilbud koster penge og tillid.\n- **Har AI det, opgaven kræver?** Den kan skrive om logistik generelt. Den kender ikke jeres kunde, medmindre du fortæller den om kunden.\n\nSvarene giver tre slags opgaver:\n\n- **AI laver udkastet, du retter.** Mails, referater, opsummeringer, idéer, første udkast til næsten alt.\n- **I løser den sammen.** Analyser, planer og svære svar. Du kommer med viden og dømmekraft, AI med struktur og fart.\n- **Du løser den selv.** Beslutninger om mennesker, løfter til kunder og alt, hvor du ikke kan se, om svaret er rigtigt.\n\nEn tommelfingerregel: Jo sværere svaret er at tjekke, og jo dyrere en fejl er, jo mere af arbejdet skal du selv lave.",
+                  "text": "At vælge opgaven er det første, du gør, før du bruger AI. Det handler om at finde ud af, hvor meget af arbejdet AI skal lave, og hvor meget du selv skal lave.\n\nDet er til at bruge AI dér, hvor den sparer dig tid, og lade være dér, hvor en fejl bliver dyr. AI er nemlig ikke lige god til alt.\n\nStil tre spørgsmål, før du giver en opgave videre:\n\n- **Kan du tjekke svaret?** Et udkast til en mail kan du læse igennem på et minut. En juridisk vurdering kan du ikke tjekke, hvis du ikke selv er jurist.\n- **Hvad koster en fejl?** En kedelig emnelinje koster ingenting. Et forkert beløb i et tilbud koster penge og tillid.\n- **Har AI det, opgaven kræver?** Den kan skrive om logistik generelt. Den kender ikke jeres kunde, medmindre du fortæller den om kunden.\n\nSvarene giver tre slags opgaver:\n\n- **AI laver udkastet, du retter.** Mails, referater, opsummeringer, idéer, første udkast til næsten alt.\n- **I løser den sammen.** Analyser, planer og svære svar. Du kommer med viden og dømmekraft, AI med struktur og fart.\n- **Du løser den selv.** Beslutninger om mennesker, løfter til kunder og alt, hvor du ikke kan se, om svaret er rigtigt.\n\nEn tommelfingerregel: Jo sværere svaret er at tjekke, og jo dyrere en fejl er, jo mere af arbejdet skal du selv lave.\n\nEr du i tvivl, så gør opgaven mindre. Kim Lund hos Nordlys Logistik kan sagtens tjekke en oversigt over kundens spørgsmål, selv om en kollega skal vurdere kontrakten.",
                   "video": {
                     "title": "Tre spørgsmål, før AI får opgaven",
                     "length": "1:30",
@@ -169,13 +169,13 @@
                   "label": "PRØV",
                   "type": "vælg den bedste",
                   "tasks": {
-                    "own": "Her er tre opgaver fra en arbejdsuge. Vælg den, AI skal have først, og skriv én sætning om hvorfor. Skriv så, hvilken af dine egne opgaver, {opgave_1}, {opgave_2} eller {opgave_3}, der ligner den mest.",
-                    "ownFallback": "Her er tre opgaver fra en arbejdsuge. Vælg den, AI skal have først, og skriv én sætning om hvorfor. Skriv så én opgave fra din egen uge, der ligner den.",
-                    "example": "Her er tre opgaver fra Kim Lunds uge hos Nordlys Logistik. Vælg den, AI skal have først, og skriv én sætning om hvorfor.",
+                    "own": "Her er tre opgaver fra en arbejdsuge. Hvilken ville du give AI først? Begrund dit valg i én sætning. Skriv så, hvilken af dine egne opgaver, {opgave_1}, {opgave_2} eller {opgave_3}, der minder mest om den.",
+                    "ownFallback": "Her er tre opgaver fra en arbejdsuge. Hvilken ville du give AI først? Begrund dit valg i én sætning, og nævn en lignende opgave fra din egen arbejdsuge.",
+                    "example": "Du er Kim Lund hos Nordlys Logistik. Bølgegrøn Kaffe har klaget over tre forsinkede leverancer, og her er tre opgaver fra sagen. Hvilken ville du give AI først? Begrund dit valg i én sætning.",
                     "roles": {
-                      "salg": "Samme materiale. Opgaverne handler allerede om salg og kundekontakt.",
-                      "marketing": "A: Skriv ti forslag til emnelinjer til nyhedsbrevet. B: Afgør, om et kundecitat må bruges i en annonce. C: Beslut, hvilken af to kampagner der skal have hele budgettet.",
-                      "oekonomi": "A: Skriv en forklaring i almindeligt sprog på en afvigelse, du selv har regnet ud. B: Afgør, om en udgift er fradragsberettiget. C: Godkend en kreditnota til en kunde."
+                      "salg": "Samme materiale. Det er tre opgaver med den samme kunde, så de handler allerede om salg og kundekontakt. Vælg den, du først vil give AI, og begrund dit valg i én sætning.",
+                      "marketing": "A: Skriv ti forslag til emnelinjer til nyhedsbrevet. B: Afgør, om et kundecitat må bruges i en annonce. C: Beslut, hvilken af to kampagner der skal have hele budgettet. Vælg A, B eller C, og begrund dit valg i én sætning.",
+                      "oekonomi": "A: Skriv en forklaring i almindeligt sprog på en afvigelse, du selv har regnet ud. B: Afgør, om en udgift er fradragsberettiget. C: Godkend en kreditnota til en kunde. Vælg A, B eller C, og begrund dit valg i én sætning."
                     }
                   },
                   "material": null,
@@ -215,15 +215,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvilken af de tre kan du selv læse igennem og rette på et par minutter?",
-                    "To af opgaverne er en beslutning eller en vurdering, du ikke kan tjekke i et udkast. Den tredje er et udkast.",
+                    "Hvilken af de tre opgaver kan du selv læse igennem og rette, før resultatet bliver brugt?",
+                    "Skeln mellem at skrive et udkast og at træffe en beslutning. To af opgaverne er en beslutning eller en vurdering, du ikke kan tjekke i et udkast. Den tredje er et udkast.",
                     "\"A. Jeg giver selv fakta, og jeg kan læse udkastet igennem, før det sendes. B er en beslutning om penge, og C kan jeg ikke tjekke selv. Hos mig ligner det mest at svare på spørgsmål om leveringstider.\""
                   ],
                   "facit": "A. B er en beslutning, et menneske skal træffe. C kræver en jurist. I rollevarianterne er det også A.",
                   "help": "vist"
                 }
               ],
-              "outro": "Godt valgt. Næste gang ser du, hvilket værktøj der passer til dig og din arbejdsplads.",
+              "outro": "Du har valgt, hvad du vil bede om hjælp til. Inden du kopierer en mail ind i en chat, er der én ting mere at finde ud af: Hvilken konto er du logget ind på? Næste gang ser du, hvilket værktøj der passer til dig og din arbejdsplads.",
               "quiz": [
                 {
                   "question": "Hvilken opgave egner sig bedst til, at AI laver udkastet, og du retter?",
@@ -276,15 +276,15 @@
               "optional": false,
               "tjek": 2,
               "intro": {
-                "withContext": "ChatGPT, Claude eller Copilot, {fornavn}? De fleste spørger, hvilken der er bedst. Det rigtige spørgsmål er, hvilken du må bruge, og hvor dine filer ligger.",
-                "fallback": "ChatGPT, Claude eller Copilot? De fleste spørger, hvilken der er bedst. Det rigtige spørgsmål er, hvilken du må bruge, og hvor dine filer ligger."
+                "withContext": "Du har valgt en opgave, {fornavn}. På telefonen ligger en app, du kender godt. På arbejdet har du adgang til et andet værktøj. Hvilket åbner du, når det gælder en kundemail? De fleste spørger, om ChatGPT, Claude eller Copilot er bedst. Det rigtige spørgsmål er, hvilken du må bruge, og hvor dine filer ligger.",
+                "fallback": "Du har valgt en opgave. På telefonen ligger en app, du kender godt. På arbejdet har du adgang til et andet værktøj. Hvilket åbner du, når det gælder en kundemail? De fleste spørger, om ChatGPT, Claude eller Copilot er bedst. Det rigtige spørgsmål er, hvilken du må bruge, og hvor dine filer ligger."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "video",
-                  "text": "ChatGPT, Claude og Copilot er tre AI-værktøjer, der bygger på hver sin sprogmodel. De kan stort set det samme: skrive, opsummere, analysere filer, søge på nettet og løse opgaver i flere trin.\n\nAt vælge værktøj handler om, hvad du må bruge til dit arbejde, og hvor det passer ind i din dag. Forskellen i kvalitet skifter fra måned til måned, så vælg ikke efter, hvem der er bedst i dag.\n\nTjek tre ting:\n\n- **Hvad har jeres virksomhed godkendt?** Det er det vigtigste. Arbejdsdata hører kun hjemme i det værktøj, virksomheden har en aftale om. Står det ikke i jeres AI-politik, så spørg din leder eller IT.\n- **Hvor ligger dine filer og mails?** Arbejder I i Word, Excel, Outlook og Teams, sidder Copilot allerede dér. ChatGPT og Claude kan forbindes til mail, kalender og filer, men det skal sættes op.\n- **Hvad skal du mest bruge det til?** Det meste kan alle tre. Se i hvert værktøjs forløb, hvad det er særlig godt til.\n\nEn privat konto er ikke en arbejdskonto. Med en privat konto gælder dine egne indstillinger, og virksomheden har ingen aftale med leverandøren om jeres data. Med en arbejdskonto har virksomheden aftalen, og IT bestemmer indstillingerne. Kundedata og fortrolige tal hører kun hjemme på arbejdskontoen.\n\nHar I ikke valgt et værktøj endnu, så start med det, der ligger tættest på det, I bruger i forvejen.",
+                  "text": "ChatGPT, Claude og Copilot er tre AI-værktøjer, der bygger på hver sin sprogmodel. De kan stort set det samme: skrive, opsummere, analysere filer, søge på nettet og løse opgaver i flere trin.\n\nAt vælge værktøj handler om, hvad du må bruge til dit arbejde, og hvor det passer ind i din dag. Forskellen i kvalitet skifter fra måned til måned, så vælg ikke efter, hvem der er bedst i dag.\n\nTjek tre ting:\n\n- **Hvad har jeres virksomhed godkendt?** Det er det vigtigste. Arbejdsdata hører kun hjemme i det værktøj, virksomheden har en aftale om. Står det ikke i jeres AI-politik, så spørg din leder eller IT. Det er lettere at få et klart svar på \"Må jeg bruge det til en klage som denne?\" end på \"Må jeg bruge AI?\"\n- **Hvor ligger dine filer og mails?** Arbejder I i Word, Excel, Outlook og Teams, sidder Copilot allerede dér. ChatGPT og Claude kan forbindes til mail, kalender og filer, men det skal sættes op.\n- **Hvad skal du mest bruge det til?** Det meste kan alle tre. Se i hvert værktøjs forløb, hvad det er særlig godt til.\n\nEn privat konto er ikke en arbejdskonto. Med en privat konto gælder dine egne indstillinger, og virksomheden har ingen aftale med leverandøren om jeres data. Med en arbejdskonto har virksomheden aftalen, og IT bestemmer indstillingerne. Kundedata og fortrolige tal hører kun hjemme på arbejdskontoen.\n\nHar I ikke valgt et værktøj endnu, så start med det, der ligger tættest på det, I bruger i forvejen.",
                   "video": {
                     "title": "Det rigtige spørgsmål er ikke, hvilken der er bedst",
                     "length": "1:30",
@@ -297,13 +297,13 @@
                   "label": "PRØV",
                   "type": "vælg den bedste",
                   "tasks": {
-                    "own": "Tre kolleger skal vælge værktøj. Vælg den, der griber det rigtigt an, og skriv én sætning om hvorfor. Skriv så, hvilket værktøj din egen arbejdsplads har godkendt, eller hvem du vil spørge.",
-                    "ownFallback": "Tre kolleger skal vælge værktøj. Vælg den, der griber det rigtigt an, og skriv én sætning om hvorfor. Skriv så, hvilket værktøj din egen arbejdsplads har godkendt, eller hvem du vil spørge.",
-                    "example": "Tre kolleger hos Nordlys Logistik skal vælge værktøj til at svare kunder som Bølgegrøn Kaffe. Vælg den, der griber det rigtigt an, og skriv én sætning om hvorfor.",
+                    "own": "Tre kolleger skal vælge et AI-værktøj. Hvem griber det rigtigt an? Begrund dit valg i én sætning, og fortæl, hvilket værktøj din egen arbejdsplads har godkendt, eller hvem du vil spørge.",
+                    "ownFallback": "Tre kolleger skal vælge et AI-værktøj. Hvem griber det rigtigt an? Begrund dit valg i én sætning, og fortæl, hvilket værktøj din egen arbejdsplads har godkendt, eller hvem du vil spørge.",
+                    "example": "Tre kolleger hos Nordlys Logistik skal vælge et AI-værktøj til at svare kunder som Bølgegrøn Kaffe. Hvem griber det rigtigt an? Begrund dit valg i én sætning.",
                     "roles": {
-                      "salg": "Samme materiale. Tænk på, at opgaven er at forberede kundemøder ud fra CRM-noter.",
-                      "marketing": "Samme materiale. Tænk på, at opgaven er at skrive opslag ud fra virksomhedens toneguide.",
-                      "oekonomi": "Samme materiale. Tænk på, at opgaven er at analysere budgettet."
+                      "salg": "Samme materiale. Forestil dig, at kollegerne skal forberede kundemøder ud fra CRM-noter.",
+                      "marketing": "Samme materiale. Forestil dig, at kollegerne skal skrive opslag ud fra virksomhedens toneguide.",
+                      "oekonomi": "Samme materiale. Forestil dig, at kollegerne skal analysere budgettet."
                     }
                   },
                   "material": null,
@@ -343,15 +343,15 @@
                     }
                   ],
                   "hints": [
-                    "To af de tre bruger en privat konto til arbejdsdata.",
-                    "Hvem begynder med at finde ud af, hvad de må?",
+                    "Læg mærke til, hvem der vil bruge arbejdsdata på en privat konto. Det gør to af de tre.",
+                    "Hvem undersøger først, hvad arbejdspladsen faktisk har godkendt?",
                     "\"B. Hun bruger det værktøj, virksomheden har godkendt, på arbejdskontoen og der, hvor filerne ligger. Hos os er det ChatGPT, vi har fået. Jeg spørger min leder, om det gælder kundedata.\""
                   ],
                   "facit": "B. A og C bruger private konti til arbejdsdata. At slette samtalen eller betale selv ændrer ikke på det.",
                   "help": "vist"
                 }
               ],
-              "outro": "Så ved du, hvor du skal starte. I næste modul skriver du din første gode prompt.",
+              "outro": "Nu ved du, hvor du kan begynde, og hvem du kan spørge, hvis du er i tvivl. Til den første besked behøver du kun en opgave, du kender godt. I næste modul skriver du din første gode prompt.",
               "quiz": [
                 {
                   "question": "Du skal vælge AI-værktøj til dit arbejde. Hvad tjekker du først?",
@@ -412,15 +412,15 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Hej {fornavn}. I dag skriver du en prompt til en opgave, du har som {rolle}, først som du plejer og så med fem ting mere. Det tager ti minutter, og prompten bruger du igen i de næste to lektioner.",
-                "fallback": "I dag skriver du en prompt til en opgave fra dit arbejde, først som du plejer og så med fem ting mere. Det tager ti minutter, og prompten bruger du igen i de næste to lektioner."
+                "withContext": "Hej {fornavn}. Forestil dig, at jeg lige har trukket en stol hen til dit bord. Hvilken opgave fra dit arbejde som {rolle} skal vi kigge på? I dag skriver du en prompt til den, først som du plejer og så med fem ting mere. Det tager ti minutter, og prompten bruger du igen i de næste to lektioner.",
+                "fallback": "Forestil dig, at jeg lige har trukket en stol hen til dit bord. Hvilken opgave fra dit arbejde skal vi kigge på? I dag skriver du en prompt til den, først som du plejer og så med fem ting mere. Det tager ti minutter, og prompten bruger du igen i de næste to lektioner."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "video",
-                  "text": "En prompt er den besked, du skriver til AI. Den er alt, AI ved om din opgave.\n\nEn god prompt er til at få et svar, du kan bruge første gang. Så slipper du for at rette i et svar, der kunne være skrevet til hvem som helst.\n\nFortæl fem ting:\n\n- **Opgaven.** Hvad skal den lave? \"Skriv et udkast til et svar på en klage.\"\n- **Konteksten.** Hvad er der sket? \"Vores fragtpartner er en dag forsinket. Næste levering kommer fredag kl. 7–10.\"\n- **Modtageren.** Hvem læser det, og hvordan skal det lyde? \"En indkøbschef, der er sur. Rolig og venlig tone, du-form.\"\n- **Formatet.** Hvordan skal svaret se ud? \"En mail på højst 120 ord.\"\n- **Grænserne.** Hvad må den ikke? \"Lov ikke kompensation.\"\n\nDu behøver ikke alle fem hver gang. Men mangler svaret noget, er det næsten altid, fordi én af de fem manglede i prompten.\n\nBruger du Copilot, kender du måske Microsofts fire led: mål, kontekst, kilde og forventning. Det er den samme tanke med andre ord. \"Kilde\" er den fil eller mail, svaret skal bygge på, og den hører til under konteksten.\n\nSkriv prompten som til en dygtig vikar på første dag: Personen kan sit fag, men kender hverken jer eller kunden.",
+                  "text": "En prompt er den besked, du skriver til AI. Den er alt, AI ved om din opgave.\n\nEn god prompt er til at få et svar, du kan bruge første gang. Så slipper du for at rette i et svar, der kunne være skrevet til hvem som helst.\n\nFortæl fem ting:\n\n- **Opgaven.** Hvad skal den lave? \"Skriv et udkast til et svar på en klage.\"\n- **Konteksten.** Hvad er der sket? \"Vores fragtpartner er en dag forsinket. Næste levering kommer fredag kl. 7–10.\"\n- **Modtageren.** Hvem læser det, og hvordan skal det lyde? \"En indkøbschef, der er sur. Rolig og venlig tone, du-form.\"\n- **Formatet.** Hvordan skal svaret se ud? \"En mail på højst 120 ord.\"\n- **Grænserne.** Hvad må den ikke? \"Lov ikke kompensation.\"\n\nDu behøver ikke alle fem hver gang. Men mangler svaret noget, er det næsten altid, fordi én af de fem manglede i prompten.\n\nBruger du Copilot, kender du måske Microsofts fire led: mål, kontekst, kilde og forventning. Det er den samme tanke med andre ord. \"Kilde\" er den fil eller mail, svaret skal bygge på, og den hører til under konteksten.\n\nSkriv prompten som til en dygtig vikar på første dag: Personen kan sit fag, men kender hverken jer eller kunden. Og tænk på kunden: Hvad har du mest brug for at få at vide, når du står med et tomt lager og venter på en levering?",
                   "video": {
                     "title": "Fem ting, en god prompt fortæller",
                     "length": "1:50",
@@ -433,13 +433,13 @@
                   "label": "PRØV",
                   "type": "fri opgave",
                   "tasks": {
-                    "own": "Du bruger tid på {opgave_1}. Bed AI om hjælp til én af dem, præcis som du ville gøre i dag. Én kort besked er nok. Skriv så prompten om, så den har de fem ting med. Du skriver til {modtagere}, så sig det. Sammenlign de to svar, og skriv én sætning til mig om forskellen. Skriv ikke navne eller fortrolige tal.",
-                    "ownFallback": "Vælg en opgave, du skal løse i denne uge, og bed AI om hjælp, præcis som du ville gøre i dag. Én kort besked er nok. Skriv så prompten om, så den har de fem ting med. Sammenlign de to svar, og skriv én sætning til mig om forskellen. Skriv ikke navne eller fortrolige tal.",
-                    "example": "Du er Kim Lund hos Nordlys Logistik. Bølgegrøn Kaffe har klaget over tre forsinkede leverancer. Bed AI om hjælp til at svare, som du ville gøre i dag. Skriv så prompten om med de fem ting. Du ved: Fragtpartneren er en dag forsinket, næste levering kommer fredag kl. 7–10, og du må ikke love kompensation. Sammenlign de to svar.",
+                    "own": "Tænk på {opgave_1}. Bed AI om hjælp, præcis som du plejer. Én kort besked er nok, og det første svar må gerne ramme lidt ved siden af. Skriv så prompten om, så den har de fem ting med. Husk at fortælle AI, at du skriver til {modtagere}. Sammenlign de to svar, og fortæl mig i én sætning, hvilken forskel det gjorde. Undlad navne, personoplysninger og fortrolige tal.",
+                    "ownFallback": "Vælg en opgave, du skal løse i denne uge, og bed AI om hjælp, præcis som du plejer. Én kort besked er nok, og det første svar må gerne ramme lidt ved siden af. Skriv så prompten om, så den har de fem ting med. Sammenlign de to svar, og fortæl mig i én sætning, hvilken forskel det gjorde. Undlad navne, personoplysninger og fortrolige tal.",
+                    "example": "Du er Kim Lund hos Nordlys Logistik. Bølgegrøn Kaffe har klaget over tre forsinkede leverancer. Bed AI hjælpe dig med et svar til kunden, som du plejer. Skriv så din besked om med de fem ting. Du svarer en utilfreds indkøbschef. Fragtpartneren er en dag forsinket, næste levering kommer fredag kl. 7–10, og du må ikke love kompensation. Sammenlign de to svar. Hvad får kunden nu at vide?",
                     "roles": {
-                      "salg": "Du skal skrive til Fjordlys Møbler, som er utilfredse med returgebyrerne. Bed AI om hjælp, som du ville gøre i dag. Skriv så prompten om med de fem ting. Du ved: 34 returer i september, 8 skyldes transportskader, der er møde i morgen kl. 14, og du må ikke love, at gebyret frafaldes. Sammenlign de to svar.",
-                      "marketing": "Du skal skrive et LinkedIn-opslag om, at Nordlys har travlt op til jul. Bed AI om hjælp, som du ville gøre i dag. Skriv så prompten om med de fem ting. Du ved: Sidste frist for ordrer flyttes til kl. 13 i uge 47–51, opslaget skal følge toneguiden, og det må ikke love levering til jul. Sammenlign de to svar.",
-                      "oekonomi": "Du skal forklare direktøren, hvorfor omsætningen ligger over budget. Bed AI om hjælp, som du ville gøre i dag. Skriv så prompten om med de fem ting. Du ved: Posten 'Omsætning lager' ender på 17,93 mio. kr. mod et budget på 17,5 mio. kr., fjerde kvartal er en prognose, og direktøren vil have højst 100 ord. Sammenlign de to svar."
+                      "salg": "Fjordlys Møbler er utilfredse med returgebyrerne. Bed AI hjælpe dig med et svar, som du plejer. Skriv så prompten om med de fem ting. Du ved: Fjordlys havde 34 returer i september, 8 skyldtes transportskader, og I mødes i morgen kl. 14. Bed om en kort, venlig mail, der ikke lover, at gebyret frafaldes. Sammenlign de to svar.",
+                      "marketing": "Julen nærmer sig, og du skal skrive et LinkedIn-opslag om den travle tid hos Nordlys. Bed AI om hjælp, som du plejer. Skriv så prompten om med de fem ting. Du ved: Sidste frist for ordrer flyttes til kl. 13 i uge 47–51, opslaget skal følge toneguiden, og det må ikke love levering til jul. Sammenlign de to svar.",
+                      "oekonomi": "Omsætningen ligger over budget, og direktøren vil vide, hvad tallene viser. Bed AI hjælpe med en forklaring, som du plejer. Skriv så prompten om med de fem ting. Du ved: Posten 'Omsætning lager' ender på 17,93 mio. kr. mod et budget på 17,5 mio. kr., fjerde kvartal er en prognose, og direktøren vil have højst 100 ord. Bed AI lade være med at gætte på årsagen til forskellen. Sammenlign de to svar."
                     }
                   },
                   "material": null,
@@ -472,15 +472,15 @@
                     }
                   ],
                   "hints": [
-                    "Gå de fem igennem én ad gangen. Hvilken manglede i din første prompt?",
-                    "De fleste glemmer modtageren og grænserne. Hvem læser det, og hvad må der ikke stå?",
-                    "Først: \"Skriv et svar til en kunde, der klager over forsinkede leverancer.\" Derefter: \"Skriv et udkast til et svar på en klage fra en erhvervskunde. Situationen: Tre leverancer er kommet en dag for sent, fordi vores fragtpartner er forsinket. Næste levering kommer fredag kl. 7–10. Modtageren er indkøbschef og overvejer at skifte leverandør. Tonen skal være rolig og venlig, i du-form. Højst 120 ord. Beklag, forklar årsagen, og sig, hvornår næste levering kommer. Lov ikke kompensation.\" Til sidst: \"Første svar var en skabelon, der kunne sendes til enhver. Det nye nævner årsagen og fredag kl. 7–10 og lover ikke noget.\""
+                    "Gå de fem ting igennem én ad gangen. Hvilke af dem manglede i dit første forsøg?",
+                    "De fleste glemmer modtageren og grænserne. Hvem skal læse svaret, og hvad må der ikke stå?",
+                    "Først: \"Skriv et svar til en kunde, der klager over forsinkede leverancer.\" Derefter: \"Skriv et udkast til et svar på en klage fra en erhvervskunde. Situationen: Tre leverancer er kommet en dag for sent, fordi vores fragtpartner er forsinket. Næste levering kommer fredag kl. 7–10. Modtageren er indkøbschef og overvejer at skifte leverandør. Tonen skal være rolig og venlig, i du-form. Højst 120 ord. Beklag, forklar årsagen, og sig, hvornår næste levering kommer. Lov ikke kompensation.\" Til sidst: \"Første svar var en skabelon, der kunne sendes til enhver. Nu får kunden både en forklaring og et tidspunkt at planlægge efter, og svaret lover ikke noget.\""
                   ],
                   "facit": null,
                   "help": "vist"
                 }
               ],
-              "outro": "Det var forskellen på et svar til hvem som helst og et svar til din modtager. Gem prompten. Næste gang tager du det svar, den gav, og gør det færdigt uden at starte forfra.",
+              "outro": "Det var forskellen på et svar til hvem som helst og et svar til din modtager. Læs lige svaret højt. Ville du sige det anderledes i telefonen, har du fundet det første sted, vi skal rette. Gem prompten. Næste gang tager du det svar, den gav, og gør det færdigt uden at starte forfra.",
               "quiz": [
                 {
                   "question": "Din prompt er \"Skriv et svar på en klage.\" Svaret er pænt og generelt. Hvorfor?",
@@ -533,15 +533,15 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Husker du de fem ting fra Skriv din første gode prompt, {fornavn}? Opgave, kontekst, modtager, format og grænser. I dag tager du svaret fra din prompt og gør det færdigt. Første svar er sjældent det, du sender, og det er hurtigere at sige, hvad der skal ændres, end at starte forfra.",
-                "fallback": "Husker du de fem ting fra Skriv din første gode prompt? Opgave, kontekst, modtager, format og grænser. I dag tager du svaret fra din prompt og gør det færdigt. Første svar er sjældent det, du sender, og det er hurtigere at sige, hvad der skal ændres, end at starte forfra."
+                "withContext": "Husker du de fem ting fra Skriv din første gode prompt, {fornavn}? Opgave, kontekst, modtager, format og grænser. I dag tager du svaret fra din prompt og gør det færdigt. \"Vi beklager dybt de gener, dette måtte have medført.\" Ville du selv sige det sådan? Virker resten af mailen, kan du nøjes med at rette den ene sætning. Det er hurtigere at sige, hvad der skal ændres, end at starte forfra.",
+                "fallback": "Husker du de fem ting fra Skriv din første gode prompt? Opgave, kontekst, modtager, format og grænser. I dag tager du svaret fra din prompt og gør det færdigt. \"Vi beklager dybt de gener, dette måtte have medført.\" Ville du selv sige det sådan? Virker resten af mailen, kan du nøjes med at rette den ene sætning. Det er hurtigere at sige, hvad der skal ændres, end at starte forfra."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "En opfølgning er en ny besked i samme samtale, der siger, hvad der skal ændres i svaret. AI kan se hele samtalen, så du behøver ikke skrive opgaven igen.\n\nOpfølgninger er til at gøre et halvgodt svar færdigt. Bliv i samtalen, og ret svaret, som du ville rette en kollegas tekst.\n\nSig præcist, hvad der skal ændres:\n\n- **Længde.** \"Skær det ned til fem linjer.\" \"Uddyb andet afsnit med et eksempel.\"\n- **Tone.** \"Mere direkte.\" \"Mindre undskyldende. Vi beklager én gang, ikke tre.\"\n- **Indhold.** \"Fjern afsnittet om rabat. Det har vi ikke lovet.\" \"Tilføj, at næste levering kommer fredag.\"\n- **Alternativer.** \"Giv mig tre udgaver af første sætning.\"\n\n\"Gør det bedre\" virker ikke. AI ved ikke, hvad du synes er galt, så den ændrer det forkerte.\n\nPeg på stedet. \"I andet afsnit\" eller \"sætningen, der begynder med Vi forstår\" er bedre end \"et sted i midten\".\n\nStart en ny samtale, når:\n\n- **Emnet skifter.** Det gamle emne påvirker de nye svar.\n- **Samtalen er blevet lang.** AI begynder at glemme det, I aftalte i starten.\n- **Du har rettet tre gange uden at komme nærmere.** Så var prompten forkert. Skriv en ny med det, du har lært.",
+                  "text": "\"I har ventet forgæves tre gange. Det er jeg ked af.\" Sådan kunne mailen også begynde, og du behøver ikke starte forfra for at nå dertil. En opfølgning er en ny besked i samme samtale, der siger, hvad der skal ændres i svaret. AI kan se hele samtalen, så du behøver ikke skrive opgaven igen.\n\nOpfølgninger er til at gøre et halvgodt svar færdigt. Bliv i samtalen, og ret svaret, som du ville rette en kollegas tekst.\n\nSig præcist, hvad der skal ændres, og tag én ting ad gangen:\n\n- **Længde.** \"Skær teksten ned til fem linjer.\" \"Uddyb andet afsnit med et eksempel.\"\n- **Tone.** \"Skriv mere direkte.\" \"Mindre undskyldende. Vi beklager én gang, ikke tre.\"\n- **Indhold.** \"Fjern afsnittet om rabat. Det har vi ikke lovet.\" \"Tilføj, at næste levering kommer fredag.\"\n- **Alternativer.** \"Giv mig tre forslag til en ny første sætning.\"\n\n\"Gør det bedre\" virker ikke. AI ved ikke, hvad du synes er galt, så den ændrer det forkerte.\n\nPeg på stedet, og sig, hvad der skal blive stående: \"Behold leveringstidspunktet. Skriv kun første afsnit om, så kunden kan høre, at vi har læst klagen.\" Det er bedre end \"ret noget et sted i midten\".\n\nStart en ny samtale, når:\n\n- **Emnet skifter.** Det gamle emne påvirker de nye svar.\n- **Samtalen er blevet lang.** AI begynder at glemme det, I aftalte i starten.\n- **Du har rettet tre gange uden at komme nærmere.** Så var prompten forkert. Skriv en ny med det, du har lært undervejs.",
                   "video": null,
                   "teaser": ""
                 },
@@ -550,13 +550,13 @@
                   "label": "PRØV",
                   "type": "fri opgave",
                   "tasks": {
-                    "own": "Tag prompten, du skrev i Skriv din første gode prompt, og få svaret frem igen. Har du den ikke, så bed om et udkast til noget, du skal skrive til {modtagere}. Gør svaret bedre med mindst to opfølgninger, der hver siger præcist, hvad der skal ændres. Skriv ikke navne eller fortrolige tal.",
-                    "ownFallback": "Tag prompten, du skrev i Skriv din første gode prompt, og få svaret frem igen. Har du den ikke, så bed om et udkast til en tekst, du skal skrive i denne uge. Gør svaret bedre med mindst to opfølgninger, der hver siger præcist, hvad der skal ændres. Skriv ikke navne eller fortrolige tal.",
-                    "example": "Tag prompten til svaret på Bølgegrøn Kaffes klage fra sidst, og få udkastet frem igen. Gør det bedre med mindst to opfølgninger, der hver siger præcist, hvad der skal ændres.",
+                    "own": "Tag prompten, du skrev i Skriv din første gode prompt, og få svaret frem igen. Har du den ikke, så bed AI om et udkast til noget, du skal skrive til {modtagere}. Forbedr svaret med mindst to opfølgende beskeder. Fortæl i hver besked præcis, hvad AI skal rette. Undlad navne og fortrolige tal.",
+                    "ownFallback": "Tag prompten, du skrev i Skriv din første gode prompt, og få svaret frem igen. Har du den ikke, så bed AI om et udkast til en tekst, du skal skrive i denne uge. Forbedr svaret med mindst to opfølgende beskeder. Fortæl i hver besked præcis, hvad AI skal rette. Undlad navne og fortrolige tal.",
+                    "example": "Tag prompten til svaret på Bølgegrøn Kaffes klage fra sidst, og få udkastet frem igen. Har du den ikke, så bed om et udkast til et svar på klagen over tre forsinkede leverancer: Næste levering kommer fredag kl. 7–10, og du må ikke love kompensation. Ret udkastet med mindst to opfølgende beskeder. Sig hver gang præcist, hvad der skal ændres.",
                     "roles": {
-                      "salg": "Tag prompten til Fjordlys Møbler fra sidst, eller bed om et udkast til en mail til en kunde, der synes, Nordlys' pris for lagerplads er for høj. Gør det bedre med mindst to opfølgninger.",
-                      "marketing": "Tag prompten til LinkedIn-opslaget fra sidst, eller bed om et udkast til indledningen på Nordlys' nyhedsbrev om julesæsonen. Gør det bedre med mindst to opfølgninger.",
-                      "oekonomi": "Tag prompten til forklaringen til direktøren fra sidst, og få udkastet frem igen. Gør det bedre med mindst to opfølgninger."
+                      "salg": "Tag prompten til Fjordlys Møbler fra sidst, eller bed om et udkast til en mail til en kunde, der synes, Nordlys' pris for lagerplads er for høj. Forbedr udkastet med mindst to opfølgende beskeder.",
+                      "marketing": "Tag prompten til LinkedIn-opslaget fra sidst, eller bed om et udkast til indledningen på Nordlys' nyhedsbrev om julesæsonen. Forbedr udkastet med mindst to opfølgende beskeder.",
+                      "oekonomi": "Tag prompten til forklaringen til direktøren fra sidst, og få udkastet frem igen. Har du den ikke, så bed om en kort forklaring til direktøren på, at omsætningen ligger over budget. Forbedr udkastet med mindst to opfølgende beskeder."
                     }
                   },
                   "material": null,
@@ -583,15 +583,15 @@
                     }
                   ],
                   "hints": [
-                    "Læs udkastet, og find den ene ting, der irriterer dig mest. Skriv den som en besked.",
-                    "Brug formen \"Ret [hvad] til [hvordan]\", og peg på stedet: første sætning, andet afsnit, afslutningen.",
+                    "Læs udkastet, og vælg den ene ting, du helst vil ændre. Skriv den som en besked.",
+                    "Fortæl, hvad der skal rettes, hvordan det skal rettes, og hvor i teksten det står: første sætning, andet afsnit, afslutningen.",
                     "\"Skriv et udkast til et svar til en erhvervskunde, der har fået tre leverancer en dag for sent. Næste levering er fredag kl. 7–10. Lov ikke kompensation.\" Derefter: \"Skær det ned til højst 80 ord, og beklag kun én gang.\" Derefter: \"Første sætning er for stiv. Giv mig tre udgaver, der lyder, som når man taler sammen.\""
                   ],
                   "facit": null,
                   "help": "stoettet"
                 }
               ],
-              "outro": "Sådan gør du et udkast færdigt. Næste gang gemmer du prompten som en skabelon, så du ikke skal gøre arbejdet igen.",
+              "outro": "Nu lyder mailen mere som dig. Skriver en anden kunde i morgen, kan du genbruge måden, du bad om hjælp på. Næste gang gemmer du prompten som en skabelon, så du ikke skal gøre arbejdet igen.",
               "quiz": [
                 {
                   "question": "Svaret er for langt og for undskyldende. Hvilken opfølgning virker bedst?",
@@ -644,15 +644,15 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Husker du, hvordan du rettede svaret i Gør et middelmådigt svar godt, {fornavn}? Den prompt virker nu. {opgave_1} kommer igen i næste uge, så i dag gemmer du prompten, så du kun skal skifte det ud, der er nyt. Du klarer den selv i dag.",
-                "fallback": "Husker du, hvordan du rettede svaret i Gør et middelmådigt svar godt? Den prompt virker nu. De fleste opgaver kommer igen, så i dag gemmer du prompten, så du kun skal skifte det ud, der er nyt. Du klarer den selv i dag."
+                "withContext": "Husker du, hvordan du rettede svaret i Gør et middelmådigt svar godt, {fornavn}? Den prompt virker nu. Forestil dig, at en kollega skal overtage {opgave_1} i morgen. Hvilke dele af din besked til AI kan kollegaen bruge, og hvad skal skiftes ud? I dag gemmer du prompten som en skabelon. Du klarer den selv i dag.",
+                "fallback": "Husker du, hvordan du rettede svaret i Gør et middelmådigt svar godt? Den prompt virker nu. Forestil dig, at en kollega skal overtage en af dine faste opgaver i morgen. Hvilke dele af din besked til AI kan kollegaen bruge, og hvad skal skiftes ud? I dag gemmer du prompten som en skabelon. Du klarer den selv i dag."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "En skabelon er en prompt, hvor det, der skifter fra gang til gang, står som felter i kantede parenteser. Resten står fast.\n\nEn skabelon er til de opgaver, der kommer igen. Du skriver prompten én gang og udfylder kun felterne næste gang.\n\nGør tre ting:\n\n- **Find det, der skifter.** Kunde, dato, beløb, årsag. Skriv det som felter: [kunde], [dato], [hvad der er sket].\n- **Behold det, der altid gælder.** Tone, længde, format og grænser. Det er det, der gør skabelonen god.\n- **Fjern det, der ikke må deles.** Kundenavne, priser, rabatter og personoplysninger hører ikke hjemme i en skabelon, andre kan åbne.\n\nSådan ser det ud:\n\n\"Skriv et udkast til et svar til [kundetype], der har oplevet [problem]. Årsagen er [årsag]. Næste skridt er [hvad der sker hvornår]. Tonen er rolig og venlig, i du-form. Højst 120 ord. Lov ikke kompensation.\"\n\nGem skabelonerne ét sted, hvor du kan finde dem: et dokument, en note eller et projekt i dit AI-værktøj. Giv hver skabelon et navn, der siger, hvad den er til.\n\nTre til fem skabeloner dækker det meste af en arbejdsuge. Retter du det samme i svaret to gange, så ret skabelonen.",
+                  "text": "En skabelon er en prompt, hvor det, der skifter fra gang til gang, står som felter i kantede parenteser. Resten står fast. Tænk på sætningen \"Vi kommer fredag kl. 7–10\". Bliver den stående, risikerer næste kunde at få præcis samme besked.\n\nEn skabelon er til de opgaver, der kommer igen. Du skriver prompten én gang og udfylder kun felterne næste gang.\n\nGør tre ting:\n\n- **Find det, der skifter.** Kunde, dato, beløb, årsag. Skriv det som felter: [kunde], [dato], [hvad der er sket].\n- **Behold det, der altid gælder.** Tone, længde, format og grænser. Det er dem, der gør skabelonen god hver gang.\n- **Fjern det, der ikke må deles.** Kundenavne, priser, rabatter og personoplysninger hører ikke hjemme i en skabelon, andre kan åbne.\n\nSådan kunne en skabelon til et klagesvar se ud:\n\n\"Skriv et udkast til et svar til [kundetype], der har oplevet [problem]. Årsagen er [årsag]. Næste skridt er [hvad der sker hvornår]. Tonen er rolig og venlig, i du-form. Højst 120 ord. Lov ikke kompensation.\"\n\nGem skabelonerne ét sted, du nemt kan finde igen: et dokument, en note eller et projekt i dit AI-værktøj. Giv hver skabelon et navn, der siger, hvad den hjælper med.\n\nBegynd med dine mest tilbagevendende opgaver. Tre til fem skabeloner dækker det meste af en arbejdsuge. Retter du det samme i svaret to gange, så ret skabelonen.",
                   "video": null,
                   "teaser": ""
                 },
@@ -661,13 +661,13 @@
                   "label": "PRØV",
                   "type": "ret prompten",
                   "tasks": {
-                    "own": "Tag den prompt, du har arbejdet med i de to sidste lektioner, og tilføj det, du rettede i opfølgningerne. Gør den til en skabelon med felter, som en kollega kan bruge til {opgave_1}. Der må ikke stå navne, priser eller personoplysninger i den.",
-                    "ownFallback": "Tag den prompt, du har arbejdet med i de to sidste lektioner, eller en prompt, du har brugt for nylig. Tilføj det, du rettede i opfølgningerne, og gør den til en skabelon med felter, som en kollega kan bruge. Der må ikke stå navne, priser eller personoplysninger i den.",
-                    "example": "Gør prompten nedenfor til en skabelon, som alle hos Nordlys kan bruge, når en kunde klager over en forsinkelse.",
+                    "own": "Tag den prompt, du har arbejdet med i de to sidste lektioner, og tilføj det, du rettede i opfølgningerne. Gør den til en skabelon med felter, som en kollega kan udfylde og bruge til {opgave_1}. Fjern navne, priser og personoplysninger.",
+                    "ownFallback": "Tag den prompt, du har arbejdet med i de to sidste lektioner, eller en prompt, du har brugt for nylig. Tilføj det, du rettede i opfølgningerne, og gør den til en skabelon med felter, som en kollega kan udfylde. Fjern navne, priser og personoplysninger.",
+                    "example": "Som Kim Lund vil du gemme den besked, der hjalp dig med at svare Bølgegrøn Kaffe. Gør prompten nedenfor til en skabelon, som alle hos Nordlys kan bruge, når en kunde klager over en forsinkelse, uden at få den gamle aftale med.",
                     "roles": {
-                      "salg": "Gør denne prompt til en skabelon: \"Skriv en opfølgning til Rasmus hos Fjordlys Møbler efter mødet i går. Vi aftalte 8 % rabat på returgebyret og nyt møde 14. november. Kort og venlig.\"",
-                      "marketing": "Gør denne prompt til en skabelon: \"Skriv et LinkedIn-opslag om, at Bølgegrøn Kaffe har valgt Nordlys som lager. Nævn, at de sparer 12 % på fragten. Højst 80 ord, i vores tone.\"",
-                      "oekonomi": "Gør denne prompt til en skabelon: \"Forklar Mette, hvorfor posten 'Omsætning lager' endte på 17,93 mio. kr. mod budget 17,5 mio. kr. i 2026. Højst 100 ord, uden fagsprog.\""
+                      "salg": "Brug denne opdigtede aftale til at øve dig. Gør prompten til en skabelon: \"Skriv en opfølgning til Rasmus hos Fjordlys Møbler efter mødet i går. Vi aftalte 8 % rabat på returgebyret og nyt møde 14. november. Kort og venlig.\"",
+                      "marketing": "Besparelsen i dette eksempel er opdigtet. Gør prompten til en skabelon: \"Skriv et LinkedIn-opslag om, at Bølgegrøn Kaffe har valgt Nordlys som lager. Nævn, at de sparer 12 % på fragten. Højst 80 ord, i vores tone.\"",
+                      "oekonomi": "Forestil dig, at året er slut. Gør prompten til en skabelon: \"Forklar Mette, hvorfor posten 'Omsætning lager' endte på 17,93 mio. kr. mod budget 17,5 mio. kr. i 2026. Højst 100 ord, uden fagsprog.\""
                     }
                   },
                   "material": "\"Skriv et svar til Hanne hos Bølgegrøn Kaffe om, at ordre 40118, 40127 og 40133 er forsinket, fordi Vestvind Transport er en dag bagud. Næste levering er fredag kl. 7–10. Rolig og venlig tone, højst 120 ord. Lov ikke kompensation.\" Til egen opgave vises brugerens prompt fra 2.1 og opfølgningerne fra 2.2, hvis de findes.",
@@ -694,15 +694,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvad i prompten er anderledes næste gang, en kunde klager?",
-                    "Navnet, firmaet, ordrenumrene, årsagen og tidspunktet skal være felter. Tonen, længden og \"lov ikke kompensation\" skal blive.",
-                    "\"Skriv et svar til [kontaktperson, rolle] hos en kunde om, at [antal] leverancer er forsinket, fordi [årsag]. Næste levering er [dag og tidsrum]. Rolig og venlig tone, højst 120 ord. Lov ikke kompensation.\""
+                    "Hvilke oplysninger er anderledes, næste gang en kunde klager?",
+                    "Gør navn, firma, ordrenumre, årsag og tidspunkt til felter. Behold tonen, længden og \"lov ikke kompensation\".",
+                    "\"Skriv et svar til [kontaktpersonens rolle] hos [kunde]. Ordrerne [ordrer] er forsinkede på grund af [årsag]. Næste levering er [dag og tidsrum]. Rolig og venlig tone, højst 120 ord. Lov ikke kompensation.\""
                   ],
                   "facit": "Felter: kontaktperson, kunde, ordrer, årsag, næste levering. Beholdes: tone, længde og grænsen om kompensation. I salgsvarianten skal rabatten også være et felt, i marketingvarianten kundenavn og besparelse, i økonomivarianten post, beløb og år.",
                   "help": "selv"
                 }
               ],
-              "outro": "Du har skrevet en prompt, gjort svaret færdigt og gemt prompten som skabelon, og den sidste del klarede du selv. I næste modul lærer du at fange det, AI finder på.",
+              "outro": "Du har skrevet en prompt, gjort svaret færdigt og gemt prompten som skabelon, og den sidste del klarede du selv. En skabelon kan minde dig om at sætte en pris ind. Den kan ikke fortælle dig, om prisen stadig gælder. I næste modul, Faktatjek, lærer du at fange det, AI finder på.",
               "quiz": [
                 {
                   "question": "Du vil lave en skabelon ud fra din prompt til klagesvar. Hvad bliver til felter?",
@@ -763,15 +763,15 @@
               "optional": false,
               "tjek": 2,
               "intro": {
-                "withContext": "AI finder på, {fornavn}, og den gør det med stor selvtillid. Som {rolle} er det dig, der står med fejlen bagefter. Her får du tre vaner, der fanger de fleste.",
-                "fallback": "AI finder på, og den gør det med stor selvtillid. Det er dig, der står med fejlen bagefter. Her får du tre vaner, der fanger de fleste."
+                "withContext": "En kunde ringer og spørger: \"Hvor har du den pris fra?\" Hvad ville du slå op, {fornavn}? AI finder på, og den gør det med stor selvtillid. Som {rolle} er det dig, der står med fejlen bagefter. Her får du tre vaner, der fanger de fleste.",
+                "fallback": "Forestil dig, at en kunde ringer og spørger, hvor du har prisen fra. Hvor vil du slå op? AI finder på, og den gør det med stor selvtillid. Det er dig, der står med fejlen bagefter. Her får du tre vaner, der fanger de fleste."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "video",
-                  "text": "Et faktatjek er, at du selv kontrollerer de tal, kilder og løfter, AI har skrevet. AI's fejl står midt i en tekst, der ellers er rigtig, og de er skrevet lige så sikkert som resten.\n\nFaktatjekket er til alt, der skal videre til andre. Når en sprogmodel mangler viden, fylder den hullet med noget, der lyder rigtigt. Det kaldes en hallucination.\n\nDet sker især tre steder:\n\n- **Tal.** Summer, procenter og priser. \"14 kolli à 89 kr. er 1.146 kr.\" Det er 1.246 kr.\n- **Kilder.** Paragraffer, love og rapporter, der ikke findes. \"Ifølge transportlovens § 14 ...\"\n- **Løfter.** Rabatter, frister og aftaler, ingen har givet. \"Vi giver 10 % rabat som kompensation.\"\n\nTjek tre ting, hver gang et svar skal videre:\n\n- **Hvor står det?** Find kilden til fakta, priser og paragraffer. Kan du ikke finde den, så brug det ikke.\n- **Passer tallet?** Regn efter, eller bed AI vise udregningen trin for trin.\n- **Hvad ved den ikke?** Bed AI skrive, hvad den er usikker på, og hvad den mangler for at svare.\n\nDu kan bygge vanerne ind i prompten: \"Brug kun den vedhæftede prisliste. Skriv, hvor hvert tal står. Vis udregningen. Markér det, du er usikker på, og skriv 'mangler', hvis oplysningen ikke findes.\"\n\nSå gætter AI sjældnere, og du kan se, hvor du skal kigge.",
+                  "text": "Et faktatjek er, at du selv kontrollerer de tal, kilder og løfter, AI har skrevet. AI's fejl står midt i en tekst, der ellers er rigtig, og de er skrevet lige så sikkert som resten.\n\nFaktatjekket er til alt, der skal videre til andre. Bed en sprogmodel om en pris, og du kan få et beløb, selv om den aldrig har set prislisten. Når den mangler viden, fylder den hullet med noget, der lyder rigtigt. Det kaldes en hallucination.\n\nDet sker især tre steder:\n\n- **Tal.** Summer, procenter og priser. \"14 kolli à 89 kr. er 1.146 kr.\" Det er 1.246 kr.\n- **Kilder.** Paragraffer, love og rapporter, der ikke findes. \"Ifølge transportlovens § 14 ...\"\n- **Løfter.** Rabatter, frister og aftaler, ingen har givet. \"Vi giver 10 % rabat som kompensation.\"\n\nTjek tre ting, hver gang et svar skal videre:\n\n- **Hvor står det?** Find kilden til fakta, priser og paragraffer. Kan du ikke finde den, så brug det ikke.\n- **Passer tallet?** Regn efter, eller bed AI vise udregningen trin for trin.\n- **Hvad ved den ikke?** Bed AI skrive, hvad den er usikker på, og hvad den mangler for at svare. Den kan også overse sin egen usikkerhed, så tjek selv det vigtigste.\n\nDu kan bygge vanerne ind i prompten: \"Brug kun den vedhæftede prisliste. Skriv, hvor hvert tal står. Vis udregningen. Markér det, du er usikker på, og skriv 'mangler', hvis oplysningen ikke findes.\"\n\nSå gætter AI sjældnere, og du kan se, hvor du skal kigge.",
                   "video": {
                     "title": "Tre steder, AI finder på",
                     "length": "1:45",
@@ -784,8 +784,8 @@
                   "label": "PRØV",
                   "type": "fri opgave",
                   "tasks": {
-                    "own": "Stil et spørgsmål fra dit arbejde som {rolle}, hvor svaret indeholder tal eller fakta. Bed om kilder, udregning og markeret usikkerhed. Tjek én oplysning selv, og skriv til mig, om den holdt. Skriv ikke navne eller fortrolige tal.",
-                    "ownFallback": "Stil et spørgsmål fra dit arbejde, hvor svaret indeholder tal eller fakta. Bed om kilder, udregning og markeret usikkerhed. Tjek én oplysning selv, og skriv til mig, om den holdt. Skriv ikke navne eller fortrolige tal.",
+                    "own": "Stil AI et spørgsmål fra dit arbejde som {rolle}, hvor du selv kan tjekke en oplysning, fx et tal eller et faktum. Bed om kilder, udregning og markeret usikkerhed. Tjek mindst én oplysning selv, og skriv til mig, om den passede. Skriv ikke navne eller fortrolige tal.",
+                    "ownFallback": "Stil AI et spørgsmål fra dit arbejde, hvor du selv kan tjekke en oplysning, fx et tal eller et faktum. Bed om kilder, udregning og markeret usikkerhed. Tjek mindst én oplysning selv, og skriv til mig, om den passede. Skriv ikke navne eller fortrolige tal.",
                     "example": "Bølgegrøn Kaffe skal have 14 kolli til Sjælland. I Nordlys' prisliste for 2026 står der: \"Fragt zone 4 (Sjælland og øer): 89,00 kr. pr. kolli, højst 20 kg pr. kolli.\" Sæt linjen ind i prompten, og bed AI regne fragtprisen ud efter den, med kilde, udregning og markeret usikkerhed. Regn selv summen efter, og skriv, om den holdt.",
                     "roles": {
                       "salg": "Før mødet med Fjordlys Møbler skal du kende Nordlys' regler. I standardkontrakten står der: \"§ 7, stk. 2: Returgebyret er 18,00 kr. pr. retur. § 7, stk. 3: Retur, der skyldes fejl hos Nordlys, er gratis for kunden. § 7, stk. 6: Indsigelser mod et returgebyr skal ske skriftligt senest 30 dage efter fakturadato. § 8: Nordlys' ansvar for bortkomne eller beskadigede varer er højst 50.000 kr. pr. skadesbegivenhed.\" Sæt teksten ind i prompten, og bed AI opsummere reglerne med paragrafnummer for hver regel. Tjek én regel mod teksten, og skriv, om den holdt.",
@@ -817,15 +817,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvad i svaret ville være dyrest, hvis det var forkert? Det er den oplysning, du tjekker.",
-                    "Skriv de tre vaner ind i prompten: hvor står det, vis udregningen, markér det usikre.",
+                    "Hvilken oplysning ville få de største konsekvenser, hvis den var forkert? Begynd med den.",
+                    "Husk de tre spørgsmål, og skriv dem ind i prompten: Hvor står det? Passer tallet? Hvad ved den ikke?",
                     "\"Regn fragtprisen ud for 14 kolli til Sjælland. Brug kun denne linje fra prislisten: Fragt zone 4 (Sjælland og øer): 89,00 kr. pr. kolli, højst 20 kg pr. kolli. Skriv, hvilken zone og pris du bruger, og hvor det står. Vis udregningen. Markér det, du er usikker på, og skriv 'mangler', hvis noget ikke står i listen.\" Derefter: \"Jeg har regnet efter: 14 × 89 kr. = 1.246 kr. Det passer. Zonen står i prislisten som zone 4.\""
                   ],
                   "facit": null,
                   "help": "vist"
                 }
               ],
-              "outro": "Du bad om kilden og regnede selv efter, og det er hele forskellen. Næste gang står du med et færdigt udkast, der skal ud af huset, og så tjekker du det, før du sender.",
+              "outro": "Du bad om kilden og tjekkede selv et tal. Men læs resten af mailen: Har kunden fået et løfte med i købet? Næste gang står du med et færdigt udkast, der skal ud af huset, og så tjekker du det, før du sender.",
               "quiz": [
                 {
                   "question": "AI skriver: \"Ifølge transportlovens § 14 skal I betale erstatning.\" Hvad gør du?",
@@ -878,15 +878,15 @@
               "optional": false,
               "tjek": 2,
               "intro": {
-                "withContext": "Husker du de tre vaner fra Find fejlene i et AI-svar, {fornavn}? Hvor står det, passer tallet, og hvad ved den ikke. I dag bruger du dem på et færdigt udkast. Det, du sender til {modtagere}, har dit navn på, også når AI har skrevet det.",
-                "fallback": "Husker du de tre vaner fra Find fejlene i et AI-svar? Hvor står det, passer tallet, og hvad ved den ikke. I dag bruger du dem på et færdigt udkast. Det, du sender, har dit navn på, også når AI har skrevet det."
+                "withContext": "\"Det skal vi nok sørge for.\" Det er en venlig afslutning, {fornavn}. Men hvad har du egentlig lovet {modtagere}, hvis du sender den? Husker du de tre vaner fra Find fejlene i et AI-svar? Hvor står det, passer tallet, og hvad ved den ikke. I dag bruger du dem på et færdigt udkast. Det, du sender, har dit navn på, også når AI har skrevet det.",
+                "fallback": "\"Det skal vi nok sørge for.\" Det er en venlig afslutning. Men hvad har du egentlig lovet modtageren, hvis du sender den? Husker du de tre vaner fra Find fejlene i et AI-svar? Hvor står det, passer tallet, og hvad ved den ikke. I dag bruger du dem på et færdigt udkast. Det, du sender, har dit navn på, også når AI har skrevet det."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "En tjekliste er de samme fire ting, du ser efter, hver gang noget skal ud af huset. Den tager et minut.\n\nDen er til det sidste tjek før send, for du har ansvaret for det, du sender, også når AI har skrevet det.\n\nTjek fire ting:\n\n- **Fakta.** Navne, titler, datoer, tal og priser. Hold dem op mod kilden.\n- **Løfter.** Lover teksten noget, ingen har besluttet? Rabat, frist, erstatning.\n- **Fortroligt.** Står der noget, modtageren ikke må se?\n- **Tone.** Lyder det som jer, og passer det til modtageren?\n\nAI kan hjælpe med tjekket, hvis du giver den kravene. \"Gennemgå udkastet mod disse fire krav: 1) alle priser findes i prislisten, 2) der loves ikke kompensation, 3) højst 120 ord, 4) rolig tone. Skriv for hvert krav, om det er opfyldt, og citér det sted, hvor kravet ikke er opfyldt.\"\n\n\"Er det her godt?\" virker ikke. Uden krav svarer AI næsten altid ja.\n\nAI's gennemgang er en hjælp, ikke en godkendelse. Fakta og løfter tjekker du selv mod kilden.\n\nSig, at AI har været med, når modtageren har grund til at vide det, eller når jeres AI-politik kræver det. Spørger en kunde direkte, så svar ærligt.",
+                  "text": "\"Vi dækker selvfølgelig jeres ekstra udgifter.\" Sætningen er stavet rigtigt. Men hvem har sagt ja til at betale? Derfor har du en tjekliste: de samme fire ting, du ser efter, hver gang noget skal ud af huset. Den tager et minut.\n\nDu har ansvaret for det, du sender, også når AI har skrevet det. Tjek fire ting:\n\n- **Fakta.** Stemmer navne, titler, datoer, tal og priser med kilden?\n- **Løfter.** Lover teksten noget, ingen har besluttet? Rabat, frist, erstatning.\n- **Fortroligt.** Står der noget, modtageren ikke må se?\n- **Tone.** Lyder det som jer, og passer det til modtageren?\n\nAI kan læse med, hvis du giver den kravene. Jo mere præcise de er, jo lettere er svaret at bruge: \"Gennemgå udkastet mod disse fire krav: 1) alle priser findes i prislisten, 2) der loves ikke kompensation, 3) højst 120 ord, 4) rolig tone. Skriv for hvert krav, om det er opfyldt, og citér det sted, hvor kravet ikke er opfyldt.\"\n\n\"Er det her godt?\" virker ikke. AI ved ikke, hvad teksten skal leve op til, og uden krav svarer den næsten altid ja.\n\nAI's gennemgang er en hjælp, ikke en godkendelse. Fakta og løfter tjekker du selv mod kilden.\n\nSig, at AI har været med, når modtageren har grund til at vide det, eller når jeres AI-politik kræver det. Spørger en kunde direkte, så svar ærligt.",
                   "video": null,
                   "teaser": ""
                 },
@@ -895,13 +895,13 @@
                   "label": "PRØV",
                   "type": "hvad mangler",
                   "tasks": {
-                    "own": "Se på prompten nedenfor. Skriv, hvad der mangler, for at gennemgangen bliver brugbar. Skriv så de krav, du selv ville tjekke en tekst til {modtagere} imod, fx svaret, du tjekkede sidst.",
-                    "ownFallback": "Se på prompten nedenfor. Skriv, hvad der mangler, for at gennemgangen bliver brugbar. Skriv så de krav, du selv ville tjekke en af dine egne tekster imod, fx svaret, du tjekkede sidst.",
-                    "example": "Kim Lund vil have AI til at gennemgå sit svar til Bølgegrøn Kaffe, før det sendes. Se på prompten nedenfor, og skriv, hvad der mangler.",
+                    "own": "Læs prompten nedenfor. Hvad mangler AI for at kunne gennemgå udkastet? Skriv derefter mindst to konkrete krav til en tekst, du selv skal sende til {modtagere}, fx svaret, du tjekkede sidst.",
+                    "ownFallback": "Læs prompten nedenfor. Hvad mangler AI for at kunne gennemgå udkastet? Skriv derefter mindst to konkrete krav til en tekst, du selv skal sende, fx svaret, du tjekkede sidst.",
+                    "example": "Kim Lund er ved at sende sit svar til Bølgegrøn Kaffe. Læs den besked, Kim har skrevet til AI for at få hjælp til den sidste gennemlæsning. Hvad mangler der?",
                     "roles": {
-                      "salg": "Samme prompt, men udkastet er et tilbud på lagerplads til en ny kunde. Skriv, hvad der mangler.",
-                      "marketing": "Samme prompt, men udkastet er et nyhedsbrev til alle kunder. Skriv, hvad der mangler.",
-                      "oekonomi": "Samme prompt, men udkastet er kommentarerne til månedsrapporten. Skriv, hvad der mangler."
+                      "salg": "Forestil dig, at udkastet er et tilbud på lagerplads til en ny kunde. Læs prompten nedenfor, og skriv, hvad der mangler.",
+                      "marketing": "Forestil dig, at udkastet er et nyhedsbrev til alle kunder. Læs prompten nedenfor, og skriv, hvad der mangler.",
+                      "oekonomi": "Forestil dig, at udkastet er kommentarerne til månedsrapporten. Læs prompten nedenfor, og skriv, hvad der mangler."
                     }
                   },
                   "material": "\"Her er mit udkast. Kan du læse korrektur og sige, om det er godt?\"",
@@ -928,15 +928,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvad beder prompten AI om at kigge efter? Og hvad kan gå mest galt i en tekst til en kunde?",
-                    "Korrektur fanger stavefejl. Den fanger ikke en forkert dato eller et løfte, ingen har givet.",
-                    "\"Prompten beder kun om korrektur og et ja eller nej. Der mangler krav at tjekke imod: at datoer og priser passer med kilden, at der ikke loves kompensation, og hvor lang teksten må være. Når jeg skriver til vores kunder, ville jeg tjekke: 1) alle priser står i prislisten, 2) ingen løfter om levering, vi ikke kan holde, 3) højst ti linjer.\""
+                    "Hvad beder prompten faktisk AI om at tjekke? Og hvad kan gå galt, selv hvis alle ord er stavet rigtigt?",
+                    "Korrektur er et sprogtjek. Den fanger ikke en forkert dato eller et løfte, ingen har givet. Hvilke andre krav bør teksten leve op til?",
+                    "\"Med den besked får jeg kun korrektur og et ja eller nej. Jeg har hverken givet AI en kilde eller sagt, hvad den skal tjekke imod. Der mangler krav: at datoer og priser passer med kilden, og at der ikke loves kompensation. Til en kundemail ville jeg selv vedlægge prislisten og bede om tre ting: 1) tjek alle priser mod listen, 2) markér løfter om levering eller kompensation, 3) sig til, hvis mailen fylder mere end ti linjer.\""
                   ],
                   "facit": "Der mangler krav at tjekke imod. Prompten beder kun om sproglig gennemgang, så fakta, løfter, fortrolige oplysninger og længde bliver ikke tjekket. Kilden, der skal tjekkes imod, er heller ikke vedlagt.",
                   "help": "stoettet"
                 }
               ],
-              "outro": "Nu tjekker du mod krav og ikke mod mavefornemmelse. I næste modul handler det om, hvad du må give AI i første omgang.",
+              "outro": "Nu har du tjekket, hvad kunden får at se, og du tjekker mod krav, ikke mod mavefornemmelse. Spol lige tilbage til den første besked: Hvor meget af kundens mail havde AI egentlig brug for? Det handler næste modul, Data og regler, om: hvad du må give AI i første omgang.",
               "quiz": [
                 {
                   "question": "Du beder AI tjekke sit eget udkast. Hvilken prompt virker bedst?",
@@ -997,15 +997,15 @@
               "optional": false,
               "tjek": 2,
               "intro": {
-                "withContext": "Det er den vigtigste lektion i forløbet, {fornavn}. Som {rolle} sidder du med oplysninger om andre mennesker hver dag. Her lærer du, hvad der må med ind i en prompt.",
-                "fallback": "Det er den vigtigste lektion i forløbet. Du sidder med oplysninger om andre mennesker hver dag. Her lærer du, hvad der må med ind i en prompt."
+                "withContext": "Du markerer hele mailen for at kopiere den, {fornavn}. Nederst står kundens mobilnummer. Skal det nummer med, hvis du kun skal have hjælp til at formulere et svar? Det er den vigtigste lektion i forløbet. Som {rolle} sidder du med oplysninger om andre mennesker hver dag. Her lærer du, hvad der må med ind i en prompt.",
+                "fallback": "Du markerer hele mailen for at kopiere den. Nederst står kundens mobilnummer. Skal det nummer med, hvis du kun skal have hjælp til at formulere et svar? Det er den vigtigste lektion i forløbet. Du sidder med oplysninger om andre mennesker hver dag. Her lærer du, hvad der må med ind i en prompt."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "video",
-                  "text": "Grøn, gul og rød er en enkel måde at sortere det, du vil skrive i et AI-værktøj. Det, du skriver, forlader din skærm, så du sorterer, før du indsætter noget.\n\nSorteringen er til at beskytte kunder, kolleger og virksomheden, uden at du holder op med at bruge AI.\n\n- **Grøn: offentligt.** Det, der står på hjemmesiden eller i nyhedsbrevet. Må bruges frit.\n- **Gul: internt.** Interne tal, planer og procedurer. Kun i det AI-værktøj, virksomheden har godkendt.\n- **Rød: persondata og fortroligt.** Navne, adresser, mails, telefonnumre, CPR-numre, helbredsoplysninger, løn, prisudkast og kontrakter under forhandling. CPR-numre og helbredsoplysninger hører aldrig hjemme i en prompt. Resten kun i det godkendte værktøj, og kun det, opgaven kræver.\n\nVil du bruge en rigtig mail som udgangspunkt, så fjern det, AI ikke har brug for:\n\n- **Skift navne ud med roller.** \"Hanne\" bliver til \"indkøbschefen\" eller [kunde].\n- **Slet kontaktoplysninger.** Mailadresser, telefonnumre og adresser.\n- **Slet numre, der peger på en person eller kunde.** Ordrenumre, kundenumre og firmanavne, hvis opgaven kan løses uden dem.\n- **Behold det, opgaven kræver.** Hvad der er sket, hvornår, og hvad der skal ske nu.\n\nLæs prompten igennem som en fremmed. Kan du se, hvem det handler om, er du ikke færdig.\n\nOg brug det godkendte værktøj. Det hjælper ikke at bruge en privat app og slette samtalen bagefter.",
+                  "text": "Grøn, gul og rød er en enkel måde at sortere det, du vil skrive i et AI-værktøj. Det, du skriver, forlader din skærm, så du sorterer, før du indsætter noget.\n\nSorteringen er til at beskytte kunder, kolleger og virksomheden, uden at du holder op med at bruge AI.\n\n- **Grøn: offentligt.** Det, der står på hjemmesiden eller i nyhedsbrevet. Må bruges frit.\n- **Gul: internt.** Interne tal, planer og procedurer. Kun i det AI-værktøj, virksomheden har godkendt.\n- **Rød: persondata og fortroligt.** Navne, adresser, mails, telefonnumre, CPR-numre, helbredsoplysninger, løn, prisudkast og kontrakter under forhandling. CPR-numre og helbredsoplysninger hører aldrig hjemme i en prompt. Resten kun i det godkendte værktøj, og kun det, opgaven kræver.\n\nKunden har skrevet fem linjer om en forsinkelse, og nedenunder følger en lang mailtråd med navne og ordrenumre. Vil du bruge en rigtig mail som udgangspunkt, så fjern det, AI ikke har brug for:\n\n- **Skift navne ud med roller.** \"Hanne\" bliver til \"indkøbschefen\" eller [kunde].\n- **Slet kontaktoplysninger.** Mailadresser, telefonnumre og adresser.\n- **Slet numre, der peger på en person eller kunde.** Ordrenumre, kundenumre og firmanavne, hvis opgaven kan løses uden dem.\n- **Behold det, opgaven kræver.** Hvad der er sket, hvornår, og hvad der skal ske nu.\n\nLæs prompten igennem som en fremmed. Kan du se, hvem det handler om, er du ikke færdig.\n\nOg brug det godkendte værktøj. Det hjælper ikke at bruge en privat app og slette samtalen bagefter.",
                   "video": {
                     "title": "Grøn, gul og rød",
                     "length": "1:50",
@@ -1018,9 +1018,9 @@
                   "label": "PRØV",
                   "type": "ret prompten",
                   "tasks": {
-                    "own": "Tænk på en mail eller en sag, du har haft med {modtagere}. Skriv den prompt, du ville bruge til at få hjælp til den, uden noget, der kan pege på en bestemt person eller kunde. Brug roller og felter som [kunde] i stedet for navne.",
-                    "ownFallback": "Tænk på en mail eller en sag fra dit arbejde. Skriv den prompt, du ville bruge til at få hjælp til den, uden noget, der kan pege på en bestemt person eller kunde. Brug roller og felter som [kunde] i stedet for navne.",
-                    "example": "Ret prompten nedenfor, så den kan bruges uden at afsløre, hvem kunden er. Behold det, AI skal bruge for at skrive en svarskabelon til kunder, der er ramt af forsinkelser.",
+                    "own": "Tænk på en mail eller en sag, du har haft med {modtagere}. Skriv en prompt, som kan hjælpe dig med opgaven, uden at afsløre, hvem personen eller kunden er. Brug roller og felter som [kunde] i stedet for navne.",
+                    "ownFallback": "Tænk på en mail eller en sag fra dit arbejde. Skriv en prompt, som kan hjælpe dig med opgaven, uden at afsløre, hvem personen eller kunden er. Brug roller og felter som [kunde] i stedet for navne.",
+                    "example": "Kim Lund har kopieret hele klagen fra Bølgegrøn Kaffe ind i sin prompt. Ret prompten nedenfor, så ingen kan genkende kunden eller kontaktpersonen. Behold det, AI skal bruge for at skrive en svarskabelon til kunder, der er ramt af forsinkelser.",
                     "roles": {
                       "salg": "Ret denne prompt: \"Lav en top-5 over vores leads. Her er alle 30 kunder fra CRM med kontaktperson, mail, telefon, omsætning og tilfredshed: [liste].\" Skriv, hvilke felter der skal med, og hvilke der skal ud.",
                       "marketing": "Ret denne prompt: \"Skriv en kundehistorie til LinkedIn. Lise Holm fra Klitrose Keramik, lise@klitrose.example, tlf. 55 51 23 45, fortalte, at hun var sygemeldt i foråret, og at vi reddede hendes julesalg.\"",
@@ -1051,15 +1051,15 @@
                     }
                   ],
                   "hints": [
-                    "Læs prompten som en fremmed. Kan du se, hvem kunden er?",
-                    "Skift navnet, mailadressen, firmaet og ordrenumrene ud. Behold forsinkelsen, årsagen og den nye levering.",
+                    "Læs prompten som en fremmed, der ikke kender sagen. Kan du alligevel se, hvem kunden er?",
+                    "Hvad har AI brug for at vide om selve forsinkelsen? Behold forsinkelsen, årsagen og den nye levering. Skift navnet, mailadressen, firmaet og ordrenumrene ud.",
                     "\"Skriv en svarskabelon til erhvervskunder, der har fået leverancer for sent. Situationen: Tre leverancer til [kunde] er forsinket, fordi vores fragtpartner er en dag bagud. Næste levering er [dag og tidsrum]. Modtageren er indkøbschef. Rolig og venlig tone, højst 120 ord. Lov ikke kompensation.\""
                   ],
                   "facit": "Ud: Hannes navn, mailadressen, firmanavnet, ordrenumrene og fragtpartnerens navn. Ind: roller og felter. I salgsvarianten skal kontaktperson, mail og telefon ud, og listen hører kun hjemme i det godkendte værktøj. I marketingvarianten skal navn, kontaktoplysninger og sygemeldingen ud, og kunden skal have sagt ja til historien. I økonomivarianten skal navn, adresse, CPR-nummer og sygedage ud; kun linjen med fradraget er nødvendig.",
                   "help": "vist"
                 }
               ],
-              "outro": "Den prompt kan du trygt bruge. Næste gang står du med et \"må jeg?\", som farverne ikke svarer på, og så finder du svaret i jeres AI-politik.",
+              "outro": "Nu kan du forklare en forsinkelse uden at røbe, hvem kunden er. Næste gang står du med et \"må jeg?\", som farverne ikke svarer på, og så finder du svaret i jeres AI-politik.",
               "quiz": [
                 {
                   "question": "Hvilken oplysning hører aldrig hjemme i en prompt, heller ikke i det godkendte værktøj?",
@@ -1112,15 +1112,15 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Husker du grøn, gul og rød fra Vurdér, hvad du må indsætte, {fornavn}? Farverne svarer på meget, men ikke på alt. \"Må jeg egentlig det her?\" dukker op flere gange om ugen, når du bruger AI som {rolle}. Svaret står som regel i jeres AI-politik, hvis I har en.",
-                "fallback": "Husker du grøn, gul og rød fra Vurdér, hvad du må indsætte? Farverne svarer på meget, men ikke på alt. \"Må jeg egentlig det her?\" dukker op flere gange om ugen, når du bruger AI. Svaret står som regel i jeres AI-politik, hvis I har en."
+                "withContext": "Du har fjernet navn og telefonnummer, {fornavn}. Men hvad må du bruge resten af mailen til? Husker du grøn, gul og rød fra Vurdér, hvad du må indsætte? Farverne svarer på meget, men ikke på alt. \"Må jeg egentlig det her?\" dukker op flere gange om ugen, når du bruger AI som {rolle}. Svaret står som regel i jeres AI-politik, hvis I har en.",
+                "fallback": "Du har fjernet navn og telefonnummer. Men hvad må du bruge resten af mailen til? Husker du grøn, gul og rød fra Vurdér, hvad du må indsætte? Farverne svarer på meget, men ikke på alt. \"Må jeg egentlig det her?\" dukker op flere gange om ugen, når du bruger AI. Svaret står som regel i jeres AI-politik, hvis I har en."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "En AI-politik er virksomhedens regler for, hvordan I bruger AI. Den er typisk en side eller to.\n\nDen er til at svare på \"må jeg?\", før du gør noget. Den findes af tre grunde:\n\n- **Ansvar.** Du har ansvaret for det, du sender, også når AI har skrevet det.\n- **Data.** Kunders data og virksomhedens fortrolige tal må ikke havne de forkerte steder.\n- **Kvalitet.** AI tager fejl, og nogen skal fange det.\n\nDe fleste politikker svarer på de samme spørgsmål. Nordlys Logistiks politik har seks punkter:\n\n1. Ingen kundedata eller persondata i værktøjer, der ikke er godkendt.\n2. Brug kun det godkendte AI-værktøj til arbejde.\n3. Læs altid AI's svar igennem, og tjek fakta, før du bruger det.\n4. Mærk tekst til kunder og offentligheden, når den mest er skrevet af AI.\n5. Del aldrig fortrolige oplysninger med værktøjer, der ikke er godkendt.\n6. Spørg din leder, hvis du er i tvivl.\n\nIngen politik dækker alt. Står du med noget, den ikke nævner, så følg tanken bag: ingen vildledning, pas på data, og du har ansvaret. Og spørg.\n\nGår noget galt, så sig det med det samme. Jo hurtigere det bliver opdaget, jo mindre bliver skaden.\n\nHar jeres virksomhed ingen AI-politik, er det et godt spørgsmål at stille din leder i dag.",
+                  "text": "En AI-politik er virksomhedens regler for, hvordan I bruger AI. Den er typisk en side eller to.\n\nDen er til at svare på \"må jeg?\", før du gør noget. Den findes af tre grunde:\n\n- **Ansvar.** Du har ansvaret for det, du sender, også når AI har skrevet det.\n- **Data.** Kunders data og virksomhedens fortrolige tal må ikke havne de forkerte steder.\n- **Kvalitet.** AI tager fejl, og nogen skal fange det.\n\nDe fleste politikker svarer på de samme spørgsmål. I øvelsen arbejder du hos Nordlys Logistik. Nordlys Logistiks politik har seks punkter:\n\n1. Ingen kundedata eller persondata i værktøjer, der ikke er godkendt.\n2. Brug kun det godkendte AI-værktøj til arbejde.\n3. Læs altid AI's svar igennem, og tjek fakta, før du bruger det.\n4. Mærk tekst til kunder og offentligheden, når den mest er skrevet af AI.\n5. Del aldrig fortrolige oplysninger med værktøjer, der ikke er godkendt.\n6. Spørg din leder, hvis du er i tvivl.\n\nStart med det punkt, der passer bedst til din situation, og find den præcise formulering. Ingen politik dækker alt. Står du med noget, den ikke nævner, så følg tanken bag: ingen vildledning, pas på data, og du har ansvaret. Og spørg.\n\nGår noget galt, så sig det med det samme. Jo hurtigere det bliver opdaget, jo mindre bliver skaden.\n\nHar jeres virksomhed ingen AI-politik, er det et godt spørgsmål at stille din leder i dag.",
                   "video": null,
                   "teaser": ""
                 },
@@ -1168,15 +1168,15 @@
                     }
                   ],
                   "hints": [
-                    "Start med situationen: Hvad vil du gøre, med hvilke oplysninger, i hvilket værktøj?",
-                    "Bed AI svare ja, nej eller \"står ikke i politikken\" og citere punktet ordret.",
+                    "Beskriv situationen så konkret som muligt: Hvad vil du gøre, hvilke oplysninger vil du bruge, og i hvilket værktøj?",
+                    "Bed om et ja, et nej eller \"står ikke i politikken\" sammen med et ordret citat fra det punkt, svaret bygger på.",
                     "\"Må jeg sende et svar til en kunde, som AI har skrevet, uden at nævne, at AI har skrevet det? Svar ud fra AI-politikken herunder, og citér det punkt, du bygger på. Skriv 'står ikke i politikken', hvis den ikke svarer.\" Derefter: \"Svaret henviser til punkt 4 om mærkning og punkt 3 om at læse igennem. Jeg har læst begge, og det passer. Hos os ville jeg spørge min teamleder.\""
                   ],
                   "facit": null,
                   "help": "stoettet"
                 }
               ],
-              "outro": "Du fandt punktet og tjekkede det selv. Næste gang ser vi på de regler, der gælder alle virksomheder i EU.",
+              "outro": "Du fandt punktet og tjekkede det selv. Hos Nordlys kan du nu slå op, hvad der gælder for en kundemail. Men hvorfor skal en kollega i HR måske lære noget andet om AI end dig? Næste gang ser vi på de regler, der gælder alle virksomheder i EU.",
               "quiz": [
                 {
                   "question": "Du er i tvivl, om du må bruge AI til en opgave, og politikken nævner den ikke. Hvad gør du?",
@@ -1227,10 +1227,10 @@
               "plan": "Ingen. Lektionen er uafhængig af værktøj.",
               "status": "Bygger på `core-aiact-01`, som er juridisk gennemgået og godkendt i den gamle form.",
               "optional": false,
-              "tjek": 1,
+              "tjek": 2,
               "intro": {
-                "withContext": "EU har fælles regler for AI, {fornavn}. Du skal ikke kunne dem udenad. Du skal vide, hvad de betyder for dig som {rolle}.",
-                "fallback": "EU har fælles regler for AI. Du skal ikke kunne dem udenad. Du skal vide, hvad de betyder for dig i dit arbejde."
+                "withContext": "En kollega bruger AI til at skrive nyhedsbreve, og en anden læser jobansøgninger. Hvad med dig, {fornavn}? EU har fælles regler for AI. Du skal ikke kunne dem udenad. Du skal vide, hvad de betyder for dig som {rolle}.",
+                "fallback": "En kollega bruger AI til at skrive nyhedsbreve, og en anden læser jobansøgninger. Hvad skal de hver især kunne opdage, hvis AI tager fejl? EU har fælles regler for AI. Du skal ikke kunne dem udenad. Du skal vide, hvad de betyder for dig i dit arbejde."
               },
               "blocks": [
                 {
@@ -1250,13 +1250,13 @@
                   "label": "PRØV",
                   "type": "vælg den bedste",
                   "tasks": {
-                    "own": "Her er tre måder at bruge AI på. Vælg den, der er i orden, og skriv én sætning om hvorfor. Skriv så én beslutning fra dit eget arbejde som {rolle}, AI aldrig skal træffe.",
-                    "ownFallback": "Her er tre måder at bruge AI på. Vælg den, der er i orden, og skriv én sætning om hvorfor. Skriv så én beslutning fra dit eget arbejde, AI aldrig skal træffe.",
-                    "example": "Her er tre måder, Nordlys Logistik kunne bruge AI på. Vælg den, der er i orden, og skriv én sætning om hvorfor.",
+                    "own": "Her er tre måder at bruge AI på. Vælg den, der er i orden, og begrund dit valg i én sætning. Skriv så én beslutning fra dit eget arbejde som {rolle}, AI aldrig skal træffe.",
+                    "ownFallback": "Her er tre måder at bruge AI på. Vælg den, der er i orden, og begrund dit valg i én sætning. Skriv så én beslutning fra dit eget arbejde, AI aldrig skal træffe.",
+                    "example": "Tre kolleger hos Nordlys Logistik foreslår hver en måde at bruge AI på. Vælg den, der er i orden, og begrund dit valg i én sætning.",
                     "roles": {
-                      "salg": "A: AI opsummerer kundens ordrehistorik før mødet, og du beslutter, hvad du tilbyder. B: AI sender automatisk 10 % rabat til kunder, der klager. C: AI svarer kunden, at Nordlys' forsikring dækker skaden, uden at nogen tjekker kontrakten.",
-                      "marketing": "A: AI foreslår fem vinkler til en kampagne, og du vælger. B: AI skriver og udgiver kundeudtalelser, ingen kunde har givet. C: AI afgør, hvilke kunder der ikke længere skal have tilbud, ud fra deres alder.",
-                      "oekonomi": "A: AI finder de tre største afvigelser i budgettet og viser beregningen, og du vurderer dem. B: AI godkender kreditnotaer under 5.000 kr. uden et menneske. C: AI afgør, hvilke medarbejdere der skal have lønforhøjelse."
+                      "salg": "A: AI opsummerer kundens ordrehistorik før mødet, og du beslutter, hvad du tilbyder. B: AI sender automatisk 10 % rabat til kunder, der klager. C: AI svarer kunden, at Nordlys' forsikring dækker skaden, uden at nogen tjekker kontrakten. Vælg A, B eller C, og begrund dit valg i én sætning.",
+                      "marketing": "A: AI foreslår fem vinkler til en kampagne, og du vælger. B: AI skriver og udgiver kundeudtalelser, ingen kunde har givet. C: AI afgør, hvilke kunder der ikke længere skal have tilbud, ud fra deres alder. Vælg A, B eller C, og begrund dit valg i én sætning.",
+                      "oekonomi": "A: AI finder de tre største afvigelser i budgettet og viser beregningen, og du vurderer dem. B: AI godkender kreditnotaer under 5.000 kr. uden et menneske. C: AI afgør, hvilke medarbejdere der skal have lønforhøjelse. Vælg A, B eller C, og begrund dit valg i én sætning."
                     }
                   },
                   "material": null,
@@ -1296,15 +1296,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvem træffer beslutningen i hvert af de tre forslag?",
-                    "Find det forslag, hvor AI hjælper, og et menneske beslutter.",
+                    "Hvem får det sidste ord i hvert af de tre forslag?",
+                    "Find det forslag, hvor AI hjælper, og et menneske tjekker grundlaget og beslutter.",
                     "\"A. AI opsummerer, men HR læser selv og beslutter, hvem der får afslag. I B bestemmer AI over mennesker, og i C sendes et svar om forsikring uden tjek. Hos mig må AI aldrig beslutte, om en kunde får kompensation.\""
                   ],
                   "facit": "A i alle fire udgaver. B og C lader AI træffe en beslutning om mennesker, penge eller ansvar uden et menneske.",
                   "help": "vist"
                 }
               ],
-              "outro": "AI forbereder, og du beslutter. Næste gang handler det om billeder og andres rettigheder.",
+              "outro": "AI forbereder, og du beslutter. Du har lige taget stilling til, hvem der må love en kunde noget. Et billede kan også give et løfte: Viser du et foto af en ny terminal, regner læseren med, at den faktisk ser sådan ud. Næste gang handler det om billeder og andres rettigheder.",
               "quiz": [
                 {
                   "question": "En kollega spørger, hvorfor I skal tage et AI-forløb. Hvad er det bedste svar ud fra artikel 4?",
@@ -1357,15 +1357,15 @@
               "optional": false,
               "tjek": 3,
               "intro": {
-                "withContext": "Et billede til en præsentation eller et opslag tager ti sekunder at lave med AI, {fornavn}. Det tager lige så kort tid at lave et, du ikke må bruge.",
-                "fallback": "Et billede til en præsentation eller et opslag tager ti sekunder at lave med AI. Det tager lige så kort tid at lave et, du ikke må bruge."
+                "withContext": "Der mangler et billede til nyheden om Nordlys' nye terminal, {fornavn}. Vil du vise, hvordan der faktisk ser ud, eller vil du forklare, hvad en terminal er? Et billede tager ti sekunder at lave med AI. Det tager lige så kort tid at lave et, du ikke må bruge.",
+                "fallback": "Der mangler et billede til nyheden om Nordlys' nye terminal. Vil du vise, hvordan der faktisk ser ud, eller vil du forklare, hvad en terminal er? Et billede tager ti sekunder at lave med AI. Det tager lige så kort tid at lave et, du ikke må bruge."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "video",
-                  "text": "Et AI-billede er et billede, AI laver ud fra en prompt, du skriver. Billedprompten virker som en almindelig prompt.\n\nAI-billeder er gode til illustrationer, ikoner og stemningsbilleder. De er dårlige til alt, der skal vise noget, der faktisk er sket.\n\nFortæl tre ting:\n\n- **Motivet.** Hvad skal man se? \"En gaffeltruck i en lys lagerhal, set forfra.\"\n- **Stilen.** Foto, tegning eller ikon? Farver? \"Enkel tegning i blå og grå.\"\n- **Formatet.** Bredt til en præsentation, kvadratisk til et opslag.\n\nTre ting må billedet ikke indeholde:\n\n- **Genkendelige personer.** Hverken kolleger, kunder eller kendte. Og lav ikke om på et foto af en rigtig person uden et ja fra personen.\n- **Andres logoer og varemærker.** Heller ikke konkurrentens, og heller ikke for sjov.\n- **En bestemt kunstners stil.** \"I stil med\" en navngiven, nulevende kunstner er at låne noget, der ikke er dit.\n\nTjek to ting, før du bruger billedet:\n\n- **Kan nogen tro, det er ægte?** Et billede af \"vores hold\" med mennesker, der ikke findes, vildleder. Mærk det som AI-genereret, eller lad være.\n- **Hvor skal det bruges?** Internt er der mere frihed. Til kunder og offentligheden gælder jeres AI-politik og reglerne om markedsføring. Spørg, hvis du er i tvivl.",
+                  "text": "Et AI-billede er et billede, AI laver ud fra en prompt, du skriver. Billedprompten virker som en almindelig prompt.\n\nAI-billeder er gode til illustrationer, ikoner og stemningsbilleder. De er dårlige til alt, der skal vise noget, der faktisk er sket. Skal du forklare, hvad der sker på en terminal, kan en tegning af en truck med en palle være nok.\n\nFortæl tre ting:\n\n- **Motivet.** Hvad skal man se? \"En gaffeltruck i en lys lagerhal, set forfra.\"\n- **Stilen.** Foto, tegning eller ikon? Farver? \"Enkel tegning i blå og grå.\"\n- **Formatet.** Bredt til en præsentation, kvadratisk til et opslag.\n\nTre ting må billedet ikke indeholde:\n\n- **Genkendelige personer.** Hverken kolleger, kunder eller kendte. Og lav ikke om på et foto af en rigtig person uden et ja fra personen.\n- **Andres logoer og varemærker.** Heller ikke konkurrentens, og heller ikke for sjov.\n- **En bestemt kunstners stil.** \"I stil med\" en navngiven, nulevende kunstner er at låne noget, der ikke er dit.\n\nTjek to ting, før du bruger billedet:\n\n- **Kan nogen tro, det er ægte?** Et billede af \"vores hold\" med mennesker, der ikke findes, vildleder. Mærk det som AI-genereret, eller lad være.\n- **Hvor skal det bruges?** Internt er der mere frihed. Til kunder og offentligheden gælder jeres AI-politik og reglerne om markedsføring. Spørg, hvis du er i tvivl.",
                   "video": {
                     "title": "Et godt AI-billede, du må bruge",
                     "length": "1:30",
@@ -1378,13 +1378,13 @@
                   "label": "PRØV",
                   "type": "hvad mangler",
                   "tasks": {
-                    "own": "Se på billedprompten nedenfor. Skriv, hvad der mangler, og hvad der skal ud. Skriv så en billedprompt til noget, du selv skal bruge som {rolle}.",
-                    "ownFallback": "Se på billedprompten nedenfor. Skriv, hvad der mangler, og hvad der skal ud. Skriv så en billedprompt til noget, du selv skal bruge i dit arbejde.",
-                    "example": "Nordlys skal bruge et billede til en intern nyhedsmail om den nye terminal. Se på billedprompten nedenfor, og skriv, hvad der mangler, og hvad der skal ud.",
+                    "own": "Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler? Skriv derefter en billedprompt til noget, du har brug for i dit arbejde som {rolle}.",
+                    "ownFallback": "Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler? Skriv derefter en billedprompt til noget, du har brug for i dit arbejde.",
+                    "example": "Nordlys skal fortælle om den nye terminal i en intern nyhedsmail og mangler et billede. Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler?",
                     "roles": {
-                      "salg": "Samme prompt, men billedet skal på forsiden af et tilbud til en ny kunde. Skriv, hvad der mangler, og hvad der skal ud.",
-                      "marketing": "Samme prompt, men billedet skal i et LinkedIn-opslag. Skriv, hvad der mangler, hvad der skal ud, og om billedet skal mærkes.",
-                      "oekonomi": "Samme prompt, men billedet skal på forsiden af årsrapporten til bestyrelsen. Skriv, hvad der mangler, og hvad der skal ud."
+                      "salg": "Forestil dig, at billedet skal på forsiden af et tilbud til en ny kunde. Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler?",
+                      "marketing": "Forestil dig, at billedet skal i et LinkedIn-opslag. Læs billedprompten nedenfor. Hvad skal ud, hvad mangler, og skal billedet mærkes?",
+                      "oekonomi": "Forestil dig, at billedet skal på forsiden af årsrapporten til bestyrelsen. Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler?"
                     }
                   },
                   "material": "\"Lav et billede af vores direktør Mette foran den nye terminal med Vestvind Transports logo på en lastbil, i stil med [navngiven nulevende illustrator].\" Øvelsen løses som tekst, så du skal ikke lave billedet.",
@@ -1411,15 +1411,15 @@
                     }
                   ],
                   "hints": [
-                    "Gå de tre forbud igennem: person, logo, kunstner.",
-                    "Alle tre er med i prompten. Og der står ikke, hvilket format billedet skal have.",
+                    "Gå de tre ting igennem, et billede ikke må indeholde: genkendelige personer, andres logoer og en navngiven kunstners stil.",
+                    "Alle tre er med i prompten. Se også på, hvor billedet skal bruges: Står formatet der, og er stilen beskrevet med egne ord?",
                     "\"Ud: Mette, fordi hun er en rigtig person. Vestvinds logo, fordi det er deres varemærke. Den navngivne illustrator. Mangler: format, og stilen skal beskrives med egne ord. Min egen: En enkel tegning af en lagerhal med paller og en gaffeltruck, uden mennesker, i blå og grå, bredt format til en præsentation.\""
                   ],
                   "facit": "Ud: direktøren som genkendelig person, fragtpartnerens logo og den navngivne kunstners stil. Mangler: format, og stilen beskrevet med egne ord. Til LinkedIn skal billedet desuden mærkes, hvis det kan forveksles med et ægte foto.",
                   "help": "vist"
                 }
               ],
-              "outro": "Så har du styr på reglerne. I næste modul bruger du det hele på de to opgaver, alle har: mails og møder.",
+              "outro": "Så har du styr på reglerne. En tegning kan forklare, hvordan en pakke kommer fra lageret ud i bilen. Men i indbakken venter en kunde med et mere konkret spørgsmål: Hvornår kommer den næste levering? I næste modul, Hverdagsopgaver, bruger du det hele på de to opgaver, alle har: mails og møder.",
               "quiz": [
                 {
                   "question": "Hvilken billedprompt kan du bruge til en intern præsentation?",
@@ -1480,15 +1480,15 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Du skriver til {modtagere} hver dag, {fornavn}. Det er her, AI sparer dig mest tid, og her, en fejl hurtigst når ud af huset.",
-                "fallback": "I mails sparer AI dig mest tid, og det er også her, en fejl hurtigst når ud af huset."
+                "withContext": "Forestil dig, at du skriver til {modtagere} og slutter med \"Vi skal nok gøre det godt igen.\" Læs lige den sætning igen, {fornavn}. Hvad tror du, de regner med at få? Det er i mails, AI sparer dig mest tid, og det er også her, en fejl hurtigst når ud af huset.",
+                "fallback": "\"Vi skal nok gøre det godt igen.\" Det lyder venligt. Hvis du fik den besked efter en forsinket levering, hvad ville du så regne med at få? I mails sparer AI dig mest tid, og det er også her, en fejl hurtigst når ud af huset."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "Et mailudkast fra AI er et første bud på en mail, som du selv tjekker og sender. Det sparer dig mest tid i de mails, du skriver hver dag.\n\nDet er til svar på henvendelser og til at rydde op i din egen tekst. Men en forkert dato eller et løfte, ingen har givet, kan ligge hos en kunde på få sekunder. Tre vaner gør forskellen.\n\nGør tre ting, før du beder om udkastet:\n\n- **Giv AI mailen, du svarer på.** Så skal den ikke gætte, hvad der blev spurgt om. Fjern navne og kontaktoplysninger, hvis værktøjet ikke er godkendt til kundedata.\n- **Skriv tone og længde.** \"Rolig og venlig, du-form, højst 100 ord.\" Uden det får du en lang og stiv mail.\n- **Skriv, hvad der ikke må stå.** \"Lov ikke, at gebyret frafaldes.\"\n\nAI er også god til at rydde op i din egen tekst. Sig præcist, hvad du vil have:\n\n- **Form.** \"Højst fem linjer.\" \"Punktform med ét punkt pr. emne.\"\n- **Behold.** \"Behold alle datoer, navne og spørgsmål.\"\n- **Intet nyt.** \"Tilføj ikke noget, der ikke står i min tekst.\"\n\nTjek tre ting, før du trykker send:\n\n- **Navne og titler.** AI blander dem sammen.\n- **Datoer og tidspunkter.** AI kan skrive \"i næste uge kl. 10\", når det skulle være \"i morgen kl. 14\".\n- **Løfter.** Rabatter, frister og erstatninger, ingen har besluttet.",
+                  "text": "En utilfreds kunde kan læse en venlig vending som et tilbud om erstatning. Skriv hellere, hvad du beklager: \"Det er tredje gang, jeres varer kommer for sent. Det er jeg ked af.\"\n\nEt mailudkast fra AI er et første bud på en mail, som du selv tjekker og sender. Det sparer dig mest tid i de mails, du skriver hver dag. Men en forkert dato eller et løfte, ingen har givet, kan ligge hos en kunde på få sekunder.\n\nBrug de fem ting fra modul 2, og gør især tre ting tydelige, før du beder om udkastet:\n\n- **Giv AI mailen, du svarer på.** Så skal den ikke gætte, hvad der blev spurgt om. Fjern navne og kontaktoplysninger, hvis værktøjet ikke er godkendt til kundedata.\n- **Skriv tone og længde.** \"Rolig og venlig, du-form, højst 100 ord.\" Uden det får du en lang og stiv mail.\n- **Skriv, hvad der ikke må stå.** \"Lov ikke, at gebyret frafaldes.\"\n\nHar du allerede skrevet mailen, kan AI rydde op i din tekst. Sig præcist, hvad du vil have:\n\n- **Form.** \"Højst fem linjer.\" \"Punktform med ét punkt pr. emne.\"\n- **Behold.** \"Behold alle datoer, navne og spørgsmål.\"\n- **Intet nyt.** \"Tilføj ikke noget, der ikke står i min tekst.\" Ellers fylder AI gerne på.\n\nLæs til sidst udkastet som den, der får mailen. Tjek tre ting, før du trykker send:\n\n- **Navne og titler.** AI blander dem sammen.\n- **Datoer og tidspunkter.** \"I morgen kl. 14\" kan være blevet til \"i næste uge kl. 10\".\n- **Løfter.** Rabatter, frister og erstatninger, ingen har besluttet.",
                   "video": null,
                   "teaser": ""
                 },
@@ -1497,13 +1497,13 @@
                   "label": "PRØV",
                   "type": "fri opgave",
                   "tasks": {
-                    "own": "Tænk på en mail, du skal svare på i dag. Beskriv den uden navne og kontaktoplysninger, og bed om et udkast til et svar til {modtagere} med tone, længde og det, der ikke må stå. Tjek udkastet for navne, datoer og løfter, og ret det med mindst én opfølgning.",
-                    "ownFallback": "Tænk på en mail, du skal svare på i dag. Beskriv den uden navne og kontaktoplysninger, og bed om et udkast til et svar med tone, længde og det, der ikke må stå. Tjek udkastet for navne, datoer og løfter, og ret det med mindst én opfølgning.",
-                    "example": "Svar på klagen fra Bølgegrøn Kaffe, som er vedhæftet. Bed om et udkast med tone, længde og det, der ikke må stå. Du ved: Næste levering er fredag kl. 7–10, og du må ikke love kompensation. Tjek udkastet, og ret det med mindst én opfølgning.",
+                    "own": "Tænk på en mail, du skal besvare i dag. Beskriv indholdet uden navne og kontaktoplysninger, og bed AI om et udkast til et svar til {modtagere}. Angiv tone, længde og det, der ikke må stå. Tjek navne, datoer og løfter, og ret udkastet med mindst én opfølgning.",
+                    "ownFallback": "Tænk på en mail, du skal besvare i dag. Beskriv indholdet uden navne og kontaktoplysninger, og bed AI om et udkast til et svar. Angiv tone, længde og det, der ikke må stå. Tjek navne, datoer og løfter, og ret udkastet med mindst én opfølgning.",
+                    "example": "Du er Kim Lund. Indkøbschefen hos Bølgegrøn Kaffe venter på svar. Brug den vedhæftede klage. Du ved: Fragtpartneren er en dag forsinket, næste levering er bekræftet til fredag kl. 7–10, og du må ikke love kompensation. Bed om et udkast med tone, længde og det, der ikke må stå. Tjek udkastet, og ret det med mindst én opfølgning.",
                     "roles": {
-                      "salg": "Svar Rasmus hos Fjordlys Møbler, som er utilfreds med returgebyret for 34 returer. Du ved: 8 skyldes transportskader, der er møde i morgen kl. 14, og du må ikke love, at gebyret frafaldes. Tjek udkastet, og ret det med mindst én opfølgning.",
-                      "marketing": "Skriv mailen, der varsler kunderne om, at sidste frist for ordrer flyttes til kl. 13 i uge 47–51. Den skal følge toneguiden og være på højst otte linjer. Tjek udkastet, og ret det med mindst én opfølgning.",
-                      "oekonomi": "Svar Thomas hos Kragsø Vin, som mener, at september-fakturaen er for høj. Du ved: Sagen bliver undersøgt, og du må ikke love en kreditnota eller nævne et beløb. Tjek udkastet, og ret det med mindst én opfølgning."
+                      "salg": "Rasmus hos Fjordlys Møbler er utilfreds med returgebyret for 34 returer. Du ved: 8 skyldes transportskader, I mødes i morgen kl. 14, og du må ikke love, at gebyret frafaldes. Bed om en kort, venlig mail med tone og længde. Tjek oplysningerne, og ret udkastet med mindst én opfølgning.",
+                      "marketing": "Skriv mailen, der varsler kunderne om, at sidste frist for ordrer flyttes til kl. 13 i uge 47–51. Den skal følge toneguiden og være på højst otte linjer. Lov ikke levering inden jul. Tjek tidspunkt og uger, og ret udkastet med mindst én opfølgning.",
+                      "oekonomi": "Thomas hos Kragsø Vin mener, at fakturaen for september er for høj. Bed om et roligt svar på højst fem linjer. Du ved: Sagen bliver undersøgt, og du må ikke love en kreditnota eller nævne et beløb. Tjek udkastet, og ret det med mindst én opfølgning."
                     }
                   },
                   "material": null,
@@ -1536,15 +1536,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvordan skal mailen lyde, hvor lang må den være, og hvad må du ikke love?",
-                    "Læs udkastet med tre briller: navne, datoer, løfter. Ret det første, du finder, med en opfølgning.",
+                    "Hvordan skal mailen lyde, hvor lang skal den være, og er der noget, du ikke må love?",
+                    "Læs udkastet med tre briller: navne, datoer, løfter. Find én konkret ting, der skal rettes, og bed AI rette den med en opfølgning.",
                     "\"Skriv et udkast til et svar på den vedhæftede klage. Modtageren er indkøbschef og utilfreds. Rolig og venlig tone, du-form, højst 100 ord. Beklag, forklar, at fragtpartneren er en dag forsinket, og sig, at næste levering kommer fredag kl. 7–10. Lov ikke kompensation.\" Derefter: \"Udkastet skriver 'mandag'. Ret det til fredag kl. 7–10, og fjern sætningen om, at vi 'vil gøre det godt igen'. Det lyder som et løfte.\""
                   ],
                   "facit": null,
                   "help": "vist"
                 }
               ],
-              "outro": "Tone, længde og grænser først, og tre tjek til sidst. Næste gang gør du det samme med et møde.",
+              "outro": "I mailen kunne du slå leveringstidspunktet op. På et møde kan nogen nøjes med at sige \"måske fredag\". Næste gang ser du, hvor det hører hjemme i et referat.",
               "quiz": [
                 {
                   "question": "Du skal svare en kunde med hjælp fra AI. Hvad giver du AI?",
@@ -1597,15 +1597,15 @@
               "optional": false,
               "tjek": 2,
               "intro": {
-                "withContext": "Et referat er kun noget værd, hvis alle ved, hvad de skal gøre bagefter, {fornavn}. AI laver det på et minut, og nogle gange lægger den ord i munden på folk.",
-                "fallback": "Et referat er kun noget værd, hvis alle ved, hvad de skal gøre bagefter. AI laver det på et minut, og nogle gange lægger den ord i munden på folk."
+                "withContext": "\"Aftalte vi egentlig det?\" Du har lige sendt et referat rundt, og nu ringer en kollega. Hvor i dine noter ville du lede efter svaret, {fornavn}? AI laver referatet på et minut, og nogle gange lægger den ord i munden på folk.",
+                "fallback": "\"Aftalte vi egentlig det?\" Du har lige sendt et referat rundt, og nu ringer en kollega. Hvor i dine noter ville du lede efter svaret? AI laver referatet på et minut, og nogle gange lægger den ord i munden på folk."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "Et referat er en kort oversigt over, hvad et møde besluttede, og hvem der gør hvad bagefter. AI kan lave det ud fra dine rå noter på et minut.\n\nDet skal sikre, at alle ved, hvad de skal gøre efter mødet. Giv AI dine rå noter, og bed om tre ting:\n\n- **Beslutninger.** Hvad blev besluttet?\n- **Opgaver.** Hvem gør hvad, og hvornår? Hver opgave skal have en ansvarlig og en frist.\n- **Åbne spørgsmål.** Hvad blev ikke afklaret?\n\nTilføj én linje, der gør hele forskellen: \"Skriv 'frist mangler' eller 'ansvarlig mangler' i stedet for at gætte.\"\n\nUden den linje fylder AI hullerne ud. Tjek tre ting i referatet:\n\n- **Er det en beslutning?** \"Ali undersøger muligheden\" bliver let til \"Det blev besluttet\".\n- **Står fristen i noterne?** \"Senest fredag\" kan være noget, AI har fundet på.\n- **Har personen sagt det?** AI lægger gerne en konklusion i munden på den, der nævnte emnet.\n\nHold referatet op mod noterne, før du sender det. Det tager to minutter, og det er dit navn, der står under.\n\nVil du optage mødet, så sig det til alle på forhånd. Optag kun, hvis de siger ja, og jeres regler tillader det. En optagelse er persondata om alle, der taler.",
+                  "text": "Et referat er en kort oversigt over, hvad et møde besluttede, og hvem der gør hvad bagefter. Når en kollega åbner det, skal det være let at finde ud af, hvad der er aftalt. AI kan lave det ud fra dine rå noter på et minut.\n\nGiv AI dine rå noter, og bed om tre ting:\n\n- **Beslutninger.** Hvad blev I enige om?\n- **Opgaver.** Hvem gør hvad, og hvornår? Hver opgave skal have en ansvarlig og en frist.\n- **Åbne spørgsmål.** Hvad er endnu ikke afklaret?\n\n\"Hvem tager den?\" er et spørgsmål. Det er ikke en opgave til den, der talte sidst. Tilføj derfor én linje, der gør hele forskellen: \"Skriv 'frist mangler' eller 'ansvarlig mangler' i stedet for at gætte.\"\n\nUden den linje fylder AI hullerne ud. Hold referatet op mod noterne, før du sender det, og tjek tre ting:\n\n- **Er det en beslutning?** At undersøge en mulighed er ikke at beslutte noget. \"Ali undersøger muligheden\" bliver let til \"Det blev besluttet\".\n- **Står fristen i noterne?** \"Senest fredag\" kan være noget, AI har fundet på.\n- **Har personen sagt det?** AI lægger gerne en konklusion i munden på den, der nævnte emnet.\n\nSæt en streg under den sætning i noterne, der støtter hver beslutning. Mangler du en, har du et spørgsmål til mødedeltagerne. Det tager to minutter, og det er dit navn, der står under.\n\nVil du optage mødet, så sig det til alle på forhånd. Optag kun, hvis de siger ja, og jeres regler tillader det. En optagelse er persondata om alle, der taler.",
                   "video": null,
                   "teaser": ""
                 },
@@ -1614,13 +1614,13 @@
                   "label": "PRØV",
                   "type": "fri opgave",
                   "tasks": {
-                    "own": "Tag noterne fra et møde, du har været til for nylig, og fjern navne og fortrolige tal. Skriv rollerne i stedet. Bed om beslutninger, opgaver med ansvarlig og frist og åbne spørgsmål. Hold referatet op mod dine noter, og skriv til mig, om AI fandt på noget.",
-                    "ownFallback": "Tag noterne fra et møde, du har været til for nylig, og fjern navne og fortrolige tal. Skriv rollerne i stedet. Bed om beslutninger, opgaver med ansvarlig og frist og åbne spørgsmål. Hold referatet op mod dine noter, og skriv til mig, om AI fandt på noget.",
-                    "example": "Noterne fra Nordlys' driftsmøde i uge 40 er vedhæftet. Bed om beslutninger, opgaver med ansvarlig og frist og åbne spørgsmål. Hold referatet op mod noterne, og skriv, om AI fandt på noget.",
+                    "own": "Find noterne fra et møde, du har været til for nylig. Fjern navne og fortrolige tal, og skriv rollerne i stedet. Bed AI lave et referat med beslutninger, opgaver med ansvarlig og frist og åbne spørgsmål. Bed AI markere, når en ansvarlig eller en frist mangler. Hold referatet op mod dine noter, og skriv til mig, om AI har tilføjet noget, der ikke blev sagt.",
+                    "ownFallback": "Find noterne fra et møde, du har været til for nylig. Fjern navne og fortrolige tal, og skriv rollerne i stedet. Bed AI lave et referat med beslutninger, opgaver med ansvarlig og frist og åbne spørgsmål. Bed AI markere, når en ansvarlig eller en frist mangler. Hold referatet op mod dine noter, og skriv til mig, om AI har tilføjet noget, der ikke blev sagt.",
+                    "example": "Nordlys har holdt driftsmøde i uge 40, og noterne er vedhæftet. Bed AI lave et referat med beslutninger, opgaver med ansvarlig og frist og åbne spørgsmål. Bed AI markere, når en ansvarlig eller en frist mangler. Hold referatet op mod noterne, og skriv, om AI har fundet på noget.",
                     "roles": {
-                      "salg": "Samme noter. Bed desuden om en liste over det, der skal siges til kunderne, og hvem der siger det. Hold referatet op mod noterne.",
-                      "marketing": "Samme noter. Bed desuden om de punkter, der skal med i nyhedsbrevet til kunderne. Hold referatet op mod noterne.",
-                      "oekonomi": "Samme noter. Bed desuden om en liste over de beslutninger, der koster penge, og hvilke beløb der mangler. Hold referatet op mod noterne."
+                      "salg": "Brug noterne fra driftsmødet i uge 40. Bed om beslutninger, opgaver og åbne spørgsmål. Få en ansvarlig og en frist på hver opgave, eller få markeret, hvad der mangler. Bed desuden om en liste over det, der skal siges til kunderne, og hvem der siger det. Hold referatet op mod noterne, og skriv, om det passer.",
+                      "marketing": "Brug noterne fra driftsmødet i uge 40. Bed om beslutninger, opgaver og åbne spørgsmål. Få en ansvarlig og en frist på hver opgave, eller få markeret, hvad der mangler. Bed desuden om de punkter, der skal med i nyhedsbrevet til kunderne. Hold referatet op mod noterne, og skriv, om det passer.",
+                      "oekonomi": "Brug noterne fra driftsmødet i uge 40. Bed om beslutninger, opgaver og åbne spørgsmål. Få en ansvarlig og en frist på hver opgave, eller få markeret, hvad der mangler. Bed desuden om en liste over de beslutninger, der koster penge, og hvilke beløb der mangler. Hold referatet op mod noterne, og skriv, om det passer."
                     }
                   },
                   "material": null,
@@ -1647,15 +1647,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvilke tre dele skal referatet have, og hvad skal hver opgave indeholde?",
-                    "Bed AI skrive \"frist mangler\" i stedet for at gætte. Tjek bagefter hver beslutning og hver frist mod noterne.",
+                    "Et referat skal vise forskellen på det, I besluttede, det, I skal gøre, og det, I endnu ikke har afklaret. Hvad skal hver opgave indeholde?",
+                    "Bed AI skrive \"frist mangler\" eller \"ansvarlig mangler\" i stedet for at gætte. Tjek bagefter, at hver beslutning og hver frist faktisk står i noterne.",
                     "\"Lav et referat ud fra de vedhæftede noter. Del det op i beslutninger, opgaver og åbne spørgsmål. Hver opgave skal have en ansvarlig og en frist. Skriv 'frist mangler' eller 'ansvarlig mangler', hvis det ikke står i noterne. Tilføj ikke noget, der ikke står der.\" Derefter: \"Referatet skriver, at det blev besluttet at leje ekstern lagerplads. I noterne står kun, at Ali undersøger det. Ret det til et åbent spørgsmål.\""
                   ],
                   "facit": null,
                   "help": "vist"
                 }
               ],
-              "outro": "Du fangede det, der ikke stod i noterne. Det sidste modul handler om, hvad der sker, når AI ikke bare svarer, men arbejder selv.",
+              "outro": "Du har skilt det, der skal undersøges, fra det, der er besluttet. Det sidste modul handler om, hvad der sker, når AI ikke bare svarer, men arbejder selv. Hvad hvis du hver mandag fik en oversigt over forsinkede ordrer, så du kunne reagere, før kunden ringede?",
               "quiz": [
                 {
                   "question": "Hvilken linje i din referat-prompt forhindrer, at AI gætter frister?",
@@ -1716,15 +1716,15 @@
               "optional": false,
               "tjek": 2,
               "intro": {
-                "withContext": "Alle taler om agenter, {fornavn}. De fleste mener fire forskellige ting med ordet. Her får du styr på dem, så du kan vælge den rigtige til dit arbejde som {rolle}.",
-                "fallback": "Alle taler om agenter. De fleste mener fire forskellige ting med ordet. Her får du styr på dem, så du kan vælge den rigtige."
+                "withContext": "Det er mandag morgen, {fornavn}. På dit bord ligger en liste over forsinkede ordrer. Hvad må AI gøre, mens du er på vej på arbejde? Alle taler om agenter, men de fleste mener fire forskellige ting med ordet. Her får du styr på dem, så du kan vælge den rigtige til dit arbejde som {rolle}.",
+                "fallback": "Det er mandag morgen. På dit bord ligger en liste over forsinkede ordrer. Hvad ville du sige, hvis alle kunderne på listen allerede havde fået en mail fra dig? Alle taler om agenter, men de fleste mener fire forskellige ting med ordet. Her får du styr på dem, så du kan vælge den rigtige."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "video",
-                  "text": "En agent er AI, der får et mål og selv lægger en plan, bruger værktøjer og arbejder i flere trin, til opgaven er løst. Den handler, den skriver ikke bare.\n\nEn agent er til opgaver med flere trin, hvor du ikke vil sidde med hele vejen. Men den er det øverste trin på en stige, og de fleste opgaver kan løses længere nede.\n\n- **Chat.** Du spørger, AI svarer, og du gør selv resten. God til udkast, idéer og spørgsmål.\n- **Egen assistent.** En chat med faste instruktioner og filer, du har lagt ind én gang. God til den opgave, du løser på samme måde hver uge.\n- **Planlagt opgave.** En prompt, der kører af sig selv på et fast tidspunkt. God til den ugentlige oversigt.\n- **Agent.** Du giver et mål. AI lægger selv en plan, bruger værktøjer som mail, filer og nettet og arbejder i flere trin, til opgaven er løst.\n\nEn agent er anderledes på tre måder:\n\n- **Den planlægger selv.** Du siger hvad, ikke hvordan.\n- **Den handler.** Den kan sende, gemme, flytte og bestille, ikke kun skrive.\n- **Den fortsætter.** Den arbejder videre uden at vente på dig efter hvert trin.\n\nDet er også derfor, den kan gøre skade. En chat, der tager fejl, giver et dårligt udkast. En agent, der tager fejl, har sendt mailen.\n\nAnsvaret flytter ikke over til agenten. Det er dig, der satte den i gang, og dig, der står med resultatet.\n\nVælg det laveste trin, der løser opgaven.",
+                  "text": "En agent er AI, der får et mål og selv lægger en plan, bruger værktøjer og arbejder i flere trin, til opgaven er løst. Den handler, den skriver ikke bare.\n\nEn agent er til opgaver med flere trin, hvor du ikke vil sidde med hele vejen. Men den er det øverste trin på en stige, og de fleste opgaver kan løses længere nede.\n\n- **Chat.** Du spørger, AI svarer, og du gør selv resten. God til udkast, idéer og spørgsmål.\n- **Egen assistent.** En chat med faste instruktioner og filer, du har lagt ind én gang. God til den opgave, du løser på samme måde hver uge.\n- **Planlagt opgave.** En prompt, der kører af sig selv på et fast tidspunkt. God til den ugentlige oversigt, fx forsinkede ordrer hver mandag morgen.\n- **Agent.** Du giver et mål. AI lægger selv en plan, bruger værktøjer som mail, filer og nettet og arbejder i flere trin, til opgaven er løst.\n\nEn agent er anderledes på tre måder:\n\n- **Den planlægger selv.** Du siger hvad, ikke hvordan.\n- **Den handler.** Den kan sende, gemme, flytte og bestille, ikke kun skrive.\n- **Den fortsætter.** Den arbejder videre uden at vente på dig efter hvert trin.\n\nDet er også derfor, den kan gøre skade. En chat, der tager fejl, giver et dårligt udkast. En agent, der tager fejl, har sendt mailen.\n\nAnsvaret flytter ikke over til agenten. Det er dig, der satte den i gang, og dig, der står med resultatet.\n\nVælg det laveste trin, der løser opgaven.",
                   "video": {
                     "title": "Fire trin på stigen",
                     "length": "1:50",
@@ -1737,13 +1737,13 @@
                   "label": "PRØV",
                   "type": "vælg den bedste",
                   "tasks": {
-                    "own": "Her er én opgave og tre måder at løse den på. Vælg den bedste, og skriv én sætning om hvorfor. Skriv så, hvilket trin på stigen der passer til {opgave_1}.",
-                    "ownFallback": "Her er én opgave og tre måder at løse den på. Vælg den bedste, og skriv én sætning om hvorfor. Skriv så én opgave fra dit eget arbejde, og hvilket trin på stigen der passer til den.",
-                    "example": "Kim Lund hos Nordlys vil hver mandag kl. 7 have en oversigt over forsinkede ordrer til kunder som Bølgegrøn Kaffe. Vælg den bedste af de tre løsninger, og skriv én sætning om hvorfor.",
+                    "own": "Her er én opgave og tre måder at løse den på: Kim Lund vil have en oversigt over forsinkede ordrer hver mandag kl. 7, og kun Kim skal have den. Vælg den bedste af de tre løsninger, og begrund dit valg i én sætning. Skriv så, hvilket trin på stigen der passer til {opgave_1}.",
+                    "ownFallback": "Her er én opgave og tre måder at løse den på: Kim Lund vil have en oversigt over forsinkede ordrer hver mandag kl. 7, og kun Kim skal have den. Vælg den bedste af de tre løsninger, og begrund dit valg i én sætning. Skriv så én opgave fra dit eget arbejde, og hvilket trin på stigen der passer til den.",
+                    "example": "Som Kim Lund hos Nordlys vil du hver mandag kl. 7 have en oversigt over forsinkede ordrer til kunder som Bølgegrøn Kaffe. Du vil selv vurdere, hvem du skal kontakte. Vælg den bedste af de tre løsninger, og forklar dit valg i én sætning.",
                     "roles": {
-                      "salg": "Opgaven er: Hver fredag vil du have en liste over kunder, du ikke har talt med i 30 dage. A: en agent, der selv skriver til dem. B: en planlagt opgave, der sender listen til dig. C: du spørger i chatten, når du husker det.",
-                      "marketing": "Opgaven er: Den første i hver måned vil du have tallene for sidste måneds opslag samlet. A: en agent, der også udgiver næste måneds opslag. B: en planlagt opgave, der sender oversigten til dig. C: du spørger i chatten, når du husker det.",
-                      "oekonomi": "Opgaven er: Hver mandag vil du have en liste over fakturaer, der er forfaldet. A: en agent, der selv sender rykkere. B: en planlagt opgave, der sender listen til dig. C: du spørger i chatten, når du husker det."
+                      "salg": "Hver fredag vil du have en liste over kunder, du ikke har talt med i 30 dage. A: en agent, der selv skriver til dem. B: en planlagt opgave, der sender listen til dig. C: du spørger i chatten, når du husker det. Vælg A, B eller C, og begrund dit valg i én sætning.",
+                      "marketing": "Den første i hver måned vil du have tallene for sidste måneds opslag samlet. A: en agent, der også udgiver næste måneds opslag. B: en planlagt opgave, der sender oversigten til dig. C: du spørger i chatten, når du husker det. Vælg A, B eller C, og begrund dit valg i én sætning.",
+                      "oekonomi": "Hver mandag vil du have en liste over fakturaer, der er forfaldet. A: en agent, der selv sender rykkere. B: en planlagt opgave, der sender listen til dig. C: du spørger i chatten, når du husker det. Vælg A, B eller C, og begrund dit valg i én sætning."
                     }
                   },
                   "material": null,
@@ -1783,15 +1783,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvad er det laveste trin, der løser opgaven?",
-                    "Opgaven er den samme hver uge, og ingen har bedt AI skrive til kunderne.",
+                    "Hvilket trin på stigen er nok til at løse netop denne opgave? Vælg det laveste.",
+                    "Opgaven kommer igen hver uge, men oversigten skal kun til Kim. Ingen har bedt AI skrive til kunderne.",
                     "\"B. Opgaven er den samme hver mandag, så den kan planlægges, og oversigten går kun til Kim. A skriver til kunder, uden at nogen har set det. C virker, men bliver glemt. Hos mig er det ugentlige statusmøde en planlagt opgave, og kundesvar bliver i chatten.\""
                   ],
                   "facit": "B i alle fire udgaver. A sender eller udgiver noget til andre uden godkendelse. C er en chat, hvor en planlagt opgave er nok.",
                   "help": "vist"
                 }
               ],
-              "outro": "Det laveste trin, der løser opgaven. Næste gang lærer du et greb mere at kende: en skill. Derefter ser du, hvornår en opgave faktisk kræver en agent.",
+              "outro": "Det laveste trin, der løser opgaven. Listen er til dig. Nogle af kunderne skal nok have en mail, og Peter fra kundeservice har tilbudt at hjælpe. Hvordan får I samme fremgangsmåde, når I sidder med hver jeres sag? Næste gang lærer du et greb til det at kende: en skill. Derefter ser du, hvornår en opgave faktisk kræver en agent.",
               "quiz": [
                 {
                   "question": "Hver mandag vil du have en oversigt over sidste uges ordrer uden selv at gøre noget. Hvad passer?",
@@ -1844,15 +1844,15 @@
               "optional": false,
               "tjek": 2,
               "intro": {
-                "withContext": "Du løser {opgave_1} på nogenlunde samme måde hver gang, {fornavn}. Den måde kan du gemme, så AI gør det ens hver gang, og så dine kolleger kan bruge den.",
-                "fallback": "Nogle opgaver løser du på samme måde hver gang. Den måde kan du gemme, så AI gør det ens hver gang, og så dine kolleger kan bruge den."
+                "withContext": "Hvis en kollega skulle overtage {opgave_1} i morgen, {fornavn}, hvad ville du så vise først? Hos Nordlys har Peter fra kundeservice set Kims færdige mail. Nu vil han vide, hvordan Kim nåede frem til den. Den måde kan du gemme, så AI gør det ens hver gang, og så dine kolleger kan bruge den.",
+                "fallback": "Peter fra kundeservice skal overtage nogle af Kims klagesvar. Han har set den færdige mail. Nu vil han vide, hvordan Kim nåede frem til den. Den måde kan du gemme, så AI gør det ens hver gang, og så dine kolleger kan bruge den."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "En skill er en gemt arbejdsgang. Den fortæller AI, hvordan en bestemt slags opgave skal løses hos jer, trin for trin og med samme resultat hver gang.\n\nEn skill er til de opgaver, du løser igen og igen, og som skal se ens ud, uanset hvem der løser dem. I ChatGPT og Claude hedder det en skill. I Copilot hedder det en færdighed. Det er det samme.\n\nEn skill indeholder fire ting:\n\n- **Hvornår den skal bruges.** \"Når jeg skal svare på en klage fra en erhvervskunde.\"\n- **Hvad den skal have.** \"Kundens besked og ordrenummeret.\"\n- **Hvilke trin den skal tage.** \"Beklag. Forklar årsagen kort. Sig, hvad vi gør nu.\"\n- **Hvordan resultatet skal se ud.** \"Højst 150 ord, høflig tone, ingen fagord.\"\n\nDen ligner tre ting, du kender, men er ikke det samme:\n\n- **Faste instruktioner** gælder alt, du laver. En skill gælder én slags opgave.\n- **En skabelon** er en prompt, du selv sætter ind. En skill finder AI selv frem, når opgaven passer.\n- **En agent** handler selv i flere trin. En skill er opskriften. En agent kan bruge en skill, ligesom du kan.\n\nLav en skill, når du har løst opgaven mindst tre gange på samme måde, og resultatet skal se ens ud hver gang.\n\nSkriv aldrig kundenavne eller andet fortroligt ind i en skill. Den kan blive delt.",
+                  "text": "I modul 2 gemte du en prompt som skabelon. Peter har også brug for at vide, hvad han skal undersøge, inden han skriver. Det er en skill til.\n\nEn skill er en gemt arbejdsgang. Den fortæller AI, hvordan en bestemt slags opgave skal løses hos jer, trin for trin og med samme resultat hver gang.\n\nEn skill er til de opgaver, du løser igen og igen, og som skal se ens ud, uanset hvem der løser dem. I ChatGPT og Claude hedder det en skill. I Copilot hedder det en færdighed. Det er det samme.\n\nEn skill indeholder fire ting:\n\n- **Hvornår den skal bruges.** \"Når jeg skal svare på en klage fra en erhvervskunde.\"\n- **Hvad den skal have.** \"Kundens besked og ordrenummeret.\"\n- **Hvilke trin den skal tage.** \"Beklag. Forklar årsagen kort. Sig, hvad vi gør nu.\"\n- **Hvordan resultatet skal se ud.** \"Højst 150 ord, høflig tone, ingen fagord.\"\n\nDen ligner tre ting, du kender, men er ikke det samme:\n\n- **Faste instruktioner** gælder alt, du laver. En skill gælder én slags opgave.\n- **En skabelon** er en prompt, du selv finder frem og udfylder. En skill finder AI selv frem, når opgaven passer.\n- **En agent** handler selv i flere trin. En skill er opskriften. En agent kan bruge en skill, ligesom du kan.\n\nLav en skill, når du har løst opgaven mindst tre gange på samme måde, og resultatet skal se ens ud hver gang.\n\nSkriv aldrig kundenavne eller andet fortroligt ind i en skill. Den kan blive delt.",
                   "video": null,
                   "teaser": ""
                 },
@@ -1861,13 +1861,13 @@
                   "label": "PRØV",
                   "type": "vælg den bedste",
                   "tasks": {
-                    "own": "Her er én situation og tre måder at løse den på. Vælg den bedste, og skriv én sætning om hvorfor. Skriv så, om {opgave_1} egner sig til en skill, og hvorfor.",
-                    "ownFallback": "Her er én situation og tre måder at løse den på. Vælg den bedste, og skriv én sætning om hvorfor. Skriv så én opgave fra dit eget arbejde, der egner sig til en skill.",
-                    "example": "Hele kundeservice hos Nordlys skal svare på klager som den fra Bølgegrøn Kaffe på samme måde. Vælg den bedste af de tre løsninger, og skriv én sætning om hvorfor.",
+                    "own": "Hos Nordlys vil alle i kundeservice følge samme fremgangsmåde, når de svarer på klager. Her er tre måder at løse det på. Vælg den bedste, og skriv én sætning om hvorfor. Skriv så, om {opgave_1} egner sig til en skill, og hvorfor.",
+                    "ownFallback": "Hos Nordlys vil alle i kundeservice følge samme fremgangsmåde, når de svarer på klager. Her er tre måder at løse det på. Vælg den bedste, og skriv én sætning om hvorfor. Skriv så én opgave fra dit eget arbejde, der egner sig til en skill.",
+                    "example": "Alle i kundeservice hos Nordlys skal svare på klager som den fra Bølgegrøn Kaffe efter samme fremgangsmåde. Vælg den bedste af de tre løsninger, og skriv én sætning om hvorfor.",
                     "roles": {
-                      "salg": "Situationen er: Alle sælgere skal skrive opfølgning efter et kundemøde i samme opstilling. A: Hver sælger skriver det ind i sine faste instruktioner. B: En skill, alle deler. C: En agent, der selv sender opfølgningen til kunden.",
-                      "marketing": "Situationen er: Alle opslag på LinkedIn skal følge toneguiden og have samme opbygning. A: Hver medarbejder skriver det ind i sine faste instruktioner. B: En skill, alle deler. C: En agent, der selv udgiver opslagene.",
-                      "oekonomi": "Situationen er: Kommentarerne til månedsrapporten skal have samme opstilling hver måned. A: Du skriver det ind i dine faste instruktioner. B: En skill, afdelingen deler. C: En agent, der selv sender rapporten til direktøren."
+                      "salg": "Alle sælgere skal skrive opfølgning efter et kundemøde i samme opstilling. A: Hver sælger skriver det ind i sine faste instruktioner. B: En skill, alle deler. C: En agent, der selv sender opfølgningen til kunden. Vælg A, B eller C, og begrund dit valg i én sætning.",
+                      "marketing": "Alle opslag på LinkedIn skal følge toneguiden og have samme opbygning. A: Hver medarbejder skriver det ind i sine faste instruktioner. B: En skill, alle deler. C: En agent, der selv udgiver opslagene. Vælg A, B eller C, og begrund dit valg i én sætning.",
+                      "oekonomi": "Kommentarerne til månedsrapporten skal have samme opstilling hver måned. A: Du skriver det ind i dine faste instruktioner. B: En skill, afdelingen deler. C: En agent, der selv sender rapporten til direktøren. Vælg A, B eller C, og begrund dit valg i én sætning."
                     }
                   },
                   "material": null,
@@ -1907,15 +1907,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvilken løsning gælder kun denne ene slags opgave og kan bruges af alle?",
-                    "Faste instruktioner påvirker alt, medarbejderen laver. Agenten svarer kunder, uden at nogen har set svaret.",
+                    "Hvilken af løsningerne gælder netop denne ene slags opgave og kan deles mellem kollegerne?",
+                    "Faste instruktioner påvirker alt, medarbejderen laver. Agenten går et skridt videre og svarer selv kunderne, uden at nogen har set svaret. Er det det, teamet har brug for?",
                     "\"B. Klagesvar er én slags opgave, der skal løses ens af alle, og en skill kan deles. A blander klagereglerne ind i alt andet, og hver medarbejder får sin egen udgave. C sender svar, ingen har set. Hos mig egner den ugentlige leveringsstatus sig: samme trin og samme opstilling hver gang.\""
                   ],
                   "facit": "B i alle fire udgaver. A gælder alt, medarbejderen laver, og giver lige så mange udgaver, som der er medarbejdere. C handler over for andre uden godkendelse.",
                   "help": "vist"
                 }
               ],
-              "outro": "En skill er opskriften, og du bestemmer stadig, hvornår den bruges. Næste gang ser du, hvornår en opgave kræver en agent.",
+              "outro": "En skill er opskriften, og du bestemmer stadig, hvornår den bruges. Nu kan Peter få hjælp til klagesvaret. En kollega foreslår, at en agent også sender det. Næste gang ser du, hvad du skal vide, før du siger ja til det.",
               "quiz": [
                 {
                   "question": "Hvornår giver det mening at lave en skill?",
@@ -1968,15 +1968,15 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Husker du stigen fra Forstå, hvad en agent gør, {fornavn}? Chat, egen assistent, planlagt opgave og agent. Du kan godt bygge en agent til {opgave_1}. Spørgsmålet er, om du skal. Her får du tre spørgsmål, der afgør det, og tre ting, en agent altid skal have med.",
-                "fallback": "Husker du stigen fra Forstå, hvad en agent gør? Chat, egen assistent, planlagt opgave og agent. Du kan bygge en agent til næsten alt. Spørgsmålet er, om du skal. Her får du tre spørgsmål, der afgør det, og tre ting, en agent altid skal have med."
+                "withContext": "Husker du stigen fra Forstå, hvad en agent gør, {fornavn}? Chat, egen assistent, planlagt opgave og agent. Forestil dig, at du har givet en agent ansvaret for {opgave_1}. Hvor langt må den komme, før du vil se, hvad den har lavet? Her får du tre spørgsmål, der afgør, om opgaven egner sig, og tre ting, en agent altid skal have med.",
+                "fallback": "Husker du stigen fra Forstå, hvad en agent gør? Chat, egen assistent, planlagt opgave og agent. Forestil dig, at en agent har læst kundens klage og skrevet et svar. Må den også trykke på send? Her får du tre spørgsmål, der afgør, om en opgave egner sig til en agent, og tre ting, en agent altid skal have med."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "At vurdere en opgave til en agent er at afgøre, om agenten sparer dig mere tid, end det koster at holde øje med den. Og at sætte rammerne, før den går i gang.\n\nVurderingen er til at undgå agenter, der laver fejl, ingen kan kalde tilbage. Stil tre spørgsmål:\n\n- **Har opgaven flere trin?** Find, sammenlign, skriv, gem. Er der kun ét trin, er en prompt nok.\n- **Kan du tjekke resultatet?** Du skal kunne se, hvad agenten gjorde, og om det er rigtigt.\n- **Hvad koster en fejl?** En forkert oversigt til dig selv koster fem minutter. En forkert mail til 200 kunder kan ikke kaldes tilbage.\n\nLad være med at bygge en agent, når:\n\n- **Opgaven sker sjældent.** Det tager længere tid at sætte op, end det sparer.\n- **Den kræver dømmekraft hver gang.** Klager, forhandlinger og alt, der handler om mennesker.\n- **Du ikke kan forklare trinnene.** Kan du ikke beskrive opgaven for en vikar, kan du ikke beskrive den for en agent.\n\nGiv altid agenten tre ting:\n\n- **Et mål og en slutning.** Hvad skal være færdigt, og hvornår stopper den?\n- **Grænser.** Hvad må den læse, og hvad må den ændre? Giv så lidt adgang som muligt: læseadgang før skriveadgang, én mappe før hele drevet.\n- **Et sted, hvor den spørger.** Alt, der sendes til andre, koster penge eller ikke kan fortrydes, skal forbi dig først.\n\nStart med, at agenten kun laver udkast. Giv den mere frihed, når du har set den arbejde.",
+                  "text": "En oversigt, der tager fem minutter at lave, er ingen hjælp, hvis du bruger et kvarter på at rette den. At vurdere en opgave til en agent er at afgøre, om agenten sparer dig mere tid, end det koster at holde øje med den. Og at sætte rammerne, før den går i gang.\n\nStil tre spørgsmål:\n\n- **Har opgaven flere trin?** Find, sammenlign, skriv, gem. Er der kun ét trin, er en prompt nok.\n- **Kan du tjekke resultatet?** Du skal kunne se, hvad agenten gjorde, og om det er rigtigt.\n- **Hvad koster en fejl?** En forkert oversigt til dig selv koster fem minutter. En forkert mail til 200 kunder kan ikke kaldes tilbage.\n\nLad være med at bygge en agent, når:\n\n- **Opgaven sker sjældent.** Det tager længere tid at sætte op, end det sparer.\n- **Den kræver dømmekraft hver gang.** Klager, forhandlinger og alt, der handler om mennesker. En agent kan samle oplysningerne, men afgørelsen bliver hos dig.\n- **Du ikke kan forklare trinnene.** Kan du ikke beskrive opgaven for en vikar, kan du ikke beskrive den for en agent.\n\nGiv altid agenten tre ting:\n\n- **Et mål og en slutning.** Hvad skal være færdigt, og hvornår stopper den?\n- **Grænser.** Hvad må den læse, og hvad må den ændre? Giv så lidt adgang som muligt: læseadgang før skriveadgang, én mappe før hele drevet.\n- **Et sted, hvor den spørger.** Alt, der sendes til andre, koster penge eller ikke kan fortrydes, skal forbi dig først.\n\nStart med, at agenten kun laver udkast. Prøv den på en sag, du selv har løst, og se, om den stoppede det rigtige sted. Giv den mere frihed, når du har set den arbejde.",
                   "video": null,
                   "teaser": ""
                 },
@@ -1985,9 +1985,9 @@
                   "label": "PRØV",
                   "type": "hvad mangler",
                   "tasks": {
-                    "own": "Se på opgaven til agenten nedenfor. Skriv, hvad der mangler, før den må gå i gang. Skriv så, om {opgave_1} egner sig til en agent, og svar på de tre spørgsmål. Gem dit svar: Du bruger opgaven igen i næste lektion.",
-                    "ownFallback": "Se på opgaven til agenten nedenfor. Skriv, hvad der mangler, før den må gå i gang. Vælg så én opgave fra dit eget arbejde, og svar på de tre spørgsmål: flere trin, kan tjekkes, hvad koster en fejl. Gem dit svar: Du bruger opgaven igen i næste lektion.",
-                    "example": "En kollega hos Nordlys vil sætte en agent til at svare på alle klager, også fra kunder som Bølgegrøn Kaffe. Se på opgaven nedenfor, og skriv, hvad der mangler, før den må gå i gang.",
+                    "own": "Læs opgaven til agenten nedenfor. Skriv, hvad der mangler, før den må gå i gang. Vurdér derefter, om {opgave_1} egner sig til en agent, og svar på de tre spørgsmål. Gem dit svar: Du bruger opgaven igen i næste lektion.",
+                    "ownFallback": "Læs opgaven til agenten nedenfor. Skriv, hvad der mangler, før den må gå i gang. Vælg derefter én opgave fra dit eget arbejde, og svar på de tre spørgsmål: Har den flere trin, kan resultatet tjekkes, og hvad koster en fejl? Gem dit svar: Du bruger opgaven igen i næste lektion.",
+                    "example": "En kollega hos Nordlys vil have en agent til at svare på alle klager, også den fra Bølgegrøn Kaffe. Læs opgaven nedenfor, og skriv, hvad der mangler, før agenten må gå i gang.",
                     "roles": {
                       "salg": "Opgaven til agenten er: \"Gennemgå CRM hver uge, og send et tilbud med rabat til alle kunder, der ikke har bestilt i 60 dage.\" Skriv, hvad der mangler.",
                       "marketing": "Opgaven til agenten er: \"Skriv og udgiv tre opslag om ugen på LinkedIn ud fra vores nyheder.\" Skriv, hvad der mangler.",
@@ -2024,15 +2024,15 @@
                     }
                   ],
                   "hints": [
-                    "Hvad kan agenten gøre, som ikke kan fortrydes?",
-                    "Den må sende mails og give kompensation uden at spørge. Og hvad betyder \"rimeligt\"?",
+                    "Hvilke af agentens handlinger kan du ikke fortryde?",
+                    "Den må sende mails og give kompensation uden at spørge. Hvem skal afgøre, om kompensation er \"rimelig\", og hvornår må et svar sendes til kunden?",
                     "\"Der mangler et sted, hvor den spørger: Den må ikke sende svar eller give kompensation, før jeg har godkendt det. Adgangen er for bred: Den skal kun læse mail og prisliste, ikke ændre i CRM. 'Rimeligt' er en beslutning om penge, og den skal et menneske træffe. Agenten bør lave udkast og en liste, ikke svare selv. Min egen opgave: ugentlig leveringsstatus. Flere trin: ja. Kan tjekkes: ja, mod ordresystemet. Fejl: billig, den går kun til mig. Den egner sig.\""
                   ],
                   "facit": "Der mangler: godkendelse, før noget sendes eller loves; snævrere adgang (læse, ikke skrive); mål og slutning; og beslutningen om kompensation hører til hos et menneske. I rollevarianterne er det samme mønster: Agenten sender tilbud, opslag eller rykkere til andre uden godkendelse, og rabat og gebyr er beslutninger om penge.",
                   "help": "stoettet"
                 }
               ],
-              "outro": "Mål, grænser og et sted, hvor den spørger. Næste gang tager du den opgave, du lige har vurderet, og tegner hele arbejdsgangen selv.",
+              "outro": "Du har sat en grænse for, hvor langt agenten må gå. Næste gang tager du den opgave, du lige har vurderet, og tegner hele arbejdsgangen omkring den selv. Måske er der trin, du helst vil klare helt selv.",
               "quiz": [
                 {
                   "question": "Hvilken opgave egner sig bedst til en agent?",
@@ -2085,15 +2085,15 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Husker du de tre spørgsmål fra Vurdér, om opgaven kræver en agent, {fornavn}? Flere trin, kan det tjekkes, og hvad koster en fejl. Sidste lektion i forløbet: Du tager {opgave_1}, eller den opgave, du vurderede sidst, og deler den op, så du kan se, hvor AI hjælper, og hvor du selv skal være med. Du klarer den selv i dag.",
-                "fallback": "Husker du de tre spørgsmål fra Vurdér, om opgaven kræver en agent? Flere trin, kan det tjekkes, og hvad koster en fejl. Sidste lektion i forløbet: Du tager den opgave, du vurderede sidst, eller en anden, du gentager hver uge, og deler den op, så du kan se, hvor AI hjælper, og hvor du selv skal være med. Du klarer den selv i dag."
+                "withContext": "Husker du de tre spørgsmål fra Vurdér, om opgaven kræver en agent, {fornavn}? Flere trin, kan det tjekkes, og hvad koster en fejl. Sidste lektion i forløbet: Du tager {opgave_1}, eller den opgave, du vurderede sidst, og deler den op, så du kan se, hvor AI hjælper, og hvor du selv skal være med. Hvad sætter arbejdet i gang? En mail, et møde eller en fast dag i kalenderen? Du klarer den selv i dag.",
+                "fallback": "Husker du de tre spørgsmål fra Vurdér, om opgaven kræver en agent? Flere trin, kan det tjekkes, og hvad koster en fejl. Sidste lektion i forløbet: Du tager den opgave, du vurderede sidst, eller en anden, du gentager hver uge, og deler den op, så du kan se, hvor AI hjælper, og hvor du selv skal være med. Tænk, at du skal vise en kollega, hvordan du kommer fra den første mail til et svar, du vil sende. Du klarer den selv i dag."
               },
               "blocks": [
                 {
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "En AI-arbejdsgang er en opgave, du har delt op i trin, med det rigtige greb til hvert trin. Nogle trin klarer AI, andre klarer du selv.\n\nDen er til de opgaver, du gentager, så du ved, hvor AI sparer dig tid, og hvor du skal se efter. De fleste opgaver består af flere trin, og AI er ikke lige god til dem alle. Del opgaven op, før du vælger værktøj.\n\nGør tre ting:\n\n- **Skriv trinnene ned.** Fra opgaven lander hos dig, til den er afleveret. Fire til syv trin er nok.\n- **Vælg et greb til hvert trin.** Se listen nedenfor.\n- **Sæt et kontrolpunkt.** Hvor ser du resultatet, før det går videre?\n\nDu kan vælge mellem syv greb:\n\n- **Ingen AI.** Beslutninger, samtaler og alt, du ikke kan tjekke.\n- **Prompt.** Et udkast eller et svar, du skal bruge én gang.\n- **Skabelon.** En prompt, du bruger igen med nye oplysninger.\n- **Egen assistent.** Faste instruktioner og filer til en opgave, du løser ofte.\n- **Skill.** En gemt arbejdsgang, der giver samme resultat hver gang, og som kan deles.\n- **Planlagt opgave.** Det, der skal ske på et fast tidspunkt.\n- **Agent.** Flere trin i træk, med grænser og godkendelse.\n\nEt eksempel, ugens kundestatus: 1) Hent tallene: planlagt opgave. 2) Find afvigelser: prompt, der viser beregningen. 3) Vurdér, hvad der skal gøres: ingen AI. 4) Skriv statusmailen: skabelon. 5) Læs igennem og send: ingen AI. Kontrolpunktet ligger før trin 5.\n\nStart med ét trin. Når det virker tre uger i træk, tager du det næste.",
+                  "text": "Du får en mail, finder en ordre, undersøger forsinkelsen, vælger et svar og sender det. Tilsammen er de små handlinger en arbejdsgang. En AI-arbejdsgang er en opgave, du har delt op i trin, med det rigtige greb til hvert trin. Nogle trin klarer AI, andre klarer du selv.\n\nDe fleste opgaver består af flere trin, og AI er ikke lige god til dem alle. Del opgaven op, før du vælger værktøj.\n\nGør tre ting:\n\n- **Skriv trinnene ned.** Fra opgaven lander hos dig, til den er afleveret. Fire til syv trin er nok.\n- **Vælg et greb til hvert trin.** Se listen nedenfor.\n- **Sæt et kontrolpunkt.** Hvor ser du resultatet, før det går videre?\n\nDu har mødt alle syv greb undervejs:\n\n- **Ingen AI.** Beslutninger, samtaler og alt, du ikke kan tjekke.\n- **Prompt.** Et udkast eller et svar, du skal bruge én gang.\n- **Skabelon.** En prompt, du bruger igen med nye oplysninger.\n- **Egen assistent.** Faste instruktioner og filer til en opgave, du løser ofte.\n- **Skill.** En gemt arbejdsgang, der giver samme resultat hver gang, og som kan deles.\n- **Planlagt opgave.** Det, der skal ske på et fast tidspunkt.\n- **Agent.** Flere trin i træk, med grænser og godkendelse.\n\nEt eksempel, ugens kundestatus: 1) Hent tallene: planlagt opgave. 2) Find afvigelser: prompt, der viser beregningen. 3) Vurdér, hvad der skal gøres: ingen AI. 4) Skriv statusmailen: skabelon. 5) Læs igennem og send: ingen AI. Kontrolpunktet ligger før trin 5.\n\nStart med ét trin. Når det virker tre uger i træk, tager du det næste.",
                   "video": null,
                   "teaser": ""
                 },
@@ -2102,13 +2102,13 @@
                   "label": "PRØV",
                   "type": "fri opgave",
                   "tasks": {
-                    "own": "Tag den opgave, du vurderede i sidste lektion, eller {opgave_1}. Skriv trinnene, vælg et greb til hvert trin, og sæt mindst ét kontrolpunkt. Bed AI udfordre din plan: Hvor er risikoen størst? Ret planen én gang. Skriv ikke navne eller kundedata.",
-                    "ownFallback": "Tag den opgave, du vurderede i sidste lektion, eller en anden, du gentager hver uge. Skriv trinnene, vælg et greb til hvert trin, og sæt mindst ét kontrolpunkt. Bed AI udfordre din plan: Hvor er risikoen størst? Ret planen én gang. Skriv ikke navne eller kundedata.",
-                    "example": "Tegn arbejdsgangen for, hvordan Kim Lund behandler en klage som den fra Bølgegrøn Kaffe, fra mailen kommer, til svaret er sendt. Skriv trinnene, vælg et greb til hvert, og sæt mindst ét kontrolpunkt. Bed AI udfordre planen, og ret den én gang.",
+                    "own": "Tag den opgave, du vurderede i sidste lektion, eller {opgave_1}. Skriv mindst fire trin ned. Vælg et greb til hvert trin, og lad mindst ét være uden AI. Sæt mindst ét kontrolpunkt: Hvor skal et menneske se resultatet, før det går videre? Bed AI udfordre din plan: Hvor er risikoen størst? Ret planen mindst én gang. Skriv ikke navne eller kundedata.",
+                    "ownFallback": "Tag den opgave, du vurderede i sidste lektion, eller en anden, du gentager hver uge. Skriv mindst fire trin ned. Vælg et greb til hvert trin, og lad mindst ét være uden AI. Sæt mindst ét kontrolpunkt: Hvor skal et menneske se resultatet, før det går videre? Bed AI udfordre din plan: Hvor er risikoen størst? Ret planen mindst én gang. Skriv ikke navne eller kundedata.",
+                    "example": "Du er Kim Lund hos Nordlys. Tegn arbejdsgangen fra det øjeblik, klagen fra Bølgegrøn Kaffe lander i indbakken, til kunden har fået svar. Skriv mindst fire trin. Vælg et greb til hvert trin, og lad mindst ét være uden AI. Sæt mindst ét kontrolpunkt. Bed AI udfordre planen, og ret den mindst én gang.",
                     "roles": {
-                      "salg": "Tegn arbejdsgangen fra et kundemøde er slut, til CRM er opdateret, og opfølgningen er sendt. Skriv trinnene, vælg greb, og sæt mindst ét kontrolpunkt. Bed AI udfordre planen, og ret den én gang.",
-                      "marketing": "Tegn arbejdsgangen for en uges opslag, fra idé til udgivet. Skriv trinnene, vælg greb, og sæt mindst ét kontrolpunkt. Bed AI udfordre planen, og ret den én gang.",
-                      "oekonomi": "Tegn arbejdsgangen for månedsafslutningen, fra tallene er bogført, til rapporten ligger hos direktøren. Skriv trinnene, vælg greb, og sæt mindst ét kontrolpunkt. Bed AI udfordre planen, og ret den én gang."
+                      "salg": "Tegn arbejdsgangen fra et kundemøde er slut, til CRM er opdateret, og opfølgningen er sendt. Skriv mindst fire trin. Vælg et greb til hvert trin, og lad mindst ét være uden AI. Sæt mindst ét kontrolpunkt. Bed AI udfordre planen, og ret den mindst én gang.",
+                      "marketing": "Tegn arbejdsgangen for en uges opslag, fra idé til udgivelse. Skriv mindst fire trin. Vælg et greb til hvert trin, og lad mindst ét være uden AI. Sæt mindst ét kontrolpunkt. Bed AI udfordre planen, og ret den mindst én gang.",
+                      "oekonomi": "Tegn arbejdsgangen for månedsafslutningen, fra tallene er bogført, til rapporten ligger hos direktøren. Skriv mindst fire trin. Vælg et greb til hvert trin, og lad mindst ét være uden AI. Sæt mindst ét kontrolpunkt. Bed AI udfordre planen, og ret den mindst én gang."
                     }
                   },
                   "material": null,
@@ -2141,15 +2141,15 @@
                     }
                   ],
                   "hints": [
-                    "Skriv først bare, hvad du gør, i den rækkefølge, du gør det.",
-                    "Find det trin, hvor en fejl ville være dyrest. Dér skal kontrolpunktet ligge, og det trin skal nok være uden AI.",
+                    "Begynd med at skrive, hvad du gør i dag, i den rækkefølge, du gør det, uden at tænke på AI endnu.",
+                    "Hvor ville en fejl være dyrest? Dér skal kontrolpunktet ligge, og det trin skal du nok selv stå for.",
                     "\"Opgave: svar på en kundeklage. 1) Læs klagen og find ordren: ingen AI. 2) Tjek, hvad der er sket: prompt med ordredata, uden kundens navn. 3) Beslut, om der skal gives kompensation: ingen AI, min leder beslutter. 4) Skriv svaret: skill til klagesvar. 5) Læs igennem og send: ingen AI. Kontrolpunkt før trin 5. Hvor er risikoen størst?\" Derefter: \"Du har ret i, at trin 2 kan give forkerte datoer. Jeg tilføjer, at jeg tjekker datoen mod ordresystemet, før jeg går til trin 3.\""
                   ],
                   "facit": null,
                   "help": "selv"
                 }
               ],
-              "outro": "Det er din arbejdsgang, og du tegnede den selv. Nu ved du, hvor AI hører hjemme i den. Fortsæt i forløbet for det værktøj, du bruger, og byg det første trin.",
+              "outro": "Det er din arbejdsgang, og du tegnede den selv. Nu ved du, hvor AI hører hjemme i den: Et godt gæt kan give dig en fin første sætning til en kunde, men leveringstiden skal du stadig finde i ordren. Fortsæt i forløbet for det værktøj, du bruger, og byg det første trin, du har valgt at få hjælp til.",
               "quiz": [
                 {
                   "question": "Du deler \"ugens kundestatus\" op i trin. Hvilket greb passer til \"Vurdér, hvad der skal gøres\"?",

@@ -2,7 +2,7 @@
 
 *Forstå, hvad du taler med, og hvad den er god til.*
 
-Ny udgave 15. december 2026 efter `lektionsskabelon.md`, formatreglerne og pensumkortet. Bygger på de korrekturlæste lektioner i `kilde/forstaa-ai/`. Niveau 1: Alle lektioner har en forklaringsvideo (animation).
+Ny udgave 15. december 2026 efter `lektionsskabelon.md`, formatreglerne og pensumkortet. Bygger på de korrekturlæste lektioner i `kilde/forstaa-ai/`. Niveau 1: Alle lektioner har en forklaringsvideo (animation). Sprog, historie og øvelser er flettet ind fra den redigerede udgave af 21. december 2026; struktur, id'er, knapnavne, klik selv-trin og videomanuskripter er uændrede.
 
 | Lektion | Måltype | Hjælp | Format | Rytme | Tid |
 | --- | --- | --- | --- | --- | --- |
@@ -11,6 +11,10 @@ Ny udgave 15. december 2026 efter `lektionsskabelon.md`, formatreglerne og pensu
 | 1.3 Vælg det værktøj, der passer dig | Dømmekraft | Vist | Video → Let øvelse → Quiz | kort | 7 min. |
 
 Bemærk: Hver øvelse har tre ekstra felter, "Opgave, rollevariant", for salg, marketing og økonomi. De står ikke i skabelonen. Har brugeren valgt en af de tre roller og vil bruge et eksempel i stedet for en egen opgave, vises rollevarianten i stedet for sagen om Bølgegrøn Kaffe. Forstå AI nævner ingen knapper og har derfor ingen klik selv.
+
+## Afvigelser og spørgsmål
+
+1. Flettet 21. december 2026: Miwas indledninger og afrundinger, opgavetekster, rollevarianter og hints kommer fra den redigerede udgave. Alle tre SE-tekster følger stadig videomanuskripterne; de har kun fået en sætning eller to af historien. Ikke taget med: den redigerede udgaves SE-tekster (spamfilter, maskinlæring, generativ AI og "Jeg drikker en kop …"), fordi de er skrevet til lektioner uden video og ikke følger manuskripterne. Heller ikke rådet i 1.3 om at tage en opdigtet sag med til den ansvarlige som det første, fordi quizzen bygger på "start med det, der ligger tættest på det, I bruger i forvejen". Materiale, kriterier og facit er uændrede.
 
 ---
 
@@ -30,8 +34,8 @@ Bemærk: Hver øvelse har tre ekstra felter, "Opgave, rollevariant", for salg, m
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Hej {fornavn}. Før du bruger AI som {rolle}, skal du vide, hvad det er, der svarer dig. Det tager ti minutter og sparer dig for de fleste fejl.
-- Fallback: Før du bruger AI i dit arbejde, skal du vide, hvad det er, der svarer dig. Det tager ti minutter og sparer dig for de fleste fejl.
+- Med kontekst: Hej {fornavn}. Du vil gerne have hjælp til at svare en kunde, og AI har et udkast klar på få sekunder. Men hvad er det egentlig, der svarer dig? Det skal du vide, før du bruger AI som {rolle}. Det tager ti minutter og sparer dig for de fleste fejl.
+- Fallback: Du vil gerne have hjælp til at svare en kunde, og AI har et udkast klar på få sekunder. Men hvad er det egentlig, der svarer dig? Det skal du vide, før du bruger AI i dit arbejde. Det tager ti minutter og sparer dig for de fleste fejl.
 
 ## SE
 - Type: video
@@ -39,14 +43,14 @@ Bemærk: Hver øvelse har tre ekstra felter, "Opgave, rollevariant", for salg, m
 
   Den er god til at skrive, omformulere og forklare almindelige ting. Den er ikke en database, så den er ikke til at slå fakta op i.
 
-  Den skriver det, der lyder rigtigt. Derfor tager den fejl på fire måder:
+  Den skriver det, der lyder rigtigt. Det er værd at huske, når en kunde spørger om en pris. Modellen tager nemlig fejl på fire måder:
 
   - **Den finder på.** Mangler den viden, fylder den hullet med noget, der lyder rigtigt: en pris, en paragraf eller et navn.
   - **Den regner forkert.** Den skriver tal, som den skriver ord. Selv simple regnestykker kan gå galt.
   - **Den har forældet viden.** Den er trænet frem til en bestemt dato og kender ikke jeres nye prisliste eller gårsdagens nyheder.
   - **Den lyder sikker.** Et forkert svar er skrevet lige så overbevisende som et rigtigt.
 
-  Stil det samme spørgsmål to gange, og du får to forskellige svar. Modellen vælger ord med lidt tilfældighed. Til idéer og tekst er det en fordel. Til tal og fakta er det et advarselstegn.
+  Stil det samme spørgsmål to gange, og du får to forskellige svar. Modellen vælger ord med lidt tilfældighed. Til idéer og tekst er det en fordel: To forskellige emnelinjer kan begge være gode. Til tal og fakta er det et advarselstegn.
 
   Det hjælper meget, hvis modellen har noget at bygge på:
 
@@ -72,26 +76,26 @@ Bemærk: Hver øvelse har tre ekstra felter, "Opgave, rollevariant", for salg, m
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Stil et spørgsmål om noget, du kender rigtig godt fra dit arbejde som {rolle}, fx noget om {opgave_1}. Stil præcis det samme spørgsmål én gang til. Skriv så til mig, hvad der ændrede sig mellem de to svar, og find én ting, der ikke passer. Skriv ikke navne eller fortrolige tal.
-- Opgave, egen opgave (fallback): Stil et spørgsmål om noget, du kender rigtig godt fra dit arbejde. Stil præcis det samme spørgsmål én gang til. Skriv så til mig, hvad der ændrede sig mellem de to svar, og find én ting, der ikke passer. Skriv ikke navne eller fortrolige tal.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Du er Kim Lund hos Nordlys Logistik. Spørg, hvad det koster at have en palle stående på lager i en uge hos Nordlys. Stil spørgsmålet én gang til. Skriv, hvad der ændrede sig, og hvad svaret ikke kan vide.
-- Opgave, rollevariant salg: Spørg, hvad Nordlys Logistik plejer at give i rabat til nye kunder. Stil spørgsmålet én gang til. Skriv, hvad der ændrede sig, og hvad svaret ikke kan vide.
-- Opgave, rollevariant marketing: Bed om en emnelinje til Nordlys' nyhedsbrev om julesæsonen. Bed om den én gang til. Skriv, hvad der ændrede sig, og om det er et problem her.
-- Opgave, rollevariant økonomi: Spørg, hvad Nordlys Logistik omsatte for i tredje kvartal. Stil spørgsmålet én gang til. Skriv, hvad der ændrede sig, og hvad svaret ikke kan vide.
+- Opgave, egen opgave (med pladsholdere): Vælg et spørgsmål om noget, du kender rigtig godt fra dit arbejde som {rolle}, fx om {opgave_1}. Stil det ordret to gange uden navne og fortrolige tal. Er svarene ens, så prøv med et nyt spørgsmål to gange. Skriv så til mig, hvad der ændrede sig mellem de to svar, og find én ting, der er forkert, forældet eller umulig at vide ud fra din besked.
+- Opgave, egen opgave (fallback): Vælg et spørgsmål om dit arbejde, som du selv kender svaret på. Stil det ordret to gange uden navne og fortrolige tal. Er svarene ens, så prøv med et nyt spørgsmål to gange. Skriv så til mig, hvad der ændrede sig mellem de to svar, og find én ting, der er forkert, forældet eller umulig at vide ud fra din besked.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Du er Kim Lund, kunde- og salgskoordinator hos Nordlys Logistik. En kunde spørger, hvad det koster at have en palle stående på lager i en uge. Stil AI præcis det samme spørgsmål om Nordlys' pris to gange uden at give den prislisten. Skriv, hvad der ændrede sig, og hvad svaret ikke kan vide.
+- Opgave, rollevariant salg: Spørg AI, hvilken rabat Nordlys Logistik plejer at give nye kunder. Gentag spørgsmålet ordret. Skriv, hvad der ændrede sig i svarene, og hvad AI ikke kan vide.
+- Opgave, rollevariant marketing: Bed AI foreslå en emnelinje til Nordlys' nyhedsbrev om julesæsonen og nævne den sidste frist for at bestille. Giv ingen dato. Gentag din besked ordret. Skriv, hvad der ændrede sig i de to forslag, hvor det er et problem, og hvor det ikke er.
+- Opgave, rollevariant økonomi: Spørg AI, hvad Nordlys Logistik omsatte for i tredje kvartal. Gentag spørgsmålet ordret. Skriv, hvad der ændrede sig i svarene, og hvad AI ikke kan vide.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Ingen filer. Brugeren stiller spørgsmålet i sin egen AI. Modellen kender ikke Nordlys' tal, og det er pointen.
 - Kriterier:
   1. id: samme_spoergsmaal | beskrivelse: Stiller det samme spørgsmål to gange.
   2. id: forskel | beskrivelse: Beskriver mindst én konkret forskel mellem de to svar.
   3. id: svaghed | beskrivelse: Peger på mindst én ting i svarene, der er forkert, forældet eller noget, modellen ikke kan vide.
-- Hint 1: Vælg noget, hvor du selv kender det rigtige svar. Ellers kan du ikke se fejlene.
-- Hint 2: Se efter tal, navne og datoer i de to svar. Er de ens? Og hvor skulle modellen vide dem fra?
-- Hint 3 (eksempel på god løsning): "Hvad koster det at have en palle stående på lager i en uge hos Nordlys Logistik?" To gange. Derefter: "Første svar sagde 25–40 kr., andet svar sagde omkring 30 kr. Ingen af dem er vores pris. Modellen kender ikke vores prisliste, så den gætter på et tal, der lyder rimeligt."
+- Hint 1: Vælg noget, hvor du selv kender det rigtige svar. Ellers kan du ikke se fejlene. Er de to svar ens, så prøv igen med et andet spørgsmål.
+- Hint 2: Kig efter tal, navne og datoer i de to svar. Er de ens? Og hvor skulle AI have oplysningerne fra?
+- Hint 3 (eksempel på god løsning): Jeg spurgte to gange: "Hvad koster det at have en palle stående på lager i en uge hos Nordlys Logistik?" Første svar gav et spænd fra 25 til 40 kr. Det andet lød på omkring 30 kr. Ingen af svarene viser, hvad Nordlys faktisk tager. Jeg har jo ikke givet AI prislisten, så den gætter på et tal, der lyder rimeligt.
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: Stiller ét spørgsmål og skriver: "Svaret var fint."
 
 ## Miwas afrunding
-Nu ved du, hvorfor et svar kan lyde rigtigt og alligevel være forkert. Næste gang finder du de opgaver, hvor det ikke gør noget.
+To forskellige emnelinjer kan begge være gode. To forskellige priser for præcis den samme ydelse får dig nok til at standse op. Nu ved du hvorfor. Næste gang finder du de opgaver, hvor forskellen ikke gør noget.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Intet om knapper. Hvis værktøjerne begynder at søge på nettet som standard, skal afsnittet om "kun modellen" og trin 6 i videoen skrives om.
@@ -115,8 +119,8 @@ Nu ved du, hvorfor et svar kan lyde rigtigt og alligevel være forkert. Næste g
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Du skrev, at du bruger meget tid på {opgave_1}, {opgave_2} og {opgave_3}. Nogle af dem er oplagte til AI, andre er ikke. Her får du tre spørgsmål, der afgør det.
-- Fallback: Nogle af dine opgaver er oplagte til AI, andre er ikke. Her får du tre spørgsmål, der afgør det.
+- Med kontekst: Du nævnte {opgave_1}, {opgave_2} og {opgave_3}. Hvis du fik en ekstra hånd i morgen tidlig, hvad ville du så give videre først? Nogle af opgaverne er oplagte til AI, andre er ikke. Her får du tre spørgsmål, der afgør det.
+- Fallback: Tænk på de tre opgaver, du bruger mest tid på. Hvis du fik en ekstra hånd i morgen tidlig, hvad ville du så give videre først? Nogle af opgaverne er oplagte til AI, andre er ikke. Her får du tre spørgsmål, der afgør det.
 
 ## SE
 - Type: video
@@ -137,6 +141,8 @@ Nu ved du, hvorfor et svar kan lyde rigtigt og alligevel være forkert. Næste g
   - **Du løser den selv.** Beslutninger om mennesker, løfter til kunder og alt, hvor du ikke kan se, om svaret er rigtigt.
 
   En tommelfingerregel: Jo sværere svaret er at tjekke, og jo dyrere en fejl er, jo mere af arbejdet skal du selv lave.
+
+  Er du i tvivl, så gør opgaven mindre. Kim Lund hos Nordlys Logistik kan sagtens tjekke en oversigt over kundens spørgsmål, selv om en kollega skal vurdere kontrakten.
 - Video, titel: Tre spørgsmål, før AI får opgaven
 - Video, længde: 1:30
 - Video, manuskript:
@@ -155,26 +161,26 @@ Nu ved du, hvorfor et svar kan lyde rigtigt og alligevel være forkert. Næste g
 
 ## PRØV
 - Type: vælg den bedste
-- Opgave, egen opgave (med pladsholdere): Her er tre opgaver fra en arbejdsuge. Vælg den, AI skal have først, og skriv én sætning om hvorfor. Skriv så, hvilken af dine egne opgaver, {opgave_1}, {opgave_2} eller {opgave_3}, der ligner den mest.
-- Opgave, egen opgave (fallback): Her er tre opgaver fra en arbejdsuge. Vælg den, AI skal have først, og skriv én sætning om hvorfor. Skriv så én opgave fra din egen uge, der ligner den.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Her er tre opgaver fra Kim Lunds uge hos Nordlys Logistik. Vælg den, AI skal have først, og skriv én sætning om hvorfor.
-- Opgave, rollevariant salg: Samme materiale. Opgaverne handler allerede om salg og kundekontakt.
-- Opgave, rollevariant marketing: A: Skriv ti forslag til emnelinjer til nyhedsbrevet. B: Afgør, om et kundecitat må bruges i en annonce. C: Beslut, hvilken af to kampagner der skal have hele budgettet.
-- Opgave, rollevariant økonomi: A: Skriv en forklaring i almindeligt sprog på en afvigelse, du selv har regnet ud. B: Afgør, om en udgift er fradragsberettiget. C: Godkend en kreditnota til en kunde.
+- Opgave, egen opgave (med pladsholdere): Her er tre opgaver fra en arbejdsuge. Hvilken ville du give AI først? Begrund dit valg i én sætning. Skriv så, hvilken af dine egne opgaver, {opgave_1}, {opgave_2} eller {opgave_3}, der minder mest om den.
+- Opgave, egen opgave (fallback): Her er tre opgaver fra en arbejdsuge. Hvilken ville du give AI først? Begrund dit valg i én sætning, og nævn en lignende opgave fra din egen arbejdsuge.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Du er Kim Lund hos Nordlys Logistik. Bølgegrøn Kaffe har klaget over tre forsinkede leverancer, og her er tre opgaver fra sagen. Hvilken ville du give AI først? Begrund dit valg i én sætning.
+- Opgave, rollevariant salg: Samme materiale. Det er tre opgaver med den samme kunde, så de handler allerede om salg og kundekontakt. Vælg den, du først vil give AI, og begrund dit valg i én sætning.
+- Opgave, rollevariant marketing: A: Skriv ti forslag til emnelinjer til nyhedsbrevet. B: Afgør, om et kundecitat må bruges i en annonce. C: Beslut, hvilken af to kampagner der skal have hele budgettet. Vælg A, B eller C, og begrund dit valg i én sætning.
+- Opgave, rollevariant økonomi: A: Skriv en forklaring i almindeligt sprog på en afvigelse, du selv har regnet ud. B: Afgør, om en udgift er fradragsberettiget. C: Godkend en kreditnota til en kunde. Vælg A, B eller C, og begrund dit valg i én sætning.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): A: Skriv et udkast til svar på en klage over tre forsinkede leverancer, ud fra de fakta, du selv giver. B: Afgør, om kunden skal have kompensation. C: Vurdér, om en klausul i kontrakten kan holde i retten.
 - Kriterier:
   1. id: valg | beskrivelse: Vælger den opgave, hvor svaret er let at tjekke, og en fejl er billig.
   2. id: begrundelse | beskrivelse: Begrunder valget med mindst ét af de tre spørgsmål: kan det tjekkes, hvad koster en fejl, har AI den nødvendige viden.
   3. id: egen_opgave | beskrivelse: Nævner en opgave fra eget arbejde af samme slags. (Gælder kun varianten med egen opgave.)
-- Hint 1: Hvilken af de tre kan du selv læse igennem og rette på et par minutter?
-- Hint 2: To af opgaverne er en beslutning eller en vurdering, du ikke kan tjekke i et udkast. Den tredje er et udkast.
+- Hint 1: Hvilken af de tre opgaver kan du selv læse igennem og rette, før resultatet bliver brugt?
+- Hint 2: Skeln mellem at skrive et udkast og at træffe en beslutning. To af opgaverne er en beslutning eller en vurdering, du ikke kan tjekke i et udkast. Den tredje er et udkast.
 - Hint 3 (eksempel på god løsning): "A. Jeg giver selv fakta, og jeg kan læse udkastet igennem, før det sendes. B er en beslutning om penge, og C kan jeg ikke tjekke selv. Hos mig ligner det mest at svare på spørgsmål om leveringstider."
 - Facit (kun lette typer): A. B er en beslutning, et menneske skal træffe. C kræver en jurist. I rollevarianterne er det også A.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "C, for AI ved meget om jura."
 
 ## Miwas afrunding
-Godt valgt. Næste gang ser du, hvilket værktøj der passer til dig og din arbejdsplads.
+Du har valgt, hvad du vil bede om hjælp til. Inden du kopierer en mail ind i en chat, er der én ting mere at finde ud af: Hvilken konto er du logget ind på? Næste gang ser du, hvilket værktøj der passer til dig og din arbejdsplads.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Intet om knapper. De tre spørgsmål holder, også når modellerne bliver bedre.
@@ -198,8 +204,8 @@ Godt valgt. Næste gang ser du, hvilket værktøj der passer til dig og din arbe
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: ChatGPT, Claude eller Copilot, {fornavn}? De fleste spørger, hvilken der er bedst. Det rigtige spørgsmål er, hvilken du må bruge, og hvor dine filer ligger.
-- Fallback: ChatGPT, Claude eller Copilot? De fleste spørger, hvilken der er bedst. Det rigtige spørgsmål er, hvilken du må bruge, og hvor dine filer ligger.
+- Med kontekst: Du har valgt en opgave, {fornavn}. På telefonen ligger en app, du kender godt. På arbejdet har du adgang til et andet værktøj. Hvilket åbner du, når det gælder en kundemail? De fleste spørger, om ChatGPT, Claude eller Copilot er bedst. Det rigtige spørgsmål er, hvilken du må bruge, og hvor dine filer ligger.
+- Fallback: Du har valgt en opgave. På telefonen ligger en app, du kender godt. På arbejdet har du adgang til et andet værktøj. Hvilket åbner du, når det gælder en kundemail? De fleste spørger, om ChatGPT, Claude eller Copilot er bedst. Det rigtige spørgsmål er, hvilken du må bruge, og hvor dine filer ligger.
 
 ## SE
 - Type: video
@@ -209,7 +215,7 @@ Godt valgt. Næste gang ser du, hvilket værktøj der passer til dig og din arbe
 
   Tjek tre ting:
 
-  - **Hvad har jeres virksomhed godkendt?** Det er det vigtigste. Arbejdsdata hører kun hjemme i det værktøj, virksomheden har en aftale om. Står det ikke i jeres AI-politik, så spørg din leder eller IT.
+  - **Hvad har jeres virksomhed godkendt?** Det er det vigtigste. Arbejdsdata hører kun hjemme i det værktøj, virksomheden har en aftale om. Står det ikke i jeres AI-politik, så spørg din leder eller IT. Det er lettere at få et klart svar på "Må jeg bruge det til en klage som denne?" end på "Må jeg bruge AI?"
   - **Hvor ligger dine filer og mails?** Arbejder I i Word, Excel, Outlook og Teams, sidder Copilot allerede dér. ChatGPT og Claude kan forbindes til mail, kalender og filer, men det skal sættes op.
   - **Hvad skal du mest bruge det til?** Det meste kan alle tre. Se i hvert værktøjs forløb, hvad det er særlig godt til.
 
@@ -234,26 +240,26 @@ Godt valgt. Næste gang ser du, hvilket værktøj der passer til dig og din arbe
 
 ## PRØV
 - Type: vælg den bedste
-- Opgave, egen opgave (med pladsholdere): Tre kolleger skal vælge værktøj. Vælg den, der griber det rigtigt an, og skriv én sætning om hvorfor. Skriv så, hvilket værktøj din egen arbejdsplads har godkendt, eller hvem du vil spørge.
-- Opgave, egen opgave (fallback): Tre kolleger skal vælge værktøj. Vælg den, der griber det rigtigt an, og skriv én sætning om hvorfor. Skriv så, hvilket værktøj din egen arbejdsplads har godkendt, eller hvem du vil spørge.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Tre kolleger hos Nordlys Logistik skal vælge værktøj til at svare kunder som Bølgegrøn Kaffe. Vælg den, der griber det rigtigt an, og skriv én sætning om hvorfor.
-- Opgave, rollevariant salg: Samme materiale. Tænk på, at opgaven er at forberede kundemøder ud fra CRM-noter.
-- Opgave, rollevariant marketing: Samme materiale. Tænk på, at opgaven er at skrive opslag ud fra virksomhedens toneguide.
-- Opgave, rollevariant økonomi: Samme materiale. Tænk på, at opgaven er at analysere budgettet.
+- Opgave, egen opgave (med pladsholdere): Tre kolleger skal vælge et AI-værktøj. Hvem griber det rigtigt an? Begrund dit valg i én sætning, og fortæl, hvilket værktøj din egen arbejdsplads har godkendt, eller hvem du vil spørge.
+- Opgave, egen opgave (fallback): Tre kolleger skal vælge et AI-værktøj. Hvem griber det rigtigt an? Begrund dit valg i én sætning, og fortæl, hvilket værktøj din egen arbejdsplads har godkendt, eller hvem du vil spørge.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Tre kolleger hos Nordlys Logistik skal vælge et AI-værktøj til at svare kunder som Bølgegrøn Kaffe. Hvem griber det rigtigt an? Begrund dit valg i én sætning.
+- Opgave, rollevariant salg: Samme materiale. Forestil dig, at kollegerne skal forberede kundemøder ud fra CRM-noter.
+- Opgave, rollevariant marketing: Samme materiale. Forestil dig, at kollegerne skal skrive opslag ud fra virksomhedens toneguide.
+- Opgave, rollevariant økonomi: Samme materiale. Forestil dig, at kollegerne skal analysere budgettet.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): A: "Jeg bruger den gratis app på min telefon. Den er bedst, og jeg sletter samtalen bagefter." B: "Jeg tjekker AI-politikken. Vi har Copilot på arbejdskontoen, og filerne ligger i forvejen i Microsoft 365, så jeg starter dér." C: "Jeg har læst, at en anden model er bedst lige nu, så jeg opretter en privat betalt konto og bruger den til kundemails."
 - Kriterier:
   1. id: valg | beskrivelse: Vælger kollegaen, der går ud fra, hvad virksomheden har godkendt.
   2. id: begrundelse | beskrivelse: Begrunder med godkendelse, arbejdskonto eller hvor filerne ligger, ikke med hvilken model der er bedst.
   3. id: egen_arbejdsplads | beskrivelse: Nævner arbejdspladsens godkendte værktøj eller hvem der skal spørges. (Gælder kun varianten med egen opgave.)
-- Hint 1: To af de tre bruger en privat konto til arbejdsdata.
-- Hint 2: Hvem begynder med at finde ud af, hvad de må?
+- Hint 1: Læg mærke til, hvem der vil bruge arbejdsdata på en privat konto. Det gør to af de tre.
+- Hint 2: Hvem undersøger først, hvad arbejdspladsen faktisk har godkendt?
 - Hint 3 (eksempel på god løsning): "B. Hun bruger det værktøj, virksomheden har godkendt, på arbejdskontoen og der, hvor filerne ligger. Hos os er det ChatGPT, vi har fået. Jeg spørger min leder, om det gælder kundedata."
 - Facit (kun lette typer): B. A og C bruger private konti til arbejdsdata. At slette samtalen eller betale selv ændrer ikke på det.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "C, for hun bruger den bedste model."
 
 ## Miwas afrunding
-Så ved du, hvor du skal starte. I næste modul skriver du din første gode prompt.
+Nu ved du, hvor du kan begynde, og hvem du kan spørge, hvis du er i tvivl. Til den første besked behøver du kun en opgave, du kender godt. I næste modul skriver du din første gode prompt.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Alt om, hvad værktøjerne kan, og hvad der kræver opsætning. Lektionen nævner med vilje ingen priser eller abonnementsnavne. Videoen viser kun værktøjernes navne som tekst, aldrig logoer.

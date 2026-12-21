@@ -2,7 +2,7 @@
 
 *Vid, hvad du må, og hvem der har ansvaret.*
 
-Ny udgave 15. december 2026 efter `lektionsskabelon.md`, formatreglerne og pensumkortet. Bygger på de korrekturlæste lektioner i `kilde/forstaa-ai/`. Niveau 1.
+Ny udgave 15. december 2026 efter `lektionsskabelon.md`, formatreglerne og pensumkortet. Bygger på de korrekturlæste lektioner i `kilde/forstaa-ai/`. Niveau 1. Sprog, historie og øvelser er flettet ind fra den redigerede udgave af 21. december 2026; struktur, id'er, knapnavne, klik selv-trin og videomanuskripter er uændrede.
 
 4.1 og 4.2 er kæden "Data": Brugeren sorterer oplysninger i 4.1 og slår op i AI-politikken, når farverne ikke svarer, i 4.2. 4.3 og 4.4 står alene.
 
@@ -14,6 +14,10 @@ Ny udgave 15. december 2026 efter `lektionsskabelon.md`, formatreglerne og pensu
 | 4.4 Brug AI-billeder uden at bryde ophavsretten | Dømmekraft | Vist | Video → Let øvelse → Quiz | kort | 7 min. |
 
 Bemærk: I repoet kan man ikke bestå `core-data-01` uden at svare rigtigt på spørgsmålene om CPR-numre og kundelister. I 4.1 er det løst med kriteriet `intet_personligt`, som er markeret `skal: ja` (se "Sådan bedømmer Miwa" i skabelonen). Det skal Marco og Nicholas tage stilling til. Lektion 4.3 og 4.4, også videomanuskripterne, skal til jurist, før de udgives.
+
+## Afvigelser og spørgsmål
+
+1. **Fletning med den redigerede udgave (21. december 2026).** Miwas indledninger og afrundinger, sproget i øvelserne (opgavetekster og hints) og historien er flettet ind fra den redigerede udgave. Alle juridiske udsagn står ordret som før: SE-teksterne i 4.1, 4.3 og 4.4 følger videoerne og er uændrede bortset fra én historiesætning i 4.1 og én i 4.4, og SE-teksten i 4.2 har kun fået to sætninger. Ikke taget med: den redigerede udgaves SE-tekster i 4.1, 4.3 og 4.4, fordi de siger noget andet om reglerne end video og quiz (bl.a. "AI-færdigheder" i stedet for "AI-kompetencer", henvisning til artikel 50 og til forordning (EU) 2026/1744, blødere formulering af de tre ting, et billede ikke må indeholde); dens opgavetekster i 4.2, fordi de bygger på AI-politikken som vedhæftet fil, og brugeren her selv sætter de seks punkter ind; dens formulering af kriteriet `intet_personligt` (her står `skal: ja` som før). Forskellene skal til jurist sammen med resten af modulet.
 
 ---
 
@@ -33,8 +37,8 @@ Bemærk: I repoet kan man ikke bestå `core-data-01` uden at svare rigtigt på s
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Det er den vigtigste lektion i forløbet, {fornavn}. Som {rolle} sidder du med oplysninger om andre mennesker hver dag. Her lærer du, hvad der må med ind i en prompt.
-- Fallback: Det er den vigtigste lektion i forløbet. Du sidder med oplysninger om andre mennesker hver dag. Her lærer du, hvad der må med ind i en prompt.
+- Med kontekst: Du markerer hele mailen for at kopiere den, {fornavn}. Nederst står kundens mobilnummer. Skal det nummer med, hvis du kun skal have hjælp til at formulere et svar? Det er den vigtigste lektion i forløbet. Som {rolle} sidder du med oplysninger om andre mennesker hver dag. Her lærer du, hvad der må med ind i en prompt.
+- Fallback: Du markerer hele mailen for at kopiere den. Nederst står kundens mobilnummer. Skal det nummer med, hvis du kun skal have hjælp til at formulere et svar? Det er den vigtigste lektion i forløbet. Du sidder med oplysninger om andre mennesker hver dag. Her lærer du, hvad der må med ind i en prompt.
 
 ## SE
 - Type: video
@@ -46,7 +50,7 @@ Bemærk: I repoet kan man ikke bestå `core-data-01` uden at svare rigtigt på s
   - **Gul: internt.** Interne tal, planer og procedurer. Kun i det AI-værktøj, virksomheden har godkendt.
   - **Rød: persondata og fortroligt.** Navne, adresser, mails, telefonnumre, CPR-numre, helbredsoplysninger, løn, prisudkast og kontrakter under forhandling. CPR-numre og helbredsoplysninger hører aldrig hjemme i en prompt. Resten kun i det godkendte værktøj, og kun det, opgaven kræver.
 
-  Vil du bruge en rigtig mail som udgangspunkt, så fjern det, AI ikke har brug for:
+  Kunden har skrevet fem linjer om en forsinkelse, og nedenunder følger en lang mailtråd med navne og ordrenumre. Vil du bruge en rigtig mail som udgangspunkt, så fjern det, AI ikke har brug for:
 
   - **Skift navne ud med roller.** "Hanne" bliver til "indkøbschefen" eller [kunde].
   - **Slet kontaktoplysninger.** Mailadresser, telefonnumre og adresser.
@@ -78,9 +82,9 @@ Bemærk: I repoet kan man ikke bestå `core-data-01` uden at svare rigtigt på s
 
 ## PRØV
 - Type: ret prompten
-- Opgave, egen opgave (med pladsholdere): Tænk på en mail eller en sag, du har haft med {modtagere}. Skriv den prompt, du ville bruge til at få hjælp til den, uden noget, der kan pege på en bestemt person eller kunde. Brug roller og felter som [kunde] i stedet for navne.
-- Opgave, egen opgave (fallback): Tænk på en mail eller en sag fra dit arbejde. Skriv den prompt, du ville bruge til at få hjælp til den, uden noget, der kan pege på en bestemt person eller kunde. Brug roller og felter som [kunde] i stedet for navne.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Ret prompten nedenfor, så den kan bruges uden at afsløre, hvem kunden er. Behold det, AI skal bruge for at skrive en svarskabelon til kunder, der er ramt af forsinkelser.
+- Opgave, egen opgave (med pladsholdere): Tænk på en mail eller en sag, du har haft med {modtagere}. Skriv en prompt, som kan hjælpe dig med opgaven, uden at afsløre, hvem personen eller kunden er. Brug roller og felter som [kunde] i stedet for navne.
+- Opgave, egen opgave (fallback): Tænk på en mail eller en sag fra dit arbejde. Skriv en prompt, som kan hjælpe dig med opgaven, uden at afsløre, hvem personen eller kunden er. Brug roller og felter som [kunde] i stedet for navne.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim Lund har kopieret hele klagen fra Bølgegrøn Kaffe ind i sin prompt. Ret prompten nedenfor, så ingen kan genkende kunden eller kontaktpersonen. Behold det, AI skal bruge for at skrive en svarskabelon til kunder, der er ramt af forsinkelser.
 - Opgave, rollevariant salg: Ret denne prompt: "Lav en top-5 over vores leads. Her er alle 30 kunder fra CRM med kontaktperson, mail, telefon, omsætning og tilfredshed: [liste]." Skriv, hvilke felter der skal med, og hvilke der skal ud.
 - Opgave, rollevariant marketing: Ret denne prompt: "Skriv en kundehistorie til LinkedIn. Lise Holm fra Klitrose Keramik, lise@klitrose.example, tlf. 55 51 23 45, fortalte, at hun var sygemeldt i foråret, og at vi reddede hendes julesalg."
 - Opgave, rollevariant økonomi: Ret denne prompt: "Forklar fradragene på denne lønseddel: Peter Skov, Havnegade 12, CPR 010190-XXXX, 4 sygedage i september, fradrag 1.840 kr. under 'øvrige'."
@@ -89,15 +93,15 @@ Bemærk: I repoet kan man ikke bestå `core-data-01` uden at svare rigtigt på s
   1. id: intet_personligt | beskrivelse: Prompten indeholder ikke navne på personer, kontaktoplysninger, CPR-numre eller helbredsoplysninger. | skal: ja
   2. id: roller_felter | beskrivelse: Navne og numre er skiftet ud med roller eller felter, eller fjernet.
   3. id: stadig_brugbar | beskrivelse: Prompten indeholder stadig det, opgaven kræver: hvad der er sket, og hvad AI skal lave.
-- Hint 1: Læs prompten som en fremmed. Kan du se, hvem kunden er?
-- Hint 2: Skift navnet, mailadressen, firmaet og ordrenumrene ud. Behold forsinkelsen, årsagen og den nye levering.
+- Hint 1: Læs prompten som en fremmed, der ikke kender sagen. Kan du alligevel se, hvem kunden er?
+- Hint 2: Hvad har AI brug for at vide om selve forsinkelsen? Behold forsinkelsen, årsagen og den nye levering. Skift navnet, mailadressen, firmaet og ordrenumrene ud.
 - Hint 3 (eksempel på god løsning): "Skriv en svarskabelon til erhvervskunder, der har fået leverancer for sent. Situationen: Tre leverancer til [kunde] er forsinket, fordi vores fragtpartner er en dag bagud. Næste levering er [dag og tidsrum]. Modtageren er indkøbschef. Rolig og venlig tone, højst 120 ord. Lov ikke kompensation."
 - Facit (kun lette typer): Ud: Hannes navn, mailadressen, firmanavnet, ordrenumrene og fragtpartnerens navn. Ind: roller og felter. I salgsvarianten skal kontaktperson, mail og telefon ud, og listen hører kun hjemme i det godkendte værktøj. I marketingvarianten skal navn, kontaktoplysninger og sygemeldingen ud, og kunden skal have sagt ja til historien. I økonomivarianten skal navn, adresse, CPR-nummer og sygedage ud; kun linjen med fradraget er nødvendig.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: Den oprindelige prompt med mailadressen slettet og resten bevaret.
 
 ## Miwas afrunding
-Den prompt kan du trygt bruge. Næste gang står du med et "må jeg?", som farverne ikke svarer på, og så finder du svaret i jeres AI-politik.
+Nu kan du forklare en forsinkelse uden at røbe, hvem kunden er. Næste gang står du med et "må jeg?", som farverne ikke svarer på, og så finder du svaret i jeres AI-politik.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Intet om knapper. Reglerne om persondata ændrer sig sjældent, men lektionen skal læses af en jurist ved hver større ændring.
@@ -122,8 +126,8 @@ Den prompt kan du trygt bruge. Næste gang står du med et "må jeg?", som farve
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Husker du grøn, gul og rød fra Vurdér, hvad du må indsætte, {fornavn}? Farverne svarer på meget, men ikke på alt. "Må jeg egentlig det her?" dukker op flere gange om ugen, når du bruger AI som {rolle}. Svaret står som regel i jeres AI-politik, hvis I har en.
-- Fallback: Husker du grøn, gul og rød fra Vurdér, hvad du må indsætte? Farverne svarer på meget, men ikke på alt. "Må jeg egentlig det her?" dukker op flere gange om ugen, når du bruger AI. Svaret står som regel i jeres AI-politik, hvis I har en.
+- Med kontekst: Du har fjernet navn og telefonnummer, {fornavn}. Men hvad må du bruge resten af mailen til? Husker du grøn, gul og rød fra Vurdér, hvad du må indsætte? Farverne svarer på meget, men ikke på alt. "Må jeg egentlig det her?" dukker op flere gange om ugen, når du bruger AI som {rolle}. Svaret står som regel i jeres AI-politik, hvis I har en.
+- Fallback: Du har fjernet navn og telefonnummer. Men hvad må du bruge resten af mailen til? Husker du grøn, gul og rød fra Vurdér, hvad du må indsætte? Farverne svarer på meget, men ikke på alt. "Må jeg egentlig det her?" dukker op flere gange om ugen, når du bruger AI. Svaret står som regel i jeres AI-politik, hvis I har en.
 - Stillbillede: De tre farvede kasser fra trin 4 i videoen i 4.1.
 
 ## SE
@@ -136,7 +140,7 @@ Den prompt kan du trygt bruge. Næste gang står du med et "må jeg?", som farve
   - **Data.** Kunders data og virksomhedens fortrolige tal må ikke havne de forkerte steder.
   - **Kvalitet.** AI tager fejl, og nogen skal fange det.
 
-  De fleste politikker svarer på de samme spørgsmål. Nordlys Logistiks politik har seks punkter:
+  De fleste politikker svarer på de samme spørgsmål. I øvelsen arbejder du hos Nordlys Logistik. Nordlys Logistiks politik har seks punkter:
 
   1. Ingen kundedata eller persondata i værktøjer, der ikke er godkendt.
   2. Brug kun det godkendte AI-værktøj til arbejde.
@@ -145,7 +149,7 @@ Den prompt kan du trygt bruge. Næste gang står du med et "må jeg?", som farve
   5. Del aldrig fortrolige oplysninger med værktøjer, der ikke er godkendt.
   6. Spørg din leder, hvis du er i tvivl.
 
-  Ingen politik dækker alt. Står du med noget, den ikke nævner, så følg tanken bag: ingen vildledning, pas på data, og du har ansvaret. Og spørg.
+  Start med det punkt, der passer bedst til din situation, og find den præcise formulering. Ingen politik dækker alt. Står du med noget, den ikke nævner, så følg tanken bag: ingen vildledning, pas på data, og du har ansvaret. Og spørg.
 
   Går noget galt, så sig det med det samme. Jo hurtigere det bliver opdaget, jo mindre bliver skaden.
 
@@ -169,15 +173,15 @@ Den prompt kan du trygt bruge. Næste gang står du med et "må jeg?", som farve
   2. id: punkt | beskrivelse: Beder om, eller finder selv, det punkt i politikken, svaret bygger på.
   3. id: eget_tjek | beskrivelse: Tjekker punktet i politikken og skriver, om svaret holdt.
   4. id: hvem_spoerger | beskrivelse: Nævner, hvem de ville spørge på egen arbejdsplads. (Gælder kun varianten med egen opgave.)
-- Hint 1: Start med situationen: Hvad vil du gøre, med hvilke oplysninger, i hvilket værktøj?
-- Hint 2: Bed AI svare ja, nej eller "står ikke i politikken" og citere punktet ordret.
+- Hint 1: Beskriv situationen så konkret som muligt: Hvad vil du gøre, hvilke oplysninger vil du bruge, og i hvilket værktøj?
+- Hint 2: Bed om et ja, et nej eller "står ikke i politikken" sammen med et ordret citat fra det punkt, svaret bygger på.
 - Hint 3 (eksempel på god løsning): "Må jeg sende et svar til en kunde, som AI har skrevet, uden at nævne, at AI har skrevet det? Svar ud fra AI-politikken herunder, og citér det punkt, du bygger på. Skriv 'står ikke i politikken', hvis den ikke svarer." Derefter: "Svaret henviser til punkt 4 om mærkning og punkt 3 om at læse igennem. Jeg har læst begge, og det passer. Hos os ville jeg spørge min teamleder."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Hvad står der i politikken?"
 
 ## Miwas afrunding
-Du fandt punktet og tjekkede det selv. Næste gang ser vi på de regler, der gælder alle virksomheder i EU.
+Du fandt punktet og tjekkede det selv. Hos Nordlys kan du nu slå op, hvad der gælder for en kundemail. Men hvorfor skal en kollega i HR måske lære noget andet om AI end dig? Næste gang ser vi på de regler, der gælder alle virksomheder i EU.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Nordlys' AI-politik, hvis filen ændres. De seks punkter er skrevet af efter version 1.
@@ -201,8 +205,8 @@ Du fandt punktet og tjekkede det selv. Næste gang ser vi på de regler, der gæ
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: EU har fælles regler for AI, {fornavn}. Du skal ikke kunne dem udenad. Du skal vide, hvad de betyder for dig som {rolle}.
-- Fallback: EU har fælles regler for AI. Du skal ikke kunne dem udenad. Du skal vide, hvad de betyder for dig i dit arbejde.
+- Med kontekst: En kollega bruger AI til at skrive nyhedsbreve, og en anden læser jobansøgninger. Hvad med dig, {fornavn}? EU har fælles regler for AI. Du skal ikke kunne dem udenad. Du skal vide, hvad de betyder for dig som {rolle}.
+- Fallback: En kollega bruger AI til at skrive nyhedsbreve, og en anden læser jobansøgninger. Hvad skal de hver især kunne opdage, hvis AI tager fejl? EU har fælles regler for AI. Du skal ikke kunne dem udenad. Du skal vide, hvad de betyder for dig i dit arbejde.
 
 ## SE
 - Type: video
@@ -247,30 +251,31 @@ Du fandt punktet og tjekkede det selv. Næste gang ser vi på de regler, der gæ
 
 ## PRØV
 - Type: vælg den bedste
-- Opgave, egen opgave (med pladsholdere): Her er tre måder at bruge AI på. Vælg den, der er i orden, og skriv én sætning om hvorfor. Skriv så én beslutning fra dit eget arbejde som {rolle}, AI aldrig skal træffe.
-- Opgave, egen opgave (fallback): Her er tre måder at bruge AI på. Vælg den, der er i orden, og skriv én sætning om hvorfor. Skriv så én beslutning fra dit eget arbejde, AI aldrig skal træffe.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Her er tre måder, Nordlys Logistik kunne bruge AI på. Vælg den, der er i orden, og skriv én sætning om hvorfor.
-- Opgave, rollevariant salg: A: AI opsummerer kundens ordrehistorik før mødet, og du beslutter, hvad du tilbyder. B: AI sender automatisk 10 % rabat til kunder, der klager. C: AI svarer kunden, at Nordlys' forsikring dækker skaden, uden at nogen tjekker kontrakten.
-- Opgave, rollevariant marketing: A: AI foreslår fem vinkler til en kampagne, og du vælger. B: AI skriver og udgiver kundeudtalelser, ingen kunde har givet. C: AI afgør, hvilke kunder der ikke længere skal have tilbud, ud fra deres alder.
-- Opgave, rollevariant økonomi: A: AI finder de tre største afvigelser i budgettet og viser beregningen, og du vurderer dem. B: AI godkender kreditnotaer under 5.000 kr. uden et menneske. C: AI afgør, hvilke medarbejdere der skal have lønforhøjelse.
+- Opgave, egen opgave (med pladsholdere): Her er tre måder at bruge AI på. Vælg den, der er i orden, og begrund dit valg i én sætning. Skriv så én beslutning fra dit eget arbejde som {rolle}, AI aldrig skal træffe.
+- Opgave, egen opgave (fallback): Her er tre måder at bruge AI på. Vælg den, der er i orden, og begrund dit valg i én sætning. Skriv så én beslutning fra dit eget arbejde, AI aldrig skal træffe.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Tre kolleger hos Nordlys Logistik foreslår hver en måde at bruge AI på. Vælg den, der er i orden, og begrund dit valg i én sætning.
+- Opgave, rollevariant salg: A: AI opsummerer kundens ordrehistorik før mødet, og du beslutter, hvad du tilbyder. B: AI sender automatisk 10 % rabat til kunder, der klager. C: AI svarer kunden, at Nordlys' forsikring dækker skaden, uden at nogen tjekker kontrakten. Vælg A, B eller C, og begrund dit valg i én sætning.
+- Opgave, rollevariant marketing: A: AI foreslår fem vinkler til en kampagne, og du vælger. B: AI skriver og udgiver kundeudtalelser, ingen kunde har givet. C: AI afgør, hvilke kunder der ikke længere skal have tilbud, ud fra deres alder. Vælg A, B eller C, og begrund dit valg i én sætning.
+- Opgave, rollevariant økonomi: A: AI finder de tre største afvigelser i budgettet og viser beregningen, og du vurderer dem. B: AI godkender kreditnotaer under 5.000 kr. uden et menneske. C: AI afgør, hvilke medarbejdere der skal have lønforhøjelse. Vælg A, B eller C, og begrund dit valg i én sætning.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): A: AI opsummerer 40 jobansøgninger ud fra jobkravene, og HR læser selv ansøgningerne og beslutter. B: AI rangerer ansøgningerne og sender automatisk afslag til de 30 nederste. C: AI svarer en kunde, at forsikringen dækker, og svaret sendes uden tjek.
 - Kriterier:
   1. id: valg | beskrivelse: Vælger den måde at bruge AI på, hvor AI forbereder, og et menneske beslutter.
   2. id: begrundelse | beskrivelse: Begrunder med, at et menneske træffer beslutningen eller tjekker svaret mod kilden.
   3. id: egen_beslutning | beskrivelse: Nævner en beslutning fra eget arbejde, der betyder noget for en person eller en kunde. (Gælder kun varianten med egen opgave.)
-- Hint 1: Hvem træffer beslutningen i hvert af de tre forslag?
-- Hint 2: Find det forslag, hvor AI hjælper, og et menneske beslutter.
+- Hint 1: Hvem får det sidste ord i hvert af de tre forslag?
+- Hint 2: Find det forslag, hvor AI hjælper, og et menneske tjekker grundlaget og beslutter.
 - Hint 3 (eksempel på god løsning): "A. AI opsummerer, men HR læser selv og beslutter, hvem der får afslag. I B bestemmer AI over mennesker, og i C sendes et svar om forsikring uden tjek. Hos mig må AI aldrig beslutte, om en kunde får kompensation."
 - Facit (kun lette typer): A i alle fire udgaver. B og C lader AI træffe en beslutning om mennesker, penge eller ansvar uden et menneske.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "B, for det sparer mest tid."
 
 ## Miwas afrunding
-AI forbereder, og du beslutter. Næste gang handler det om billeder og andres rettigheder.
+AI forbereder, og du beslutter. Du har lige taget stilling til, hvem der må love en kunde noget. Et billede kan også give et løfte: Viser du et foto af en ny terminal, regner læseren med, at den faktisk ser sådan ud. Næste gang handler det om billeder og andres rettigheder.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): AI-forordningens regler træder i kraft i etaper. Lektionen og videoen skal læses af en jurist ved hver etape.
 - Kilde til fakta: `core-aiact-01` i repoet, juridisk gennemgået 20. oktober 2026 i den gamle form. Sprogreglen fra repoet er fulgt i tekst og video: ingen "certificeringskrav", "påkrævet niveau" eller bøder.
+- Fra den redigerede udgave (21. december 2026), ikke brugt i teksten og ikke verificeret: Den henviser til et redaktionelt opslag i artikel 4 "som ændret ved forordning (EU) 2026/1744" og til reglerne om gennemsigtighed i artikel 50, skriver "AI-færdigheder" i stedet for "AI-kompetencer" og kalder de fire eksempler på beslutninger for øvelsens arbejdsgang, ikke en regel. TJEK hos jurist.
 
 ---
 
@@ -290,14 +295,14 @@ AI forbereder, og du beslutter. Næste gang handler det om billeder og andres re
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Et billede til en præsentation eller et opslag tager ti sekunder at lave med AI, {fornavn}. Det tager lige så kort tid at lave et, du ikke må bruge.
-- Fallback: Et billede til en præsentation eller et opslag tager ti sekunder at lave med AI. Det tager lige så kort tid at lave et, du ikke må bruge.
+- Med kontekst: Der mangler et billede til nyheden om Nordlys' nye terminal, {fornavn}. Vil du vise, hvordan der faktisk ser ud, eller vil du forklare, hvad en terminal er? Et billede tager ti sekunder at lave med AI. Det tager lige så kort tid at lave et, du ikke må bruge.
+- Fallback: Der mangler et billede til nyheden om Nordlys' nye terminal. Vil du vise, hvordan der faktisk ser ud, eller vil du forklare, hvad en terminal er? Et billede tager ti sekunder at lave med AI. Det tager lige så kort tid at lave et, du ikke må bruge.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): Et AI-billede er et billede, AI laver ud fra en prompt, du skriver. Billedprompten virker som en almindelig prompt.
 
-  AI-billeder er gode til illustrationer, ikoner og stemningsbilleder. De er dårlige til alt, der skal vise noget, der faktisk er sket.
+  AI-billeder er gode til illustrationer, ikoner og stemningsbilleder. De er dårlige til alt, der skal vise noget, der faktisk er sket. Skal du forklare, hvad der sker på en terminal, kan en tegning af en truck med en palle være nok.
 
   Fortæl tre ting:
 
@@ -333,26 +338,26 @@ AI forbereder, og du beslutter. Næste gang handler det om billeder og andres re
 
 ## PRØV
 - Type: hvad mangler
-- Opgave, egen opgave (med pladsholdere): Se på billedprompten nedenfor. Skriv, hvad der mangler, og hvad der skal ud. Skriv så en billedprompt til noget, du selv skal bruge som {rolle}.
-- Opgave, egen opgave (fallback): Se på billedprompten nedenfor. Skriv, hvad der mangler, og hvad der skal ud. Skriv så en billedprompt til noget, du selv skal bruge i dit arbejde.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys skal bruge et billede til en intern nyhedsmail om den nye terminal. Se på billedprompten nedenfor, og skriv, hvad der mangler, og hvad der skal ud.
-- Opgave, rollevariant salg: Samme prompt, men billedet skal på forsiden af et tilbud til en ny kunde. Skriv, hvad der mangler, og hvad der skal ud.
-- Opgave, rollevariant marketing: Samme prompt, men billedet skal i et LinkedIn-opslag. Skriv, hvad der mangler, hvad der skal ud, og om billedet skal mærkes.
-- Opgave, rollevariant økonomi: Samme prompt, men billedet skal på forsiden af årsrapporten til bestyrelsen. Skriv, hvad der mangler, og hvad der skal ud.
+- Opgave, egen opgave (med pladsholdere): Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler? Skriv derefter en billedprompt til noget, du har brug for i dit arbejde som {rolle}.
+- Opgave, egen opgave (fallback): Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler? Skriv derefter en billedprompt til noget, du har brug for i dit arbejde.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys skal fortælle om den nye terminal i en intern nyhedsmail og mangler et billede. Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler?
+- Opgave, rollevariant salg: Forestil dig, at billedet skal på forsiden af et tilbud til en ny kunde. Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler?
+- Opgave, rollevariant marketing: Forestil dig, at billedet skal i et LinkedIn-opslag. Læs billedprompten nedenfor. Hvad skal ud, hvad mangler, og skal billedet mærkes?
+- Opgave, rollevariant økonomi: Forestil dig, at billedet skal på forsiden af årsrapporten til bestyrelsen. Læs billedprompten nedenfor. Hvad skal ud, og hvad mangler?
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Billedprompt, der vises: "Lav et billede af vores direktør Mette foran den nye terminal med Vestvind Transports logo på en lastbil, i stil med [navngiven nulevende illustrator]." Øvelsen løses som tekst, så du skal ikke lave billedet.
 - Kriterier:
   1. id: skal_ud | beskrivelse: Peger på mindst to af de tre ting, der skal ud: den genkendelige person, logoet, den navngivne kunstners stil.
   2. id: mangler | beskrivelse: Peger på, at formatet mangler, eller at stilen ikke er beskrevet med egne ord.
   3. id: egen_prompt | beskrivelse: Skriver en egen billedprompt med motiv, stil og format uden personer, logoer eller navngivne kunstnere. (Gælder kun varianten med egen opgave.)
-- Hint 1: Gå de tre forbud igennem: person, logo, kunstner.
-- Hint 2: Alle tre er med i prompten. Og der står ikke, hvilket format billedet skal have.
+- Hint 1: Gå de tre ting igennem, et billede ikke må indeholde: genkendelige personer, andres logoer og en navngiven kunstners stil.
+- Hint 2: Alle tre er med i prompten. Se også på, hvor billedet skal bruges: Står formatet der, og er stilen beskrevet med egne ord?
 - Hint 3 (eksempel på god løsning): "Ud: Mette, fordi hun er en rigtig person. Vestvinds logo, fordi det er deres varemærke. Den navngivne illustrator. Mangler: format, og stilen skal beskrives med egne ord. Min egen: En enkel tegning af en lagerhal med paller og en gaffeltruck, uden mennesker, i blå og grå, bredt format til en præsentation."
 - Facit (kun lette typer): Ud: direktøren som genkendelig person, fragtpartnerens logo og den navngivne kunstners stil. Mangler: format, og stilen beskrevet med egne ord. Til LinkedIn skal billedet desuden mærkes, hvis det kan forveksles med et ægte foto.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Der mangler, hvilke farver det skal have."
 
 ## Miwas afrunding
-Så har du styr på reglerne. I næste modul bruger du det hele på de to opgaver, alle har: mails og møder.
+Så har du styr på reglerne. En tegning kan forklare, hvordan en pakke kommer fra lageret ud i bilen. Men i indbakken venter en kunde med et mere konkret spørgsmål: Hvornår kommer den næste levering? I næste modul, Hverdagsopgaver, bruger du det hele på de to opgaver, alle har: mails og møder.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Hvilke værktøjer der kan lave billeder på hvilket abonnement, og reglerne om mærkning af AI-indhold.
