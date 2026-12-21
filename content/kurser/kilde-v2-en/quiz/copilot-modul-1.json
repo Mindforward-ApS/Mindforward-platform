@@ -224,6 +224,38 @@
         "correctIndex": 2,
         "explanation": "Data being protected doesn't mean everything is allowed. Your AI policy says what you may share."
       }
+    ],
+    "copilot-1-8": [
+      {
+        "question": "What is an image good for?",
+        "options": [
+          "Things you would otherwise have to type up, such as a whiteboard, a chart or an error message",
+          "Replacing your files",
+          "Storing passwords"
+        ],
+        "correctIndex": 0,
+        "explanation": "A whiteboard, a chart or an error message is faster to photograph than to type up."
+      },
+      {
+        "question": "What does Copilot most often read wrong in an image?",
+        "options": [
+          "Printed text",
+          "Handwriting and small numbers",
+          "Large headings"
+        ],
+        "correctIndex": 1,
+        "explanation": "Check numbers and names against the image before you share the answer."
+      },
+      {
+        "question": "What do you keep out of an image you give Copilot?",
+        "options": [
+          "A whiteboard",
+          "A chart",
+          "People, ID and screens with customer data"
+        ],
+        "correctIndex": 2,
+        "explanation": "Keep people and customer data out of the picture. See Decide what you can paste in, in Understand AI."
+      }
     ]
   }
 }

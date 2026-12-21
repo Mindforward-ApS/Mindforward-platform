@@ -29,14 +29,14 @@ The module is one chain, "Fact-checking": The learner finds the mistakes in an a
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: AI makes things up, {fornavn}, and it does so with great confidence. As a {rolle}, you are the one left with the mistake afterward. Here are three habits that catch most of them.
-- Fallback: AI makes things up, and it does so with great confidence. You are the one left with the mistake afterward. Here are three habits that catch most of them.
+- Med kontekst: A customer calls and asks: "Where did you get that price?" What would you look up, {fornavn}? AI makes things up, and it does so with great confidence. As a {rolle}, you are the one left with the mistake afterward. Here are three habits that catch most of them.
+- Fallback: Imagine that a customer calls and asks where you got the price. Where will you look it up? AI makes things up, and it does so with great confidence. You are the one left with the mistake afterward. Here are three habits that catch most of them.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): A fact-check means you check the numbers, sources and promises AI has written yourself. AI's mistakes sit in the middle of a text that is otherwise correct, and they are written just as confidently as the rest.
 
-  The fact-check is for anything that goes on to other people. When a language model lacks knowledge, it fills the gap with something that sounds right. This is called a hallucination.
+  The fact-check is for anything that goes on to other people. Ask a language model for a price, and you may get an amount, even though it has never seen the price list. When it lacks knowledge, it fills the gap with something that sounds right. This is called a hallucination.
 
   It happens especially in three places:
 
@@ -48,7 +48,7 @@ The module is one chain, "Fact-checking": The learner finds the mistakes in an a
 
   - **Where does it say that?** Find the source for facts, prices and legal sections. If you cannot find it, do not use it.
   - **Does the number add up?** Do the math yourself, or ask AI to show the calculation step by step.
-  - **What does it not know?** Ask AI to write what it is unsure about and what it is missing to answer.
+  - **What does it not know?** Ask AI to write what it is unsure about and what it is missing to answer. It can also miss its own uncertainty, so check the most important things yourself.
 
   You can build the habits into the prompt: "Use only the attached price list. Write where each number comes from. Show the calculation. Mark anything you are unsure about, and write 'missing' if the information is not there."
 
@@ -75,8 +75,8 @@ The module is one chain, "Fact-checking": The learner finds the mistakes in an a
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Ask a question from your work as a {rolle} where the answer contains numbers or facts. Ask for sources, calculations and marked uncertainty. Check one piece of information yourself, and tell me whether it held up. Do not include names or confidential numbers.
-- Opgave, egen opgave (fallback): Ask a question from your work where the answer contains numbers or facts. Ask for sources, calculations and marked uncertainty. Check one piece of information yourself, and tell me whether it held up. Do not include names or confidential numbers.
+- Opgave, egen opgave (med pladsholdere): Ask AI a question from your work as a {rolle} where you can check a piece of information yourself, for example a number or a fact. Ask for sources, calculations and marked uncertainty. Check at least one piece of information yourself, and tell me whether it was correct. Do not include names or confidential numbers.
+- Opgave, egen opgave (fallback): Ask AI a question from your work where you can check a piece of information yourself, for example a number or a fact. Ask for sources, calculations and marked uncertainty. Check at least one piece of information yourself, and tell me whether it was correct. Do not include names or confidential numbers.
 - Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe is shipping 14 parcels to Zealand. Nordlys' 2026 price list says: "Shipping zone 4 (Zealand and islands): DKK 89.00 per parcel, max. 20 kg per parcel." Paste the line into the prompt, and ask AI to calculate the shipping price based on it, with source, calculation and marked uncertainty. Check the total yourself, and write whether it held up.
 - Opgave, rollevariant salg: Before the meeting with Fjordlys Møbler, you need to know Nordlys' rules. The standard contract says: "Section 7(2): The return fee is DKK 18.00 per return. Section 7(3): Returns caused by an error on Nordlys' part are free for the customer. Section 7(6): Objections to a return fee must be made in writing no later than 30 days after the invoice date. Section 8: Nordlys' liability for lost or damaged goods is no more than DKK 50,000 per incident." Paste the text into the prompt, and ask AI to summarize the rules with the section number for each rule. Check one rule against the text, and write whether it held up.
 - Opgave, rollevariant marketing: You need to write a post about how satisfied Nordlys' customers are. From the customer satisfaction survey for the third quarter, you have: "Egebark Hundefoder: NPS 50, 13 responses. Nordkap Outdoor: NPS 45, 14 responses. Vindrose Elektronik: NPS 30, 18 responses. Bølgegrøn Kaffe: NPS -20, 12 responses." Paste the numbers into the prompt, and ask AI to find three numbers for the post and write where each number comes from. Check one number, and write whether it held up.
@@ -86,15 +86,15 @@ The module is one chain, "Fact-checking": The learner finds the mistakes in an a
   1. id: kilde | beskrivelse: Asks for the answer to show where the information comes from.
   2. id: usikkerhed | beskrivelse: Asks AI to mark what it is unsure about or missing.
   3. id: eget_tjek | beskrivelse: Checks at least one piece of information themselves and writes the result.
-- Hint 1: What in the answer would cost the most if it were wrong? That is the information you check.
-- Hint 2: Write the three habits into the prompt: where does it say that, show the calculation, mark what is uncertain.
+- Hint 1: Which piece of information would have the biggest consequences if it were wrong? Start with that one.
+- Hint 2: Remember the three questions, and write them into the prompt: Where does it say that? Does the number add up? What does it not know?
 - Hint 3 (eksempel på god løsning): "Calculate the shipping price for 14 parcels to Zealand. Use only this line from the price list: Shipping zone 4 (Zealand and islands): DKK 89.00 per parcel, max. 20 kg per parcel. Write which zone and price you use and where it says so. Show the calculation. Mark anything you are unsure about, and write 'missing' if something is not in the list." Then: "I checked the math: 14 × DKK 89 = DKK 1,246. That is correct. The price list shows the zone as zone 4."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
 - Testeksempel, svag besvarelse: "What does shipping cost for 14 parcels?" followed by "Thanks."
 
 ## Miwas afrunding
-You asked for the source and checked the math yourself, and that makes all the difference. Next time, you have a finished draft that is about to leave the company, and you check it before you send it.
+You asked for the source and checked a number yourself. But read the rest of the answer: Has AI promised something on your behalf? Next time, you have a finished draft that is about to leave the company, and you check it before you send it.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Nothing about buttons. The models make up less than before, but the habits still apply.
@@ -118,26 +118,24 @@ You asked for the source and checked the math yourself, and that makes all the d
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Do you remember the three habits from Find the mistakes in an AI answer, {fornavn}? Where does it say that, does the number add up, and what does it not know. Today you use them on a finished draft. What you send to {modtagere} has your name on it, even when AI wrote it.
-- Fallback: Do you remember the three habits from Find the mistakes in an AI answer? Where does it say that, does the number add up, and what does it not know. Today you use them on a finished draft. What you send has your name on it, even when AI wrote it.
+- Med kontekst: "We'll make sure of that." It is a friendly way to end, {fornavn}. But what have you actually promised {modtagere} if you send it? Do you remember the three habits from Find the mistakes in an AI answer? Where does it say that, does the number add up, and what does it not know. Today you use them on a finished draft. What you send has your name on it, even when AI wrote it.
+- Fallback: "We'll make sure of that." It is a friendly way to end. But what have you actually promised the recipient if you send it? Do you remember the three habits from Find the mistakes in an AI answer? Where does it say that, does the number add up, and what does it not know. Today you use them on a finished draft. What you send has your name on it, even when AI wrote it.
 - Stillbillede: The three signs "Where does it say that?", "Does the number add up?" and "What does it not know?" from step 5 of the video in 3.1.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): A checklist is the same four things you look for every time something leaves the company. It takes a minute.
+- Tekst eller opsummering (maks. 300 ord): "Of course we will cover your extra costs." The sentence is spelled correctly. But who agreed to pay? That is why you have a checklist: the same four things you look for every time something leaves the company. It takes a minute.
 
-  It is for the last check before you send, because you are responsible for what you send, even when AI wrote it.
+  You are responsible for what you send, even when AI wrote it. Check four things:
 
-  Check four things:
-
-  - **Facts.** Names, titles, dates, numbers and prices. Hold them up against the source.
+  - **Facts.** Do names, titles, dates, numbers and prices match the source?
   - **Promises.** Does the text promise something nobody has decided on? A discount, a deadline, compensation.
   - **Confidential information.** Does it say anything the recipient must not see?
   - **Tone.** Does it sound like your company, and does it suit the recipient?
 
-  AI can help with the check if you give it the requirements. "Review the draft against these four requirements: 1) all prices are in the price list, 2) no compensation is promised, 3) no more than 120 words, 4) calm tone. For each requirement, write whether it is met, and quote the spot where a requirement is not met."
+  AI can read along if you give it the requirements. The more precise they are, the easier the answer is to use: "Review the draft against these four requirements: 1) all prices are in the price list, 2) no compensation is promised, 3) no more than 120 words, 4) calm tone. For each requirement, write whether it is met, and quote the spot where a requirement is not met."
 
-  "Is this good?" does not work. Without requirements, AI almost always says yes.
+  "Is this good?" does not work. AI does not know what the text has to live up to, and without requirements, it almost always says yes.
 
   AI's review is a help, not an approval. You check facts and promises against the source yourself.
 
@@ -149,26 +147,26 @@ You asked for the source and checked the math yourself, and that makes all the d
 ## PRØV
 - Type: hvad mangler
 - Hints vises: Støttet. Hint 1 først efter 2 forsøg, derefter hint 2 og løsningen.
-- Opgave, egen opgave (med pladsholdere): Look at the prompt below. Write what is missing for the review to be useful. Then write the requirements you would check a text to {modtagere} against yourself, for example the answer you checked last time.
-- Opgave, egen opgave (fallback): Look at the prompt below. Write what is missing for the review to be useful. Then write the requirements you would check one of your own texts against, for example the answer you checked last time.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim Lund wants AI to review his reply to Bølgegrøn Kaffe before it is sent. Look at the prompt below, and write what is missing.
-- Opgave, rollevariant salg: Same prompt, but the draft is a quote for storage space for a new customer. Write what is missing.
-- Opgave, rollevariant marketing: Same prompt, but the draft is a newsletter to all customers. Write what is missing.
-- Opgave, rollevariant økonomi: Same prompt, but the draft is the comments for the monthly report. Write what is missing.
+- Opgave, egen opgave (med pladsholdere): Read the prompt below. What does AI need to be able to review the draft? Then write at least two specific requirements for a text you need to send to {modtagere} yourself, for example the answer you checked last time.
+- Opgave, egen opgave (fallback): Read the prompt below. What does AI need to be able to review the draft? Then write at least two specific requirements for a text you need to send yourself, for example the answer you checked last time.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim Lund is about to send the reply to Bølgegrøn Kaffe. Read the message Kim wrote to AI to get help with the final read-through. What is missing?
+- Opgave, rollevariant salg: Imagine that the draft is a quote for storage space for a new customer. Read the prompt below, and write what is missing.
+- Opgave, rollevariant marketing: Imagine that the draft is a newsletter to all customers. Read the prompt below, and write what is missing.
+- Opgave, rollevariant økonomi: Imagine that the draft is the comments for the monthly report. Read the prompt below, and write what is missing.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Prompt shown: "Here is my draft. Can you proofread it and tell me if it is good?"
 - Kriterier:
   1. id: krav_mangler | beskrivelse: Points out that the prompt does not say what the draft should be checked against.
   2. id: fakta_loefter | beskrivelse: Mentions that facts or promises must be checked, not just the language.
   3. id: egne_krav | beskrivelse: Writes at least two specific requirements for a text of their own. (Gælder kun varianten med egen opgave.)
-- Hint 1: What does the prompt ask AI to look for? And what can go most wrong in a text to a customer?
-- Hint 2: Proofreading catches spelling mistakes. It does not catch a wrong date or a promise nobody has made.
-- Hint 3 (eksempel på god løsning): "The prompt only asks for proofreading and a yes or no. It is missing requirements to check against: that dates and prices match the source, that no compensation is promised, and how long the text may be. When I write to our customers, I would check: 1) all prices are in the price list, 2) no delivery promises we cannot keep, 3) no more than ten lines."
+- Hint 1: What does the prompt actually ask AI to check? And what can go wrong, even if every word is spelled correctly?
+- Hint 2: Proofreading is a language check. It does not catch a wrong date or a promise nobody has made. What other requirements should the text live up to?
+- Hint 3 (eksempel på god løsning): "With that message, I only get proofreading and a yes or no. I have not given AI a source or said what to check against. Requirements are missing: that dates and prices match the source, and that no compensation is promised. For a customer email, I would attach the price list myself and ask for three things: 1) check all prices against the list, 2) mark promises about delivery or compensation, 3) tell me if the email is longer than ten lines."
 - Facit (kun lette typer): Requirements to check against are missing. The prompt only asks for a language review, so facts, promises, confidential information and length are not checked. The source to check against is not attached either.
 - Testeksempel, god besvarelse: same as hint 3
 - Testeksempel, svag besvarelse: "It is missing a 'thank you' at the end."
 
 ## Miwas afrunding
-Now you check against requirements, not against a gut feeling. The next module is about what you are allowed to give AI in the first place.
+Now you have checked what the customer gets to see, and you check against requirements, not against a gut feeling. Think back to the first message: How much of the customer's email did AI actually need? That is what the next module, Data and rules, is about: what you are allowed to give AI in the first place.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): When AI content must be labeled, if the rules change. See also "Know your responsibilities under the EU AI Act".

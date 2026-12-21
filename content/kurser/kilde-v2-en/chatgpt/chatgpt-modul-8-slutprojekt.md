@@ -28,18 +28,18 @@ Note: The project can't be done in one session. The learner must be able to save
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: You've reached the final project, {fornavn}. You've learned many parts of ChatGPT. Now you bring them together around one task from your work as {rolle}, so you leave with something you use. It takes about half an hour, spread over a week.
-- Fallback: You've reached the final project. You've learned many parts of ChatGPT. Now you bring them together around one task from your own work, so you leave with something you use. It takes about half an hour, spread over a week.
+- Med kontekst: It's Monday again, {fornavn}. You've learned many parts of ChatGPT. Now you bring them together around one task from your work as {rolle}, so you leave with something you use. Which parts of the task would you like help with, and what do you still want to decide yourself? It takes about half an hour, spread over a week.
+- Fallback: It's Monday again. You've learned many parts of ChatGPT. Now you bring them together around one task from your own week, so you leave with something you use. Which parts of the task would you like help with, and what do you still want to decide yourself? It takes about half an hour, spread over a week.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): **What it is:** You choose one task you do every week and build it up in ChatGPT, so it goes faster and gets better.
+- Tekst eller opsummering (maks. 300 ord): **What it is:** A workflow is the order in which you do a task. If you do the same thing every week, you already have one. Now you choose one task and build it up in ChatGPT, so it goes faster and gets better.
 
   **What it's for:** You leave with something you use. Not an exercise, but your own workflow.
 
   The project has three parts. You can save and come back between each one.
 
-  - **Choose.** A task that comes back, takes at least half an hour and doesn't need personal data.
+  - **Choose.** A task that comes back, takes at least half an hour and doesn't need personal data. Ideally, choose something you know so well that you can see right away whether the result is useful.
   - **Build.** A project with instructions and files. If the task is the same every time, also make a GPT or a skill.
   - **Try.** Run it on three real tasks, and write down what you fixed.
 
@@ -49,7 +49,7 @@ Note: The project can't be done in one session. The learner must be able to save
   - **Build:** A project, "This week's delays", with Nordlys' tone guide and customer service FAQ as files. The instructions say what the email must contain, how long it may be, and that Jonas decides on compensation.
   - **Try:** In the first week, the email to Bølgegrøn Kaffe was too long. Kim added "80 words at most". In the second week, the new delivery date was missing. Kim added it as a fixed point. In the third week, the email could be sent after a quick check.
 
-  You don't need to build anything big. One task that works is enough.
+  You don't need to build anything big. One task that works is enough. Only add the files the task needs.
 
   There are no hints in the final project. You've learned what you need.
 - Video, titel: ingen
@@ -70,7 +70,7 @@ Note: The project can't be done in one session. The learner must be able to save
   1. id: kommer_igen | beskrivelse: The task comes back at regular intervals, and the learner says how often.
   2. id: afgraenset | beskrivelse: The task is clearly defined, and the learner says what a good result is.
   3. id: ingen_persondata | beskrivelse: Contains no personal data or confidential numbers. | skal: ja
-- Hint 1: Which task do you do every week that you'd rather not do?
+- Hint 1: What did you do last week that you'll also do next week, and that you'd rather not do?
 - Hint 2: Write four lines: what the task is, how often, how long it takes today, and what a good result is.
 - Hint 3 (eksempel på god løsning): "Every Monday, I write a status update on delayed orders to the customers who are affected. It takes about an hour. A good result is a short, friendly email per customer with the order number and the new delivery date and no promises of compensation."
 - Facit (kun lette typer): ikke relevant
@@ -92,7 +92,7 @@ Note: The project can't be done in one session. The learner must be able to save
   2. id: resultatet | beskrivelse: The instructions say what the result should look like, for example length, structure or tone.
   3. id: filer | beskrivelse: Names which files or sources the workflow builds on.
   4. id: ingen_persondata | beskrivelse: Contains no personal data or confidential numbers. | skal: ja
-- Hint 1: What does ChatGPT need to know every time, without you writing it again?
+- Hint 1: What does ChatGPT need to know every time, without you writing it again? That belongs in the project.
 - Hint 2: Write the instructions in three parts: what should happen, what the result looks like, and what it may not do. Then name the files.
 - Hint 3 (eksempel på god løsning): "Instructions: You write the weekly status update to customers whose orders are delayed. Write one email per customer, 80 words at most, in Nordlys' tone. The email must include the order number and the new delivery date. Never promise compensation; write that Jonas will get back to them if the customer asks. Files: tone-of-voice-nordlys.md and faq-kundeservice.md."
 - Facit (kun lette typer): ikke relevant
@@ -113,7 +113,7 @@ Note: The project can't be done in one session. The learner must be able to save
   1. id: proevet_tre | beskrivelse: Describes three tries with the workflow and what happened.
   2. id: rettet | beskrivelse: Has fixed at least one specific thing and says what and why.
   3. id: ingen_persondata | beskrivelse: Contains no personal data or confidential numbers. | skal: ja
-- Hint 1: What did you have to fix by hand after ChatGPT had replied?
+- Hint 1: What did ChatGPT do well, and what did you have to fix by hand afterward?
 - Hint 2: Write one line per try: what happened, and what you fixed afterward.
 - Hint 3 (eksempel på god løsning): "Week 1: The email was too long. I added '80 words at most' to the instructions. Week 2: The new delivery date was missing. I added it as a fixed point. Week 3: The email could be sent after a quick check. It now takes ten minutes instead of an hour."
 - Facit (kun lette typer): ikke relevant
@@ -121,7 +121,7 @@ Note: The project can't be done in one session. The learner must be able to save
 - Testeksempel, svag besvarelse: "It worked fine."
 
 ## Miwas afrunding
-You've built a workflow, tried it three times and made it better. Use it on Monday. That's what the whole course was about.
+You've built a workflow, tried it three times and made it better. When the complaint from Bølgegrøn Kaffe came in, the question was: What do you need to know before you reply? That question is still yours. Now you also know where to get help, and when to take over yourself. Use your workflow again on Monday, and save the fix you'd least like to make a third time. That's what the whole course was about.
 
 ## Noter til vedligehold
 - Miwas gennemgang (efter PRØV 3, før afrundingen): Miwa reads the three parts together and replies with three things: what works in the workflow, one thing the learner can do better next time, and a suggestion for which task they can build up the same way afterward. The template has no field for the review. TJEK with Marco where it should go.

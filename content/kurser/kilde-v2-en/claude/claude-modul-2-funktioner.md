@@ -48,27 +48,29 @@ Written to `lektionsskabelon.md` (with the KLIK SELV section), `specifikationer/
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Do you remember the model menu from "Get to know the models"? {fornavn}, at the bottom of the same menu there is one more choice: how carefully Claude thinks before it answers.
-- Fallback: Do you remember the model menu from "Get to know the models"? At the bottom of the same menu there is one more choice: how carefully Claude thinks before it answers.
+- Med kontekst: Which of two freight partners is cheaper, {fornavn}? Comparing two prices takes a moment. But what happens when delivery time and terms have to be included too? The choice is at the bottom of the model menu from "Get to know the models".
+- Fallback: Which of two freight partners is cheaper? Comparing two prices takes a moment. But what happens when delivery time and terms have to be included too? The choice is at the bottom of the model menu from "Get to know the models".
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): You can choose how much Claude thinks before it answers. In the app, this is called Effort.
+- Tekst eller opsummering (maks. 300 ord): You can choose how thoroughly Claude works on a task before you get an answer. In the app, this is called Effort.
 
-  Use it to get a quick answer to simple things and a thorough answer to the things you would spend time on yourself. A thorough answer takes longer and uses more of your usage.
+  Think about how you would approach the task yourself. A quick answer suits simple things. A thorough answer suits the things you would spend time on yourself. It takes longer and uses more of your usage.
 
-  How this differs from choosing a model: The model is who answers. Effort is how thoroughly it answers.
+  You now have two different choices. The model decides who answers. Effort decides how much work the model puts into this particular task. For example, you can keep the same model and ask for a thorough answer.
 
   Effort is in the model menu below the message box. You have five levels:
 
-  - **Low:** a quick answer. For rewording a sentence, fixing a typo, or giving three ideas.
+  - **Low:** a quick answer. For correcting a text, translating a sentence, or getting three ideas.
   - **Medium:** the app's recommendation. Good for most things.
-  - **High and Extra high:** a thorough answer. For comparing several options, finding flaws in a plan, working through numbers, or reading a long document.
+  - **High and Extra high:** a thorough answer. For comparing several agreements, making a plan, following a calculation with several steps, or reading a long document.
   - **Max:** for the very hardest tasks. It uses 4 times as much of your usage or more, so only use it when High is not enough.
 
-  Rule of thumb: Could a skilled colleague answer right away? Choose Low. Would your colleague ask for ten minutes? Choose High.
+  Rule of thumb: Would a colleague answer on the spot? Choose Low. Would your colleague say "Let me work that out"? Choose High.
 
   An example. Kim has to choose between two freight partners for Funen. With Low, Kim gets a short answer that points to the cheapest one. With High, Claude compares price, delivery time, and terms one by one and tells Kim what to check before signing.
+
+  If the answer misses something, try a higher level. The rule from "Get to know the models" still applies: If the answer is still too thin, switch models. You still need to check what has been included in the calculation yourself.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -76,7 +78,7 @@ Written to `lektionsskabelon.md` (with the KLIK SELV section), `specifikationer/
 ## KLIK SELV
 - Skærme: the message box with a task ready to send ("Compare the two freight partners for zone 3 in the attached overview, and recommend one."), the Fragtpartnere-oversigt file attached, the model menu with Effort and the five levels, a short answer (Low) and a thorough answer (High) written in advance.
 - Hjælp: Støttet. Hint efter 2 fejlklik, ingen markering.
-- Miwas indledning: The same task twice. First quick, then thorough. See the difference.
+- Miwas indledning: Compare the two freight partners twice. Keep the question, and only change how thoroughly Claude answers.
 - Trin:
   1. instruktion: Open the menu where you choose the model. | mål: The model button below the message box | kvittering: Effort is at the bottom of the menu. | fejlklik: The + button: It opens files and tools. | hint: After 2 wrong clicks, no highlight: It is the same button you used to choose a model.
   2. instruktion: Choose a quick answer. | mål: Effort → Low | kvittering: Low is selected. | fejlklik: Haiku 5.5: That is a model. Here you choose how carefully it thinks. Max: That is the most thorough level. You need the quickest. | hint: After 2 wrong clicks, no highlight: The quickest level is at the top under Effort.
@@ -84,10 +86,10 @@ Written to `lektionsskabelon.md` (with the KLIK SELV section), `specifikationer/
   4. instruktion: Start a new chat. The task is ready again. | mål: New chat | kvittering: Same task, new chat. | fejlklik: The message box in the old chat: Then Claude can see the first answer. Start over. | hint: After 2 wrong clicks, no highlight: New chat is at the top of the sidebar.
   5. instruktion: Now choose a thorough answer. | mål: The model button → Effort → High | kvittering: High is selected. | fejlklik: Max: It uses 4 times as much or more. High is enough here. Medium: That is the app's default. You need to go one level up. | hint: After 2 wrong clicks, no highlight: Go to Effort again, and choose the level above Medium.
   6. instruktion: Send the task. | mål: Send | kvittering: That took longer. The answer compares price, delivery time, and terms one by one and tells Kim what to check. | fejlklik: – | hint: After 2 wrong clicks, no highlight: The Send button is in the message box.
-- Miwas afrunding: Same task, two answers. Low for simple things, High for the things you would think about yourself.
+- Miwas afrunding: Same question, two answers. Delivery time and terms were only included in the thorough one. Good thing you saw both.
 
 ## Miwas afrunding
-Now you can choose both who answers and how thoroughly. Next time, you keep the work for one task together in a project.
+Now you can choose both who answers and how thoroughly. A single term in an agreement can change the whole recommendation. Where will you keep the files you use week after week? Next time, you collect them in a project.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The name Effort, the five levels, "Recommended" next to Medium, "4× or more usage" next to Max, and whether Free has the choice.
@@ -111,16 +113,16 @@ Now you can choose both who answers and how thoroughly. Next time, you keep the 
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, does {opgave_1} come back every week with the same files and the same rules? Then you should not have to explain it all again. Here you keep it together in a project.
-- Fallback: Do you have a task that comes back every week with the same files and the same rules? Then you should not have to explain it all again. Here you keep it together in a project.
+- Med kontekst: When you work on {opgave_1}, which files do you open almost every time, {fornavn}? You can give them a permanent place in a project, together with the rules that apply to the task.
+- Fallback: Which files do you look up every time the same customer writes again? You can give them a permanent place in a project, together with the rules that apply to the task.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): A project is a folder for one task or one topic, with its own files, its own instructions, and its own chats. The chats in a project are called threads.
+- Tekst eller opsummering (maks. 300 ord): A project collects files, instructions, and chats about one task or one topic. The chats in a project are called threads.
 
-  It is for the task you do again and again. Kim answers complaints from the same customer every week. That is a project. A single email does not need one.
+  It is for the task you do again and again. Kim answers complaints from the same customer every week and explains everything from the start each time. That is a project. For a single email, a regular chat is enough.
 
-  Make a project when the task meets two of these three:
+  Make a project when you can tick at least two of these three:
 
   - **It comes back.** You will need it next week too.
   - **It uses the same files.** For example, an FAQ, a price list, or a contract.
@@ -128,11 +130,13 @@ Now you can choose both who answers and how thoroughly. Next time, you keep the 
 
   Here is how: Open Projects, and choose New project. Give it a name that says what it is for. On the Context tab, you attach the files and write the project's instructions. Then start a thread in the project.
 
-  The project's instructions apply only in the project. Your own instructions from "Tell Claude how to answer" still apply everywhere.
+  The project's instructions apply only in the project. They come on top of your own instructions from "Tell Claude how to answer", which still apply everywhere.
 
   The project remembers on its own. What Claude learns in the project stays in the project.
 
   New projects have Project coordinator turned on. It splits larger tasks into parts and keeps working in the background. It is in beta.
+
+  Still check whether the answer is actually based on the files and follows the rules.
 - Video, titel: One place for one task
 - Video, længde: 1:45
 - Video, manuskript:
@@ -149,7 +153,7 @@ Now you can choose both who answers and how thoroughly. Next time, you keep the 
 ## KLIK SELV
 - Skærme: the sidebar with Projects, the New project dialog, the project with the Threads and Context tabs, the file picker with Nordlys' files, the Instructions field.
 - Sammenhæng: Steps 1–7 create the project and open the Instructions field. Then the user writes the instructions in the open task. Step 8 comes after the open task.
-- Miwas indledning: You are making a project for the complaints from Bølgegrøn Kaffe.
+- Miwas indledning: Create a project where you can collect the complaints from Bølgegrøn Kaffe.
 - Trin:
   1. instruktion: Find Projects in the sidebar. | mål: Projects | kvittering: This is where your projects are. | fejlklik: New chat: That is a regular chat. You are looking for Projects. | hint: Projects lights up.
   2. instruktion: Make a new project. | mål: New project | kvittering: Now you can give it a name. | fejlklik: A project labeled Classic: That is an old project. You need to make a new one. | hint: New project lights up.
@@ -163,26 +167,27 @@ Now you can choose both who answers and how thoroughly. Next time, you keep the 
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Write the instructions for a project for {opgave_1}. Write what is special about that task: rules, tone, and what Claude should build on. No names or customer details.
-- Opgave, egen opgave (fallback): Think of a task that comes back every week. Write the instructions for a project for it: rules, tone, and what Claude should build on. No names or customer details.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Write the instructions for the project "Complaints, Bølgegrøn Kaffe". The project has the customer service FAQ and the tone guide. The customer is upset about late deliveries, and Kim must not promise a discount without asking his manager.
-- Opgave, rollevariant salg: Write the instructions for a project for quotes to one specific type of customer, for example online stores. Write what the quotes should build on and what you never promise.
-- Opgave, rollevariant marketing: Write the instructions for a project for the monthly newsletter. Write what it should build on, the tone, and the length.
-- Opgave, rollevariant økonomi: Write the instructions for a project for the month-end close. Write which files are the basis and how the numbers should be shown.
+- Opgave, egen opgave (med pladsholdere): Write the instructions for a project about {opgave_1}. They should only apply to that task: rules, tone, and what Claude should build on. Also write which two files you would add. No names or customer details.
+- Opgave, egen opgave (fallback): Choose a task from your work that comes back. Write the instructions for a project about it: rules, tone, and what Claude should build on. Also write which two files you would add. No names or customer details.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): You are Kim. Bølgegrøn Kaffe is upset about late deliveries, and you must not promise a discount without asking your manager. Which two files should be close at hand when the customer writes? Name them, and write the instructions that should only apply in the project "Complaints, Bølgegrøn Kaffe".
+- Opgave, rollevariant salg: A new quote for warehouse space often starts with the same two files. Which ones will you choose? Write the instructions that should apply to the quotes, and what you never promise.
+- Opgave, rollevariant marketing: Which two files do you use every time you write the monthly newsletter? Name them, and write the instructions for the project: the tone and the length.
+- Opgave, rollevariant økonomi: You want a project for the comments in the monthly report. Write the instructions, and name the two files the comments should build on.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): FAQ kundeservice and Tone of voice Nordlys (`content/sandbox-world/files/`) for the case.
 - Kriterier:
-  1. id: saerligt | beskrivelse: The instructions are about this specific task and not about everything the user does.
-  2. id: regel | beskrivelse: Mentions at least one rule or one tone that Claude must follow.
-  3. id: ikke_generelt | beskrivelse: Does not include anything that applies to everything the user does, such as language or "keep it short", which belongs in the user's own instructions.
-- Hint 1: What does Claude need to know about this specific task that does not apply to your other work?
-- Hint 2: Think of three things: what the answers should build on, what tone they should have, and what Claude must never promise.
-- Hint 3 (eksempel på god løsning): "The project is about complaints from one business customer about late deliveries. Answer based on the FAQ, and follow the tone guide. Start by apologizing for what went wrong, and say what we will do now. Never promise a discount or compensation. Instead, write that I will get back to them."
+  1. id: saerligt | beskrivelse: The instructions are specific to the task and would not fit everything the user does, such as language or "keep it short", which belongs in the user's own instructions.
+  2. id: regel | beskrivelse: Mentions at least one rule, tone, or layout that Claude must follow.
+  3. id: filer | beskrivelse: Names two files that belong to the task.
+  4. id: intet_fortroligt | beskrivelse: Does not include personal data, customer details, or confidential numbers. | skal: ja
+- Hint 1: What would you tell a temp who had to do the task tomorrow?
+- Hint 2: Write one rule about the tone and one about what Claude must not promise or do. Then name the two files.
+- Hint 3 (eksempel på god løsning): "You help with replies to complaints from one business customer about late deliveries. Answer based on the FAQ, and follow the tone guide. Apologize first, and explain the cause briefly. Never promise a discount or compensation. Instead, write that I will get back to them. No more than 150 words. Files: the customer service FAQ and the tone guide."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: "Always answer in English and keep it short. Be helpful."
+- Testeksempel, svag besvarelse: "Always answer in English, and be friendly."
 
 ## Miwas afrunding
-Now you have one place for one task. Next time in this chain, you open the project to your colleagues. First, Claude needs access to your mail and your calendar.
+Now you have the material for the case in one place. Next time in this chain, you open the project to your colleagues. But if you also need to find time for a meeting with the customer, the answer is somewhere else entirely: in your calendar. You give Claude access to it now.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The fields in New project, Project coordinator (beta, turned on), the Threads and Context tabs, the word "threads", the Classic label, and the number of projects on Free.
@@ -207,30 +212,30 @@ Now you have one place for one task. Next time in this chain, you open the proje
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, how often do you copy an email or a meeting into Claude? With a connector, Claude can find it on its own. You decide what it may do.
-- Fallback: How often do you copy an email or a meeting into Claude? With a connector, Claude can find it on its own. You decide what it may do.
+- Med kontekst: When do you have time for a meeting next week, {fornavn}? That question needs access to your calendar. How much access does Claude actually need?
+- Fallback: When do you have time for a meeting next week? That question needs access to your calendar. How much access does Claude actually need?
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): A connector gives Claude access to another app, for example your mail, your calendar, or your shared drive.
+- Tekst eller opsummering (maks. 300 ord): A connector gives Claude access to another app, for example your calendar, your mail, or your shared drive.
 
-  It lets Claude find and use the things you would otherwise copy in. "What is on my calendar next week?" is something it can answer once your calendar is connected.
+  With access to your calendar, Claude can answer "Which meetings do I have next week?". Then you do not have to copy the meetings into the chat.
 
   Connectors are on the Plugins page under the Connectors tab, together with skills and plugins. To connect one, you choose the app, click Add, and sign in.
 
-  A connector is made up of several tools: read emails, search files, create an event, send an email. Each tool has its own permission under the Permissions tab:
+  A connector is made up of several tools: read emails, search files, create an event, send an email. Open the connector, and see what it can do. Each tool has its own permission under the Permissions tab:
 
   - **Always allow:** Claude uses the tool without asking.
   - **Needs approval and Always ask:** Claude asks you before it uses it.
   - **Blocked:** Claude cannot use it.
 
-  Three rules:
+  Start with as little access as possible:
 
-  - **Start by letting it read.** Reading is what you need most, and it does not change anything.
-  - **Set everything that sends or changes something to Always ask.** An email that has been sent cannot be called back.
+  - **Start by letting it read.** Reading is what you need most, and it does not change anything. But a calendar can also hold confidential meetings, so only give the access the task needs.
+  - **Set everything that sends or changes something to Always ask.** An email that has been sent cannot be called back. That way, you have time to check both the content and the recipient.
   - **Block what you do not need.**
 
-  On a work account, an admin decides which connectors are allowed. If you cannot find one, ask IT.
+  On a work account, an admin decides which connectors are allowed. If you are missing one, ask IT.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -238,7 +243,7 @@ Now you have one place for one task. Next time in this chain, you open the proje
 ## KLIK SELV
 - Skærme: the Plugins page with the tabs All, Connectors, and Skills, the list of connectors (Gmail, Google Calendar, Microsoft 365, and more), the Microsoft 365 page with the tabs Overview, Files, and Permissions, the sign-in screen "One last check", the list of tools with the four choices, a chat after "Try in chat".
 - Sammenhæng: In the practice copy, Microsoft 365 connects only to Nordlys' practice data. No real sign-in.
-- Miwas indledning: Nordlys uses Microsoft 365. Connect Kim's calendar so Claude can read it, but cannot create events without asking.
+- Miwas indledning: Nordlys uses Microsoft 365. Connect Kim's calendar, and decide what Claude may do.
 - Trin:
   1. instruktion: Open the page where connectors are. | mål: Plugins | kvittering: This is where plugins, skills, and connectors are. | fejlklik: Projects: A project keeps the work for one task together. Connectors are under Plugins. | hint: Plugins lights up.
   2. instruktion: Show only the connectors. | mål: The Connectors tab | kvittering: Now you only see connectors. | fejlklik: The Skills tab: Those are workflows. You are looking for connectors. | hint: Connectors lights up.
@@ -246,10 +251,10 @@ Now you have one place for one task. Next time in this chain, you open the proje
   4. instruktion: Connect it. | mål: Add → Approve (in "One last check") | kvittering: Connected. Now you need to decide what Claude may do. | fejlklik: Try in chat: It is not connected yet. | hint: Add lights up, then Approve.
   5. instruktion: Make sure Claude asks you before it creates an event in the calendar. | mål: The Permissions tab → the tool for creating an event (TJEK: name) → Always ask | kvittering: Now Claude asks before it creates an event. It can still read. | fejlklik: Always allow: Then it creates events without asking. Blocked on the read tool: Then Claude cannot read the calendar. | hint: Permissions lights up, then Always ask next to the tool.
   6. instruktion: Try the connector. Ask what Kim has on his calendar next week. | mål: Try in chat → send the question that is ready | kvittering: Claude has read the calendar and shows Kim's meetings next week. It has not changed anything. | fejlklik: – | hint: Try in chat lights up.
-- Miwas afrunding: Claude can now read Kim's calendar, but asks before it creates anything.
+- Miwas afrunding: Claude can read Kim's calendar and must ask before it creates anything.
 
 ## Miwas afrunding
-It may read, but it must ask before it changes anything. Next time, you build your first skill, so Claude does a task the same way every time.
+It may read, but it must ask before it changes anything. A connector gives Claude access to what you need. But how do you get it to follow the same approach every time? Next time, you build your first skill.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The tabs on Plugins, the four choices under Permissions, the sign-in flow, which connectors exist, and what the tools are called.
@@ -273,16 +278,16 @@ It may read, but it must ask before it changes anything. Next time, you build yo
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, have you done {opgave_1} the same way at least three times? Then you can save the way you do it as a skill, and Claude will do the same next time.
-- Fallback: Do you have a task you have done the same way at least three times? Then you can save the way you do it as a skill, and Claude will do the same next time.
+- Med kontekst: Think of the last time you worked on {opgave_1}, {fornavn}. Which of your corrections have you also made before? If you have done the task the same way at least three times, you can save the way you do it as a skill.
+- Fallback: Think of the last text you got help writing. Which of your corrections have you written before? If you have done the task the same way at least three times, you can save the way you do it as a skill.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): A skill is a saved workflow that Claude can use again. The long explanation is in the Understand AI lesson "Understand what a skill is". Here you build one.
+- Tekst eller opsummering (maks. 300 ord): A skill is a workflow you save so Claude can use it again. The long explanation is in the Understand AI lesson "Understand what a skill is". Here you build one.
 
   It is for a task you have done the same way at least three times. Replies to complaints, the weekly status, or a standard quote. A task you have only done once is not ready yet.
 
-  The quickest way:
+  The quickest way starts with a chat where you were happy with the answer:
 
   - **Do the task well in a chat.** Adjust the answer until it is the way you want it.
   - **Ask Claude to make a skill from the chat.** For example, write "Make a skill from the way we solved this". You can also type /skill-creator in the message box.
@@ -299,7 +304,7 @@ It may read, but it must ask before it changes anything. Next time, you build yo
   > 3. Write a reply of no more than 150 words in Nordlys' tone. Start with an apology, and say what we will do now.
   > 4. Do not promise a discount. Write that Kim will get back to them.
 
-  Never write customer names or confidential numbers in a skill. It is used again, for many customers and maybe by many colleagues.
+  Never write customer names or confidential numbers in a skill. It is used again, for many customers and maybe by many colleagues. Numbers that can change do not belong there either. Refer to the current price list, so an old price does not stick around.
 - Video, titel: From a good chat to a skill
 - Video, længde: 1:45
 - Video, manuskript:
@@ -315,7 +320,7 @@ It may read, but it must ask before it changes anything. Next time, you build yo
 ## KLIK SELV
 - Skærme: the Plugins page, the Add ⌄ menu, the "Create with Claude" chat, three finished descriptions to choose from, Claude's draft of the skill, the skill under the Skills tab.
 - Sammenhæng: The click-through shows the way from the Plugins page. In the open task, the user writes the four things for their own skill.
-- Miwas indledning: Kim wants a skill for replies to complaints. Start from the Plugins page.
+- Miwas indledning: Build a skill for Kim's replies to complaints. Start from the Plugins page.
 - Trin:
   1. instruktion: Open the page where your skills are. | mål: Plugins | kvittering: This is where plugins, skills, and connectors are. | fejlklik: Your library: This is where the things Claude has made are. Skills are under Plugins. | hint: Plugins lights up.
   2. instruktion: Find the menu where you make something new. | mål: Add ⌄ | kvittering: Here you can upload, create, or make something together with Claude. | fejlklik: The Skills tab: It shows the skills you have. You need to make a new one. | hint: Add lights up.
@@ -323,31 +328,31 @@ It may read, but it must ask before it changes anything. Next time, you build yo
   4. instruktion: Describe the task. Choose the description that is precise enough. | mål: "When a business customer complains about a delivery: find out what went wrong, look up the rule in the FAQ, and write a reply of no more than 150 words in our tone. Never promise a discount." | kvittering: It says when it is used, the steps, and what the reply should look like. | fejlklik: "Reply to complaints": Too vague. When, based on what, and what should the reply look like? "Tell Bølgegrøn Kaffe they get a 10% discount": There is a customer name and a promise. Those must not be in a skill. | hint: The right description lights up.
   5. instruktion: Read Claude's draft, and save the skill. | mål: Save (TJEK: the button's name) | kvittering: Saved. | fejlklik: Close: Then it is not saved. | hint: Save lights up.
   6. instruktion: Find your new skill. | mål: The Skills tab → "Reply to complaints" | kvittering: There it is. You can use it next time. | fejlklik: The Connectors tab: Skills are on the tab next to it. | hint: The Skills tab lights up.
-- Miwas afrunding: Your first skill is saved.
+- Miwas afrunding: Your first skill is ready.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Take {opgave_1}, or another task you have done the same way at least three times. Write the four things for a skill: when it is used, what it needs, the steps, and what the result looks like. No names or confidential numbers.
-- Opgave, egen opgave (fallback): Take a task you have done the same way at least three times. Write the four things for a skill: when it is used, what it needs, the steps, and what the result looks like. No names or confidential numbers.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim answers complaints from business customers like Bølgegrøn Kaffe several times a week. Write the four things for a skill that replies to a complaint from a business customer.
-- Opgave, rollevariant salg: Write the four things for a skill that writes a follow-up after a sales meeting.
-- Opgave, rollevariant marketing: Write the four things for a skill that makes three social media posts from a newsletter.
-- Opgave, rollevariant økonomi: Write the four things for a skill that writes a friendly reminder for an overdue invoice.
+- Opgave, egen opgave (med pladsholdere): Take {opgave_1}, or another task you have done the same way at least three times. Write the four things for a skill: when it should be used, what it needs, which steps it should take, and what the result should look like. No names or confidential numbers.
+- Opgave, egen opgave (fallback): Choose a task you have done at least three times the same way. Write the four things for a skill: when it should be used, what it needs, which steps it should take, and what the result should look like. No names or confidential numbers.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim answers complaints from business customers several times a week. Write a skill for those replies. Use the Bølgegrøn Kaffe case as inspiration, and describe the four things so the workflow also fits other customers.
+- Opgave, rollevariant salg: Describe the four things in a skill that helps you follow up after a customer meeting.
+- Opgave, rollevariant marketing: Describe the four things in a skill that makes social media posts from a newsletter and follows your tone guide.
+- Opgave, rollevariant økonomi: Describe the four things in a skill that writes a friendly reminder for an overdue invoice.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): intet
 - Kriterier:
   1. id: hvornaar | beskrivelse: Says when the skill should be used.
-  2. id: trin | beskrivelse: Has steps that Claude must follow, in order.
-  3. id: resultat | beskrivelse: Says what the result should look like: length, format, or tone.
-  4. id: ingen_navne | beskrivelse: Does not include names of customers or people, or confidential numbers. | skal: ja
-- Hint 1: What do you do yourself, step by step, when you do the task?
-- Hint 2: Write four headings: When. What it needs. Steps. Result. Fill in one at a time. Write "the customer" instead of a name.
-- Hint 3 (eksempel på god løsning): "When: when a business customer complains about a late or wrong delivery. What it needs: the complaint and the order number. Steps: 1. Find out what went wrong. 2. Look up the rule in the FAQ. 3. Write a reply that starts with an apology and says what we will do now. 4. Do not promise a discount. Result: a reply of no more than 150 words in our tone, ready to send."
+  2. id: trin | beskrivelse: Has at least three steps that Claude must follow, in order.
+  3. id: resultat | beskrivelse: Says what the result should look like: length, tone, or layout.
+  4. id: ingen_navne | beskrivelse: Does not include names of customers or people, personal data, or numbers that are confidential or change. | skal: ja
+- Hint 1: What do you always do first when you do the task? And then?
+- Hint 2: Write four short sections: When. What it needs. Steps. Result. Fill in one at a time. Write "the customer" instead of a name.
+- Hint 3 (eksempel på god løsning): "When: when I need to reply to a complaint from a business customer about a late or wrong delivery. What it needs: the customer's message and the order number. Steps: 1. Find out what went wrong. 2. Look up the rule in the FAQ. 3. Apologize, and say what we will do now. 4. Do not promise a discount or compensation. Result: a reply of no more than 150 words in a friendly tone without jargon, ready to send."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: "Reply nicely to Bølgegrøn Kaffe, and give them a 10% discount on the next invoice."
+- Testeksempel, svag besvarelse: "A skill that replies to Bølgegrøn Kaffe and gives them a 10% discount on the next invoice."
 
 ## Miwas afrunding
-Your skill is built. Next time, you use it on a real complaint and see that Claude follows the steps.
+You have saved the approach itself. Next time, you use it on a new complaint and see whether Claude follows the steps.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The Add menu and its items, "Create with Claude", /skill-creator, how a skill is saved, and whether Free can make skills.
@@ -371,26 +376,28 @@ Your skill is built. Next time, you use it on a real complaint and see that Clau
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Do you remember the skill you built in "Build your first skill"? {fornavn}, now it is time to use it on a real complaint.
-- Fallback: Do you remember the skill you built in "Build your first skill"? Now it is time to use it on a real complaint.
+- Med kontekst: Bølgegrøn Kaffe has written again, {fornavn}. Can you get the same short, friendly reply without repeating all your corrections? That is what the skill from "Build your first skill" is for.
+- Fallback: Bølgegrøn Kaffe has written again. Can you get the same short, friendly reply without repeating all your corrections? That is what the skill from "Build your first skill" is for.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Once you have a skill, you can start it in two ways: You choose it yourself, or Claude brings it up when the task fits.
+- Tekst eller opsummering (maks. 300 ord): You can choose a skill yourself or let Claude bring it up when the task fits.
 
-  It is for getting the same result every time, without writing the prompt again. It works both in a regular chat and in a project.
+  The goal is that the approach stays the same, while the answer itself fits the new case. You do not have to write the prompt again. It works both in a regular chat and in a project, where the fixed steps can use the project's files.
 
   Here is how:
 
   - **See which skills you have.** They are on the Plugins page under the Skills tab.
-  - **Choose one yourself.** Type a slash (/) in the message box, or click the + button, and choose the skill. Then you are sure it is used.
-  - **Let Claude find it.** If you describe a task that fits the skill, Claude can start using it on its own.
-  - **Check that it is in use.** Claude shows when it uses a skill. Check that the answer follows the steps.
+  - **Choose it yourself.** Type a slash (/) in the message box, or click the + button, and choose the skill from the list. Then you are sure it is used.
+  - **Let Claude choose.** Describe the task as you usually would. If it fits the skill, Claude can start using it on its own.
+  - **Check that it is in use.** Claude shows when it uses a skill. Does the answer follow the steps you described? If you are unsure, choose the skill yourself, and try again.
 
-  You can also use skills that others have made. They come with a plugin when you install it. Check who made them before you use them:
+  You can also use skills that others have made. They come with a plugin when you install it. Notice the label:
 
   - **Verified:** a public plugin that is labeled as checked.
-  - **Community:** a public plugin that other users have made. Read what it does before you use it.
+  - **Community:** a public plugin that other users have made.
+
+  Check who is behind it, and read what the skill does before you use it. What information does it use, and what does it ask Claude to do?
 
   Plugins come up in "Install a plugin".
 - Video, titel: ingen
@@ -400,17 +407,17 @@ Your skill is built. Next time, you use it on a real complaint and see that Clau
 ## KLIK SELV
 - Skærme: a new chat, the slash menu with Kim's skill "Reply to complaints" and two other skills, the message box with the complaint from Bølgegrøn Kaffe ready, Claude's answer with a line that shows the skill was used (TJEK: what it looks like).
 - Hjælp: Støttet. Hint efter 2 fejlklik, ingen markering.
-- Miwas indledning: Bølgegrøn Kaffe has complained again. Use your skill.
+- Miwas indledning: Bølgegrøn Kaffe has complained again. Use your skill on the new complaint.
 - Trin:
   1. instruktion: Start a new chat. | mål: New chat | kvittering: A new chat. | fejlklik: An old chat: Start over, so only the skill guides the answer. | hint: After 2 wrong clicks, no highlight: New chat is at the top of the sidebar.
   2. instruktion: Open the list of your skills from the message box. | mål: Type / in the message box | kvittering: Here are your skills. | fejlklik: Plugins in the sidebar: You can see them there, but you start them from the message box. | hint: After 2 wrong clicks, no highlight: Type a slash in the message box. The + button works too.
   3. instruktion: Choose your skill for complaints. | mål: "Reply to complaints" | kvittering: The skill is selected. | fejlklik: Another skill: That one is for something else. Find the one you built. | hint: After 2 wrong clicks, no highlight: You built it in the last lesson.
   4. instruktion: The complaint is ready in the message box. Send it. | mål: Send | kvittering: The answer starts with an apology, builds on the FAQ, and does not promise a discount. Those are the steps from your skill. | fejlklik: – | hint: After 2 wrong clicks, no highlight: The Send button is in the message box.
   5. instruktion: Find the place that shows Claude used the skill. | mål: The line next to the answer that shows the skill (TJEK) | kvittering: There it is. Now you know the answer followed your workflow. | fejlklik: The answer text: Look above the answer. | hint: After 2 wrong clicks, no highlight: It is shown next to the answer, not in it.
-- Miwas afrunding: The same recipe, without writing the prompt again.
+- Miwas afrunding: The apology came first, and the customer got no promises of a discount. Those are two things you can check in the next reply.
 
 ## Miwas afrunding
-Your skill works. In the module on skills and plugins, you make it so good that your colleagues can use it too. Next time, you look at plugins: packages of skills and connectors.
+Your skill works. In the module on skills and plugins, you make it so good that your colleagues can use it too. But what if customer service needs both a skill for complaints and a connector to mail? Those two things can be combined in a plugin. You look at that next time.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The slash menu, the fact that skills are also in the + menu, how Claude shows that a skill is in use, and the Verified and Community labels.
@@ -434,19 +441,19 @@ Your skill works. In the module on skills and plugins, you make it so good that 
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, you have built a skill and connected a calendar. A plugin is those two things in one package. Here you find a ready-made plugin, assess it, and install it.
-- Fallback: You have built a skill and connected a calendar. A plugin is those two things in one package. Here you find a ready-made plugin, assess it, and install it.
+- Med kontekst: {fornavn}, you have built a skill and connected a calendar. A plugin is those two things in one ready-made package. What will you check before you install a package that others have made?
+- Fallback: You have built a skill and connected a calendar. A plugin is those two things in one ready-made package. What will you check before you install a package that others have made?
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): A plugin is a package that brings together skills and connectors for one purpose, for example sales, finance, or customer service.
+- Tekst eller opsummering (maks. 300 ord): A plugin brings together skills and connectors for one purpose, for example customer service, sales, or finance.
 
-  It gives you a complete setup with one install, so you do not have to build it yourself.
+  You get a complete setup with one install instead of building it yourself. Start by looking at what is in the package.
 
-  The difference between the three:
+  Imagine that you need to answer a complaint from your inbox:
 
-  - **A connector** gives access to an app, for example your calendar.
-  - **A skill** is a workflow, for example replying to a complaint.
+  - **A connector** gives Claude access to an app, for example your mail.
+  - **A skill** is a workflow, for example how the complaint should be answered.
   - **A plugin** is a package with both.
 
   All three are on the Plugins page. Your own come first.
@@ -455,9 +462,9 @@ Your skill works. In the module on skills and plugins, you make it so good that 
 
   - **Who is behind it?** Look at the label. Verified is checked. Community is made by other users.
   - **What does it contain?** The Overview and Files tabs show which skills and connectors come with it.
-  - **What does it get access to?** The Permissions tab shows what each tool may do. Set everything that sends or changes something to Always ask, as you learned in "Connect mail, calendar, and files".
+  - **What does it get access to?** The Permissions tab shows what each tool may do. A customer service plugin has no reason to read your accounts. Set everything that sends or changes something to Always ask, as you learned in "Connect mail, calendar, and files".
 
-  If in doubt, leave it. A plugin can get access to your mail and your company's files.
+  If in doubt, leave it. A plugin can get access to your mail and your company's files. Only install the ones you need. That makes it easier to keep track of the permissions you have given.
 
   On Team and Enterprise, an owner decides which plugins members may add. If you cannot install one, ask IT.
 - Video, titel: ingen
@@ -466,7 +473,7 @@ Your skill works. In the module on skills and plugins, you make it so good that 
 
 ## KLIK SELV
 - Skærme: the Plugins page with the All tab and a search, three customer service plugins (one Verified, one Community, and one with no description), the plugin's page with the tabs Overview, Files, and Permissions, the install button.
-- Miwas indledning: Kim wants to try a ready-made plugin for customer service. Find one you are comfortable installing.
+- Miwas indledning: Kim wants to try a ready-made plugin for customer service. Find one, and check it before you install.
 - Trin:
   1. instruktion: Open the page with plugins. | mål: Plugins | kvittering: Your own come first. The public ones are below them. | fejlklik: Projects: Plugins is further down the sidebar. | hint: Plugins lights up.
   2. instruktion: Find a plugin for customer service. | mål: The All tab → "Customer Service" (Verified) | kvittering: It is labeled Verified. | fejlklik: "Customer Service Pro" (Community, no description): It may be fine, but you do not know who is behind it or what it does. Choose one you can assess. | hint: "Customer Service" lights up.
@@ -474,10 +481,10 @@ Your skill works. In the module on skills and plugins, you make it so good that 
   4. instruktion: See what the plugin gets access to. | mål: The Permissions tab | kvittering: It can read and send mail. "Send mail" is set to Always allow. | fejlklik: The Files tab: It shows the contents. Access is on another tab. | hint: Permissions lights up.
   5. instruktion: Make sure it asks you before it sends an email. | mål: "Send mail" → Always ask | kvittering: Now it asks before anything is sent. | fejlklik: Blocked on "Read mail": Then it cannot read the customer's email, and then it cannot help you. | hint: Always ask next to "Send mail" lights up.
   6. instruktion: Install the plugin. | mål: The install button (TJEK: Add) | kvittering: Installed. The two skills are now in the slash menu. | fejlklik: – | hint: The button lights up.
-- Miwas afrunding: You checked the label, the contents, and the access before you installed.
+- Miwas afrunding: You looked at the label, the contents, and the permissions before you chose to install the package.
 
 ## Miwas afrunding
-Label, contents, and access. Those are the three things you check every time. Next time in this chain, you build your own plugin for the team. First, you need to see how Claude makes something you can share.
+Label, contents, and access. Those are the three things you check every time. Next time in this chain, you build your own plugin for the team. Now you have the tools to write a good reply. But how do your colleagues benefit from what is in your chat? You will see that first.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The tabs on Plugins and on a plugin, the Verified and Community labels, the install button, and who decides on Team and Enterprise.
@@ -502,12 +509,12 @@ Label, contents, and access. Those are the three things you check every time. Ne
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, an answer in the chat scrolls up and out of sight. If you need to use it again or pass it on, it should be an artifact.
-- Fallback: An answer in the chat scrolls up and out of sight. If you need to use it again or pass it on, it should be an artifact.
+- Med kontekst: Your colleagues need your overview for the operations meeting, {fornavn}. How do you give it to them without sending the whole chat? An answer in the chat scrolls up and out of sight. An artifact stays.
+- Fallback: Your colleagues need your overview for the operations meeting. How do you give it to them without sending the whole chat? An answer in the chat scrolls up and out of sight. An artifact stays.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): An artifact is something Claude makes that you can open, edit, come back to, and share: a doc, a presentation, a design, a spreadsheet, or a small page.
+- Tekst eller opsummering (maks. 300 ord): An artifact is a piece of work Claude makes that you can open, edit, come back to, and share: a doc, a presentation, a design, a spreadsheet, or a small page.
 
   It is for anything you need to use again or pass on. A memo for the operations meeting is an artifact. An answer you read once can just stay in the chat.
 
@@ -520,6 +527,8 @@ Label, contents, and access. Those are the three things you check every time. Ne
   - **Share it.** A new artifact is private. Only you can see it until you share it.
 
   Under Your library › Artifacts, you can also start from scratch with "Create something new": Docs, Slides, Spreadsheets, Design, Data, and Whiteboard. Everyone can make docs, slides, and designs. Data requires a paid plan. Spreadsheets and Whiteboard are in beta.
+
+  Read the text through the recipient's eyes before you share. What does "as agreed yesterday" mean to a colleague who was not in the chat?
 
   Only share what the recipient is allowed to see. What you may share, and with whom, comes up in the module on working together.
 - Video, titel: From answer to doc
@@ -535,7 +544,7 @@ Label, contents, and access. Those are the three things you check every time. Ne
 
 ## KLIK SELV
 - Skærme: a chat with an answer about the operations meeting in week 40, the message box with three ready-made messages to choose from, the artifact card, the panel on the right with "Ask Claude", Your library › Artifacts, the share dialog (TJEK).
-- Miwas indledning: Kim needs to send a memo from the operations meeting to his colleagues. Make it a doc.
+- Miwas indledning: Kim needs to send a memo from the operations meeting to his colleagues. Turn the answer into a doc, and share it.
 - Trin:
   1. instruktion: Ask Claude to turn the answer into a memo you can send. Choose the message that does it. | mål: "Make it a one-page memo I can send to the operations meeting." | kvittering: Claude has made a doc. | fejlklik: "Make the answer shorter": Then it gets shorter, but it stays in the chat. | hint: The right message lights up.
   2. instruktion: Open the doc. | mål: The artifact card in the chat | kvittering: It opens next to the chat. | fejlklik: The + button: The doc is already made. Click on it. | hint: The card lights up.
@@ -543,10 +552,10 @@ Label, contents, and access. Those are the three things you check every time. Ne
   4. instruktion: It is next week. Find the memo again. | mål: Your library | kvittering: This is where the things Claude has made are. | fejlklik: Search: That works too, but everything you have made is collected in Your library. | hint: Your library lights up.
   5. instruktion: Open the list of artifacts, and find the memo. | mål: Artifacts → "Memo, operations meeting week 40" | kvittering: There it is. | fejlklik: Scheduled: Those are tasks that run on their own. | hint: Artifacts lights up, then the memo.
   6. instruktion: Share the memo. | mål: The share button (TJEK: name and location) | kvittering: Now the people you share it with can see it. Until now, it was only you. | fejlklik: Close: Then you are still the only one who can see it. | hint: The button lights up.
-- Miwas afrunding: A memo you can edit, find again, and share.
+- Miwas afrunding: Your colleagues can now open the memo directly. You can edit it and find it again.
 
 ## Miwas afrunding
-Now your work lives on after the chat. Next time in this chain, you and your colleagues write in the same doc. First, you will see how Claude searches many places and shows its sources.
+Your colleagues have the overview. Next time in this chain, you all write in the same doc. First, there is one question left that your own files cannot answer: What do other logistics companies do when deliveries are late in the run-up to Christmas? That needs Claude to search many places and show its sources.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The word "artifact" and the name Your library › Artifacts, the items in "Create something new" and in the slash menu, "Ask Claude" in the panel, which types require a paid plan, and how to share.
@@ -570,14 +579,14 @@ Now your work lives on after the chat. Next time in this chain, you and your col
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, some questions cannot be answered with one search. Here you ask Claude to search many places and show where the answer comes from.
-- Fallback: Some questions cannot be answered with one search. Here you ask Claude to search many places and show where the answer comes from.
+- Med kontekst: A company writes "We always let you know in good time". What does that tell you about the rest of the industry, {fornavn}? Not much. Some questions need several sources, and you need to be able to see where the answer comes from.
+- Fallback: A company writes "We always let you know in good time". What does that tell you about the rest of the industry? Not much. Some questions need several sources, and you need to be able to see where the answer comes from.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): Research is a feature where Claude searches many places, reads, and puts together an answer with sources.
+- Tekst eller opsummering (maks. 300 ord): With Research, Claude searches many places, reads, and puts together an answer with sources.
 
-  It is for questions that need more sources than a regular search, for example "What do other logistics companies do about delays before Christmas?". Claude can find a single fact, such as opening hours, without Research. Web search is always included.
+  It is for questions where you need to compare several sources, for example "What do other logistics companies do about delays before Christmas?". Claude can find a single fact, such as opening hours, without Research. Web search is always included.
 
   Research takes longer. Claude searches in several rounds and delivers a report.
 
@@ -590,7 +599,9 @@ Now your work lives on after the chat. Next time in this chain, you and your col
   - **Which sources you trust.** For example, trade associations, newspapers, and the companies' own websites.
   - **What the answer should look like.** For example, five points with a source next to each.
 
-  Open at least one source yourself, and see whether it says what Claude writes. How to check sources is covered in the Understand AI lessons on fact-checking.
+  "What do others do about delays?" is hard to check afterward. With the four things, you know what the report needs to do.
+
+  Open at least one source yourself, and see whether it actually says what Claude writes. How to check sources is covered in the Understand AI lessons on fact-checking.
 
   Research requires a paid plan. If you have Free, you practice here in the practice copy.
 - Video, titel: An answer with sources
@@ -607,38 +618,38 @@ Now your work lives on after the chat. Next time in this chain, you and your col
 ## KLIK SELV
 - Skærme: the message box, the + menu with Research, a research task that is ready, Claude's progress, the report with sources, a source opened.
 - Variant: If the user has Free (saved in "Check which plan you have"), Miwa first says: "Research requires a paid plan. Here you practice in the practice copy."
-- Miwas indledning: Kim needs an overview of what others do about delays before Christmas. Order a research report.
+- Miwas indledning: Kim needs an overview of what others do about delays before Christmas. Order a research report, and then check a source.
 - Trin:
   1. instruktion: Open the menu where you turn on tools. | mål: The + button | kvittering: This is where files and tools are. | fejlklik: The model button: Here you choose the model and effort. Research is in the + menu. | hint: The + button lights up.
   2. instruktion: Turn on research. | mål: Research | kvittering: Research is turned on. | fejlklik: Upload or add files: That is for your own files. You need to search the web. | hint: Research lights up.
   3. instruktion: The task is ready. Send it. | mål: Send | kvittering: Claude searches in several rounds. It takes a little time. | fejlklik: – | hint: Send lights up.
   4. instruktion: The report is ready. Open it. | mål: The report | kvittering: Five points with a source next to each. | fejlklik: – | hint: The report lights up.
   5. instruktion: Open the source for the first point, and see whether it says the same thing. | mål: The source for point 1 | kvittering: The source says the same thing. That habit is what makes the report trustworthy. | fejlklik: The source for another point: Start with the first one. | hint: The source for point 1 lights up.
-- Miwas afrunding: You have ordered research and checked a source.
+- Miwas afrunding: You have ordered research and checked one claim. Do the same with the conclusions you want to use.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Find a question from {opgave_1} that needs several sources. Write a research task for Claude with the purpose, the scope, the sources you trust, and what the answer should look like. Send it, and then write which source you checked yourself.
-- Opgave, egen opgave (fallback): Find a question from your work that needs several sources. Write a research task for Claude with the purpose, the scope, the sources you trust, and what the answer should look like. Send it, and then write which source you checked yourself.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe has complained about delays in December. Kim wants to know what other Danish logistics companies do about delays before Christmas. Write the research task, send it, and write which source you checked.
-- Opgave, rollevariant salg: Write a research task about what your three biggest competitors offer new customers this year.
-- Opgave, rollevariant marketing: Write a research task about how companies in your industry use newsletters for regular customers.
-- Opgave, rollevariant økonomi: Write a research task about how fuel prices have changed over the last two years, and what that means for transport companies.
+- Opgave, egen opgave (med pladsholdere): Find a question from {opgave_1} that needs several sources. Write a research task for Claude with the purpose, the scope, the sources you trust, and what the answer should look like. Also write which source you will check yourself.
+- Opgave, egen opgave (fallback): Find a question from your work that needs several sources. Write a research task for Claude with the purpose, the scope, the sources you trust, and what the answer should look like. Also write which source you will check yourself.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe has complained about delays in December. Kim wants to find out how other Danish logistics companies tell their customers about delays before Christmas. Write the research task for Claude. Which source will you open first yourself, and why?
+- Opgave, rollevariant salg: You need to know what three competitors charge for warehouse space per pallet. Write the research task, and write which source you will check yourself.
+- Opgave, rollevariant marketing: You need to know which topics Danish logistics companies write about on LinkedIn. Write the research task, and write which source you will check yourself.
+- Opgave, rollevariant økonomi: You need to know how fuel prices have changed over the last two years, and what that means for transport companies. Write the research task, and write which source you will check yourself.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): intet
 - Kriterier:
   1. id: formaal | beskrivelse: Says what the answer is for.
   2. id: afgraensning | beskrivelse: Limits the topic, for example by country, period, or industry.
-  3. id: kilder | beskrivelse: Asks for sources or says which sources Claude should use.
-  4. id: tjekket | beskrivelse: Writes in the chat which source they opened themselves, and whether it matched.
-- Hint 1: What do you need the answer for? Start with that.
-- Hint 2: Write four things: what the answer is for, what it is about and not about, which sources you trust, and what the answer should look like. Then open one source.
-- Hint 3 (eksempel på god løsning): "I am giving a talk at the operations meeting about delays before Christmas. Find out what Danish logistics companies have done over the last two years to avoid or handle delays in December. Use trade associations, trade media, and the companies' own websites. Give me five points with a source next to each." Afterward: "I opened the source for point 2. It says the same thing."
+  3. id: kilder | beskrivelse: Says which sources Claude should use or avoid.
+  4. id: tjekket | beskrivelse: Says which source the user will check or has checked themselves.
+- Hint 1: What will you do once you have the answer? Write that first.
+- Hint 2: Add a country and a period. Then write which sources you trust and what the answer should look like. Finally, choose the source you will open yourself.
+- Hint 3 (eksempel på god løsning): "At the operations meeting, I need to suggest how we tell customers about delays in December. Find out what Danish logistics companies have done over the last two years. Use the companies' own websites and trade associations, not blogs. Give me five points with a source next to each. I will check the source the conclusion relies on most myself."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: "What do you do about delays?" No sources checked.
+- Testeksempel, svag besvarelse: "Find everything about delays."
 
 ## Miwas afrunding
-An answer with sources, and you checked one of them yourself. Next time, you let Claude do the math on a spreadsheet instead of guessing the numbers.
+In a report, you follow a reference back to the source. In a spreadsheet, you can do something similar with a calculation. Next time, you let Claude do the math on a spreadsheet instead of guessing the numbers.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): That Research is in the + menu, that web search is always included, which plan Research requires, and how the report shows the sources.
@@ -662,8 +673,8 @@ An answer with sources, and you checked one of them yourself. Next time, you let
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, numbers are where a wrong answer costs the most. Here you let Claude do the math on a spreadsheet and check that the numbers hold up.
-- Fallback: Numbers are where a wrong answer costs the most. Here you let Claude do the math on a spreadsheet and check that the numbers hold up.
+- Med kontekst: Imagine you have to explain a number at the next operations meeting, {fornavn}. Can you find the rows behind it? Here you let Claude do the math on a spreadsheet and check that the numbers hold up.
+- Fallback: Imagine you have to explain a number at the next operations meeting. Can you find the rows behind it? Here you let Claude do the math on a spreadsheet and check that the numbers hold up.
 
 ## SE
 - Type: video
@@ -675,9 +686,9 @@ An answer with sources, and you checked one of them yourself. Next time, you let
 
   - **Attach the spreadsheet**, as you learned in "Attach a file".
   - **Ask a specific question.** "Which three line items are furthest from the budget?" is better than "What do the numbers say?"
-  - **Ask for the calculation behind it.** Then you can see which cells and formulas the answer is based on.
+  - **Ask for the calculation behind it.** Then you can see which cells and formulas the answer is based on, and whether the right rows are included.
   - **Ask for a chart** if you need to show the numbers to others.
-  - **Check at least one number yourself** in the spreadsheet.
+  - **Check at least one number yourself** in the spreadsheet. One check can reveal an error. It does not guarantee that the rest is right.
 
   Why check? The spreadsheet itself can have an error. In Nordlys' Budget 2026, the formula for Fuel only adds up three quarters. If you just ask for the biggest variance, you get Fuel. If you ask for the calculation behind it, you see the error.
 
@@ -695,41 +706,42 @@ An answer with sources, and you checked one of them yourself. Next time, you let
 ## KLIK SELV
 - Skærme: the message box, the + menu, the file picker, three ready-made messages to choose from at each step, the answers written in advance, a bar chart.
 - Sammenhæng: When the user has to choose a message, three ready-made suggestions are shown. The open task comes afterward.
-- Miwas indledning: Kim's manager wants to know where Nordlys is furthest from the budget in 2026. Find out, and check the number.
+- Miwas indledning: Kim's manager wants to know where Nordlys is furthest from the budget in 2026. Find the variances in Budget 2026, and check a number.
 - Trin:
   1. instruktion: Attach Budget 2026. | mål: The + button → Upload or add files → Budget 2026 | kvittering: The spreadsheet is in the message box. | fejlklik: Prisliste 2026: Those are prices, not the budget. Research: The answer is in your own file. | hint: The + button lights up, then Budget 2026.
   2. instruktion: Ask about the biggest variances. Choose the most specific question. | mål: "Which three line items are furthest from the budget? Show the variance in kroner." | kvittering: Claude points to Fuel, Warehouse revenue, and Pick/pack revenue. | fejlklik: "What do the numbers say?": Too vague. What do you want to know? | hint: The specific question lights up.
   3. instruktion: Kim's manager wants it shown visually. Ask for a chart. | mål: "Make a bar chart of the three variances." | kvittering: A bar chart with the three line items. | fejlklik: "Make it look nice": Claude does not know what you mean. Ask for a chart. | hint: The message with the chart lights up.
   4. instruktion: Fuel looks too good. Ask for the calculation behind it. | mål: "Show the calculation behind Fuel. Which cells is it based on?" | kvittering: The formula in the spreadsheet only adds up Q1–Q3. With Q4, Fuel is DKK 125,000 over budget, not DKK 435,000 under. | fejlklik: "Are you sure?": Claude answers yes or no. You need to see the calculation. | hint: The message about the calculation lights up.
   5. instruktion: Open the spreadsheet, and find the cell with the total for Fuel. | mål: Cell F8 (the formula =SUM(B8:D8)) | kvittering: There is the error. The formula should have been =SUM(B8:E8). You found it because you checked. | fejlklik: Another cell: Find the Fuel row and the Total column. | hint: The cell lights up.
-- Miwas afrunding: Three numbers, a chart, and an error you caught because you asked for the calculation.
+- Miwas afrunding: Three numbers, a chart, and an error you caught because you asked for the calculation and checked it yourself. That is what makes the answer useful.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Find a spreadsheet from {opgave_1} without names or confidential numbers. Attach it, and write what you want to know. Ask for the calculation behind it, and write which number you check yourself in the spreadsheet, and whether it matched.
-- Opgave, egen opgave (fallback): Find a spreadsheet from your work without names or confidential numbers. Attach it, and write what you want to know. Ask for the calculation behind it, and write which number you check yourself in the spreadsheet, and whether it matched.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Attach Kundetilfredshed 2026 Q3 (customer satisfaction). Find out which customers are the least satisfied, and whether Bølgegrøn Kaffe is among them. Ask for the calculation behind it, and write which number you checked.
-- Opgave, rollevariant salg: Attach an export of your sales by month, and ask which months stand out. Ask for the calculation, and check one number.
-- Opgave, rollevariant marketing: Attach the numbers for your newsletters, and ask which topics get the most clicks. Ask for the calculation, and check one number.
-- Opgave, rollevariant økonomi: Attach a budget, and ask where the variances are biggest. Ask for the calculation, and check one number.
-- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Kundetilfredshed 2026 Q3 (`content/sandbox-world/files/kundetilfredshed-2026-q3.csv`) for the case.
+- Opgave, egen opgave (med pladsholdere): Think of a spreadsheet you use for {opgave_1} without names or confidential numbers. Write what you want to know about the numbers, what you ask Claude to show, and which number you check yourself in the spreadsheet.
+- Opgave, egen opgave (fallback): Think of a spreadsheet from your work without names or confidential numbers. Write what you want to know about the numbers, what you ask Claude to show, and which number you check yourself in the spreadsheet.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Use Lagerbelægning uge 40–52 (warehouse occupancy, weeks 40–52). When is the warehouse at risk of being full before the Christmas goods from Bølgegrøn Kaffe arrive? Write your question, ask for the calculation behind it, and choose a number you will check yourself.
+- Opgave, rollevariant salg: You have the CRM export. Write what you want to know about which customers are buying less than last year, what you ask Claude to show, and which number you check yourself.
+- Opgave, rollevariant marketing: You have Kundetilfredshed 2026 Q3 (customer satisfaction). Write what you want to know about what customers are least satisfied with, what you ask Claude to show, and which number you check yourself.
+- Opgave, rollevariant økonomi: You have Budget 2026. Write what you want to know about the variances, what you ask Claude to show, and which number you check yourself.
+- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Lagerbelægning uge 40–52 (`content/sandbox-world/files/lagerbelaegning-uge-40-52.csv`) for the case. Kundetilfredshed 2026 Q3 (`content/sandbox-world/files/kundetilfredshed-2026-q3.csv`), the CRM export (`content/sandbox-world/crm.json`), and Budget 2026 (`content/sandbox-world/budget.json`) for the role variants.
 - Kriterier:
   1. id: konkret | beskrivelse: Asks the spreadsheet a specific question, not just "what do the numbers say".
-  2. id: beregning | beskrivelse: Asks for the calculation behind the answer.
-  3. id: tjekket | beskrivelse: Writes which number they checked themselves in the spreadsheet, and whether it matched.
-- Hint 1: What would you like to be able to tell your manager afterward? Ask about that.
-- Hint 2: Write your question, and add: "Show the calculation behind it." Then open the spreadsheet, and find one of the numbers.
-- Hint 3 (eksempel på god løsning): "Which three customers have the lowest score in Q3? Show the score and the calculation behind it." Afterward: "I checked Bølgegrøn Kaffe's score in the spreadsheet. It matches."
+  2. id: beregning | beskrivelse: Asks for the calculation behind the answer or which rows it is based on.
+  3. id: tjekket | beskrivelse: Says which number the user will check or has checked themselves in the spreadsheet.
+  4. id: intet_personligt | beskrivelse: Does not use a spreadsheet with personal data or confidential numbers. | skal: ja
+- Hint 1: What is the one question the numbers should answer?
+- Hint 2: Write your question, and add: "Show the calculation for each number." Then choose the number you will look up in the spreadsheet yourself.
+- Hint 3 (eksempel på god løsning): "In which weeks from week 40 to 52 is occupancy above 85 percent? Show pallet spaces in use and in total for each week, and the calculation behind it. Write what the numbers show and what you are guessing. I will check week 49 in the spreadsheet myself: 3,864 of 4,200 pallet spaces."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: "Analyze this." No calculation and nothing checked.
+- Testeksempel, svag besvarelse: "What do the numbers say?"
 
 ## Miwas afrunding
-The answer, the calculation, and one number you checked yourself. Next time, you set up a task that Claude does every week without you.
+It is useful to spot a variance when you open a spreadsheet. It is even better to get it in time to do something about it. Next time, you set up a task that Claude does every week without you.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Whether Claude calculates in code by default, how charts are shown, and which plan it requires.
-- Kilde til fakta: UI check December 14, 2026, line 1.2.2 (attaching). Budget 2026 in `content/sandbox-world/budget.json`: row 8 (Fuel) has the formula =SUM(B8:D8), which is missing Q4. With Q4, the total for Fuel is DKK -1,925,000 against a budget of DKK -1,800,000.
+- Kilde til fakta: UI check December 14, 2026, line 1.2.2 (attaching). Budget 2026 in `content/sandbox-world/budget.json`: row 8 (Fuel) has the formula =SUM(B8:D8), which is missing Q4. With Q4, the total for Fuel is DKK -1,925,000 against a budget of DKK -1,800,000. The case in the open task is based on `content/sandbox-world/files/lagerbelaegning-uge-40-52.csv` (highest occupancy in week 49: 92 percent, 3,864 of 4,200 pallet spaces).
 
 ---
 
@@ -749,29 +761,31 @@ The answer, the calculation, and one number you checked yourself. Next time, you
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, is there something in {opgave_1} you do every week at the same time? Then Claude can do it before you get in.
-- Fallback: Is there something you do every week at the same time? Then Claude can do it before you get in.
+- Med kontekst: If you could have the first part of {opgave_1} done before you get in, {fornavn}, what should be ready for you?
+- Fallback: Which task would you like to have done before you get in on Monday morning?
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): A scheduled task is a task you describe once, and Claude does it at a set time.
 
-  It is for the weekly status and the morning overview. Kim wants a list of late orders every Monday at 7 a.m. That is a scheduled task. Something you only need once is not.
+  Think of the first thing you usually check on Monday morning. Kim wants a list of late orders every Monday at 7 a.m. That is a scheduled task. Something you only need once is not.
 
-  The task runs in the cloud, so your computer does not need to be on.
+  The task runs in the cloud. Your computer does not need to be on.
 
-  Include four things in the instructions:
+  Make four things clear in the instructions:
 
   - **When.** For example, every Monday at 7 a.m.
   - **What, and in which format.** For example, a table with order, customer, and number of days late.
   - **What it builds on.** For example, the order list and the calendar.
-  - **Who gets the result.** For example, only you.
+  - **Who gets the result.** Start with yourself.
 
-  Choose on purpose whether Claude should ask first (Manual) or go ahead on its own (Auto). The task runs without you being there. Choose ask first when it can send or change something. If it asks, it pauses until you have answered. You learn more about this in "Decide what Claude can do without asking".
+  "Make a status every week" gives you something new each time. "Make a table of orders that are more than one day late. Base it on the order list. Show it only to me" gives you something you can act on.
+
+  Choose on purpose whether Claude should ask first (Manual) or go ahead on its own (Auto). The task runs without you being there. Start with asking first, especially when it can send or change something. If it asks, it pauses until you have answered. We go into more depth on this in "Decide what Claude can do without asking".
 
   Here is how: Go to Your library › Scheduled, and choose New and Configure manually. Fill in the name and instructions, choose Schedule, and save.
 
-  Look through your scheduled tasks once a month. Delete the ones you do not use.
+  Look through your scheduled tasks once a month. Delete the ones you no longer read.
 
   Scheduled tasks require a paid plan. If you have Free, you practice here in the practice copy.
 - Video, titel: ingen
@@ -790,10 +804,10 @@ The answer, the calculation, and one number you checked yourself. Next time, you
   5. instruktion: Choose when it should run. | mål: Trigger → Schedule → Weekly, Monday at 7 a.m. (TJEK: the option's name) | kvittering: Monday morning, before the week gets going. | fejlklik: Daily: Kim only needs it on Mondays. GitHub event: That is for developers. | hint: Schedule lights up, then Monday at 7 a.m.
   6. instruktion: Make sure Claude asks first before it does something you have not asked for. | mål: The selector with Auto → Manual | kvittering: Now it asks first. The task pauses until you have answered. | fejlklik: Auto: Then it goes ahead on its own without you being there. Default model: Here you choose the model. You are looking for the field that says Auto. | hint: The selector lights up, then Manual.
   7. instruktion: Save the task. | mål: Save (TJEK: the button's name) | kvittering: Saved. It runs for the first time on Monday at 7 a.m., even if your computer is off. | fejlklik: Cancel: Then it is not saved. | hint: Save lights up.
-- Miwas afrunding: It runs on Monday. Look through your scheduled tasks once a month.
+- Miwas afrunding: It runs on Monday. Read the first list, and see whether you can act on it. Change the instructions if something is missing.
 
 ## Miwas afrunding
-Now a task runs without you being there. You now have the tools the rest of the course builds on. In the next module, you make designs and presentations that look like your company.
+On Monday at 7 a.m., you get the list of delays. You can use it internally. You now have the tools the rest of the course builds on. A new customer has a different question: "Is there room for our Christmas goods?" In the next module, Design, you give the answer on one page.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Where Scheduled is (Your library), the New menu, the fields in "New scheduled task", the options under Schedule, the names Manual and Auto, and that the tasks run in the cloud.

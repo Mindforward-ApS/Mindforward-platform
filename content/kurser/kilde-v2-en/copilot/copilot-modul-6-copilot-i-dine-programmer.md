@@ -36,20 +36,20 @@ Note: "2,000+" means that, according to news articles, Copilot in Word, Excel, a
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, now Copilot moves into your inbox. Here you learn to get a draft reply to {modtagere} and fix it before it goes out. It takes about ten minutes.
-- Fallback: Now Copilot moves into your inbox. Here you learn to get a draft reply and fix it before it goes out. It takes about ten minutes.
+- Med kontekst: Here's the complaint from Bølgegrøn Kaffe again, {fornavn}. Now you reply in Outlook. When you write to {modtagere} yourself, which sentence do you read one extra time before you send?
+- Fallback: Here's the complaint from Bølgegrøn Kaffe again. Now you reply in Outlook. Which sentence would you read one extra time before you send?
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): Copilot in Outlook writes a draft reply while you are in the email. Copilot Chat is available in the side pane in Outlook, even without a license.
 
-  It is for the emails that take time to word: complaints, rejections, replies with lots of facts. You get a draft to edit instead of a blank page.
+  It is for the emails that take time to word: complaints, rejections, replies with lots of facts. You get a draft to edit instead of a blank page. In the video, Kim replies to the complaint from Bølgegrøn Kaffe.
 
   Here is how:
 
   - **Ask for a draft.** State the tone and length, and say what the email must not promise. "Friendly and specific, 150 words max. Don't promise compensation."
   - **Fix the tone.** If it sounds too stiff or too soft, ask for a new tone. You learned how tone works in "Write emails in the right tone".
-  - **Check the facts.** Names, dates, and promises. Compare them with the email and your files, as you learned in "Check the work before you send it".
+  - **Check the facts.** Names, dates, and promises. Compare them with the email and your files, as you learned in "Check the work before you send it". Has anyone said yes to what you're promising the customer?
   - **You press Send yourself.** Copilot writes the draft. You are the one who sends it, and your name is at the bottom.
 - Video, titel: From complaint to reply
 - Video, længde: 1:50
@@ -79,30 +79,31 @@ Note: "2,000+" means that, according to news articles, Copilot in Word, Excel, a
   3. instruktion: The draft sounds stiff. Fix the tone. | mål: The suggestion "Make it more personal, and apologize once." | kvittering: The tone is fixed. Now it sounds like a person and not a letter from a government office. | fejlklik: "Make it shorter": The length is fine. It's the tone that needs fixing. | hint: The suggestion lights up.
   4. instruktion: A day in the draft doesn't match the customer's email. Find it and fix it. | mål: The word "Thursday" → the suggestion "Friday between 7 and 10 am" | kvittering: Fixed. The customer's email says Friday between 7 and 10 am. | fejlklik: The order numbers: They match the customer's email. Find the day of the next delivery. | hint: The word lights up.
   5. instruktion: The email is checked. Send it. | mål: Send | kvittering: Sent. Copilot wrote the draft, but you checked it and sent it. | fejlklik: The button that discards the draft: Then your reply disappears. Send it. | hint: Send lights up.
-- Miwas afrunding: Draft, tone, facts, and Send. That was the whole way from complaint to reply.
+- Miwas afrunding: Now the email the customer gets says Friday between 7 and 10 am. That fix mattered more than all the changes to the tone.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Think of an email in your inbox that you need to answer {modtagere} about. Write what you would ask Copilot. State the tone and length, and say what the email must not promise. Then fix at least one thing in the draft. Don't include names, customer data, or confidential figures.
-- Opgave, egen opgave (fallback): Think of an email in your inbox that you need to answer. Write what you would ask Copilot. State the tone and length, and say what the email must not promise. Then fix at least one thing in the draft. Don't include names, customer data, or confidential figures.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Fjordlys Møbler thinks they shouldn't pay a return fee for returns with shipping damage. The sales manager hasn't decided anything yet. Ask Copilot for a reply, and fix at least one thing in the draft.
-- Opgave, rollevariant salg: A new customer has asked what Nordlys can offer in warehousing and packing. Ask Copilot for a reply that suggests a meeting, and fix at least one thing in the draft.
-- Opgave, rollevariant marketing: A partner wants to make a joint post about the holiday season. Ask Copilot for a reply that says yes to a conversation but doesn't promise anything yet. Fix at least one thing in the draft.
-- Opgave, rollevariant økonomi: Kragsø Vin thinks the September invoice for pallet storage is too high. The figures haven't been checked yet. Ask Copilot for a reply, and fix at least one thing in the draft.
-- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Case and role variants: the thread about returns at Fjordlys Møbler, the inquiry about warehousing and packing, and the email about the invoice from Kragsø Vin are in the practice copy's inbox. The standard contract and the 2026 price list are there as files.
+- Opgave, egen opgave (med pladsholdere): Think of an email from {modtagere} that you need to answer. Write your message to Copilot. What should the reply contain, how long should it be, what tone should it have, and what must it not promise? Don't include names, customer data, or confidential figures.
+- Opgave, egen opgave (fallback): Think of an email you need to answer. Write your message to Copilot. State the content, tone, and length. What must the reply not promise? Don't include names, customer data, or confidential figures.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): You open a new case. Fjordlys Møbler thinks they shouldn't pay a return fee for returns with shipping damage. The sales manager hasn't decided anything yet. Ask Copilot for a draft reply. State the content, tone, and length, and set a limit on what you can promise the customer.
+- Opgave, rollevariant salg: A buyer asks for a discount you can't give. Ask Copilot for a draft. State the content, tone, and length, and write what the reply must not promise.
+- Opgave, rollevariant marketing: A partner asks if you want to join a campaign you don't have time for. Ask Copilot for a draft. State the content, tone, and length, and write what the reply must not promise.
+- Opgave, rollevariant økonomi: Kragsø Vin thinks the September invoice for pallet storage is too high. The figures haven't been checked yet. Ask Copilot for a draft. State the content, tone, and length, and write what the reply must not promise.
+- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): The thread about returns at Fjordlys Møbler and the email about the invoice from Kragsø Vin are in the practice copy's inbox. The standard contract (return fee in section 7) and the 2026 price list (return handling DKK 18 per return) are there as files.
 - Kriterier:
   1. id: tone_laengde | beskrivelse: States the tone and length the reply should have.
   2. id: ikke_love | beskrivelse: States what the email must not promise.
-  3. id: rettelse | beskrivelse: Fixes at least one thing in the draft, such as the tone, a date, or a promise.
-- Hint 1: What must the email absolutely not promise before someone has decided it?
-- Hint 2: Put three things in your message: the tone, the length, and what the email must not promise. Then read the draft and ask for one fix.
-- Hint 3 (eksempel på god løsning): "Write a reply to the customer about the return fee. Friendly and professional tone, 120 words max. Explain that the fee follows section 7 of the contract and that we are looking into the returns with shipping damage. Don't promise that the fee will be waived. The sales manager decides that." After the draft: "Remove the sentence saying we will 'definitely find a solution'. That's a promise."
+  3. id: indhold | beskrivelse: States what the reply should contain.
+  4. id: ingen_navne | beskrivelse: Contains no names of real people or customers. (Applies only to the own-task variant.) | skal: ja
+- Hint 1: What does the recipient need to know, and what must the email not promise before someone has decided it?
+- Hint 2: Put four things in your message: the content, the tone, the length, and one thing it must not do.
+- Hint 3 (eksempel på god løsning): "Write a short, friendly reply to the customer about the return fee, six lines max. Explain that the fee is our standard fee for handling returns and that it's in section 7 of the contract. Say that we're looking into the returns with shipping damage. Don't promise that the fee will be dropped. The sales manager decides that."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: "Reply to the email from Fjordlys." No fix afterward.
+- Testeksempel, svag besvarelse: "Reply to the email."
 
 ## Miwas afrunding
-You replied to a complaint and pressed Send yourself. Next time, you get an overview of a full inbox.
+You've seen what a single day means to the customer. That kind of detail is easy to miss when it sits in the middle of a long email thread. Next time, you get an overview of a full inbox.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Where Copilot sits in Outlook, and whether drafts directly in the email require a license. Outlook got a new look several times in 2026.
@@ -127,21 +128,24 @@ You replied to a complaint and pressed Send yourself. Next time, you get an over
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Remember "Reply to emails in Outlook", {fornavn}? You asked for a draft and fixed it. Now you use Copilot to get an overview before you reply.
-- Fallback: Remember "Reply to emails in Outlook"? You asked for a draft and fixed it. Now you use Copilot to get an overview before you reply.
+- Med kontekst: The thread about returns at Fjordlys Møbler has gotten long, {fornavn}. Imagine there's a question in the middle of it that everyone expects you to answer. In "Reply to emails in Outlook", you asked for a draft. Now you get an overview before you reply.
+- Fallback: The thread about returns at Fjordlys Møbler has gotten long. Imagine there's a question in the middle of it that everyone expects you to answer. In "Reply to emails in Outlook", you asked for a draft. Now you get an overview before you reply.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Copilot in Outlook can read a long thread and tell you what it is about. It can also find an email when you ask the way you would ask a coworker.
+- Tekst eller opsummering (maks. 300 ord): In Outlook, you can ask Copilot to read a long thread and point to the places where someone is waiting for a reply. It can also find an email when you ask the way you would ask a coworker.
 
-  It is for the days when your inbox is full and you need to know what's urgent. You read the summary first and the emails themselves afterward.
+  It is for the days when your inbox is full and you need to know what's urgent. And for the times when you remember the customer and the case, but have forgotten what the subject line said.
 
-  Here is how:
+  Here are three ways to start:
 
-  - **Summarize a thread.** Ask what the thread is about and who is waiting for what. "Summarize the thread. Who is waiting for a reply, and from whom?"
-  - **Ask instead of searching.** If you can't remember the sender or the word in the subject line, ask: "Find the email about the invoice from Kragsø Vin."
+  - **Get an overview of a thread.** Ask what the thread is about and who is waiting for what. "Summarize the thread. Who is waiting for a reply, and from whom?"
+  - **Ask instead of searching.** If you can't remember the sender or the word in the subject line, describe the case: "Find the email about the invoice from Kragsø Vin." If you know the invoice number, a regular search is often just as fast.
   - **Get a list for today.** "Which emails do I need to answer today?"
-  - **Read the important parts yourself.** The summary is an overview. If you need to reply, decide, or promise something, read the email itself.
+
+  The summary gives you a place to start. Open the email that needs a reply from you first.
+
+  - **Read the important parts yourself.** If you need to reply, decide, or promise something, read the email itself. A clause like "unless we hear otherwise by Friday" can decide whether you need to act today.
 
   What works without a license isn't fully settled yet. If you don't have a license, do the exercise in the practice copy.
 - Video, titel: ingen
@@ -158,7 +162,7 @@ You replied to a complaint and pressed Send yourself. Next time, you get an over
   2. instruktion: Ask for a summary of the thread. | mål: The suggestion "Summarize the thread." | kvittering: The customer thinks they shouldn't pay a fee for returns with shipping damage. The warehouse has found that 8 of 12 were damaged in transit. | fejlklik: "Reply to the thread": You need to know what it's about before you reply. | hint: The suggestion lights up.
   3. instruktion: Find out who is waiting for what. | mål: The suggestion "Who is waiting for a reply, and from whom?" | kvittering: The customer is waiting to hear whether the fee for the 8 shipping-damaged returns will be waived. The sales manager has to decide that. | fejlklik: "Summarize the thread more briefly": You have the summary. Now you need to know who is waiting. | hint: The suggestion lights up.
   4. instruktion: Sara asked you to look at an invoice from Kragsø Vin. Find the email by asking Copilot. | mål: The suggestion "Find the email about the invoice from Kragsø Vin." | kvittering: There it is. You found it without remembering the sender or the subject line. | fejlklik: The search box: That works too, but then you need to know the words in the email. Ask Copilot instead. | hint: The suggestion lights up.
-- Miwas afrunding: You have an overview of the thread and found the email by asking. Read what you need to reply to yourself.
+- Miwas afrunding: The customer is waiting for an answer about the fee, and the sales manager has to decide that. The email about the invoice from Kragsø Vin is a different case. Now you've found both. Read what you need to reply to yourself.
 
 ## Alternativ uden licens
 - Øvelse: The same klik selv in the practice copy.
@@ -166,7 +170,7 @@ You replied to a complaint and pressed Send yourself. Next time, you get an over
 - Suggested by the writer. The specification has no alternative for this lesson.
 
 ## Miwas afrunding
-Now you know what the thread is about and who is waiting. Next time, you use Copilot in a Teams meeting.
+Now you know what the thread is about and who is waiting. Next time, you need to know exactly what Ali said about storage space at the operations meeting. You find that with Copilot in Teams.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): What works without a license in Outlook, and whether you can find emails by asking.
@@ -191,8 +195,8 @@ Now you know what the thread is about and who is waiting. Next time, you use Cop
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, after a meeting, someone has to write the summary. Here you see how Copilot finds the decisions and tasks for you, and what needs to be in place before it works. It takes about eight minutes.
-- Fallback: After a meeting, someone has to write the summary. Here you see how Copilot finds the decisions and tasks for you, and what needs to be in place before it works. It takes about eight minutes.
+- Med kontekst: At the week 40 operations meeting, there was talk about extra storage space, {fornavn}. Was Ali supposed to look into the options, or had you already decided to rent more space? Here you see how Copilot finds the decisions and tasks from the meeting, and what needs to be in place before it works.
+- Fallback: At the week 40 operations meeting, there was talk about extra storage space. Was Ali supposed to look into the options, or had you already decided to rent more space? Here you see how Copilot finds the decisions and tasks from the meeting, and what needs to be in place before it works.
 
 ## SE
 - Type: video
@@ -206,7 +210,7 @@ Now you know what the thread is about and who is waiting. Next time, you use Cop
   - **Tell the attendees first.** Everyone needs to know that the meeting is being recorded before you start.
   - **Ask for three things.** Decisions. Tasks with an owner and a deadline. Open questions.
   - **Ask about what you're missing.** "What did Ali say about warehouse capacity?"
-  - **Compare the summary with what you remember.** If a decision has turned into a discussion, or a task is missing, fix it.
+  - **Compare the summary with what you remember.** If a decision has turned into a discussion, a suggestion has turned into a decision, or a task is missing, fix it.
 
   If you don't have a license, you can attach the meeting notes in Copilot Chat and ask for the same thing.
 - Video, titel: From meeting to summary
@@ -236,14 +240,14 @@ Now you know what the thread is about and who is waiting. Next time, you use Cop
   3. instruktion: Ask for the decisions that were made. | mål: The suggestion "What decisions were made?" | kvittering: Five decisions, including extra shelf space and a 1 pm order cutoff in weeks 47–51. | fejlklik: "Summarize the meeting": Then you get everything. You need the decisions on their own. | hint: The suggestion lights up.
   4. instruktion: Ask for the tasks, with who owns them. | mål: The suggestion "What tasks were assigned? With owner and deadline." | kvittering: Now you can see who needs to do what. | fejlklik: "Who attended the meeting?": You already know that. You need the tasks. | hint: The suggestion lights up.
   5. instruktion: Ask what Ali said about warehouse capacity. | mål: The suggestion "What did Ali say about warehouse capacity in weeks 47 to 51?" | kvittering: There is no plan if occupancy goes above 95%. Ali is looking into temporary storage space off-site. | fejlklik: "What did Ali say?": That's too broad. Ask about the topic you want to know about. | hint: The suggestion lights up.
-- Miwas afrunding: You have the decisions, the tasks, and the answer to your question. Compare them with what you remember yourself.
+- Miwas afrunding: The 1 pm cutoff is decided. Ali needs to find out whether you can rent extra space. Whether you'll actually do it is still an open question. Compare it with what you remember yourself.
 
 ## Alternativ uden licens
 - Øvelse: The same klik selv in the practice copy.
 - Miwa siger: Copilot in Teams requires a license. Without a license, you attach the meeting notes in Copilot Chat and ask for the same thing: decisions, tasks with an owner and a deadline, and open questions.
 
 ## Miwas afrunding
-Now you know what needs to be turned on and what to ask for. Next time, you write and edit in Word.
+Now you know what needs to be turned on and what to ask for. Mette needs to see the difference between a decision and a task when she reads your memo about the holiday season. You write it next time, in Word.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Where Copilot opens in a Teams meeting, how recording and transcription are turned on, and the license requirement.
@@ -268,8 +272,8 @@ Now you know what needs to be turned on and what to ask for. Next time, you writ
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, Copilot in Word can read a document for you and write the first draft. Here you learn to order a draft you can use with {modtagere}. It takes about ten minutes.
-- Fallback: Copilot in Word can read a document for you and write the first draft. Here you learn to order a draft you can use. It takes about ten minutes.
+- Med kontekst: "We're renting extra storage space." That sentence goes a bit further than Ali did at the meeting, {fornavn}. Keep the meeting summary next to you while you write to Mette. Here you order a draft in Word and edit one paragraph at a time.
+- Fallback: "We're renting extra storage space." That sentence goes a bit further than Ali did at the meeting. Keep the meeting summary next to you while you write to Mette. Here you order a draft in Word and edit one paragraph at a time.
 
 ## SE
 - Type: video
@@ -280,7 +284,7 @@ Now you know what needs to be turned on and what to ask for. Next time, you writ
   Here is how:
 
   - **Summarize a document you've received.** "What are the five most important points?"
-  - **Order a draft.** State the purpose and the reader, give an outline, and point to the file the draft should be based on.
+  - **Order a draft.** State the purpose and the reader, give an outline, and point to the file the draft should be based on. Then you can check what the source actually says.
   - **Edit one paragraph at a time.** "Rewrite the second paragraph so it's shorter and mentions the deadline." If you edit everything at once, you can't see what has changed.
   - **Use what you've set up.** Your instructions from "Tell Copilot how to respond" and your company's tone guide make the draft sound more like you.
 
@@ -312,24 +316,24 @@ Now you know what needs to be turned on and what to ask for. Next time, you writ
   3. instruktion: Open a blank document for the memo. | mål: New blank document | kvittering: Ready. Now you order the draft. | fejlklik: The contract: You shouldn't write in it. Open a new document. | hint: New document lights up.
   4. instruktion: Ask for a draft. Choose the request that has a purpose, a reader, an outline, and a source. | mål: The suggestion "Write a memo to the CEO about the holiday season. Purpose: decide whether we should rent extra storage space. Outline: 1) Status, 2) Risk, 3) Proposal. Use the summary from the week 40 operations meeting." | kvittering: The draft follows the outline and is based on the meeting summary. | fejlklik: "Write a memo about the holiday season": Copilot doesn't know who it's for or what to base it on. | hint: The suggestion lights up.
   5. instruktion: The second paragraph is too long. Edit only that one. | mål: Second paragraph → the suggestion "Make the paragraph shorter, and mention the 95% limit." | kvittering: Only the second paragraph was edited. That way, you can see what has changed. | fejlklik: "Make the whole memo shorter": Then Copilot also changes the paragraphs that were fine. | hint: The paragraph lights up.
-- Miwas afrunding: You got an overview, ordered a draft, and edited one paragraph.
+- Miwas afrunding: You got an overview, ordered a draft, and edited one paragraph. Now Mette can read the second paragraph without searching for the 95% limit.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Think of a document you need to write for {modtagere}. Write your request to Copilot: the purpose, the reader, an outline, and the file the draft should be based on. Then edit one paragraph in the draft. Don't include names, customer data, or confidential figures.
-- Opgave, egen opgave (fallback): Think of a document you need to write soon. Write your request to Copilot: the purpose, the reader, an outline, and the file the draft should be based on. Then edit one paragraph in the draft. Don't include names, customer data, or confidential figures.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): The CEO at Nordlys wants a memo about the holiday season before the next management meeting. Write your request to Copilot, and edit one paragraph in the draft.
-- Opgave, rollevariant salg: Write the request for a short quote letter to a new customer about warehousing and packing, based on the 2026 price list. Edit one paragraph in the draft.
-- Opgave, rollevariant marketing: Write the request for a newsletter article about the holiday deadlines, based on the summary from the week 40 operations meeting and the tone guide. Edit one paragraph in the draft.
-- Opgave, rollevariant økonomi: Write the request for a memo to the CEO about overtime in Q3, based on Budget 2026. Edit one paragraph in the draft.
+- Opgave, egen opgave (med pladsholdere): Think of a document from your work with {opgave_1}. Write your request to Copilot: the purpose, the reader, an outline, and a source. Don't include names, customer data, or confidential figures.
+- Opgave, egen opgave (fallback): Think of a document you need to write soon. Write your request to Copilot: the purpose, the reader, an outline, and a source. Don't include names, customer data, or confidential figures.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Ask Copilot to write a memo to the CEO about the holiday season. What should she be able to decide, and how will you structure the memo? Use the summary from the week 40 operations meeting as the source.
+- Opgave, rollevariant salg: Write the request for a quote letter to a new warehousing customer. Use the 2026 price list as the source.
+- Opgave, rollevariant marketing: Write the request for a newsletter article about the holiday weeks. Use the summary from the week 40 operations meeting and the tone guide.
+- Opgave, rollevariant økonomi: Write the request for a memo to the CEO about the warehouse's results. Use Budget 2026 as the source.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): The meeting summary from week 40, warehouse occupancy for weeks 40–52, the 2026 price list, the tone guide, and Budget 2026 are in the practice copy.
 - Kriterier:
   1. id: formaal_modtager | beskrivelse: States what the document is for and who will read it.
   2. id: disposition | beskrivelse: Has an outline with at least three points.
   3. id: kilde | beskrivelse: States which file or which information the draft should be based on.
-- Hint 1: Who will read the document, and what should they do once they've read it?
-- Hint 2: Write four things: the purpose, the reader, an outline in bullet points, and the file Copilot should use.
-- Hint 3 (eksempel på god løsning): "Write a memo to the CEO about the holiday season, one page max. Purpose: She needs to decide whether we rent extra storage space in weeks 47–51. Outline: 1) Current occupancy status, 2) The risk if we go above 95%, 3) Two options with pros and cons. Use the summary from the week 40 operations meeting and the warehouse occupancy for weeks 40–52." After the draft: "Turn the third paragraph into a table with the two options."
+- Hint 1: What should the reader be able to do once they've read the document?
+- Hint 2: Write one sentence about the purpose, one about the reader, three points in the outline, and the file Copilot should use.
+- Hint 3 (eksempel på god løsning): "Write a memo to the CEO about the holiday season, one page max. The purpose is for her to decide whether we should rent extra storage space in weeks 47–51. Outline: 1) The situation, 2) Three options, 3) My recommendation. Base it on the summary from the week 40 operations meeting and the warehouse occupancy for weeks 40–52. Mark where information or an assessment from me is missing."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
 - Testeksempel, svag besvarelse: "Write a memo about the holidays."
@@ -340,7 +344,7 @@ Now you know what needs to be turned on and what to ask for. Next time, you writ
 - Miwa siger: If you don't have Copilot in Word, attach the document in Copilot Chat and ask for the same thing there. Paste the draft into Word afterward.
 
 ## Miwas afrunding
-You ordered a draft with a purpose, a reader, an outline, and a source. Next time, you use Copilot for formulas in Excel.
+You ordered a draft with a purpose, a reader, an outline, and a source. When Mette asks how the warehouse is doing against the budget, you need to be able to show her the calculation. Next time, you use Copilot for formulas in Excel.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The 2,000-user license limit, Agent Mode in Word, and how Copilot opens in Word.
@@ -365,21 +369,29 @@ You ordered a draft with a purpose, a reader, an outline, and a source. Next tim
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, most people have inherited a spreadsheet with formulas nobody fully understands. Here you get Copilot to explain them and write new ones that you can check yourself. It takes about seven minutes.
-- Fallback: Most people have inherited a spreadsheet with formulas nobody fully understands. Here you get Copilot to explain them and write new ones that you can check yourself. It takes about seven minutes.
+- Med kontekst: You're taking over Budget 2026, {fornavn}. The cell shows a number, but when you click it, you get a whole line of letters, numbers, and parentheses. Where do you start? Here you get Copilot to explain the formula and write a new one that you can check yourself.
+- Fallback: You're taking over Budget 2026. The cell shows a number, but when you click it, you get a whole line of letters, numbers, and parentheses. Where do you start? Here you get Copilot to explain the formula and write a new one that you can check yourself.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Copilot in Excel can explain a formula in plain words and write a new formula based on what you ask for.
+- Tekst eller opsummering (maks. 300 ord): In Excel, Copilot can explain a formula in plain words and suggest a new one when you tell it what you want to calculate.
 
-  It is for the spreadsheets you've inherited, and for the calculations you can't remember how to write.
+  It is for the spreadsheets you've inherited, and for the calculations you can't remember how to write. In the budget, for example, you want to know how many percent an item is over or under what you expected.
 
-  Here is how:
+  Work in two steps:
 
   - **Ask for an explanation.** Select the cell and ask: "What does this formula do?" Copilot explains which cells it calculates on, and how.
-  - **Ask for a formula, not a number.** "Write a formula that shows the variance from budget as a percentage." You can check a formula. You can't check a number.
-  - **Test the formula on three rows.** Pick three rows you can calculate in your head. If they're right, the formula is very likely right for the rest too.
-  - **Don't use a formula you don't understand.** Ask for an explanation until you can say in your own words what it does.
+  - **Ask for a formula, not a number.** "Write a formula that shows the variance from budget as a percentage."
+
+  Why ask for the formula itself?
+
+  - **A number** only shows the result. You can't see which cells went into it, so you can't check it.
+  - **A formula** shows you the calculation. You can check the cells and see what happens when you change a number.
+
+  Check afterward:
+
+  - **Test the formula on three rows.** Pick three rows you can calculate in your head. Marketing is at DKK 485,000 against a budget of DKK 500,000. The difference is DKK 15,000, which is 3% of the budget. If the three rows are right, the formula is very likely right for the rest too.
+  - **Don't use a formula you don't understand.** If you can't explain it to the next person who takes over the sheet, ask for an explanation before you insert it.
 
   If your company has more than 2,000 users and you don't have a license, attach the spreadsheet in Copilot Chat and ask for the formula there.
 - Video, titel: ingen
@@ -398,7 +410,7 @@ You ordered a draft with a purpose, a reader, an outline, and a source. Next tim
   4. instruktion: Now you need the variance from budget as a percentage for all rows. Ask for something you can check. | mål: The suggestion "Write a formula for a new column that shows the variance from budget as a percentage." | kvittering: You have a formula. That's something you can check. | fejlklik: "What is the variance percentage for overtime?": Then you get one number you can't check. Ask for a formula. | hint: The suggestion lights up.
   5. instruktion: Insert the formula in the new column. | mål: Insert | kvittering: The formula has been inserted for all rows. Now you check it. | fejlklik: Column H, Variance: That's in Danish kroner. The formula goes in the new column. | hint: Insert lights up.
   6. instruktion: Check the formula on three rows you can calculate in your head. | mål: The rows Rent, Van leasing, and Marketing | kvittering: Rent and leasing show 0%, and marketing is 3% off budget. You can work that out in your head, and the formula is right. | fejlklik: Warehouse revenue: That's hard to calculate in your head. Pick rows with round numbers. | hint: The three rows light up.
-- Miwas afrunding: You got a formula explained, found an error, and checked a new formula yourself.
+- Miwas afrunding: You got a formula explained and found an error in it. Now you also have a new formula that you understand and have checked yourself.
 
 ## Alternativ uden licens
 - Gælder brugere i virksomheder, hvor Copilot i Excel kræver licens (TJEK: the 2,000-user limit).
@@ -406,7 +418,7 @@ You ordered a draft with a purpose, a reader, an outline, and a source. Next tim
 - Miwa siger: If you don't have Copilot in Excel, attach the spreadsheet in Copilot Chat and ask for the formula there. Paste it into Excel, and check three rows, as you did here.
 
 ## Miwas afrunding
-You learned to ask for a formula instead of a number and to check it yourself. Next time, you find patterns in the same numbers, and then the fuel formula will matter.
+You asked for a formula instead of a number and checked it yourself. Marketing is 3% off budget. Is that a lot or a little compared to the rest of the sheet? Next time, you find patterns in the same numbers, and then the fuel formula will matter.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The 2,000-user license limit, and how to ask Copilot about a specific cell.
@@ -431,8 +443,8 @@ You learned to ask for a formula instead of a number and to check it yourself. N
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Remember "Understand and write formulas in Excel", {fornavn}? You found a formula that was missing a quarter. Now Copilot will find patterns in the same numbers, and you'll check what it finds.
-- Fallback: Remember "Understand and write formulas in Excel"? You found a formula that was missing a quarter. Now Copilot will find patterns in the same numbers, and you'll check what it finds.
+- Med kontekst: Sara from finance has a budget review coming up and has all of Budget 2026 in front of her, {fornavn}. In "Understand and write formulas in Excel", you found a formula that was missing a quarter. Now Sara wants to know the three biggest variances, and you'll check what Copilot finds.
+- Fallback: Sara from finance has a budget review coming up and has all of Budget 2026 in front of her. In "Understand and write formulas in Excel", you found a formula that was missing a quarter. Now Sara wants to know the three biggest variances, and you'll check what Copilot finds.
 
 ## SE
 - Type: tekst
@@ -440,12 +452,16 @@ You learned to ask for a formula instead of a number and to check it yourself. N
 
   It is for when you need to find what matters in a lot of numbers quickly: before a budget meeting, a status update, or a report to management.
 
+  First, decide whether you're looking for the biggest differences in kroner or in percent. The same rows won't necessarily come out on top.
+
   Here is how:
 
   - **Ask for the biggest variances and the calculation behind them.** "Which three items differ most from budget? Show how you calculated it."
   - **Ask for a chart.** A chart shows the pattern faster than a table.
-  - **Tell "is linked to" apart from "is caused by".** Overtime went up in Q3, and in the same quarter the warehouse was short two packers. The two are linked. The spreadsheet doesn't show that one caused the other.
-  - **Check one number yourself.** Take the number you'll rely on most, and recalculate it or find the formula behind it. You learned that in "Understand and write formulas in Excel".
+  - **Tell "is linked to" apart from "is caused by".** Overtime went up in Q3, and in the same quarter the warehouse was short two packers. The two are linked, and the numbers can show that. The spreadsheet doesn't show that one caused the other. You have to be able to stand behind that explanation yourself.
+  - **Check one number yourself.** Take the number you'll rely on most, or the one that would be most costly to get wrong, before you show anything to others. Find the row in the spreadsheet, and recalculate it or find the formula behind it. You learned that in "Understand and write formulas in Excel".
+
+  If someone asks about the number at the meeting, you can show the calculation.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -460,28 +476,29 @@ You learned to ask for a formula instead of a number and to check it yourself. N
   2. instruktion: Ask for the three biggest variances from budget. | mål: The suggestion "Which three items differ most from budget? Show how you calculated it." | kvittering: Fuel is DKK 435,000 under budget. Warehouse revenue and pick/pack revenue are over. | fejlklik: "Is the budget good?": Copilot can't answer that. Ask about the variances. | hint: The suggestion lights up.
   3. instruktion: Ask for a chart of the variances. | mål: The suggestion "Make a column chart of the variance from budget for each item." | kvittering: The chart shows the same as the list, just faster. | fejlklik: "Make a table": You have the numbers. A chart shows the pattern. | hint: The suggestion lights up.
   4. instruktion: Fuel is the biggest variance. Ask for the calculation behind it. | mål: The suggestion "Show the calculation behind the variance for fuel." | kvittering: The calculation is based on the formula from last time, which only counts three quarters. The variance is an error in the formula, not a saving. | fejlklik: "Why is fuel so cheap?": Then you get an explanation that sounds right. Ask for the calculation. | hint: The suggestion lights up.
-- Miwas afrunding: The biggest variance was an error. You found it because you asked for the calculation.
+- Miwas afrunding: The biggest variance was an error in the formula. You found it because you asked for the calculation and could go back to the cells the number comes from.
 
 ## PRØV
 - Type: fri opgave
 - Hjælp: Støttet. Hint efter 2 forsøg.
-- Opgave, egen opgave (med pladsholdere): Think of a spreadsheet you work with yourself in {opgave_1}. Write what you would ask Copilot, and how you would check the answer. Don't include names, customer data, or confidential figures.
-- Opgave, egen opgave (fallback): Think of a spreadsheet you work with yourself. Write what you would ask Copilot, and how you would check the answer. Don't include names, customer data, or confidential figures.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys has a budget review coming up, and the finance lead wants an explanation of the overtime. Write what you would ask Copilot about Budget 2026, and how you would check the answer.
-- Opgave, rollevariant salg: You want to know which customers make up the biggest share of revenue. Write what you would ask Copilot about the CRM export, and how you would check the answer.
-- Opgave, rollevariant marketing: You want to know what customers are least satisfied with. Write what you would ask Copilot about the Q3 customer satisfaction survey, and how you would check the answer.
-- Opgave, rollevariant økonomi: You need to explain the biggest variances in Budget 2026. Write what you would ask Copilot, and how you would check the answer.
+- Opgave, egen opgave (med pladsholdere): Choose a spreadsheet from your work with {opgave_1}. Ask a specific question, and ask to see the calculation. Which number will you recalculate yourself? Don't include names, customer data, or confidential figures.
+- Opgave, egen opgave (fallback): Choose a spreadsheet from your work. Ask a specific question, and ask to see the calculation. Which number will you recalculate yourself? Don't include names, customer data, or confidential figures.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys has a budget review coming up, and Sara wants an explanation of the overtime. Ask a specific question about Budget 2026. Ask to see the calculation, and say which number you'll check yourself in the spreadsheet.
+- Opgave, rollevariant salg: You have the CRM export and want to know which customers make up the biggest share of revenue. Ask a specific question, ask to see the calculation, and choose one number you'll check yourself.
+- Opgave, rollevariant marketing: You have the Q3 customer satisfaction survey and want to know what customers are least satisfied with. Ask a specific question, ask to see the calculation, and choose one number you'll check yourself.
+- Opgave, rollevariant økonomi: You have Budget 2026 and need to explain the biggest variances. Ask a specific question, ask to see the calculation, and choose one number you'll check yourself.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Budget 2026, the CRM export, and the Q3 customer satisfaction survey are in the practice copy.
 - Kriterier:
   1. id: konkret_spoergsmaal | beskrivelse: Asks a specific question about the numbers, not "What does the spreadsheet show?".
   2. id: beregning | beskrivelse: Asks for the calculation behind the answer.
   3. id: eget_tjek | beskrivelse: States which number the learner will check themselves, and how.
-- Hint 1: Which number would be most costly to get wrong?
+  4. id: ingen_fortrolige | beskrivelse: Contains no confidential figures. (Applies only to the own-task variant.) | skal: ja
+- Hint 1: What would your manager ask about if you looked at the spreadsheet together?
 - Hint 2: Write three things: your question, that Copilot should show the calculation, and which number you will recalculate yourself.
-- Hint 3 (eksempel på god løsning): "How far over budget is overtime, and in which quarters did it rise the most? Show the calculation. Say what is linked to the increase, but don't say that something caused it if the spreadsheet doesn't show that." Check: "I'll recalculate the total for overtime myself: Q1 to Q4 added up, and I'll make sure the formula includes all four quarters."
+- Hint 3 (eksempel på god løsning): "How far over budget is overtime, and in which quarters did it rise the most? Show how you calculated it. Say what is linked to the increase, but don't say that something caused it if the spreadsheet doesn't show that." Check: "I'll recalculate the total for overtime myself in the spreadsheet: Q1 to Q4 added up, and I'll make sure the formula includes all four quarters."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: "What does the spreadsheet show?" Nothing about checking.
+- Testeksempel, svag besvarelse: "Tell me something about the numbers." Nothing about checking.
 
 ## Alternativ uden licens
 - Gælder brugere i virksomheder, hvor Copilot i Excel kræver licens (TJEK: the 2,000-user limit).
@@ -490,7 +507,7 @@ You learned to ask for a formula instead of a number and to check it yourself. N
 - Suggested by the writer. The specification has no alternative for this lesson.
 
 ## Miwas afrunding
-You asked a specific question, asked for the calculation, and checked it yourself. That was the last lesson in the Excel chain. The next module is about Cowork, where Copilot completes a whole task for you.
+You checked one calculation in one spreadsheet. That was the last lesson in the Excel chain. The next module is about Cowork, where Copilot completes a whole task for you. For Friday's status on late orders, three spreadsheets need to match.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The 2,000-user license limit, Agent Mode in Excel, and the difference between Analyst and Copilot in Excel.

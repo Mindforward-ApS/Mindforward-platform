@@ -224,6 +224,38 @@
         "correctIndex": 2,
         "explanation": "The settings control what Anthropic does with the text. Your company's rules decide what you are allowed to send."
       }
+    ],
+    "claude-1-8": [
+      {
+        "question": "What is an image good for?",
+        "options": [
+          "Everything you would otherwise have to type up",
+          "Sending customer lists quickly",
+          "Showing who was at the meeting"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude can read a whiteboard, an error message, or a chart for you."
+      },
+      {
+        "question": "What does Claude most often read wrong?",
+        "options": [
+          "Printed text",
+          "Handwriting and small numbers",
+          "Headings"
+        ],
+        "correctIndex": 1,
+        "explanation": "That's why you check names and numbers yourself."
+      },
+      {
+        "question": "What must not be in the image?",
+        "options": [
+          "A chart",
+          "People, ID, and customer data",
+          "A whiteboard"
+        ],
+        "correctIndex": 1,
+        "explanation": "Take the picture of the whiteboard, not of the colleagues in front of it."
+      }
     ]
   }
 }

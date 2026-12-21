@@ -30,8 +30,8 @@ Note: Every exercise has three extra fields, "Opgave, rollevariant", for sales, 
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Hi {fornavn}. Before you use AI as a {rolle}, you need to know what is answering you. It takes ten minutes and saves you from most mistakes.
-- Fallback: Before you use AI in your work, you need to know what is answering you. It takes ten minutes and saves you from most mistakes.
+- Med kontekst: Hi {fornavn}. You want help replying to a customer, and AI has a draft ready in a few seconds. But what is actually answering you? You need to know that before you use AI as a {rolle}. It takes ten minutes and saves you from most mistakes.
+- Fallback: You want help replying to a customer, and AI has a draft ready in a few seconds. But what is actually answering you? You need to know that before you use AI in your work. It takes ten minutes and saves you from most mistakes.
 
 ## SE
 - Type: video
@@ -39,14 +39,14 @@ Note: Every exercise has three extra fields, "Opgave, rollevariant", for sales, 
 
   It is good at writing, rewording and explaining everyday things. It is not a database, so do not use it to look up facts.
 
-  It writes what sounds right. That is why it gets things wrong in four ways:
+  It writes what sounds right. That is worth remembering when a customer asks about a price. The model gets things wrong in four ways:
 
   - **It makes things up.** When it lacks knowledge, it fills the gap with something that sounds right: a price, a legal section or a name.
   - **It miscalculates.** It writes numbers the same way it writes words. Even simple math can go wrong.
   - **Its knowledge is out of date.** It is trained up to a certain date and does not know your new price list or yesterday's news.
   - **It sounds confident.** A wrong answer is written just as convincingly as a correct one.
 
-  Ask the same question twice, and you get two different answers. The model picks words with a bit of randomness. For ideas and text, that is an advantage. For numbers and facts, it is a warning sign.
+  Ask the same question twice, and you get two different answers. The model picks words with a bit of randomness. For ideas and text, that is an advantage: Two different subject lines can both be good. For numbers and facts, it is a warning sign.
 
   It helps a lot when the model has something to build on:
 
@@ -72,26 +72,26 @@ Note: Every exercise has three extra fields, "Opgave, rollevariant", for sales, 
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Ask a question about something you know really well from your work as a {rolle}, for example something about {opgave_1}. Ask exactly the same question one more time. Then tell me what changed between the two answers, and find one thing that is wrong. Do not include names or confidential numbers.
-- Opgave, egen opgave (fallback): Ask a question about something you know really well from your work. Ask exactly the same question one more time. Then tell me what changed between the two answers, and find one thing that is wrong. Do not include names or confidential numbers.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): You are Kim Lund at Nordlys Logistik. Ask what it costs to store one pallet for a week at Nordlys. Ask the question one more time. Write what changed and what the answer cannot know.
-- Opgave, rollevariant salg: Ask what discount Nordlys Logistik usually gives new customers. Ask the question one more time. Write what changed and what the answer cannot know.
-- Opgave, rollevariant marketing: Ask for a subject line for Nordlys' newsletter about the holiday season. Ask for it one more time. Write what changed and whether it is a problem here.
-- Opgave, rollevariant økonomi: Ask what Nordlys Logistik's revenue was in the third quarter. Ask the question one more time. Write what changed and what the answer cannot know.
+- Opgave, egen opgave (med pladsholdere): Pick a question about something you know really well from your work as a {rolle}, for example about {opgave_1}. Ask it word for word twice, without names or confidential numbers. If the answers are the same, try a new question twice. Then tell me what changed between the two answers, and find one thing that is wrong, out of date or impossible to know from your message.
+- Opgave, egen opgave (fallback): Pick a question about your work that you know the answer to yourself. Ask it word for word twice, without names or confidential numbers. If the answers are the same, try a new question twice. Then tell me what changed between the two answers, and find one thing that is wrong, out of date or impossible to know from your message.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): You are Kim Lund, customer and sales coordinator at Nordlys Logistik. A customer asks what it costs to store one pallet for a week. Ask AI exactly the same question about Nordlys' price twice, without giving it the price list. Write what changed and what the answer cannot know.
+- Opgave, rollevariant salg: Ask AI what discount Nordlys Logistik usually gives new customers. Repeat the question word for word. Write what changed in the answers and what AI cannot know.
+- Opgave, rollevariant marketing: Ask AI to suggest a subject line for Nordlys' newsletter about the holiday season and to mention the last day to order. Do not give a date. Repeat your message word for word. Write what changed in the two suggestions, where it is a problem and where it is not.
+- Opgave, rollevariant økonomi: Ask AI what Nordlys Logistik's revenue was in the third quarter. Repeat the question word for word. Write what changed in the answers and what AI cannot know.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): No files. The learner asks the question in their own AI. The model does not know Nordlys' numbers, and that is the point.
 - Kriterier:
   1. id: samme_spoergsmaal | beskrivelse: Asks the same question twice.
   2. id: forskel | beskrivelse: Describes at least one specific difference between the two answers.
   3. id: svaghed | beskrivelse: Points to at least one thing in the answers that is wrong, out of date or something the model cannot know.
-- Hint 1: Pick something where you know the correct answer yourself. Otherwise you cannot spot the mistakes.
-- Hint 2: Look for numbers, names and dates in the two answers. Are they the same? And where would the model have gotten them from?
-- Hint 3 (eksempel på god løsning): "What does it cost to store one pallet for a week at Nordlys Logistik?" Twice. Then: "The first answer said DKK 25–40, the second said around DKK 30. Neither of them is our price. The model does not know our price list, so it guesses a number that sounds reasonable."
+- Hint 1: Pick something where you know the correct answer yourself. Otherwise you cannot spot the mistakes. If the two answers are the same, try again with a different question.
+- Hint 2: Look for numbers, names and dates in the two answers. Are they the same? And where would AI have gotten the information from?
+- Hint 3 (eksempel på god løsning): I asked twice: "What does it cost to store one pallet for a week at Nordlys Logistik?" The first answer gave a range from DKK 25 to 40. The second said around DKK 30. Neither answer shows what Nordlys actually charges. I did not give AI the price list, so it guesses a number that sounds reasonable.
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
 - Testeksempel, svag besvarelse: Asks one question and writes: "The answer was fine."
 
 ## Miwas afrunding
-Now you know why an answer can sound right and still be wrong. Next time, you find the tasks where that does not matter.
+Two different subject lines can both be good. Two different prices for exactly the same service will probably make you stop and think. Now you know why. Next time, you find the tasks where the difference does not matter.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Nothing about buttons. If the tools start searching the web by default, the section on "the model alone" and step 6 of the video must be rewritten.
@@ -115,8 +115,8 @@ Now you know why an answer can sound right and still be wrong. Next time, you fi
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: You wrote that you spend a lot of time on {opgave_1}, {opgave_2} and {opgave_3}. Some of them are a natural fit for AI, and others are not. Here are three questions that decide it.
-- Fallback: Some of your tasks are a natural fit for AI, and others are not. Here are three questions that decide it.
+- Med kontekst: You mentioned {opgave_1}, {opgave_2} and {opgave_3}. If you got an extra pair of hands first thing tomorrow, what would you hand over first? Some of the tasks are a natural fit for AI, and others are not. Here are three questions that decide it.
+- Fallback: Think of the three tasks you spend the most time on. If you got an extra pair of hands first thing tomorrow, what would you hand over first? Some of the tasks are a natural fit for AI, and others are not. Here are three questions that decide it.
 
 ## SE
 - Type: video
@@ -137,6 +137,8 @@ Now you know why an answer can sound right and still be wrong. Next time, you fi
   - **You solve it yourself.** Decisions about people, promises to customers and anything where you cannot tell whether the answer is correct.
 
   A rule of thumb: The harder the answer is to check, and the more a mistake costs, the more of the work you should do yourself.
+
+  If you are in doubt, make the task smaller. Kim Lund at Nordlys Logistik can easily check an overview of the customer's questions, even if a colleague has to assess the contract.
 - Video, titel: Three questions before AI gets the task
 - Video, længde: 1:30
 - Video, manuskript:
@@ -155,26 +157,26 @@ Now you know why an answer can sound right and still be wrong. Next time, you fi
 
 ## PRØV
 - Type: vælg den bedste
-- Opgave, egen opgave (med pladsholdere): Here are three tasks from a work week. Pick the one AI should get first, and write one sentence about why. Then write which of your own tasks, {opgave_1}, {opgave_2} or {opgave_3}, is most like it.
-- Opgave, egen opgave (fallback): Here are three tasks from a work week. Pick the one AI should get first, and write one sentence about why. Then write one task from your own week that is like it.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Here are three tasks from Kim Lund's week at Nordlys Logistik. Pick the one AI should get first, and write one sentence about why.
-- Opgave, rollevariant salg: Same material. The tasks are already about sales and customer contact.
-- Opgave, rollevariant marketing: A: Write ten subject line ideas for the newsletter. B: Decide whether a customer quote may be used in an ad. C: Decide which of two campaigns gets the whole budget.
-- Opgave, rollevariant økonomi: A: Write a plain-language explanation of a variance you have calculated yourself. B: Decide whether an expense is tax-deductible. C: Approve a credit note for a customer.
+- Opgave, egen opgave (med pladsholdere): Here are three tasks from a work week. Which one would you give AI first? Explain your choice in one sentence. Then write which of your own tasks, {opgave_1}, {opgave_2} or {opgave_3}, is most like it.
+- Opgave, egen opgave (fallback): Here are three tasks from a work week. Which one would you give AI first? Explain your choice in one sentence, and name a similar task from your own work week.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): You are Kim Lund at Nordlys Logistik. Bølgegrøn Kaffe has complained about three late deliveries, and here are three tasks from the case. Which one would you give AI first? Explain your choice in one sentence.
+- Opgave, rollevariant salg: Same material. These are three tasks with the same customer, so they are already about sales and customer contact. Pick the one you would give AI first, and explain your choice in one sentence.
+- Opgave, rollevariant marketing: A: Write ten subject line ideas for the newsletter. B: Decide whether a customer quote may be used in an ad. C: Decide which of two campaigns gets the whole budget. Pick A, B or C, and explain your choice in one sentence.
+- Opgave, rollevariant økonomi: A: Write a plain-language explanation of a variance you have calculated yourself. B: Decide whether an expense is tax-deductible. C: Approve a credit note for a customer. Pick A, B or C, and explain your choice in one sentence.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): A: Write a draft reply to a complaint about three late deliveries, based on the facts you provide yourself. B: Decide whether the customer should get compensation. C: Assess whether a clause in the contract would hold up in court.
 - Kriterier:
   1. id: valg | beskrivelse: Picks the task where the answer is easy to check and a mistake is cheap.
   2. id: begrundelse | beskrivelse: Explains the choice with at least one of the three questions: can it be checked, what does a mistake cost, does AI have the knowledge it needs.
   3. id: egen_opgave | beskrivelse: Names a task of the same kind from their own work. (Gælder kun varianten med egen opgave.)
-- Hint 1: Which of the three can you read through and fix yourself in a few minutes?
-- Hint 2: Two of the tasks are a decision or an assessment you cannot check in a draft. The third is a draft.
+- Hint 1: Which of the three tasks can you read through and fix yourself before the result is used?
+- Hint 2: Tell the difference between writing a draft and making a decision. Two of the tasks are a decision or an assessment you cannot check in a draft. The third is a draft.
 - Hint 3 (eksempel på god løsning): "A. I provide the facts myself, and I can read through the draft before it is sent. B is a decision about money, and I cannot check C myself. In my job, the closest thing is answering questions about delivery times."
 - Facit (kun lette typer): A. B is a decision a person must make. C requires a lawyer. In the role variants, the answer is also A.
 - Testeksempel, god besvarelse: same as hint 3
 - Testeksempel, svag besvarelse: "C, because AI knows a lot about law."
 
 ## Miwas afrunding
-Good choice. Next time, you see which tool suits you and your workplace.
+You have chosen what you want help with. Before you paste an email into a chat, there is one more thing to find out: Which account are you signed in to? Next time, you see which tool suits you and your workplace.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Nothing about buttons. The three questions hold even as the models get better.
@@ -198,8 +200,8 @@ Good choice. Next time, you see which tool suits you and your workplace.
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: ChatGPT, Claude or Copilot, {fornavn}? Most people ask which one is best. The right question is which one you are allowed to use and where your files are.
-- Fallback: ChatGPT, Claude or Copilot? Most people ask which one is best. The right question is which one you are allowed to use and where your files are.
+- Med kontekst: You have chosen a task, {fornavn}. On your phone, there is an app you know well. At work, you have access to a different tool. Which one do you open when it is about a customer email? Most people ask whether ChatGPT, Claude or Copilot is best. The right question is which one you are allowed to use and where your files are.
+- Fallback: You have chosen a task. On your phone, there is an app you know well. At work, you have access to a different tool. Which one do you open when it is about a customer email? Most people ask whether ChatGPT, Claude or Copilot is best. The right question is which one you are allowed to use and where your files are.
 
 ## SE
 - Type: video
@@ -209,7 +211,7 @@ Good choice. Next time, you see which tool suits you and your workplace.
 
   Check three things:
 
-  - **What has your company approved?** This matters most. Work data belongs only in the tool your company has an agreement for. If your AI policy does not say, ask your manager or IT.
+  - **What has your company approved?** This matters most. Work data belongs only in the tool your company has an agreement for. If your AI policy does not say, ask your manager or IT. It is easier to get a clear answer to "May I use it for a complaint like this one?" than to "May I use AI?"
   - **Where are your files and emails?** If you work in Word, Excel, Outlook and Teams, Copilot is already there. ChatGPT and Claude can be connected to email, calendar and files, but that has to be set up.
   - **What will you use it for most?** All three can do most things. See each tool's course for what it is especially good at.
 
@@ -234,26 +236,26 @@ Good choice. Next time, you see which tool suits you and your workplace.
 
 ## PRØV
 - Type: vælg den bedste
-- Opgave, egen opgave (med pladsholdere): Three colleagues need to choose a tool. Pick the one who goes about it the right way, and write one sentence about why. Then write which tool your own workplace has approved, or who you will ask.
-- Opgave, egen opgave (fallback): Three colleagues need to choose a tool. Pick the one who goes about it the right way, and write one sentence about why. Then write which tool your own workplace has approved, or who you will ask.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Three colleagues at Nordlys Logistik need to choose a tool for replying to customers such as Bølgegrøn Kaffe. Pick the one who goes about it the right way, and write one sentence about why.
-- Opgave, rollevariant salg: Same material. Keep in mind that the task is to prepare for customer meetings based on CRM notes.
-- Opgave, rollevariant marketing: Same material. Keep in mind that the task is to write posts based on the company's tone of voice guide.
-- Opgave, rollevariant økonomi: Same material. Keep in mind that the task is to analyze the budget.
+- Opgave, egen opgave (med pladsholdere): Three colleagues need to choose an AI tool. Who goes about it the right way? Explain your choice in one sentence, and tell me which tool your own workplace has approved, or who you will ask.
+- Opgave, egen opgave (fallback): Three colleagues need to choose an AI tool. Who goes about it the right way? Explain your choice in one sentence, and tell me which tool your own workplace has approved, or who you will ask.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Three colleagues at Nordlys Logistik need to choose an AI tool for replying to customers such as Bølgegrøn Kaffe. Who goes about it the right way? Explain your choice in one sentence.
+- Opgave, rollevariant salg: Same material. Imagine that the colleagues need to prepare for customer meetings based on CRM notes.
+- Opgave, rollevariant marketing: Same material. Imagine that the colleagues need to write posts based on the company's tone of voice guide.
+- Opgave, rollevariant økonomi: Same material. Imagine that the colleagues need to analyze the budget.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): A: "I use the free app on my phone. It is the best one, and I delete the chat afterward." B: "I check the AI policy. We have Copilot on our work accounts, and the files are already in Microsoft 365, so I will start there." C: "I read that another model is the best right now, so I am setting up a paid personal account and using it for customer emails."
 - Kriterier:
   1. id: valg | beskrivelse: Picks the colleague who starts from what the company has approved.
   2. id: begrundelse | beskrivelse: Explains the choice with approval, work account or where the files are, not with which model is best.
   3. id: egen_arbejdsplads | beskrivelse: Names the workplace's approved tool or who to ask. (Gælder kun varianten med egen opgave.)
-- Hint 1: Two of the three use a personal account for work data.
-- Hint 2: Who starts by finding out what they are allowed to do?
+- Hint 1: Notice who wants to use work data on a personal account. Two of the three do.
+- Hint 2: Who first finds out what the workplace has actually approved?
 - Hint 3 (eksempel på god løsning): "B. She uses the tool the company has approved, on her work account and where the files are. At my workplace, we have been given ChatGPT. I will ask my manager whether that covers customer data."
 - Facit (kun lette typer): B. A and C use personal accounts for work data. Deleting the chat or paying for it yourself does not change that.
 - Testeksempel, god besvarelse: same as hint 3
 - Testeksempel, svag besvarelse: "C, because she uses the best model."
 
 ## Miwas afrunding
-Now you know where to start. In the next module, you write your first good prompt.
+Now you know where you can start, and who you can ask if you are in doubt. For the first message, all you need is a task you know well. In the next module, you write your first good prompt.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Everything about what the tools can do and what requires setup. The lesson deliberately mentions no prices or subscription names. The video shows the tools' names only as text, never logos.

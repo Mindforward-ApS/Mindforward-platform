@@ -33,8 +33,8 @@ Note: In the repo, you cannot pass `core-data-01` without answering the question
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: This is the most important lesson in the course, {fornavn}. As {rolle}, you work with information about other people every day. Here you learn what you can put into a prompt.
-- Fallback: This is the most important lesson in the course. You work with information about other people every day. Here you learn what you can put into a prompt.
+- Med kontekst: You select the whole email to copy it, {fornavn}. At the bottom is the customer's cell phone number. Does that number need to go in if you only want help wording a reply? This is the most important lesson in the course. As {rolle}, you work with information about other people every day. Here you learn what you can put into a prompt.
+- Fallback: You select the whole email to copy it. At the bottom is the customer's cell phone number. Does that number need to go in if you only want help wording a reply? This is the most important lesson in the course. You work with information about other people every day. Here you learn what you can put into a prompt.
 
 ## SE
 - Type: video
@@ -46,7 +46,7 @@ Note: In the repo, you cannot pass `core-data-01` without answering the question
   - **Yellow: internal.** Internal figures, plans and procedures. Only in the AI tool your company has approved.
   - **Red: personal data and confidential information.** Names, addresses, emails, phone numbers, CPR numbers (the Danish personal ID number), health information, salaries, draft prices and contracts under negotiation. CPR numbers and health information never belong in a prompt. Everything else in red goes only into the approved tool, and only what the task requires.
 
-  If you want to use a real email as a starting point, remove what the AI does not need:
+  The customer has written five lines about a delay, and below them is a long email thread with names and order numbers. If you want to use a real email as a starting point, remove what the AI does not need:
 
   - **Replace names with roles.** "Hanne" becomes "the purchasing manager" or [customer].
   - **Delete contact details.** Email addresses, phone numbers and street addresses.
@@ -78,9 +78,9 @@ Note: In the repo, you cannot pass `core-data-01` without answering the question
 
 ## PRØV
 - Type: ret prompten
-- Opgave, egen opgave (med pladsholdere): Think of an email or a case you have handled with {modtagere}. Write the prompt you would use to get help with it, without anything that could point to a specific person or customer. Use roles and fields like [customer] instead of names.
-- Opgave, egen opgave (fallback): Think of an email or a case from your work. Write the prompt you would use to get help with it, without anything that could point to a specific person or customer. Use roles and fields like [customer] instead of names.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Fix the prompt below so it can be used without revealing who the customer is. Keep what the AI needs to write a reply template for customers affected by delays.
+- Opgave, egen opgave (med pladsholdere): Think of an email or a case you have handled with {modtagere}. Write a prompt that can help you with the task without revealing who the person or customer is. Use roles and fields like [customer] instead of names.
+- Opgave, egen opgave (fallback): Think of an email or a case from your work. Write a prompt that can help you with the task without revealing who the person or customer is. Use roles and fields like [customer] instead of names.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim Lund has copied the whole complaint from Bølgegrøn Kaffe into the prompt. Fix the prompt below so no one can recognize the customer or the contact person. Keep what the AI needs to write a reply template for customers affected by delays.
 - Opgave, rollevariant salg: Fix this prompt: "Make a top 5 of our leads. Here are all 30 customers from the CRM with contact person, email, phone, revenue and satisfaction: [list]." Write which fields should stay and which should go.
 - Opgave, rollevariant marketing: Fix this prompt: "Write a customer story for LinkedIn. Lise Holm from Klitrose Keramik, lise@klitrose.example, phone 55 51 23 45, told us she was on sick leave in the spring and that we saved her Christmas sales."
 - Opgave, rollevariant økonomi: Fix this prompt: "Explain the deductions on this payslip: Peter Skov, Havnegade 12, CPR 010190-XXXX, 4 sick days in September, deduction of DKK 1,840 under 'other'."
@@ -89,15 +89,15 @@ Note: In the repo, you cannot pass `core-data-01` without answering the question
   1. id: intet_personligt | beskrivelse: The prompt contains no names of people, contact details, CPR numbers or health information. | skal: ja
   2. id: roller_felter | beskrivelse: Names and numbers have been replaced with roles or fields, or removed.
   3. id: stadig_brugbar | beskrivelse: The prompt still contains what the task requires: what happened and what the AI should do.
-- Hint 1: Read the prompt as if you were a stranger. Can you tell who the customer is?
-- Hint 2: Replace the name, the email address, the company and the order numbers. Keep the delay, the reason and the new delivery.
+- Hint 1: Read the prompt as a stranger who does not know the case. Can you still tell who the customer is?
+- Hint 2: What does the AI need to know about the delay itself? Keep the delay, the reason and the new delivery. Replace the name, the email address, the company and the order numbers.
 - Hint 3 (eksempel på god løsning): "Write a reply template for business customers whose deliveries arrived late. The situation: Three deliveries to [customer] are delayed because our shipping partner is a day behind. The next delivery is [day and time window]. The recipient is a purchasing manager. Calm and friendly tone, no more than 120 words. Do not promise compensation."
 - Facit (kun lette typer): Out: Hanne's name, the email address, the company name, the order numbers and the shipping partner's name. In: roles and fields. In the sales variant, the contact person, email and phone must go, and the list only belongs in the approved tool. In the marketing variant, the name, contact details and the sick leave must go, and the customer must have agreed to the story. In the finance variant, the name, address, CPR number and sick days must go; only the line with the deduction is needed.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: The original prompt with the email address deleted and everything else kept.
 
 ## Miwas afrunding
-You can safely use that prompt. Next time you face an "am I allowed?" that the colors do not answer, and then you find the answer in your AI policy.
+Now you can explain a delay without revealing who the customer is. Next time you face an "am I allowed?" that the colors do not answer, and then you find the answer in your AI policy.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Nothing about buttons. The rules on personal data rarely change, but a lawyer should read the lesson after every major change.
@@ -122,8 +122,8 @@ You can safely use that prompt. Next time you face an "am I allowed?" that the c
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Do you remember green, yellow and red from Decide what you can paste in, {fornavn}? The colors answer a lot, but not everything. "Am I actually allowed to do this?" comes up several times a week when you use AI as {rolle}. The answer is usually in your AI policy, if you have one.
-- Fallback: Do you remember green, yellow and red from Decide what you can paste in? The colors answer a lot, but not everything. "Am I actually allowed to do this?" comes up several times a week when you use AI. The answer is usually in your AI policy, if you have one.
+- Med kontekst: You have removed the name and phone number, {fornavn}. But what are you allowed to use the rest of the email for? Do you remember green, yellow and red from Decide what you can paste in? The colors answer a lot, but not everything. "Am I actually allowed to do this?" comes up several times a week when you use AI as {rolle}. The answer is usually in your AI policy, if you have one.
+- Fallback: You have removed the name and phone number. But what are you allowed to use the rest of the email for? Do you remember green, yellow and red from Decide what you can paste in? The colors answer a lot, but not everything. "Am I actually allowed to do this?" comes up several times a week when you use AI. The answer is usually in your AI policy, if you have one.
 - Stillbillede: The three colored boxes from step 4 of the video in 4.1.
 
 ## SE
@@ -136,7 +136,7 @@ You can safely use that prompt. Next time you face an "am I allowed?" that the c
   - **Data.** Customer data and the company's confidential figures must not end up in the wrong places.
   - **Quality.** AI makes mistakes, and someone has to catch them.
 
-  Most policies answer the same questions. Nordlys Logistik's policy has six points:
+  Most policies answer the same questions. In the exercise, you work at Nordlys Logistik. Nordlys Logistik's policy has six points:
 
   1. No customer data or personal data in tools that are not approved.
   2. Use only the approved AI tool for work.
@@ -145,7 +145,7 @@ You can safely use that prompt. Next time you face an "am I allowed?" that the c
   5. Never share confidential information with tools that are not approved.
   6. Ask your manager if you are in doubt.
 
-  No policy covers everything. If you face something it does not mention, follow the thinking behind it: do not mislead, protect data, and remember that you are responsible. And ask.
+  Start with the point that best fits your situation, and find the exact wording. No policy covers everything. If you face something it does not mention, follow the thinking behind it: do not mislead, protect data, and remember that you are responsible. And ask.
 
   If something goes wrong, say so right away. The sooner it is discovered, the smaller the damage.
 
@@ -169,15 +169,15 @@ You can safely use that prompt. Next time you face an "am I allowed?" that the c
   2. id: punkt | beskrivelse: Asks for, or finds on their own, the point in the policy the answer is based on.
   3. id: eget_tjek | beskrivelse: Checks the point in the policy and writes whether the answer held up.
   4. id: hvem_spoerger | beskrivelse: Names who they would ask at their own workplace. (Gælder kun varianten med egen opgave.)
-- Hint 1: Start with the situation: What do you want to do, with what information, in which tool?
-- Hint 2: Ask the AI to answer yes, no or "not in the policy" and to quote the point word for word.
+- Hint 1: Describe the situation as specifically as you can: What do you want to do, what information will you use, and in which tool?
+- Hint 2: Ask for a yes, a no or "not in the policy", together with a word-for-word quote from the point the answer is based on.
 - Hint 3 (eksempel på god løsning): "Am I allowed to send a customer a reply that AI wrote without mentioning that AI wrote it? Answer based on the AI policy below, and quote the point you base your answer on. Write 'not in the policy' if it does not answer the question." Then: "The answer refers to point 4 about labeling and point 3 about reading it through. I have read both, and it is correct. At my workplace I would ask my team lead."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "What does the policy say?"
 
 ## Miwas afrunding
-You found the point and checked it yourself. Next time we look at the rules that apply to all companies in the EU.
+You found the point and checked it yourself. At Nordlys, you can now look up what applies to a customer email. But why might a colleague in HR need to learn something different about AI than you? Next time we look at the rules that apply to all companies in the EU.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Nordlys' AI policy, if the file changes. The six points are copied from version 1.
@@ -201,8 +201,8 @@ You found the point and checked it yourself. Next time we look at the rules that
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: The EU has shared rules for AI, {fornavn}. You do not need to know them by heart. You need to know what they mean for you as {rolle}.
-- Fallback: The EU has shared rules for AI. You do not need to know them by heart. You need to know what they mean for you in your work.
+- Med kontekst: One colleague uses AI to write newsletters, and another reads job applications. What about you, {fornavn}? The EU has shared rules for AI. You do not need to know them by heart. You need to know what they mean for you as {rolle}.
+- Fallback: One colleague uses AI to write newsletters, and another reads job applications. What should each of them be able to spot if AI gets something wrong? The EU has shared rules for AI. You do not need to know them by heart. You need to know what they mean for you in your work.
 
 ## SE
 - Type: video
@@ -247,26 +247,26 @@ You found the point and checked it yourself. Next time we look at the rules that
 
 ## PRØV
 - Type: vælg den bedste
-- Opgave, egen opgave (med pladsholdere): Here are three ways of using AI. Pick the one that is okay, and write one sentence about why. Then write one decision from your own work as {rolle} that AI should never make.
-- Opgave, egen opgave (fallback): Here are three ways of using AI. Pick the one that is okay, and write one sentence about why. Then write one decision from your own work that AI should never make.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Here are three ways Nordlys Logistik could use AI. Pick the one that is okay, and write one sentence about why.
-- Opgave, rollevariant salg: A: AI summarizes the customer's order history before the meeting, and you decide what to offer. B: AI automatically sends a 10% discount to customers who complain. C: AI tells the customer that Nordlys' insurance covers the damage, without anyone checking the contract.
-- Opgave, rollevariant marketing: A: AI suggests five angles for a campaign, and you choose. B: AI writes and publishes customer testimonials that no customer has given. C: AI decides which customers should no longer receive offers, based on their age.
-- Opgave, rollevariant økonomi: A: AI finds the three largest variances in the budget and shows the calculation, and you assess them. B: AI approves credit notes under DKK 5,000 without a human. C: AI decides which employees get a raise.
+- Opgave, egen opgave (med pladsholdere): Here are three ways of using AI. Pick the one that is okay, and explain your choice in one sentence. Then write one decision from your own work as {rolle} that AI should never make.
+- Opgave, egen opgave (fallback): Here are three ways of using AI. Pick the one that is okay, and explain your choice in one sentence. Then write one decision from your own work that AI should never make.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Three colleagues at Nordlys Logistik each suggest a way to use AI. Pick the one that is okay, and explain your choice in one sentence.
+- Opgave, rollevariant salg: A: AI summarizes the customer's order history before the meeting, and you decide what to offer. B: AI automatically sends a 10% discount to customers who complain. C: AI tells the customer that Nordlys' insurance covers the damage, without anyone checking the contract. Pick A, B or C, and explain your choice in one sentence.
+- Opgave, rollevariant marketing: A: AI suggests five angles for a campaign, and you choose. B: AI writes and publishes customer testimonials that no customer has given. C: AI decides which customers should no longer receive offers, based on their age. Pick A, B or C, and explain your choice in one sentence.
+- Opgave, rollevariant økonomi: A: AI finds the three largest variances in the budget and shows the calculation, and you assess them. B: AI approves credit notes under DKK 5,000 without a human. C: AI decides which employees get a raise. Pick A, B or C, and explain your choice in one sentence.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): A: AI summarizes 40 job applications based on the job requirements, and HR reads the applications themselves and decides. B: AI ranks the applications and automatically sends rejections to the bottom 30. C: AI tells a customer that the insurance covers the damage, and the answer is sent without a check.
 - Kriterier:
   1. id: valg | beskrivelse: Picks the way of using AI where AI prepares and a human decides.
   2. id: begrundelse | beskrivelse: Explains that a human makes the decision or checks the answer against the source.
   3. id: egen_beslutning | beskrivelse: Names a decision from their own work that matters to a person or a customer. (Gælder kun varianten med egen opgave.)
-- Hint 1: Who makes the decision in each of the three options?
-- Hint 2: Find the option where AI helps and a human decides.
+- Hint 1: Who has the final say in each of the three options?
+- Hint 2: Find the option where AI helps, and a human checks the basis and decides.
 - Hint 3 (eksempel på god løsning): "A. AI summarizes, but HR reads the applications and decides who gets rejected. In B, AI makes decisions about people, and in C an answer about insurance is sent without a check. In my work, AI must never decide whether a customer gets compensation."
 - Facit (kun lette typer): A in all four versions. B and C let AI make a decision about people, money or liability without a human.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "B, because it saves the most time."
 
 ## Miwas afrunding
-AI prepares, and you decide. Next time it is about images and other people's rights.
+AI prepares, and you decide. You have just considered who makes the decision. An image can also make a promise: If you show a photo of a new terminal, the reader expects it to actually look like that. Next time it is about images and other people's rights.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The AI Act's rules take effect in stages. A lawyer should read the lesson and the video at each stage.
@@ -290,14 +290,14 @@ AI prepares, and you decide. Next time it is about images and other people's rig
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: An image for a presentation or a post takes ten seconds to make with AI, {fornavn}. It takes just as little time to make one you are not allowed to use.
-- Fallback: An image for a presentation or a post takes ten seconds to make with AI. It takes just as little time to make one you are not allowed to use.
+- Med kontekst: The news story about Nordlys' new terminal needs an image, {fornavn}. Do you want to show what it actually looks like there, or explain what a terminal is? An image takes ten seconds to make with AI. It takes just as little time to make one you are not allowed to use.
+- Fallback: The news story about Nordlys' new terminal needs an image. Do you want to show what it actually looks like there, or explain what a terminal is? An image takes ten seconds to make with AI. It takes just as little time to make one you are not allowed to use.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): An AI image is an image that AI creates from a prompt you write. An image prompt works like a regular prompt.
 
-  AI images are good for illustrations, icons and mood images. They are bad for anything that needs to show something that actually happened.
+  AI images are good for illustrations, icons and mood images. They are bad for anything that needs to show something that actually happened. If you need to explain what happens at a terminal, a drawing of a forklift with a pallet may be enough.
 
   Describe three things:
 
@@ -333,26 +333,26 @@ AI prepares, and you decide. Next time it is about images and other people's rig
 
 ## PRØV
 - Type: hvad mangler
-- Opgave, egen opgave (med pladsholdere): Look at the image prompt below. Write what is missing and what has to go. Then write an image prompt for something you need yourself as {rolle}.
-- Opgave, egen opgave (fallback): Look at the image prompt below. Write what is missing and what has to go. Then write an image prompt for something you need yourself in your work.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys needs an image for an internal newsletter email about the new terminal. Look at the image prompt below, and write what is missing and what has to go.
-- Opgave, rollevariant salg: Same prompt, but the image goes on the front page of a quote for a new customer. Write what is missing and what has to go.
-- Opgave, rollevariant marketing: Same prompt, but the image goes in a LinkedIn post. Write what is missing, what has to go, and whether the image must be labeled.
-- Opgave, rollevariant økonomi: Same prompt, but the image goes on the front page of the annual report for the board. Write what is missing and what has to go.
+- Opgave, egen opgave (med pladsholdere): Read the image prompt below. What has to go, and what is missing? Then write an image prompt for something you need in your work as {rolle}.
+- Opgave, egen opgave (fallback): Read the image prompt below. What has to go, and what is missing? Then write an image prompt for something you need in your work.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys is announcing the new terminal in an internal newsletter email and needs an image. Read the image prompt below. What has to go, and what is missing?
+- Opgave, rollevariant salg: Imagine that the image goes on the front page of a quote for a new customer. Read the image prompt below. What has to go, and what is missing?
+- Opgave, rollevariant marketing: Imagine that the image goes in a LinkedIn post. Read the image prompt below. What has to go, what is missing, and does the image need to be labeled?
+- Opgave, rollevariant økonomi: Imagine that the image goes on the front page of the annual report for the board. Read the image prompt below. What has to go, and what is missing?
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Image prompt shown: "Make an image of our CEO Mette in front of the new terminal with Vestvind Transport's logo on a truck, in the style of [named living illustrator]." The exercise is answered in text, so you do not need to make the image.
 - Kriterier:
   1. id: skal_ud | beskrivelse: Points out at least two of the three things that have to go: the recognizable person, the logo, the named artist's style.
   2. id: mangler | beskrivelse: Points out that the format is missing or that the style is not described in their own words.
   3. id: egen_prompt | beskrivelse: Writes their own image prompt with subject, style and format, without people, logos or named artists. (Gælder kun varianten med egen opgave.)
-- Hint 1: Go through the three things that are not allowed: person, logo, artist.
-- Hint 2: All three are in the prompt. And it does not say what format the image should have.
+- Hint 1: Go through the three things an image must not contain: recognizable people, other companies' logos and a named artist's style.
+- Hint 2: All three are in the prompt. Also look at where the image will be used: Does the prompt give the format, and is the style described in your own words?
 - Hint 3 (eksempel på god løsning): "Out: Mette, because she is a real person. Vestvind's logo, because it is their trademark. The named illustrator. Missing: format, and the style should be described in my own words. My own: A simple drawing of a warehouse with pallets and a forklift, no people, in blue and gray, wide format for a presentation."
 - Facit (kun lette typer): Out: the CEO as a recognizable person, the shipping partner's logo and the named artist's style. Missing: format, and the style described in your own words. For LinkedIn, the image must also be labeled if it could be mistaken for a real photo.
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "It is missing which colors it should have."
 
 ## Miwas afrunding
-Now you know the rules. In the next module you use all of it on the two tasks everyone has: emails and meetings.
+Now you know the rules. A drawing can explain how a package gets from the warehouse into the truck. But in your inbox, a customer is waiting with a more specific question: When is the next delivery? In the next module, Everyday tasks, you use all of it on the two tasks everyone has: emails and meetings.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Which tools can make images on which subscription, and the rules on labeling AI content.

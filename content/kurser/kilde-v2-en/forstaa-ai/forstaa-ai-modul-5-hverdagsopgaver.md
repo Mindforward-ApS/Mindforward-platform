@@ -27,31 +27,31 @@ New edition December 15, 2026, following `lektionsskabelon.md`, the format rules
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: You write to {modtagere} every day, {fornavn}. This is where AI saves you the most time, and where a mistake gets out of the building the fastest.
-- Fallback: Emails are where AI saves you the most time, and they are also where a mistake gets out of the building the fastest.
+- Med kontekst: Imagine that you write to {modtagere} and end with "We will make it up to you." Read that sentence again, {fornavn}. What do you think they expect to get? Emails are where AI saves you the most time, and they are also where a mistake gets out of the building the fastest.
+- Fallback: "We will make it up to you." It sounds friendly. If you got that message after a late delivery, what would you expect to get? Emails are where AI saves you the most time, and they are also where a mistake gets out of the building the fastest.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): An email draft from AI is a first version of an email that you check and send yourself. It saves you the most time on the emails you write every day.
+- Tekst eller opsummering (maks. 300 ord): An unhappy customer may read a friendly phrase as an offer of compensation. Write what you are sorry about instead: "This is the third time your goods have arrived late. I'm sorry about that."
 
-  It is useful for replying to inquiries and for cleaning up your own text. But a wrong date or a promise nobody made can be with a customer in a few seconds. Three habits make the difference.
+  An email draft from AI is a first version of an email that you check and send yourself. It saves you the most time on the emails you write every day. But a wrong date or a promise nobody made can be with a customer in a few seconds.
 
-  Do three things before you ask for the draft:
+  Use the five things from module 2, and make three things especially clear before you ask for the draft:
 
   - **Give the AI the email you are replying to.** Then it does not have to guess what was asked. Remove names and contact details if the tool is not approved for customer data.
   - **State the tone and length.** "Calm and friendly, informal, no more than 100 words." Without that, you get a long and stiff email.
   - **State what must not be in it.** "Do not promise that the fee will be waived."
 
-  AI is also good at cleaning up your own text. Say exactly what you want:
+  If you have already written the email, AI can clean up your text. Say exactly what you want:
 
   - **Form.** "No more than five lines." "Bullet points with one point per topic."
   - **Keep.** "Keep all dates, names and questions."
-  - **Nothing new.** "Do not add anything that is not in my text."
+  - **Nothing new.** "Do not add anything that is not in my text." Otherwise, AI tends to add things.
 
-  Check three things before you hit send:
+  Finally, read the draft as the person who gets the email. Check three things before you hit send:
 
   - **Names and titles.** AI mixes them up.
-  - **Dates and times.** AI may write "next week at 10 am" when it should be "tomorrow at 2 pm".
+  - **Dates and times.** "Tomorrow at 2 pm" may have turned into "next week at 10 am".
   - **Promises.** Discounts, deadlines and compensation nobody has decided on.
 - Video, titel: ingen
 - Video, længde: ingen
@@ -59,27 +59,27 @@ New edition December 15, 2026, following `lektionsskabelon.md`, the format rules
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Think of an email you need to reply to today. Describe it without names and contact details, and ask for a draft reply to {modtagere} with the tone, the length and what must not be in it. Check the draft for names, dates and promises, and fix it with at least one follow-up.
-- Opgave, egen opgave (fallback): Think of an email you need to reply to today. Describe it without names and contact details, and ask for a draft reply with the tone, the length and what must not be in it. Check the draft for names, dates and promises, and fix it with at least one follow-up.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Reply to the complaint from Bølgegrøn Kaffe, which is attached. Ask for a draft with the tone, the length and what must not be in it. You know this: The next delivery is Friday 7–10 am, and you must not promise compensation. Check the draft, and fix it with at least one follow-up.
-- Opgave, rollevariant salg: Reply to Rasmus at Fjordlys Møbler, who is unhappy about the return fee for 34 returns. You know this: 8 of them are due to transport damage, there is a meeting tomorrow at 2 pm, and you must not promise that the fee will be waived. Check the draft, and fix it with at least one follow-up.
-- Opgave, rollevariant marketing: Write the email that tells customers the order deadline moves to 1 pm in weeks 47–51. It must follow the tone guide and be no more than eight lines. Check the draft, and fix it with at least one follow-up.
-- Opgave, rollevariant økonomi: Reply to Thomas at Kragsø Vin, who thinks the September invoice is too high. You know this: The matter is being looked into, and you must not promise a credit note or mention an amount. Check the draft, and fix it with at least one follow-up.
+- Opgave, egen opgave (med pladsholdere): Think of an email you need to answer today. Describe what it says without names and contact details, and ask AI for a draft reply to {modtagere}. State the tone, the length and what must not be in it. Check names, dates and promises, and fix the draft with at least one follow-up.
+- Opgave, egen opgave (fallback): Think of an email you need to answer today. Describe what it says without names and contact details, and ask AI for a draft reply. State the tone, the length and what must not be in it. Check names, dates and promises, and fix the draft with at least one follow-up.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): You are Kim Lund. The purchasing manager at Bølgegrøn Kaffe is waiting for a reply. Use the attached complaint. You know this: The shipping partner is running a day late, the next delivery is confirmed for Friday 7–10 am, and you must not promise compensation. Ask for a draft with the tone, the length and what must not be in it. Check the draft, and fix it with at least one follow-up.
+- Opgave, rollevariant salg: Rasmus at Fjordlys Møbler is unhappy about the return fee for 34 returns. You know this: 8 of them are due to transport damage, you are meeting tomorrow at 2 pm, and you must not promise that the fee will be waived. Ask for a short, friendly email with the tone and length. Check the details, and fix the draft with at least one follow-up.
+- Opgave, rollevariant marketing: Write the email that tells customers the order deadline moves to 1 pm in weeks 47–51. It must follow the tone guide and be no more than eight lines. Do not promise delivery before Christmas. Check the time and the weeks, and fix the draft with at least one follow-up.
+- Opgave, rollevariant økonomi: Thomas at Kragsø Vin thinks the invoice for September is too high. Ask for a calm reply of no more than five lines. You know this: The matter is being looked into, and you must not promise a credit note or mention an amount. Check the draft, and fix it with at least one follow-up.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): The complaint email from Bølgegrøn Kaffe and the email thread with Fjordlys Møbler from Nordlys' inbox, the tone guide and the meeting summary from week 40.
 - Kriterier:
   1. id: tone_laengde | beskrivelse: States a tone and a length.
   2. id: graense | beskrivelse: States at least one thing the email must not promise or contain.
   3. id: tjek_og_ret | beskrivelse: Fixes the draft with at least one follow-up after checking names, dates or promises.
   4. id: brugbart | beskrivelse: The final draft can be sent without major rewriting.
-- Hint 1: How should the email sound, how long can it be, and what must you not promise?
-- Hint 2: Read the draft through three lenses: names, dates, promises. Fix the first thing you find with a follow-up.
+- Hint 1: How should the email sound, how long should it be, and is there anything you must not promise?
+- Hint 2: Read the draft through three lenses: names, dates, promises. Find one specific thing that needs fixing, and ask AI to fix it with a follow-up.
 - Hint 3 (eksempel på god løsning): "Write a draft reply to the attached complaint. The recipient is a purchasing manager and is unhappy. Calm and friendly tone, informal, no more than 100 words. Apologize, explain that the shipping partner is a day behind, and say that the next delivery arrives Friday 7–10 am. Do not promise compensation." Then: "The draft says 'Monday'. Change it to Friday 7–10 am, and remove the sentence saying we 'will make it up to you'. It sounds like a promise."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Reply to this email." The draft is sent without a check.
 
 ## Miwas afrunding
-Tone, length and limits first, and three checks at the end. Next time you do the same with a meeting.
+In the email, you could look up the delivery time. In a meeting, someone may just say "maybe Friday". Next time you see where that belongs in a meeting summary.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Nothing about buttons. AI reading the inbox directly is covered in the tool courses.
@@ -103,28 +103,28 @@ Tone, length and limits first, and three checks at the end. Next time you do the
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: A meeting summary is only worth something if everyone knows what to do afterward, {fornavn}. AI makes one in a minute, and sometimes it puts words in people's mouths.
-- Fallback: A meeting summary is only worth something if everyone knows what to do afterward. AI makes one in a minute, and sometimes it puts words in people's mouths.
+- Med kontekst: "Did we actually agree on that?" You have just sent out a meeting summary, and now a colleague is calling. Where in your notes would you look for the answer, {fornavn}? AI makes the summary in a minute, and sometimes it puts words in people's mouths.
+- Fallback: "Did we actually agree on that?" You have just sent out a meeting summary, and now a colleague is calling. Where in your notes would you look for the answer? AI makes the summary in a minute, and sometimes it puts words in people's mouths.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): A meeting summary is a short overview of what a meeting decided and who does what afterward. AI can make one from your raw notes in a minute.
+- Tekst eller opsummering (maks. 300 ord): A meeting summary is a short overview of what a meeting decided and who does what afterward. When a colleague opens it, it should be easy to find out what was agreed. AI can make one from your raw notes in a minute.
 
-  It should make sure everyone knows what to do after the meeting. Give the AI your raw notes, and ask for three things:
+  Give the AI your raw notes, and ask for three things:
 
-  - **Decisions.** What was decided?
+  - **Decisions.** What did you agree on?
   - **Tasks.** Who does what, and when? Every task needs an owner and a deadline.
-  - **Open questions.** What was not settled?
+  - **Open questions.** What is not settled yet?
 
-  Add one line that makes all the difference: "Write 'deadline missing' or 'owner missing' instead of guessing."
+  "Who will take it?" is a question. It is not a task for whoever spoke last. So add one line that makes all the difference: "Write 'deadline missing' or 'owner missing' instead of guessing."
 
-  Without that line, the AI fills in the gaps. Check three things in the summary:
+  Without that line, the AI fills in the gaps. Compare the summary with the notes before you send it, and check three things:
 
-  - **Is it a decision?** "Ali is looking into the option" easily becomes "It was decided".
+  - **Is it a decision?** Looking into an option is not deciding anything. "Ali is looking into the option" easily becomes "It was decided".
   - **Is the deadline in the notes?** "By Friday at the latest" may be something the AI made up.
   - **Did the person say it?** AI tends to put a conclusion in the mouth of whoever raised the topic.
 
-  Compare the summary with the notes before you send it. It takes two minutes, and your name is on it.
+  Underline the sentence in the notes that supports each decision. If one is missing, you have a question for the people at the meeting. It takes two minutes, and your name is on it.
 
   If you want to record the meeting, tell everyone beforehand. Only record if they agree and your rules allow it. A recording is personal data about everyone who speaks.
 - Video, titel: ingen
@@ -133,26 +133,26 @@ Tone, length and limits first, and three checks at the end. Next time you do the
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Take the notes from a meeting you attended recently, and remove names and confidential figures. Write the roles instead. Ask for decisions, tasks with an owner and a deadline, and open questions. Compare the summary with your notes, and tell me whether the AI made anything up.
-- Opgave, egen opgave (fallback): Take the notes from a meeting you attended recently, and remove names and confidential figures. Write the roles instead. Ask for decisions, tasks with an owner and a deadline, and open questions. Compare the summary with your notes, and tell me whether the AI made anything up.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): The notes from Nordlys' operations meeting in week 40 are attached. Ask for decisions, tasks with an owner and a deadline, and open questions. Compare the summary with the notes, and write whether the AI made anything up.
-- Opgave, rollevariant salg: Same notes. Also ask for a list of what needs to be told to customers and who tells them. Compare the summary with the notes.
-- Opgave, rollevariant marketing: Same notes. Also ask for the points that should go into the customer newsletter. Compare the summary with the notes.
-- Opgave, rollevariant økonomi: Same notes. Also ask for a list of the decisions that cost money and which amounts are missing. Compare the summary with the notes.
+- Opgave, egen opgave (med pladsholdere): Find the notes from a meeting you attended recently. Remove names and confidential figures, and write the roles instead. Ask AI to make a summary with decisions, tasks with an owner and a deadline, and open questions. Ask AI to mark where an owner or a deadline is missing. Compare the summary with your notes, and tell me whether AI added anything that was not said.
+- Opgave, egen opgave (fallback): Find the notes from a meeting you attended recently. Remove names and confidential figures, and write the roles instead. Ask AI to make a summary with decisions, tasks with an owner and a deadline, and open questions. Ask AI to mark where an owner or a deadline is missing. Compare the summary with your notes, and tell me whether AI added anything that was not said.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys held an operations meeting in week 40, and the notes are attached. Ask AI to make a summary with decisions, tasks with an owner and a deadline, and open questions. Ask AI to mark where an owner or a deadline is missing. Compare the summary with the notes, and write whether AI made anything up.
+- Opgave, rollevariant salg: Use the notes from the operations meeting in week 40. Ask for decisions, tasks and open questions. Get an owner and a deadline on each task, or have what is missing marked. Also ask for a list of what needs to be told to customers and who tells them. Compare the summary with the notes, and write whether it matches.
+- Opgave, rollevariant marketing: Use the notes from the operations meeting in week 40. Ask for decisions, tasks and open questions. Get an owner and a deadline on each task, or have what is missing marked. Also ask for the points that should go into the customer newsletter. Compare the summary with the notes, and write whether it matches.
+- Opgave, rollevariant økonomi: Use the notes from the operations meeting in week 40. Ask for decisions, tasks and open questions. Get an owner and a deadline on each task, or have what is missing marked. Also ask for a list of the decisions that cost money and which amounts are missing. Compare the summary with the notes, and write whether it matches.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): `moedereferat-driftsmoede-uge-40.md` from Nordlys' files. Own task: the learner pastes their own notes as text.
 - Kriterier:
   1. id: tre_dele | beskrivelse: Asks for decisions, tasks and open questions.
   2. id: ansvarlig_frist | beskrivelse: Requires an owner and a deadline for each task and asks the AI to say when something is missing instead of guessing.
   3. id: eget_tjek | beskrivelse: Compares the summary with the notes and writes what matched or did not match.
-- Hint 1: Which three parts should the summary have, and what should each task include?
-- Hint 2: Ask the AI to write "deadline missing" instead of guessing. Afterward, check each decision and each deadline against the notes.
+- Hint 1: A meeting summary should show the difference between what you decided, what you need to do and what you have not settled yet. What should each task include?
+- Hint 2: Ask the AI to write "deadline missing" or "owner missing" instead of guessing. Afterward, check that each decision and each deadline is actually in the notes.
 - Hint 3 (eksempel på god løsning): "Make a meeting summary from the attached notes. Split it into decisions, tasks and open questions. Every task needs an owner and a deadline. Write 'deadline missing' or 'owner missing' if it is not in the notes. Do not add anything that is not there." Then: "The summary says it was decided to rent external warehouse space. The notes only say that Ali is looking into it. Change it to an open question."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "Summarize the meeting." No check.
 
 ## Miwas afrunding
-You caught what was not in the notes. The last module is about what happens when AI does not just answer but works on its own.
+You have separated what needs looking into from what has been decided. The last module is about what happens when AI does not just answer but works on its own. What if you got an overview of late orders every Monday, so you could act before the customer called?
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The tools are getting their own meeting features with recording and transcripts. They are covered in the tool courses. The rules on recording have not been legally checked in the new form: TJEK.

@@ -15,6 +15,7 @@ The module's job: The learner can find Copilot, knows which version they have, a
 | 1.5 Tell Copilot how to respond | Hands-on + writing | Video → Click it yourself → Text box → Quiz | Shown (chain: Make it your own) | No | 10 min. |
 | 1.6 Decide what Copilot remembers | Hands-on | Text → Click it yourself → Quiz | Supported (chain: Make it your own) | No | 6 min. |
 | 1.7 See what Copilot can access | Judgment | Video → Easy exercise → Quiz | Shown | No | 7 min. |
+| 1.8 Use an image as input | Phrasing | Text → Text box → Quiz | Supported | No | 8 min. |
 
 The quiz for each lesson is in `kilde-v2/quiz/copilot-modul-1.json`.
 
@@ -44,14 +45,14 @@ The quiz for each lesson is in `kilde-v2/quiz/copilot-modul-1.json`.
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Hi {fornavn}. I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes.
-- Fallback: Hi. I'll guide you through Copilot. First I'll show you around, and then you find things yourself. It takes about six minutes.
+- Med kontekst: Welcome, {fornavn}. In the examples, you follow Kim Lund, customer and sales coordinator at Nordlys Logistik. It's Monday morning, and at the top of the inbox is a complaint from Bølgegrøn Kaffe about late deliveries. Kim got help with the last reply in Copilot. But where is that chat? First I'll show you around, and then you find things yourself in your own Copilot. It takes about six minutes.
+- Fallback: Welcome. In the examples, you follow Kim Lund, customer and sales coordinator at Nordlys Logistik. It's Monday morning, and at the top of the inbox is a complaint from Bølgegrøn Kaffe about late deliveries. Kim got help with the last reply in Copilot. But where is that chat? First I'll show you around, and then you find things yourself in your own Copilot. It takes about six minutes.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): Copilot is Microsoft's AI assistant, and you use it with your work account. You write to it the way you would write to a colleague, and it answers in a chat.
 
-  You use it for the work you already have to do: writing, summarizing, explaining and finding things. The better you know the screen, the faster you get started.
+  You use it for the work you already have to do: writing, summarizing, explaining and finding things. That might be a draft of an email, a short summary of a contract or an explanation of a formula in a spreadsheet. The better you know the screen, the faster you get started.
 
   **Where to find Copilot**
 
@@ -68,8 +69,8 @@ The quiz for each lesson is in `kilde-v2/quiz/copilot-modul-1.json`.
 
   **Two good habits**
 
-  - **Start a new chat when the topic changes.** That way, the old topic doesn't get mixed into the answer.
-  - **Rename and pin the chats you use often.** A pinned chat stays at the top, so you don't have to look for it.
+  - **Start a new chat when the topic changes.** That way, the old topic doesn't get mixed into the answer. A complaint about a delivery rarely has anything to do with next week's plan.
+  - **Rename and pin the chats you use often.** "Complaint from Bølgegrøn Kaffe" is easier to recognize than "New chat". A pinned chat stays at the top, so you don't have to look for it.
 
   The buttons move when Microsoft updates Copilot. The names change less often, so look for the name.
 - Video, titel: A tour of Copilot
@@ -94,10 +95,10 @@ The quiz for each lesson is in `kilde-v2/quiz/copilot-modul-1.json`.
   4. instruktion: Search for one of your own chats using a word you know is in it. If you don't have any chats yet, write a short question in a new chat first. | mål: The search box (TJEK: name and location) | kvittering: There it is. Search finds a word from the chat. | fejlklik: Another chat: Search for a word from the chat you're looking for. | hint: The search box lights up
   5. instruktion: Give the chat a name that says what it's about. | mål: The chat's menu → Rename | kvittering: Now you can see what the chat is about. | fejlklik: Pin: That keeps it at the top, but the name stays the same. You need to rename it. | hint: Rename lights up
   6. instruktion: You use this chat every week. Make sure it stays at the top. | mål: The chat's menu → Pin | kvittering: Pinned. It stays at the top of your chats. | fejlklik: Delete: That removes the chat. You want it at the top, not gone. | hint: Pin lights up
-- Miwas afrunding: You found everything. Now you know where things are.
+- Miwas afrunding: You found everything. Next time you need the chat, it's at the top.
 
 ## Miwas afrunding
-Now you can find your way around Copilot. The next step is to find out which Copilot you have, because that decides what it can do.
+Now you can find your way around Copilot. In the chat, you can find a draft. The sent email shows what the customer was actually told. Can your Copilot find that too? It depends on which Copilot you have, and you'll check that next time.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The web address, the app's name, the start page (the new start page that brings Chat and Cowork together is rolling out), and the names of New chat, Chats, Rename and Pin. The video mentions only names, not locations.
@@ -122,8 +123,8 @@ Now you can find your way around Copilot. The next step is to find out which Cop
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, there are two versions of Copilot at work, and they can't do the same things. Once you know which one you have, I'll give you the exercises that fit it. It takes about six minutes.
-- Fallback: There are two versions of Copilot at work, and they can't do the same things. Once you know which one you have, I'll give you the exercises that fit it. It takes about six minutes.
+- Med kontekst: Your colleague can ask Copilot to find an old email, {fornavn}. You may have to find the email yourself first. The difference may be in your licenses. Once you know which Copilot you have, I'll give you the exercises that fit it. It takes about six minutes.
+- Fallback: Your colleague can ask Copilot to find an old email. You may have to find the email yourself first. The difference may be in your licenses. Once you know which Copilot you have, I'll give you the exercises that fit it. It takes about six minutes.
 
 ## SE
 - Type: video
@@ -132,7 +133,7 @@ Now you can find your way around Copilot. The next step is to find out which Cop
   The difference is what Copilot can access. Once you know which one you have, you also know which tasks you can give it.
 
   - **Copilot Chat** comes with Microsoft 365 at no extra license cost. It answers based on the web and what you give it yourself, such as a file you attach.
-  - **Copilot with a license** can also find things in your emails, meetings, chats and files. Your company pays for the license.
+  - **Copilot with a license** can also find things in your emails, meetings, chats and files. Then you can ask, for example: "What did we agree with Bølgegrøn Kaffe?" Your company pays for the license.
 
   | What you can do | Without a license | With a license |
   | --- | --- | --- |
@@ -166,16 +167,16 @@ Now you can find your way around Copilot. The next step is to find out which Cop
 
 ## KLIK SELV
 - Skærme: the learner's own Copilot with the account menu open, showing which account the learner is signed in with. The data protection badge. A choice with three answers, which is saved on the platform.
-- Miwas indledning: Now you check it yourself in your own Copilot.
+- Miwas indledning: Now you check your account in your own Copilot. At the end, you tell me which version you have.
 - Trin:
   1. instruktion: Find out who you're signed in as. Open the account menu. | mål: The account menu with your name (TJEK: location and name) | kvittering: This shows which account you're using. | fejlklik: Settings: That's where you set Copilot up. You're looking for your account. | hint: Kim Lund lights up
   2. instruktion: Check that you're signed in with your work email. If you're signed in with a personal account, switch to your work account. | mål: Your work email in the account menu | kvittering: Correct. That's your work account. | fejlklik: The personal account: That one is your personal account. For work, you use the account with your company's name. | hint: Your work email lights up
   3. instruktion: Find the badge that shows your data is protected. | mål: The data protection badge (TJEK: what it's called and where it appears) | kvittering: That badge means you're on your work account. | fejlklik: The account menu again: You've already chosen the account. The badge is next to the chat. | hint: The badge lights up
   4. instruktion: Do you have a license? Choose the answer that fits. | mål: Ét af tre svar: "With a license", "Without a license", "Not sure yet". All three are correct and are saved. | kvittering: With a license: Then you get the full exercises. Without a license: Then you get an exercise you can do without one when a lesson needs a license. Not sure yet: Then you start with the exercises without a license. Ask IT, and change it on your profile. | fejlklik: ingen | hint: ingen
-- Miwas afrunding: Good. Now I know what you have, and you know you're on your work account.
+- Miwas afrunding: Good. You're on your work account, and I'll use your answer to choose the exercises that fit your Copilot.
 
 ## Miwas afrunding
-Now you know which Copilot you have and what it can access. Next time, you'll give Copilot a file and ask about it.
+Now you know which Copilot you have and what it can access. Whichever version you have, you can choose the file Copilot should read yourself. Next time, you'll attach a file and ask about it.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The product names (renamed in 2026), where the license is shown, the data protection badge, and which features need a license. The limit of 2,000 users for Copilot in Word, Excel and PowerPoint is not mentioned in the text because it hasn't been confirmed.
@@ -201,14 +202,14 @@ Now you know which Copilot you have and what it can access. Next time, you'll gi
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, Copilot answers better when it has your own documents to work from. Now you'll attach a file and ask about it, the way you'd ask a colleague who has read it. It takes about ten minutes.
-- Fallback: Copilot answers better when it has your own documents to work from. Now you'll attach a file and ask about it, the way you'd ask a colleague who has read it. It takes about ten minutes.
+- Med kontekst: Bølgegrøn Kaffe also wants to return some goods, {fornavn}. Before Kim tells them what it costs, I'd like to see where the fee is in the contract. I'll show you that in the video. Afterward, you'll attach a file yourself and ask about it, the way you'd ask a colleague who has read it. It takes about ten minutes.
+- Fallback: Bølgegrøn Kaffe also wants to return some goods. Before Kim tells them what it costs, I'd like to see where the fee is in the contract. I'll show you that in the video. Afterward, you'll attach a file yourself and ask about it, the way you'd ask a colleague who has read it. It takes about ten minutes.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): When you attach a file, you give Copilot a document to read before it answers. It can be a contract, meeting notes or a spreadsheet.
 
-  It's for questions where the answer is in a file you have. That way, Copilot works from your documents instead of guessing from the web.
+  It's for questions where the answer is in a file you have. That way, you and Copilot have the same text in front of you, and Copilot works from your documents instead of guessing from the web.
 
   **How to do it**
 
@@ -221,7 +222,9 @@ Now you know which Copilot you have and what it can access. Next time, you'll gi
   - **Well:** plain text and spreadsheets with clear headings.
   - **Poorly:** scanned pages and messy spreadsheets without headings. If you get a strange answer, check whether the file is easy to read.
 
-  Always check one answer in the file itself. You learned how to check an answer in Find the mistakes in an AI answer.
+  Always check one answer in the file itself. One word can change the whole answer to the customer. You learned how to check an answer in Find the mistakes in an AI answer.
+
+  Assume the file only applies to the chat you attached it in. In a new chat, attach it again.
 
   Only attach files you're allowed to share. What Copilot can access and what you're allowed to share comes in See what Copilot can access.
 - Video, titel: Give Copilot a file
@@ -243,13 +246,13 @@ Now you know which Copilot you have and what it can access. Next time, you'll gi
   2. instruktion: Attach a file from your computer. Don't use a file with names, customer details or other personal data. | mål: One of your own files | kvittering: The file is attached. You can see it in the message box. | fejlklik: A file with personal data: Choose a file without names and customer details. | hint: The file picker lights up
   3. instruktion: Ask a question about the file, and end with: "Tell me where in the file it says that." Send it. | mål: Send | kvittering: Copilot answers based on the file. | fejlklik: The attach button: The file is already attached. Now send the question. | hint: Send lights up
   4. instruktion: Find the place in the answer where Copilot says where it says so. | mål: The reference in the answer, such as a section or a page | kvittering: Now you can look it up in the file and check. | fejlklik: The answer itself: You're looking for where in the file it says so. | hint: The reference lights up
-- Miwas afrunding: That's all there is to it. Now try it with your own questions.
+- Miwas afrunding: Now you have a place to look it up. Read it yourself before you use the answer. Now try it with your own questions.
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Take a document you use for {opgave_1}, such as a guide, an agreement or meeting notes. Remove names, customer details and confidential figures first. Attach it, and ask two questions. One of them should ask where in the document the answer is. Look it up, and finally write whether the answer was correct.
-- Opgave, egen opgave (fallback): Take a document from your work, such as a guide, an agreement or meeting notes. Remove names, customer details and confidential figures first. Attach it, and ask two questions. One of them should ask where in the document the answer is. Look it up, and finally write whether the answer was correct.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): You are Kim Lund at Nordlys Logistik. Bølgegrøn Kaffe has complained about a return fee. You don't have Nordlys' contract, so use some terms and conditions you're allowed to share, for example from an online store you shop at. Attach them, and find the rule about returns with its section or paragraph. Ask one more question about the file too. Finally, write whether the answer was correct.
+- Opgave, egen opgave (med pladsholdere): Choose a document you use for {opgave_1}, such as a guide, an agreement or meeting notes. It must not contain names, customer details or confidential figures. Attach it, and ask two questions about the content. In at least one of them, ask Copilot to show where the answer is. Look it up, and finally write whether the answer was correct.
+- Opgave, egen opgave (fallback): Choose a document from your work, such as a guide, an agreement or meeting notes. It must not contain names, customer details or confidential figures. Attach it, and ask two questions about the content. In at least one of them, ask Copilot to show where the answer is. Look it up, and finally write whether the answer was correct.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): You are Kim Lund at Nordlys Logistik. Bølgegrøn Kaffe wants to return some goods and asks what it costs. You don't have Nordlys' contract, so use some terms and conditions you're allowed to share, for example from an online store you shop at. Attach them, and ask a question that gets you both the rule about returns and the section or paragraph to look up. Ask one more question about the file too. Finally, write whether the answer was correct.
 - Opgave, rollevariant salg: Attach a product description or your standard terms without customer names. Ask what a customer needs to know about delivery, and ask where it says so. Finally, write whether the answer was correct.
 - Opgave, rollevariant marketing: Attach your tone of voice guide or a campaign brief without names. Ask what it says about the tone toward new customers, and ask where it says so. Finally, write whether the answer was correct.
 - Opgave, rollevariant økonomi: Attach an internal guide, for example on travel expense claims, without names or amounts from real people. Ask what the deadline is, and ask where it says so. Finally, write whether the answer was correct.
@@ -259,15 +262,15 @@ Now you know which Copilot you have and what it can access. Next time, you'll gi
   2. id: konkret | beskrivelse: Asks a specific question about the content, not just "read this".
   3. id: hvor | beskrivelse: Asks where in the file the answer is.
   4. id: tjekker | beskrivelse: Writes that they checked one answer in the file, and whether it was correct.
-- Hint 1: What would you ask a colleague if she had read the document?
-- Hint 2: Write your question, and end with "Tell me where in the document it says that." Then look up the place Copilot mentions.
+- Hint 1: What would you ask a colleague who had just read the document?
+- Hint 2: Write the question, and end with: "Tell me where in the document it says that." Then look up the place Copilot mentions.
 - Hint 3 (eksempel på god løsning): Attaches a standard contract. First message: "What does the contract say about return fees? Tell me where in the contract it says that." Second message: "How quickly does the customer have to complain about a return fee?" Last message: "I checked section 7. The fee is DKK 18 per return, and that's correct."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: Attaches the contract and writes "Summarize this." No follow-up.
+- Testeksempel, svag besvarelse: Attaches the contract and writes "What is the file about?" No follow-up.
 
 ## Miwas afrunding
-Now you can give Copilot a file and get an answer that says where it found it. Next time, you'll learn to pull in a file without finding it on your computer yourself.
+Now you can give Copilot a file and get an answer that says where it found it. The contract was ready. A budget is trickier: Which of the three copies in your Downloads folder is the newest? Next time, you'll let Copilot find the file where it's stored.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The attach button, file types and size limits, and whether attached files are saved in OneDrive. The text mentions no limits.
@@ -292,28 +295,28 @@ Now you can give Copilot a file and get an answer that says where it found it. N
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Do you remember Attach a file, {fornavn}? There, you fetched the contract from your computer yourself. Now you let Copilot find the file where it's stored. It takes about six minutes.
-- Fallback: Do you remember Attach a file? There, you fetched the contract from your computer yourself. Now you let Copilot find the file where it's stored. It takes about six minutes.
+- Med kontekst: The finance department has just updated Budget 2026, {fornavn}. That means the copy in your Downloads folder is out of date. In Attach a file, you fetched the file from your computer yourself. Now you let Copilot find the file your colleagues are working in. It takes about six minutes.
+- Fallback: The finance department has just updated Budget 2026. That means the copy in your Downloads folder is out of date. In Attach a file, you fetched the file from your computer yourself. Now you let Copilot find the file your colleagues are working in. It takes about six minutes.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): When you type a slash in the message box, Copilot shows a list of files, emails, meetings and people. You choose the one you mean, and then Copilot knows exactly what to work from.
+- Tekst eller opsummering (maks. 300 ord): Type a slash in the message box. Copilot then shows a list of files, emails, meetings and people. Choose what you want Copilot to base the answer on.
 
-  It's for files that are already stored in your organization. You save the trip to your computer, and Copilot uses the latest version.
+  It's especially useful when several people work in the same file. You save the trip to your computer, and you don't have to guess which copy is the newest.
 
   **How to do it**
 
-  - **Type a slash** in the message box.
-  - **Type a few letters** of the name, and choose from the list.
+  - **Type a slash** (/) in the message box.
+  - **Type a few letters** of the file's name, and choose from the list.
   - **Keep typing your question,** and send it.
 
   **Attach or refer?**
 
-  - **Attaching** means you fetch the file yourself and give Copilot a copy.
-  - **Referring** means Copilot finds the file where it's stored.
-  - **Refer to files that get updated,** such as a budget or a price list. Then you get answers based on the version that's there now, not an old copy.
+  - **If you attach a copy,** Copilot gets the file as it looked when you fetched it.
+  - **If you refer to the shared file,** Copilot finds the file where it's stored and uses the version that's there now.
+  - **Refer to files that get updated,** such as a budget, a price list or a staff schedule. If several files have the same name, check where the file is stored.
 
-  **Copilot only finds what you have access to yourself.** If you don't have access to a file, it won't be on the list.
+  **Copilot only finds what you have access to yourself.** If you don't have access to a file, it won't be on the list. But if a confidential folder is shared too widely, it can show up. You'll look at that more closely in Check who can see your files.
 
   Without a license, you can't refer to files and emails in your organization. Then you attach the file yourself, as you learned in Attach a file. (TJEK: what the slash can do without a license)
 - Video, titel: ingen
@@ -323,20 +326,20 @@ Now you can give Copilot a file and get an answer that says where it found it. N
 ## KLIK SELV
 - Skærme: the learner's own Copilot: an empty chat, the message box, the list that appears after a slash (files, emails, meetings and people), the learner's own question and an answer.
 - Hjælp: Støttet. Ingen markering. Hint først efter to fejlklik.
-- Miwas indledning: You'll find one of your own files without fetching it yourself. If you don't have a license, read through the steps, and check them off.
+- Miwas indledning: Refer to one of your own files without fetching it yourself. If you don't have a license, read through the steps, and check them off.
 - Trin:
   1. instruktion: Get ready to write to Copilot. | mål: The message box | kvittering: You're in the message box. | fejlklik: The attach button: You use that when you fetch the file yourself. Now Copilot should find it. | hint: The message box lights up after two wrong clicks
   2. instruktion: Bring up the list of files, emails and meetings. | mål: The / key (slash) | kvittering: The list is open. This is what you have access to. | fejlklik: @: That's not the character we use here. Try the slash. (TJEK: whether @ also works) | hint: The slash key lights up after two wrong clicks
   3. instruktion: Type a few letters of the name of a file you have access to yourself, such as a budget or a price list that gets updated. Choose it from the list. | mål: One of your own files on the list | kvittering: The file is selected. Copilot uses the version that's there now. | fejlklik: An email or a meeting: You're looking for a file. | hint: The list lights up after two wrong clicks
   4. instruktion: Write a question about the file, such as "What are the three most important figures in the file?", and send it. | mål: Send | kvittering: Copilot answers based on the file as it is now. | fejlklik: The file on the list again: The file is already selected. Send the question. | hint: Send lights up after two wrong clicks
-- Miwas afrunding: You found the file without fetching it. That's faster when the file gets updated.
+- Miwas afrunding: You referred to the file where it's stored. That way, you get answers based on the version your colleagues are working in.
 
 ## Alternativ uden licens
 - Øvelse: The learner reads through the steps and checks them off.
-- Miwa siger: Without a license, you can't refer to files in your organization. Read through the steps so you know how it works, and attach the file yourself, as in Attach a file.
+- Miwa siger: Without a license, you can't refer to files in your organization. Read through the steps so you know how it works. In your own Copilot, you attach the file yourself, as in Attach a file.
 
 ## Miwas afrunding
-Now you can both attach and refer. Next time, you'll set Copilot up so it answers the way you want.
+Now you can both attach a copy and refer to the shared file. Next time, you'll save what you'd otherwise write to Copilot again and again, so it answers the way you want.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): What the slash can find with and without a license, and what the list is called.
@@ -361,14 +364,14 @@ Now you can both attach and refer. Next time, you'll set Copilot up so it answer
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, you shouldn't have to explain to Copilot that you're {rolle} every time you start a chat. Now you'll write it once, and it applies in all new chats. It takes about ten minutes.
-- Fallback: You shouldn't have to explain to Copilot who you are every time you start a chat. Now you'll write it once, and it applies in all new chats. It takes about ten minutes.
+- Med kontekst: You work as {rolle} and mostly write to {modtagere}, {fornavn}. If you often end up writing "make it a bit shorter", it's worth saving that message as a custom instruction. Now you'll write it once, and it applies in all new chats. It takes about ten minutes.
+- Fallback: If you often end up writing "make it a bit shorter", it's worth saving that message as a custom instruction. Now you'll write it once, and it applies in all new chats. It takes about ten minutes.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): Your custom instructions are a short text that Copilot reads before it answers in every new chat. You write them once in the settings.
 
-  They're for the things you'd otherwise write again and again: who you are and how you want the answer. That way, every chat starts in a better place.
+  They're for the things you'd otherwise write again and again: who you are and how you want the answer. At Nordlys, Kim wants short answers in English, whether it's about a complaint or a question about prices. That way, every chat starts in a better place.
 
   **Say two things**
 
@@ -385,7 +388,7 @@ Now you can both attach and refer. Next time, you'll set Copilot up so it answer
 
   "I'm a customer and sales coordinator at a logistics company. I mostly write to customers and to colleagues in operations. Answer in English. Keep it short and friendly, with no jargon. Use bullet points when there are more than three items. If you're missing something, ask before you answer."
 
-  **Test them.** Save the instructions, start a new chat, and ask an ordinary question. Does the answer sound the way you asked? If not, change one line at a time.
+  **Test them.** Save the instructions, start a new chat, and ask an ordinary question. Does the answer sound the way you asked? If not, change one line at a time, so you can see what makes a difference.
 
   You learned how a good prompt is built in Write your first good prompt. The instructions are the part that keeps coming back.
 - Video, titel: Set Copilot up for you
@@ -401,7 +404,7 @@ Now you can both attach and refer. Next time, you'll set Copilot up so it answer
 ## KLIK SELV
 - Skærme: the learner's own Copilot, the settings, Personalization with the Custom instructions box, Save, and a new chat with an answer that follows the instructions.
 - Sammenhæng: Steps 1–3 come before the free task and end in the box. Step 4 comes after the free task.
-- Miwas indledning: First you find the box. Then you write your instructions.
+- Miwas indledning: First, find the place where your instructions go. Then you write them.
 - Trin:
   1. instruktion: Open the settings. | mål: Settings and more → Chat settings (TJEK: name and location) | kvittering: This is where you set Copilot up. | fejlklik: Chats: Those are your old chats. You're looking for the settings. | hint: Settings and more lights up
   2. instruktion: Find the place where you make Copilot personal. | mål: Personalization | kvittering: This is it. | fejlklik: Account: That's about who you're signed in as. You're looking for how Copilot should answer you. | hint: Personalization lights up
@@ -411,27 +414,27 @@ Now you can both attach and refer. Next time, you'll set Copilot up so it answer
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Write your own custom instructions for Copilot in ten lines or fewer. Say that you're {rolle}, that you mostly write to {modtagere}, and how Copilot should answer you: language, tone, length and format. Don't include names, customer details or things that only apply to one task.
-- Opgave, egen opgave (fallback): Write your own custom instructions for Copilot in ten lines or fewer. Say what you work with, who you mostly write to, and how Copilot should answer you: language, tone, length and format. Don't include names, customer details or things that only apply to one task.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Write Kim Lund's instructions for working in customer service at Nordlys Logistik. Kim answers customers who complain about late deliveries and writes to colleagues in operations. Ten lines or fewer, and no customer names.
-- Opgave, rollevariant salg: Write your instructions as a salesperson: which customers you usually write to, and how Copilot should answer, such as short emails with a clear next step. No customer names.
-- Opgave, rollevariant marketing: Write your instructions as a marketer: which channels you write for, and how Copilot should answer, such as in your brand's tone and with several options to choose from. No customer names.
-- Opgave, rollevariant økonomi: Write your instructions as someone in finance: who you write to, and how Copilot should answer, such as with figures in tables and the calculation shown. No amounts or customer names.
+- Opgave, egen opgave (med pladsholdere): Write your own custom instructions for Copilot. You work as {rolle} and mostly write to {modtagere}. Say who you are and how Copilot should answer: language, tone, length and format. Ten lines or fewer, and no names, customer details or things that only apply to one task.
+- Opgave, egen opgave (fallback): Write your own custom instructions for Copilot. Say who you are, who you mostly write to, and how Copilot should answer: language, tone, length and format. Ten lines or fewer, and no names, customer details or things that only apply to one task.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): You are Kim Lund, customer and sales coordinator at Nordlys Logistik. Write your custom instructions. You mostly write to business customers, for example about a complaint over a late delivery, and to colleagues in operations. Keep it to ten lines or fewer, and don't write any customer names.
+- Opgave, rollevariant salg: Write instructions for a salesperson who writes quotes and follow-ups to buyers. Say how Copilot should answer, such as short emails with a clear next step. No customer names.
+- Opgave, rollevariant marketing: Write instructions for a marketing coordinator who writes social media posts and newsletters. Say how Copilot should answer, such as in your brand's tone and with several options to choose from. No customer names.
+- Opgave, rollevariant økonomi: Write instructions for a finance manager who writes memos to management. Say how Copilot should answer, such as with figures in tables and the calculation shown. No amounts or customer names.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): The answer is written in the Custom instructions box in the learner's own Copilot, after step 3 of the click-it-yourself exercise.
 - Kriterier:
-  1. id: hvem | beskrivelse: Says who the learner is, such as their role, industry or who they write to.
-  2. id: hvordan | beskrivelse: Says how Copilot should answer, such as language, tone, length or format.
-  3. id: intet_privat | beskrivelse: Contains no names, customer details or anything that only applies to one task. | skal: ja
+  1. id: hvem | beskrivelse: Says who the learner is: their role, industry or who they write to.
+  2. id: hvordan | beskrivelse: Says how Copilot should answer: language, tone, length or format.
+  3. id: intet_privat | beskrivelse: Doesn't contain names, customer details or anything that only applies to one task. | skal: ja
   4. id: kort | beskrivelse: Is ten lines or fewer.
-- Hint 1: What do you often write at the start of a chat before you get to the actual question?
-- Hint 2: Write two parts: first who you are and who you write to, then how you want the answer. Remove anything that's only about one customer.
-- Hint 3 (eksempel på god løsning): "I'm a customer and sales coordinator at a logistics company. I mostly write to customers and to colleagues in operations. Answer in English. Keep it short and friendly, with no jargon. Use bullet points when there are more than three items. If you're missing something, ask before you answer."
+- Hint 1: What do you often tell Copilot that you'd rather not have to repeat?
+- Hint 2: Two lines about who you are and who you write to. Three about how it should answer. Remove anything that's only about one customer.
+- Hint 3 (eksempel på god løsning): "I'm a customer and sales coordinator at a logistics company. I mostly write to business customers and to colleagues in operations. Answer in English. Keep it short, and use bullet points when there are more than three items. Be friendly and direct, with no jargon. If you're unsure about something, say so instead of guessing."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: "Help me reply to Bølgegrøn Kaffe about the late deliveries in week 41. Be good." (Names a customer and only applies to one task.)
+- Testeksempel, svag besvarelse: "Be good. Reply to the email from Bølgegrøn Kaffe about yesterday's delay." (Names a customer and only applies to one task.)
 
 ## Miwas afrunding
-Now Copilot answers you the way you want from the first message. Next time, you'll look at what Copilot remembers about you on its own and fix what's wrong.
+Now Copilot answers you the way you want from the first message. You know exactly what you wrote in the instructions yourself. But where do the rest of Copilot's ideas about your work come from? Next time, you'll look at what Copilot remembers about you on its own.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Where the box is and what it's called, whether it's available without a license, and whether IT can turn it off.
@@ -456,27 +459,29 @@ Now Copilot answers you the way you want from the first message. Next time, you'
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Do you remember Tell Copilot how to respond, {fornavn}? There, you wrote your instructions yourself. Now you'll look at what Copilot has remembered about you on its own. It takes about six minutes.
-- Fallback: Do you remember Tell Copilot how to respond? There, you wrote your instructions yourself. Now you'll look at what Copilot has remembered about you on its own. It takes about six minutes.
+- Med kontekst: You helped a colleague with a single task, {fornavn}. Now the answers suddenly sound as if you've changed departments. Where would you look first? In Tell Copilot how to respond, you wrote your instructions yourself. Now you'll look at what Copilot has remembered about you on its own. It takes about six minutes.
+- Fallback: You helped a colleague with a single task. Now the answers suddenly sound as if you've changed departments. Where would you look first? In Tell Copilot how to respond, you wrote your instructions yourself. Now you'll look at what Copilot has remembered about you on its own. It takes about six minutes.
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): What Copilot remembers are small details about you that it saves on its own while you work together. For example, that you write in English or that you work with customers in logistics.
 
-  It's there so you don't have to repeat yourself. Copilot uses these details in new chats, so the answers fit you better.
+  That way, you don't have to repeat yourself: Copilot uses these details in new chats. But a single task can also give it a skewed picture of your workday.
 
   **The difference between the two**
 
   - **Custom instructions** are something you write yourself. You decide every word.
   - **Saved memories** are something Copilot builds up on its own from your chats.
 
-  **It can go wrong.** If you ask Copilot to help a colleague in sales, it may start to think you work in sales yourself. Then you get answers that fit a salesperson.
+  **It can go wrong.** If you help a colleague in sales just once, Copilot may start to think you work in sales yourself. Then the answers sound as if you've changed departments.
 
   **How to keep track of it**
 
   - **Look at the list** in the settings. It shows everything Copilot remembers about you.
   - **Delete what's wrong.** It only takes a moment.
-  - **Look through the list** now and then, for example when the answers start to sound off.
+  - **Look through the list** now and then, especially when the answers suddenly seem off.
+
+  Don't write anything to Copilot that you don't want it to remember. This applies especially to information about other people.
 
   The feature is on by default. IT can turn it off for the whole company. If you can't find the list, ask IT whether it has been turned off.
 - Video, titel: ingen
@@ -493,10 +498,10 @@ Now Copilot answers you the way you want from the first message. Next time, you'
   3. instruktion: Read through the list. Find a detail that's wrong or that you don't want Copilot to remember. If the list is empty or everything is correct, just check this step off. | mål: A detail in the list | kvittering: Good. That's the one you'll delete now. | fejlklik: A correct detail: That one is right. Read the list again. | hint: The list lights up after two wrong clicks
   4. instruktion: Delete the detail. If there's nothing to delete, just check this step off. | mål: Delete next to the detail | kvittering: Copilot asks if you're sure. | fejlklik: Delete all memories: That also removes the details that are right. Delete only the wrong one. | hint: Delete next to the detail lights up after two wrong clicks
   5. instruktion: Confirm. | mål: Confirm (TJEK: the button's name) | kvittering: Gone. Copilot won't use it in new chats. | fejlklik: Cancel: Then the detail stays. | hint: Confirm lights up after two wrong clicks
-- Miwas afrunding: Good. Look through the list now and then.
+- Miwas afrunding: Good. The wrong detail is gone, and the ones that are right are still there. Look through the list now and then.
 
 ## Miwas afrunding
-Now you decide what Copilot remembers about you. At the end of the module, you'll look at what Copilot can access and what you're allowed to share with it.
+Now you decide what Copilot remembers about you. But what can it find on its own? Can Copilot fetch a file from another department if someone has shared it with you? Next time, you'll look at what Copilot can access and what you're allowed to share with it.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Where the list is, what it's called, whether you can correct a detail or only delete it, and whether you can turn it off for one chat.
@@ -521,8 +526,8 @@ Now you decide what Copilot remembers about you. At the end of the module, you'l
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, many people don't dare give Copilot a work file. Now you'll learn the three things that decide what you're allowed to do, so you can use Copilot for {opgave_1} without any doubt. It takes about seven minutes.
-- Fallback: Many people don't dare give Copilot a work file. Now you'll learn the three things that decide what you're allowed to do, so you can use Copilot without any doubt. It takes about seven minutes.
+- Med kontekst: You can open the customer's contract, {fornavn}. But are you also allowed to give it to Copilot? Many people don't dare. Now you'll learn the three things that decide what you're allowed to do, so you can use Copilot for {opgave_1} without any doubt. It takes about seven minutes.
+- Fallback: You can open the customer's contract. But are you also allowed to give it to Copilot? Many people don't dare. Now you'll learn the three things that decide what you're allowed to do, so you can use Copilot without any doubt. It takes about seven minutes.
 
 ## SE
 - Type: video
@@ -536,11 +541,11 @@ Now you decide what Copilot remembers about you. At the end of the module, you'l
   - **On your work account, your data stays within your company.** It isn't used to train Microsoft's models. This applies to the work account, also without an add-on license.
   - **That's why you may share work files with Copilot on your work account** when your own AI policy says yes.
 
-  **The personal Copilot is something else.** If you sign in with a personal Microsoft account, the protection doesn't apply. Never use it for work files.
+  **The personal Copilot is something else.** If you sign in with a personal Microsoft account, the protection doesn't apply. Never use it for work files, not even when you work from home.
 
   **Check the badge.** On your work account, Copilot shows a badge that says your data is protected. If you can't see it, check which account you're signed in with. You did that in Check which Copilot you have.
 
-  **The policy decides.** Data being protected doesn't mean everything is allowed. Your AI policy says what you may share. You learned the rules on personal data in Decide what you can paste in, and how to find the answer in the policy in Find the answer in your AI policy.
+  **The policy decides.** Data being protected doesn't mean everything is allowed. Your AI policy says what you may share. If you're unsure, or you don't have a policy, ask your manager before you share anything confidential. You learned the rules on personal data in Decide what you can paste in, and how to find the answer in the policy in Find the answer in your AI policy.
 - Video, titel: What Copilot can access
 - Video, længde: 1:40
 - Video, manuskript:
@@ -554,27 +559,107 @@ Now you decide what Copilot remembers about you. At the end of the module, you'l
 
 ## PRØV
 - Type: vælg den bedste
-- Opgave, egen opgave (med pladsholdere): Three colleagues want Copilot to read a contract. Who does it right, and why? Afterward, write what you'll do yourself before you give Copilot a file for {opgave_1}. Don't write any names or anything confidential.
-- Opgave, egen opgave (fallback): Three colleagues want Copilot to read a contract. Who does it right, and why? Afterward, write what you'll do yourself before you give Copilot a work file. Don't write any names or anything confidential.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim Lund and two colleagues at Nordlys Logistik want Copilot to read the contract with Bølgegrøn Kaffe. Who does it right, and why?
+- Opgave, egen opgave (med pladsholdere): Three colleagues want to use Copilot to read a contract. Who handles the task best? Explain your choice, and write what you'll do yourself before you give Copilot a file for {opgave_1}. Don't write any names or anything confidential.
+- Opgave, egen opgave (fallback): Three colleagues want to use Copilot to read a contract. Who handles the task best? Explain your choice, and write what you'll do yourself before you give Copilot a work file. Don't write any names or anything confidential.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim Lund and two colleagues at Nordlys Logistik want to use Copilot to read the contract with Bølgegrøn Kaffe. Who handles the task best, and why?
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.):
-  - A. Uses his personal Copilot at home in the evening and attaches the contract there.
+  - A. Uses his personal Copilot at home in the evening, because it's fastest, and attaches the contract there.
   - B. Uses Copilot on his work account, sees the data protection badge and has checked that the AI policy allows it.
   - C. Doesn't dare, so he retypes the contract by hand without names before pasting in the text.
 - Kriterier:
   1. id: valg | beskrivelse: Chooses B and clearly says which one.
   2. id: begrundelse | beskrivelse: Gives the work account and the policy allowing it as the reasons.
   3. id: egen_plads | beskrivelse: Says what they'll do at their own workplace, such as checking the account, the badge or the policy. (Gælder kun varianten med egen opgave.)
-- Hint 1: Look at which account each of the three uses.
-- Hint 2: The protection applies to the work account. Who uses it, and who has also checked what they're allowed to do?
-- Hint 3 (eksempel på god løsning): "B. He uses his work account, where data stays within the company, and he has checked that the policy allows it. A uses the personal Copilot, where the protection doesn't apply. I'll check the badge and our AI policy before I give Copilot a contract."
+- Hint 1: Where does your workplace's protection apply? Look at which account each of the three uses.
+- Hint 2: One uses an account without protection. One spends a long time on something that was allowed. Who has both chosen the work account and checked what they're allowed to do?
+- Hint 3 (eksempel på god løsning): "I choose B. My colleague has both chosen the work account, where data stays within the company, and checked that the policy allows it. A uses the personal Copilot, where the protection doesn't apply. C spends time retyping a contract we're allowed to attach. I'll check the badge and our AI policy myself before I give Copilot a contract."
 - Facit (kun lette typer): B. A uses the personal Copilot, where the protection doesn't apply. C is careful for no reason: On the work account, data is protected, and when the policy says yes, retyping by hand is a waste of time.
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: "C, because you're never allowed to give AI a contract."
+- Testeksempel, svag besvarelse: "A, because it's fastest."
 
 ## Miwas afrunding
-Your work account, the badge and your policy. Then you know what you may give Copilot. That was the module on understanding Copilot. In the next module, you'll learn the tools that make Copilot more than a chat.
+Your work account, the badge and your policy. Then you know what you may give Copilot. So far, you've given it text and files. But sometimes what you need is on a whiteboard. In the last lesson of the module, you'll give Copilot an image.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The wording of Microsoft's description of data protection and the badge's name. The principle that Copilot can access the same things as the user rarely changes. The lesson is one of the course's three fixed places about data security (the others are Check who can see your files, and Spot hidden instructions in an email). Other lessons refer to it.
 - Kilde til fakta: `specifikationer/copilot.md`, lesson 1.7, including the "Vigtigt" (Important) point. Not tried in an account. Must be reviewed by a lawyer.
+
+---
+
+# Lektion 1.8: Use an image as input
+
+- id: copilot-1-8
+- Modul: 1 · Understand Copilot
+- Niveau: 1
+- Læringsmål (én sætning): You can give Copilot a photo or a screenshot and get something useful out of it.
+- Rytme: Text → Text box → Quiz
+- Måltype: Phrasing
+- Hjælp: Støttet
+- Kæde: ingen
+- Licens: No
+- Plankrav hos Microsoft: Copilot Chat on your work account (TJEK: that images can be attached without an add-on license).
+- Status: Draft from the edited version of December 20, 2026. TJEK: button names and menu paths have not been seen in the app. TJEK: whether an image is attached with the same button as a file. TJEK: limits for images (number, size, file types). TJEK: the photo of the whiteboard from Nordlys' operations meeting in week 40, with handwriting and one number that is hard to read, doesn't exist yet and needs to be made (the same file in all three courses). The lesson has neither a video nor a click-through.
+- Anslået tid: 8 min.
+- Opdateret: December 21, 2026
+
+## Miwas indledning
+- Med kontekst: The meeting is over, {fornavn}. A colleague already has the eraser in hand. You just have time to take a picture. Now the rest of the team needs to know what you agreed on. So far, you've given Copilot files. Now you'll give it an image. It takes about eight minutes.
+- Fallback: The meeting is over. A colleague already has the eraser in hand. You just have time to take a picture. Now the rest of the team needs to know what you agreed on. So far, you've given Copilot files. Now you'll give it an image. It takes about eight minutes.
+
+## SE
+- Type: tekst
+- Tekst eller opsummering (maks. 300 ord): Copilot can read text and numbers in images. Try it with a photo of a whiteboard, a handwritten note, a chart or a screenshot of an error. You attach the image with the attach button in the message box, just like you attach a file.
+
+  First, think about what you need afterward.
+
+  **Three tasks you can give Copilot**
+
+  - **Turn the whiteboard from the meeting into a list** of decisions.
+  - **Get an error message explained** from a screenshot.
+  - **Get the numbers in a chart** written out as a table.
+
+  **The same photo can give two very different answers**
+
+  - **Weak:** "What is this?" Then you may just be told that the image shows a whiteboard.
+  - **Good:** "This is the whiteboard from our operations meeting. Write the decisions as a list with the person responsible for each. Put a question mark next to anything you can't read." Then you get a draft list you can check.
+
+  Put the image next to the answer. Is that a 1 or a 7? Handwriting and small numbers are what Copilot most often reads wrong. Printed text usually goes well. In a neat, typed list, you can't see how hard the handwriting was to read. Check both names and numbers before you share the list.
+
+  **Keep these out of the picture**
+
+  - **People.** Wait until your colleagues have stepped away from the whiteboard.
+  - **ID,** such as driver's licenses and passports.
+  - **Screens with customer data.**
+
+  You'll find more examples in Decide what you can paste in. You learned what Copilot can access and what you're allowed to share in See what Copilot can access.
+- Video, titel: ingen
+- Video, længde: ingen
+- Video, manuskript: ingen
+
+## PRØV
+- Type: fri opgave
+- Opgave, egen opgave (med pladsholdere): Find an image from your work with {opgave_1} without people or customer data: a whiteboard, a chart or a screenshot. Write the message you would send with it, and write what you'll check in the answer yourself.
+- Opgave, egen opgave (fallback): You have a photo of the whiteboard from a meeting. Write the message that turns it into something you can send to the team, and write what you'll check in the answer yourself.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): You are Kim Lund at Nordlys Logistik, and you have a photo of the whiteboard from the operations meeting in week 40. Write a message that gives you a useful draft for the team. What do you do about the number that's hard to read?
+- Opgave, rollevariant salg: You have a photo of the whiteboard from a customer meeting, without names. Write the message that turns it into a list of agreements and next steps, and write what you'll check yourself.
+- Opgave, rollevariant marketing: You have a screenshot of a chart of open rates. Write the message that turns it into a table, and write what you'll check yourself.
+- Opgave, rollevariant økonomi: You have a screenshot of an error message in the accounting system, without customer data. Write the message that gets it explained, and write what you'll check yourself.
+- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): The whiteboard photo from the operations meeting in week 40 (a new file, to be made from `content/sandbox-world/files/moedereferat-driftsmoede-uge-40.md`, the notes from the operations meeting in week 40). One number on the whiteboard is hard to read. Until the photo exists, the exercise is done as text: The learner only writes the message.
+- Kriterier:
+  1. id: resultat | beskrivelse: Says what should come out of the image, not just "what is this".
+  2. id: format | beskrivelse: Says the format: a list, a table or an explanation.
+  3. id: tjek | beskrivelse: Mentions what the learner will check themselves, or asks Copilot to mark what it can't read.
+  4. id: ingen_personer | beskrivelse: The image and the message don't contain people or customer data. | skal: ja
+- Hint 1: What do you need the image for afterward?
+- Hint 2: Say what the image shows, what you want and in what format. Ask Copilot to mark anything it can't read.
+- Hint 3 (eksempel på god løsning): "This is the whiteboard from our operations meeting. Write the decisions as a list with the person responsible for each. Put a question mark next to anything you can't read in the handwriting. I'll check the numbers against the image myself."
+- Facit (kun lette typer): ikke relevant
+- Testeksempel, god besvarelse: same as hint 3
+- Testeksempel, svag besvarelse: "What does it say?"
+
+## Miwas afrunding
+"Mark anything you can't read" is a line you'll need again. You've found the old chat, looked something up in the contract, checked what you're allowed to share and turned a photo of a whiteboard into a list. That was the module on understanding Copilot. Some of those tasks take a moment. Others I'd set aside a bit more time for. In the next module, you'll learn the tools that make Copilot more than a chat.
+
+## Noter til vedligehold
+- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Limits on the number and size of images, and how an image is attached.
+- Kilde til fakta: The edited version of December 20, 2026 (lesson 1.5 there): Mindforward's own take on good practice. The meeting notes from week 40 in `content/sandbox-world/files/moedereferat-driftsmoede-uge-40.md`. The whiteboard photo needs to be made. Not tried in an account.
