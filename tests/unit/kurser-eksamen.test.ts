@@ -82,7 +82,9 @@ describe("unlocking", () => {
     expect(moduleGate(2, 1, METAS, [], 1, true)).toEqual({ kind: "closed" });
     expect(moduleGate(4, 1, METAS, [], 4, true)).toEqual({ kind: "closed" });
     expect(moduleGate(2, 1, METAS, [], 1, false)).toBeNull();
-    expect(moduleGate(5, 2, METAS, [], 4, false)).toEqual({ kind: "exam", exam: L1 });
+    // 2026-12-21: modules are never locked behind an exam; only the open levels close them.
+    expect(moduleGate(5, 2, METAS, [], 4, false)).toBeNull();
+    expect(moduleGate(5, 2, METAS, [], 1, false)).toEqual({ kind: "closed" });
     expect(examStatus(L1, METAS, L1.lessons.map((l) => l.id), examMaxOpen(1, true))).toBe("closed");
     expect(examStatus(L1, METAS, ["eksamen:chatgpt-1"], examMaxOpen(1, true))).toBe("passed");
     expect(examMaxOpen(3, false)).toBe(3);
