@@ -541,7 +541,7 @@
                   "kind": "se",
                   "label": "SE",
                   "type": "tekst",
-                  "text": "\"I har ventet forgæves tre gange. Det er jeg ked af.\" Sådan kunne mailen også begynde, og du behøver ikke starte forfra for at nå dertil. En opfølgning er en ny besked i samme samtale, der siger, hvad der skal ændres i svaret. AI kan se hele samtalen, så du behøver ikke skrive opgaven igen.\n\nOpfølgninger er til at gøre et halvgodt svar færdigt. Bliv i samtalen, og ret svaret, som du ville rette en kollegas tekst.\n\nSig præcist, hvad der skal ændres, og tag én ting ad gangen:\n\n- **Længde.** \"Skær teksten ned til fem linjer.\" \"Uddyb andet afsnit med et eksempel.\"\n- **Tone.** \"Skriv mere direkte.\" \"Mindre undskyldende. Vi beklager én gang, ikke tre.\"\n- **Indhold.** \"Fjern afsnittet om rabat. Det har vi ikke lovet.\" \"Tilføj, at næste levering kommer fredag.\"\n- **Alternativer.** \"Giv mig tre forslag til en ny første sætning.\"\n\n\"Gør det bedre\" virker ikke. AI ved ikke, hvad du synes er galt, så den ændrer det forkerte.\n\nPeg på stedet, og sig, hvad der skal blive stående: \"Behold leveringstidspunktet. Skriv kun første afsnit om, så kunden kan høre, at vi har læst klagen.\" Det er bedre end \"ret noget et sted i midten\".\n\nStart en ny samtale, når:\n\n- **Emnet skifter.** Det gamle emne påvirker de nye svar.\n- **Samtalen er blevet lang.** AI begynder at glemme det, I aftalte i starten.\n- **Du har rettet tre gange uden at komme nærmere.** Så var prompten forkert. Skriv en ny med det, du har lært undervejs.",
+                  "text": "\"I har ventet forgæves tre gange. Det er jeg ked af.\" Sådan kunne mailen også begynde, og du behøver ikke starte forfra for at nå dertil. En opfølgning er en ny besked i samme samtale, der siger, hvad der skal ændres i svaret. AI kan se hele samtalen, så du behøver ikke skrive opgaven igen.\n\nOpfølgninger er til at gøre et halvgodt svar færdigt. Bliv i samtalen, og ret svaret, som du ville rette en kollegas tekst.\n\nSig præcist, hvad der skal ændres:\n\n- **Længde.** \"Skær teksten ned til fem linjer.\" \"Uddyb andet afsnit med et eksempel.\"\n- **Tone.** \"Skriv mere direkte.\" \"Mindre undskyldende. Vi beklager én gang, ikke tre.\"\n- **Indhold.** \"Fjern afsnittet om rabat. Det har vi ikke lovet.\" \"Tilføj, at næste levering kommer fredag.\"\n- **Alternativer.** \"Giv mig tre forslag til en ny første sætning.\"\n\n\"Gør det bedre\" virker ikke. AI ved ikke, hvad du synes er galt, så den ændrer det forkerte.\n\nPeg på stedet, og sig, hvad der skal blive stående: \"Behold leveringstidspunktet. Skriv kun første afsnit om, så kunden kan høre, at vi har læst klagen.\" Det er bedre end \"ret noget et sted i midten\".\n\nStart en ny samtale, når:\n\n- **Emnet skifter.** Det gamle emne påvirker de nye svar.\n- **Samtalen er blevet lang.** AI begynder at glemme det, I aftalte i starten.\n- **Du har rettet tre gange uden at komme nærmere.** Så var prompten forkert. Skriv en ny med det, du har lært undervejs.",
                   "video": null,
                   "teaser": ""
                 },
@@ -663,7 +663,7 @@
                   "tasks": {
                     "own": "Tag den prompt, du har arbejdet med i de to sidste lektioner, og tilføj det, du rettede i opfølgningerne. Gør den til en skabelon med felter, som en kollega kan udfylde og bruge til {opgave_1}. Fjern navne, priser og personoplysninger.",
                     "ownFallback": "Tag den prompt, du har arbejdet med i de to sidste lektioner, eller en prompt, du har brugt for nylig. Tilføj det, du rettede i opfølgningerne, og gør den til en skabelon med felter, som en kollega kan udfylde. Fjern navne, priser og personoplysninger.",
-                    "example": "Som Kim Lund vil du gemme den besked, der hjalp dig med at svare Bølgegrøn Kaffe. Gør prompten nedenfor til en skabelon, som alle hos Nordlys kan bruge, når en kunde klager over en forsinkelse, uden at få den gamle aftale med.",
+                    "example": "Som Kim Lund vil du gemme den besked, der hjalp dig med at svare Bølgegrøn Kaffe. Gør prompten nedenfor til en skabelon, som alle hos Nordlys kan bruge, når en kunde klager over en forsinkelse, uden at få navne, ordrenumre og den gamle leveringstid med.",
                     "roles": {
                       "salg": "Brug denne opdigtede aftale til at øve dig. Gør prompten til en skabelon: \"Skriv en opfølgning til Rasmus hos Fjordlys Møbler efter mødet i går. Vi aftalte 8 % rabat på returgebyret og nyt møde 14. november. Kort og venlig.\"",
                       "marketing": "Besparelsen i dette eksempel er opdigtet. Gør prompten til en skabelon: \"Skriv et LinkedIn-opslag om, at Bølgegrøn Kaffe har valgt Nordlys som lager. Nævn, at de sparer 12 % på fragten. Højst 80 ord, i vores tone.\"",
@@ -825,7 +825,7 @@
                   "help": "vist"
                 }
               ],
-              "outro": "Du bad om kilden og tjekkede selv et tal. Men læs resten af mailen: Har kunden fået et løfte med i købet? Næste gang står du med et færdigt udkast, der skal ud af huset, og så tjekker du det, før du sender.",
+              "outro": "Du bad om kilden og tjekkede selv et tal. Men læs resten af svaret: Har AI lovet noget på dine vegne? Næste gang står du med et færdigt udkast, der skal ud af huset, og så tjekker du det, før du sender.",
               "quiz": [
                 {
                   "question": "AI skriver: \"Ifølge transportlovens § 14 skal I betale erstatning.\" Hvad gør du?",
@@ -1304,7 +1304,7 @@
                   "help": "vist"
                 }
               ],
-              "outro": "AI forbereder, og du beslutter. Du har lige taget stilling til, hvem der må love en kunde noget. Et billede kan også give et løfte: Viser du et foto af en ny terminal, regner læseren med, at den faktisk ser sådan ud. Næste gang handler det om billeder og andres rettigheder.",
+              "outro": "AI forbereder, og du beslutter. Du har lige taget stilling til, hvem der træffer beslutningen. Et billede kan også give et løfte: Viser du et foto af en ny terminal, regner læseren med, at den faktisk ser sådan ud. Næste gang handler det om billeder og andres rettigheder.",
               "quiz": [
                 {
                   "question": "En kollega spørger, hvorfor I skal tage et AI-forløb. Hvad er det bedste svar ud fra artikel 4?",
@@ -1791,7 +1791,7 @@
                   "help": "vist"
                 }
               ],
-              "outro": "Det laveste trin, der løser opgaven. Listen er til dig. Nogle af kunderne skal nok have en mail, og Peter fra kundeservice har tilbudt at hjælpe. Hvordan får I samme fremgangsmåde, når I sidder med hver jeres sag? Næste gang lærer du et greb til det at kende: en skill. Derefter ser du, hvornår en opgave faktisk kræver en agent.",
+              "outro": "Det laveste trin, der løser opgaven. Listen er til dig. Nogle af kunderne skal nok have en mail, og Peter fra kundeservice har tilbudt at hjælpe. Hvordan får I samme fremgangsmåde, når I sidder med hver jeres sag? Næste gang lærer du et greb at kende, der hjælper med det: en skill. Derefter ser du, hvornår en opgave faktisk kræver en agent.",
               "quiz": [
                 {
                   "question": "Hver mandag vil du have en oversigt over sidste uges ordrer uden selv at gøre noget. Hvad passer?",
@@ -1968,7 +1968,7 @@
               "optional": false,
               "tjek": 1,
               "intro": {
-                "withContext": "Husker du stigen fra Forstå, hvad en agent gør, {fornavn}? Chat, egen assistent, planlagt opgave og agent. Forestil dig, at du har givet en agent ansvaret for {opgave_1}. Hvor langt må den komme, før du vil se, hvad den har lavet? Her får du tre spørgsmål, der afgør, om opgaven egner sig, og tre ting, en agent altid skal have med.",
+                "withContext": "Husker du stigen fra Forstå, hvad en agent gør, {fornavn}? Chat, egen assistent, planlagt opgave og agent. Forestil dig, at du har sat en agent til {opgave_1}. Hvor langt må den komme, før du vil se, hvad den har lavet? Her får du tre spørgsmål, der afgør, om opgaven egner sig, og tre ting, en agent altid skal have med.",
                 "fallback": "Husker du stigen fra Forstå, hvad en agent gør? Chat, egen assistent, planlagt opgave og agent. Forestil dig, at en agent har læst kundens klage og skrevet et svar. Må den også trykke på send? Her får du tre spørgsmål, der afgør, om en opgave egner sig til en agent, og tre ting, en agent altid skal have med."
               },
               "blocks": [

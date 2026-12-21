@@ -270,7 +270,7 @@ Du fandt punktet og tjekkede det selv. Hos Nordlys kan du nu slå op, hvad der g
 - Testeksempel, svag besvarelse: "B, for det sparer mest tid."
 
 ## Miwas afrunding
-AI forbereder, og du beslutter. Du har lige taget stilling til, hvem der må love en kunde noget. Et billede kan også give et løfte: Viser du et foto af en ny terminal, regner læseren med, at den faktisk ser sådan ud. Næste gang handler det om billeder og andres rettigheder.
+AI forbereder, og du beslutter. Du har lige taget stilling til, hvem der træffer beslutningen. Et billede kan også give et løfte: Viser du et foto af en ny terminal, regner læseren med, at den faktisk ser sådan ud. Næste gang handler det om billeder og andres rettigheder.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): AI-forordningens regler træder i kraft i etaper. Lektionen og videoen skal læses af en jurist ved hver etape.

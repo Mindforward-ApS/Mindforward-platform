@@ -102,7 +102,7 @@ Afvigelser og spørgsmål:
 - Testeksempel, svag besvarelse: "A, for agenter er det nyeste."
 
 ## Miwas afrunding
-Det laveste trin, der løser opgaven. Listen er til dig. Nogle af kunderne skal nok have en mail, og Peter fra kundeservice har tilbudt at hjælpe. Hvordan får I samme fremgangsmåde, når I sidder med hver jeres sag? Næste gang lærer du et greb til det at kende: en skill. Derefter ser du, hvornår en opgave faktisk kræver en agent.
+Det laveste trin, der løser opgaven. Listen er til dig. Nogle af kunderne skal nok have en mail, og Peter fra kundeservice har tilbudt at hjælpe. Hvordan får I samme fremgangsmåde, når I sidder med hver jeres sag? Næste gang lærer du et greb at kende, der hjælper med det: en skill. Derefter ser du, hvornår en opgave faktisk kræver en agent.
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Hvad de fire trin hedder i hvert værktøj. Lektionen og videoen bruger med vilje ingen produktnavne.
 - Kilde til fakta: Beskrivelsen af `feat-agent-01` i `content/curriculum.md` (chat, assistent, automation og agent) og de tre værktøjsforløbs agentmoduler.
@@ -199,7 +199,7 @@ En skill er opskriften, og du bestemmer stadig, hvornår den bruges. Nu kan Pete
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Husker du stigen fra Forstå, hvad en agent gør, {fornavn}? Chat, egen assistent, planlagt opgave og agent. Forestil dig, at du har givet en agent ansvaret for {opgave_1}. Hvor langt må den komme, før du vil se, hvad den har lavet? Her får du tre spørgsmål, der afgør, om opgaven egner sig, og tre ting, en agent altid skal have med.
+- Med kontekst: Husker du stigen fra Forstå, hvad en agent gør, {fornavn}? Chat, egen assistent, planlagt opgave og agent. Forestil dig, at du har sat en agent til {opgave_1}. Hvor langt må den komme, før du vil se, hvad den har lavet? Her får du tre spørgsmål, der afgør, om opgaven egner sig, og tre ting, en agent altid skal have med.
 - Fallback: Husker du stigen fra Forstå, hvad en agent gør? Chat, egen assistent, planlagt opgave og agent. Forestil dig, at en agent har læst kundens klage og skrevet et svar. Må den også trykke på send? Her får du tre spørgsmål, der afgør, om en opgave egner sig til en agent, og tre ting, en agent altid skal have med.
 - Stillbillede: Stigen med de fire trin fra trin 4 i videoen i 6.1.
 

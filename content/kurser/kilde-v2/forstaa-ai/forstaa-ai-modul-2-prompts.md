@@ -131,7 +131,7 @@ Det var forskellen på et svar til hvem som helst og et svar til din modtager. L
 
   Opfølgninger er til at gøre et halvgodt svar færdigt. Bliv i samtalen, og ret svaret, som du ville rette en kollegas tekst.
 
-  Sig præcist, hvad der skal ændres, og tag én ting ad gangen:
+  Sig præcist, hvad der skal ændres:
 
   - **Længde.** "Skær teksten ned til fem linjer." "Uddyb andet afsnit med et eksempel."
   - **Tone.** "Skriv mere direkte." "Mindre undskyldende. Vi beklager én gang, ikke tre."
@@ -228,7 +228,7 @@ Nu lyder mailen mere som dig. Skriver en anden kunde i morgen, kan du genbruge m
 - Hints vises: Selv. Ingen hints. Hint 1–3 nedenfor bruges kun til bedømmelse og testsæt.
 - Opgave, egen opgave (med pladsholdere): Tag den prompt, du har arbejdet med i de to sidste lektioner, og tilføj det, du rettede i opfølgningerne. Gør den til en skabelon med felter, som en kollega kan udfylde og bruge til {opgave_1}. Fjern navne, priser og personoplysninger.
 - Opgave, egen opgave (fallback): Tag den prompt, du har arbejdet med i de to sidste lektioner, eller en prompt, du har brugt for nylig. Tilføj det, du rettede i opfølgningerne, og gør den til en skabelon med felter, som en kollega kan udfylde. Fjern navne, priser og personoplysninger.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Som Kim Lund vil du gemme den besked, der hjalp dig med at svare Bølgegrøn Kaffe. Gør prompten nedenfor til en skabelon, som alle hos Nordlys kan bruge, når en kunde klager over en forsinkelse, uden at få den gamle aftale med.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Som Kim Lund vil du gemme den besked, der hjalp dig med at svare Bølgegrøn Kaffe. Gør prompten nedenfor til en skabelon, som alle hos Nordlys kan bruge, når en kunde klager over en forsinkelse, uden at få navne, ordrenumre og den gamle leveringstid med.
 - Opgave, rollevariant salg: Brug denne opdigtede aftale til at øve dig. Gør prompten til en skabelon: "Skriv en opfølgning til Rasmus hos Fjordlys Møbler efter mødet i går. Vi aftalte 8 % rabat på returgebyret og nyt møde 14. november. Kort og venlig."
 - Opgave, rollevariant marketing: Besparelsen i dette eksempel er opdigtet. Gør prompten til en skabelon: "Skriv et LinkedIn-opslag om, at Bølgegrøn Kaffe har valgt Nordlys som lager. Nævn, at de sparer 12 % på fragten. Højst 80 ord, i vores tone."
 - Opgave, rollevariant økonomi: Forestil dig, at året er slut. Gør prompten til en skabelon: "Forklar Mette, hvorfor posten 'Omsætning lager' endte på 17,93 mio. kr. mod budget 17,5 mio. kr. i 2026. Højst 100 ord, uden fagsprog."

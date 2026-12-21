@@ -98,7 +98,7 @@ Modulet er én kæde, "Faktatjek": Brugeren finder fejlene i et svar i 3.1 og tj
 - Testeksempel, svag besvarelse: "Hvad koster fragten for 14 kolli?" efterfulgt af "Tak."
 
 ## Miwas afrunding
-Du bad om kilden og tjekkede selv et tal. Men læs resten af mailen: Har kunden fået et løfte med i købet? Næste gang står du med et færdigt udkast, der skal ud af huset, og så tjekker du det, før du sender.
+Du bad om kilden og tjekkede selv et tal. Men læs resten af svaret: Har AI lovet noget på dine vegne? Næste gang står du med et færdigt udkast, der skal ud af huset, og så tjekker du det, før du sender.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Intet om knapper. Modellerne finder mindre på end før, men vanerne gælder stadig.
