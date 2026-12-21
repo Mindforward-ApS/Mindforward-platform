@@ -246,7 +246,7 @@ Prompten er klar til brug igen. Men du skal stadig finde kontrakten, vejledninge
   4. id: ingen_persondata | beskrivelse: Har ingen kilder med personoplysninger, som opgaven ikke kræver. | skal: ja
 - Hint 1: Hvilke filer åbner du, hver gang du løser opgaven?
 - Hint 2: Skriv tre ting: et navn, der siger, hvad den er til, to eller tre filer, og to spørgsmål, som filerne kan svare på.
-- Hint 3 (eksempel på god løsning): "Navn: Klager fra erhvervskunder. Kilder: Standardkontrakt 3PL, FAQ kundeservice og Tone of voice Nordlys. Spørgsmål 1: Hvad siger kontrakten om returgebyr, og hvor står det? Spørgsmål 2: Hvordan skriver vi et svar på en klage i vores tone?"
+- Hint 3 (eksempel på god løsning): "Navn: Klagesager, kundeservice. Kilder: Standardkontrakt 3PL, FAQ kundeservice og Tone of voice Nordlys. Spørgsmål 1: Hvad siger kontrakten om returgebyr, og hvor står det? Spørgsmål 2: Hvordan skriver vi et svar på en klage i vores tone?"
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: som hint 3
 - Testeksempel, svag besvarelse: "En notesbog med alle mine filer. Spørgsmål: Hvad skal jeg gøre?"

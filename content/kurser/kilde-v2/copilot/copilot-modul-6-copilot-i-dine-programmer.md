@@ -463,7 +463,7 @@ Du har bedt om en formel i stedet for et tal og tjekket den selv. Marketing ligg
   - **Bed om de største afvigelser og beregningen bag.** "Hvilke tre poster afviger mest fra budget? Vis, hvordan du har regnet."
   - **Bed om en graf.** En graf viser mønsteret hurtigere end en tabel.
   - **Skeln mellem "hænger sammen med" og "skyldes".** Overtiden steg i 3. kvartal, og samme kvartal manglede der to pakkere. Det hænger sammen, og det kan tallene vise. Regnearket viser ikke, at det ene skyldes det andet. Den forklaring skal du selv kunne stå inde for.
-  - **Tjek ét tal selv.** Tag det tal, du vil bruge mest, før du viser noget til andre. Find rækken i regnearket, og regn efter, eller find formlen bag. Det lærte du i "Forstå og skriv formler i Excel".
+  - **Tjek ét tal selv.** Tag det tal, du vil bruge mest, eller det, der ville være dyrest at tage fejl af, før du viser noget til andre. Find rækken i regnearket, og regn efter, eller find formlen bag. Det lærte du i "Forstå og skriv formler i Excel".
 
   Spørger nogen til tallet på mødet, kan du vise regnestykket.
 - Video, titel: ingen

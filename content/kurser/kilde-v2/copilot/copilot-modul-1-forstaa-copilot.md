@@ -46,8 +46,8 @@ Quizzen til hver lektion ligger i `kilde-v2/quiz/copilot-modul-1.json`.
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Velkommen, {fornavn}. I eksemplerne følger du Kim Lund, kunde- og salgskoordinator hos Nordlys Logistik. Det er mandag morgen, og øverst i indbakken ligger en klage fra Bølgegrøn Kaffe over en forsinket levering. Kim fik hjælp til det sidste svar i Copilot. Men hvor ligger den chat? Først viser jeg dig rundt, så finder du selv tingene i din egen Copilot. Det tager cirka seks minutter.
-- Fallback: Velkommen. I eksemplerne følger du Kim Lund, kunde- og salgskoordinator hos Nordlys Logistik. Det er mandag morgen, og øverst i indbakken ligger en klage fra Bølgegrøn Kaffe over en forsinket levering. Kim fik hjælp til det sidste svar i Copilot. Men hvor ligger den chat? Først viser jeg dig rundt, så finder du selv tingene i din egen Copilot. Det tager cirka seks minutter.
+- Med kontekst: Velkommen, {fornavn}. I eksemplerne følger du Kim Lund, kunde- og salgskoordinator hos Nordlys Logistik. Det er mandag morgen, og øverst i indbakken ligger en klage fra Bølgegrøn Kaffe over forsinkede leveringer. Kim fik hjælp til det sidste svar i Copilot. Men hvor ligger den chat? Først viser jeg dig rundt, så finder du selv tingene i din egen Copilot. Det tager cirka seks minutter.
+- Fallback: Velkommen. I eksemplerne følger du Kim Lund, kunde- og salgskoordinator hos Nordlys Logistik. Det er mandag morgen, og øverst i indbakken ligger en klage fra Bølgegrøn Kaffe over forsinkede leveringer. Kim fik hjælp til det sidste svar i Copilot. Men hvor ligger den chat? Først viser jeg dig rundt, så finder du selv tingene i din egen Copilot. Det tager cirka seks minutter.
 
 ## SE
 - Type: video
@@ -628,7 +628,7 @@ Arbejdskonto, mærket og jeres politik. Så ved du, hvad du må give Copilot. In
   - **Svagt:** "Hvad er det her?" Så får du måske at vide, at billedet viser en tavle.
   - **Godt:** "Det er tavlen fra vores driftsmøde. Skriv beslutningerne som en liste med, hvem der har ansvaret. Sæt et spørgsmålstegn ved det, du ikke kan læse." Så får du et udkast til en liste, du kan tjekke.
 
-  Læg billedet ved siden af svaret. Er det et ettal eller et syvtal? I en pæn, maskinskrevet liste kan du ikke se, hvor svær håndskriften var at tyde. Tjek både navne og tal, før du deler listen.
+  Læg billedet ved siden af svaret. Er det et ettal eller et syvtal? Håndskrift og små tal er det, Copilot oftest læser forkert. Trykt tekst går som regel godt. I en pæn, maskinskrevet liste kan du ikke se, hvor svær håndskriften var at tyde. Tjek både navne og tal, før du deler listen.
 
   **Hold det her ude af billedet**
 

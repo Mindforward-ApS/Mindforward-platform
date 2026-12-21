@@ -316,7 +316,7 @@ Start fra skabelonen, og tjek logo, farver og skrift bagefter. Så ligner præse
   **Godt og dårligt**
 
   - **Gode til** ikoner, illustrationer og stemningsbilleder.
-  - **Dårlige til** alt, der skal vise noget, der faktisk er sket. Et AI-billede af jeres lager er ikke jeres lager. Brug et rigtigt foto, som I må vise.
+  - **Dårlige til** alt, der skal vise noget, der faktisk er sket. Et AI-billede af jeres nye terminal er ikke jeres terminal. Brug et rigtigt foto, som I må vise.
 
   **Lad personer, logoer og navngivne kunstnere være.** Hent logoet fra skabelonen. Selv en lille fejl i bogstaverne er tydelig for dem, der kender det. Reglerne om ophavsret, genkendelige personer og mærkning lærte du i Brug AI-billeder uden at bryde ophavsretten.
 - Video, titel: ingen
@@ -388,7 +388,7 @@ Motiv, stil og format, og ingen personer eller logoer. Nu kan du lave både slid
 
   - **Formål.** Hvad skal modtageren gøre bagefter? "Booke en rundvisning."
   - **Modtager.** Hvem ser det, og hvor? "Indkøbere i mellemstore webshops, på et møde."
-  - **Budskab.** Den ene ting, de skal huske. "Vi har plads til jeres varer hele året."
+  - **Budskab.** Den ene ting, de skal huske. "Vi har plads til jeres varer hele året." Det er den del, der oftest mangler.
   - **Format.** Antal slides eller billedets format, og hvor det skal bruges.
   - **Udtryk.** Tre ord, der beskriver stilen. Fx rolig, præcis og nordisk.
 
@@ -456,7 +456,7 @@ Du har beskrevet stilen med tre ord. Måske har I allerede en præsentation, der
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): En reference er et eksempel, du viser Copilot. Det kan være en præsentation, hvor du særligt godt kan lide måden, I fortæller om lageret på.
+- Tekst eller opsummering (maks. 300 ord): En reference er et eksempel, du viser Copilot. En stil er lettere at vise end at forklare, og et eksempel siger mere end tre tillægsord. Det kan være en præsentation, hvor du særligt godt kan lide måden, I fortæller om lageret på.
 
   Måske begynder den med et spørgsmål fra en kunde. Den åbning vil du gerne bruge igen. Priserne skal du derimod have fra det nye notat.
 
