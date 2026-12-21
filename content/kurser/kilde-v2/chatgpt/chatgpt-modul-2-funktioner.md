@@ -127,7 +127,7 @@ Hurtigt til det enkle, grundigt til det svære. Når kunden skriver igen, skal d
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): Et projekt er en mappe til én opgave eller ét emne, med egne filer, egne instruktioner og egne samtaler. Til en enkelt mail kan du nøjes med en chat. Kim svarer på klager fra Bølgegrøn Kaffe hver uge, og dér er det rart at kunne finde både filerne og det svar, I arbejdede på sidst. Det er et projekt.
+- Tekst eller opsummering (maks. 300 ord): Et projekt er en mappe til én opgave eller ét emne, med egne filer, egne instruktioner og egne samtaler. Til en enkelt mail kan du nøjes med en chat. Kim skriver med Bølgegrøn Kaffe hver uge, og dér er det rart at kunne finde både filerne og det svar, I arbejdede på sidst. Det er et projekt.
 
   Du opretter et projekt med plusset ved Projekter i sidemenuen. Tre ting gælder kun inde i projektet:
 

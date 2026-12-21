@@ -106,7 +106,7 @@ Peter har fået det, han bad om, og du ved, hvad der følger med et link. Men p�
 
   Når du deler et projekt, kan kollegerne bruge de samme filer og de samme instruktioner som dig.
 
-  Det er praktisk, når I skiftes til at tage telefonen i kundeservice. Når Kim, Peter og Mette alle svarer Bølgegrøn Kaffe, slår de op i de samme retningslinjer. Er projektet kun dit eget, så lad det være.
+  Det er praktisk, når I skiftes til at tage telefonen i kundeservice. Når Kim og Peter begge svarer Bølgegrøn Kaffe, slår de op i de samme retningslinjer. Er projektet kun dit eget, så lad det være.
 
   Du deler med knappen Del og inviterer med mail, en gruppe eller et link. Der er to slags adgang:
 
@@ -220,7 +220,7 @@ Projektet er delt, og Peter har de samme filer som dig. Med det er kæden om pro
 - Testeksempel, svag besvarelse: "Her er den skill, jeg talte om. Prøv den."
 
 ## Miwas afrunding
-Kollegerne ved nu, hvad skillen kan, og hvad den ikke kan. Peter har prøvet den. "Den forklarer næsten hele lagerets arbejdsgang," siger han. "Kunden ville bare vide, hvorfor pakken kom for sent." I næste modul gør du din skill bedre med rigtige opgaver.
+Kollegerne ved nu, hvad skillen kan, og hvad den ikke kan. Peter har prøvet den. "Svaret er godt," siger han. "Men det siger ikke, hvornår kunden hører fra os." I næste modul gør du din skill bedre med rigtige opgaver.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Hvor man deler en skill, navnene i menuen, og om biblioteket hedder det samme. De tre linjer forælder ikke.
