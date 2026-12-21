@@ -87,10 +87,11 @@ export function levelGate(level: number, metas: readonly ExamMeta[], done: reado
 }
 
 /** KURSER_KUN_INTRO (Marco 2026-12-16): only module 1 of each course is open; every other module is closed, also on
- *  level 1. Without it the level rules apply (levelGate). */
+ *  level 1. Without it only KURSER_AABNE_NIVEAUER can close a level; passing an exam is not needed (2026-12-21). */
 export function moduleGate(nr: number, level: number, metas: readonly ExamMeta[], done: readonly string[], maxOpen: number, introOnly = false): { kind: "closed" } | { kind: "exam"; exam: ExamMeta } | null {
   if (introOnly && nr !== 1) return { kind: "closed" };
-  return levelGate(level, metas, done, maxOpen);
+  // Marco 2026-12-21: no module is locked behind an exam any more; only the open-levels setting can close a level.
+  return level > maxOpen ? { kind: "closed" } : null;
 }
 
 /** The open levels as exams see them: with KURSER_KUN_INTRO every exam not passed yet is closed. */
