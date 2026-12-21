@@ -48,8 +48,8 @@ Quizzen til hver lektion ligger i `kilde-v2/quiz/chatgpt-modul-1.json`.
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Hej {fornavn}. Jeg hedder Miwa, og jeg er med hele vejen. Først tre korte spørgsmål, så øvelserne kommer til at handle om dit arbejde som {rolle}. Bagefter viser jeg dig rundt i ChatGPT.
-- Fallback: Hej. Jeg hedder Miwa, og jeg er med hele vejen. Først tre korte spørgsmål, så øvelserne kommer til at handle om dit eget arbejde. Bagefter viser jeg dig rundt i ChatGPT.
+- Med kontekst: Hej {fornavn}. Jeg er med hele vejen. Først tre korte spørgsmål, så øvelserne kommer til at handle om dit arbejde som {rolle}. Bagefter viser jeg dig rundt i ChatGPT.
+- Fallback: Hej. Jeg er med hele vejen. Først tre korte spørgsmål, så øvelserne kommer til at handle om dit eget arbejde. Bagefter viser jeg dig rundt i ChatGPT.
 
 ## Kontekstindsamling (kun denne lektion)
 Miwa stiller spørgsmålene ét ad gangen i chatten. Rolle, niveau, mål og tid kommer fra onboardingen og spørges ikke igen.

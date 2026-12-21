@@ -44,8 +44,8 @@ Quizzen til hver lektion ligger i `kilde-v2/quiz/copilot-modul-1.json`.
 - Opdateret: 15. december 2026
 
 ## Miwas indledning
-- Med kontekst: Hej {fornavn}. Jeg hedder Miwa, og jeg følger dig gennem Copilot. Først viser jeg dig rundt, så finder du selv tingene. Det tager cirka seks minutter.
-- Fallback: Hej. Jeg hedder Miwa, og jeg følger dig gennem Copilot. Først viser jeg dig rundt, så finder du selv tingene. Det tager cirka seks minutter.
+- Med kontekst: Hej {fornavn}. Jeg følger dig gennem Copilot. Først viser jeg dig rundt, så finder du selv tingene. Det tager cirka seks minutter.
+- Fallback: Hej. Jeg følger dig gennem Copilot. Først viser jeg dig rundt, så finder du selv tingene. Det tager cirka seks minutter.
 
 ## SE
 - Type: video

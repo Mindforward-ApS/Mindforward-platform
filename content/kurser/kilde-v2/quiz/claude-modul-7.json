@@ -128,6 +128,38 @@
         "correctIndex": 2,
         "explanation": "Filen ligger i mappen, og alle med adgang til mappen kan læse den. Hemmeligheder og persondata hører ikke hjemme der."
       }
+    ],
+    "claude-7-5": [
+      {
+        "question": "Hvorfor giver du Claude Code et tjek?",
+        "options": [
+          "Så den selv kan opdage og rette fejl",
+          "Så den arbejder hurtigere",
+          "Fordi det er et krav i appen"
+        ],
+        "correctIndex": 0,
+        "explanation": "Et fast tjek kan fange en fejl, inden du selv åbner filerne."
+      },
+      {
+        "question": "Hvilket tjek kan du bede om uden at kunne kode?",
+        "options": [
+          "\"Skriv pænere kode.\"",
+          "\"Brug et andet programmeringssprog.\"",
+          "\"Der var 40 filer før. Der skal være 40 bagefter.\""
+        ],
+        "correctIndex": 2,
+        "explanation": "Du kan tælle filerne uden at læse koden."
+      },
+      {
+        "question": "Hvad skal værktøjet gøre, når det ikke kan læse en faktura?",
+        "options": [
+          "Gætte på det mest sandsynlige",
+          "Lade filen være og skrive den på en liste",
+          "Slette filen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Et gæt kan ligne et rigtigt svar og giver fejl, du ikke ser. En liste kan du selv se efter."
+      }
     ]
   }
 }

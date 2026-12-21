@@ -192,6 +192,38 @@
         "correctIndex": 2,
         "explanation": "En prototype viser idéen. Den skal bygges rigtigt, før kunder kan bruge den."
       }
+    ],
+    "claude-3-7": [
+      {
+        "question": "Hvorfor virker en reference bedre end en beskrivelse?",
+        "options": [
+          "Fordi en stil er lettere at vise end at forklare",
+          "Fordi Claude ikke forstår ord",
+          "Fordi det går hurtigere at vedhæfte end at skrive"
+        ],
+        "correctIndex": 0,
+        "explanation": "Et par ord om stilen hjælper. Et eksempel hjælper mere."
+      },
+      {
+        "question": "Hvilke to ting siger du sammen med referencen?",
+        "options": [
+          "Hvem der har lavet den, og hvornår",
+          "Hvad der skal beholdes, og hvad der skal skiftes ud",
+          "Hvor stor filen er, og hvilket format den har"
+        ],
+        "correctIndex": 1,
+        "explanation": "Når du siger, hvad der skal gå igen, er der mindre risiko for, at gammel tekst og gamle priser følger med."
+      },
+      {
+        "question": "Hvad bruger du ikke som reference?",
+        "options": [
+          "Jeres egen gamle one-pager",
+          "Jeres egen præsentation",
+          "En konkurrents brochure"
+        ],
+        "correctIndex": 2,
+        "explanation": "Vælg en reference, I selv har lavet og må bruge."
+      }
     ]
   }
 }
