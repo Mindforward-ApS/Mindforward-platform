@@ -128,6 +128,70 @@
         "correctIndex": 2,
         "explanation": "The rules about copyright, recognizable people and labeling apply to all tools, so they are in Understand AI."
       }
+    ],
+    "copilot-3-5": [
+      {
+        "question": "Which five parts does a good request have?",
+        "options": [
+          "Purpose, audience, message, format and look",
+          "Color, font, logo, image and size",
+          "Title, text, image, price and date"
+        ],
+        "correctIndex": 0,
+        "explanation": "Colors and fonts come from your template. The request says what it will be used for and who will see it."
+      },
+      {
+        "question": "Which part is most often missing?",
+        "options": [
+          "The format",
+          "The message",
+          "The look"
+        ],
+        "correctIndex": 1,
+        "explanation": "Without one message, the presentation tries to say everything."
+      },
+      {
+        "question": "Why are three words about the look better than \"nice\"?",
+        "options": [
+          "Because it is shorter",
+          "They are not",
+          "Because Copilot can work from them"
+        ],
+        "correctIndex": 2,
+        "explanation": "\"Nice\" can mean anything. Three well-chosen words give a starting point."
+      }
+    ],
+    "copilot-3-6": [
+      {
+        "question": "Why does a reference work better than a description?",
+        "options": [
+          "Because a style is easier to show than to explain",
+          "Because Copilot does not understand words",
+          "Because it is faster"
+        ],
+        "correctIndex": 0,
+        "explanation": "An example says more than three adjectives."
+      },
+      {
+        "question": "Which two things do you say along with the reference?",
+        "options": [
+          "Who made it, and when",
+          "What should be kept, and what should be replaced",
+          "How big the file is"
+        ],
+        "correctIndex": 1,
+        "explanation": "Otherwise, you risk getting both the old numbers and the old text."
+      },
+      {
+        "question": "What do you not use as a reference?",
+        "options": [
+          "Your own presentation",
+          "Your own memo",
+          "A competitor's presentation"
+        ],
+        "correctIndex": 2,
+        "explanation": "Use an example your company made itself and is allowed to use."
+      }
     ]
   }
 }

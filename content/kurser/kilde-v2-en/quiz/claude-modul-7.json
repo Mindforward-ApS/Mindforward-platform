@@ -128,6 +128,38 @@
         "correctIndex": 2,
         "explanation": "The file is in the folder, and everyone with access to the folder can read it. Secrets and personal data do not belong there."
       }
+    ],
+    "claude-7-5": [
+      {
+        "question": "Why do you give Claude Code a check?",
+        "options": [
+          "So mistakes are caught before you open the files yourself",
+          "So it works faster",
+          "Because the app requires it"
+        ],
+        "correctIndex": 0,
+        "explanation": "A fixed check can catch a mistake before you open the files yourself."
+      },
+      {
+        "question": "Which check can you ask for without knowing how to code?",
+        "options": [
+          "\"Write nicer code.\"",
+          "\"Use a different programming language.\"",
+          "\"There were 40 files before. There must be 40 afterward.\""
+        ],
+        "correctIndex": 2,
+        "explanation": "You can count the files without reading the code."
+      },
+      {
+        "question": "What should the tool do when it can't read an invoice?",
+        "options": [
+          "Guess the most likely answer",
+          "Leave the file alone and write it on a list",
+          "Delete the file"
+        ],
+        "correctIndex": 1,
+        "explanation": "A guess can look like a real answer and cause mistakes you don't see. You can check a list yourself."
+      }
     ]
   }
 }

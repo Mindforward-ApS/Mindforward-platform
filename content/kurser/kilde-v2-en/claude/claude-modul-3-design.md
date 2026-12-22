@@ -12,6 +12,7 @@ Written from `lektionsskabelon.md` (with the KLIK SELV section from December 13)
 | 3.4 Build your design system | Operation + writing | Video → Click-through → Text box → Quiz | Vist | Design system | 10 min. |
 | 3.5 Use your brand identity | Operation | Text → Click-through → Quiz | Støttet | Design system | 6 min. |
 | 3.6 Make a clickable prototype | Oversight | Video → Click-through → Quiz | Vist | ingen | 7 min. |
+| 3.7 Show Claude what you mean | Phrasing | Video → Text box → Quiz | Vist | Design | 9 min. |
 
 Note:
 
@@ -38,25 +39,25 @@ Note:
 - Kæde: Design
 
 ## Miwas indledning
-- Med kontekst: Now Claude will draw for you, {fornavn}. You'll see how an order becomes a draft, and then you'll order a design yourself that you can use as {rolle}.
-- Fallback: Now Claude will draw for you. You'll see how an order becomes a draft, and then you'll order a design yourself that you can use in your work.
+- Med kontekst: Now Claude will draw for you, {fornavn}. Imagine a new customer opens your page on their phone after your first meeting. What needs to be so clear that it sticks when the phone goes back in their pocket? You'll see how an order becomes a draft, and then you'll order a design yourself that you can use as {rolle}.
+- Fallback: Now Claude will draw for you. Imagine a new customer opens your page on their phone after your first meeting. What needs to be so clear that it sticks when the phone goes back in their pocket? You'll see how an order becomes a draft, and then you'll order a design yourself that you can use in your work.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): You describe a design, and Claude builds a draft that you can edit. The draft sits on a canvas next to the chat.
+- Tekst eller opsummering (maks. 300 ord): Give Claude a description of what you need. Then Claude builds a first draft that you can edit. The draft sits on a canvas next to the chat.
 
   Use it for a poster, a flyer, a one-pager or a screen for an app. If you only need text, you don't need a design.
 
   You start in **Design** in the sidebar and choose **Design** under "Create". You can also just write the order in a regular chat.
 
-  A good order says four things:
+  Think about what a designer would ask you before starting the work. A good order says four things:
 
   - **What is it?** A one-pager in A4, a poster, a screen.
   - **Who will see it?** New customers, coworkers in the warehouse, the board.
   - **What should it say?** A headline, the most important facts and a contact person.
   - **Where will it be used?** In print, in an email or on screen.
 
-  Ask for two directions to choose from. It is easier to say what you like when you can compare.
+  Ask for two directions to choose from. Often it's only when you see them side by side that you can say what works.
 
   Everything you make is saved afterward under **Artifacts** in **Your library**.
 - Video, titel: From order to first draft
@@ -85,27 +86,27 @@ Note:
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): Think of something you need to show or share in your work with {opgave_1}: a one-pager, a poster or a screen. Write the order to Claude, and ask for two directions. Don't write names of customers or coworkers, and no confidential numbers.
-- Opgave, egen opgave (fallback): Think of something you need to show or share in your work: a one-pager, a poster or a screen. Write the order to Claude, and ask for two directions. Don't write names of customers or coworkers, and no confidential numbers.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys wants to show new customers like Bølgegrøn Kaffe what the warehouse can do. Write the order for a one-pager about the Nordlys warehouse. The facts are in Sales presentation 2026.
-- Opgave, rollevariant salg: Write the order for a one-pager you can send after the first meeting with a new customer. It should show your three strongest selling points and the next step.
-- Opgave, rollevariant marketing: Write the order for a poster for a trade show booth. It must be readable from three meters away.
-- Opgave, rollevariant økonomi: Write the order for a page that shows the quarter's three most important numbers for the management meeting. Use numbers that are not confidential, or made-up numbers.
+- Opgave, egen opgave (med pladsholdere): Order a design you can use for {opgave_1}: a one-pager, a poster or a screen. Include all four parts of the order, and ask for two directions. Don't write names of customers or coworkers, and no confidential numbers.
+- Opgave, egen opgave (fallback): Write an order for a design you could use in your work: a one-pager, a poster or a screen. Include all four parts: what it is, who will see it, what it should say and where it will be used. Ask for two directions. Don't write names of customers or coworkers, and no confidential numbers.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys would like to attract more customers like Bølgegrøn Kaffe. Write an order for a one-pager about the warehouse for new customers. Include all four parts. The facts are in Sales presentation 2026.
+- Opgave, rollevariant salg: Order a one-pager that can go with a quote to a new customer. It should show your three strongest selling points and the next step. Include all four parts.
+- Opgave, rollevariant marketing: Write the order for a poster for a trade show booth. It must be readable from three meters away. Include all four parts.
+- Opgave, rollevariant økonomi: Write the order for a page for management that shows the quarter's three most important numbers. Include all four parts. Use numbers that are not confidential, or made-up numbers.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Sales presentation 2026 is ready as a file in the case.
 - Kriterier:
   1. id: hvad | beskrivelse: Says what the design is, for example a one-pager, a poster or a screen.
   2. id: hvem | beskrivelse: Says who will see it.
   3. id: indhold | beskrivelse: Says what it should contain, with at least two specific parts.
   4. id: brug | beskrivelse: Says where or how it will be used, for example in print, in an email or on screen.
-- Hint 1: Imagine you are giving the task to a graphic designer. What would she ask about?
-- Hint 2: Maybe you are missing who will see it, or where it will be used. A one-pager for an email looks different from a poster on a wall.
+- Hint 1: Imagine you are giving the task to a designer. What would she ask about before starting the work?
+- Hint 2: Write one sentence for each of the four parts. Are you missing who will see it, or where it will be used? A one-pager for an email looks different from a poster on a wall.
 - Hint 3 (eksempel på god løsning): "Create a one-pager in A4 for new online store customers about the Nordlys warehouse. It should show 6,500 m² of warehouse space, cold storage at 2–8°C, and same-day shipping for orders placed before 2:00 p.m. At the bottom: Kim Lund as the dedicated contact person. It will be sent as a PDF after the first meeting. Calm, light style. Show me two directions."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
-- Testeksempel, svag besvarelse: "Make a nice flyer about our company."
+- Testeksempel, svag besvarelse: "Make a nice flyer about our warehouse."
 
 ## Miwas afrunding
-Four things in the order and two directions to choose from. Next time you edit your own draft.
+You've described what the customer should get out of the page, and you got two directions to choose from. But the headline is too long. Next time you edit your own draft.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The Design item in the sidebar and the list under "Create". Whether Claude shows two directions on its own.
@@ -129,30 +130,38 @@ Four things in the order and two directions to choose from. Next time you edit y
 - Kæde: Design
 
 ## Miwas indledning
-- Med kontekst: Do you remember Make your first design, {fornavn}? Last time you chose a draft. Now you edit it without having to explain everything from the start.
-- Fallback: Do you remember Make your first design? Last time you chose a draft. Now you edit it without having to explain everything from the start.
+- Med kontekst: Do you remember Make your first design, {fornavn}? Last time you chose a draft. Give yourself three seconds to look at it, and then close your eyes. What did you notice first? Now you edit it without having to explain everything from the start.
+- Fallback: Do you remember Make your first design? Last time you chose a draft. Give yourself three seconds to look at it, and then close your eyes. What did you notice first? Now you edit it without having to explain everything from the start.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): You can edit a design in three ways: write in the chat, put a comment on a specific spot, or edit it yourself directly on the canvas.
+- Tekst eller opsummering (maks. 300 ord): Do you remember the logo but not what the page is about? Then you have a good reason to edit it.
 
-  You fix small things yourself. You ask Claude for bigger things. That keeps it fast, and you don't have to describe a comma.
+  Look at Kim's one-pager about the warehouse, and ask five questions in this order:
+
+  - **Can I see the message in three seconds?**
+  - **Is there too much on the page?**
+  - **Do I see the most important thing first?**
+  - **Is there space around things?**
+  - **Does it look like us?**
+
+  You can edit in three ways: edit it yourself directly on the canvas, put a comment on a specific spot, or write in the chat. Choose the shortest route. You fix small things yourself. You ask Claude for bigger things.
 
   - **Edit it yourself on the canvas:** a word in the headline, a number, a typo. Click and type.
-  - **Add a comment:** when something specific needs to change, for example "move the image to the top right". The comment sits on the spot, so Claude knows what you mean.
-  - **Write in the chat:** when it applies to the whole design, for example "make the colors lighter" or "shorter text everywhere".
+  - **Add a comment:** when one specific element needs to change, for example "move the image to the top right". The comment sits on the spot, so Claude knows what you mean.
+  - **Write in the chat:** when it applies to the design as a whole, for example "make the colors lighter" or "shorter text everywhere".
 
   Two rules make your edits better:
 
-  - **Point to the spot.** "The image at the top" is better than "the image". A comment on the spot is best.
-  - **One change at a time.** If you ask for five things at once, it is hard to see what went wrong if something does.
+  - **Point to the spot, and say what's wrong.** "It looks messy" gives Claude nothing to go on. "The image at the top takes up too much space. Make it smaller" gives it a place to start. A comment on the spot is best.
+  - **One change at a time.** Then you can see which change helped, and what went wrong if something does.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
 
 ## KLIK SELV
 - Skærme: Kim's one-pager from Make your first design on the canvas, the comment box on the image, the chat next to it.
-- Miwas indledning: The headline needs to be shorter, and the image is in the wrong place. Fix it.
+- Miwas indledning: The headline is too long, and the image is in the wrong place. Fix Kim's draft in the three ways.
 - Hjælp: hint efter 2 fejlklik, ingen markering
 - Trin:
   1. instruktion: The headline is too long. Fix it yourself. Start by clicking it. | mål: The headline on the canvas | kvittering: Now you can type directly in it. | fejlklik: The message box: Then you have to describe the change. You can fix one word faster yourself. | hint: It is a small thing, so you fix it on the design itself.
@@ -160,10 +169,10 @@ Four things in the order and two directions to choose from. Next time you edit y
   3. instruktion: The image needs to move to the top right. Put a comment on the image. | mål: The image → Comment | kvittering: The comment sits on the image, so Claude knows what you mean. | fejlklik: The logo: The comment needs to be on the thing that should change. | hint: The comment needs to be where the change should happen.
   4. instruktion: The colors need to be lighter in the whole design. Choose the message you send in the chat. | mål: "Make the background and the boxes lighter in the whole design. Keep the logo's colors." | kvittering: It applies to the whole design, so it belongs in the chat. | fejlklik: "Make it look nicer": Claude can't know what you mean. | hint: Choose the message that says exactly what should change and what should stay.
   5. instruktion: Check the result, and keep the changes. | mål: Keep | kvittering: The changes are saved in the design. | fejlklik: Undo: Then the changes disappear. | hint: You are happy with them, so you want to keep them.
-- Miwas afrunding: Three changes in three ways. You fix the small things yourself and ask for the big ones.
+- Miwas afrunding: You fixed the headline yourself, put a comment on the image and used the chat for the colors in the whole design. You fix the small things yourself and ask for the big ones.
 
 ## Miwas afrunding
-You point to the spot and change one thing at a time. Next time you make a presentation, and you'll do it without help.
+Look again for three seconds. Now it's the message you remember. You point to the spot and change one thing at a time. Next time you make a presentation, and you'll do it without help.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): What can be edited directly on the canvas, how comments are added, and what the button to keep a change is called. Step 5 was written without a known button name: TJEK.
@@ -187,14 +196,14 @@ You point to the spot and change one thing at a time. Next time you make a prese
 - Kæde: Design
 
 ## Miwas indledning
-- Med kontekst: Do you remember Edit the design directly, {fornavn}? You made a draft and edited it. Now you make a presentation, and this time you do it on your own.
-- Fallback: Do you remember Edit the design directly? You made a draft and edited it. Now you make a presentation, and this time you do it on your own.
+- Med kontekst: Do you remember Edit the design directly, {fornavn}? You made a draft and edited it. Now you make a presentation, and this time you do it on your own. Think about one thing along the way: If your audience only reads the headlines on your slides, what will they learn?
+- Fallback: Do you remember Edit the design directly? You made a draft and edited it. Now you make a presentation, and this time you do it on your own. Think about one thing along the way: If your audience only reads the headlines on your slides, what will they learn?
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Claude can build a presentation that you can edit and download as PowerPoint or PDF. In the app, presentations are called **Slides**.
+- Tekst eller opsummering (maks. 300 ord): Claude can make a draft of a presentation that you can edit and download as PowerPoint or PDF. In the app, presentations are called **Slides**.
 
-  Use it for the first draft, when you have the content but not the slides. A memo, meeting minutes or a report can become five slides in a minute.
+  Use it when you have the content but not the slides. A memo, meeting minutes or a report can become five slides in a minute.
 
   Tell Claude four things:
 
@@ -203,9 +212,16 @@ You point to the spot and change one thing at a time. Next time you make a prese
   - **Source:** which file is it based on? Attach it.
   - **Ending:** what should it end with? A decision, a next step or a task for someone.
 
+  Two techniques make the presentation easier to follow:
+
+  - **Put the message in the headline.** "Warehouse space costs DKK 32 per pallet per week" answers a question. "Prices" leaves it open.
+  - **If you're unsure about the order, ask for an outline first.** One line per slide. It's easier to move a line than five slides.
+
+  Finally, read only the headlines, from the first to the last. Can you follow the story all the way through?
+
   You edit it the way you learned in Edit the design directly: the small things yourself, the big things in the chat.
 
-  Check numbers and names against the source before you show it. Claude can round a number, swap two numbers or misspell a name. How to check is in the Understand AI lesson "Check the work before you send it".
+  Check numbers and names against the source before you show it. Claude can round a number, swap two numbers or misspell a name, and a wrong price looks just as convincing as the right one. How to check is in the Understand AI lesson "Check the work before you send it".
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -236,7 +252,7 @@ You point to the spot and change one thing at a time. Next time you make a prese
   2. id: laengde | beskrivelse: Says how many slides it should have.
   3. id: kilde | beskrivelse: Says which file or material it is based on.
   4. id: slutning | beskrivelse: Says what the presentation should end with, for example a decision or a next step.
-- Hint 1: Who is in the room, and what should they do when you are done?
+- Hint 1: Who is in the room, and what do you want them to do when you are done?
 - Hint 2: Check that the order has an audience, the number of slides, a source and an ending.
 - Hint 3 (eksempel på god løsning): "Make six slides for the sales team based on the attached email and the minutes from the operations meeting. Topic: the delays for a coffee customer. Slide 1: what happened. Slides 2–4: the cause and what we have done. Slide 5: what we tell customers who ask. End with a slide about who will call the customer and when."
 - Facit (kun lette typer): ikke relevant
@@ -244,10 +260,10 @@ You point to the spot and change one thing at a time. Next time you make a prese
 - Testeksempel, svag besvarelse: "Make some slides about our deliveries."
 
 ## Miwas afrunding
-You have made a design, edited it and built a presentation all on your own. Next time Claude will learn what your materials look like.
+You have made a design, edited it and built a presentation all on your own. But how many different shades of blue are hiding in your slides? Next time Claude will learn what your materials look like.
 
 ## Noter til vedligehold
-- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The name Slides (Dias in the Danish app), which formats you can download, and whether presentations open on the canvas or as a separate page.
+- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The name Slides (Dias in the Danish app), which formats you can download, and whether presentations open on the canvas or as a separate page. The price in the text (warehouse space DKK 32 per pallet per week) comes from `prisliste-2026.csv` and must follow the file.
 - Kilde til fakta: `specifikationer/claude.md` 3.3 and the module's facts section (Claude Slides); UI check December 14, 2026 (Dias under "Create"); the Nordlys file `moedereferat-driftsmoede-uge-40.md` (6 temps from week 46).
 
 ---
@@ -268,21 +284,21 @@ You have made a design, edited it and built a presentation all on your own. Next
 - Kæde: Design system
 
 ## Miwas indledning
-- Med kontekst: Until now you have fixed colors and fonts afterward, {fornavn}. Now Claude learns what your materials look like, so they look like you from the start.
-- Fallback: Until now you have fixed colors and fonts afterward. Now Claude learns what your materials look like, so they look like you from the start.
+- Med kontekst: How many different shades of blue do you think are hiding in your presentations, {fornavn}? Until now you have fixed colors and fonts afterward. Now Claude learns what your materials look like, so they look like you from the start.
+- Fallback: How many different shades of blue do you think are hiding in your presentations? Until now you have fixed colors and fonts afterward. Now Claude learns what your materials look like, so they look like you from the start.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): A design system is your brand identity collected in one place, so Claude can use it. Your brand identity is your logo, colors and fonts.
 
-  It makes everything you create look like you, without you having to explain it every time. If you have only made a single design, you don't need a system.
+  Then everything you create looks like you, without you having to explain it every time. A coworker can make a new one-pager with the same colors and fonts as yours. If you have only made a single design, you don't need a system.
 
   Here is how you build it:
 
-  - **Collect the material.** Your logo, color codes, fonts and a few things you are happy with, for example a slide deck or a brochure.
+  - **Collect the material.** Your logo, color codes, fonts and a few things you are happy with, for example a slide deck or a brochure. Use the originals: the logo file itself and the exact color codes. "Our blue" can mean several things.
   - **Start a new design system.** Under **Design** in the sidebar, choose **Design system**. You can also use the + button › **Design system** › **New design system**, or ask for it in a chat.
   - **Attach the material, and ask Claude to build the system.**
-  - **Check it.** Do the color codes match your own? Is the logo the latest version?
+  - **Check it.** Do the color codes match your own? Is the logo the latest version? Try the system on one design before everyone uses it. Then you catch the wrong blue before it ends up in everything you make.
 
   Let someone who knows your brand identity do it, for example marketing. On a work account it is done once for everyone, and an admin can lock a team to one approved system.
 - Video, titel: From logo and colors to a design system
@@ -313,26 +329,27 @@ You have made a design, edited it and built a presentation all on your own. Next
 
 ## PRØV
 - Type: fri opgave
-- Opgave, egen opgave (med pladsholdere): What would you give Claude if you were to build your own design system? Write the list, and write who at your company should build it. You are {rolle}; maybe it is you, maybe it is someone else. Don't write names, only roles.
-- Opgave, egen opgave (fallback): What would you give Claude if you were to build your own design system? Write the list, and write who at your company should build it. Don't write names, only roles.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe has asked whether Nordlys can make materials with both logos. First, Nordlys' own design system needs to be in place. Write the list of what Nordlys should give Claude, and who should build it.
-- Opgave, rollevariant salg: Write the list of what you need to give Claude so that quotes and sales presentations look like you. Write who should build the system.
-- Opgave, rollevariant marketing: Write the list of what you need to give Claude so that posts, ads and newsletters look like you. Write who should build the system.
-- Opgave, rollevariant økonomi: Write the list of what you need to give Claude so that reports and charts for management look like you. Write who should build the system.
+- Opgave, egen opgave (med pladsholdere): Write a list of what you would give Claude to build your design system. Also write who at your company should build and approve it, and what you would test it on. You are {rolle}; maybe it is you, maybe it is someone else. Don't write names, only roles.
+- Opgave, egen opgave (fallback): Write a list of what you would give Claude to build your design system. Also write who at your company should build and approve it, and what you would test it on. Don't write names, only roles.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Bølgegrøn Kaffe has asked whether Nordlys can make materials with both logos. First, Nordlys' own design system needs to be in place. What does Freja need to get hold of? Make a list of the files, suggest who should build and approve the system, and choose what you'll test it on.
+- Opgave, rollevariant salg: Imagine the system will be used for quotes and sales presentations. Which files will you choose, who should build and approve the system, and what will you test it on first?
+- Opgave, rollevariant marketing: You need to build a design system so that posts, ads and newsletters look like you. Choose the sources, write who should approve it, and choose a task to test it on.
+- Opgave, rollevariant økonomi: Choose materials for a shared design system for reports and charts for management. Who should build and approve it? Which report will you use as a test?
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Ingen filer.
 - Kriterier:
   1. id: cvi | beskrivelse: Mentions the logo, colors and fonts.
   2. id: eksempel | beskrivelse: Mentions at least one example of something they are happy with, for example a slide deck or a brochure.
-  3. id: ansvar | beskrivelse: Names a person or role who should build the system.
-- Hint 1: What does a new graphic designer need before she can make something that looks like you?
-- Hint 2: Besides the logo, colors and fonts: Which of your materials are you happiest with? And who knows your brand identity best?
-- Hint 3 (eksempel på god løsning): "We give Claude: the latest version of the logo, our color codes, our two fonts and this year's sales presentation, which we are happy with. The marketing coordinator builds it, because she owns tone and design here. Afterward she checks the color codes."
+  3. id: ansvar | beskrivelse: Names a person or role who should build or approve the system.
+  4. id: proeve | beskrivelse: Says what the system will be tested on before everyone uses it.
+- Hint 1: What makes it clear that something comes from you?
+- Hint 2: Logo, colors, fonts and one good example. Who at your company knows what's right? And what can you test the system on?
+- Hint 3 (eksempel på god løsning): "We give Claude: the latest version of the logo as a file, our color codes, our two fonts and this year's sales presentation, which we are happy with. The marketing coordinator builds it, because she owns tone and design here, and the managing director approves it. We test it on a one-pager for new customers before the rest of the team gets it."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
 - Testeksempel, svag besvarelse: "We give it our website, and it will figure it out."
 
 ## Miwas afrunding
-Logo, colors, fonts, a good example and someone who owns it. Next time you use the system.
+Logo, colors, fonts, a good example and someone who owns it. The color code has been fixed. Next time you'll see whether the right blue carries over to a new one-pager.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Where you create a design system, the plan requirement, and whether an admin can lock a team to one system.
@@ -357,18 +374,30 @@ Logo, colors, fonts, a good example and someone who owns it. Next time you use t
 - Kæde: Design system
 
 ## Miwas indledning
-- Med kontekst: Do you remember Build your design system, {fornavn}? The Nordlys system is ready. Now you make a one-pager with it, and then you'll see what you still need to check.
-- Fallback: Do you remember Build your design system? The Nordlys system is ready. Now you make a one-pager with it, and then you'll see what you still need to check.
+- Med kontekst: Do you remember Build your design system, {fornavn}? The Nordlys system is ready. Now you make a one-pager with it. Afterward, try covering the logo with your hand: What then tells you the page comes from Nordlys? And then you'll see what you still need to check.
+- Fallback: Do you remember Build your design system? The Nordlys system is ready. Now you make a one-pager with it. Afterward, try covering the logo with your hand: What then tells you the page comes from Nordlys? And then you'll see what you still need to check.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Once the design system is in place, Claude builds with it. The logo, colors and fonts are there from the start.
+- Tekst eller opsummering (maks. 300 ord): When you choose your design system, Claude builds with it. The logo, colors and fonts are there from the start.
 
-  It saves you from fixing colors and fonts afterward. You can use it for designs and presentations.
+  Then the basic choices are in place before you start editing the text. You can use it for designs and presentations.
 
-  - **Choose the system:** Click the + button by the message box, choose **Design system**, and choose your system under "Yours".
+  - **Choose the system:** Click the + button by the message box, choose **Design system**, and choose your system under "Yours". Do it before you send the order.
+  - **Write the order as in Make your first design.** The four things still apply. The colors and fonts come from the system.
   - **See that it is used:** The design has your logo, your colors and your fonts. If the colors are Claude's own default colors, the system is not selected.
-  - **Check before you share:** Is the logo the latest version? Is it in the right place? Do the colors match? The system helps, but you are still the one who sends the design.
+
+  Give the draft a final check before you share it:
+
+  - **The logo.** Is it the latest version? Is it in the right place?
+  - **The colors.** Do they match yours?
+  - **The font.** Is it yours, also in the small text?
+
+  The system helps, but you are still the one who sends the design.
+
+  If something looks wrong, point to the spot. "It doesn't look like us" gives Claude nothing to go on. "The headline is in black. It should be in our dark blue" says both where the error is and what it should be instead.
+
+  If the same error keeps coming back, tell the person who owns the system. Otherwise every single coworker has to fix it again.
 
   On a work account, an admin can lock a team to one approved design system. Then you can't choose another one.
 - Video, titel: ingen
@@ -377,7 +406,7 @@ Logo, colors, fonts, a good example and someone who owns it. Next time you use t
 
 ## KLIK SELV
 - Skærme: The message box with the + button, the + menu with Design system and the list "Yours", the order ready, the finished one-pager with the wrong logo.
-- Miwas indledning: Kim needs a one-pager about the holiday season. It needs to look like Nordlys.
+- Miwas indledning: Kim needs a one-pager about the holiday season. Make it in the Nordlys design system, and check it.
 - Hjælp: hint efter 2 fejlklik, ingen markering
 - Trin:
   1. instruktion: Choose the Nordlys design system before you send the order. Start at the + button. | mål: The + button | kvittering: The + menu is open. | fejlklik: Send: Choose the system first, so Claude builds with it from the start. | hint: It is in the same place as when you attached files.
@@ -389,7 +418,7 @@ Logo, colors, fonts, a good example and someone who owns it. Next time you use t
 - Miwas afrunding: Your colors and fonts from the start, and you checked the logo. That is how you use a design system.
 
 ## Miwas afrunding
-The system takes care of the colors, and you check the logo. Next time you make something people can click around in.
+Now the customer can recognize Nordlys. The system takes care of the colors, and you check the logo. Next time you make something people can click around in.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Where you choose the design system, whether it is chosen automatically, and how an admin locks a team.
@@ -413,21 +442,21 @@ The system takes care of the colors, and you check the logo. Next time you make 
 - Kæde: ingen
 
 ## Miwas indledning
-- Med kontekst: Do you have an idea for a new page or a new app in your work as {rolle}, {fornavn}? Now you turn it into something your coworkers can click around in before anyone builds it.
-- Fallback: Do you have an idea for a new page or a new app? Now you turn it into something your coworkers can click around in before anyone builds it.
+- Med kontekst: Where would you click if you needed to book space for ten pallets, {fornavn}? The best way to find out is to watch someone try. If you have an idea for a new page or a new app in your work as {rolle}, you now turn it into something your coworkers can click around in before anyone builds it.
+- Fallback: Where would you click if you needed to book space for ten pallets? The best way to find out is to watch someone try. If you have an idea for a new page or a new app, you now turn it into something your coworkers can click around in before anyone builds it.
 
 ## SE
 - Type: video
-- Tekst eller opsummering (maks. 300 ord): A prototype looks like a finished page or app, but it is only for trying things out. You can click around in it, but nothing is saved or sent.
+- Tekst eller opsummering (maks. 300 ord): A prototype looks like a finished page or app, but it is only for trying things out. You can click from screen to screen, but nothing is saved or sent.
 
-  It is for showing an idea to coworkers or customers before anyone builds it for real. It is easier to say yes or no to something you can click than to a description.
+  It is for showing an idea to coworkers or customers while it's still easy to move a button or change a step. It is easier to say yes or no to something you can click than to a description.
 
   - **Describe it screen by screen.** What should the user be able to do on each screen, and where do the buttons lead?
   - **Keep it small.** Three screens are enough to show the idea.
   - **Click through it while Claude builds.** Follow along, and fix one screen at a time.
-  - **Share it with a link** when it shows what you mean.
+  - **Share it with a link** when it shows what you mean. Say clearly that it's a prototype, and give your coworker one task: "Try booking warehouse space, and tell me where you get stuck."
 
-  A prototype is not a finished solution. It is not connected to your systems, and it has to be built properly before customers can use it.
+  A prototype is not a finished solution. It is not connected to your systems, and it has to be built properly before customers can use it. Never put real customer data in it. Use made-up names and numbers.
 - Video, titel: From sketch to three screens
 - Video, længde: 1:40
 - Video, manuskript:
@@ -441,7 +470,7 @@ The system takes care of the colors, and you check the logo. Next time you make 
 
 ## KLIK SELV
 - Skærme: The message box with the description ready, the canvas with three screens and buttons, the chat with three ready-made changes, Share with Copy link.
-- Miwas indledning: The description of the order page is ready. Build it, and try it.
+- Miwas indledning: The description of the order page is ready. Build the prototype, click through it, and share it.
 - Hjælp: markering og hints fra start
 - Trin:
   1. instruktion: Send the description that is ready. | mål: Send | kvittering: Claude is building the three screens. | fejlklik: The + button: You don't need to attach anything. | hint: Send is highlighted
@@ -449,11 +478,90 @@ The system takes care of the colors, and you check the logo. Next time you make 
   3. instruktion: Go on to screen 3. | mål: The "Next" button on screen 2 | kvittering: Screen 3 shows the price and the button to book a meeting. | fejlklik: Back: It goes to screen 1. | hint: Next is highlighted
   4. instruktion: Screen 2 is missing the cold storage surcharge. Choose the change you send. | mål: "Show the cold storage surcharge, DKK 14 per pallet per week, on screen 2." | kvittering: One change, and you pointed to the screen. | fejlklik: "Redo the whole thing, and add a page about shipping": That is several changes at once, and a new screen. | hint: The right change is highlighted
   5. instruktion: Share the prototype with Jonas from sales. | mål: Share → Copy link | kvittering: The link is copied. Jonas can click around in it. | fejlklik: Download as PDF: Then he can't click in it. | hint: Share is highlighted
-- Miwas afrunding: Three screens, one change and a link. The idea is ready to be shown.
+- Miwas afrunding: Three screens, one change and a link. Now Jonas can try the idea before anyone builds it.
 
 ## Miwas afrunding
-You have shown an idea before anyone has spent time building it. That was the last lesson in Design. The next module is about using Claude together with your coworkers.
+You have shown an idea before anyone has spent time building it. One thing is missing in Design: Sometimes it's easier to show Claude an example than to explain a style. Next time you use something you made yourselves as a reference.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Where you make a prototype (Design or Design in codebase), and how to share with a link.
-- Kilde til fakta: `specifikationer/claude.md` 3.6; UI check December 14, 2026 ("Create" has Design and Design in codebase). The cold storage surcharge of DKK 14 per pallet per week is from `prisliste-2026.csv`.
+- Kilde til fakta: `specifikationer/claude.md` 3.6; UI check December 14, 2026 ("Create" has Design and Design in codebase). The cold storage surcharge of DKK 14 per pallet per week is from `prisliste-2026.csv`. Jonas Bak is sales manager in `content/sandbox-world/employees.json`.
+
+---
+
+# Lektion 3.7: Show Claude what you mean
+
+- id: claude-3-7
+- Modul: 3 · Design
+- Niveau: 2
+- Læringsmål (én sætning): You can use a reference and say what should be copied and what should be replaced.
+- Rytme: Video → Text box → Quiz
+- Plankrav (abonnement): All plans
+- Status: Draft from the edited version of December 20, 2026. TJEK: button names and menu paths have not been seen in the app. TJEK: New file, Nordlys' older one-pager, doesn't exist in the practice environment yet. The video hasn't been made.
+- Anslået tid: 9 min.
+- Opdateret: December 21, 2026
+- Måltype: Phrasing
+- Hjælp: Vist
+- Kæde: Design
+
+## Miwas indledning
+- Med kontekst: "It needs to look like something from us." Have you heard that one before, {fornavn}? Find an example where it worked. Now you show Claude instead of explaining.
+- Fallback: "It needs to look like something from us." Have you heard that one before? Find an example where it worked. Now you show Claude instead of explaining.
+
+## SE
+- Type: video
+- Tekst eller opsummering (maks. 300 ord): A reference is a file or a screenshot you show Claude as an example of the style you want to hit.
+
+  A single look at a page can say more about layout and tone than you could explain in a long message.
+
+  Choose something you made yourselves and are happy with. It could be an earlier one-pager, a presentation or the front page of your website.
+
+  Give Claude two messages along with the file:
+
+  - **What should carry over?** For example, the layout, the colors and the tone.
+  - **What should be replaced?** For example, the headline, the text and the numbers.
+
+  Here's how you can write it: "Keep the layout, colors and tone from the attached one-pager. Replace the text with the information from my notes about the warehouse."
+
+  Read the new draft through. Have last year's prices come along from the old sheet?
+
+  Stick to your own materials. See "Use AI images without breaking copyright" in Understand AI.
+
+  A reference helps with the task you're working on. The design system from Build your design system collects the choices you want to use again and again. If you don't have a system yet, a reference is the quickest way.
+- Video, titel: With and without a reference
+- Video, længde: 1:40
+- Video, manuskript:
+  1. Skærm: An order with the four parts is sent. Speak: "Kim has described the customer, the content and the style the page should have."
+  2. Skærm: A nice but neutral draft. Speak: "Try covering the logo with your hand. Can you see who's behind it?"
+  3. Skærm: Kim attaches Nordlys' old one-pager. Speak: "Here's the old one-pager from Nordlys. Notice where the headline is."
+  4. Skærm: The message "Keep the layout, colors and tone. Replace the content." Speak: "Kim wants to keep the layout and replace the text."
+  5. Skærm: A new draft that looks like Nordlys. Speak: "Compare the two drafts. Now you can recognize Nordlys by more than the logo."
+
+## PRØV
+- Type: fri opgave
+- Opgave, egen opgave (med pladsholdere): Find something you made yourselves that you'd like a new design for {opgave_1} to look like. Write the message you send along with the reference. Don't write names of customers or coworkers, and no confidential numbers.
+- Opgave, egen opgave (fallback): Find something you made yourselves that you'd like a new design to look like. Write the message you send along with the reference. Don't write names of customers or coworkers, and no confidential numbers.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys needs a new one-pager about the warehouse for customers like Bølgegrøn Kaffe. Use Nordlys' earlier one-pager as a reference and Sales presentation 2026 as the source. What should carry over from the sheet, and what should Claude get from the sales presentation? Write the message that goes with it.
+- Opgave, rollevariant salg: You have Sales presentation 2026 and want a one-pager in the same style. Write the message.
+- Opgave, rollevariant marketing: You have last month's newsletter and want a post in the same style. Write the message.
+- Opgave, rollevariant økonomi: You have last year's annual overview and want this year's in the same layout. Write the message.
+- Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): Nordlys' old one-pager (new file) and Sales presentation 2026.
+- Kriterier:
+  1. id: fil | beskrivelse: Points to a specific file or a specific material.
+  2. id: behold | beskrivelse: Says what should be kept.
+  3. id: skift | beskrivelse: Says what should be replaced.
+  4. id: eget | beskrivelse: Uses their own material, not someone else's. | skal: ja
+- Hint 1: What is it about the reference that you like?
+- Hint 2: Write one sentence with "keep" and one with "replace".
+- Hint 3 (eksempel på god løsning): "Keep the layout, colors and tone from the attached one-pager. Replace the headline, text and numbers with the content from my notes. Keep the logo where it is."
+- Facit (kun lette typer): ikke relevant
+- Testeksempel, god besvarelse: same as hint 3
+- Testeksempel, svag besvarelse: "Make it just like the competitor's brochure."
+
+## Miwas afrunding
+The old sheet made the style clear, and now you can recognize Nordlys by more than the logo. That was the last lesson in Design. But who checks the information on the page? The next module is about using Claude together with your coworkers, and there a coworker needs to read along before the customers are told.
+
+## Noter til vedligehold
+- Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Nothing in particular. The lesson is about the message that goes with the reference, not about buttons. The reference to the Understand AI lesson "Use AI images without breaking copyright" must follow that lesson's title.
+- Kilde til fakta: Mindforward's own view of good practice. The lesson comes from the edited version of December 20, 2026 (lesson 3.2 there) and has been placed last in the module.
+- Ny fil: Nordlys' older one-pager, which Nordlys is happy with, for the practice copy. It should have last year's prices, so the participant can notice whether old prices come along.

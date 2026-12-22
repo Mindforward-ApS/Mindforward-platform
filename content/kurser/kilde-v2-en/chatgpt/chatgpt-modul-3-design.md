@@ -40,16 +40,16 @@ The quiz for each lesson is in `kilde-v2/quiz/chatgpt-modul-3.json`.
 - Kæde: Design
 
 ## Miwas indledning
-- Med kontekst: Hi {fornavn}. Now you're going to make something people look at, not just read. It starts with the brief, and it takes you about eight minutes to learn.
-- Fallback: Now you're going to make something people look at, not just read. It starts with the brief, and it takes you about eight minutes to learn.
+- Med kontekst: Imagine you're a buyer at an online store, {fornavn}. The Christmas goods are on their way, and the warehouse is full. You get an email from Nordlys. What would it have to say to make you call? That's decided by the brief, and now you'll learn to write it.
+- Fallback: Imagine you're a buyer at an online store. The Christmas goods are on their way, and the warehouse is full. You get an email from Nordlys. What would it have to say to make you call? That's decided by the brief, and now you'll learn to write it.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): ChatGPT can make images, presentations, documents and small web pages. What you get is a first draft.
+- Tekst eller opsummering (maks. 300 ord): ChatGPT can make images, presentations, documents and small web pages. What you get is a first draft, and the work starts with your brief.
 
   Use it when you would otherwise start from a blank page. You save the first hour, but you still need to revise.
 
-  Most bad AI design comes from a one-line brief. Then ChatGPT guesses, and the guess looks like everything else. A good brief has five parts:
+  Most bad AI design comes from a one-line brief. Then ChatGPT guesses, and the guess looks like everything else. What would you tell a designer who was making the page? Give ChatGPT the same five pieces of information:
 
   - **Purpose:** What should the recipient do afterward? Book a meeting, say yes, call.
   - **Audience:** Who sees it, and where? A buyer on a phone is not a CEO in a meeting.
@@ -59,11 +59,13 @@ The quiz for each lesson is in `kilde-v2/quiz/chatgpt-modul-3.json`.
 
   The part that's most often missing is the message.
 
-  Here's what the difference looks like:
+  Imagine what you would draw yourself from each of these two briefs:
 
   Weak: "Make a flyer about our warehouse."
 
   Good: "Make an A4 one-pager for new online store customers who are thinking about moving their warehouse. They should book a meeting with us afterward. Message: Orders placed before 2 p.m. ship the same day. It should work as a PDF sent after a first call. Look: calm, precise, Nordic."
+
+  In the first one, the recipient might as well be a new employee. In the second, you know who will read the page and what they should do afterward.
 
   The good brief is longer. In return, you revise less afterward.
 - Teaser til næste lektion (vises sidst, 5–10 sek.): A still image of Nordlys' old one-pager next to the message box with the text "Next time: Show ChatGPT what you mean". It shows where to start, not how. TJEK: The format is Text; the teaser can also be shown as a short clip if the lesson gets a video.
@@ -74,27 +76,27 @@ The quiz for each lesson is in `kilde-v2/quiz/chatgpt-modul-3.json`.
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, solution (Vist)
-- Opgave, egen opgave (med pladsholdere): Think of something you'll soon make for {opgave_1} that {modtagere} will see. Write a design brief with the five parts. You don't need to send it yet. Remove names and confidential numbers.
-- Opgave, egen opgave (fallback): Think of something you'll soon make that others will see: a post, a one-pager or a few slides. Write a design brief with the five parts. You don't need to send it yet. Remove names and confidential numbers.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys wants to win new customers like Bølgegrøn Kaffe, so they don't end up complaining. Kim needs to make a one-pager for new customers about Nordlys' warehouse. Write the brief with the five parts.
-- Opgave, rollevariant salg: Write the brief for a one-pager you can send after a first meeting with a new online store customer. It should get the customer to ask for a quote.
-- Opgave, rollevariant marketing: Write the brief for a LinkedIn post about Nordlys having cold storage. It should get online stores that sell coffee and wine to contact you.
-- Opgave, rollevariant økonomi: Write the brief for one slide for the management meeting about how warehouse occupancy develops in the run-up to Christmas. Management needs to decide whether to rent extra space.
+- Opgave, egen opgave (med pladsholdere): Write a brief for a design you'll soon need in your work with {opgave_1}, and that {modtagere} will see. Use the five parts: purpose, audience, message, format and look. You don't need to send it yet. Remove names and confidential numbers.
+- Opgave, egen opgave (fallback): Write a brief for a design you'll soon need in your work: a post, a one-pager or a few slides. Use the five parts: purpose, audience, message, format and look. You don't need to send it yet. Remove names and confidential numbers.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Nordlys would like more customers like Bølgegrøn Kaffe. Kim needs to make a one-pager about the warehouse for new customers. Write the brief, and use all five parts.
+- Opgave, rollevariant salg: Write the brief for a one-pager you can send after a first meeting with a new online store customer. It should get the customer to ask for a quote. Use the five parts.
+- Opgave, rollevariant marketing: Write the brief for a LinkedIn post about Nordlys having cold storage. It should get online stores that sell coffee and wine to contact you. Use the five parts.
+- Opgave, rollevariant økonomi: Write the brief for one slide for the management meeting about how warehouse occupancy develops in the run-up to Christmas. Management needs to decide whether to rent extra space. Use the five parts.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): `salgspraesentation-2026.md` and `lagerbelaegning-uge-40-52.csv` from Nordlys' files can be used for the case and the role variants.
 - Kriterier:
   1. id: formaal | beskrivelse: Says what the recipient should do afterward.
   2. id: modtager | beskrivelse: Says who sees it, and where.
   3. id: budskab | beskrivelse: Has one message, not a list of topics.
   4. id: format_udtryk | beskrivelse: States the format and the look in concrete words, not just "nice" or "professional".
-- Hint 1: Imagine the recipient has looked at your material for five seconds. What should they remember, and what should they do?
-- Hint 2: Write five short lines with the headings purpose, audience, message, format and look. The look is three words.
+- Hint 1: Imagine the recipient has looked at your material for five seconds. What should they remember, and what should they do afterward?
+- Hint 2: Write one short line for each of the five parts: purpose, audience, message, format and look. The message is the one thing they should remember. The look is three words.
 - Hint 3 (eksempel på god løsning): "Make an A4 one-pager for new online store customers who are thinking about moving their warehouse. Purpose: They should book a meeting with us. Audience: the owner of a small online store, who reads it on a computer after a first call. Message: Orders placed before 2 p.m. ship the same day. Format: A4, sent as a PDF. Look: calm, precise, Nordic."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
 - Testeksempel, svag besvarelse: "Make a nice and professional one-pager about our warehouse, capacity, prices, delivery and service."
 
 ## Miwas afrunding
-Your brief now has everything ChatGPT needs. Next time, you'll show it an example, so it can see what you mean.
+Your brief now has everything ChatGPT needs, and you've chosen three words for the style. Maybe your company already has old material that shows exactly what you mean. Next time, you'll give it to ChatGPT as an example.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Only the list of what ChatGPT can make. The five parts don't go out of date.
@@ -118,16 +120,16 @@ Your brief now has everything ChatGPT needs. Next time, you'll show it an exampl
 - Kæde: Design
 
 ## Miwas indledning
-- Med kontekst: Do you remember "Write a brief a designer could use", {fornavn}? Your brief is ready. Now you'll give it an example, so ChatGPT doesn't have to guess the style. It takes about eight minutes.
-- Fallback: Do you remember "Write a brief a designer could use"? Your brief is ready. Now you'll give it an example, so ChatGPT doesn't have to guess the style. It takes about eight minutes.
+- Med kontekst: "It just doesn't look like us." Have you ever thought that about a draft, {fornavn}? Your brief is ready. Now you'll find something your company made and give it as an example, so ChatGPT doesn't have to guess the style.
+- Fallback: "It just doesn't look like us." Have you ever thought that about a draft? Your brief is ready. Now you'll find something your company made and give it as an example, so ChatGPT doesn't have to guess the style.
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): Requires Plus. If you're on Free, you can still do the exercise.
 
-  A reference is a file you show ChatGPT as an example. It can be a one-pager, a slide or a document.
+  A reference is a file you show ChatGPT as an example, so it can see what you want to carry over. It can be a one-pager, a slide or a document.
 
-  Use one when you have a specific style in mind. A style is hard to describe in words and easy to show.
+  Use one when you have a specific style in mind. A style is hard to describe in words and easy to show. Maybe there's good space around the prices on your old one-pager. You want to keep that layout, even though the prices have changed.
 
   Without a reference, the result looks nice, but it could be from anyone. With a reference, it looks like something your company made.
 
@@ -135,15 +137,17 @@ Your brief now has everything ChatGPT needs. Next time, you'll show it an exampl
 
   - **Use something your company made and likes.** An old one-pager, a slide deck, a newsletter.
   - **Say what it should keep.** Layout, colors, tone, order.
-  - **Say what it should replace.** Usually the content.
+  - **Say what it should replace.** Usually the content. Write where the new text and numbers should come from.
 
   A good example:
 
   "Keep the headings, table layout and tone from this one-pager, and fill it with the content from my notes."
 
-  If you only say "make something in this style", ChatGPT guesses what the style is. It may copy the old text along with it.
+  If you only say "make something in this style", ChatGPT guesses what the style is. It may copy the old text along with it. So read the numbers on the new page afterward: Did an old price or a customer name come along?
 
   Don't use other people's designs as a reference, not even a competitor's. The rules are in the Understand AI lesson "Use AI images without breaking copyright".
+
+  A reference is for one task. If everyone needs to use the same layout week after week, you can save a template.
 - Video, titel: ingen
 - Video, længde: ingen
 - Video, manuskript: ingen
@@ -151,9 +155,9 @@ Your brief now has everything ChatGPT needs. Next time, you'll show it an exampl
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint after 2 attempts (Støttet)
-- Opgave, egen opgave (med pladsholdere): Take the brief from last time, or a new task for {opgave_1}. Choose a file your company made and likes. Write the message that goes with the file: Say which file it is, what ChatGPT should keep, and what it should replace. Remove names and confidential numbers.
-- Opgave, egen opgave (fallback): Take the brief from last time, or a new task from your work. Choose a file your company made and likes. Write the message that goes with the file: Say which file it is, what ChatGPT should keep, and what it should replace. Remove names and confidential numbers.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim needs to make the new one-pager for customers like Bølgegrøn Kaffe. Nordlys' old one-pager is attached as a reference. Write the message that goes with it.
+- Opgave, egen opgave (med pladsholdere): Find a file your company made and likes, and that a new design for {opgave_1} should look like. Write the message you send with the file: Say which file it is, what ChatGPT should keep, and what it should replace. Remove names and confidential numbers.
+- Opgave, egen opgave (fallback): Find a file your company made and likes, and that a new design from your work should look like. Write the message you send with the file: Say which file it is, what ChatGPT should keep, and what it should replace. Remove names and confidential numbers.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim needs to make the new one-pager for customers like Bølgegrøn Kaffe. Kim has Nordlys' old one-pager, which is attached as a reference, and new notes about the warehouse. Write the message that tells ChatGPT what should come from each of the two.
 - Opgave, rollevariant salg: You need to make a quote for Fjordlys Møbler. Use Nordlys' standard contract as a reference for the layout. Write the message that goes with it.
 - Opgave, rollevariant marketing: You need to make the December issue of the newsletter. Use the October draft as a reference. Write the message that goes with it.
 - Opgave, rollevariant økonomi: You need to make a new page for the budget follow-up. Use last quarter's page in Budget 2026 as a reference. Write the message that goes with it.
@@ -163,15 +167,15 @@ Your brief now has everything ChatGPT needs. Next time, you'll show it an exampl
   2. id: behold | beskrivelse: Says what to keep, such as layout, colors or tone.
   3. id: skift | beskrivelse: Says what to replace, such as the content.
   4. id: eget_materiale | beskrivelse: Uses the company's own material as the reference, not other people's designs. | skal: ja
-- Hint 1: What is it about the old file that you want again? And what must not come along?
-- Hint 2: Write two sentences. The first starts with "Keep". The second starts with "Replace".
+- Hint 1: What is it about the reference that you like and want again? And what must not come along?
+- Hint 2: Write two sentences: one that starts with "Keep", and one that starts with "Replace".
 - Hint 3 (eksempel på god løsning): "The attached one-pager is ours from 2025, and we like it. Keep the layout with the heading at the top, the three columns and the table at the bottom, and keep the colors and the tone. Replace the content with the text from my notes about the warehouse. Don't use the old text."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: same as hint 3
 - Testeksempel, svag besvarelse: "Make something in the same style as that brochure from a competitor I found online."
 
 ## Miwas afrunding
-Now ChatGPT knows what to keep and what to replace. Next time in this chain, in "Revise until it's good", you'll learn to say what's wrong with the draft.
+Now ChatGPT knows what to keep and what to replace. Soon you'll make five slides, and it would be nice if the logo sat in the same place on all of them. You'll take care of that next time, in "Make it look like your company".
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The plan requirement and whether references only work in Work. The habit of saying "keep" and "replace" doesn't go out of date.
@@ -195,8 +199,8 @@ Now ChatGPT knows what to keep and what to replace. Next time in this chain, in 
 - Kæde: Your style
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, you shouldn't have to explain your logo and colors every time. Now you'll save them once, so they come along. It takes about six minutes.
-- Fallback: You shouldn't have to explain your logo and colors every time. Now you'll save them once, so they come along. It takes about six minutes.
+- Med kontekst: Which file would you give a new colleague, {fornavn}, if their first task of the day was to make a presentation in Nordlys' colors? Now you'll save that file once, so the logo and colors come along every time.
+- Fallback: Which file would you give a new colleague if their first task of the day was to make a presentation in Nordlys' colors? Now you'll save that file once, so the logo and colors come along every time.
 
 ## SE
 - Type: tekst
@@ -204,9 +208,9 @@ Now ChatGPT knows what to keep and what to replace. Next time in this chain, in 
 
   A template is a file ChatGPT uses as a fixed layout when it makes new files. CVI is your visual identity: logo, colors and fonts.
 
-  Use a template so everything you make looks like your company, without having to explain it every time. If you only need to make one thing in a specific style, a reference is enough.
+  Use a template so everything you make looks like your company, without having to explain it every time. Then you can spend the time on what the customer needs to know. If you only need to make one thing in a specific style, a reference is enough.
 
-  The difference:
+  Think of the difference between the old one-pager and the slide deck you use for customer meetings:
 
   - **A reference** is for one task. You show it, and then it's used.
   - **A template** is something you save and use again and again.
@@ -215,15 +219,15 @@ Now ChatGPT knows what to keep and what to replace. Next time in this chain, in 
 
   - **Find the templates under Library.** Here you open Template Creator and save your file.
   - **Start something new in the template.** In the message box, type @Presentations, @Documents or @Spreadsheets and choose your template.
-  - **Let someone who knows your visual identity choose the file.** Otherwise, you might save an old version with the wrong logo.
+  - **Let someone who knows your visual identity choose the file.** Otherwise, you might save an old version, and the wrong logo shows up on every new slide.
 
   Templates you make on the web and templates you save on your computer are separate. Make them in one place.
 
   Check three things every time before you share:
 
-  - **The logo** is the right one and hasn't been redrawn.
-  - **The colors** are right.
-  - **The font** is yours.
+  - **The logo** is the right version and hasn't been redrawn.
+  - **The colors** match yours.
+  - **The font** is yours, in the small text too.
 - Teaser til næste lektion (vises sidst, 5–10 sek.): The new presentation in Nordlys' template with an empty image box and the text "Next time: Make images that match your style". It shows where to start, not how.
 - Video, titel: ingen
 - Video, længde: ingen
@@ -239,10 +243,10 @@ Now ChatGPT knows what to keep and what to replace. Next time in this chain, in 
   3. instruktion: Choose the file that has Nordlys' logo, colors and fonts. | mål: Nordlys slide deck | kvittering: That's the file the visual identity should come from. | fejlklik: Sales presentation 2026: It has the content, but not the visual identity. Choose the slide deck. | hint: Nordlys slide deck lights up
   4. instruktion: Save the template. | mål: Save | kvittering: Saved. Now you can use it again and again. | fejlklik: Close: Then the template isn't saved. | hint: Save lights up
   5. instruktion: Start a new presentation in the template. Use @ in the message box. | mål: @Presentations → Nordlys slide deck | kvittering: The new presentation now uses your logo, colors and fonts. | fejlklik: @Documents: That's for documents. You need to make a presentation. | hint: @Presentations lights up
-- Miwas afrunding: The template is saved. Check the logo, colors and font before you share anything made from it.
+- Miwas afrunding: The template is saved, and the new presentation has been started in it. Hold it up against the original, and check the logo, colors and font before you share anything.
 
 ## Miwas afrunding
-Now what you make looks like Nordlys from the start. Next time, the images need to match your style too.
+Now what you make looks like Nordlys from the start. The template gives you the logo, colors and fonts. But what about the images of the warehouse, the van and the packing table? Next time, you'll make them belong together.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The name Template Creator, that it's under Library, the @ names in the message box, the plan requirement and whether web and computer are still separate. The difference between a reference and a template and the three things to check don't go out of date.
@@ -266,27 +270,27 @@ Now what you make looks like Nordlys from the start. Next time, the images need 
 - Kæde: Your style
 
 ## Miwas indledning
-- Med kontekst: Do you remember "Make it look like your company", {fornavn}? The template controls the logo, colors and fonts. Now the images need to fit in too. It takes about eight minutes.
-- Fallback: Do you remember "Make it look like your company"? The template controls the logo, colors and fonts. Now the images need to fit in too. It takes about eight minutes.
+- Med kontekst: Imagine three images on a table, {fornavn}: the warehouse, the van and the packing table. Which details would make you think they were taken on the same day? The template controls the logo, colors and fonts. Now the images need to fit in too.
+- Fallback: Imagine three images on a table: the warehouse, the van and the packing table. Which details would make you think they were taken on the same day? The template controls the logo, colors and fonts. Now the images need to fit in too.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): ChatGPT can make images from a description and edit them afterward. It works on all plans, but Free only gives you a few images.
+- Tekst eller opsummering (maks. 300 ord): ChatGPT can make images from a description and change a detail in them afterward. It works on all plans, but Free only gives you a few images.
 
   Use it for illustrations in slides, posts and internal materials. If you need images of your own people or your own products, take real photos.
 
   If you ask for three images separately, you get three styles. Four habits make them look consistent:
 
   - **Describe four things separately:** subject, style, light and format.
-  - **Write one style description,** and use it word for word for all images in the same material. Save it, so you can copy it.
+  - **Write one style description,** and use it word for word for all images in the same material. Only change the subject. Save the description, so you can copy it.
   - **Change one thing at a time,** and say what should stay as it is. "Make the sky gray. Keep the truck and the angle."
-  - **Leave your logo out.** Add it afterward. ChatGPT redraws it, and then it's no longer your logo.
+  - **Leave your logo out.** ChatGPT redraws it, and then it's no longer your logo. Add the original logo afterward.
 
   An example of a style description:
 
   "Style: calm photos with natural daylight, slightly cool colors, no text in the image, lots of space around the subject. Format: 16:9 for slides."
 
-  Use the same description for the warehouse, the van and the packing table. Then they look like they were taken on the same day.
+  Use the same description for the warehouse, the van and the packing table. Put the images side by side, and see whether the light and colors match. Then they look like they were taken on the same day.
 
   Copyright and labeling of AI images are covered in the Understand AI lesson "Use AI images without breaking copyright".
 - Video, titel: ingen
@@ -296,9 +300,9 @@ Now what you make looks like Nordlys from the start. Next time, the images need 
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint after 2 attempts (Støttet)
-- Opgave, egen opgave (med pladsholdere): Think of material for {opgave_1} that needs several images. Write a style description of three lines, and then write an order for one image that uses it. Send the order, and change one thing in the image afterward. No real people, logos or trademarks.
-- Opgave, egen opgave (fallback): Think of material from your work that needs several images. Write a style description of three lines, and then write an order for one image that uses it. Send the order, and change one thing in the image afterward. No real people, logos or trademarks.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim needs three images for the new one-pager for customers like Bølgegrøn Kaffe: the warehouse, a van and the packing table. Write the style description of three lines, and order the first image.
+- Opgave, egen opgave (med pladsholdere): Think of material for {opgave_1} that needs several images. Write a style description of three lines that fits your company, and then write an order for one image that uses it. Send the order, and change one thing in the image afterward. No real people, logos or trademarks.
+- Opgave, egen opgave (fallback): Think of material from your work that needs several images. Write a style description of three lines that fits your company, and then write an order for one image that uses it. Send the order, and change one thing in the image afterward. No real people, logos or trademarks.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim needs three images for the new one-pager for customers like Bølgegrøn Kaffe: the warehouse, a van and the packing table. Describe a style that fits Nordlys in three lines, and use it when you order the first image.
 - Opgave, rollevariant salg: You need images for five slides for a sales meeting with a wine shop. Write the style description, and order the image for the title slide: the cold storage.
 - Opgave, rollevariant marketing: You need a series of three posts in the run-up to Christmas. Write the style description, and order the first image: packages ready to ship.
 - Opgave, rollevariant økonomi: You need one image for the cover of the quarterly report. Write a style description you can reuse next quarter, and order the image.
@@ -307,7 +311,7 @@ Now what you make looks like Nordlys from the start. Next time, the images need 
   1. id: genbrugelig_stil | beskrivelse: The style description is written so it can be used word for word for several images.
   2. id: motiv_format | beskrivelse: The order states the subject and the format.
   3. id: ingen_personer_logoer | beskrivelse: Contains no real people, logos or other companies' trademarks. | skal: ja
-- Hint 1: What should be the same in all the images, and what's different? What's the same is the style description.
+- Hint 1: What would three images need to look like for people to see that they belong together? What's the same in all of them is the style description.
 - Hint 2: Write the style description as three lines: style, light and format. Then write the subject separately in the order.
 - Hint 3 (eksempel på god løsning): "Style description: Calm photos with natural daylight and slightly cool colors. No text and no logos in the image, lots of space around the subject. Format 16:9 for slides. Order: Use the style description. Subject: a bright warehouse with racks of pallets, seen from the aisle. No people." Change: "Make the racks a little lower. Keep the light and the angle."
 - Facit (kun lette typer): ikke relevant
@@ -315,7 +319,7 @@ Now what you make looks like Nordlys from the start. Next time, the images need 
 - Testeksempel, svag besvarelse: "Make a nice image of our warehouse with our logo on the wall and Kim in front."
 
 ## Miwas afrunding
-You can reuse your style description for all the images in the material. Next time, you'll pull it all together in a presentation, and you'll do that on your own.
+You can reuse your style description for all the images in the material. But can the customer also see what you want to say from the back row? Next time, you'll pull it all together in a presentation, and you'll do that on your own.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The number of images on Free and Go, the version name ChatGPT Images 2.5, and how well editing keeps the rest of the image. The four habits don't go out of date.
@@ -339,26 +343,28 @@ You can reuse your style description for all the images in the material. Next ti
 - Kæde: Your style
 
 ## Miwas indledning
-- Med kontekst: Do you remember "Make images that match your style", {fornavn}? You have the template and the images. Now they become a presentation, and you'll do it on your own. It takes about ten minutes.
-- Fallback: Do you remember "Make images that match your style"? You have the template and the images. Now they become a presentation, and you'll do it on your own. It takes about ten minutes.
+- Med kontekst: "Prices". That's the whole heading on the third slide, {fornavn}. If you were the buyer, what would you ask? You have the template and the images. Now they become a presentation, and you'll do it on your own.
+- Fallback: "Prices". That's the whole heading on the third slide. If you were the buyer, what would you ask? You have the template and the images. Now they become a presentation, and you'll do it on your own.
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): Requires Plus. If you're on Free, you click through it in the practice copy.
 
-  In Work, ChatGPT can build a presentation as a file you can edit. Work is the way of working where ChatGPT completes a whole task. You switch to it with the switch next to the message box.
+  In Work, ChatGPT can build a presentation as a file you can open and edit. Work is the way of working where ChatGPT completes a whole task. You switch to it with the switch next to the message box.
 
   Use it for a first draft when you have the content, but not the slides. If you only need three points for a meeting, an ordinary chat is enough.
 
   Three habits turn it into a presentation people can follow:
 
-  - **Get the outline first.** Ask for one line per slide, and revise it before anything is made. It's much easier to move a line than a finished slide.
+  - **Get the outline first.** Ask for one line per slide, and move the lines around before anything is made. It's much easier to move a line than a finished slide.
   - **Write one message per slide as the heading.** "Orders placed before 2 p.m. ship the same day", not "Delivery". Someone who reads only the headings should understand the whole presentation.
   - **Say what the audience should do after the last slide.** Book a meeting, say yes, ask for a quote.
 
+  Read the headings out loud to a colleague. If you feel like adding an explanation, write it into the heading. "Prices" becomes "Storage costs DKK 32 per pallet per week".
+
   Choose @Presentations and your template, so the slides look like your company.
 
-  Check numbers and names against the source before you show anything. A nice slide can still show a wrong number. Check at least one number against the file, as in the lesson "Analyze a spreadsheet".
+  Check numbers and names against the source before you show anything. A nice slide can still show a wrong number. Check at least one number against the file, as in the lesson "Analyze a spreadsheet". Also check whether the price is per pallet, per package or per week.
 
   Change one thing at a time in the result: "Slide three has too much text. Cut it down to three points, and keep the rest."
 - Video, titel: ingen
@@ -379,9 +385,9 @@ You can reuse your style description for all the images in the material. Next ti
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: no hints (Selv). Hints 1–3 are used only in "Tag med" and in the review afterward.
-- Opgave, egen opgave (med pladsholdere): Choose something for {opgave_2} that you'll soon present to {modtagere}. Write an outline of five slides where each heading is a full sentence with a message, and where the last slide says what the audience should do. Remove names and confidential numbers.
-- Opgave, egen opgave (fallback): Choose something from your work that you'll soon present to others. Write an outline of five slides where each heading is a full sentence with a message, and where the last slide says what the audience should do. Remove names and confidential numbers.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): ChatGPT has made an outline for five slides about Nordlys' warehouse for new customers like Bølgegrøn Kaffe. The headings are Background, Warehouse, Prices, Delivery and Wrap-up. Rewrite them so each one is a message. Use the numbers from Nordlys' files.
+- Opgave, egen opgave (med pladsholdere): Choose something for {opgave_2} that you'll soon present to {modtagere}. Write an outline of five slides. Make each heading a full sentence with one message, and let the last slide say what the audience should do. Remove names and confidential numbers.
+- Opgave, egen opgave (fallback): Choose something from your work that you'll soon present to others. Write an outline of five slides. Make each heading a full sentence with one message, and let the last slide say what the audience should do. Remove names and confidential numbers.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): ChatGPT has made an outline for five slides about Nordlys' warehouse for new customers like Bølgegrøn Kaffe. The headings are Background, Warehouse, Prices, Delivery and Wrap-up. Rewrite them as five sentences with one message each, and end with what the customer should do. Use the numbers from Nordlys' files.
 - Opgave, rollevariant salg: Rewrite the headings for a sales meeting with Kragsø Vin, a wine company that is considering cold storage. The last slide should get them to ask for a quote.
 - Opgave, rollevariant marketing: Rewrite the headings for a short presentation to the sales team about the Christmas campaign. The last slide should say what the salespeople should do in week 47.
 - Opgave, rollevariant økonomi: Rewrite the headings for the management meeting about warehouse occupancy in the run-up to Christmas. The last slide should ask management for a decision about extra space.
@@ -390,7 +396,7 @@ You can reuse your style description for all the images in the material. Next ti
   1. id: budskab_pr_slide | beskrivelse: Each heading is a full sentence with a message.
   2. id: sidste_slide | beskrivelse: The last slide says what the audience should do.
   3. id: tal_fra_kilden | beskrivelse: The numbers come from the files or from the learner's own sources and aren't made up.
-- Hint 1: Read only the headings out loud. Can people understand what you want to say without seeing the rest?
+- Hint 1: Read only the headings out loud. What should the audience remember from each slide, and can they understand it without seeing the rest?
 - Hint 2: Write each heading as a sentence with a verb and preferably a number. The last heading starts with what the audience should do.
 - Hint 3 (eksempel på god løsning): "1. Online stores grow faster than their warehouses. 2. We have 6,500 m² of warehouse space, including cold storage. 3. Storage costs DKK 32 per pallet per week. 4. Orders placed before 2 p.m. ship the same day. 5. Book a meeting, and we'll send a quote within two business days."
 - Facit (kun lette typer): ikke relevant
@@ -398,7 +404,7 @@ You can reuse your style description for all the images in the material. Next ti
 - Testeksempel, svag besvarelse: "1. About us. 2. Our warehouse. 3. Prices. 4. Delivery. 5. Questions?"
 
 ## Miwas afrunding
-Five headings you can understand without the rest. That's a presentation people can follow. That completes the chain about your style.
+Five headings you can understand without the rest. That's a presentation people can follow. On a slide, the message gets a whole heading. On the one-pager, it has to share the space with everything else. Next time, you'll look at it with fresh eyes, in "Revise until it's good".
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The name Work, the switch next to the message box, @Presentations, the plan requirement and the file types. The three habits don't go out of date.
@@ -423,8 +429,8 @@ Five headings you can understand without the rest. That's a presentation people 
 - Kæde: Design
 
 ## Miwas indledning
-- Med kontekst: Do you remember "Show ChatGPT what you mean", {fornavn}? With a brief and a reference, you have a good draft. Now you'll finish it, and you'll do it on your own. It takes about eight minutes.
-- Fallback: Do you remember "Show ChatGPT what you mean"? With a brief and a reference, you have a good draft. Now you'll finish it, and you'll do it on your own. It takes about eight minutes.
+- Med kontekst: Give yourself three seconds, {fornavn}. Look at the draft, put it away, and say out loud what you remember. With a brief and a reference, you have a good draft. Now you'll finish it, and you'll do it on your own.
+- Fallback: Give yourself three seconds. Look at the draft, put it away, and say out loud what you remember. With a brief and a reference, you have a good draft. Now you'll finish it, and you'll do it on your own.
 
 ## SE
 - Type: tekst
@@ -432,7 +438,7 @@ Five headings you can understand without the rest. That's a presentation people 
 
   Revisions take you from "nice enough" to something you'd send to a customer. You don't need to be a designer. You need to see what's wrong and say it.
 
-  Look for five things, in this order:
+  Notice what you saw first. Was that what the customer should remember? Then look for five things, in this order:
 
   - **Can I see the message in three seconds?**
   - **Is there too much on the page?**
@@ -440,17 +446,19 @@ Five headings you can understand without the rest. That's a presentation people 
   - **Is there space around things?**
   - **Does it look like us?**
 
-  Say what's wrong, and why. "Make it nicer" just gets you a new guess.
+  Say what's wrong, and why, so specifically that a colleague could make the change. "Make it nicer" just gets you a new guess.
 
   Weak: "It looks messy."
 
   Good: "Three things are competing for attention. Make the heading the biggest, and move the price list down."
 
-  Change one thing at a time. Then you can see whether the change worked, and ChatGPT doesn't redo what was already good.
+  The good revision says where the problem is and what should change.
+
+  Change one thing at a time, and try the three seconds again. Then you can see whether the change worked, and ChatGPT doesn't redo what was already good.
 
   Two tricks when you're stuck:
 
-  - **Ask for three variants** when you don't know what you want. Then you can point to the one that's closest.
+  - **Ask for three variants** when you don't know what you want. Then you can point to the one that's closest. It's easier to point than to explain.
   - **Ask ChatGPT to compare the draft with your brief** and say where it differs. Then the revisions are served to you.
 - Video, titel: ingen
 - Video, længde: ingen
@@ -459,18 +467,18 @@ Five headings you can understand without the rest. That's a presentation people 
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: no hints (Selv). Hints 1–3 are used only in "Tag med" and in the review afterward.
-- Opgave, egen opgave (med pladsholdere): Take a draft ChatGPT has made for you for {opgave_1}, or the one-pager shown below. Go through the five things. Then write the revision for ChatGPT: point to a specific place, say what's wrong and why, and ask for one change. Remove names and confidential numbers.
-- Opgave, egen opgave (fallback): Take a draft ChatGPT has made for you, or the one-pager shown below. Go through the five things. Then write the revision for ChatGPT: point to a specific place, say what's wrong and why, and ask for one change. Remove names and confidential numbers.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): ChatGPT has made the one-pager for new customers that should have made Bølgegrøn Kaffe stay. It has four fonts, no heading and the logo in three sizes. Find the two most important things to fix, and write the revision for ChatGPT.
-- Opgave, rollevariant salg: A quote for Fjordlys Møbler has the price hidden at the bottom of page two. Write the revision.
-- Opgave, rollevariant marketing: A post about Christmas shipping deadlines has five colors and no date in the heading. Write the revision.
-- Opgave, rollevariant økonomi: A slide about the budget has twelve numbers in the same size and no conclusion. Write the revision.
+- Opgave, egen opgave (med pladsholdere): Take a draft ChatGPT has made for you for {opgave_1} that you're not happy with, or the one-pager shown below. Go through the five things. Then write the revision you would send to ChatGPT: point to a specific place, say what's wrong and why, and ask for one change. Remove names and confidential numbers.
+- Opgave, egen opgave (fallback): Take a draft ChatGPT has made for you that you're not happy with, or the one-pager shown below. Go through the five things. Then write the revision you would send to ChatGPT: point to a specific place, say what's wrong and why, and ask for one change. Remove names and confidential numbers.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): ChatGPT has made a draft of Nordlys' one-pager for new customers like Bølgegrøn Kaffe. It has four fonts, no heading and the logo in three sizes. Find the two most important things to fix. Then write your first revision for ChatGPT: where on the page the problem is, why it matters, and what you want to change. Stick to one thing at a time.
+- Opgave, rollevariant salg: You get a quote sheet where the price is in small print at the bottom, and three images take up most of the space. Write the revision you would send first.
+- Opgave, rollevariant marketing: You get a LinkedIn post with five messages and two colors that aren't yours. Write the revision you would send first.
+- Opgave, rollevariant økonomi: You get a page for management with twelve numbers in the same size and no heading. Write the revision you would send first.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): New file: a one-pager with four fonts, no heading and the logo in three sizes. Answer key for judging the choice of things to fix: A heading with the message is missing (point 1), and there's too much on the page, because fonts and logos compete for attention (points 2 and 5).
 - Kriterier:
   1. id: bestemt_sted | beskrivelse: Points to a specific place in the draft.
   2. id: hvad_og_hvorfor | beskrivelse: Says what's wrong, and why.
   3. id: en_ad_gangen | beskrivelse: Asks for one change at a time.
-- Hint 1: Start with the first of the five things. Can you see the message in three seconds?
+- Hint 1: Start with the first of the five things. Can you see the message in three seconds? What do you see first, and is it the most important thing?
 - Hint 2: Write the revision in two parts: what's wrong, and what ChatGPT should do. Save the rest for the next revision.
 - Hint 3 (eksempel på god løsning): "The page has no heading, so you can't see the message right away. Add a heading at the top: 'Orders placed before 2 p.m. ship the same day'. Make it the biggest thing on the page. Keep the rest as it is." Next revision: "Use only one font, the one from the template, and show the logo once, in the top left corner."
 - Facit (kun lette typer): ikke relevant
@@ -478,7 +486,7 @@ Five headings you can understand without the rest. That's a presentation people 
 - Testeksempel, svag besvarelse: "It looks messy. Make it nicer and more professional."
 
 ## Miwas afrunding
-You said what was wrong, and why. That's the kind of revision that works. That completes the chain about design.
+You said what was wrong, and why. That's the kind of revision that works. Next time, Kim gets an idea: What if new customers could click their way to the answer themselves? You'll see it in "Make a page people can click through".
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Nothing. The lesson is about a way of thinking.
@@ -502,8 +510,8 @@ You said what was wrong, and why. That's the kind of revision that works. That c
 - Kæde: ingen
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, some ideas only make sense once you can click through them. Now you'll get ChatGPT to build a small page. It takes about seven minutes.
-- Fallback: Some ideas only make sense once you can click through them. Now you'll get ChatGPT to build a small page. It takes about seven minutes.
+- Med kontekst: Kim is trying to explain an idea in an email, {fornavn}. Halfway through the third paragraph, Kim realizes it would be better to show it. Some ideas only make sense once you can click through them. Now you'll watch ChatGPT build a small page.
+- Fallback: Kim is trying to explain an idea in an email. Halfway through the third paragraph, Kim realizes it would be better to show it. Some ideas only make sense once you can click through them. Now you'll watch ChatGPT build a small page.
 
 ## SE
 - Type: video
@@ -511,7 +519,7 @@ You said what was wrong, and why. That's the kind of revision that works. That c
 
   Sites is a feature where ChatGPT builds a small website or a simple tool. You describe it, ChatGPT builds it, and you can click around in it.
 
-  Use it to show an idea to colleagues before anyone builds it for real, or for a small internal reference guide. It doesn't replace your real website.
+  Use it to show an idea to colleagues before anyone builds it for real, or for a small internal reference guide. It doesn't replace your real website. In the video, Kim builds a page that shows Nordlys' three services with price and deadline, and shows it to colleagues.
 
   Here's how:
 
@@ -549,7 +557,7 @@ You said what was wrong, and why. That's the kind of revision that works. That c
 - Miwas afrunding: The page is built, revised and shared with the right people. Remember: no personal data and no confidential numbers on a page.
 
 ## Miwas afrunding
-Now you can show an idea instead of explaining it. The next module is about sharing your work with your colleagues.
+Now you can show an idea instead of explaining it. Kim only showed the page to colleagues. But how much does a colleague need when you share a single answer from a chat? The next module is about sharing your work with your colleagues.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The name Sites, @Sites, that you start in Work, the plan requirement, the admin's role on Enterprise and the names of the options for who can see the page. TJEK: "Only people in your company" is a placeholder name.

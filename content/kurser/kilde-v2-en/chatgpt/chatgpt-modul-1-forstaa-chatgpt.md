@@ -48,8 +48,8 @@ The quiz for each lesson is in `kilde-v2/quiz/chatgpt-modul-1.json`.
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Hi {fornavn}. I'm with you all the way. First, three short questions, so the exercises are about your work as {rolle}. Then I'll show you around ChatGPT.
-- Fallback: Hi. I'm with you all the way. First, three short questions, so the exercises are about your own work. Then I'll show you around ChatGPT.
+- Med kontekst: Hi, {fornavn}. I'm with you all the way. First, three short questions, so the exercises are about your work as {rolle}. Then I'll show you around ChatGPT. There, you follow Kim Lund at Nordlys Logistik, who is dealing with a complaint about a late delivery.
+- Fallback: Hi. I'm with you all the way. First, three short questions, so the exercises are about your own work. Then I'll show you around ChatGPT. There, you follow Kim Lund at Nordlys Logistik, who is dealing with a complaint about a late delivery.
 
 ## Kontekstindsamling (kun denne lektion)
 Miwa asks the questions one at a time in the chat. Role, level, goal and time come from the onboarding and are not asked again.
@@ -70,11 +70,11 @@ Miwa asks the questions one at a time in the chat. Role, level, goal and time co
   There are four places you need to know:
 
   - **The message box.** This is where you write. With the plus button, you attach files and images and find tools like research.
-  - **The chat.** ChatGPT can see everything you have written in the same chat. If the answer needs adjusting, keep writing. If you change topics, start a new chat. One chat per topic.
+  - **The chat.** ChatGPT can see everything you have written in the same chat. If the answer needs adjusting, keep writing, for example "Show me an example of number two." If you change topics, start a new chat. One chat per topic.
   - **The sidebar.** Here you find New chat, search, Library with your files and images, Plugins with the apps and skills you can connect to ChatGPT, and More with your scheduled tasks, among other things. Below them are your chats: Pinned, Recents and Projects.
   - **The account menu.** Click your name at the bottom. Here you see your plan and find Settings.
 
-  Two habits make it easy to find things again. Give a chat a name that says what it is about. And pin the ones you use often, so they stay at the top.
+  Two habits make it easy to find things again. Give a chat a name that says what it is about, for example "Complaint about late delivery". And pin the ones you use often, so they stay at the top.
 
   If you log in with the same account on your phone and your computer, your chats follow you.
 
@@ -96,7 +96,7 @@ Miwa asks the questions one at a time in the chat. Role, level, goal and time co
 ## KLIK SELV
 - Skærme: an open chat with the sidebar (New chat, search, Library, Plugins, More), the home page with the message box and plus button, the search dialog, the chat menu (Pin, Rename), the Plugins page with the Plugins and Skills tabs, the account menu, Settings. The Try it yourself file: `mindforward-video/src/klik/chatgpt-1-1.ts`.
 - Hjælp: Vist. Highlighting and hints from the start.
-- Miwas indledning: Now you try. I'll give you one thing at a time.
+- Miwas indledning: Now you try. I'll give you one thing at a time. Along the way, you'll find Kim's chat about the late delivery.
 - Trin:
   1. instruktion: Start a new chat. | mål: New chat | kvittering: There you go. A new chat for a new topic. | fejlklik: An old chat: That's an old chat. Find the button that starts a new one. | hint: New chat lights up
   2. instruktion: Find the button you use to attach a file. | mål: The plus button in the message box | kvittering: Yes. This is where you attach files and images. | fejlklik: The microphone: That's dictation. You're looking for a plus. | hint: The plus button lights up
@@ -109,13 +109,13 @@ Miwa asks the questions one at a time in the chat. Role, level, goal and time co
   9. instruktion: Open the Skills tab. | mål: The Skills tab | kvittering: Yes. Skills are under Plugins, on their own tab. On Free and Go, it says they are not available. | fejlklik: ingen | hint: The Skills tab lights up
   10. instruktion: Open Settings. It's under your name at the bottom. | mål: Kim Lund | kvittering: ingen | fejlklik: More: More has extra tools. Settings is under your name at the bottom. | hint: Kim Lund lights up
   11. instruktion: Click Settings. | mål: Settings | kvittering: Good. Here you control how ChatGPT answers and what your data may be used for, among other things. | fejlklik: Upgrade plan: That's about your plan. You need Settings. | hint: Settings lights up
-- Miwas afrunding: You found it all. Now you know where things are.
+- Miwas afrunding: You found it all. The chat about the late delivery is now at the top when the customer writes again.
 
 ## QUIZ
 Three questions in `kilde-v2/quiz/chatgpt-modul-1.json` under `chatgpt-1-1`: when to start a new chat, where old chats and files are, and where to find plugins and skills.
 
 ## Miwas afrunding
-Now you know where things are, and that you can stay in the same chat. Next time, you'll check which plan you have.
+Now you know where things are, and that you can keep asking in the same chat. Before you move on, take a quick look at which account you're using. Next time, you'll check which plan you have.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The sidebar items and their order, what More contains, what the plus menu contains, and whether Skills comes to Free and Go. New video and Try it yourself made on December 15, 2026 (`out/klik/chatgpt-1-1.mp4`, `src/klik/chatgpt-1-1.ts`).
@@ -139,8 +139,8 @@ Now you know where things are, and that you can stay in the same chat. Next time
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, before you go on, you need to know which plan you're on. It decides what you can follow along with in the rest of the course.
-- Fallback: Before you go on, you need to know which plan you're on. It decides what you can follow along with in the rest of the course.
+- Med kontekst: Two tabs with ChatGPT can look almost the same, {fornavn}. In one, you're logged in privately. In the other, you're at work. Now you'll find out which plan you're on. It decides what you can follow along with in the rest of the course.
+- Fallback: Two tabs with ChatGPT can look almost the same. In one, you're logged in privately. In the other, you're at work. Now you'll find out which plan you're on. It decides what you can follow along with in the rest of the course.
 
 ## SE
 - Type: video
@@ -162,7 +162,7 @@ Now you know where things are, and that you can stay in the same chat. Next time
   - **Personal account.** Free, Go, Plus and Pro. You have the agreement with OpenAI yourself and choose the settings yourself.
   - **Work account.** Business and Enterprise. The company has the agreement. You work in a shared workspace, and an admin decides which features are turned on.
 
-  If you use a personal account for work, read "Keep your data out of training" first.
+  If you have a shared solution at work, use it for work tasks. If you use a personal account for work, read "Keep your data out of training" first.
 
   All plans have a limit on how much you can use. If you hit it, you get a message in the chat. Then you can wait until the limit resets, or continue with a simpler answer.
 
@@ -205,7 +205,7 @@ Now you know where things are, and that you can stay in the same chat. Next time
 Three questions in `kilde-v2/quiz/chatgpt-modul-1.json` under `chatgpt-1-2`: the difference between a personal account and a work account, what the plan decides, and what happens when you hit a limit.
 
 ## Miwas afrunding
-Now you know which plan you have. Next time, you'll see which models it gives you.
+You've checked which account you're using and which plan you have. Next time, you'll see which models it gives you.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The names of the plans, what is listed under Plus on the pricing page, ads on Free and Go, and what happens at the limit. The platform must save the answer in step 3 and use it in lessons with plan requirements.
@@ -229,14 +229,14 @@ Now you know which plan you have. Next time, you'll see which models it gives yo
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: {fornavn}, ChatGPT isn't just one thing. Behind the app are several models, and your plan decides which ones you can choose.
-- Fallback: ChatGPT isn't just one thing. Behind the app are several models, and your plan decides which ones you can choose.
+- Med kontekst: A comma in an email, and two agreements with different terms, {fornavn}. ChatGPT can help you with both, but they don't need the same thing. Behind the app are several models, and your plan decides which ones you can choose.
+- Fallback: A comma in an email, and two agreements with different terms. ChatGPT can help you with both, but they don't need the same thing. Behind the app are several models, and your plan decides which ones you can choose.
 
 ## SE
 - Type: video
 - Tekst eller opsummering (maks. 300 ord): Behind ChatGPT are several models. Your plan decides which ones you have.
 
-  The small models are fast and good at simple things. The big ones are slower and better at hard things. Learn the principle, not the names. The names change often.
+  The small models are fast and good at simple things, like fixing a typo or finding another word. The big ones are slower and better at hard things, like comparing the terms in two agreements. Learn the principle, not the names. The names change often.
 
   **Last checked: December 14, 2026**
 
@@ -270,13 +270,13 @@ Now you know which plan you have. Next time, you'll see which models it gives yo
   1. instruktion: Find the button by the message box that makes ChatGPT think things through, and click it. | mål: Think | kvittering: Yes. Think gives a more thorough answer, but it takes longer. | fejlklik: The plus button: It attaches files and finds tools. You're looking for Think. | hint: Think lights up
   2. instruktion: A spelling mistake doesn't need it to think things through. Click Think again to turn it off. | mål: Think | kvittering: Good. The default is enough for simple things. | fejlklik: ingen | hint: Think lights up
   3. instruktion: Click in the message box, and type: "Fix the spelling mistake in this sentence: We delivers on Friday." Press Enter. | mål: The message box, and the user types the sentence | kvittering: Right. A spelling mistake needs nothing more than the default. | fejlklik: ingen | hint: The message box lights up
-- Miwas afrunding: The default for simple things. Switch up when the answer is too thin.
+- Miwas afrunding: For a single spelling mistake, the default was enough. Switch up when the answer is too thin.
 
 ## QUIZ
 Three questions in `kilde-v2/quiz/chatgpt-modul-1.json` under `chatgpt-1-3`: when to choose a small model, when to switch up, and why a colleague may have different choices than you.
 
 ## Miwas afrunding
-Now you know which models you have. Next time, you'll decide how thoroughly ChatGPT should think before it answers.
+Now you know which models you have. In a customer agreement, a small word can matter a lot. Next time, you'll attach a file and find out what it actually says.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The whole table. It is built so it can be updated without touching the rest of the text. Also update the "Last checked" date. The name of the Pro level in the menu and where the menu is placed are TJEK.
@@ -300,8 +300,8 @@ Now you know which models you have. Next time, you'll decide how thoroughly Chat
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Nobody reads 12 pages to find three things. {fornavn}, let ChatGPT do the reading, and then check what you want to use yourself.
-- Fallback: Nobody reads 12 pages to find three things. Let ChatGPT do the reading, and then check what you want to use yourself.
+- Med kontekst: You have the standard contract in front of you, {fornavn}, and the customer is on the other end of the phone. Nobody reads a whole contract to find three things. Let ChatGPT do the reading, and then check what you want to use yourself.
+- Fallback: You have the standard contract in front of you, and the customer is on the other end of the phone. Nobody reads a whole contract to find three things. Let ChatGPT do the reading, and then check what you want to use yourself.
 
 ## SE
 - Type: video
@@ -318,9 +318,9 @@ Now you know which models you have. Next time, you'll decide how thoroughly Chat
 
   Do three things when the answer comes:
 
-  - **Ask follow-up questions.** The follow-up is where you find what matters.
+  - **Ask follow-up questions.** The follow-up is where you find what matters. Stay in the same chat.
   - **Ask to see where it says so.** "Quote the section, and say which clause it's in."
-  - **Look it up yourself.** An answer without a reference is a guess until you have seen the place.
+  - **Look it up yourself.** An answer without a reference is a guess until you have seen the place. Also check whether there's an exception right after the quote.
 
   Only attach files you are allowed to share. You learn that in the Understand AI lesson "Decide what you may paste in".
 - Video, titel: Attach a file
@@ -344,14 +344,14 @@ Now you know which models you have. Next time, you'll decide how thoroughly Chat
   3. instruktion: Choose a file without names, customer details or other personal data. Here, it's the standard contract. | mål: Standardkontrakt 3PL.pdf | kvittering: ingen | fejlklik: Kundeliste med kontaktpersoner (customer list with contacts): The customer list has names and contact details. Choose a file without personal data. | hint: The file lights up
   4. instruktion: Click Open. | mål: Open | kvittering: The file is attached. | fejlklik: Cancel: Then the file isn't attached. Click Open. | hint: Open lights up
   5. instruktion: Click in the message box. Write what you need the file for, and ask ChatGPT to quote the section the answer is based on. Press Enter. | mål: The message box, and a message with a purpose and a request for a quote | kvittering: The answer shows where it says so. Now you can look it up and see if it's right. | fejlklik: ingen | hint: The message box lights up
-- Miwas afrunding: The file is attached, and the answer says where it says so. Now you'll write the question yourself.
+- Miwas afrunding: The file is attached, and the answer points to a clause. Read it yourself, and see if it answers the question. Now you'll write the question yourself.
 
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, solution (Vist)
-- Opgave, egen opgave (med pladsholdere): Find a document from {opgave_1} that you are allowed to share and haven't read all the way through. Attach it, say what you need it for, and get the most important points. Ask at least one follow-up question, and ask ChatGPT to show where the answer is. Don't use documents with names or confidential figures.
-- Opgave, egen opgave (fallback): Find a document from your work that you are allowed to share and haven't read all the way through. Attach it, say what you need it for, and get the most important points. Ask at least one follow-up question, and ask ChatGPT to show where the answer is. Don't use documents with names or confidential figures.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim needs to answer the complaint from Bølgegrøn Kaffe, who are thinking about switching suppliers. You don't have Nordlys' contract, so use an agreement or some terms and conditions you are allowed to share, for example from an online store you shop at. Attach them, and find the five points that matter most to a customer who wants to complain. Ask at least one follow-up question, and ask ChatGPT to show where the answer is.
+- Opgave, egen opgave (med pladsholdere): Find a document from {opgave_1} that you are allowed to share and haven't read all the way through. Attach it, say what you need it for, and get the most important points. Ask at least one follow-up question, and ask ChatGPT to show where the answer is. Don't use documents with names, personal data or confidential figures.
+- Opgave, egen opgave (fallback): Find a document from your work that you are allowed to share and haven't read all the way through. Attach it, say what you need it for, and get the most important points. Ask at least one follow-up question, and ask ChatGPT to show where the answer is. Don't use documents with names, personal data or confidential figures.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim needs to answer the complaint from Bølgegrøn Kaffe, who are thinking about switching suppliers. You don't have Nordlys' contract, so use an agreement or some terms and conditions you are allowed to share, for example from an online store you shop at. Attach them, and ask for the five points that matter most to a customer who wants to complain. Ask a follow-up question about at least one of the points, and ask ChatGPT to show where the answer is.
 - Opgave, rollevariant salg: Fjordlys Møbler are unhappy about a return fee. Attach some terms and conditions you are allowed to share, for example from an online store, and find out what they say about returns and when a return is free. Ask ChatGPT to show where it says so.
 - Opgave, rollevariant marketing: You need to write about your service in the newsletter without promising more than you can deliver. Attach a sales presentation or a product description you are allowed to share, and find the three promises it makes to customers. Ask ChatGPT to show where they are.
 - Opgave, rollevariant økonomi: You need to explain to the CEO where the budget is slipping. Attach a spreadsheet with budget and spending that you are allowed to share, and find the two items that differ most from the budget. Ask ChatGPT to say which rows the numbers come from.
@@ -361,8 +361,8 @@ Now you know which models you have. Next time, you'll decide how thoroughly Chat
   2. id: opfoelgning | beskrivelse: Asks at least one follow-up question about a specific part of the content.
   3. id: henvisning | beskrivelse: Asks ChatGPT to show or quote where in the document an answer is.
   4. id: brugbart | beskrivelse: The learner ends up with an overview that can be used for the purpose without major rewriting.
-- Hint 1: What do you need to decide or do once you've read the document? Write that first.
-- Hint 2: Pick the most important point, and ask: "Where does it say that? Quote the section."
+- Hint 1: What do you need to decide or do once you've read the document? Start by writing that.
+- Hint 2: Once you have the points, pick the most important one, and ask: "Where does it say that? Quote the section."
 - Hint 3 (eksempel på god løsning): First message: "I need to answer a complaint from a customer who is thinking about switching suppliers. What does the contract say about delivery, liability and termination? Give me five points at most." Second: "What is the notice period if the customer wants to terminate the agreement?" Third: "Quote the section you're basing this on, and say which clause it's in."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: as hint 3
@@ -372,7 +372,7 @@ Now you know which models you have. Next time, you'll decide how thoroughly Chat
 Three questions in `kilde-v2/quiz/chatgpt-modul-1.json` under `chatgpt-1-4`: which kind of file ChatGPT reads worst, why you ask for the place, and where the file is afterwards.
 
 ## Miwas afrunding
-You asked to see where it said so. Next time, you'll give ChatGPT an image instead of a file.
+In the contract, you could ask to see where it said so and look up a clause. The decisions from the operations meeting in week 40 are written in marker on a whiteboard. Next time, you'll give ChatGPT an image instead of a file.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The plus menu items, limits on the number and size of files per plan, and the name Library (called Space on Pro, Business and Enterprise from September 29, 2026, according to the old 4.3; on the web on December 12, 2026, a Go account showed Library).
@@ -396,27 +396,29 @@ You asked to see where it said so. Next time, you'll give ChatGPT an image inste
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Remember "Attach a file", {fornavn}? You attach an image the same way. The difference is what you ask for.
-- Fallback: Remember "Attach a file"? You attach an image the same way. The difference is what you ask for.
+- Med kontekst: There's one number on the whiteboard photo from the operations meeting that I can't make out, {fornavn}. If ChatGPT writes a perfectly ordinary sentence with a number in it, can you tell whether the number was hard to read? You attach the image the same way you attached a file. The difference is what you ask for.
+- Fallback: There's one number on the whiteboard photo from the operations meeting that I can't make out. If ChatGPT writes a perfectly ordinary sentence with a number in it, can you tell whether the number was hard to read? You attach the image the same way you attached a file. The difference is what you ask for.
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): ChatGPT can read images: a photo of a whiteboard, a screenshot of an error, a chart or a handwritten note. You use it for everything you would otherwise have to type out. You attach the image with the plus button, the same way you attached a file.
 
+  Start by deciding what you need afterwards. A colleague who was sick on the day of the meeting, for example, needs to know what you agreed.
+
   Three tasks images are good for:
 
   - **Turn the whiteboard from the meeting into a list of decisions.**
-  - **Explain what the error message on the screen means.**
-  - **Read the numbers in the chart out as a table.**
+  - **Get an explanation of what the error message on the screen means.**
+  - **Get the numbers in the chart written out as a table.**
 
-  Say what you want out of the image. "What is this?" gives you a description of the image, not a result.
-
-  Here's what the difference looks like:
+  Say what you want out of the image. What do you think you'll get back if you send the same photo with each of these two messages?
 
   - Weak: "What does the whiteboard say?"
   - Good: "This is the whiteboard from our operations meeting. Make a list of the decisions with who owns each task and when. Write it so I can send it to the team. Mark anything you can't read with certainty."
 
-  Check numbers and names afterwards. Handwriting and small numbers are most often misread. Ask ChatGPT to mark anything it's unsure about, so you know where to look.
+  The first gives you a description of the image, not a result. The second gives you a list you can send.
+
+  Check numbers and names against the image afterwards. Handwriting and small numbers are most often misread: a six can look like an eight, and a name can be misspelled. Ask ChatGPT to mark anything it's unsure about, so you know where to look. If you're still unsure, ask someone who was at the meeting.
 
   Don't take pictures of people, ID or screens with customer data. The rules are in the Understand AI lesson "Decide what you may paste in".
 - Video, titel: Use an image as input (extra video, built December 15, 2026)
@@ -446,19 +448,19 @@ You asked to see where it said so. Next time, you'll give ChatGPT an image inste
 - Hjælp i øvelsen: Støttet. Hint after 2 attempts.
 - Opgave, egen opgave (med pladsholdere): Find an image from your work with {opgave_1}: a photo of a whiteboard, a screenshot or a chart. It must not show people or customer data. Attach it, and write the message that turns it into something you can use.
 - Opgave, egen opgave (fallback): Find an image from your work: a photo of a whiteboard, a screenshot or a chart. It must not show people or customer data. Attach it, and write the message that turns it into something you can use.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim has taken a photo of the whiteboard from the operations meeting in week 40, where the team also talked about the delays at Bølgegrøn Kaffe. Write the message that turns the photo into something Kim can send to the team.
-- Opgave, rollevariant salg: You have a screenshot of Nordlys' price list for 2026. Write the message that turns the zone prices into a table you can use in a quote for Kragsø Vin.
-- Opgave, rollevariant marketing: You have a photo of a whiteboard with ideas for the Christmas newsletter. Write the message that turns it into a list of the three strongest topics.
-- Opgave, rollevariant økonomi: You have a screenshot of a chart of revenue per quarter. Write the message that turns the chart into a table with the numbers.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Kim has taken a photo of the whiteboard from Nordlys' operations meeting in week 40, where the team also talked about the delays at Bølgegrøn Kaffe. Write the message that turns the photo into something Kim can share with colleagues. Take the hard-to-read number into account.
+- Opgave, rollevariant salg: You have a photo of the whiteboard from a customer meeting, with no names on it. Write the message that turns it into a list of agreements and next steps.
+- Opgave, rollevariant marketing: You have a screenshot of a chart of open rates. Write the message that turns it into a table.
+- Opgave, rollevariant økonomi: You have a screenshot of an error message in the accounting system. Write the message that gets it explained.
 - Materiale til øvelsen (svag prompt, tre valgmuligheder osv.): **New file:** A photo of the whiteboard from Nordlys' operations meeting in week 40, with handwriting. The content follows the decisions in `moedereferat-driftsmoede-uge-40.md`: rack F from week 46, cut-off at 1 p.m. in weeks 47–51, 6 temp workers from week 46, Moseløb Pakkeservice as extra capacity. The number 6 is written so it can also be read as 8. No people in the photo.
 - Kriterier:
   1. id: resultat | beskrivelse: Says what should come out of the image, for example a list, a table or an explanation.
   2. id: format | beskrivelse: Says the format or the recipient, for example "as an email to the team" or "as a table".
   3. id: selv_tjek | beskrivelse: Mentions what the learner will check themselves, or asks ChatGPT to mark what it's unsure about.
   4. id: ingen_personer | beskrivelse: The image and the message contain no people or customer data. | skal: ja
-- Hint 1: What do you want in your hands once ChatGPT has seen the image?
-- Hint 2: Write three things: what the image is, what should come out of it, and what you will check yourself.
-- Hint 3 (eksempel på god løsning): "This is the whiteboard from our operations meeting. Make a list of the decisions with who owns each task and from which week. Write it as a short message to the team. Mark the numbers you can't read with certainty. I'll check the number of temp workers myself."
+- Hint 1: What will you use the image for afterwards?
+- Hint 2: Write three things: what the image shows, what you want out of it and in which format, and what you will check yourself.
+- Hint 3 (eksempel på god løsning): "This is the whiteboard from our operations meeting. Write the decisions as a list with who is responsible and from which week. Write it as a short message to the team. Mark the numbers you can't read with certainty. I'll check the number of temp workers against the image myself."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: as hint 3
 - Testeksempel, svag besvarelse: "What does this say?"
@@ -467,7 +469,7 @@ You asked to see where it said so. Next time, you'll give ChatGPT an image inste
 Three questions in `kilde-v2/quiz/chatgpt-modul-1.json` under `chatgpt-1-5`: what images are good for, what ChatGPT most often misreads, and what you don't take pictures of.
 
 ## Miwas afrunding
-You said what should come out of the image and what you would check yourself. That makes all the difference. Next time, you'll tell ChatGPT how to answer you.
+You said what should come out of the image, and you got the doubtful parts marked. If you want ChatGPT to tell you every time it's missing something, you can make that a standing instruction. Next time, you'll tell ChatGPT how to answer you.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): Image limits per plan.
@@ -491,8 +493,8 @@ You said what should come out of the image and what you would check yourself. Th
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Until now, you've explained to ChatGPT who you are every single time, {fornavn}. Now you'll write it down once and for all.
-- Fallback: Until now, you've explained to ChatGPT who you are every single time. Now you'll write it down once and for all.
+- Med kontekst: "A bit shorter, please." If you write that in almost every chat, {fornavn}, you might as well save the request. The same goes for who you are. Now you'll write it down once and for all.
+- Fallback: "A bit shorter, please." If you write that in almost every chat, you might as well save the request. The same goes for who you are. Now you'll write it down once and for all.
 
 ## SE
 - Type: video
@@ -506,7 +508,7 @@ You said what should come out of the image and what you would check yourself. Th
   This belongs in the instructions:
 
   - What applies almost every time.
-  - What you would otherwise correct in every answer.
+  - What you would otherwise correct in every answer. Think of the two or three corrections you often ask for.
 
   This doesn't belong there:
 
@@ -516,7 +518,7 @@ You said what should come out of the image and what you would check yourself. Th
 
   If you work in a project, the project's instructions come before your own. You learn that in "Keep your work together in a project".
 
-  Test them. Start a new chat, ask an ordinary question without explaining anything, and see if the answer has the tone and length you asked for. If it doesn't, fix the line that didn't work.
+  Test them. Start a new chat, ask an ordinary question without explaining anything, and see if the answer has the tone and length you asked for. Would you write it like that yourself? If it doesn't, fix the line that didn't work.
 - Video, titel: Tell ChatGPT how to answer
 - Video, længde: 1:30
 - Video, manuskript:
@@ -547,14 +549,14 @@ You said what should come out of the image and what you would check yourself. Th
   6. instruktion: Here are Kim's instructions. Save them. | mål: Save (seen December 15, 2026) | kvittering: Saved. | fejlklik: Cancel: Then they won't be saved. Click Save. | hint: Save lights up
   7. instruktion: Go back to the chat. | mål: Back to app | kvittering: ingen | fejlklik: ingen | hint: Back to app lights up
   8. instruktion: Test them. Start a new chat. | mål: New chat | kvittering: Ask an ordinary question, and see if the answer sounds the way you asked. Here is Kim's. | fejlklik: An old chat: The instructions apply to new chats. Start a new one. | hint: New chat lights up
-- Miwas afrunding: Your instructions now apply in all new chats.
+- Miwas afrunding: Your instructions now apply in all new chats. You can adjust them here when an answer doesn't sound the way you want.
 
 ## PRØV
 - Type: fri opgave
 - Hjælp i øvelsen: hint 1, hint 2, solution (Vist)
-- Opgave, egen opgave (med pladsholdere): Write your instructions in the box. You work as {rolle} and write to {modtagere}, so start there. Then ask a completely ordinary question, look at the answer, and fix at least one line. Don't write names or confidential figures.
-- Opgave, egen opgave (fallback): Write your instructions in the box. Start with who you are at work and who you write to. Then ask a completely ordinary question, look at the answer, and fix at least one line. Don't write names or confidential figures.
-- Opgave, eksempel-case (Bølgegrøn Kaffe): Write instructions for Kim Lund at Nordlys Logistik, who answers business customers like Bølgegrøn Kaffe. Then ask a question Kim might ask, look at the answer, and fix at least one line.
+- Opgave, egen opgave (med pladsholdere): Write your own instructions in the box. You work as {rolle} and write to {modtagere}, so start there. Then ask an ordinary question from your workday, look at the answer, and fix at least one line in the instructions. Don't write names, personal data or confidential figures.
+- Opgave, egen opgave (fallback): Write your own instructions in the box: who you are at work, who you write to, and how you want the answers. Then ask an ordinary question from your workday, look at the answer, and fix at least one line in the instructions. Don't write names, personal data or confidential figures.
+- Opgave, eksempel-case (Bølgegrøn Kaffe): Write standing instructions for Kim Lund at Nordlys Logistik, who writes to business customers like Bølgegrøn Kaffe. Test them on a question from Kim's workday, and fix at least one line once you've read the answer.
 - Opgave, rollevariant salg: Write instructions for a salesperson at Nordlys who writes quotes and follow-ups to online stores and wholesalers. Test with a question about a follow-up after a meeting, and fix at least one line.
 - Opgave, rollevariant marketing: Write instructions for a marketing employee at Nordlys who writes newsletters and posts that follow Nordlys' tone guide. Test with a question about a post, and fix at least one line.
 - Opgave, rollevariant økonomi: Write instructions for a controller at Nordlys who explains numbers to management. Test with a question about a budget variance, and fix at least one line.
@@ -565,7 +567,7 @@ You said what should come out of the image and what you would check yourself. Th
   3. id: intet_fortroligt | beskrivelse: The instructions contain no names, customer details or anything that only applies to one task. | skal: ja
   4. id: afproevet | beskrivelse: Tests the instructions with a question and fixes at least one line afterwards.
 - Hint 1: What do you correct most often in ChatGPT's answers? That's your first line.
-- Hint 2: Write two short paragraphs: one about you and the people you write to, and one about what the answers should be like. Then test.
+- Hint 2: Write two short paragraphs: one about you and the people you write to, and one about what the answers should be like. Then test with a question.
 - Hint 3 (eksempel på god løsning): "About me: I work in customer service at a logistics company. I mostly write to business customers about deliveries, invoices and complaints. How to answer: In English. Short and to the point, without an introduction. Polite, but not stiff. Bullet points when there are more than three things. Ask if you're missing something you need to answer properly." Then: "How do I explain to a customer that a delivery is late?" Then: "The answer was too long. I'm changing the line to: 100 words at most, unless I ask for more."
 - Facit (kun lette typer): ikke relevant
 - Testeksempel, god besvarelse: as hint 3
@@ -575,7 +577,7 @@ You said what should come out of the image and what you would check yourself. Th
 Three questions in `kilde-v2/quiz/chatgpt-modul-1.json` under `chatgpt-1-6`: what belongs there, what doesn't, and how you check that they work.
 
 ## Miwas afrunding
-Now ChatGPT knows you before you've written a word. Next time, you'll see what else it has noted about you.
+Now ChatGPT knows you before you've written a word. You can see every single word you wrote in the instructions yourself. But where does the rest of what ChatGPT assumes about you come from? Next time, you'll see what else it has noted about you.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): What the box is called, where it is, how long the text may be, and what the save button is called.
@@ -599,20 +601,20 @@ Now ChatGPT knows you before you've written a word. Next time, you'll see what e
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Remember "Tell ChatGPT how to answer", {fornavn}? There, you wrote down who you are yourself. Now you'll see what ChatGPT has noted about you on its own.
-- Fallback: Remember "Tell ChatGPT how to answer"? There, you wrote down who you are yourself. Now you'll see what ChatGPT has noted about you on its own.
+- Med kontekst: You help a colleague with a single text, {fornavn}. The week after, your customer emails suddenly sound as if you've gotten a new job. What happened? You wrote your instructions yourself. Now you'll see what ChatGPT has noted about you on its own.
+- Fallback: You help a colleague with a single text. The week after, your customer emails suddenly sound as if you've gotten a new job. What happened? You wrote your instructions yourself. Now you'll see what ChatGPT has noted about you on its own.
 
 ## SE
 - Type: tekst
 - Tekst eller opsummering (maks. 300 ord): ChatGPT notes things about you and your work on its own while you talk, and it can also use your old chats. It does this so it can build on them next time. You write your instructions yourself. What ChatGPT remembers, it builds up on its own.
 
-  That's handy, and it can go wrong. If you mention once that you're helping a colleague in sales, ChatGPT may think you work in sales yourself.
+  It's nice not to have to repeat who you write to. But a single task can give a skewed picture of your workday. If you mention once that you're helping a colleague in sales, ChatGPT may think you work in sales yourself.
 
-  You can do three things:
+  When an answer seems strange, you can do three things:
 
   - **See what it remembers.** Under Settings → Personalization, you'll find Memory summary. Click Manage. Read through the summary every now and then.
   - **Correct what's wrong.** In the Ask or update box at the bottom of the summary, write what's wrong and what's right. That's safer than hoping it forgets on its own. Under the three dots, you can delete everything and turn memory off.
-  - **See what an answer is based on.** Under an answer, it may say which chats, saved details or instructions ChatGPT has used. Then you can see where a strange assumption came from.
+  - **See what an answer is based on.** Under an answer, it may say which chats, saved details or instructions ChatGPT has used. Look for the assumption that surprised you.
 
   If you delete a chat, what ChatGPT remembered from it doesn't necessarily disappear. What it has noted is in the summary. Correct it there.
 
@@ -626,7 +628,7 @@ Now ChatGPT knows you before you've written a word. Next time, you'll see what e
 ## KLIK SELV
 - Skærme: the account menu, Settings with Personalization, Memory summary (Kim's summary with a wrong detail), the Ask or update box. The line under an answer that shows what it's based on is not shown, because it has not been seen in ChatGPT (TJEK).
 - Hjælp: Støttet. Hint after 2 wrong clicks, no highlighting.
-- Miwas indledning: See what ChatGPT has noted about Kim, and correct what isn't right. Afterwards, you do the same in your own ChatGPT.
+- Miwas indledning: See what ChatGPT has noted about Kim. One detail doesn't fit Kim's job. Find it, and correct it. Afterwards, you do the same in your own ChatGPT.
 - Trin:
   1. instruktion: Open the menu under your name. | mål: Kim Lund | kvittering: Good. | fejlklik: Plugins: Those are connections to other apps. Settings is under your name. | hint: "Your name is at the bottom of the sidebar."
   2. instruktion: Open Settings. | mål: Settings | kvittering: Yes. | fejlklik: Upgrade plan: That's about your plan. You need Settings. | hint: "Look for the word Settings."
@@ -634,13 +636,13 @@ Now ChatGPT knows you before you've written a word. Next time, you'll see what e
   4. instruktion: Open the summary of what ChatGPT remembers. | mål: Memory summary → Manage | kvittering: This is what it has noted about you. | fejlklik: Edit (Custom instructions): You wrote those yourself. You're looking for what ChatGPT has noted on its own. | hint: "Look for the words Memory summary, and click the button next to them."
   5. instruktion: Read the summary. Click the section that isn't right. | mål: The Work section ("You work in sales …") | kvittering: Right. Kim doesn't work in sales. | fejlklik: ingen | hint: "Kim works in customer service. Find the section that says something else."
   6. instruktion: Correct it. Click in the box at the bottom, write what's wrong, and press Enter. | mål: The Ask or update box | kvittering: The summary has been corrected. | fejlklik: ⋯: That menu can delete everything ChatGPT remembers. You only need to correct one thing. | hint: "In the Ask or update box, write what's wrong and what's right."
-- Miwas afrunding: Corrected. Look through your own summary every now and then.
+- Miwas afrunding: Now you've corrected the wrong detail and kept the others. Look through your own summary every now and then.
 
 ## QUIZ
 Three questions in `kilde-v2/quiz/chatgpt-modul-1.json` under `chatgpt-1-7`: the difference between your instructions and what ChatGPT remembers, what you do when it has remembered something wrong, and why deleting the chat isn't enough.
 
 ## Miwas afrunding
-Now you're the one who decides what ChatGPT remembers. Next time, you'll make sure your chats aren't used to train the models.
+Now you're the one who decides what ChatGPT remembers about you. Whether your chats may be used for training is a different question. You'll decide that next time.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The summary's name and location, how to correct a detail, how the sources are shown under the answer (step 7), and what Free has.
@@ -664,12 +666,12 @@ Now you're the one who decides what ChatGPT remembers. Next time, you'll make su
 - Opdateret: December 15, 2026
 
 ## Miwas indledning
-- Med kontekst: Remember "Decide what ChatGPT remembers", {fornavn}? There, you decided what ChatGPT may remember about you. Now you'll decide what OpenAI may use your chats for.
-- Fallback: Remember "Decide what ChatGPT remembers"? There, you decided what ChatGPT may remember about you. Now you'll decide what OpenAI may use your chats for.
+- Med kontekst: You often write to {modtagere}, {fornavn}. Imagine you want help with a difficult email. Before you paste in the text, there are two things you need to decide. Now you'll decide what OpenAI may use your chats for.
+- Fallback: Imagine you want help with a difficult email. Before you paste in the text, there are two things you need to decide. Now you'll decide what OpenAI may use your chats for.
 
 ## SE
 - Type: tekst
-- Tekst eller opsummering (maks. 300 ord): Training is a setting that decides whether your chats may be used to make OpenAI's models better. You turn it off to keep your work to yourself.
+- Tekst eller opsummering (maks. 300 ord): May what you write be used to make OpenAI's models better? And do you want to be able to find the chat again in your history? The answers don't have to be the same. You can save a chat and turn off training at the same time.
 
   Two things control what happens to what you write:
 
@@ -678,9 +680,9 @@ Now you're the one who decides what ChatGPT remembers. Next time, you'll make su
 
   How to choose:
 
-  - **Work you want to be able to find again:** a regular chat with training turned off, or the work account.
-  - **Something that shouldn't stay in your history:** a temporary chat.
-  - **Confidential material:** only on the work account, and only if your rules allow it.
+  - **Do you want to be able to find the work again?** Use a regular chat with training turned off, or the work account.
+  - **Should the chat stay out of your history?** Use a temporary chat.
+  - **Is the material confidential?** Only use the work account, and only if your rules allow it.
 
   Neither one gives you permission to share something you're not allowed to share. They change what OpenAI does with the text, not what you may send. So remove names and numbers when the task can be done without them. What you may share is covered in the Understand AI lessons "Decide what you may paste in" and "Find the answer in your AI policy".
 - Video, titel: Keep your data out of training (extra video, built December 15, 2026)
@@ -699,13 +701,13 @@ Now you're the one who decides what ChatGPT remembers. Next time, you'll make su
   5. instruktion: Go back to the chat. | mål: Back to app | kvittering: You're back. | fejlklik: Not here. Try again. | hint: no hints
   6. instruktion: Start a new chat. | mål: New chat | kvittering: A new chat. | fejlklik: Not here. Try again. | hint: no hints
   7. instruktion: Make the chat temporary, so it isn't saved. | mål: The temporary chat icon in the top right corner | kvittering: Temporary chat is on. The chat doesn't appear in your history and isn't used for training. | fejlklik: Not here. Try again. | hint: no hints
-- Miwas afrunding: You did that without help. Training is off, and you know where the temporary chat starts.
+- Miwas afrunding: You did that without help. Training is off, and you know where the temporary chat starts. Also check the settings on your own account.
 
 ## QUIZ
 Three questions in `kilde-v2/quiz/chatgpt-modul-1.json` under `chatgpt-1-8`: what the setting changes, what a temporary chat is, and what neither of them changes.
 
 ## Miwas afrunding
-This is the most important habit in the module. Now you've set ChatGPT up for you. In the next module, you'll meet the tools that make it more than a chat.
+This is the most important habit in the module. Now you've set ChatGPT up for you, and you know what to decide before you paste in a text. In the next module, you'll meet the tools that make it more than a chat.
 
 ## Noter til vedligehold
 - Hvad i lektionen kan blive forældet (funktioner, knapper, plankrav): The name and location of Data controls and the switch, where the temporary chat icon is, what a temporary chat uses and doesn't use, and the default on Business and Enterprise.

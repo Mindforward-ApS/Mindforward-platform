@@ -192,6 +192,38 @@
         "correctIndex": 2,
         "explanation": "A prototype shows the idea. It has to be built for real before customers can use it."
       }
+    ],
+    "claude-3-7": [
+      {
+        "question": "Why does a reference work better than a description?",
+        "options": [
+          "Because a style is easier to show than to explain",
+          "Because Claude doesn't understand words",
+          "Because Claude then copies the reference exactly"
+        ],
+        "correctIndex": 0,
+        "explanation": "A few words about the style help. An example helps more."
+      },
+      {
+        "question": "Which two things do you say along with the reference?",
+        "options": [
+          "Who made it, and when",
+          "What should be kept, and what should be replaced",
+          "How large the file is, and what format it has"
+        ],
+        "correctIndex": 1,
+        "explanation": "When you say what should carry over, there's less risk that old text and old prices come along too."
+      },
+      {
+        "question": "What do you not use as a reference?",
+        "options": [
+          "Your own old one-pager",
+          "Your own presentation",
+          "A competitor's brochure"
+        ],
+        "correctIndex": 2,
+        "explanation": "Choose a reference you made yourselves and are allowed to use."
+      }
     ]
   }
 }
