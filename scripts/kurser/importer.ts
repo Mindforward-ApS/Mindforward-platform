@@ -24,6 +24,8 @@ import {
   type LessonJson,
   type ModuleJson,
 } from "../../src/lib/schemas/kurser";
+import { lessonIdFor } from "../../src/lib/kurser-lektion-id";
+import { parseSort } from "../../src/lib/kurser-sorter";
 
 const ROOT = join(process.cwd(), "content/kurser");
 const SRC_DA = join(ROOT, "kilde-v2");
@@ -200,6 +202,8 @@ function block(name: string, body: string[], lessonHelp: Help): Block | null {
     if (type.startsWith("vælg den bedste") && opts.length < 2) fail(`PRØV "${type}" has no options A/B/C in Materiale til øvelsen`);
     const answer = opts.length && facit ? (/^\**([A-D])\b/.exec(facit.trim())?.[1] ?? null) : null;
     if (opts.length && !answer) fail(`PRØV "${type}" has no facit letter`);
+    const sorted = type === "sortér" ? parseSort(material && clean(material), facit && clean(facit)) : null;
+    if (sorted && !sorted.ok) fail(`PRØV "sortér": ${sorted.error}`);
     const role = (k: string) => {
       const v = get(fs, `Opgave, rollevariant ${k}`);
       return none(v) ? null : clean(v!);
@@ -222,6 +226,7 @@ function block(name: string, body: string[], lessonHelp: Help): Block | null {
       material: none(material) || /^(Ingen|None)\b/.test(material!.trim()) || !/^(ret prompten|hvad mangler)/.test(type) ? null : clean(material!.replace(/^[^"\n]{1,70}:\s*(?=")/, "").replace(/\s+TJEK:[\s\S]*$/, "")),
       options: opts,
       answer,
+      ...(sorted?.ok ? { sort: sorted.sort } : {}),
       criteria: criteria(get(fs, "Kriterier")),
       // "ingen" in a Selv lesson means no hint: never shown.
       hints: [get(fs, "Hint 1"), get(fs, "Hint 2"), get(fs, "Hint 3")].map((h) => orEmpty(h)),
@@ -260,7 +265,7 @@ function lesson(text: string, slug: string, moduleNr: number): LessonJson | null
   const prevWhere = where;
   where = `${prevWhere} › Lektion ${nr}${id ? ` (${id})` : ""}`;
   try {
-    const expected = `${slug}-${head[1]}-${head[2]}`;
+    const expected = lessonIdFor(slug, nr);
     if (id !== expected) fail(`id is "${id}", expected "${expected}"`);
     if (Number(head[1]) !== moduleNr) fail(`lesson ${nr} is in the file for module ${moduleNr}`);
     const level = Number(get(meta, "Niveau"));
@@ -376,7 +381,7 @@ function plannedModules(slug: string): ModuleJson[] {
       lessons: m.lessons.map((l, j) => {
         const lnr = /^\d+\.\d+$/.test(l.n) ? l.n : `${nr}.${j + 1}`;
         return {
-          id: `${slug}-${lnr.replace(".", "-")}`,
+          id: lessonIdFor(slug, lnr),
           nr: lnr,
           title: l.t,
           goal: "",

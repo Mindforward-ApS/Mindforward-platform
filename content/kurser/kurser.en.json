@@ -10,13 +10,261 @@
       "modules": [
         {
           "nr": 1,
-          "title": "Language models",
-          "subtitle": "Understand what you are talking to and what it is good at.",
+          "title": "What is AI?",
+          "subtitle": "An email lands in your inbox. Who sorted it, who can help you reply, and what do you need to decide for yourself?",
           "level": 1,
           "lessons": [
             {
-              "id": "forstaa-ai-1-1",
+              "id": "forstaa-ai-1-4",
               "nr": "1.1",
+              "title": "Forstå, hvad AI er",
+              "goal": "Du kan forklare, hvad AI er, og kende forskel på regler, machine learning og deep learning.",
+              "level": 1,
+              "goalType": "Viden",
+              "help": "vist",
+              "chain": null,
+              "still": "",
+              "pending": false,
+              "noLicence": null,
+              "rhythm": "kort",
+              "minutes": 7,
+              "plan": "Ingen. Lektionen er uafhængig af værktøj.",
+              "status": "Ny lektion, tilføjet 21. december 2026 efter Nicholas' ønske om, at forløbet begynder med, hvad AI er. Ikke læst af en fagperson.",
+              "optional": false,
+              "tjek": 0,
+              "intro": {
+                "withContext": "Hej, {fornavn}. Jeg hedder Sofia. Prøv at tænke tilbage på din morgen. Foreslog telefonen en hurtigere vej til arbejde? Var de værste reklamer allerede sorteret fra i din indbakke? Måske har du brugt AI, længe før du tog fat på dagens første opgave som {rolle}.",
+                "fallback": "Hej. Jeg hedder Sofia. Prøv at tænke tilbage på din morgen. Foreslog telefonen en hurtigere vej til arbejde? Var de værste reklamer allerede sorteret fra i din indbakke? Måske har du brugt AI, længe før du tog fat på dagens første opgave."
+              },
+              "blocks": [
+                {
+                  "kind": "se",
+                  "label": "SE",
+                  "type": "tekst",
+                  "text": "AI er en forkortelse for *artificial intelligence*. På dansk kalder vi det **kunstig intelligens**. Det er en fælles betegnelse for computersystemer, der fx kan genkende tale, forudsige, hvor travlt der bliver på et lager, eller skrive en tekst.\n\nDu møder måske allerede AI flere steder i løbet af en dag.\n\n- **Spamfilteret** vurderer, hvilke mails der ligner uønsket post.\n- **Ruteplanlæggeren** anslår, hvor lang tid turen tager i morgentrafikken.\n- **Streamingtjenesten** foreslår en film, du måske har lyst til at se.\n\nMen hvordan finder computeren ud af, hvad den skal gøre? Se på to måder at sortere mails på.\n\n- **Faste regler.** Du beder mailprogrammet flytte alle beskeder fra én bestemt adresse til mappen »Nyhedsbreve«. En ny afsender falder uden for reglen.\n- **Maskinlæring.** Et spamfilter kan trænes på mails, som mennesker har markeret som spam eller almindelig post. Det lærer at genkende mønstre og kan derfor også vurdere en mail fra en afsender, det aldrig har set før. På engelsk hedder det *machine learning*.\n\nDet samme mailprogram kan bruge begge metoder. En fast regel er i sig selv et eksempel på automatisering.\n\n**Deep learning** er en form for maskinlæring. Her lærer et såkaldt neuralt netværk at genkende mønstre i mange lag. Det kan fx hjælpe telefonen med at genkende de ord, du siger, selv når du taler hurtigt.\n\nTænk på tre æsker, der kan stå inden i hinanden.\n\n- **AI** er den største æske.\n- **Machine learning** ligger inde i AI.\n- **Deep learning** ligger inde i machine learning.\n\nEt spamfilter kan stadig tage fejl. Har du nogensinde ledt efter en vigtig mail og fundet den i mappen med reklamer?",
+                  "video": null,
+                  "teaser": ""
+                },
+                {
+                  "kind": "proev",
+                  "label": "PRØV",
+                  "type": "sortér",
+                  "tasks": {
+                    "own": "Sortér de seks eksempler i »regler« og »machine learning«. Vælg bagefter et system, du bruger som {rolle}. Hvilken af de to metoder tror du, det bruger til en bestemt opgave?",
+                    "ownFallback": "Sortér de seks eksempler i »regler« og »machine learning«. Vælg bagefter et system, du bruger på arbejdet. Hvilken af de to metoder tror du, det bruger til en bestemt opgave?",
+                    "example": "Du er Kim Lund, kunde- og salgskoordinator hos Nordlys Logistik. Sortér de seks eksempler fra din arbejdsdag i »regler« og »machine learning«.",
+                    "roles": {
+                      "salg": "Sortér de seks eksempler i »regler« og »machine learning«. Vælg bagefter en funktion i dit salgssystem. Hvilken metode tror du, den bruger?",
+                      "marketing": "Sortér de seks eksempler i »regler« og »machine learning«. Vælg bagefter et værktøj, du bruger til en kampagne. Hvilken metode tror du, det bruger til en bestemt opgave?",
+                      "oekonomi": "Sortér de seks eksempler i »regler« og »machine learning«. Vælg bagefter en funktion i dit økonomisystem. Hvilken metode tror du, den bruger?"
+                    }
+                  },
+                  "material": null,
+                  "options": [],
+                  "answer": null,
+                  "sort": {
+                    "groups": [
+                      "Regler",
+                      "Machine learning"
+                    ],
+                    "items": [
+                      {
+                        "text": "Lagersystemet sender en besked, når der er under ti paller tilbage.",
+                        "group": 0
+                      },
+                      {
+                        "text": "Mailprogrammet genkender reklamer fra nye afsendere ud fra de mails, du tidligere har markeret som reklamer.",
+                        "group": 1
+                      },
+                      {
+                        "text": "Økonomisystemet kræver to godkendelser på fakturaer over 50.000 kr.",
+                        "group": 0
+                      },
+                      {
+                        "text": "Telefonen omsætter din tale til tekst ved hjælp af mønstre, den har lært fra lydoptagelser.",
+                        "group": 1
+                      },
+                      {
+                        "text": "Regnearket farver en celle rød, når tallet er negativt.",
+                        "group": 0
+                      },
+                      {
+                        "text": "Et system har lært at genkende mønstre i de seneste tre års ordrer. Det bruger dem til at anslå, hvor mange ordrer der kommer i næste uge.",
+                        "group": 1
+                      }
+                    ]
+                  },
+                  "criteria": [],
+                  "hints": [
+                    "Kig på én funktion ad gangen. Hvad får den til at reagere?",
+                    "Se efter en fast grænse eller et mønster, systemet har lært af tidligere eksempler.",
+                    "Eksempel 1, 3 og 5 følger faste regler. I 2, 4 og 6 har systemet lært af eksempler. Det er machine learning."
+                  ],
+                  "facit": "Regler: 1, 3, 5. Machine learning: 2, 4, 6.",
+                  "help": "vist"
+                }
+              ],
+              "outro": "Nu ligger der en mail fra Bølgegrøn Kaffe i indbakken hos Nordlys. Tre leverancer er kommet for sent. Mailprogrammet har sorteret posten. Kan AI også hjælpe med at skrive et ordentligt svar?",
+              "quiz": [
+                {
+                  "question": "Et mailprogram flytter alle beskeder fra én bestemt adresse til mappen »Nyhedsbreve«. Hvad er det et eksempel på?",
+                  "options": [
+                    "En fast regel, som nogen har sat op.",
+                    "Machine learning, fordi programmet sorterer mails.",
+                    "Deep learning, fordi det sker af sig selv."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Reglen gælder kun den ene adresse. En ny afsender falder uden for, fordi programmet ikke har lært et mønster."
+                },
+                {
+                  "question": "Hvorfor kan et spamfilter vurdere en mail fra en afsender, det aldrig har set før?",
+                  "options": [
+                    "Det har en liste over alle afsendere på nettet.",
+                    "Det spørger afsenderen, om mailen er reklame.",
+                    "Det har lært mønstre fra mails, som mennesker har markeret."
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Filteret er trænet på eksempler og leder efter mønstre, der ligner. Derfor kan det også tage fejl, og en vigtig mail kan havne blandt reklamerne."
+                },
+                {
+                  "question": "Hvordan hænger AI, machine learning og deep learning sammen?",
+                  "options": [
+                    "De er tre navne for det samme.",
+                    "Deep learning er en del af machine learning, som er en del af AI.",
+                    "AI er en del af machine learning, som er en del af deep learning."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Tænk på tre æsker inden i hinanden. AI er den største, machine learning ligger i den, og deep learning ligger inderst."
+                }
+              ]
+            },
+            {
+              "id": "forstaa-ai-1-5",
+              "nr": "1.2",
+              "title": "Kend de slags AI, du møder",
+              "goal": "Du kan forklare, hvad generativ AI, en sprogmodel og en agent er, og hvordan de hænger sammen.",
+              "level": 1,
+              "goalType": "Viden",
+              "help": "vist",
+              "chain": null,
+              "still": "",
+              "pending": false,
+              "noLicence": null,
+              "rhythm": "kort",
+              "minutes": 7,
+              "plan": "Ingen. Lektionen er uafhængig af værktøj.",
+              "status": "Ny lektion, tilføjet 21. december 2026. Ikke læst af en fagperson.",
+              "optional": false,
+              "tjek": 0,
+              "intro": {
+                "withContext": "Forestil dig, at du er Kim hos Nordlys, {fornavn}. Du har læst klagen og åbner en chat. Der er stor forskel på at bede om hjælp til den første sætning og at bede nogen tage sig af hele sagen.",
+                "fallback": "Forestil dig, at du er Kim hos Nordlys. Du har læst klagen og åbner en chat. Der er stor forskel på at bede om hjælp til den første sætning og at bede nogen tage sig af hele sagen."
+              },
+              "blocks": [
+                {
+                  "kind": "se",
+                  "label": "SE",
+                  "type": "tekst",
+                  "text": "»Det er tredje gang, vi venter forgæves.« Sådan kunne en kunde begynde en klage. Hvad gør du med den besked?\n\nDu kan bede AI om tre forslag til, hvordan du kan begynde dit svar. Så bruger du **generativ AI**. Den skaber indhold ud fra mønstre, den har lært. Det kan være tekst, billeder, lyd, video eller kode.\n\nDen samme mail kan give anledning til to forskellige opgaver.\n\n- **At genkende.** Et system kan bruge maskinlæring til at vurdere, om mailen er en klage, en ordre eller et spørgsmål.\n- **At skabe.** Generativ AI kan bruge maskinlæring til at formulere et udkast til svar.\n\nNår du får et svar i en chat, er det typisk en **sprogmodel**, der skriver teksten. Den er trænet på store mængder tekst og beregner løbende, hvad der sandsynligvis kommer som det næste ord eller den næste del af et ord.\n\nMåske har du hørt både navnet på modellen, værktøjet og virksomheden. Her er forskellen.\n\n- **Modellen** behandler din besked og skriver et svar.\n- **Værktøjet** er det program, du åbner, fx ChatGPT, Claude eller Copilot.\n- **Virksomheden** bag ChatGPT er OpenAI. Anthropic står bag Claude, og Microsoft står bag Copilot.\n\nEn **AI-agent** kan arbejde hen imod et mål i flere trin. Med den rette adgang kan den fx finde ordren, sammenligne leveringsdatoerne og lægge et udkast klar til Kim. Den kan bruge en sprogmodel undervejs.\n\nDet kaldes også *agentisk AI*. I modul 6 skal du vælge, hvor langt en agent må gå på egen hånd.\n\nForestil dig nu, at du beder om et udkast i en chat uden søgning eller adgang til Nordlys’ filer. Hvor kommer ordene så fra?",
+                  "video": null,
+                  "teaser": ""
+                },
+                {
+                  "kind": "proev",
+                  "label": "PRØV",
+                  "type": "vælg den bedste",
+                  "tasks": {
+                    "own": "Tre kolleger forklarer, hvordan ChatGPT skriver et svar. Vælg den bedste forklaring, og begrund dit valg i én sætning. Giv derefter to eksempler fra dit arbejde som {rolle}. Hvor møder du generativ AI, og hvor bruger du maskinlæring til at genkende eller forudsige noget?",
+                    "ownFallback": "Tre kolleger forklarer, hvordan ChatGPT skriver et svar. Vælg den bedste forklaring, og begrund dit valg i én sætning. Giv derefter to eksempler fra din hverdag. Hvor møder du generativ AI, og hvor bruger du maskinlæring til at genkende eller forudsige noget?",
+                    "example": "Du beder ChatGPT om hjælp til at svare Bølgegrøn Kaffe. Tre kolleger hos Nordlys forklarer, hvordan svaret bliver til. Vælg den bedste forklaring, og begrund dit valg i én sætning.",
+                    "roles": {
+                      "salg": "Vælg den bedste af de tre forklaringer, og begrund dit valg i én sætning. Et system vurderer, hvilke kunder der er på vej væk. Bruger det generativ AI, eller bruger det maskinlæring til at forudsige noget?",
+                      "marketing": "Vælg den bedste af de tre forklaringer, og begrund dit valg i én sætning. Et værktøj laver billeder til dine opslag. Bruger det generativ AI, eller bruger det maskinlæring til at genkende noget?",
+                      "oekonomi": "Vælg den bedste af de tre forklaringer, og begrund dit valg i én sætning. Et system markerer usædvanlige posteringer. Bruger det generativ AI, eller bruger det maskinlæring til at genkende noget?"
+                    }
+                  },
+                  "material": null,
+                  "options": [
+                    {
+                      "letter": "A",
+                      "text": "\"Den slår svaret op i en stor database med alt, hvad der står på nettet.\""
+                    },
+                    {
+                      "letter": "B",
+                      "text": "\"Det er en sprogmodel. Den er trænet på tekst og skriver det, der mest sandsynligt passer som det næste.\""
+                    },
+                    {
+                      "letter": "C",
+                      "text": "\"Den forstår spørgsmålet og tænker over det, ligesom et menneske ville.\""
+                    }
+                  ],
+                  "answer": "B",
+                  "criteria": [
+                    {
+                      "id": "valg",
+                      "text": "Vælger B.",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "begrundelse",
+                      "text": "Begrunder med, at en sprogmodel forudsiger tekst og hverken slår op i en database eller forstår som et menneske.",
+                      "must": false,
+                      "onlyOwn": false
+                    },
+                    {
+                      "id": "egne_eksempler",
+                      "text": "Nævner ét eksempel på generativ AI og ét på almindelig machine learning.",
+                      "must": false,
+                      "onlyOwn": true
+                    }
+                  ],
+                  "hints": [
+                    "Hvilke eksempler har sprogmodellen lært af, og hvad bruger den dem til?",
+                    "Hvilken forklaring passer på en sprogmodel, der skriver et svar uden at søge på nettet?",
+                    "»Jeg vælger B. Modellen bruger mønstre fra sin træning til at forudsige, hvordan teksten kan fortsætte. Den behøver hverken at slå et færdigt svar op eller at tænke som et menneske. Jeg møder generativ AI, når jeg får et mailudkast, og maskinlæring, når spamfilteret sorterer min post.«"
+                  ],
+                  "facit": "B. A er forkert, fordi modellen ikke slår op, medmindre den får lov til at søge. C er forkert, fordi den regner sig frem til det mest sandsynlige.",
+                  "help": "vist"
+                }
+              ],
+              "outro": "Kim har nu et forslag til en venlig indledning. Men hvad sker der, hvis kunden spørger om prisen på en palleplads? Prøv selv at se, hvor langt sprogmodellen kommer uden en prisliste.",
+              "quiz": [
+                {
+                  "question": "Hvilken opgave løser generativ AI?",
+                  "options": [
+                    "Den vurderer, om en mail er en klage eller en ordre.",
+                    "Den skriver et udkast til svar på klagen.",
+                    "Den flytter alle mails fra én adresse til en mappe."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Generativ AI skaber nyt indhold, fx tekst eller billeder. At vurdere, hvilken slags mail det er, er at genkende. At flytte mails fra én adresse er en fast regel."
+                },
+                {
+                  "question": "En kollega siger: »ChatGPT er en sprogmodel.« Hvad er mere præcist?",
+                  "options": [
+                    "ChatGPT er værktøjet, og en sprogmodel skriver svaret.",
+                    "ChatGPT er virksomheden, der har lavet modellen.",
+                    "ChatGPT er en database, som en sprogmodel søger i."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Værktøjet er det program, du åbner. Modellen behandler din besked og skriver svaret. Virksomheden bag ChatGPT er OpenAI."
+                },
+                {
+                  "question": "Kim vil have AI til at finde ordren, sammenligne leveringsdatoerne og lægge et udkast klar. Hvad har han brug for?",
+                  "options": [
+                    "Et spamfilter, der kender kunden.",
+                    "En chat uden adgang til Nordlys' filer.",
+                    "En AI-agent med den rette adgang."
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "En agent kan arbejde hen imod et mål i flere trin. Den skal have adgang til de oplysninger, opgaven kræver."
+                }
+              ]
+            },
+            {
+              "id": "forstaa-ai-1-1",
+              "nr": "1.3",
               "title": "Understand what a language model does",
               "goal": "You can explain that a language model predicts text, and you can name at least two things it gets wrong because of that.",
               "level": 1,
@@ -131,7 +379,7 @@
             },
             {
               "id": "forstaa-ai-1-2",
-              "nr": "1.2",
+              "nr": "1.4",
               "title": "Choose tasks AI is good at",
               "goal": "You can judge whether a task suits AI based on whether you can check the answer, what a mistake costs, and whether AI has the knowledge the task requires.",
               "level": 1,
@@ -259,7 +507,7 @@
             },
             {
               "id": "forstaa-ai-1-3",
-              "nr": "1.3",
+              "nr": "1.5",
               "title": "Choose the tool that suits you",
               "goal": "You can choose between ChatGPT, Claude and Copilot based on what your company has approved and where your files are, and you know why a personal account is not a work account.",
               "level": 1,

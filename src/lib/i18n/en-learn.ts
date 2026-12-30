@@ -42,6 +42,7 @@ export const enLearn: Widen<typeof daLearn> = {
     },
     blocked: {
       pickCheck: "Pick an answer and check it",
+      sortCheck: "Place every example and check them",
       writeCheck: "Write your answer and check it against the criteria",
       finishExercise: "Finish the exercise",
       pickAnswer: "Pick your answer",
@@ -62,7 +63,7 @@ export const enLearn: Widen<typeof daLearn> = {
     watchVideo: "Watch video",
     readText: "Read",
     videoAria: "Video: {title}",
-    types: { "fri opgave": "open task", "vælg den bedste": "pick the best", "hvad mangler": "what's missing", "ret prompten": "fix the prompt" },
+    types: { "fri opgave": "open task", "vælg den bedste": "pick the best", "hvad mangler": "what's missing", "ret prompten": "fix the prompt", "sortér": "sort" },
     choices: {
       "Med licens": "With a license",
       "Uden licens": "Without a license",
@@ -80,6 +81,9 @@ export const enLearn: Widen<typeof daLearn> = {
       example: "Example",
       material: "Material",
       pickBest: "Pick the best",
+      sortAnswer: "Your answer to the question (optional)",
+      sortPlaceholder: "Write briefly what you think, and why.",
+      sortCount: "{n} of {total} are in the right place. Move the ones you are unsure about, and check again.",
       reason: "Your reason (one sentence)",
       answer: "Your answer",
       reasonPlaceholder: "I'm choosing … because …",

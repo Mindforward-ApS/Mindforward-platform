@@ -123,9 +123,10 @@ function fakeDb(o: { track: string | null; stilling: string | null }) {
 describe("a lesson for a salesperson named Ida", () => {
   const owner = { userId: "u-test-ida", organizationId: "o-test" };
   it("starts the Prøv task on the salg variant and greets her by name", async () => {
-    const v = await lektionView(fakeDb({ track: "CLAUDE", stilling: "engroshandel--saelger-b2b" }), owner, { firstName: "Ida", jobRole: null }, "forstaa-ai", "1-1");
-    expect(v).not.toBeNull();
-    expect(v!.intro).toMatch(/^Hej Ida\./);
+    const view = (key: string) => lektionView(fakeDb({ track: "CLAUDE", stilling: "engroshandel--saelger-b2b" }), owner, { firstName: "Ida", jobRole: null }, "forstaa-ai", key);
+    expect((await view("1-1"))!.intro).toMatch(/^Hej, Ida\./);
+    // 1.3 asks for {opgave_1}, which the onboarding does not give, so the task starts on the role variant.
+    const v = await view("1-3");
     const proev = v!.blocks.find((b) => b.kind === "proev");
     expect(proev && proev.kind === "proev" && proev.tasks.exampleIsRole).toBe(true);
     expect(proev && proev.kind === "proev" && proev.tasks.start).toBe("example");

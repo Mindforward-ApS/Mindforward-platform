@@ -3,7 +3,8 @@ import { z } from "zod";
 // Niveau-eksamen (Marco 2026-12-14): one exam per tool course and level. The question bank and the written task live in
 // content/kurser/kilde/eksamen/<slug>.json and are loaded by src/server/kurser/eksamen.ts (not by kurser:import).
 
-/** A lesson reference: "<course slug>-<module>-<lesson>", e.g. "chatgpt-2-3" or "forstaa-ai-1-2". */
+/** A lesson reference: "<course slug>-<module>-<lesson>", e.g. "chatgpt-2-3" or "forstaa-ai-1-2". By number, not by saved id
+ *  (they differ in Forstå AI module 1, see src/lib/kurser-lektion-id.ts). */
 export const LESSON_REF = /^(forstaa-ai|chatgpt|claude|copilot)-(\d+)-(\d+)$/;
 
 export const examQuestionSchema = z

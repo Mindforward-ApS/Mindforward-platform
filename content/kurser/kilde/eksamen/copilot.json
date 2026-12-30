@@ -111,8 +111,8 @@
             "At AI kun regner forkert, når der er mange tal."
           ],
           "correctIndex": 1,
-          "explanation": "Lektionen siger, at en sprogmodel skriver tal, som den skriver ord. Selv simple regnestykker kan gå galt.",
-          "lesson": "forstaa-ai-1-1"
+          "explanation": "Lektionen siger, at en sprogmodel kan regne forkert, også når den har de rigtige tal.",
+          "lesson": "forstaa-ai-1-3"
         },
         {
           "question": "Kim har tre opgaver i dag. Hvilken passer bedst til, at AI laver et udkast, og Kim retter?",
@@ -123,7 +123,7 @@
           ],
           "correctIndex": 2,
           "explanation": "Lektionen siger, at AI er god til udkast, du selv kan tjekke. Beslutninger om mennesker og vurderinger, du ikke kan tjekke, løser du selv.",
-          "lesson": "forstaa-ai-1-2"
+          "lesson": "forstaa-ai-1-4"
         },
         {
           "question": "Kim har læst, at en anden AI-app er bedst lige nu. Han vil bruge den på sin private konto til svaret til Bølgegrøn Kaffe. Hvad er det bedste valg?",
@@ -134,7 +134,7 @@
           ],
           "correctIndex": 0,
           "explanation": "Lektionen siger, at det vigtigste er, hvad virksomheden har godkendt. Kundedata hører kun hjemme på arbejdskontoen.",
-          "lesson": "forstaa-ai-1-3"
+          "lesson": "forstaa-ai-1-5"
         },
         {
           "question": "Sara fra økonomi skal forklare direktøren, hvorfor omsætningen ligger over budget. Hvilken prompt giver det bedste svar?",
@@ -324,6 +324,28 @@
           "correctIndex": 0,
           "explanation": "I en pæn, maskinskrevet liste kan du ikke se, hvor svær håndskriften var at tyde. Tjek både navne og tal mod billedet, før du deler listen.",
           "lesson": "copilot-1-8"
+        },
+        {
+          "question": "En vigtig mail fra Bølgegrøn Kaffe er havnet i mappen med reklamer. Hvad er den bedste forklaring?",
+          "options": [
+            "Spamfilteret vurderer ud fra mønstre og kan tage fejl.",
+            "Kunden har selv valgt, at mailen skulle i den mappe.",
+            "Spamfilteret har læst, at mailen ikke var vigtig for Kim."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at et spamfilter kan trænes på mails, som mennesker har markeret, og at det stadig kan tage fejl.",
+          "lesson": "forstaa-ai-1-1"
+        },
+        {
+          "question": "Hvad kendetegner en AI-agent sammenlignet med en almindelig chat?",
+          "options": [
+            "Den svarer altid rigtigt.",
+            "Den kan kun bruges til billeder.",
+            "Den kan arbejde hen imod et mål i flere trin."
+          ],
+          "correctIndex": 2,
+          "explanation": "Lektionen siger, at en agent med den rette adgang fx kan finde ordren, sammenligne datoerne og lægge et udkast klar.",
+          "lesson": "forstaa-ai-1-2"
         }
       ],
       "task": {

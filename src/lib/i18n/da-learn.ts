@@ -41,6 +41,7 @@ export const daLearn = {
     },
     blocked: {
       pickCheck: "Vælg et svar, og tjek det",
+      sortCheck: "Placér alle eksempler, og tjek dem",
       writeCheck: "Skriv dit svar, og tjek det mod kriterierne",
       finishExercise: "Gør øvelsen færdig",
       pickAnswer: "Vælg dit svar",
@@ -62,7 +63,7 @@ export const daLearn = {
     readText: "Læs",
     videoAria: "Video: {title}",
     /** Exercise types from the course files (the importer keeps the Danish keyword in both languages). */
-    types: { "fri opgave": "fri opgave", "vælg den bedste": "vælg den bedste", "hvad mangler": "hvad mangler", "ret prompten": "ret prompten" },
+    types: { "fri opgave": "fri opgave", "vælg den bedste": "vælg den bedste", "hvad mangler": "hvad mangler", "ret prompten": "ret prompten", "sortér": "sortér" },
     /** Answer choices in KLIK SELV that may arrive as Danish keywords. */
     choices: {
       "Med licens": "Med licens",
@@ -81,6 +82,9 @@ export const daLearn = {
       example: "Eksempel",
       material: "Materiale",
       pickBest: "Vælg den bedste",
+      sortAnswer: "Dit svar på spørgsmålet (valgfrit)",
+      sortPlaceholder: "Skriv kort, hvad du tror, og hvorfor.",
+      sortCount: "{n} af {total} ligger rigtigt. Flyt dem, du er i tvivl om, og tjek igen.",
       reason: "Din begrundelse (én sætning)",
       answer: "Dit svar",
       reasonPlaceholder: "Jeg vælger …, fordi …",
