@@ -1,23 +1,25 @@
-# Understand AI · Modul 1: Language models
+# Understand AI · Modul 1: What is AI?
 
-*Understand what you are talking to and what it is good at.*
+*An email lands in your inbox. Who sorted it, who can help you reply, and what do you need to decide for yourself?*
+
+December 30, 2026: the Danish module was replaced and now has two new lessons first (1.1 and 1.2), which are not translated yet and are shown in Danish. Lessons 1.3–1.5 are the old 1.1–1.3 in the December 15 text. Their ids are unchanged.
 
 New edition December 15, 2026, based on `lektionsskabelon.md`, the format rules and the curriculum map. Builds on the proofread lessons in `kilde/forstaa-ai/`. Level 1: Every lesson has an explainer video (animation).
 
 | Lesson | Goal type | Help | Format | Rhythm | Time |
 | --- | --- | --- | --- | --- | --- |
-| 1.1 Understand what a language model does | Writing | Vist | Video → Text field → Quiz | standard | 10 min. |
-| 1.2 Choose tasks AI is good at | Judgment | Vist | Video → Simple exercise → Quiz | kort | 7 min. |
-| 1.3 Choose the tool that suits you | Judgment | Vist | Video → Simple exercise → Quiz | kort | 7 min. |
+| 1.3 Understand what a language model does | Writing | Vist | Video → Text field → Quiz | standard | 10 min. |
+| 1.4 Choose tasks AI is good at | Judgment | Vist | Video → Simple exercise → Quiz | kort | 7 min. |
+| 1.5 Choose the tool that suits you | Judgment | Vist | Video → Simple exercise → Quiz | kort | 7 min. |
 
 Note: Every exercise has three extra fields, "Opgave, rollevariant", for sales, marketing and finance. They are not in the template. If the learner has chosen one of the three roles and wants to use an example instead of their own task, the role variant is shown instead of the Bølgegrøn Kaffe case. Understand AI mentions no buttons, so it has no click-along exercises.
 
 ---
 
-# Lektion 1.1: Understand what a language model does
+# Lektion 1.3: Understand what a language model does
 
 - id: forstaa-ai-1-1
-- Modul: 1 · Language models
+- Modul: 1 · What is AI?
 - Niveau: 1
 - Måltype: Writing
 - Hjælp: Vist
@@ -99,10 +101,10 @@ Now you know why an answer can sound right and still be wrong. Next time, you fi
 
 ---
 
-# Lektion 1.2: Choose tasks AI is good at
+# Lektion 1.4: Choose tasks AI is good at
 
 - id: forstaa-ai-1-2
-- Modul: 1 · Language models
+- Modul: 1 · What is AI?
 - Niveau: 1
 - Måltype: Judgment
 - Hjælp: Vist
@@ -182,10 +184,10 @@ Good choice. Next time, you see which tool suits you and your workplace.
 
 ---
 
-# Lektion 1.3: Choose the tool that suits you
+# Lektion 1.5: Choose the tool that suits you
 
 - id: forstaa-ai-1-3
-- Modul: 1 · Language models
+- Modul: 1 · What is AI?
 - Niveau: 1
 - Måltype: Judgment
 - Hjælp: Vist

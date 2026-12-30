@@ -112,7 +112,7 @@
           ],
           "correctIndex": 0,
           "explanation": "En sprogmodel skriver det, der lyder rigtigt. Den kender ikke jeres kunder og ordrer, og et forkert svar lyder lige så sikkert som et rigtigt.",
-          "lesson": "forstaa-ai-1-1"
+          "lesson": "forstaa-ai-1-3"
         },
         {
           "question": "Kim har tre opgaver på sin liste. Hvilken skal han selv løse uden at lade AI lave udkastet?",
@@ -123,7 +123,7 @@
           ],
           "correctIndex": 1,
           "explanation": "Beslutninger om mennesker løser du selv. Referater og idéer kan AI lave udkast til, og du retter bagefter.",
-          "lesson": "forstaa-ai-1-2"
+          "lesson": "forstaa-ai-1-4"
         },
         {
           "question": "Kim kan bedst lide Claude. Men Nordlys har kun godkendt Copilot til arbejde. Han skal have hjælp til at sortere en liste over kunder. Hvad gør han?",
@@ -134,7 +134,7 @@
           ],
           "correctIndex": 2,
           "explanation": "Det vigtigste er, hvad virksomheden har godkendt. Arbejdsdata hører kun hjemme i det værktøj, virksomheden har en aftale om.",
-          "lesson": "forstaa-ai-1-3"
+          "lesson": "forstaa-ai-1-5"
         },
         {
           "question": "En ny kunde begynder at bruge Nordlys' lager på mandag. Kim vil have hjælp til en velkomstmail. Hvilken prompt giver det bedste svar?",
@@ -334,6 +334,28 @@
           "correctIndex": 2,
           "explanation": "Håndskrift og små tal læser Claude oftest forkert. Sammenlign navne og tal med fotoet, og få et utydeligt klokkeslæt afklaret, før nogen planlægger efter det.",
           "lesson": "claude-1-8"
+        },
+        {
+          "question": "Et system hos Nordlys anslår næste uges ordrer ud fra mønstre i de seneste tre års ordrer. Hvad bygger det på?",
+          "options": [
+            "Faste regler, som Kim har skrevet.",
+            "En liste over ordrer, der allerede er bestilt.",
+            "Machine learning, fordi det har lært af tidligere ordrer."
+          ],
+          "correctIndex": 2,
+          "explanation": "Systemet har lært et mønster af eksempler og bruger det til at forudsige. En fast regel ville kun reagere på noget, der er bestemt på forhånd.",
+          "lesson": "forstaa-ai-1-1"
+        },
+        {
+          "question": "Kim bruger to systemer. Det ene vurderer, om en mail er en klage. Det andet skriver et udkast til svar. Hvilket er generativ AI?",
+          "options": [
+            "Det, der vurderer mailen.",
+            "Det, der skriver udkastet.",
+            "Ingen af dem, for de arbejder begge med tekst."
+          ],
+          "correctIndex": 1,
+          "explanation": "Generativ AI skaber nyt indhold. At vurdere, om en mail er en klage, er at genkende et mønster.",
+          "lesson": "forstaa-ai-1-2"
         }
       ],
       "task": {

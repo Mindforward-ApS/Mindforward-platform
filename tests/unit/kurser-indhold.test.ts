@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { kurserFileSchema } from "@/lib/schemas/kurser";
 import { choiceItem, choiceSlug, CHOICE_ITEM, licenceOf, savedChoices } from "@/lib/kurser-valg";
+import { lessonIdFor } from "@/lib/kurser-lektion-id";
 import { saveableItems } from "@/server/kurser/fremdrift";
 
 // The new structure (kilde-v2, 15 December 2026) as imported into content/kurser/kurser.json.
@@ -12,7 +13,7 @@ const written = lessons.filter(({ l }) => l.blocks.length > 0);
 describe("imported courses", () => {
   it("has the four courses with levels 1–5 and lesson ids that match course, module and lesson", () => {
     expect(file.courses.map((c) => c.slug)).toEqual(["forstaa-ai", "chatgpt", "claude", "copilot"]);
-    for (const { c, l } of lessons) expect(l.id).toBe(`${c.slug}-${l.nr.replace(".", "-")}`);
+    for (const { c, l } of lessons) expect(l.id).toBe(lessonIdFor(c.slug, l.nr));
     expect(lessons.find(({ l }) => l.id === "chatgpt-8-1")?.m.level).toBe(5);
   });
 

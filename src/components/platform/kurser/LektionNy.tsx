@@ -4,7 +4,7 @@
 // trinbaren, trinnet i midten med Sofia til højre og en fast bund med Tilbage og én primær knap. Trinene følger
 // lektionens egne blokke (Lær = SE, Prøv = PRØV, i lektionens rækkefølge), derefter Quiz og Gennemført.
 // Prøv: egen opgave eller eksempel, et svarfelt, kriterierne, hint 1–2, og efter to forsøg hint 3 (løsningen).
-// Vælg den bedste tjekkes mod facit i koden. Fri opgave tjekker brugeren selv mod kriterierne, indtil Sofias
+// Vælg den bedste og sortér tjekkes mod facit i koden. Fri opgave tjekker brugeren selv mod kriterierne, indtil Sofias
 // bedømmelse er bygget: alle skal-kriterier, og ved fire kriterier må ét af de øvrige mangle.
 // Ny opbygning (15. december 2026): Hjælp styrer hints (Vist: fra start, Støttet: efter 2 forsøg, Selv: ingen), og
 // KLIK SELV er en tjekliste, man gør i sit eget værktøj (Marco 2026-12-14: ingen sandkasse til klik selv).
@@ -21,6 +21,7 @@ import { TutorBubble } from "@/components/platform/lektionsflow/parts";
 import type { LektionView, ViewProev } from "@/server/kurser/lektion";
 import type { KlikBlock } from "@/lib/schemas/kurser";
 import { choiceSlug, stepKey } from "@/lib/kurser-valg";
+import { sortAllPlaced, sortRightCount, type Sort, type SortPicks } from "@/lib/kurser-sorter";
 import { gradeAnswer, saveChoice, saveKlikResult } from "@/app/(learner)/forloeb/kurser-actions";
 import { markerGennemfoert } from "./kursus-fremdrift";
 import { klikLesson } from "./klik";
@@ -35,8 +36,8 @@ type Step = { kind: "learn" | "try"; is: number[]; label: string } | { kind: "qu
 /** "videre": a Selv exercise the learner left after two tries, without hints or a solution. */
 type Outcome = "selv" | "hint" | "loesning" | "videre";
 type Grade = { feedback: string; criteria: { id: string; met: boolean; note: string }[] };
-type ProevState = { variant: "own" | "example"; text: string; pick: string | null; checked: boolean; attempts: number; hints: number; ticks: string[]; outcome: Outcome | null; wrong: boolean; grade: Grade | null; grading: boolean; notice: string };
-const freshProev = (variant: "own" | "example" = "own"): ProevState => ({ variant, text: "", pick: null, checked: false, attempts: 0, hints: 0, ticks: [], outcome: null, wrong: false, grade: null, grading: false, notice: "" });
+type ProevState = { variant: "own" | "example"; text: string; pick: string | null; sort: SortPicks; checked: boolean; attempts: number; hints: number; ticks: string[]; outcome: Outcome | null; wrong: boolean; grade: Grade | null; grading: boolean; notice: string };
+const freshProev = (variant: "own" | "example" = "own"): ProevState => ({ variant, text: "", pick: null, sort: {}, checked: false, attempts: 0, hints: 0, ticks: [], outcome: null, wrong: false, grade: null, grading: false, notice: "" });
 /** KLIK SELV: which steps are done, and the answer picked in a step with choices (step index → answer). */
 type KlikState = { done: number[]; picked: Record<number, string>; open: number[] };
 const freshKlik = (): KlikState => ({ done: [], picked: {}, open: [] });
@@ -48,7 +49,8 @@ export const choiceLabel = (t: Messages, choice: string) => (t.learn.lesson.choi
 
 // ── Tekst: afsnit, punktlister og **fed** ──────────────────────────────────────────────────────────────────────
 function Inline({ s }: { s: string }) {
-  return <>{s.split(/(\*\*[^*]+\*\*)/g).map((p, i) => (p.startsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : <span key={i}>{p}</span>))}</>;
+  // **bold** and *italic* (foreign terms, fx *machine learning*).
+  return <>{s.split(/(\*\*[^*]+\*\*|\*[^*\s](?:[^*]*[^*\s])?\*)/g).map((p, i) => (p.startsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : /^\*[^*]+\*$/.test(p) ? <i key={i}>{p.slice(1, -1)}</i> : <span key={i}>{p}</span>))}</>;
 }
 function Rich({ text }: { text: string }) {
   const blocks = text.split(/\n\s*\n/).map((b) => b.split("\n").filter((l) => l.trim()));
@@ -233,7 +235,7 @@ export function LektionNy({ v, startText = false }: { v: LektionView; startText?
   const blocked = (() => {
     if (step.kind === "try") {
       const b = v.blocks[bi]!;
-      if (b.kind === "proev" && !ps(bi).outcome) return b.options.length ? tl.blocked.pickCheck : tl.blocked.writeCheck;
+      if (b.kind === "proev" && !ps(bi).outcome) return b.sort ? tl.blocked.sortCheck : b.options.length ? tl.blocked.pickCheck : tl.blocked.writeCheck;
       if (b.kind === "klik" && bi === simBlock) {
         if (!simResult) return tl.blocked.finishExercise;
         if (b.steps.some((st, i) => st.choices && !ks(bi).picked[i])) return tl.blocked.pickAnswer;
@@ -504,6 +506,30 @@ function Se({ b }: { b: Extract<LektionView["blocks"][number], { kind: "se" }> }
   );
 }
 
+/** "sortér": one row per example with a button for each group. After the check every row shows its right group. */
+function SortRows({ sort, picks, done, pick }: { sort: Sort; picks: SortPicks; done: boolean; pick: (item: number, group: number) => void }) {
+  return (
+    <ol className="flex flex-col gap-2">
+      {sort.items.map((it, i) => (
+        <li key={i} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[10px] border-[1.5px] border-line px-4 py-3">
+          <span className="min-w-[200px] flex-1 text-[15px] leading-snug">{i + 1}. {it.text}</span>
+          <span role="group" aria-label={it.text} className="flex shrink-0 gap-1.5">
+            {sort.groups.map((g, gi) => {
+              const on = done ? it.group === gi : picks[i] === gi;
+              return (
+                <button key={g} type="button" aria-pressed={on} disabled={done} onClick={() => pick(i, gi)} className={`inline-flex h-9 max-lg:h-11 items-center gap-1.5 rounded-[8px] border px-3 text-[13px] font-semibold transition ${on ? (done ? "border-success bg-success-soft" : "border-heading bg-heading text-pf-white") : "border-line bg-pf-white text-heading/75 hover:border-heading/30"}`}>
+                  {on && <CheckIcon size={12} weight="bold" aria-hidden />}
+                  {g}
+                </button>
+              );
+            })}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 // ── Prøv (PRØV) ─────────────────────────────────────────────────────────────────────────────────────────────
 function Proev({ b, nr, s, set, tool, grade }: { b: ViewProev; nr: string; s: ProevState; set: (p: Partial<ProevState>) => void; tool: { name: string; url: string }; grade: (variant: "own" | "example", answer: string) => ReturnType<typeof gradeAnswer> }) {
   const choose = b.options.length > 0 && b.answer !== null;
@@ -515,7 +541,17 @@ function Proev({ b, nr, s, set, tool, grade }: { b: ViewProev; nr: string; s: Pr
   const t = useT();
   const tp = t.learn.lesson.proev;
 
+  const sort = b.sort;
+  // The follow-up question ("Vælg bagefter et system …") is for reflection: optional and not graded.
+  const wantsText = !sort || task.includes("?");
+
   const check = () => {
+    if (sort) {
+      if (!sortAllPlaced(sort, s.sort)) return;
+      const right = sortRightCount(sort, s.sort) === sort.items.length;
+      set(right ? { checked: true, wrong: false, outcome: s.hints ? "hint" : "selv" } : { checked: true, wrong: true, attempts: s.attempts + 1, hints: Math.min(2, s.hints + 1) });
+      return;
+    }
     if (choose) {
       if (!s.pick) return;
       const right = s.pick === b.answer;
@@ -555,7 +591,7 @@ function Proev({ b, nr, s, set, tool, grade }: { b: ViewProev; nr: string; s: Pr
         )}
       </div>
       <p className="text-[16px] leading-relaxed font-medium">{task}</p>
-      {b.material && !choose && (
+      {b.material && !choose && !sort && (
         <div className="rounded-[10px] border border-[#e6e6e9] bg-[#fafafa] px-4 py-3 text-[14.5px] leading-relaxed text-heading/85">
           <span className="mb-1 block text-[12px] font-semibold text-heading/55">{tp.material}</span>
           <Rich text={b.material} />
@@ -579,10 +615,19 @@ function Proev({ b, nr, s, set, tool, grade }: { b: ViewProev; nr: string; s: Pr
         </fieldset>
       )}
 
-      <label className="flex flex-col gap-1.5">
-        <span className="text-[13px] font-semibold text-heading/75">{choose ? tp.reason : tp.answer}</span>
-        <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={choose ? tp.reasonPlaceholder : tp.answerPlaceholder} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#141416]/35 focus:ring-2 focus:ring-[#141416]/10" />
-      </label>
+      {sort && (
+        <>
+          <SortRows sort={sort} picks={s.sort} done={Boolean(s.outcome)} pick={(i, g) => set({ sort: { ...s.sort, [i]: g }, checked: false, wrong: false })} />
+          {s.checked && s.wrong && !s.outcome && (
+            <p role="status" className="rounded-[10px] bg-heading/5 px-4 py-3 text-[14px] leading-relaxed text-heading">{format(tp.sortCount, { n: sortRightCount(sort, s.sort), total: sort.items.length })}</p>
+          )}
+        </>
+      )}
+
+      {wantsText && <label className="flex flex-col gap-1.5">
+        <span className="text-[13px] font-semibold text-heading/75">{sort ? tp.sortAnswer : choose ? tp.reason : tp.answer}</span>
+        <textarea value={s.text} onChange={(e) => set({ text: e.target.value })} rows={choose || sort ? 2 : 4} readOnly={Boolean(s.outcome)} placeholder={sort ? tp.sortPlaceholder : choose ? tp.reasonPlaceholder : tp.answerPlaceholder} className="w-full resize-y rounded-[10px] border border-[#e6e6e9] bg-pf-white px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-[#141416]/35 focus:ring-2 focus:ring-[#141416]/10" />
+      </label>}
       {freeForm && !s.outcome && (
         // No Øvemiljø any more (Marco 14/12): learners try the task in their own AI tool, in a new tab.
         <a href={tool.url} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] font-semibold text-heading/75 underline-offset-2 hover:text-heading hover:underline">
@@ -612,7 +657,7 @@ function Proev({ b, nr, s, set, tool, grade }: { b: ViewProev; nr: string; s: Pr
         </div>
       )}
 
-      {!choose && s.checked && (
+      {!choose && !sort && s.checked && (
         <fieldset className="rounded-[10px] border border-[#e6e6e9] p-4" disabled={Boolean(s.outcome)}>
           <legend className="px-1 text-[13px] font-semibold">{tp.checkLegend}</legend>
           <ul className="mt-1 flex flex-col gap-2">
@@ -637,8 +682,8 @@ function Proev({ b, nr, s, set, tool, grade }: { b: ViewProev; nr: string; s: Pr
 
       {!s.outcome && (
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={check} disabled={choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 max-lg:h-11 items-center gap-2 rounded-[8px] bg-[#141416] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
-            {choose ? tp.checkMine : s.checked ? tp.itsThere : s.grading ? tp.sofiaReading : s.grade ? tp.newFeedback : tp.getFeedback}
+          <button type="button" onClick={check} disabled={sort ? !sortAllPlaced(sort, s.sort) : choose ? !s.pick : !s.text.trim() || s.grading} className="inline-flex h-10 max-lg:h-11 items-center gap-2 rounded-[8px] bg-[#141416] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[#2a2a2e] disabled:opacity-40">
+            {choose || sort ? tp.checkMine : s.checked ? tp.itsThere : s.grading ? tp.sofiaReading : s.grade ? tp.newFeedback : tp.getFeedback}
           </button>
           {canHint && s.hints < 2 && (
             <button type="button" onClick={() => set({ hints: s.hints + 1 })} className="inline-flex h-10 max-lg:h-11 items-center gap-1.5 rounded-[8px] border border-[#e6e6e9] bg-pf-white px-4 text-[13.5px] font-semibold transition hover:border-[#141416]/30">

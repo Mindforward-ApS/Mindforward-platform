@@ -100,8 +100,8 @@
             "Finder adressen i Nordlys' eget kundesystem."
           ],
           "correctIndex": 2,
-          "explanation": "Lektionen siger, at modellen ikke slår op i en database. Den kender ikke jeres kunder og kan finde på noget, der lyder rigtigt.",
-          "lesson": "forstaa-ai-1-1"
+          "explanation": "Lektionen siger, at en sprogmodel kan finde på oplysninger, der ser rimelige ud, og at den kan lyde sikker. Den kender ikke jeres kunder uden en kilde.",
+          "lesson": "forstaa-ai-1-3"
         },
         {
           "question": "Kim har tre opgaver i denne uge. Hvilken skal AI have først?",
@@ -112,7 +112,7 @@
           ],
           "correctIndex": 0,
           "explanation": "Lektionen siger, at AI skal have de opgaver, hvor du let kan tjekke svaret, og hvor en fejl er billig. Beslutninger om mennesker og vurderinger, du ikke kan tjekke, løser du selv.",
-          "lesson": "forstaa-ai-1-2"
+          "lesson": "forstaa-ai-1-4"
         },
         {
           "question": "Sara fra økonomi har læst, at en anden AI-app er bedst lige nu. Hun vil bruge den til budgettet. Nordlys har godkendt ChatGPT Business. Hvad bør hun gøre?",
@@ -122,8 +122,8 @@
             "Bruge den nye app på en privat konto og slette samtalen bagefter."
           ],
           "correctIndex": 1,
-          "explanation": "Lektionen siger, at det vigtigste er, hvad virksomheden har godkendt. Kvaliteten skifter fra måned til måned.",
-          "lesson": "forstaa-ai-1-3"
+          "explanation": "Lektionen siger, at du skal begynde med, hvad arbejdspladsen har godkendt. Fortrolige tal hører kun hjemme på en konto, der er godkendt til formålet.",
+          "lesson": "forstaa-ai-1-5"
         },
         {
           "question": "Kim har skrevet en prompt med opgave, situation og modtager. Svaret er godt, men alt for langt til en mail. Hvad manglede i prompten?",
@@ -335,6 +335,28 @@
           "correctIndex": 1,
           "explanation": "Lektionen siger: Sig, hvad du vil have ud af billedet. \"Hvad er det her?\" giver en beskrivelse, ikke et resultat. Bed også ChatGPT markere det, den er i tvivl om.",
           "lesson": "chatgpt-1-5"
+        },
+        {
+          "question": "Nordlys' lagersystem sender en besked, når der er under ti paller tilbage. Kim kalder det machine learning. Hvad er rigtigt?",
+          "options": [
+            "Det er machine learning, fordi beskeden kommer af sig selv.",
+            "Det er en fast regel, fordi grænsen er sat på forhånd.",
+            "Det er generativ AI, fordi systemet skriver en besked."
+          ],
+          "correctIndex": 1,
+          "explanation": "Lektionen siger, at en fast regel følger det, nogen har bestemt. Ved machine learning har systemet lært et mønster af eksempler.",
+          "lesson": "forstaa-ai-1-1"
+        },
+        {
+          "question": "Kim beder ChatGPT om tre forslag til en indledning på et svar til Bølgegrøn Kaffe. Hvad er det, der skriver forslagene?",
+          "options": [
+            "En sprogmodel, der er trænet på store mængder tekst.",
+            "En medarbejder hos OpenAI, der læser beskeden.",
+            "En database med færdige svar på klager."
+          ],
+          "correctIndex": 0,
+          "explanation": "Lektionen siger, at det typisk er en sprogmodel, der skriver teksten i en chat. ChatGPT er værktøjet, og OpenAI er virksomheden bag.",
+          "lesson": "forstaa-ai-1-2"
         }
       ],
       "task": {

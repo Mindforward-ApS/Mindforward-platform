@@ -112,7 +112,7 @@
           ],
           "correctIndex": 0,
           "explanation": "A language model writes what sounds right. It does not know your customers and orders, and a wrong answer sounds just as sure as a right one.",
-          "lesson": "forstaa-ai-1-1"
+          "lesson": "forstaa-ai-1-3"
         },
         {
           "question": "Kim has three tasks on his list. Which one should he do himself, without letting AI write the draft?",
@@ -123,7 +123,7 @@
           ],
           "correctIndex": 1,
           "explanation": "You make decisions about people yourself. AI can draft meeting notes and ideas, and you edit them afterward.",
-          "lesson": "forstaa-ai-1-2"
+          "lesson": "forstaa-ai-1-4"
         },
         {
           "question": "Kim likes Claude best. But Nordlys has only approved Copilot for work. He needs help sorting a list of customers. What does he do?",
@@ -134,7 +134,7 @@
           ],
           "correctIndex": 2,
           "explanation": "What matters most is what the company has approved. Work data belongs only in the tool the company has an agreement for.",
-          "lesson": "forstaa-ai-1-3"
+          "lesson": "forstaa-ai-1-5"
         },
         {
           "question": "A new customer starts using Nordlys' warehouse on Monday. Kim wants help with a welcome email. Which prompt gives the best answer?",
@@ -334,6 +334,28 @@
           "correctIndex": 2,
           "explanation": "Claude most often misreads handwriting and small numbers. Compare names and numbers with the photo, and get an unclear time clarified before anyone plans around it.",
           "lesson": "claude-1-8"
+        },
+        {
+          "question": "A system at Nordlys estimates next week's orders from patterns in the past three years of orders. What is it based on?",
+          "options": [
+            "Fixed rules that Kim has written.",
+            "A list of orders that have already been placed.",
+            "Machine learning, because it has learned from earlier orders."
+          ],
+          "correctIndex": 2,
+          "explanation": "The system has learned a pattern from examples and uses it to predict. A fixed rule would only react to something decided in advance.",
+          "lesson": "forstaa-ai-1-1"
+        },
+        {
+          "question": "Kim uses two systems. One assesses whether an email is a complaint. The other writes a draft reply. Which one is generative AI?",
+          "options": [
+            "The one that assesses the email.",
+            "The one that writes the draft.",
+            "Neither, because both work with text."
+          ],
+          "correctIndex": 1,
+          "explanation": "Generative AI creates new content. Assessing whether an email is a complaint is recognizing a pattern.",
+          "lesson": "forstaa-ai-1-2"
         }
       ],
       "task": {

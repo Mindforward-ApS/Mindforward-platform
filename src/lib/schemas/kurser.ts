@@ -41,6 +41,12 @@ const proevSchema = z
     options: z.array(z.object({ letter: z.string(), text: z.string() }).strict()),
     /** Facit for "vælg den bedste" (bogstav). Tjekkes i koden, ikke af Sofia. */
     answer: z.string().nullable(),
+    /** Only "sortér": the items and the group (index) each one belongs to. Checked in the code, like `answer`. */
+    sort: z
+      .object({ groups: z.array(z.string().min(1)).min(2), items: z.array(z.object({ text: z.string().min(1), group: z.number().int().min(0) }).strict()).min(2) })
+      .strict()
+      .refine((s) => s.items.every((i) => i.group < s.groups.length), { message: "group out of range" })
+      .optional(),
     criteria: z.array(criterionSchema),
     hints: z.array(z.string()).length(3),
     facit: z.string().nullable(),
